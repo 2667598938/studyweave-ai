@@ -1,4 +1,4 @@
-# AUTH-05 R1 密码设置与修改 · 待Owner评审
+# AUTH-05 R2 密码设置与修改 · 七项产品规则已批准
 基线 b480a837f8e746e128eb22afa256bf61db3716c2。实际核R2 core_schema.sql、openapi.yaml、Owner O03、S5/21及AUTH-01–04决策。历史users.password_hash可空VARCHAR255、auth_sessions含refresh_hash/family_id/expires_at/revoked_at/replaced_by；旧接口有register/login/refresh/logout/recovery/confirm，无专用密码设置/修改/移除路径；O03现有冻结/解冻、撤销会话、变更历史，没有密码协助重置动作。用户曾提出Owner可以重置密码；本轮将该需求纳入候选并确定安全边界。旧数据库不是现成完整方案。不写代码、DDL或执行真实重置。
 ## 1. 产品范围
 密码为可选凭据，每个user_id最多一个当前研序密码，绑定且可用的邮箱/手机号共享它。社交账户密码不管理。社交-only账户可先绑定验证邮箱或手机号再启用密码；没有可用密码登录标识时不创建无意义密码。首次注册可在已验证身份之后选择设置或跳过；安全中心支持设置、修改、移除、找回入口、密码状态、上次修改时间及安全事件。密码不是会员功能，建议必要认证安全操作免费、不扣YC。密码提示问题、明文密码导出及客服查询凭据禁止。
@@ -27,3 +27,13 @@ Q7 费用：设置/修改/移除/必要重置免费不扣AI Token（推荐）/�
 - https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html （限用途恢复及会话）
 - https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html （会话轮换和撤销）
 上述为研究参考，非研序已通过标准认证。
+
+## R2 Owner签核（2026-12-01）
+1. 密码可选，注册后随时设置。
+2. 15—128字符，支持中文及空格，阻断弱密码和泄漏密码，不强制字符组合。
+3. 不强制定期修改，发现泄漏时要求安全重置。
+4. 普通修改保留并更新当前会话，其他设备退出；安全重置全部退出。
+5. 存在其他可用登录及恢复方式，重新认证后允许移除。
+6. 支持后台发起受控重置，由用户设置新密码，保留审计及必要独立审批。
+7. 设置、修改、移除及必要重置全部免费，不扣Token。
+补充意见：无。覆盖R1待决。密码哈希实际参数、策略上限、找回证据标准、实际实现仍未验证。APPROVED_PRODUCT_RULES；验收NOT_RUN。

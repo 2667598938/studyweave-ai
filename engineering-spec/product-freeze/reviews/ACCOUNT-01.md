@@ -28,3 +28,6 @@ Java Core统一身份及session；注册provider adapter，OAuth state/防CSRF�
 
 ## AUTH-04签核与AUTH-05评审
 [AUTH-04 R2](AUTH-04.md) 七项规则明确批准，首期+86、免费短信、PNVS优先验证；进入 [AUTH-05 密码设置与修改](AUTH-05.md)，Owner协助重置为候选，用户本人设置密码，恢复细节待AUTH-09。未开发。
+
+## AUTH-05签核与AUTH-06评审
+[AUTH-05 R2](AUTH-05.md) 七项产品规则已批准；[AUTH-06 第三方账户绑定](AUTH-06.md) 待决。渠道矩阵复核为4个邮箱/手机入口+8个第三方授权+1个Passkey，共13；此前口头称七种第三方为计数错误，不修改批准范围。未开发。
