@@ -63,3 +63,5 @@ StudyWeave 以考研为首批场景，面向看网课容易走神、静态教材
 - [03G现行研究入口](specs/03G/START_HERE.md) · [03H实验设计交接](specs/03G/research/24-03H-experiment-handoff.md)
 
 - [03H研究入口](specs/03H/START_HERE.md)
+
+- [03I 七科资源与题库建设先导研究](specs/03I/START_HERE.md)
