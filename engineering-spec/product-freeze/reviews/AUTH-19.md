@@ -1,4 +1,4 @@
-# AUTH-19 R1 后台登录渠道配置 · 待Owner评审
+# AUTH-19 R2 后台登录渠道配置 · 十项产品规则已批准
 基线387be18ebc5533102f6692600ee4365a8f03f3ce；AUTH-18 R2签核396b61ba4cfd0476f0dd305f44e64320b87988b1（纳入未来员工/客服）。已核AUTH-01及ACCOUNT-01-channels.csv、AUTH-03/04/07/16、S5/03-control-plane-release-contract、02F REVIEW_ADDENDUM、O22。复用既有Core身份权威、D17统一发布和02F审批；不开发、不接真实供应商、不上传密钥、不改变生产配置。
 ## 1 产品与架构
 O22认证渠道中心为权威配置入口，O19管理前端呈现，O03/04用户与客服处理影响，O21健康/事故，O23数据处理资格，O01/12认证通信成本投影，O02审批；未来Staff按AUTH-18岗位授权操作，不新增第25模块。13种渠道为已批准支持范围而非启用承诺。统一ChannelRegistry+类型化adapter，分离认证方式（channel）、身份命名空间（identity authority）、供应商及应用实例（connection）、秘密版本、策略版本、界面manifest、实时健康。邮箱/手机密码是同一账户密码凭据；邮件/短信换投递商不换身份；社交应用切换可能改变主体作用域，不可当普通供应商负载均衡；学生Passkey与Owner硬件RP隔离。不得使用可配置任意HTTP、JS、SQL或任意OAuth发现地址代替已审adapter。新增协议、未知平台、任意参数需研发、安全及上线验收，不承诺纯后台点击即可接入任何平台。
@@ -51,3 +51,17 @@ Q9 后台权限：Owner全局、员工按岗位/环境/对象最小授权，客�
 Q10 AI及隐私：按AUTH-16核供应商/地域/数据用途、最小身份scope、未知资格禁用；AI脱敏查询草拟，Owner计量免扣，禁止AI接触秘密、发送验证码、审批和发布（推荐）/首期不启用渠道AI辅助，其余边界不变。
 ## 12 依据与限制
 本轮公开核验：RFC9700 https://www.rfc-editor.org/rfc/rfc9700.html （精确回调、PKCE、mix-up）；OWASP Secrets Management https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html （最小权限、轮换）；Google官方 https://developers.google.com/identity/gsi/web/guides/verify-google-id-token （sub及服务端验证）；阿里云 https://help.aliyun.com/zh/pnvs/use-cases/sms-verify-for-individual-developers 与 https://help.aliyun.com/zh/sms/product-overview/selection-guide-for-short-message-service-and-sms-verification-service （PNVS与普通短信区别及个人接入）。其他供应商具体技术与官方链接沿AUTH-01/03/04，未在本轮逐一重新验证申请资格，不把旧链接当研序获准证据。所有参数为候选，未实际接入、发送、测试或验证生产可用性。
+
+## R2 Owner签核（2026-12-01）
+用户明确选择R1 Q1–Q10推荐方案，补充意见：无。
+1. 统一登记全部13种登录渠道及类型化适配器，分批资格验收，支持主备及界面配置，Owner和员工共用岗位授权控制面。
+2. 登录、新注册、绑定、恢复、发送、已发核验及撤回分别控制，展示与后端权威分离，资格、配置、发布及健康独立。
+3. 邮件首期一主，短信优先核验阿里云PNVS且仅+86，备用经资格及成本验收，第三方采用各自官方应用，不自动跨身份替代。
+4. 独立安全存储、仅写不回显、最小服务读取、版本及轮换、泄漏同步阻断、到期提醒及环境隔离，禁止AI和客服读取秘密。
+5. 资格审查、真实测试、影响预览、02F审批、S5原子发布，候选5%/25%/100%灰度，证据不足不扩大，回滚不复活失效凭据。
+6. 普通停用先暂停新增注册及绑定，候选30天迁移观察，保留既有登录及恢复，无替代或未知时阻止常规最终停用，安全事故立即止损且不自动解绑。
+7. 仅切换已核准备用，确定未发或安全新挑战时受控切换，UNKNOWN不自动双发，托管验证码按原供应商核验，社交故障不跨身份降级。
+8. 分离探测、投递、核验、登录及实际成本，预算和未知状态独立，必要认证免费不扣Token，真实阈值实测，AUTH-20细化。
+9. Owner全局视角，员工按岗位、环境及对象最小授权，客服脱敏工单不代验证，L1有界、L2真实独审、E紧急止损，复用02F及现有后台模块。
+10. 按AUTH-16核验供应商、地域及数据用途，最小身份权限、未知资格禁用，AI脱敏查询和草拟，Owner计量免扣，禁止AI接触秘密、发验证码、审批及发布。
+状态APPROVED_PRODUCT_RULES。5/25/100%及30天为候选参数；未批准具体供应商资格、实际接入、生产阈值、价格、密钥或上线。全部实际验收NOT_RUN。
