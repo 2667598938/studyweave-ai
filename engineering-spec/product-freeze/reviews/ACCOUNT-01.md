@@ -73,3 +73,6 @@ Java Core统一身份及session；注册provider adapter，OAuth state/防CSRF�
 
 ## AUTH-19签核与AUTH-20评审
 [AUTH-19 R2](AUTH-19.md) 十项规则获准。进入[AUTH-20 登录记录与认证成本统计](AUTH-20.md)，用户30天安全视图、统一事件及指标字典、通信原币成本、预算预占与安全预留、真实账单对账、员工分权及AI治理为候选。20项子功能均已有研究规范；AUTH-20待签核、AUTH-01详细方案仍候选，ACCOUNT-01须整体一致性审计及独立产品签核，未开发。
+
+## R3 整体一致性审计与签核准备（2026-12-01）
+AUTH-20 R2十项规则已批准；AUTH-02–20完整子功能产品规则19/20，AUTH-01十三渠道范围已批准、详细R3待决。统一基线为[ACCOUNT-01-unified-baseline.md](ACCOUNT-01-unified-baseline.md)，审计登记[33项发现](ACCOUNT-01-audit-findings.csv)、[43条验收追溯](ACCOUNT-01-acceptance-trace.csv)、[员工组织治理依赖](ACCOUNT-01-organization-dependencies.md)及[整体签核准备与待裁决](ACCOUNT-01-signoff-readiness.md)。待A1–A6、B1–B7裁决后复审并另行整体签核；历史候选保留但不得覆盖已批准规则。所有实际验收NOT_RUN，真实供应商、法律、财务、工程迁移及组织资格仍未验证。不直接开发，S7/高保真暂停，功能族仍0/67。
