@@ -1,0 +1,84 @@
+{
+  "scope": "isolated date, arithmetic and mapping assertions only; no actual payment, ledger concurrency or timezone/DST engine",
+  "dates": [
+    "2027-02-28",
+    "2027-03-31",
+    "2028-02-29",
+    "2028-01-31"
+  ],
+  "refund_fixture": {
+    "paid": "10000",
+    "confirmed": "2500",
+    "unknown": "3000",
+    "approved": "1000",
+    "remaining": "3500"
+  },
+  "grant_fixture": {
+    "before": {
+      "issued": 100,
+      "available": 40,
+      "reserved": 0,
+      "consumed": 35,
+      "expired": 25,
+      "revoked": 0
+    },
+    "after": {
+      "issued": 100,
+      "available": 0,
+      "reserved": 0,
+      "consumed": 35,
+      "expired": 25,
+      "revoked": 40
+    }
+  },
+  "checks": [
+    {
+      "name": "nonleap February clamp",
+      "passed": true
+    },
+    {
+      "name": "March original anchor",
+      "passed": true
+    },
+    {
+      "name": "leap clamp",
+      "passed": true
+    },
+    {
+      "name": "year rollover",
+      "passed": true
+    },
+    {
+      "name": "refund headroom excludes unknown",
+      "passed": true
+    },
+    {
+      "name": "refund over cap refused",
+      "passed": true
+    },
+    {
+      "name": "refund exact cap allowed",
+      "passed": true
+    },
+    {
+      "name": "refund eligible available to revoked conserves",
+      "passed": true
+    },
+    {
+      "name": "expired and consumed unchanged",
+      "passed": true
+    },
+    {
+      "name": "entity names unique",
+      "passed": true
+    },
+    {
+      "name": "action identity unique",
+      "passed": true
+    },
+    {
+      "name": "all 44 actions mapped",
+      "passed": true
+    }
+  ]
+}
