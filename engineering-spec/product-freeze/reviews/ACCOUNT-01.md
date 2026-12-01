@@ -52,3 +52,6 @@ Java Core统一身份及session；注册provider adapter，OAuth state/防CSRF�
 
 ## AUTH-12签核与AUTH-13评审
 [AUTH-12 R2](AUTH-12.md) 九项风险规则获准。进入[AUTH-13 双重身份认证](AUTH-13.md)，TOTP、Passkey、普通二次验证与合格MFA区分、统一13入口、认证器更换、恢复、会话及Owner抗钓鱼上线门均为候选；AUTH-02/09/11/12已签核规则不重投。未开发。
+
+## AUTH-13签核与AUTH-14评审
+[AUTH-13 R2](AUTH-13.md) 九项产品规则获准：普通可选保护、Owner强认证、TOTP/Passkey、统一登录策略、恢复、会话及治理。进入[AUTH-14 游客体验](AUTH-14.md)。公开内容、临时工作区、真实微课闭环、有限本地AI运营优惠（计量免扣且无正式钱包）、显式数据承接、预算及隐私为候选；D14/15/16/17及AUTH-02默认不赠送正式Token不变。实际合规、成本及验收未验证，未开发。
