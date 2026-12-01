@@ -1,0 +1,89 @@
+{
+  "scope": "author-defined finite boolean model and structural checks only; no actual auth, DB, network, browser, independent proof or production policy execution",
+  "finite_model": {
+    "total": 11520,
+    "allowed": 644,
+    "violations": 0,
+    "byAction": {
+      "AUX": {
+        "cases": 2304,
+        "allowed": 48
+      },
+      "EGRESS": {
+        "cases": 2304,
+        "allowed": 8
+      },
+      "TEACH": {
+        "cases": 2304,
+        "allowed": 12
+      },
+      "REVOKE": {
+        "cases": 2304,
+        "allowed": 576
+      },
+      "OWNER_PRIVATE": {
+        "cases": 2304,
+        "allowed": 0
+      }
+    },
+    "limitations": "Only enumerated booleans/action classes; intentionally simplified; not a security error-rate estimate. Does not cover races or real signatures."
+  },
+  "checks": [
+    {
+      "name": "synthetic finite decision model invariants",
+      "pass": true
+    },
+    {
+      "name": "authorized auxiliary positive control",
+      "pass": true
+    },
+    {
+      "name": "authorized teaching positive control",
+      "pass": true
+    },
+    {
+      "name": "authorized external positive control",
+      "pass": true
+    },
+    {
+      "name": "closed verified case",
+      "pass": true
+    },
+    {
+      "name": "unknown writer blocks",
+      "pass": true
+    },
+    {
+      "name": "retention not all clear",
+      "pass": true
+    },
+    {
+      "name": "inventory mismatch blocks",
+      "pass": true
+    },
+    {
+      "name": "stale entire membership build refused",
+      "pass": true
+    },
+    {
+      "name": "entity identity unique",
+      "pass": true
+    },
+    {
+      "name": "operation IDs unique",
+      "pass": true
+    },
+    {
+      "name": "local refs resolve",
+      "pass": true
+    },
+    {
+      "name": "write idempotency header",
+      "pass": true
+    },
+    {
+      "name": "event types unique",
+      "pass": true
+    }
+  ]
+}

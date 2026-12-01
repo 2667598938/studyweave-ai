@@ -1,0 +1,399 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+        },
+        "event_type": {
+          "const": "security.exam-gate.changed.v1"
+        },
+        "aggregate_id": {
+          "type": "string",
+          "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+        },
+        "aggregate_version": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,19})$"
+        },
+        "environment": {
+          "type": "string",
+          "enum": [
+            "TEST",
+            "STAGING",
+            "PRODUCTION"
+          ]
+        },
+        "occurred_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "exam_epoch": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]{0,19})$"
+            },
+            "state": {
+              "type": "string",
+              "enum": [
+                "CLEAR",
+                "LOCKED"
+              ]
+            }
+          },
+          "required": [
+            "exam_epoch",
+            "state"
+          ]
+        }
+      },
+      "required": [
+        "event_id",
+        "event_type",
+        "aggregate_id",
+        "aggregate_version",
+        "environment",
+        "occurred_at",
+        "payload"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+        },
+        "event_type": {
+          "const": "security.authorization.changed.v1"
+        },
+        "aggregate_id": {
+          "type": "string",
+          "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+        },
+        "aggregate_version": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,19})$"
+        },
+        "environment": {
+          "type": "string",
+          "enum": [
+            "TEST",
+            "STAGING",
+            "PRODUCTION"
+          ]
+        },
+        "occurred_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "authz_epoch": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]{0,19})$"
+            },
+            "consent_epoch": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]{0,19})$"
+            }
+          },
+          "required": [
+            "authz_epoch",
+            "consent_epoch"
+          ]
+        }
+      },
+      "required": [
+        "event_id",
+        "event_type",
+        "aggregate_id",
+        "aggregate_version",
+        "environment",
+        "occurred_at",
+        "payload"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+        },
+        "event_type": {
+          "const": "privacy.memory.changed.v1"
+        },
+        "aggregate_id": {
+          "type": "string",
+          "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+        },
+        "aggregate_version": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,19})$"
+        },
+        "environment": {
+          "type": "string",
+          "enum": [
+            "TEST",
+            "STAGING",
+            "PRODUCTION"
+          ]
+        },
+        "occurred_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "memory_epoch": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]{0,19})$"
+            },
+            "change_kind": {
+              "type": "string",
+              "enum": [
+                "SETTINGS",
+                "CORRECTION",
+                "WITHDRAWAL"
+              ]
+            }
+          },
+          "required": [
+            "memory_epoch",
+            "change_kind"
+          ]
+        }
+      },
+      "required": [
+        "event_id",
+        "event_type",
+        "aggregate_id",
+        "aggregate_version",
+        "environment",
+        "occurred_at",
+        "payload"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+        },
+        "event_type": {
+          "const": "privacy.document.barrier.v1"
+        },
+        "aggregate_id": {
+          "type": "string",
+          "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+        },
+        "aggregate_version": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,19})$"
+        },
+        "environment": {
+          "type": "string",
+          "enum": [
+            "TEST",
+            "STAGING",
+            "PRODUCTION"
+          ]
+        },
+        "occurred_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "document_id": {
+              "type": "string",
+              "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+            },
+            "acl_epoch": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]{0,19})$"
+            },
+            "case_id": {
+              "type": "string",
+              "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+            }
+          },
+          "required": [
+            "document_id",
+            "acl_epoch",
+            "case_id"
+          ]
+        }
+      },
+      "required": [
+        "event_id",
+        "event_type",
+        "aggregate_id",
+        "aggregate_version",
+        "environment",
+        "occurred_at",
+        "payload"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+        },
+        "event_type": {
+          "const": "privacy.cleanup.changed.v1"
+        },
+        "aggregate_id": {
+          "type": "string",
+          "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+        },
+        "aggregate_version": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,19})$"
+        },
+        "environment": {
+          "type": "string",
+          "enum": [
+            "TEST",
+            "STAGING",
+            "PRODUCTION"
+          ]
+        },
+        "occurred_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "case_id": {
+              "type": "string",
+              "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+            },
+            "inventory_revision": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]{0,19})$"
+            },
+            "phase": {
+              "type": "string",
+              "enum": [
+                "REQUESTED",
+                "ACCESS_BLOCKED",
+                "DRAINING",
+                "INVENTORY_RECONCILING",
+                "CLEARING",
+                "VERIFYING",
+                "CLEARED",
+                "RESTRICTED_RETENTION",
+                "FAILED_RETRYABLE",
+                "UNKNOWN"
+              ]
+            }
+          },
+          "required": [
+            "case_id",
+            "inventory_revision",
+            "phase"
+          ]
+        }
+      },
+      "required": [
+        "event_id",
+        "event_type",
+        "aggregate_id",
+        "aggregate_version",
+        "environment",
+        "occurred_at",
+        "payload"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+        },
+        "event_type": {
+          "const": "teaching.delivery.restricted.v1"
+        },
+        "aggregate_id": {
+          "type": "string",
+          "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+        },
+        "aggregate_version": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,19})$"
+        },
+        "environment": {
+          "type": "string",
+          "enum": [
+            "TEST",
+            "STAGING",
+            "PRODUCTION"
+          ]
+        },
+        "occurred_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "delivery_id": {
+              "type": "string",
+              "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+            },
+            "policy_epoch": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]{0,19})$"
+            },
+            "reason_code": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
+            }
+          },
+          "required": [
+            "delivery_id",
+            "policy_epoch",
+            "reason_code"
+          ]
+        }
+      },
+      "required": [
+        "event_id",
+        "event_type",
+        "aggregate_id",
+        "aggregate_version",
+        "environment",
+        "occurred_at",
+        "payload"
+      ]
+    }
+  ]
+}
