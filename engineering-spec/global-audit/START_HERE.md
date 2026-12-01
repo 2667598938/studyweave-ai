@@ -6,3 +6,5 @@
 最新用户计费决策 D14：[09统一智能计量与计费](09-unified-ai-metering.md)，优先于所有本地0 YC旧表述；学生本地AI低额计费、后台AI全域绑定且只计量不扣费。S5须迁移旧计费契约，费率未定。
 
 D15：[会员月度额度、独立Token充值与实时定价](10-membership-token-commerce.md)。继承D14及02C唯一账本；实际费率、商品档位和周期细节待定。
+
+D16候选：[动态运营控制与界面配置](11-dynamic-operations-and-campaigns.md)，支持限时优惠及Remote Config，实际活动未启动。

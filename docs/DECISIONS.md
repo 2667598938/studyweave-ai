@@ -18,3 +18,5 @@
 13. D14（用户确认）：[统一智能计量与计费](../engineering-spec/global-audit/09-unified-ai-metering.md)优先于D13、02C/02D、S1/S2、全局审计及历史文档中本地AI默认0 YC、仅外呼才预占等冲突的计费语义；Owner后台全域深度绑定、只计量不扣费。费率由Owner配置，具体数值未确定；真实支付仍禁用。不得直接沿旧SQL/OpenAPI实施，先按D14完成契约迁移。
 
 14. D15（用户确认）：会员每月固定研序Token额度、独立Token充值、Owner后台可实时配置月度额度、商品价格及AI消耗费率；Owner后台仅计量不扣费。详见 [会员与Token商业规则](../engineering-spec/global-audit/10-membership-token-commerce.md)。会员权益与额度grant分离，沿唯一账本；实时调额不能直接改历史已购余额，存量适用规则待审。真实支付仍禁用。具体档位和价格未确定。
+
+15. D16（用户提出动态运营需求，具体策略待审）：[动态运营控制与界面配置](../engineering-spec/global-audit/11-dynamic-operations-and-campaigns.md)。支持限时本地模型免扣费、可配置目标/额度/时间与界面联动，正常计量不等同扣费；后台可动态配置已注册界面组件和功能开关，不远程下发任意代码。基础D14/D15保持，活动为受控优惠覆盖层，未正式发布任何活动。

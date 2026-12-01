@@ -12,3 +12,5 @@
 **D15会员及Token商业模式**：[统一商品、周期发放及充值规则](global-audit/10-membership-token-commerce.md)。Owner仍只计量不扣费，实际支付暂缓。
 
 当前重点：[AI深度绑定专项](deep-binding/START_HERE.md)：144历史操作组候选映射、D14/D15扩展、注册/上下文/路由、旧计费修订及NLU评测方案。
+
+动态运营补充：[D16 活动与用户端实时配置](global-audit/11-dynamic-operations-and-campaigns.md)，保留D14/D15基础收费，活动可减免；未发布真实活动。
