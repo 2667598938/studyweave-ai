@@ -20,3 +20,5 @@
 14. D15（用户确认）：会员每月固定研序Token额度、独立Token充值、Owner后台可实时配置月度额度、商品价格及AI消耗费率；Owner后台仅计量不扣费。详见 [会员与Token商业规则](../engineering-spec/global-audit/10-membership-token-commerce.md)。会员权益与额度grant分离，沿唯一账本；实时调额不能直接改历史已购余额，存量适用规则待审。真实支付仍禁用。具体档位和价格未确定。
 
 15. D16（用户提出动态运营需求，具体策略待审）：[动态运营控制与界面配置](../engineering-spec/global-audit/11-dynamic-operations-and-campaigns.md)。支持限时本地模型免扣费、可配置目标/额度/时间与界面联动，正常计量不等同扣费；后台可动态配置已注册界面组件和功能开关，不远程下发任意代码。基础D14/D15保持，活动为受控优惠覆盖层，未正式发布任何活动。
+
+16. D17（用户明确顶层原则）：[Owner Control Plane](../engineering-spec/global-audit/12-owner-control-plane-principle.md)。Owner为运营、商业、AI、内容及用户体验统一控制面，频繁调整的规则尽量类型化、版本化配置；沿既有24模块，不新增重复后台。配置化不绕过安全、权威数据、审批和已购权益；具体直接发布白名单、契约及可配置范围待设计审定。D14/D15/D16继续适用。

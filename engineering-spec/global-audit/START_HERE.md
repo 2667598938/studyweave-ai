@@ -8,3 +8,5 @@
 D15：[会员月度额度、独立Token充值与实时定价](10-membership-token-commerce.md)。继承D14及02C唯一账本；实际费率、商品档位和周期细节待定。
 
 D16候选：[动态运营控制与界面配置](11-dynamic-operations-and-campaigns.md)，支持限时优惠及Remote Config，实际活动未启动。
+
+D17：[Owner统一控制面原则](12-owner-control-plane-principle.md)、[24模块配置映射](13-owner-configuration-crosswalk.csv)。具体策略候选，后续纳入统一工程契约，不另造管理系统。

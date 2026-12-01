@@ -14,3 +14,5 @@
 当前重点：[AI深度绑定专项](deep-binding/START_HERE.md)：144历史操作组候选映射、D14/D15扩展、注册/上下文/路由、旧计费修订及NLU评测方案。
 
 动态运营补充：[D16 活动与用户端实时配置](global-audit/11-dynamic-operations-and-campaigns.md)，保留D14/D15基础收费，活动可减免；未发布真实活动。
+
+**D17顶层原则**：[Owner Control Plane](global-audit/12-owner-control-plane-principle.md)，全域规则配置化、授权发布与版本治理；后续所有规格遵循。 [24模块配置映射](global-audit/13-owner-configuration-crosswalk.csv)。
