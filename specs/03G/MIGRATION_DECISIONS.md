@@ -1,0 +1,2 @@
+# 迁移整改决策
+采用上传暂存会话先于documents创建：新建独立 staging 表，绑定真实owner、随机对象键、声明大小、实际扫描回执及有效期；扫描通过后同一Core事务创建documents及revision/head，真实hash与字节数填入旧非空字段。禁止伪造hash。旧documents字段只作兼容投影，停止旧写入口。现有sw_document_uploads用于已有文档新版本。索引激活必须绑定不可变revision、03B handoff及03C build/namespace epoch，校验owner、source epoch、READY与实际manifest；当前尚未冻结映射DDL，禁止生产激活。删除目标按实际副本枚举，清理前冻结manifest；迟到worker不得重新写入，恢复必须先重放墓碑。此为决策而非已执行迁移。
