@@ -1,0 +1,18 @@
+# ACCOUNT-01 R1 注册、登录与账户身份（讨论中）
+基线 27da46d49026a2a4fdb841adc5ef37e05654e0f3；核S1 ACCOUNT-01、S2 U01/U02、R2 OpenAPI auth/register/login/refresh/logout/recovery/confirm。原稿未明确第三方渠道、绑定、找回策略。用户要求从登录界面开始并考虑微信/QQ/手机号/各种邮箱/抖音，尚未决定启用哪些。
+## 渠道及证据（2026-12-01）
+邮箱验证码/邮箱密码：QQ邮箱、163/126、Outlook、Gmail及自有域均是标准邮箱地址，不需每家OAuth；发送服务、域名SPF/DKIM/DMARC、投递实测、限流。手机号短信/手机号密码（后者需已设密码）：实名报备、签名模板、供应商资质与预算；阿里云普通国内短信目前企业资质要求严格，个人可考察短信认证产品，实际资格未验证。微信网站扫码：微信开放平台网站应用审核和回调配置；官方正文此次无法读取，参照腾讯云开发者社区/接入文档，具体主体条件待控制台核。QQ：QQ互联网站应用及审核，官网无可读正文，接入文档为辅助证据，个人资格未确认。抖音：官方确认网站OAuth扫码，应用审核及回调配置。Google：Google Identity Services、OAuth client及服务端token验证，面向国内用户可达性实测。Apple：官方要求Services ID关联已启用Apple登录的primary App ID，网站首期不建议强制。其他微博/GitHub/Microsoft等是可选未来适配，不宣称已核。
+来源：
+- https://developer.open-douyin.com/docs/resource/zh-CN/dop/develop/sdk/web-app/web/permission/
+- https://help.aliyun.com/zh/sms/user-guide/usage-notes
+- https://help.aliyun.com/zh/sms/product-overview/selection-guide-for-short-message-service-and-sms-verification-service
+- https://open.weixin.qq.com/ （入口）；https://developer.cloud.tencent.com/article/2182487 （辅助）
+- https://connect.qq.com/ （入口）；https://docs.authing.cn/v2/guides/connections/social/qq/ （辅助）
+- https://developers.google.com/identity/gsi/web/guides/get-google-api-clientid
+- https://developer.apple.com/help/account/capabilities/configure-sign-in-with-apple-for-the-web
+## 方案
+建议统一user_id，不同 verified phone/email/provider issuer+app namespace+subject 作为登录身份绑定，昵称/头像/相似邮箱不能自动合并。首次验证后提示创建新账号或登录现有账号绑定（防重复；绑定须当前会话与新增渠道验证、敏感操作再认证）。不要求每个社交账号天然返回手机号；最少授权，不读取联系人/作品。已绑定渠道直接进入原账号；关闭新注册与关闭既有登录分离，渠道停用前提供安全替代和恢复。找回经已验证渠道或受控人工流程，不允许客服仅凭昵称改绑定；禁止解除最后一个可用恢复/登录方式。手机号回收、失去邮箱/第三方账号、误绑定、重复账号均需专项后续评审，不自动合并资产。登录/注册/找回可统一页面切换，验证码登录可合并注册但首次明确创建及同意条款；密码登录作为可选路径。桌面扫码、手机适配、显式失败和重试；未获准渠道不显示可用按钮。学生与Owner身份验证分离，Owner仅预授予角色并强制MFA/fresh auth，不开放Owner自助注册。认证无需AI Token；验证码实际发送成本单独计量，防滥用不向学生钱包扣费（候选）。AI不读密码/验证码/secret。
+## 实现和后台
+Java Core统一身份及session；注册provider adapter，OAuth state/防CSRF、支持时PKCE及nonce、固定回调、服务端code交换并验证issuer/audience/subject；不信任客户端身份。密码Argon2id等成熟哈希，验证码短期一次性/次数限制/发送冷却，通用错误防枚举；会话HttpOnly/Secure/SameSite等适配、撤销、设备列表、安全通知。O22/O23为渠道/安全/隐私责任；O19仅布局与文案，O03账号治理；凭据只写不回显，发布/灰度/禁用有审计，AI只查询聚合或草拟策略。没有实际适配器、商户认证或发送实测。
+## 当前仅询问渠道范围（下一轮逐项讨论）
+建议完整设计邮箱、手机号、微信、QQ、抖音；首期邮箱为可独立上线基础，短信及社交按资质/实际集成通过后启用；Google/Apple等待用户决定。询问用户是否同意五类纳入，是否再加Google/Microsoft/Apple/GitHub或其他。随后逐项确认密码/验证码、是否强制绑定手机号、注册和绑定、恢复、设备/安全、Owner控制及界面，不在本次提前替用户冻结。状态DISCUSSING。验收候选：各渠道成功/取消/失败、同账号多入口、重复身份拒绝、最后登录方式保护、provider不可用、Owner MFA、验证码限流，均NOT_RUN。
