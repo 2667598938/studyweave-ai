@@ -1,0 +1,19 @@
+PASS invalid manifest []
+PASS invalid manifest ["x","x"]
+PASS invalid manifest [""]
+PASS invalid manifest [null]
+PASS epoch increments
+PASS old worker blocked
+PASS current worker blocked during deletion
+PASS stale receipt
+PASS unknown target
+PASS empty evidence
+PASS second vector pending
+PASS conflicting receipt
+PASS backup pending
+PASS complete
+PASS duplicate final receipt
+PASS deleted worker blocked
+PASS active worker allowed
+PASS wrong revision blocked
+18 passed
