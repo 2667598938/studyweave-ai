@@ -1,0 +1,41 @@
+{
+  "scope": "in-memory structural checks only; not OpenAPI lint, JSON Schema instance validation or SQL migration",
+  "entities": 24,
+  "operations": 12,
+  "eventTypes": 5,
+  "migrations": 11,
+  "checks": [
+    {
+      "name": "entity IDs unique",
+      "passed": true
+    },
+    {
+      "name": "operation IDs unique",
+      "passed": true
+    },
+    {
+      "name": "local schema refs resolve",
+      "passed": true
+    },
+    {
+      "name": "all path parameters declared",
+      "passed": true
+    },
+    {
+      "name": "POST idempotency header",
+      "passed": true
+    },
+    {
+      "name": "event types distinct",
+      "passed": true
+    },
+    {
+      "name": "event no sensitive top-level props",
+      "passed": true
+    },
+    {
+      "name": "YC rejects unsafe length and negative",
+      "passed": true
+    }
+  ]
+}

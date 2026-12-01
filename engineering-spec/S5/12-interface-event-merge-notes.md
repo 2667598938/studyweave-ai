@@ -1,0 +1,4 @@
+# 08/09契约片段合并说明
+08有12个HTTP操作，复用02C现有quote/confirm/reserve/usage/settle/release路径并扩展execution身份；不是另开账本或直接覆盖全部历史OpenAPI。路径相对现有API基址。08只是结构片段：prepared_execution_ref、typed_payload_ref、components_ref必须由权威服务产生且重新授权；这些引用的创建/读取及完整类型schema尚待集成，不能认为片段已可直接实现客户端。Owner/平台工作授权继续02F，Owner不使用学生confirm；内部reserve必须核对应类型许可，不能只信consent_ref；内部操作mTLS+scope。公共接口不得返回采购成本或私人数据；实际成本与服务用量明细通过受控后台/本人投影补充，ExecutionView现为最小摘要。版本CAS、状态依赖、合法货币、实际授权上限及UNKNOWN/已知值联动仍需领域校验，当前schema没有表达所有条件。旧model_price接口只兼容外部模型，不能作为本地费率写入路径。
+09有5类事件，供Core outbox及内部消费；不是直接发送给浏览器的完整SSE数据。沿event_id去重、aggregate_version比对，旧v1消费者通过只读投影适配；事件桥必须同一语义身份并禁止再次执行扣款。切换期不能把同一旧结算的v1/v2当两笔费用。缺口拉权威快照。配置通知不包含配置正文或人群名单。活动停止事件不替代Core立即阻断；生效/到期看权威时间及head。SSE run事件继续02D原seq合同，后续D工作包合并，不引入第二事件运行时。
+11实际执行8项结构断言：实体/operation ID唯一、本地引用、路径参数、幂等header、事件类型及字段检查、YC边界。未使用标准OpenAPI lint或JSON Schema validator，未运行SQL、服务、并发、真实付款或部署。下一轮优先D/E：任务/证据、Agent状态及同步、隐私/考试/可信合同，再补全B/C开放字段和实际DDL验证方案。
