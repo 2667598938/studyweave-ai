@@ -31,3 +31,6 @@ Java Core统一身份及session；注册provider adapter，OAuth state/防CSRF�
 
 ## AUTH-05签核与AUTH-06评审
 [AUTH-05 R2](AUTH-05.md) 七项产品规则已批准；[AUTH-06 第三方账户绑定](AUTH-06.md) 待决。渠道矩阵复核为4个邮箱/手机入口+8个第三方授权+1个Passkey，共13；此前口头称七种第三方为计数错误，不修改批准范围。未开发。
+
+## AUTH-06签核与AUTH-07评审
+[AUTH-06 R2](AUTH-06.md) 七项正式产品决定已确认；[AUTH-07 第三方账户解绑](AUTH-07.md) 待决。最后登录方式保护与本人撤回分离，本地解绑和平台撤销分别记录，换绑、会话、历史关联处理为候选。未开发。

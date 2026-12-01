@@ -1,4 +1,4 @@
-# AUTH-06 R1 第三方账户绑定 · 待Owner评审
+# AUTH-06 R2 第三方账户绑定 · 七项产品规则已批准
 固定基线 41b8ccbacf4507f97b19f5a36e8f245e478ccc80。实际复核AUTH-01渠道矩阵、AUTH-02注册规则、AUTH-05 R1及本轮签核、R2 core_schema/OpenAPI、Owner O03。历史R2身份相关表只有users/user_roles/auth_sessions，users仅可空email/password_hash，历史API只有auth/register/login/refresh/logout/recovery/confirm，无明确绑定、身份列表及OAuth intent合同；O03仅搜索、冻结、会话撤销与历史，不能当作已实现绑定。本轮只定产品，不写代码、DDL或实际OAuth授权。
 ## 1. 定位与范围
 按已批准矩阵逐项复核第三方渠道：微信、QQ、抖音、Google、Microsoft、Apple、GitHub、微博，共八种。AUTH-01历史“七种”的文字计数错误；13登录方式=四个邮箱/手机验证码或密码入口+八个第三方渠道+一个Passkey。密码/邮箱/手机/Passkey不属于社交OAuth；同一账户安全中心展示，分别走AUTH-03/04/05/10及Passkey登记专项（AUTH-13/19补齐），不把凭据管理混为社交OAuth。绑定=将新身份加至现有user_id，不改变用户身份、角色、会员、钱包、任务、笔记、作答或学习记录；不触发注册奖励、新建用户或合并资产。默认普通账户可以同时绑定不同平台；候选首期每平台最多一个有效身份（生产同一平台若确有不同租户/应用则按已批准命名空间核，仍不绕过每渠道上限）。每外部稳定身份在同一环境只归属一个研序账户。解绑AUTH-07、重复账户AUTH-08，不能借绑定接口覆盖。
@@ -34,3 +34,13 @@ Microsoft个人/组织租户策略及Passkey多凭据管理不是本轮已决；
 - https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/authorizing-oauth-apps 及 https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/best-practices-for-creating-an-oauth-app GitHub身份验证。
 - https://developer.open-douyin.com/docs/resource/zh-CN/dop/ability/user-authorization/solution 抖音openid；https://developer.open-douyin.com/docs/resource/zh-CN/dop/develop/openapi/account-permission/refresh-access-token 授权撤销。
 微信、QQ、微博沿AUTH-01待核，未重新确认实际资质/字段；所有渠道尚无真实接入及安全测试。仅候选设计。
+
+## R2 Owner签核（2026-12-01）
+1. 每种平台最多绑定一个账号，可以同时绑定不同平台。
+2. 验证已有可信身份＋新平台授权＋本人最终确认。
+3. 第三方身份已经属于其他研序账户时阻止绑定，不自动转移或合并，进入AUTH-08账户处理流程。
+4. 默认保留研序资料，用户可手动选择导入。
+5. 保留失效授权的原绑定归属，限制该渠道并提示重新授权或找回，不删除资产。
+6. Owner可配置渠道及绑定策略、查看脱敏状态和处理安全工单，不可代绑或修改外部身份。
+7. 绑定、重新授权及必要安全操作全部免费，不扣Token。
+补充意见：无。覆盖R1待决项；实际渠道接入、认证时间窗、Microsoft租户策略及现有会话撤销细节仍待核。APPROVED_PRODUCT_RULES，验收NOT_RUN。
