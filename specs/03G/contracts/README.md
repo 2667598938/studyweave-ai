@@ -1,2 +1,2 @@
-# 候选契约（尚未冻结DDL/OpenAPI）
-先核对R2 documents及版本表实际字段，再确定增量迁移，避免重复权威。候选操作：创建上传会话、完成上传、列本人文档、创建版本、激活版本、签发读取快照、验证证据、请求删除、提交清理回执、申请导出、下载导出、恢复审计。所有变更要求幂等键及expectedVersion；快照由Core签发，绑定principal/purpose/doc/version/epoch/expiry。删除回执必须绑定任务、目标副本、epoch、可信worker和实际证据；参考字符串状态不具备证明力。
+# 03G 增量契约
+已核对R2 documents(id,user_id,object_key,sha256,status,version,deleted_at) 与03C namespace/head。新增7表、12操作，均候选。documents保留身份及owner，旧object_key/hash只作兼容投影，停旧写入口；head为唯一活动版本及ACL epoch。迁移前需解决旧表非空字段与上传草稿创建顺序，不允许伪造hash；先上传会话暂存或迁移nullable字段，未决定前阻断生产。上传会话owner必须等于documents.user_id。激活须绑定03B handoff及03C build真实回执（映射表尚待冻结），不能仅凭READY。删除清单须枚举所有具体副本，不能用八类各一个回执代替。备份清理需可验证到期证据。API为形状草案，缺真实分页、签名、回执身份、幂等持久化、导出成员校验及生产事务测试。
