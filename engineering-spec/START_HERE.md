@@ -1,4 +1,4 @@
 # 研序 Engineering Specification Repository
 基线 f71dd0d195a509ab62a4d73a2eb81cf8c5c060d4；2026-12-01。现阶段仅前期研究、产品与技术设计，不开发正式软件、不部署、不无限搜集题库。保留全部历史R1/R2/R3编号及材料。
-统一入口：00-research-charter.md；01-requirements.csv（36原需求）；02-page-register.csv（47页面族）；04-workstream-register.csv（40专项）；05-owner-register.csv（24后台模块）；06-conflict-register.md；07-core-journey-design.md；08-research-roadmap.md。03-feature-register.csv为后续归并各批功能记录的预留编号。映射为候选，逐项语义复核及合同冻结尚未完成。原PRD、来源路径及历史状态保留。R1为baseline/r2/baseline/Yanshi_V5_Final_R1，R2为baseline/r2/engineering；02A等为specs内专题。
+统一入口：00-research-charter.md；01-requirements.csv（36原需求）；02-page-register.csv（47页面族）；04-workstream-register.csv（40专项）；05-owner-register.csv（24后台模块）；06-conflict-register.md；07-core-journey-design.md；08-research-roadmap.md。03-feature-register.csv已归并02A–03G共13批115条候选功能记录，保留原追踪表及关联线索；逐功能REQ语义映射待复核。映射为候选，逐项语义复核及合同冻结尚未完成。原PRD、来源路径及历史状态保留。R1为baseline/r2/baseline/Yanshi_V5_Final_R1，R2为baseline/r2/engineering；02A等为specs内专题。
 研究验收按需求、决策、交互、契约语义与异常路径评审，不以生产实现为前置门。实际原型、参考验证、生产实施独立记账；不把模拟数据或历史测试当生产证据。
