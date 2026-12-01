@@ -1,4 +1,4 @@
-# AUTH-03 R1 邮箱验证码 · 待Owner评审
+# AUTH-03 R2 邮箱验证码 · 六项产品规则已批准
 基线 85bac9d0034d99f579682092ee7db19f69c4690a。实际复核AUTH-01/02、R2 core_schema.sql及openapi.yaml。历史users只有可空email、password_hash和默认不区分大小写/重音的唯一email；auth_sessions只有refresh家族与有效期；未发现专门验证码挑战及邮件投递实体；/auth/register、login、recovery/confirm没有明确统一邮件挑战生命周期。不能将旧邮箱唯一索引直接当多渠道身份规范，后续S7统一身份和迁移；本轮不写DDL或代码。
 ## 范围与场景
 支持用户可实际收信的合法邮箱（QQ、163/126、Outlook、Gmail、教育邮箱、自有域等）；不是分别接入邮箱商OAuth。先做语法检查、去掉输入首尾空白、域名标准化（IDNA及大小写），保留local-part及原始展示；不擅自删除点号/加号或合并供应商别名。地址唯一语义、大小写碰撞、国际化本地部分需按实际供应商支持和身份迁移专项核；不将未支持的SMTPUTF8地址标无效账户。MX不存在不能单凭此认定无效（需遵协议/供应商可达性），最终以真实收信验证。临时邮箱/风险域政策待决定；不无理由屏蔽学校、自建域或整个免费邮箱供应商。
@@ -30,3 +30,13 @@ Q6 邮件模板：Owner可管理品牌、中文/英文及受控模板、预览�
 - https://help.aliyun.com/zh/direct-mail/email-sending-faqs ：触发邮件、统计与退信。
 - https://docs.aws.amazon.com/ses/latest/dg/request-production-access.html ：sandbox与生产资格申请。
 - https://docs.aws.amazon.com/ses/latest/dg/creating-identities.html ：验证发信身份。
+
+## R2 Owner签核（2026-12-01）
+用户明确决定：
+1. 6位数字验证码。
+2. 5分钟有效、60秒重发、每挑战最多5次错误，后台在安全范围内调整。
+3. 支持各类合法可收信邮箱，风险及临时邮箱按策略限制。
+4. 支持多供应商，首期使用一家，后续可启用备用供应商。
+5. 验证码发送用户免费，平台承担并统计成本，不扣AI Token。
+6. Owner可编辑品牌、受控模板及中英文内容。
+补充意见：无。以上覆盖R1待决选项；不批准具体供应商、每小时/日额度、风险名单、调整上下界或生产启用。状态APPROVED_PRODUCT_RULES，验收仍NOT_RUN。

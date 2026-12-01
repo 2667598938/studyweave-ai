@@ -22,3 +22,6 @@ Java Core统一身份及session；注册provider adapter，OAuth state/防CSRF�
 
 ## AUTH-02 签核与AUTH-03评审
 [AUTH-02 R2](AUTH-02.md) 六项产品决定已批准，进入 [AUTH-03 邮箱验证码](AUTH-03.md)。13种渠道范围不变，默认公开注册/不强制双绑/Passkey后加/默认不赠送Token；实际认证、发送及注册未实现。
+
+## AUTH-03签核与AUTH-04评审
+[AUTH-03 R2](AUTH-03.md) 六项产品规则获准（6位、5min/60s/5次、合法邮箱与风险限制、多供应商、用户免费、Owner受控中英模板）；进入[AUTH-04短信](AUTH-04.md)。短信规则另行审批，未实际接入。
