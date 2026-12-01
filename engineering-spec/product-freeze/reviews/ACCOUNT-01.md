@@ -1,4 +1,4 @@
-# ACCOUNT-01 R1 注册、登录与账户身份（讨论中）
+# ACCOUNT-01 R4 注册、登录与账户身份（待整体签核；保留R1–R3历史）
 基线 27da46d49026a2a4fdb841adc5ef37e05654e0f3；核S1 ACCOUNT-01、S2 U01/U02、R2 OpenAPI auth/register/login/refresh/logout/recovery/confirm。原稿未明确第三方渠道、绑定、找回策略。用户要求从登录界面开始并考虑微信/QQ/手机号/各种邮箱/抖音，尚未决定启用哪些。
 ## 渠道及证据（2026-12-01）
 邮箱验证码/邮箱密码：QQ邮箱、163/126、Outlook、Gmail及自有域均是标准邮箱地址，不需每家OAuth；发送服务、域名SPF/DKIM/DMARC、投递实测、限流。手机号短信/手机号密码（后者需已设密码）：实名报备、签名模板、供应商资质与预算；阿里云普通国内短信目前企业资质要求严格，个人可考察短信认证产品，实际资格未验证。微信网站扫码：微信开放平台网站应用审核和回调配置；官方正文此次无法读取，参照腾讯云开发者社区/接入文档，具体主体条件待控制台核。QQ：QQ互联网站应用及审核，官网无可读正文，接入文档为辅助证据，个人资格未确认。抖音：官方确认网站OAuth扫码，应用审核及回调配置。Google：Google Identity Services、OAuth client及服务端token验证，面向国内用户可达性实测。Apple：官方要求Services ID关联已启用Apple登录的primary App ID，网站首期不建议强制。其他微博/GitHub/Microsoft等是可选未来适配，不宣称已核。
@@ -76,3 +76,6 @@ Java Core统一身份及session；注册provider adapter，OAuth state/防CSRF�
 
 ## R3 整体一致性审计与签核准备（2026-12-01）
 AUTH-20 R2十项规则已批准；AUTH-02–20完整子功能产品规则19/20，AUTH-01十三渠道范围已批准、详细R3待决。统一基线为[ACCOUNT-01-unified-baseline.md](ACCOUNT-01-unified-baseline.md)，审计登记[33项发现](ACCOUNT-01-audit-findings.csv)、[43条验收追溯](ACCOUNT-01-acceptance-trace.csv)、[员工组织治理依赖](ACCOUNT-01-organization-dependencies.md)及[整体签核准备与待裁决](ACCOUNT-01-signoff-readiness.md)。待A1–A6、B1–B7裁决后复审并另行整体签核；历史候选保留但不得覆盖已批准规则。所有实际验收NOT_RUN，真实供应商、法律、财务、工程迁移及组织资格仍未验证。不直接开发，S7/高保真暂停，功能族仍0/67。
+
+## R4 最终产品复审与签核候选（2026-12-01）
+A1–A6/B1–B7十三项具体决策已明确批准，补充无。AUTH-01 R4及AUTH-02–20规则签核20/20。统一基线R4、33项审计逐条处置、43条验收追溯（均NOT_RUN）、员工依赖范围均已同步。详 [R4最终签核候选](ACCOUNT-01-final-signoff.md) 与 [明确裁决记录](ACCOUNT-01-signoff-readiness.md)。当前READY_FOR_OWNER_SIGNOFF仅表示产品候选准备完成；S1仍DISCUSSING，0/67，不等整体批准。工程/合规/供应商/独审/财务/组织依赖继续开放，未开发；S7与高保真暂停。下一步必须由Owner明确批准R4-FINAL-CANDIDATE方可登记整体APPROVED。
