@@ -1,0 +1,10 @@
+flowchart TB
+ Q[Question] --> A[ACL and query rewrite]
+ A --> B[BM25]
+ A --> C[Dense HNSW]
+ B --> F[RRF]
+ C --> F
+ F --> R[Reranker]
+ R --> K[ACL recheck + context budget]
+ K --> L[LLM]
+ L --> S[Citations / evaluation]

@@ -1,0 +1,11 @@
+﻿feature,title,baseline,spec,operations,status
+EV-D01,数据集登记、分层、冻结与防污染,O15/A08；P29/P30；TRUST-T10/T12,features/EV-D01.md,createDataset;appendCase;getDataset;freezeDataset,L1_CANDIDATE
+EV-D02,标准答案、评分量表与标注裁决,O15/O08；P05/P29；TRUST-T01—T05,features/EV-D02.md,submitReview;adjudicateCase,L1_CANDIDATE
+EV-P01,Prompt与完整执行配置版本治理,O15/O12；P09/P10/P12/P29,features/EV-P01.md,createBundle;getBundle;requestBundleApproval,L1_CANDIDATE
+EV-R01,评测实验登记、执行、预算与恢复,O15/A08；P29；02C/02D,features/EV-R01.md,createEvalPlan;startEvalRun;getEvalRun;cancelEvalRun;recordEvalResult,L1_CANDIDATE
+EV-S01,七科教学准确性与分维验证,O08/O15/U33；TRUST-T01—T05/T09；P29,features/EV-S01.md,recordCaseScore,L1_CANDIDATE
+EV-S02,工具调用、Agent与安全红队评测,O13/O15/O22；P12/P32；HYBRID,features/EV-S02.md,recordCaseScore,L1_CANDIDATE
+EV-M01,统计指标、对照实验与评委校准,O15；P29/P30；TRUST-T10,features/EV-M01.md,buildMetricReport;getMetricReport,L1_CANDIDATE
+EV-G01,质量资格、独立审批与发布门绑定,O11/O15/O02；02B/02D；P29,features/EV-G01.md,requestQualification;getQualification;revokeQualification,L1_CANDIDATE
+EV-O01,运行质量监测、事故与纠错闭环,O08/O12/O21；U33；TRUST-T07/T08；02D,features/EV-O01.md,getMonitorWindow;linkQualityIncident,L1_CANDIDATE
+EV-O02,模型能力卡、公开说明与教育成效实验,O15/U20；P29/P34；ACTIVE,features/EV-O02.md,requestModelCard;getModelEvidenceCard,L1_CANDIDATE

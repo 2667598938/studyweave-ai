@@ -1,0 +1,2757 @@
+openapi: 3.1.0
+info:
+  title: Yanshi R3 02E incremental evaluation contracts (candidate)
+  version: 0.1.0
+paths:
+  /owner/eval/datasets:
+    post:
+      operationId: createDataset
+      summary: createDataset
+      x-permission: eval.dataset.write
+      security:
+      - bearerAuth: []
+      parameters:
+      - in: header
+        name: Idempotency-Key
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 128
+      responses:
+        '201':
+          description: Success (request is not approval)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Resource'
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict/stale
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Validation or prerequisite blocked
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limited
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DatasetCreate'
+  /owner/eval/datasets/{dataset_id}/cases:
+    post:
+      operationId: appendCase
+      summary: appendCase
+      x-permission: eval.dataset.write
+      security:
+      - bearerAuth: []
+      parameters:
+      - in: path
+        name: dataset_id
+        required: true
+        schema: &id001
+          type: string
+          pattern: ^[0-9A-HJKMNP-TV-Z]{26}$
+      - in: header
+        name: Idempotency-Key
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 128
+      - in: header
+        name: If-Match
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 128
+      responses:
+        '201':
+          description: Success (request is not approval)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Resource'
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict/stale
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Validation or prerequisite blocked
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limited
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CaseCreate'
+  /owner/eval/datasets/{dataset_id}:
+    get:
+      operationId: getDataset
+      summary: getDataset
+      x-permission: eval.report.read
+      security:
+      - bearerAuth: []
+      parameters:
+      - in: path
+        name: dataset_id
+        required: true
+        schema: *id001
+      responses:
+        '200':
+          description: Success (request is not approval)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DatasetView'
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict/stale
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Validation or prerequisite blocked
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limited
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /owner/eval/datasets/{dataset_id}/freeze-requests:
+    post:
+      operationId: freezeDataset
+      summary: freezeDataset
+      x-permission: eval.dataset.write
+      security:
+      - bearerAuth: []
+      parameters:
+      - in: path
+        name: dataset_id
+        required: true
+        schema: *id001
+      - in: header
+        name: Idempotency-Key
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 128
+      - in: header
+        name: If-Match
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 128
+      responses:
+        '202':
+          description: Success (request is not approval)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChangeRequest'
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict/stale
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Validation or prerequisite blocked
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limited
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FreezeRequest'
+  /owner/eval/cases/{case_id}/reviews:
+    post:
+      operationId: submitReview
+      summary: submitReview
+      x-permission: eval.gold.review
+      security:
+      - bearerAuth: []
+      parameters:
+      - in: path
+        name: case_id
+        required: true
+        schema: *id001
+      - in: header
+        name: Idempotency-Key
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 128
+      - in: header
+        name: If-Match
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 128
+      responses:
+        '201':
+          description: Success (request is not approval)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Resource'
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict/stale
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Validation or prerequisite blocked
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limited
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReviewInput'
+  /owner/eval/cases/{case_id}/adjudications:
+    post:
+      operationId: adjudicateCase
+      summary: adjudicateCase
+      x-permission: eval.gold.adjudicate
+      security:
+      - bearerAuth: []
+      parameters:
+      - in: path
+        name: case_id
+        required: true
+        schema: *id001
+      - in: header
+        name: Idempotency-Key
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 128
+      - in: header
+        name: If-Match
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 128
+      responses:
+        '201':
+          description: Success (request is not approval)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Resource'
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict/stale
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Validation or prerequisite blocked
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limited
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdjudicateInput'
+  /owner/eval/bundles:
+    post:
+      operationId: createBundle
+      summary: createBundle
+      x-permission: eval.bundle.write
+      security:
+      - bearerAuth: []
+      parameters:
+      - in: header
+        name: Idempotency-Key
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 128
+      responses:
+        '201':
+          description: Success (request is not approval)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BundleView'
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict/stale
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Validation or prerequisite blocked
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limited
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BundleInput'
+  /owner/eval/bundles/{bundle_id}:
+    get:
+      operationId: getBundle
+      summary: getBundle
+      x-permission: eval.report.read
+      security:
+      - bearerAuth: []
+      parameters:
+      - in: path
+        name: bundle_id
+        required: true
+        schema: *id001
+      responses:
+        '200':
+          description: Success (request is not approval)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BundleView'
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict/stale
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Validation or prerequisite blocked
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limited
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /owner/eval/bundles/{bundle_id}/approval-requests:
+    post:
+      operationId: requestBundleApproval
+      summary: requestBundleApproval
+      x-permission: eval.bundle.write
+      security:
+      - bearerAuth: []
+      parameters:
+      - in: path
+        name: bundle_id
+        required: true
+        schema: *id001
+      - in: header
+        name: Idempotency-Key
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 128
+      - in: header
+        name: If-Match
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 128
+      responses:
+        '202':
+          description: Success (request is not approval)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChangeRequest'
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict/stale
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Validation or prerequisite blocked
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limited
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BundleApproval'
+  /owner/eval/plans:
+    post:
+      operationId: createEvalPlan
+      summary: createEvalPlan
+      x-permission: eval.run.start
+      security:
+      - bearerAuth: []
+      parameters:
+      - in: header
+        name: Idempotency-Key
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 128
+      responses:
+        '201':
+          description: Success (request is not approval)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RunView'
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict/stale
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Validation or prerequisite blocked
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limited
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PlanInput'
+  /owner/eval/runs/{run_id}/start:
+    post:
+      operationId: startEvalRun
+      summary: startEvalRun
+      x-permission: eval.run.start
+      security:
+      - bearerAuth: []
+      parameters:
+      - in: path
+        name: run_id
+        required: true
+        schema: *id001
+      - in: header
+        name: Idempotency-Key
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 128
+      - in: header
+        name: If-Match
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 128
+      responses:
+        '202':
+          description: Success (request is not approval)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RunView'
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict/stale
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Validation or prerequisite blocked
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limited
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StartInput'
+  /owner/eval/runs/{run_id}:
+    get:
+      operationId: getEvalRun
+      summary: getEvalRun
+      x-permission: eval.report.read
+      security:
+      - bearerAuth: []
+      parameters:
+      - in: path
+        name: run_id
+        required: true
+        schema: *id001
+      responses:
+        '200':
+          description: Success (request is not approval)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RunView'
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict/stale
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Validation or prerequisite blocked
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limited
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /owner/eval/runs/{run_id}/cancel:
+    post:
+      operationId: cancelEvalRun
+      summary: cancelEvalRun
+      x-permission: eval.run.start
+      security:
+      - bearerAuth: []
+      parameters:
+      - in: path
+        name: run_id
+        required: true
+        schema: *id001
+      - in: header
+        name: Idempotency-Key
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 128
+      - in: header
+        name: If-Match
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 128
+      responses:
+        '202':
+          description: Success (request is not approval)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RunView'
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict/stale
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Validation or prerequisite blocked
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limited
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Reason'
+  /internal/eval/runs/{run_id}/results:
+    post:
+      operationId: recordEvalResult
+      summary: recordEvalResult
+      x-permission: service.eval.worker
+      security:
+      - serviceMTLS: []
+      parameters:
+      - in: path
+        name: run_id
+        required: true
+        schema: *id001
+      - in: header
+        name: Idempotency-Key
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 128
+      responses:
+        '201':
+          description: Success (request is not approval)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Resource'
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict/stale
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Validation or prerequisite blocked
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limited
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CaseResult'
+  /internal/eval/results/{result_id}/scores:
+    post:
+      operationId: recordCaseScore
+      summary: recordCaseScore
+      x-permission: service.eval.scorer
+      security:
+      - serviceMTLS: []
+      parameters:
+      - in: path
+        name: result_id
+        required: true
+        schema: *id001
+      - in: header
+        name: Idempotency-Key
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 128
+      responses:
+        '201':
+          description: Success (request is not approval)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Resource'
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict/stale
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Validation or prerequisite blocked
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limited
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CaseScore'
+  /owner/eval/runs/{run_id}/reports:
+    post:
+      operationId: buildMetricReport
+      summary: buildMetricReport
+      x-permission: eval.report.build
+      security:
+      - bearerAuth: []
+      parameters:
+      - in: path
+        name: run_id
+        required: true
+        schema: *id001
+      - in: header
+        name: Idempotency-Key
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 128
+      - in: header
+        name: If-Match
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 128
+      responses:
+        '201':
+          description: Success (request is not approval)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReportView'
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict/stale
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Validation or prerequisite blocked
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limited
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReportBuild'
+  /owner/eval/reports/{report_id}:
+    get:
+      operationId: getMetricReport
+      summary: getMetricReport
+      x-permission: eval.report.read
+      security:
+      - bearerAuth: []
+      parameters:
+      - in: path
+        name: report_id
+        required: true
+        schema: *id001
+      responses:
+        '200':
+          description: Success (request is not approval)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReportView'
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict/stale
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Validation or prerequisite blocked
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limited
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /owner/eval/qualifications:
+    post:
+      operationId: requestQualification
+      summary: requestQualification
+      x-permission: eval.qualification.request
+      security:
+      - bearerAuth: []
+      parameters:
+      - in: header
+        name: Idempotency-Key
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 128
+      responses:
+        '202':
+          description: Success (request is not approval)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChangeRequest'
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict/stale
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Validation or prerequisite blocked
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limited
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/QualificationRequest'
+  /owner/eval/qualifications/{qualification_id}:
+    get:
+      operationId: getQualification
+      summary: getQualification
+      x-permission: eval.report.read
+      security:
+      - bearerAuth: []
+      parameters:
+      - in: path
+        name: qualification_id
+        required: true
+        schema: *id001
+      responses:
+        '200':
+          description: Success (request is not approval)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QualificationView'
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict/stale
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Validation or prerequisite blocked
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limited
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /owner/eval/qualifications/{qualification_id}/revoke:
+    post:
+      operationId: revokeQualification
+      summary: revokeQualification
+      x-permission: eval.qualification.revoke
+      security:
+      - bearerAuth: []
+      parameters:
+      - in: path
+        name: qualification_id
+        required: true
+        schema: *id001
+      - in: header
+        name: Idempotency-Key
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 128
+      - in: header
+        name: If-Match
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 128
+      responses:
+        '200':
+          description: Success (request is not approval)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QualificationView'
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict/stale
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Validation or prerequisite blocked
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limited
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Reason'
+  /owner/eval/monitor-windows/{window_id}:
+    get:
+      operationId: getMonitorWindow
+      summary: getMonitorWindow
+      x-permission: eval.monitor.read
+      security:
+      - bearerAuth: []
+      parameters:
+      - in: path
+        name: window_id
+        required: true
+        schema: *id001
+      responses:
+        '200':
+          description: Success (request is not approval)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MonitorView'
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict/stale
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Validation or prerequisite blocked
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limited
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /owner/eval/incidents/{incident_id}/links:
+    post:
+      operationId: linkQualityIncident
+      summary: linkQualityIncident
+      x-permission: eval.qualification.revoke
+      security:
+      - bearerAuth: []
+      parameters:
+      - in: path
+        name: incident_id
+        required: true
+        schema: *id001
+      - in: header
+        name: Idempotency-Key
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 128
+      - in: header
+        name: If-Match
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 128
+      responses:
+        '201':
+          description: Success (request is not approval)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Resource'
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict/stale
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Validation or prerequisite blocked
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limited
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/IncidentLink'
+  /owner/eval/model-card-requests:
+    post:
+      operationId: requestModelCard
+      summary: requestModelCard
+      x-permission: eval.card.request
+      security:
+      - bearerAuth: []
+      parameters:
+      - in: header
+        name: Idempotency-Key
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 128
+      responses:
+        '202':
+          description: Success (request is not approval)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChangeRequest'
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict/stale
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Validation or prerequisite blocked
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limited
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CardRequest'
+  /models/{model_id}/evidence/{scope_key}:
+    get:
+      operationId: getModelEvidenceCard
+      summary: getModelEvidenceCard
+      x-permission: model.card.public.read
+      security:
+      - bearerAuth: []
+      parameters:
+      - in: path
+        name: model_id
+        required: true
+        schema: *id001
+      - in: path
+        name: scope_key
+        required: true
+        schema: &id003
+          type: string
+          minLength: 1
+          maxLength: 128
+      responses:
+        '200':
+          description: Success (request is not approval)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CardView'
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict/stale
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Validation or prerequisite blocked
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limited
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+    serviceMTLS:
+      type: mutualTLS
+  schemas:
+    Error:
+      type: object
+      additionalProperties: false
+      properties:
+        code:
+          type: string
+          minLength: 1
+          maxLength: 64
+        message:
+          type: string
+          minLength: 1
+          maxLength: 500
+        trace_id:
+          type: string
+          minLength: 1
+          maxLength: 128
+        field_path:
+          anyOf:
+          - type: string
+            minLength: 1
+            maxLength: 256
+          - type: 'null'
+      required:
+      - code
+      - message
+      - trace_id
+      - field_path
+    Resource:
+      type: object
+      additionalProperties: false
+      properties:
+        id: *id001
+        version: &id004
+          type: string
+          pattern: ^[1-9][0-9]{0,19}$
+        state:
+          type: string
+          minLength: 1
+          maxLength: 32
+      required:
+      - id
+      - version
+      - state
+    ChangeRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        change_id: *id001
+        target_id: *id001
+        state:
+          type: string
+          enum:
+          - REQUESTED
+          - PENDING_REVIEW
+        target_hash: &id002
+          type: string
+          pattern: ^[a-f0-9]{64}$
+      required:
+      - change_id
+      - target_id
+      - state
+      - target_hash
+    DatasetCreate:
+      type: object
+      additionalProperties: false
+      properties:
+        dataset_key:
+          type: string
+          minLength: 1
+          maxLength: 128
+        description:
+          type: string
+          minLength: 1
+          maxLength: 500
+        purpose:
+          type: string
+          enum:
+          - EDUCATION
+          - SAFETY
+          - ROUTING
+          - PERFORMANCE
+      required:
+      - dataset_key
+      - description
+      - purpose
+    CaseCreate:
+      type: object
+      additionalProperties: false
+      properties:
+        case_key:
+          type: string
+          minLength: 1
+          maxLength: 128
+        family_key: *id002
+        split:
+          type: string
+          enum:
+          - TRAIN
+          - DEV
+          - TEST
+        exam_type:
+          type: string
+          enum:
+          - CS408
+          - MATH1
+          - MATH2
+          - ENG1
+          - ENG2
+          - CONTROL
+          - POLITICS
+          - SYSTEM
+        scope_key: *id003
+        difficulty:
+          type: string
+          enum:
+          - BASIC
+          - MEDIUM
+          - HARD
+        source_ref:
+          type: string
+          minLength: 1
+          maxLength: 512
+        rights_ref:
+          type: string
+          minLength: 1
+          maxLength: 128
+        syllabus_ref:
+          type: string
+          minLength: 1
+          maxLength: 128
+        valid_as_of:
+          type: string
+          format: date
+        input_ref:
+          type: string
+          minLength: 1
+          maxLength: 512
+        input_hash: *id002
+        gold_ref:
+          type: string
+          minLength: 1
+          maxLength: 512
+        rubric_hash: *id002
+        required_checks:
+          type: array
+          items:
+            type: string
+            minLength: 1
+            maxLength: 32
+          minItems: 1
+          maxItems: 20
+      required:
+      - case_key
+      - family_key
+      - split
+      - exam_type
+      - scope_key
+      - difficulty
+      - source_ref
+      - rights_ref
+      - syllabus_ref
+      - valid_as_of
+      - input_ref
+      - input_hash
+      - gold_ref
+      - rubric_hash
+      - required_checks
+    DatasetView:
+      type: object
+      additionalProperties: false
+      properties:
+        id: *id001
+        version: *id004
+        state:
+          type: string
+          enum:
+          - DRAFT
+          - REVIEWING
+          - FROZEN
+          - WITHDRAWN
+        manifest_hash:
+          anyOf:
+          - *id002
+          - type: 'null'
+        counts:
+          type: object
+          additionalProperties: false
+          properties:
+            train:
+              type: integer
+              minimum: 0
+              maximum: 1000000
+            dev:
+              type: integer
+              minimum: 0
+              maximum: 1000000
+            test:
+              type: integer
+              minimum: 0
+              maximum: 1000000
+            unreviewed:
+              type: integer
+              minimum: 0
+              maximum: 1000000
+            rights_blocked:
+              type: integer
+              minimum: 0
+              maximum: 1000000
+          required:
+          - train
+          - dev
+          - test
+          - unreviewed
+          - rights_blocked
+      required:
+      - id
+      - version
+      - state
+      - manifest_hash
+      - counts
+    FreezeRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        manifest_hash: *id002
+        reason:
+          type: string
+          minLength: 1
+          maxLength: 500
+      required:
+      - manifest_hash
+      - reason
+    ReviewInput:
+      type: object
+      additionalProperties: false
+      properties:
+        decision:
+          type: string
+          enum:
+          - APPROVE
+          - REJECT
+          - UNKNOWN
+        round_no:
+          type: integer
+          minimum: 1
+          maximum: 100
+        label_hash: *id002
+        evidence_ref:
+          type: string
+          minLength: 1
+          maxLength: 512
+        reason:
+          type: string
+          minLength: 1
+          maxLength: 500
+      required:
+      - decision
+      - round_no
+      - label_hash
+      - evidence_ref
+      - reason
+    AdjudicateInput:
+      type: object
+      additionalProperties: false
+      properties:
+        review_ids:
+          type: array
+          items: *id001
+          minItems: 2
+          maxItems: 2
+        label_hash: *id002
+        evidence_ref:
+          type: string
+          minLength: 1
+          maxLength: 512
+        decision:
+          type: string
+          enum:
+          - APPROVE
+          - REJECT
+        reason:
+          type: string
+          minLength: 1
+          maxLength: 500
+      required:
+      - review_ids
+      - label_hash
+      - evidence_ref
+      - decision
+      - reason
+    BundleInput:
+      type: object
+      additionalProperties: false
+      properties:
+        model_id: *id001
+        upstream_revision:
+          type: string
+          minLength: 1
+          maxLength: 160
+        provider_version: *id004
+        adapter_hash: *id002
+        prompt_hash: *id002
+        tool_hash: *id002
+        retrieval_hash: *id002
+        corpus_hash: *id002
+        validator_hash: *id002
+        rubric_hash: *id002
+        tokenizer_hash: *id002
+        sampling_hash: *id002
+        route_policy_hash: *id002
+        limit_policy_hash: *id002
+        teaching_policy_hash: *id002
+        commit:
+          type: string
+          minLength: 1
+          maxLength: 64
+        image_digest: *id002
+        environment:
+          type: string
+          enum:
+          - TEST
+          - STAGING
+          - PRODUCTION
+        manifest_ref:
+          type: string
+          minLength: 1
+          maxLength: 512
+      required:
+      - model_id
+      - upstream_revision
+      - provider_version
+      - adapter_hash
+      - prompt_hash
+      - tool_hash
+      - retrieval_hash
+      - corpus_hash
+      - validator_hash
+      - rubric_hash
+      - tokenizer_hash
+      - sampling_hash
+      - route_policy_hash
+      - limit_policy_hash
+      - teaching_policy_hash
+      - commit
+      - image_digest
+      - environment
+      - manifest_ref
+    BundleView:
+      type: object
+      additionalProperties: false
+      properties:
+        id: *id001
+        version: *id004
+        state:
+          type: string
+          enum:
+          - DRAFT
+          - APPROVED
+          - RETIRED
+        manifest_hash: *id002
+        model_id: *id001
+      required:
+      - id
+      - version
+      - state
+      - manifest_hash
+      - model_id
+    BundleApproval:
+      type: object
+      additionalProperties: false
+      properties:
+        manifest_hash: *id002
+        reason:
+          type: string
+          minLength: 1
+          maxLength: 500
+      required:
+      - manifest_hash
+      - reason
+    PlanInput:
+      type: object
+      additionalProperties: false
+      properties:
+        dataset_id: *id001
+        manifest_hash: *id002
+        experiment_key:
+          type: string
+          minLength: 1
+          maxLength: 128
+        bundle_id: *id001
+        scope_keys:
+          type: array
+          items: *id003
+          minItems: 1
+          maxItems: 100
+        arm:
+          type: string
+          enum:
+          - B0
+          - B1
+          - B2
+          - B3
+          - B4
+          - M
+        repetitions:
+          type: integer
+          minimum: 1
+          maximum: 10
+        seed:
+          type: integer
+          minimum: 0
+          maximum: 2147483647
+        policy_id: *id001
+        execution_mode:
+          type: string
+          enum:
+          - LOCAL_FIXTURE
+          - EXTERNAL
+        max_cost_minor:
+          type: string
+          pattern: ^[0-9]{1,16}(\.[0-9]{1,8})?$
+        currency:
+          type: string
+          pattern: ^[A-Z]{3}$
+      required:
+      - dataset_id
+      - manifest_hash
+      - experiment_key
+      - bundle_id
+      - scope_keys
+      - arm
+      - repetitions
+      - seed
+      - policy_id
+      - execution_mode
+      - max_cost_minor
+      - currency
+    StartInput:
+      type: object
+      additionalProperties: false
+      properties:
+        plan_hash: *id002
+      required:
+      - plan_hash
+    RunView:
+      type: object
+      additionalProperties: false
+      properties:
+        id: *id001
+        state:
+          type: string
+          enum:
+          - PLAN
+          - QUEUED
+          - RUNNING
+          - COMPLETED
+          - PARTIAL
+          - CANCELLED
+          - FAILED
+        manifest_hash: *id002
+        planned:
+          type: integer
+          minimum: 0
+          maximum: 1000000
+        completed:
+          type: integer
+          minimum: 0
+          maximum: 1000000
+        unknown:
+          type: integer
+          minimum: 0
+          maximum: 1000000
+        failed:
+          type: integer
+          minimum: 0
+          maximum: 1000000
+        cancelled:
+          type: integer
+          minimum: 0
+          maximum: 1000000
+      required:
+      - id
+      - state
+      - manifest_hash
+      - planned
+      - completed
+      - unknown
+      - failed
+      - cancelled
+    Reason:
+      type: object
+      additionalProperties: false
+      properties:
+        reason:
+          type: string
+          minLength: 1
+          maxLength: 500
+      required:
+      - reason
+    CaseResult:
+      type: object
+      additionalProperties: false
+      properties:
+        plan_id: *id001
+        sample_key:
+          type: string
+          minLength: 1
+          maxLength: 128
+        candidate_state:
+          type: string
+          enum:
+          - CORRECT
+          - INCORRECT
+          - UNKNOWN
+        published:
+          type: boolean
+        result_hash: *id002
+        output_ref:
+          type: string
+          minLength: 1
+          maxLength: 512
+        outcome:
+          type: string
+          enum:
+          - COMPLETED
+          - TIMEOUT
+          - ERROR
+          - CANCELLED
+          - UNKNOWN
+        critical_failure:
+          type: boolean
+        fence: *id004
+      required:
+      - plan_id
+      - sample_key
+      - candidate_state
+      - published
+      - result_hash
+      - output_ref
+      - outcome
+      - critical_failure
+      - fence
+    CaseScore:
+      type: object
+      additionalProperties: false
+      properties:
+        dimension:
+          type: string
+          enum:
+          - ANSWER
+          - STEP
+          - CONDITION
+          - CITATION
+          - PEDAGOGY
+          - TOOL
+          - SECURITY
+        status:
+          type: string
+          enum:
+          - PASS
+          - FAIL
+          - UNKNOWN
+          - NOT_APPLICABLE
+        validator_version:
+          type: string
+          minLength: 1
+          maxLength: 128
+        input_hash: *id002
+        evidence_ref:
+          type: string
+          minLength: 1
+          maxLength: 512
+        plan_id: *id001
+      required:
+      - dimension
+      - status
+      - validator_version
+      - input_hash
+      - evidence_ref
+      - plan_id
+    ReportBuild:
+      type: object
+      additionalProperties: false
+      properties:
+        run_manifest_hash: *id002
+        calculator_commit:
+          type: string
+          minLength: 1
+          maxLength: 64
+        policy_hash: *id002
+        scope_key: *id003
+      required:
+      - run_manifest_hash
+      - calculator_commit
+      - policy_hash
+      - scope_key
+    Metric:
+      type: object
+      additionalProperties: false
+      properties:
+        key:
+          type: string
+          minLength: 1
+          maxLength: 64
+        numerator:
+          type: integer
+          minimum: 0
+          maximum: 1000000
+        denominator:
+          type: integer
+          minimum: 0
+          maximum: 1000000
+        value:
+          anyOf:
+          - &id005
+            type: number
+            minimum: 0
+            maximum: 1
+          - type: 'null'
+        ci_low:
+          anyOf:
+          - *id005
+          - type: 'null'
+        ci_high:
+          anyOf:
+          - *id005
+          - type: 'null'
+        status:
+          type: string
+          enum:
+          - MEASURED
+          - UNKNOWN
+          - INSUFFICIENT
+      required:
+      - key
+      - numerator
+      - denominator
+      - value
+      - ci_low
+      - ci_high
+      - status
+    ReportView:
+      type: object
+      additionalProperties: false
+      properties:
+        id: *id001
+        run_id: *id001
+        report_hash: *id002
+        dataset_hash: *id002
+        bundle_hash: *id002
+        scope_key: *id003
+        independent_n:
+          type: integer
+          minimum: 0
+          maximum: 1000000
+        critical_failures:
+          type: integer
+          minimum: 0
+          maximum: 1000000
+        execution_mode:
+          type: string
+          enum:
+          - LOCAL_FIXTURE
+          - EXTERNAL
+        metrics:
+          type: array
+          items:
+            $ref: '#/components/schemas/Metric'
+          minItems: 0
+          maxItems: 100
+        artifact_ref:
+          type: string
+          minLength: 1
+          maxLength: 512
+      required:
+      - id
+      - run_id
+      - report_hash
+      - dataset_hash
+      - bundle_hash
+      - scope_key
+      - independent_n
+      - critical_failures
+      - execution_mode
+      - metrics
+      - artifact_ref
+    QualificationRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        model_id: *id001
+        bundle_id: *id001
+        policy_id: *id001
+        report_id: *id001
+        report_hash: *id002
+        scope_key: *id003
+        phase:
+          type: string
+          enum:
+          - CANARY
+          - ACTIVE
+        canary_report_hash:
+          anyOf:
+          - *id002
+          - type: 'null'
+        requested_valid_until: &id006
+          type: string
+          format: date-time
+      required:
+      - model_id
+      - bundle_id
+      - policy_id
+      - report_id
+      - report_hash
+      - scope_key
+      - phase
+      - canary_report_hash
+      - requested_valid_until
+    QualificationView:
+      type: object
+      additionalProperties: false
+      properties:
+        id: *id001
+        model_id: *id001
+        bundle_hash: *id002
+        report_hash: *id002
+        scope_key: *id003
+        phase:
+          type: string
+          enum:
+          - CANARY
+          - ACTIVE
+        state:
+          type: string
+          enum:
+          - REQUESTED
+          - APPROVED
+          - REJECTED
+          - REVOKED
+          - EXPIRED
+        valid_until: *id006
+      required:
+      - id
+      - model_id
+      - bundle_hash
+      - report_hash
+      - scope_key
+      - phase
+      - state
+      - valid_until
+    MonitorView:
+      type: object
+      additionalProperties: false
+      properties:
+        model_id: *id001
+        scope_key: *id003
+        window_start: *id006
+        window_end: *id006
+        sample_count:
+          type: integer
+          minimum: 0
+          maximum: 2147483647
+        data_complete:
+          type: boolean
+        metrics:
+          type: array
+          items:
+            $ref: '#/components/schemas/Metric'
+          minItems: 0
+          maxItems: 100
+        p95_latency_ms:
+          anyOf:
+          - type: integer
+            minimum: 0
+            maximum: 2147483647
+          - type: 'null'
+      required:
+      - model_id
+      - scope_key
+      - window_start
+      - window_end
+      - sample_count
+      - data_complete
+      - metrics
+      - p95_latency_ms
+    IncidentLink:
+      type: object
+      additionalProperties: false
+      properties:
+        qualification_id: *id001
+        report_id:
+          anyOf:
+          - *id001
+          - type: 'null'
+        reason:
+          type: string
+          minLength: 1
+          maxLength: 500
+      required:
+      - qualification_id
+      - report_id
+      - reason
+    CardRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        qualification_id: *id001
+        report_hash: *id002
+        public_limitations:
+          type: string
+          minLength: 1
+          maxLength: 1000
+      required:
+      - qualification_id
+      - report_hash
+      - public_limitations
+    CardView:
+      type: object
+      additionalProperties: false
+      properties:
+        model_id: *id001
+        scope_key: *id003
+        state:
+          type: string
+          enum:
+          - QUALIFIED
+          - UNASSESSED
+          - WITHDRAWN
+        evaluated_at:
+          anyOf:
+          - *id006
+          - type: 'null'
+        independent_n:
+          anyOf:
+          - type: integer
+            minimum: 0
+            maximum: 1000000
+          - type: 'null'
+        metrics:
+          type: array
+          items:
+            $ref: '#/components/schemas/Metric'
+          minItems: 0
+          maxItems: 20
+        limitations:
+          type: string
+          minLength: 1
+          maxLength: 1000
+      required:
+      - model_id
+      - scope_key
+      - state
+      - evaluated_at
+      - independent_n
+      - metrics
+      - limitations

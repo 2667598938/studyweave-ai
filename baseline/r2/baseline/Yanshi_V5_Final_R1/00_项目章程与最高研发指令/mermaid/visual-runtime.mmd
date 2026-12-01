@@ -1,0 +1,7 @@
+flowchart LR
+ I[Input and seed] --> E[Pure calculation worker]
+ E --> T[Event trace and snapshots]
+ T --> A[Animation timeline]
+ A --> R[SVG Canvas WebGL]
+ R --> F[Accessible feedback]
+ F --> L[Learning events]

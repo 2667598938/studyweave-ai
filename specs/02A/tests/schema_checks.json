@@ -1,0 +1,147 @@
+[
+  [
+    "CreateProvider",
+    "valid",
+    "PASS"
+  ],
+  [
+    "CreateProvider",
+    "extra secret field rejected",
+    "PASS"
+  ],
+  [
+    "CreateProvider",
+    "required field missing rejected",
+    "PASS"
+  ],
+  [
+    "AuthorizationRequest",
+    "valid",
+    "PASS"
+  ],
+  [
+    "AuthorizationRequest",
+    "extra secret field rejected",
+    "PASS"
+  ],
+  [
+    "AuthorizationRequest",
+    "required field missing rejected",
+    "PASS"
+  ],
+  [
+    "CredentialRequest",
+    "valid",
+    "PASS"
+  ],
+  [
+    "CredentialRequest",
+    "extra secret field rejected",
+    "PASS"
+  ],
+  [
+    "CredentialRequest",
+    "required field missing rejected",
+    "PASS"
+  ],
+  [
+    "CredentialProbeRequest",
+    "valid",
+    "PASS"
+  ],
+  [
+    "CredentialProbeRequest",
+    "extra secret field rejected",
+    "PASS"
+  ],
+  [
+    "CredentialProbeRequest",
+    "required field missing rejected",
+    "PASS"
+  ],
+  [
+    "RotationRequest",
+    "valid",
+    "PASS"
+  ],
+  [
+    "RotationRequest",
+    "extra secret field rejected",
+    "PASS"
+  ],
+  [
+    "RotationRequest",
+    "required field missing rejected",
+    "PASS"
+  ],
+  [
+    "RevokeRequest",
+    "valid",
+    "PASS"
+  ],
+  [
+    "RevokeRequest",
+    "extra secret field rejected",
+    "PASS"
+  ],
+  [
+    "RevokeRequest",
+    "required field missing rejected",
+    "PASS"
+  ],
+  [
+    "CreateModel",
+    "valid",
+    "PASS"
+  ],
+  [
+    "CreateModel",
+    "extra secret field rejected",
+    "PASS"
+  ],
+  [
+    "CreateModel",
+    "required field missing rejected",
+    "PASS"
+  ],
+  [
+    "ModelProbeRequest",
+    "valid",
+    "PASS"
+  ],
+  [
+    "ModelProbeRequest",
+    "extra secret field rejected",
+    "PASS"
+  ],
+  [
+    "ModelProbeRequest",
+    "required field missing rejected",
+    "PASS"
+  ],
+  [
+    "CreateProvider",
+    "invalid provider_key rejected",
+    "PASS"
+  ],
+  [
+    "AuthorizationRequest",
+    "invalid authorization_scope rejected",
+    "PASS"
+  ],
+  [
+    "ModelProbeRequest",
+    "invalid capabilities rejected",
+    "PASS"
+  ],
+  [
+    "CredentialProbeRequest",
+    "invalid max_cost_minor rejected",
+    "PASS"
+  ],
+  [
+    "CreateModel",
+    "invalid declared_context_window rejected",
+    "PASS"
+  ]
+]

@@ -1,0 +1,2666 @@
+openapi: 3.1.0
+info:
+  title: Yanshi R3 02C billing increment
+  version: 0.2.0-draft
+servers:
+- url: /api/v1
+paths:
+  /owner/o12/cost-versions:
+    post:
+      operationId: c02_createCostVersion
+      x-feature-id: PRC-01
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 16
+          maxLength: 128
+      responses:
+        '200':
+          description: Success; not proof of upstream execution
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CostView'
+        '400':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CostDraft'
+  /owner/o12/cost-versions/{id}:
+    get:
+      operationId: c02_getCostVersion
+      x-feature-id: PRC-01
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema: &id001
+          type: string
+          pattern: ^[0-9A-HJKMNP-TV-Z]{26}$
+      responses:
+        '200':
+          description: Success; not proof of upstream execution
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CostView'
+        '400':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /owner/o12/tariff-versions:
+    post:
+      operationId: c02_createTariff
+      x-feature-id: PRC-02
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 16
+          maxLength: 128
+      responses:
+        '200':
+          description: Success; not proof of upstream execution
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TariffView'
+        '400':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TariffDraft'
+  /billing/models/{model_id}/tariff:
+    get:
+      operationId: c02_publicTariff
+      x-feature-id: PRC-02
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: model_id
+        in: path
+        required: true
+        schema: *id001
+      responses:
+        '200':
+          description: Success; not proof of upstream execution
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TariffView'
+        '400':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /owner/o12/tariff-versions/{id}/activation-requests:
+    post:
+      operationId: c02_requestActivation
+      x-feature-id: PRC-03
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema: *id001
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 16
+          maxLength: 128
+      responses:
+        '200':
+          description: Success; not proof of upstream execution
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChangeRef'
+        '400':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ActivationRequest'
+  /owner/o12/tariff-versions/{id}:
+    get:
+      operationId: c02_getTariff
+      x-feature-id: PRC-03
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema: *id001
+      responses:
+        '200':
+          description: Success; not proof of upstream execution
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TariffView'
+        '400':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /billing/quotes:
+    post:
+      operationId: c02_createQuote
+      x-feature-id: BUD-01
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 16
+          maxLength: 128
+      responses:
+        '200':
+          description: Success; not proof of upstream execution
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/QuoteView'
+        '400':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/QuoteRequest'
+  /billing/quotes/{id}/confirm:
+    post:
+      operationId: c02_confirmQuote
+      x-feature-id: BUD-01
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema: *id001
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 16
+          maxLength: 128
+      responses:
+        '200':
+          description: Success; not proof of upstream execution
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BudgetView'
+        '400':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ConsentRequest'
+  /billing/tasks/{budget_id}:
+    get:
+      operationId: c02_getBudget
+      x-feature-id: BUD-01
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: budget_id
+        in: path
+        required: true
+        schema: *id001
+      responses:
+        '200':
+          description: Success; not proof of upstream execution
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BudgetView'
+        '400':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /billing/tasks/{budget_id}/cancel:
+    post:
+      operationId: c02_cancelBudget
+      x-feature-id: BUD-01
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: budget_id
+        in: path
+        required: true
+        schema: *id001
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 16
+          maxLength: 128
+      responses:
+        '200':
+          description: Success; not proof of upstream execution
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BudgetView'
+        '400':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CancelBudget'
+  /internal/billing/reserve:
+    post:
+      operationId: c02_reserve
+      x-feature-id: BUD-02
+      security:
+      - serviceMTLS: []
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 16
+          maxLength: 128
+      responses:
+        '200':
+          description: Success; not proof of upstream execution
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReserveView'
+        '400':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReserveRequest'
+  /internal/billing/usage-evidence:
+    post:
+      operationId: c02_recordUsage
+      x-feature-id: USG-01
+      security:
+      - serviceMTLS: []
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 16
+          maxLength: 128
+      responses:
+        '200':
+          description: Success; not proof of upstream execution
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EvidenceView'
+        '400':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EvidenceRequest'
+  /owner/o12/usage-evidence/{id}:
+    get:
+      operationId: c02_getEvidence
+      x-feature-id: USG-01
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema: *id001
+      responses:
+        '200':
+          description: Success; not proof of upstream execution
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EvidenceView'
+        '400':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /internal/billing/settle:
+    post:
+      operationId: c02_settle
+      x-feature-id: STL-01
+      security:
+      - serviceMTLS: []
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 16
+          maxLength: 128
+      responses:
+        '200':
+          description: Success; not proof of upstream execution
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BillView'
+        '400':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SettleRequest'
+  /internal/billing/release:
+    post:
+      operationId: c02_release
+      x-feature-id: STL-01
+      security:
+      - serviceMTLS: []
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 16
+          maxLength: 128
+      responses:
+        '200':
+          description: Success; not proof of upstream execution
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BillView'
+        '400':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReleaseRequest'
+  /billing/requests/{request_id}:
+    get:
+      operationId: c02_getBill
+      x-feature-id: STL-01
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: request_id
+        in: path
+        required: true
+        schema: *id001
+      responses:
+        '200':
+          description: Success; not proof of upstream execution
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BillView'
+        '400':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /owner/o18/billing-cases:
+    get:
+      operationId: c02_listBillingCases
+      x-feature-id: REC-01
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: cursor
+        in: query
+        schema:
+          type: string
+          maxLength: 500
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 30
+      - name: state
+        in: query
+        schema:
+          type: string
+          enum:
+          - OPEN
+          - REVIEWING
+          - RESOLVED
+      - name: anomaly_kind
+        in: query
+        schema: &id004
+          type: string
+          minLength: 1
+          maxLength: 200
+      responses:
+        '200':
+          description: Success; not proof of upstream execution
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReconPage'
+        '400':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /owner/o18/billing-cases/{id}/resolution-requests:
+    post:
+      operationId: c02_requestResolution
+      x-feature-id: REC-01
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema: *id001
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 16
+          maxLength: 128
+      responses:
+        '200':
+          description: Success; not proof of upstream execution
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChangeRef'
+        '400':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReconRequest'
+  /owner/o12/cost-budgets:
+    post:
+      operationId: c02_requestCostBudget
+      x-feature-id: FIN-01
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 16
+          maxLength: 128
+      responses:
+        '200':
+          description: Success; not proof of upstream execution
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChangeRef'
+        '400':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CostBudgetDraft'
+    get:
+      operationId: c02_listCostBudgets
+      x-feature-id: FIN-01
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: cursor
+        in: query
+        schema:
+          type: string
+          maxLength: 500
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 30
+      - name: provider_id
+        in: query
+        schema: *id001
+      - name: currency
+        in: query
+        schema: &id003
+          type: string
+          pattern: ^[A-Z]{3}$
+      - name: window_start
+        in: query
+        schema: &id002
+          type: string
+          format: date-time
+      - name: window_end
+        in: query
+        schema: *id002
+      responses:
+        '200':
+          description: Success; not proof of upstream execution
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CostBudgetPage'
+        '400':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /owner/o12/cost-summary:
+    get:
+      operationId: c02_getCostSummary
+      x-feature-id: FIN-01
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: provider_id
+        in: query
+        schema: *id001
+      - name: currency
+        in: query
+        schema: *id003
+      - name: window_start
+        in: query
+        schema: *id002
+      - name: window_end
+        in: query
+        schema: *id002
+      responses:
+        '200':
+          description: Success; not proof of upstream execution
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CostSummary'
+        '400':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /owner/o16/economics/simulations:
+    post:
+      operationId: c02_simulateEconomics
+      x-feature-id: FIN-02
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 16
+          maxLength: 128
+      responses:
+        '200':
+          description: Success; not proof of upstream execution
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EconomicsView'
+        '400':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EconomicsRequest'
+  /owner/o16/economics/simulations/{id}:
+    get:
+      operationId: c02_getEconomics
+      x-feature-id: FIN-02
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema: *id001
+      responses:
+        '200':
+          description: Success; not proof of upstream execution
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EconomicsView'
+        '400':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /owner/o12/cost-versions/{id}/approval-requests:
+    post:
+      operationId: c02_requestCostApproval
+      x-feature-id: PRC-01
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^[0-9A-HJKMNP-TV-Z]{26}$
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 16
+          maxLength: 128
+      responses:
+        '200':
+          description: Success; not proof of upstream execution
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChangeRef'
+        '400':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CostReviewRequest'
+  /owner/o12/cost-budgets/{id}/amendment-requests:
+    post:
+      operationId: c02_requestBudgetAmendment
+      x-feature-id: FIN-01
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^[0-9A-HJKMNP-TV-Z]{26}$
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 16
+          maxLength: 128
+      responses:
+        '200':
+          description: Success; not proof of upstream execution
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChangeRef'
+        '400':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: 'Error: see API_NOTES.md'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CostBudgetAmendRequest'
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+    serviceMTLS:
+      type: mutualTLS
+  schemas:
+    Error:
+      type: object
+      additionalProperties: false
+      properties:
+        code: *id004
+        message: &id009
+          type: string
+          minLength: 1
+          maxLength: 1000
+        request_id: *id001
+      required:
+      - code
+      - message
+      - request_id
+    CostLine:
+      type: object
+      additionalProperties: false
+      properties:
+        dimension: &id005
+          type: string
+          enum:
+          - INPUT_UNCACHED
+          - INPUT_CACHE_READ
+          - INPUT_CACHE_WRITE
+          - OUTPUT_VISIBLE
+          - OUTPUT_REASONING
+          - IMAGE
+          - AUDIO_SECOND
+          - SEARCH
+          - REQUEST
+        unit:
+          type: string
+          enum:
+          - TOKEN
+          - IMAGE
+          - SECOND
+          - REQUEST
+        block_units: &id006
+          type: string
+          pattern: ^(0|[1-9][0-9]{0,12})$
+        rate_minor_per_block: &id011
+          type: string
+          pattern: ^(0|[1-9][0-9]{0,15})(\.[0-9]{1,8})?$
+      required:
+      - dimension
+      - unit
+      - block_units
+      - rate_minor_per_block
+    TariffLine:
+      type: object
+      additionalProperties: false
+      properties:
+        dimension: *id005
+        micro_yc_per_unit: *id006
+      required:
+      - dimension
+      - micro_yc_per_unit
+    UsageLine:
+      type: object
+      additionalProperties: false
+      properties:
+        dimension: *id005
+        quantity: *id006
+      required:
+      - dimension
+      - quantity
+    CostDraft:
+      type: object
+      additionalProperties: false
+      properties:
+        model_id: *id001
+        expected_model_version: &id007
+          type: integer
+          minimum: 1
+          maximum: 2147483647
+        currency: *id003
+        normalizer_version: *id004
+        adapter_version: *id004
+        valid_from: *id002
+        valid_until: *id002
+        evidence_ref: *id004
+        evidence_hash: &id008
+          type: string
+          pattern: ^[0-9a-f]{64}$
+        lines:
+          type: array
+          items:
+            $ref: '#/components/schemas/CostLine'
+          maxItems: 9
+      required:
+      - model_id
+      - expected_model_version
+      - currency
+      - normalizer_version
+      - adapter_version
+      - valid_from
+      - valid_until
+      - evidence_ref
+      - evidence_hash
+      - lines
+    CostView:
+      type: object
+      additionalProperties: false
+      properties:
+        id: *id001
+        model_id: *id001
+        revision: *id007
+        currency: *id003
+        normalizer_version: *id004
+        adapter_version: *id004
+        valid_from: *id002
+        valid_until: *id002
+        state:
+          type: string
+          enum:
+          - DRAFT
+          - APPROVED
+          - RETIRED
+        evidence_hash: *id008
+        lines:
+          type: array
+          items:
+            $ref: '#/components/schemas/CostLine'
+          maxItems: 9
+      required:
+      - id
+      - model_id
+      - revision
+      - currency
+      - normalizer_version
+      - adapter_version
+      - valid_from
+      - valid_until
+      - state
+      - evidence_hash
+      - lines
+    TariffDraft:
+      type: object
+      additionalProperties: false
+      properties:
+        model_id: *id001
+        expected_model_version: *id007
+        cost_version_id: *id001
+        lines:
+          type: array
+          items:
+            $ref: '#/components/schemas/TariffLine'
+          maxItems: 9
+      required:
+      - model_id
+      - expected_model_version
+      - cost_version_id
+      - lines
+    TariffView:
+      type: object
+      additionalProperties: false
+      properties:
+        id: *id001
+        model_id: *id001
+        revision: *id007
+        state:
+          type: string
+          enum:
+          - DRAFT
+          - APPROVED
+          - ACTIVE
+          - RETIRED
+        effective_at: *id002
+        lines:
+          type: array
+          items:
+            $ref: '#/components/schemas/TariffLine'
+          maxItems: 9
+      required:
+      - id
+      - model_id
+      - revision
+      - state
+      - effective_at
+      - lines
+    ActivationRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        expected_version: *id007
+        expected_release_version: *id007
+        effective_at: *id002
+        economics_run_id: *id001
+        reason: *id009
+      required:
+      - expected_version
+      - expected_release_version
+      - effective_at
+      - economics_run_id
+      - reason
+    ChangeRef:
+      type: object
+      additionalProperties: false
+      properties:
+        change_id: *id001
+        state:
+          type: string
+          enum:
+          - PENDING
+          - APPROVED
+          - STALE
+          - REJECTED
+          - EXECUTED
+        payload_hash: *id008
+      required:
+      - change_id
+      - state
+      - payload_hash
+    QuoteRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        prepared_payload_id: *id001
+        task_key: *id001
+        mode:
+          type: string
+          enum:
+          - AUTO
+          - SELECTED
+        model_id: *id001
+        purpose: *id004
+      required:
+      - prepared_payload_id
+      - task_key
+      - mode
+      - model_id
+      - purpose
+    QuoteView:
+      type: object
+      additionalProperties: false
+      properties:
+        id: *id001
+        task_key: *id001
+        model_id: *id001
+        price_version_id: *id001
+        payload_hash: *id008
+        max_items:
+          type: array
+          items:
+            $ref: '#/components/schemas/UsageLine'
+          maxItems: 9
+        max_yc: &id010
+          type: string
+          pattern: ^(0|[1-9][0-9]{0,14})$
+        expires_at: *id002
+        purpose: *id004
+        quote_hash: *id008
+      required:
+      - id
+      - task_key
+      - model_id
+      - price_version_id
+      - payload_hash
+      - max_items
+      - max_yc
+      - expires_at
+      - purpose
+      - quote_hash
+    ConsentRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        scope:
+          type: string
+          enum:
+          - ONCE
+          - TASK
+        max_yc: *id010
+        step_limit:
+          type: integer
+          minimum: 1
+          maximum: 1000
+        expires_at: *id002
+        quote_hash: *id008
+      required:
+      - scope
+      - max_yc
+      - step_limit
+      - expires_at
+      - quote_hash
+    BudgetView:
+      type: object
+      additionalProperties: false
+      properties:
+        id: *id001
+        consent_id: *id001
+        max_yc: *id010
+        allocated_yc: *id010
+        settled_yc: *id010
+        remaining_yc: *id010
+        step_limit: *id007
+        steps_reserved:
+          type: integer
+          minimum: 0
+        state:
+          type: string
+          enum:
+          - OPEN
+          - CLOSED_FOR_NEW
+        expires_at: *id002
+      required:
+      - id
+      - consent_id
+      - max_yc
+      - allocated_yc
+      - settled_yc
+      - remaining_yc
+      - step_limit
+      - steps_reserved
+      - state
+      - expires_at
+    ReserveRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        quote_id: *id001
+        consent_id: *id001
+        request_id: *id001
+        payload_hash: *id008
+      required:
+      - quote_id
+      - consent_id
+      - request_id
+      - payload_hash
+    ReserveView:
+      type: object
+      additionalProperties: false
+      properties:
+        reservation_id: *id001
+        request_id: *id001
+        price_version_id: *id001
+        max_yc: *id010
+        state:
+          type: string
+          enum:
+          - HELD
+          - UNKNOWN
+          - SETTLED
+          - RELEASED
+        cost_hold_id: *id001
+      required:
+      - reservation_id
+      - request_id
+      - price_version_id
+      - max_yc
+      - state
+      - cost_hold_id
+    EvidenceRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        request_id: *id001
+        permit_id: *id001
+        claim_id: *id001
+        price_version_id: *id001
+        adapter_version: *id004
+        normalizer_version: *id004
+        evidence_hash: *id008
+        evidence_ref: *id004
+        provider_request_id:
+          type:
+          - string
+          - 'null'
+          maxLength: 160
+        final_usage:
+          type: boolean
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/UsageLine'
+          maxItems: 9
+      required:
+      - request_id
+      - permit_id
+      - claim_id
+      - price_version_id
+      - adapter_version
+      - normalizer_version
+      - evidence_hash
+      - evidence_ref
+      - provider_request_id
+      - final_usage
+      - items
+    EvidenceView:
+      type: object
+      additionalProperties: false
+      properties:
+        id: *id001
+        request_id: *id001
+        state:
+          type: string
+          enum:
+          - VERIFIED
+          - UNKNOWN
+          - CONFLICT
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/UsageLine'
+          maxItems: 9
+        evidence_hash: *id008
+      required:
+      - id
+      - request_id
+      - state
+      - items
+      - evidence_hash
+    SettleRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        reservation_id: *id001
+        evidence_id: *id001
+        terminal_hash: *id008
+      required:
+      - reservation_id
+      - evidence_id
+      - terminal_hash
+    ReleaseRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        reservation_id: *id001
+        no_send_proof_ref: *id004
+        terminal_hash: *id008
+      required:
+      - reservation_id
+      - no_send_proof_ref
+      - terminal_hash
+    BillView:
+      type: object
+      additionalProperties: false
+      properties:
+        reservation_id: *id001
+        request_id: *id001
+        model_id: *id001
+        price_version_id: *id001
+        state:
+          type: string
+          enum:
+          - HELD
+          - UNKNOWN
+          - SETTLED
+          - RELEASED
+        max_yc: *id010
+        charged_yc:
+          anyOf:
+          - *id010
+          - type: 'null'
+        waived_yc:
+          anyOf:
+          - *id010
+          - type: 'null'
+        released_available_yc:
+          anyOf:
+          - *id010
+          - type: 'null'
+        released_expired_yc:
+          anyOf:
+          - *id010
+          - type: 'null'
+        usage:
+          type: array
+          items:
+            $ref: '#/components/schemas/UsageLine'
+          maxItems: 9
+        as_of: *id002
+      required:
+      - reservation_id
+      - request_id
+      - model_id
+      - price_version_id
+      - state
+      - max_yc
+      - charged_yc
+      - waived_yc
+      - released_available_yc
+      - released_expired_yc
+      - usage
+      - as_of
+    ReconView:
+      type: object
+      additionalProperties: false
+      properties:
+        id: *id001
+        reservation_id: *id001
+        anomaly_kind: *id004
+        version: *id007
+        state: *id004
+        created_at: *id002
+        evidence_refs:
+          type: array
+          items: *id004
+          maxItems: 100
+      required:
+      - id
+      - reservation_id
+      - anomaly_kind
+      - version
+      - state
+      - created_at
+      - evidence_refs
+    ReconPage:
+      type: object
+      additionalProperties: false
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/ReconView'
+          maxItems: 100
+        next_cursor:
+          type:
+          - string
+          - 'null'
+          maxLength: 500
+        as_of: *id002
+      required:
+      - items
+      - next_cursor
+      - as_of
+    ReconRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        expected_version: *id007
+        action:
+          type: string
+          enum:
+          - SETTLE_VERIFIED
+          - RELEASE_PROVEN_NO_SEND
+          - ESCALATE
+        evidence_refs:
+          type: array
+          items: *id004
+          maxItems: 100
+        reason: *id009
+      required:
+      - expected_version
+      - action
+      - evidence_refs
+      - reason
+    CostBudgetDraft:
+      type: object
+      additionalProperties: false
+      properties:
+        provider_id: *id001
+        currency: *id003
+        window_start: *id002
+        window_end: *id002
+        cap_minor: *id011
+        reason: *id009
+      required:
+      - provider_id
+      - currency
+      - window_start
+      - window_end
+      - cap_minor
+      - reason
+    CostBudgetView:
+      type: object
+      additionalProperties: false
+      properties:
+        id: *id001
+        provider_id: *id001
+        currency: *id003
+        window_start: *id002
+        window_end: *id002
+        cap_minor: *id011
+        reserved_minor: *id011
+        settled_minor: *id011
+        overage_minor: *id011
+        state:
+          type: string
+          enum:
+          - OPEN
+          - FROZEN
+          - CLOSED
+        version: *id007
+      required:
+      - id
+      - provider_id
+      - currency
+      - window_start
+      - window_end
+      - cap_minor
+      - reserved_minor
+      - settled_minor
+      - overage_minor
+      - state
+      - version
+    CostBudgetPage:
+      type: object
+      additionalProperties: false
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/CostBudgetView'
+          maxItems: 100
+        next_cursor:
+          type:
+          - string
+          - 'null'
+          maxLength: 500
+        as_of: *id002
+      required:
+      - items
+      - next_cursor
+      - as_of
+    CostSummaryLine:
+      type: object
+      additionalProperties: false
+      properties:
+        currency: *id003
+        student_reserved_minor: *id011
+        student_settled_minor: *id011
+        student_overage_minor: *id011
+        probe_reserved_minor: *id011
+        probe_settled_minor: *id011
+        unknown_count:
+          type: integer
+          minimum: 0
+          maximum: 2147483647
+        invoice_verified_minor:
+          anyOf:
+          - *id011
+          - type: 'null'
+      required:
+      - currency
+      - student_reserved_minor
+      - student_settled_minor
+      - student_overage_minor
+      - probe_reserved_minor
+      - probe_settled_minor
+      - unknown_count
+      - invoice_verified_minor
+    CostSummary:
+      type: object
+      additionalProperties: false
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/CostSummaryLine'
+          maxItems: 50
+        as_of: *id002
+        completeness:
+          type: string
+          enum:
+          - PARTIAL
+          - VERIFIED
+      required:
+      - items
+      - as_of
+      - completeness
+    FxAssumption:
+      type: object
+      additionalProperties: false
+      properties:
+        currency: *id003
+        cny_per_major: *id011
+        minor_per_major: *id007
+        source: *id004
+        observed_at: *id002
+      required:
+      - currency
+      - cny_per_major
+      - minor_per_major
+      - source
+      - observed_at
+    EconomicsRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        price_version_ids:
+          type: array
+          items: *id001
+          maxItems: 100
+        net_revenue_minor: *id011
+        non_model_cost_minor: *id011
+        platform_allowance_minor: *id011
+        target_contribution_minor: *id011
+        proposed_yc: *id010
+        fx:
+          type: array
+          items:
+            $ref: '#/components/schemas/FxAssumption'
+          maxItems: 30
+        scenario_label: *id004
+      required:
+      - price_version_ids
+      - net_revenue_minor
+      - non_model_cost_minor
+      - platform_allowance_minor
+      - target_contribution_minor
+      - proposed_yc
+      - fx
+      - scenario_label
+    EconomicsView:
+      type: object
+      additionalProperties: false
+      properties:
+        id: *id001
+        state:
+          type: string
+          enum:
+          - CALCULABLE
+          - UNBOUNDED
+          - MISSING_EVIDENCE
+        scenario_hash: *id008
+        worst_cost_cny_minor_per_yc:
+          anyOf:
+          - *id011
+          - type: 'null'
+        max_yc:
+          anyOf:
+          - *id010
+          - type: 'null'
+        proposed_cost_minor:
+          anyOf:
+          - *id011
+          - type: 'null'
+        remaining_contribution_minor:
+          type:
+          - string
+          - 'null'
+          pattern: ^-?(0|[1-9][0-9]{0,15})(\.[0-9]{1,8})?$
+        warning_codes:
+          type: array
+          items: *id004
+          maxItems: 50
+      required:
+      - id
+      - state
+      - scenario_hash
+      - worst_cost_cny_minor_per_yc
+      - max_yc
+      - proposed_cost_minor
+      - remaining_contribution_minor
+      - warning_codes
+    CancelBudget:
+      type: object
+      additionalProperties: false
+      properties:
+        reason: *id009
+      required:
+      - reason
+    CostReviewRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        expected_version:
+          type: integer
+          minimum: 1
+          maximum: 2147483647
+        effective_at:
+          type: string
+          format: date-time
+        reason:
+          type: string
+          minLength: 1
+          maxLength: 1000
+      required:
+      - expected_version
+      - effective_at
+      - reason
+    CostBudgetAmendRequest:
+      type: object
+      additionalProperties: false
+      required:
+      - expected_version
+      - cap_minor
+      - reason
+      properties:
+        expected_version: *id007
+        cap_minor: *id011
+        reason: *id009

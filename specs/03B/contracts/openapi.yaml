@@ -1,0 +1,2037 @@
+openapi: 3.1.0
+info:
+  title: Yanshi 03B Parse Contracts
+  version: 0.1.0-candidate
+  description: Design only; require auth, immutable input, version checks and staged
+    commit. No live OCR or model calls.
+paths:
+  /parse/preflights:
+    post:
+      operationId: preflight
+      tags:
+      - PAR-01
+      security:
+      - userAuth: []
+      parameters: []
+      responses:
+        '200':
+          description: Accepted result or current state
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PreflightResult'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Not permitted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not found or concealed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict or stale version
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '413':
+          description: Input too large
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Unsupported or blocked
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Capacity exceeded
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Dependency unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PreflightRequest'
+  /parse/jobs:
+    post:
+      operationId: createParseJob
+      tags:
+      - PAR-01
+      security:
+      - userAuth: []
+      parameters: []
+      responses:
+        '200':
+          description: Accepted result or current state
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Job'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Not permitted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not found or concealed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict or stale version
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '413':
+          description: Input too large
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Unsupported or blocked
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Capacity exceeded
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Dependency unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateJob'
+  /parse/jobs/{jobId}:
+    get:
+      operationId: getParseJob
+      tags:
+      - PAR-02
+      security:
+      - userAuth: []
+      parameters:
+      - name: jobId
+        in: path
+        required: true
+        schema: &id001
+          type: string
+          pattern: ^[0-9A-HJKMNP-TV-Z]{26}$
+      responses:
+        '200':
+          description: Accepted result or current state
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Job'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Not permitted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not found or concealed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict or stale version
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '413':
+          description: Input too large
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Unsupported or blocked
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Capacity exceeded
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Dependency unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /parse/jobs/{jobId}/cancel:
+    post:
+      operationId: cancelParseJob
+      tags:
+      - PAR-02
+      security:
+      - userAuth: []
+      parameters:
+      - name: jobId
+        in: path
+        required: true
+        schema: *id001
+      responses:
+        '200':
+          description: Accepted result or current state
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Job'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Not permitted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not found or concealed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict or stale version
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '413':
+          description: Input too large
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Unsupported or blocked
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Capacity exceeded
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Dependency unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VersionRequest'
+  /parse/jobs/{jobId}/retry:
+    post:
+      operationId: retryParseJob
+      tags:
+      - PAR-02
+      security:
+      - userAuth: []
+      parameters:
+      - name: jobId
+        in: path
+        required: true
+        schema: *id001
+      responses:
+        '200':
+          description: Accepted result or current state
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Job'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Not permitted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not found or concealed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict or stale version
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '413':
+          description: Input too large
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Unsupported or blocked
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Capacity exceeded
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Dependency unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RetryRequest'
+  /internal/parse/units/claim:
+    post:
+      operationId: claimParseUnits
+      tags:
+      - PAR-02
+      security:
+      - workloadAuth: []
+      parameters: []
+      responses:
+        '200':
+          description: Accepted result or current state
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ClaimResult'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Not permitted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not found or concealed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict or stale version
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '413':
+          description: Input too large
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Unsupported or blocked
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Capacity exceeded
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Dependency unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ClaimRequest'
+  /internal/parse/units/{unitId}/heartbeat:
+    post:
+      operationId: heartbeatParseUnit
+      tags:
+      - PAR-02
+      security:
+      - workloadAuth: []
+      parameters:
+      - name: unitId
+        in: path
+        required: true
+        schema: *id001
+      responses:
+        '200':
+          description: Accepted result or current state
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LeaseReceipt'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Not permitted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not found or concealed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict or stale version
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '413':
+          description: Input too large
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Unsupported or blocked
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Capacity exceeded
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Dependency unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Heartbeat'
+  /internal/parse/units/{unitId}/commit:
+    post:
+      operationId: commitParseUnit
+      tags:
+      - PAR-02
+      security:
+      - workloadAuth: []
+      parameters:
+      - name: unitId
+        in: path
+        required: true
+        schema: *id001
+      responses:
+        '200':
+          description: Accepted result or current state
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CommitReceipt'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Not permitted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not found or concealed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict or stale version
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '413':
+          description: Input too large
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Unsupported or blocked
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Capacity exceeded
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Dependency unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UnitCommit'
+  /parse/revisions/{revisionId}/blocks:
+    get:
+      operationId: listParseBlocks
+      tags:
+      - PAR-03
+      security:
+      - userAuth: []
+      parameters:
+      - name: revisionId
+        in: path
+        required: true
+        schema: *id001
+      - name: cursor
+        in: query
+        schema:
+          type: string
+          maxLength: 512
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 50
+      responses:
+        '200':
+          description: Accepted result or current state
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BlockPage'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Not permitted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not found or concealed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict or stale version
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '413':
+          description: Input too large
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Unsupported or blocked
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Capacity exceeded
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Dependency unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /parse/revisions/{revisionId}/preview:
+    get:
+      operationId: getParsePreview
+      tags:
+      - PAR-03
+      security:
+      - userAuth: []
+      parameters:
+      - name: revisionId
+        in: path
+        required: true
+        schema: *id001
+      - name: unitNo
+        in: query
+        required: true
+        schema: &id003
+          type: integer
+          minimum: 0
+      responses:
+        '200':
+          description: Accepted result or current state
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Preview'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Not permitted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not found or concealed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict or stale version
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '413':
+          description: Input too large
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Unsupported or blocked
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Capacity exceeded
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Dependency unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /parse/revisions/{revisionId}/edits:
+    post:
+      operationId: editParseBlock
+      tags:
+      - PAR-10
+      security:
+      - userAuth: []
+      parameters:
+      - name: revisionId
+        in: path
+        required: true
+        schema: *id001
+      responses:
+        '200':
+          description: Accepted result or current state
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Revision'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Not permitted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not found or concealed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict or stale version
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '413':
+          description: Input too large
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Unsupported or blocked
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Capacity exceeded
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Dependency unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EditRequest'
+  /parse/revisions/{revisionId}/candidates:
+    post:
+      operationId: extractParseCandidates
+      tags:
+      - PAR-09
+      security:
+      - userAuth: []
+      parameters:
+      - name: revisionId
+        in: path
+        required: true
+        schema: *id001
+      responses:
+        '200':
+          description: Accepted result or current state
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExtractionReceipt'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Not permitted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not found or concealed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict or stale version
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '413':
+          description: Input too large
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Unsupported or blocked
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Capacity exceeded
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Dependency unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExtractRequest'
+    get:
+      operationId: listParseCandidates
+      tags:
+      - PAR-09
+      security:
+      - userAuth: []
+      parameters:
+      - name: revisionId
+        in: path
+        required: true
+        schema: *id001
+      - name: cursor
+        in: query
+        schema:
+          type: string
+          maxLength: 512
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 50
+      responses:
+        '200':
+          description: Accepted result or current state
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CandidatePage'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Not permitted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not found or concealed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict or stale version
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '413':
+          description: Input too large
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Unsupported or blocked
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Capacity exceeded
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Dependency unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /parse/candidates/{candidateId}/review:
+    post:
+      operationId: reviewParseCandidate
+      tags:
+      - PAR-09
+      security:
+      - userAuth: []
+      parameters:
+      - name: candidateId
+        in: path
+        required: true
+        schema: *id001
+      responses:
+        '200':
+          description: Accepted result or current state
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Candidate'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Not permitted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not found or concealed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict or stale version
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '413':
+          description: Input too large
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Unsupported or blocked
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Capacity exceeded
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Dependency unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CandidateReview'
+  /parse/revisions/{revisionId}/handoff:
+    post:
+      operationId: handoffParseRevision
+      tags:
+      - PAR-10
+      security:
+      - userAuth: []
+      parameters:
+      - name: revisionId
+        in: path
+        required: true
+        schema: *id001
+      responses:
+        '200':
+          description: Accepted result or current state
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Revision'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Not permitted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not found or concealed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict or stale version
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '413':
+          description: Input too large
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Unsupported or blocked
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Capacity exceeded
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Dependency unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/HandoffRequest'
+components:
+  securitySchemes:
+    userAuth:
+      type: http
+      scheme: bearer
+    workloadAuth:
+      type: mutualTLS
+  schemas:
+    InputRef:
+      oneOf:
+      - type: object
+        properties:
+          type:
+            const: PUBLIC
+          snapshotId: *id001
+        required:
+        - type
+        - snapshotId
+        additionalProperties: false
+      - type: object
+        properties:
+          type:
+            const: PRIVATE
+          documentId: *id001
+          version: &id002
+            type: integer
+            minimum: 1
+        required:
+        - type
+        - documentId
+        - version
+        additionalProperties: false
+    PreflightRequest:
+      type: object
+      properties:
+        input:
+          $ref: '#/components/schemas/InputRef'
+        profileId: *id001
+      required:
+      - input
+      - profileId
+      additionalProperties: false
+    PreflightResult:
+      type: object
+      properties:
+        id: *id001
+        input:
+          $ref: '#/components/schemas/InputRef'
+        sourceEpoch: *id002
+        sourceHash: &id005
+          type: string
+          pattern: ^[0-9a-f]{64}$
+        profileId: *id001
+        state:
+          type: string
+          enum:
+          - ELIGIBLE
+          - BLOCKED
+        mediaType:
+          type: string
+          maxLength: 120
+        byteSize: *id003
+        plannedUnits:
+          anyOf:
+          - *id003
+          - type: 'null'
+        errorCode:
+          anyOf:
+          - type: string
+            maxLength: 80
+          - type: 'null'
+        expiresAt: &id004
+          type: string
+          format: date-time
+      required:
+      - id
+      - input
+      - sourceEpoch
+      - sourceHash
+      - profileId
+      - state
+      - mediaType
+      - byteSize
+      - plannedUnits
+      - errorCode
+      - expiresAt
+      additionalProperties: false
+    CreateJob:
+      type: object
+      properties:
+        preflightId: *id001
+        expectedEpoch: *id002
+        requestKey:
+          type: string
+          minLength: 1
+          maxLength: 80
+      required:
+      - preflightId
+      - expectedEpoch
+      - requestKey
+      additionalProperties: false
+    Job:
+      type: object
+      properties:
+        id: *id001
+        state:
+          type: string
+          enum:
+          - QUEUED
+          - RUNNING
+          - CANCEL_REQUESTED
+          - CANCELLED
+          - FAILED
+          - REVIEW
+          - HANDED_OFF
+          - BLOCKED
+        version: *id002
+        plannedUnits:
+          anyOf:
+          - *id003
+          - type: 'null'
+        completedUnits: *id003
+        failedUnits: *id003
+        revisionId:
+          anyOf:
+          - *id001
+          - type: 'null'
+      required:
+      - id
+      - state
+      - version
+      - plannedUnits
+      - completedUnits
+      - failedUnits
+      - revisionId
+      additionalProperties: false
+    VersionRequest:
+      type: object
+      properties:
+        expectedVersion: *id002
+      required:
+      - expectedVersion
+      additionalProperties: false
+    RetryRequest:
+      type: object
+      properties:
+        expectedVersion: *id002
+        failedUnitIds:
+          type: array
+          items: *id001
+          minItems: 1
+          maxItems: 100
+          uniqueItems: true
+      required:
+      - expectedVersion
+      - failedUnitIds
+      additionalProperties: false
+    ClaimRequest:
+      type: object
+      properties:
+        maxUnits:
+          type: integer
+          minimum: 1
+          maximum: 8
+      required:
+      - maxUnits
+      additionalProperties: false
+    ClaimedUnit:
+      type: object
+      properties:
+        id: *id001
+        jobId: *id001
+        fence: *id002
+        leaseUntil: *id004
+        inputAccessRef:
+          type: string
+          maxLength: 512
+        sourceHash: *id005
+        profileId: *id001
+        unitNo: *id003
+      required:
+      - id
+      - jobId
+      - fence
+      - leaseUntil
+      - inputAccessRef
+      - sourceHash
+      - profileId
+      - unitNo
+      additionalProperties: false
+    ClaimResult:
+      type: object
+      properties:
+        units:
+          type: array
+          items:
+            $ref: '#/components/schemas/ClaimedUnit'
+          maxItems: 8
+      required:
+      - units
+      additionalProperties: false
+    Heartbeat:
+      type: object
+      properties:
+        fence: *id002
+      required:
+      - fence
+      additionalProperties: false
+    LeaseReceipt:
+      type: object
+      properties:
+        id: *id001
+        fence: *id002
+        leaseUntil: *id004
+      required:
+      - id
+      - fence
+      - leaseUntil
+      additionalProperties: false
+    UnitCommit:
+      type: object
+      properties:
+        fence: *id002
+        resultHash: *id005
+        stagedObjectRef:
+          type: string
+          maxLength: 512
+        outcome:
+          type: string
+          enum:
+          - DONE
+          - FAILED
+        errorCode:
+          anyOf:
+          - type: string
+            maxLength: 80
+          - type: 'null'
+      required:
+      - fence
+      - resultHash
+      - stagedObjectRef
+      - outcome
+      - errorCode
+      additionalProperties: false
+    CommitReceipt:
+      type: object
+      properties:
+        unitId: *id001
+        fence: *id002
+        state:
+          type: string
+          enum:
+          - DONE
+          - FAILED
+        resultHash: *id005
+      required:
+      - unitId
+      - fence
+      - state
+      - resultHash
+      additionalProperties: false
+    Locator:
+      oneOf:
+      - type: object
+        properties:
+          type:
+            const: pdf
+          page: *id003
+          bbox:
+            type: array
+            items:
+              type: number
+            minItems: 4
+            maxItems: 4
+          width:
+            type: number
+            exclusiveMinimum: 0
+          height:
+            type: number
+            exclusiveMinimum: 0
+          rotation:
+            type: integer
+            enum:
+            - 0
+            - 90
+            - 180
+            - 270
+        required:
+        - type
+        - page
+        - bbox
+        - width
+        - height
+        - rotation
+        additionalProperties: false
+      - type: object
+        properties:
+          type:
+            const: docx
+          part:
+            type: string
+            maxLength: 255
+          body_index: *id003
+        required:
+        - type
+        - part
+        - body_index
+        additionalProperties: false
+      - type: object
+        properties:
+          type:
+            const: markdown
+          start_line: *id003
+          end_line: *id003
+        required:
+        - type
+        - start_line
+        - end_line
+        additionalProperties: false
+      - type: object
+        properties:
+          type:
+            const: html
+          element_index: *id003
+          tag:
+            type: string
+            maxLength: 20
+        required:
+        - type
+        - element_index
+        - tag
+        additionalProperties: false
+      - type: object
+        properties:
+          type:
+            const: image
+          width:
+            type: integer
+            minimum: 1
+          height:
+            type: integer
+            minimum: 1
+          orientation:
+            type: integer
+            minimum: 1
+            maximum: 8
+        required:
+        - type
+        - width
+        - height
+        - orientation
+        additionalProperties: false
+    Cell:
+      type: object
+      properties:
+        row: *id003
+        col: *id003
+        rowspan:
+          type: integer
+          minimum: 1
+        colspan:
+          type: integer
+          minimum: 1
+        text:
+          type: string
+          maxLength: 20000
+      required:
+      - row
+      - col
+      - rowspan
+      - colspan
+      - text
+      additionalProperties: false
+    Block:
+      oneOf:
+      - type: object
+        properties:
+          ordinal: *id003
+          locator: &id006
+            $ref: '#/components/schemas/Locator'
+          review: &id007
+            type: string
+            enum:
+            - UNREVIEWED
+            - NEEDS_REVIEW
+            - ACCEPTED
+            - REJECTED
+          hash: *id005
+          kind:
+            const: text
+          payload:
+            type: object
+            properties:
+              text:
+                type: string
+                maxLength: 100000
+            required:
+            - text
+            additionalProperties: false
+        required:
+        - ordinal
+        - locator
+        - review
+        - hash
+        - kind
+        - payload
+        additionalProperties: false
+      - type: object
+        properties:
+          ordinal: *id003
+          locator: *id006
+          review: *id007
+          hash: *id005
+          kind:
+            const: heading
+          payload:
+            type: object
+            properties:
+              text:
+                type: string
+                maxLength: 10000
+            required:
+            - text
+            additionalProperties: false
+        required:
+        - ordinal
+        - locator
+        - review
+        - hash
+        - kind
+        - payload
+        additionalProperties: false
+      - type: object
+        properties:
+          ordinal: *id003
+          locator: *id006
+          review: *id007
+          hash: *id005
+          kind:
+            const: code
+          payload:
+            type: object
+            properties:
+              text:
+                type: string
+                maxLength: 100000
+              language:
+                type: string
+                maxLength: 80
+            required:
+            - text
+            - language
+            additionalProperties: false
+        required:
+        - ordinal
+        - locator
+        - review
+        - hash
+        - kind
+        - payload
+        additionalProperties: false
+      - type: object
+        properties:
+          ordinal: *id003
+          locator: *id006
+          review: *id007
+          hash: *id005
+          kind:
+            const: formula
+          payload:
+            type: object
+            properties:
+              raw:
+                type: string
+                maxLength: 100000
+              latex:
+                anyOf:
+                - type: string
+                  maxLength: 20000
+                - type: 'null'
+              conditions:
+                anyOf:
+                - type: string
+                  maxLength: 10000
+                - type: 'null'
+              status:
+                type: string
+                enum:
+                - UNVERIFIED
+                - NEEDS_REVIEW
+            required:
+            - raw
+            - latex
+            - conditions
+            - status
+            additionalProperties: false
+        required:
+        - ordinal
+        - locator
+        - review
+        - hash
+        - kind
+        - payload
+        additionalProperties: false
+      - type: object
+        properties:
+          ordinal: *id003
+          locator: *id006
+          review: *id007
+          hash: *id005
+          kind:
+            const: table
+          payload:
+            type: object
+            properties:
+              rows:
+                type: integer
+                minimum: 1
+                maximum: 1000
+              cols:
+                type: integer
+                minimum: 1
+                maximum: 1000
+              cells:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Cell'
+                maxItems: 100000
+            required:
+            - rows
+            - cols
+            - cells
+            additionalProperties: false
+        required:
+        - ordinal
+        - locator
+        - review
+        - hash
+        - kind
+        - payload
+        additionalProperties: false
+      - type: object
+        properties:
+          ordinal: *id003
+          locator: *id006
+          review: *id007
+          hash: *id005
+          kind:
+            const: image
+          payload:
+            type: object
+            properties:
+              status:
+                type: string
+                enum:
+                - NEEDS_OCR
+                - UNFETCHED_IMAGE
+                - READY
+              assetRef:
+                type: string
+                maxLength: 512
+            required:
+            - status
+            additionalProperties: false
+        required:
+        - ordinal
+        - locator
+        - review
+        - hash
+        - kind
+        - payload
+        additionalProperties: false
+      - type: object
+        properties:
+          ordinal: *id003
+          locator: *id006
+          review: *id007
+          hash: *id005
+          kind:
+            const: figure
+          payload:
+            type: object
+            properties:
+              caption:
+                anyOf:
+                - type: string
+                  maxLength: 10000
+                - type: 'null'
+              assetRef:
+                type: string
+                maxLength: 512
+            required:
+            - caption
+            - assetRef
+            additionalProperties: false
+        required:
+        - ordinal
+        - locator
+        - review
+        - hash
+        - kind
+        - payload
+        additionalProperties: false
+    BlockPage:
+      type: object
+      properties:
+        revisionId: *id001
+        blocks:
+          type: array
+          items:
+            $ref: '#/components/schemas/Block'
+          maxItems: 100
+        nextCursor:
+          anyOf:
+          - type: string
+            maxLength: 512
+          - type: 'null'
+      required:
+      - revisionId
+      - blocks
+      - nextCursor
+      additionalProperties: false
+    Preview:
+      type: object
+      properties:
+        revisionId: *id001
+        unitNo: *id003
+        accessRef:
+          type: string
+          maxLength: 512
+        expiresAt: *id004
+        mime:
+          type: string
+          enum:
+          - image/png
+          - image/jpeg
+          - text/plain
+      required:
+      - revisionId
+      - unitNo
+      - accessRef
+      - expiresAt
+      - mime
+      additionalProperties: false
+    EditRequest:
+      type: object
+      properties:
+        expectedVersion: *id002
+        ordinal: *id003
+        oldHash: *id005
+        replacement:
+          $ref: '#/components/schemas/Block'
+        reason:
+          type: string
+          minLength: 1
+          maxLength: 1000
+      required:
+      - expectedVersion
+      - ordinal
+      - oldHash
+      - replacement
+      - reason
+      additionalProperties: false
+    Revision:
+      type: object
+      properties:
+        id: *id001
+        jobId: *id001
+        revision: *id002
+        version: *id002
+        state:
+          type: string
+          enum:
+          - REVIEW
+          - READY
+          - BLOCKED
+          - SUPERSEDED
+        manifestHash: *id005
+        criticalIssues: *id003
+      required:
+      - id
+      - jobId
+      - revision
+      - version
+      - state
+      - manifestHash
+      - criticalIssues
+      additionalProperties: false
+    ExtractRequest:
+      type: object
+      properties:
+        expectedVersion: *id002
+        ordinals:
+          type: array
+          items: *id003
+          minItems: 1
+          maxItems: 100
+          uniqueItems: true
+        strategy:
+          type: string
+          enum:
+          - LOCAL_RULES
+          - PLATFORM_ASSISTED
+      required:
+      - expectedVersion
+      - ordinals
+      - strategy
+      additionalProperties: false
+    ExtractionReceipt:
+      type: object
+      properties:
+        revisionId: *id001
+        created: *id003
+        skipped: *id003
+        state:
+          type: string
+          enum:
+          - COMPLETED
+          - BLOCKED
+      required:
+      - revisionId
+      - created
+      - skipped
+      - state
+      additionalProperties: false
+    Candidate:
+      type: object
+      properties:
+        id: *id001
+        revisionId: *id001
+        kind:
+          type: string
+          enum:
+          - CONCEPT
+          - FORMULA
+          - THEOREM
+          - ALGORITHM
+          - EXAMPLE
+          - EXAM_POINT
+        label:
+          type: string
+          maxLength: 255
+        state:
+          type: string
+          enum:
+          - PENDING
+          - MATCHED
+          - NEW_CANDIDATE
+          - REJECTED
+        version: *id002
+        evidence:
+          type: array
+          items:
+            type: object
+            properties:
+              ordinal: *id003
+              beginCp: *id003
+              endCp: *id003
+              hash: *id005
+            required:
+            - ordinal
+            - beginCp
+            - endCp
+            - hash
+            additionalProperties: false
+          minItems: 1
+          maxItems: 100
+      required:
+      - id
+      - revisionId
+      - kind
+      - label
+      - state
+      - version
+      - evidence
+      additionalProperties: false
+    CandidatePage:
+      type: object
+      properties:
+        candidates:
+          type: array
+          items:
+            $ref: '#/components/schemas/Candidate'
+          maxItems: 100
+        nextCursor:
+          anyOf:
+          - type: string
+            maxLength: 512
+          - type: 'null'
+      required:
+      - candidates
+      - nextCursor
+      additionalProperties: false
+    CandidateReview:
+      type: object
+      properties:
+        expectedVersion: *id002
+        decision:
+          type: string
+          enum:
+          - MATCH
+          - NEW
+          - REJECT
+        targetId:
+          anyOf:
+          - *id001
+          - type: 'null'
+        reason:
+          type: string
+          minLength: 1
+          maxLength: 1000
+      required:
+      - expectedVersion
+      - decision
+      - targetId
+      - reason
+      additionalProperties: false
+    HandoffRequest:
+      type: object
+      properties:
+        expectedVersion: *id002
+        expectedEpoch: *id002
+        manifestHash: *id005
+        approvalRef:
+          anyOf:
+          - *id001
+          - type: 'null'
+      required:
+      - expectedVersion
+      - expectedEpoch
+      - manifestHash
+      - approvalRef
+      additionalProperties: false
+    Error:
+      type: object
+      properties:
+        code:
+          type: string
+          maxLength: 80
+        message:
+          type: string
+          maxLength: 500
+        requestId:
+          type: string
+          maxLength: 80
+      required:
+      - code
+      - message
+      - requestId
+      additionalProperties: false

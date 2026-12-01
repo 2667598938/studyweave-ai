@@ -1,0 +1,219 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "event_id",
+        "type",
+        "occurred_at",
+        "data"
+      ],
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "pattern": "^[0-9A-HJKMNP-TV-Z]{26}$"
+        },
+        "type": {
+          "const": "platform_ai.permit.issued.v1"
+        },
+        "occurred_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "permit_id",
+            "authorization_id",
+            "budget_id",
+            "provider_id",
+            "model_id",
+            "purpose_code",
+            "environment",
+            "currency",
+            "max_cost_minor"
+          ],
+          "properties": {
+            "permit_id": {
+              "type": "string"
+            },
+            "authorization_id": {
+              "type": "string"
+            },
+            "budget_id": {
+              "type": "string"
+            },
+            "provider_id": {
+              "type": "string"
+            },
+            "model_id": {
+              "type": "string"
+            },
+            "purpose_code": {
+              "type": "string"
+            },
+            "environment": {
+              "type": "string"
+            },
+            "currency": {
+              "type": "string",
+              "pattern": "^[A-Z]{3}$"
+            },
+            "max_cost_minor": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "event_id",
+        "type",
+        "occurred_at",
+        "data"
+      ],
+      "properties": {
+        "event_id": {
+          "type": "string"
+        },
+        "type": {
+          "const": "platform_ai.settlement.completed.v1"
+        },
+        "occurred_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "permit_id",
+            "budget_id",
+            "state",
+            "actual_cost_minor",
+            "currency",
+            "overage_minor"
+          ],
+          "properties": {
+            "permit_id": {
+              "type": "string"
+            },
+            "budget_id": {
+              "type": "string"
+            },
+            "state": {
+              "type": "string",
+              "enum": [
+                "SETTLED",
+                "RELEASED"
+              ]
+            },
+            "actual_cost_minor": {
+              "type": "string"
+            },
+            "currency": {
+              "type": "string"
+            },
+            "overage_minor": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "event_id",
+        "type",
+        "occurred_at",
+        "data"
+      ],
+      "properties": {
+        "event_id": {
+          "type": "string"
+        },
+        "type": {
+          "const": "owner.change.approved.v1"
+        },
+        "occurred_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "change_id",
+            "payload_hash",
+            "policy_hash",
+            "execution_job_id"
+          ],
+          "properties": {
+            "change_id": {
+              "type": "string"
+            },
+            "payload_hash": {
+              "type": "string"
+            },
+            "policy_hash": {
+              "type": "string"
+            },
+            "execution_job_id": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "event_id",
+        "type",
+        "occurred_at",
+        "data"
+      ],
+      "properties": {
+        "event_id": {
+          "type": "string"
+        },
+        "type": {
+          "const": "owner.change.execution.unknown.v1"
+        },
+        "occurred_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "data": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "change_id",
+            "job_id",
+            "reason_code"
+          ],
+          "properties": {
+            "change_id": {
+              "type": "string"
+            },
+            "job_id": {
+              "type": "string"
+            },
+            "reason_code": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

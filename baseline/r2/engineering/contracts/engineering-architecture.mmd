@@ -1,0 +1,16 @@
+flowchart TD
+  W[Vue Web / PWA] --> G[Nginx API entrance]
+  G --> C[Java Core]
+  G --> A[Python AI]
+  A -->|authenticated tools / reserve settle| C
+  C --> D[(MySQL core)]
+  A --> E[(MySQL ai)]
+  C --> O[Transactional outbox]
+  O --> Q[Redis Streams]
+  Q --> A
+  A --> H[Hybrid router]
+  H --> L[Local compute / rules]
+  H -->|authorized and reserved| M[Model gateway]
+  A --> T[Teaching verifier]
+  T --> W
+  C --> S[Private object storage]

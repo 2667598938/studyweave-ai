@@ -1,0 +1,43 @@
+test_aliases_same_principal_count_once (__main__.ApprovalTests.test_aliases_same_principal_count_once) ... ok
+test_approved_allowlisted_executes (__main__.ApprovalTests.test_approved_allowlisted_executes) ... ok
+test_approved_with_stale_policy_not_executable (__main__.ApprovalTests.test_approved_with_stale_policy_not_executable) ... ok
+test_approved_with_stale_target_not_executable (__main__.ApprovalTests.test_approved_with_stale_target_not_executable) ... ok
+test_emergency_only_allowlisted_restrictive_action (__main__.ApprovalTests.test_emergency_only_allowlisted_restrictive_action) ... ok
+test_emergency_requires_fresh_mfa (__main__.ApprovalTests.test_emergency_requires_fresh_mfa) ... ok
+test_emergency_requires_incident (__main__.ApprovalTests.test_emergency_requires_incident) ... ok
+test_independent_reviewer_counts (__main__.ApprovalTests.test_independent_reviewer_counts) ... ok
+test_pending_not_executable (__main__.ApprovalTests.test_pending_not_executable) ... ok
+test_requester_cannot_review_self (__main__.ApprovalTests.test_requester_cannot_review_self) ... ok
+test_two_distinct_reviewers (__main__.ApprovalTests.test_two_distinct_reviewers) ... ok
+test_unknown_handler_not_executable (__main__.ApprovalTests.test_unknown_handler_not_executable) ... ok
+test_wrong_role_does_not_count (__main__.ApprovalTests.test_wrong_role_does_not_count) ... ok
+test_frozen_budget_rejects_new_reserve (__main__.BudgetTests.test_frozen_budget_rejects_new_reserve) ... ok
+test_missing_hold_rejected (__main__.BudgetTests.test_missing_hold_rejected) ... ok
+test_no_send_release (__main__.BudgetTests.test_no_send_release) ... ok
+test_no_send_release_requires_proof (__main__.BudgetTests.test_no_send_release_requires_proof) ... ok
+test_overage_does_not_break_cap_covered_settled_invariant (__main__.BudgetTests.test_overage_does_not_break_cap_covered_settled_invariant) ... ok
+test_overage_freezes_budget (__main__.BudgetTests.test_overage_freezes_budget) ... ok
+test_reject_over_cap (__main__.BudgetTests.test_reject_over_cap) ... ok
+test_reject_zero (__main__.BudgetTests.test_reject_zero) ... ok
+test_reserve_within_cap (__main__.BudgetTests.test_reserve_within_cap) ... ok
+test_settlement_releases_hold_and_charges_actual (__main__.BudgetTests.test_settlement_releases_hold_and_charges_actual) ... ok
+test_unknown_keeps_hold (__main__.BudgetTests.test_unknown_keeps_hold) ... ok
+test_budget_frozen_rejected (__main__.PermitTests.test_budget_frozen_rejected) ... ok
+test_claim_once (__main__.PermitTests.test_claim_once) ... ok
+test_claim_timeout_unknown (__main__.PermitTests.test_claim_timeout_unknown) ... ok
+test_claimed_cannot_release_even_with_proof (__main__.PermitTests.test_claimed_cannot_release_even_with_proof) ... ok
+test_different_claim_key_rejected (__main__.PermitTests.test_different_claim_key_rejected) ... ok
+test_egress_gate_allows_only_one_send (__main__.PermitTests.test_egress_gate_allows_only_one_send) ... ok
+test_expired_rejected (__main__.PermitTests.test_expired_rejected) ... ok
+test_issued_release_needs_proof (__main__.PermitTests.test_issued_release_needs_proof) ... ok
+test_issued_release_with_proof (__main__.PermitTests.test_issued_release_with_proof) ... ok
+test_revoked_authorization_rejected (__main__.PermitTests.test_revoked_authorization_rejected) ... ok
+test_same_claim_idempotency_key_returns_same_claim (__main__.PermitTests.test_same_claim_idempotency_key_returns_same_claim) ... ok
+test_settlement_only_after_claim (__main__.PermitTests.test_settlement_only_after_claim) ... ok
+test_unknown_can_release_only_with_no_send_proof (__main__.PermitTests.test_unknown_can_release_only_with_no_send_proof) ... ok
+test_unknown_can_settle_after_evidence (__main__.PermitTests.test_unknown_can_settle_after_evidence) ... ok
+
+----------------------------------------------------------------------
+Ran 38 tests in 0.001s
+
+OK

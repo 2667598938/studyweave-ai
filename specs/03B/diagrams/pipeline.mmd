@@ -1,0 +1,12 @@
+flowchart TD
+ A[03A公共快照或R2私人文档] --> B[预检与不可变绑定]
+ B --> C[Core解析队列]
+ C --> D[受限Python Worker]
+ D --> E[分单元manifest及Block]
+ E --> F{结构及证据复核}
+ F -->|待复核| G[修订新版本]
+ G --> F
+ F -->|通过| H[Core交接头与Outbox]
+ H --> I[03C分块与索引]
+ E --> J[候选提取]
+ J --> K[03A候选匹配]

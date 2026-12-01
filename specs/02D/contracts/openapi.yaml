@@ -1,0 +1,2118 @@
+openapi: 3.1.0
+info:
+  title: Yanshi R3 02D additive routing contracts
+  version: 0.1.0-draft
+  description: Candidate additional endpoints; R2 runs/events/cancel and 02B/C reused,
+    no production deployment.
+paths:
+  /ai/runs/{run_id}/route:
+    get:
+      operationId: getRoute
+      security:
+      - sessionAuth: []
+      x-required-scope: user
+      parameters:
+      - name: run_id
+        in: path
+        required: true
+        schema: &id001
+          type: string
+          pattern: ^[0-9A-HJKMNP-TV-Z]{26}$
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RouteView'
+        '403':
+          description: Denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Version/idempotency conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Policy or validation rejection
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Capacity limit
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Dependency unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /ai/runs/{run_id}/clarifications:
+    post:
+      operationId: clarifyRoute
+      security:
+      - sessionAuth: []
+      x-required-scope: user
+      parameters:
+      - name: run_id
+        in: path
+        required: true
+        schema: *id001
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 16
+          maxLength: 128
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RouteView'
+        '403':
+          description: Denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Version/idempotency conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Policy or validation rejection
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Capacity limit
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Dependency unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Clarification'
+  /ai/runs/{run_id}/mode:
+    post:
+      operationId: changeMode
+      security:
+      - sessionAuth: []
+      x-required-scope: user
+      parameters:
+      - name: run_id
+        in: path
+        required: true
+        schema: *id001
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 16
+          maxLength: 128
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ModeView'
+        '403':
+          description: Denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Version/idempotency conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Policy or validation rejection
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Capacity limit
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Dependency unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ModeChange'
+  /owner/o12/route-policies:
+    get:
+      operationId: listRoutePolicies
+      security:
+      - sessionAuth: []
+      x-required-scope: owner.routing.read
+      parameters:
+      - name: cursor
+        in: query
+        schema:
+          type: string
+          maxLength: 512
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/RoutePolicy'
+                maxItems: 100
+          headers:
+            X-Next-Cursor:
+              schema:
+                type: string
+                maxLength: 512
+              description: Opaque, scoped cursor; absent on final page
+        '403':
+          description: Denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Version/idempotency conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Policy or validation rejection
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Capacity limit
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Dependency unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    post:
+      operationId: createRoutePolicy
+      security:
+      - sessionAuth: []
+      x-required-scope: owner.routing.write
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 16
+          maxLength: 128
+      responses:
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RoutePolicy'
+        '403':
+          description: Denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Version/idempotency conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Policy or validation rejection
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Capacity limit
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Dependency unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RouteDraft'
+  /owner/o12/route-policies/{policy_id}:
+    get:
+      operationId: getRoutePolicy
+      security:
+      - sessionAuth: []
+      x-required-scope: owner.routing.read
+      parameters:
+      - name: policy_id
+        in: path
+        required: true
+        schema: *id001
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RoutePolicy'
+        '403':
+          description: Denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Version/idempotency conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Policy or validation rejection
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Capacity limit
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Dependency unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /owner/o12/route-policies/{policy_id}/simulate:
+    post:
+      operationId: simulateRoute
+      security:
+      - sessionAuth: []
+      x-required-scope: owner.routing.read
+      parameters:
+      - name: policy_id
+        in: path
+        required: true
+        schema: *id001
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 16
+          maxLength: 128
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SimulationResult'
+        '403':
+          description: Denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Version/idempotency conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Policy or validation rejection
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Capacity limit
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Dependency unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SimulationRequest'
+  /owner/o12/route-policies/{policy_id}/activation-requests:
+    post:
+      operationId: requestRouteActivation
+      security:
+      - sessionAuth: []
+      x-required-scope: owner.routing.request
+      parameters:
+      - name: policy_id
+        in: path
+        required: true
+        schema: *id001
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 16
+          maxLength: 128
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChangeView'
+        '403':
+          description: Denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Version/idempotency conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Policy or validation rejection
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Capacity limit
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Dependency unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ActivationRequest'
+  /owner/o12/limit-policies:
+    get:
+      operationId: listLimits
+      security:
+      - sessionAuth: []
+      x-required-scope: owner.routing.read
+      parameters:
+      - name: cursor
+        in: query
+        schema:
+          type: string
+          maxLength: 512
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/LimitView'
+                maxItems: 100
+          headers:
+            X-Next-Cursor:
+              schema:
+                type: string
+                maxLength: 512
+              description: Opaque, scoped cursor; absent on final page
+        '403':
+          description: Denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Version/idempotency conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Policy or validation rejection
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Capacity limit
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Dependency unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    post:
+      operationId: createLimit
+      security:
+      - sessionAuth: []
+      x-required-scope: owner.routing.write
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 16
+          maxLength: 128
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LimitView'
+        '403':
+          description: Denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Version/idempotency conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Policy or validation rejection
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Capacity limit
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Dependency unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LimitDraft'
+  /owner/o12/limit-policies/{policy_id}/activation-requests:
+    post:
+      operationId: requestLimitActivation
+      security:
+      - sessionAuth: []
+      x-required-scope: owner.routing.request
+      parameters:
+      - name: policy_id
+        in: path
+        required: true
+        schema: *id001
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 16
+          maxLength: 128
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChangeView'
+        '403':
+          description: Denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Version/idempotency conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Policy or validation rejection
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Capacity limit
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Dependency unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ActivationRequest'
+  /ai/runs/{run_id}/prepare:
+    post:
+      operationId: preparePayload
+      security:
+      - sessionAuth: []
+      x-required-scope: user
+      parameters:
+      - name: run_id
+        in: path
+        required: true
+        schema: *id001
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 16
+          maxLength: 128
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PreparedView'
+        '403':
+          description: Denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Version/idempotency conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Policy or validation rejection
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Capacity limit
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Dependency unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PrepareRequest'
+  /ai/runs/{run_id}/prepared/{payload_id}:
+    get:
+      operationId: getPrepared
+      security:
+      - sessionAuth: []
+      x-required-scope: user
+      parameters:
+      - name: run_id
+        in: path
+        required: true
+        schema: *id001
+      - name: payload_id
+        in: path
+        required: true
+        schema: *id001
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PreparedView'
+        '403':
+          description: Denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Version/idempotency conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Policy or validation rejection
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Capacity limit
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Dependency unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /ai/runs/{run_id}/dispatch:
+    get:
+      operationId: getDispatch
+      security:
+      - sessionAuth: []
+      x-required-scope: user
+      parameters:
+      - name: run_id
+        in: path
+        required: true
+        schema: *id001
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DispatchView'
+        '403':
+          description: Denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Version/idempotency conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Policy or validation rejection
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Capacity limit
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Dependency unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /owner/o12/scheduler/metrics:
+    get:
+      operationId: getSchedulerMetrics
+      security:
+      - sessionAuth: []
+      x-required-scope: owner.routing.read
+      parameters: []
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MetricsView'
+        '403':
+          description: Denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Version/idempotency conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Policy or validation rejection
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Capacity limit
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Dependency unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /owner/o12/circuits:
+    get:
+      operationId: listCircuits
+      security:
+      - sessionAuth: []
+      x-required-scope: owner.routing.read
+      parameters:
+      - name: cursor
+        in: query
+        schema:
+          type: string
+          maxLength: 512
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CircuitView'
+                maxItems: 100
+          headers:
+            X-Next-Cursor:
+              schema:
+                type: string
+                maxLength: 512
+              description: Opaque, scoped cursor; absent on final page
+        '403':
+          description: Denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Version/idempotency conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Policy or validation rejection
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Capacity limit
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Dependency unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /owner/o12/circuits/{circuit_id}/open:
+    post:
+      operationId: openCircuit
+      security:
+      - sessionAuth: []
+      x-required-scope: owner.routing.emergency_stop
+      parameters:
+      - name: circuit_id
+        in: path
+        required: true
+        schema: *id001
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 16
+          maxLength: 128
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CircuitView'
+        '403':
+          description: Denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Version/idempotency conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Policy or validation rejection
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Capacity limit
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Dependency unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CircuitCommand'
+  /owner/o12/circuits/{circuit_id}/probe-requests:
+    post:
+      operationId: requestCircuitProbe
+      security:
+      - sessionAuth: []
+      x-required-scope: owner.routing.probe
+      parameters:
+      - name: circuit_id
+        in: path
+        required: true
+        schema: *id001
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 16
+          maxLength: 128
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProbeView'
+        '403':
+          description: Denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Version/idempotency conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Policy or validation rejection
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Capacity limit
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Dependency unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CircuitCommand'
+  /ai/runs/{run_id}/retry-requests:
+    post:
+      operationId: requestRetry
+      security:
+      - sessionAuth: []
+      x-required-scope: user
+      parameters:
+      - name: run_id
+        in: path
+        required: true
+        schema: *id001
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 16
+          maxLength: 128
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RetryDraft'
+        '403':
+          description: Denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Version/idempotency conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Policy or validation rejection
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Capacity limit
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Dependency unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RetryRequest'
+  /owner/o12/cache/metrics:
+    get:
+      operationId: getCacheMetrics
+      security:
+      - sessionAuth: []
+      x-required-scope: owner.routing.read
+      parameters: []
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MetricsView'
+        '403':
+          description: Denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Version/idempotency conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Policy or validation rejection
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Capacity limit
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Dependency unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /owner/o12/cache/invalidation-requests:
+    post:
+      operationId: invalidateCache
+      security:
+      - sessionAuth: []
+      x-required-scope: owner.cache.invalidate
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 16
+          maxLength: 128
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InvalidationView'
+        '403':
+          description: Denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Version/idempotency conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Policy or validation rejection
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Capacity limit
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Dependency unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InvalidationRequest'
+  /ai/runs/{run_id}/snapshot:
+    get:
+      operationId: getSnapshot
+      security:
+      - sessionAuth: []
+      x-required-scope: user
+      parameters:
+      - name: run_id
+        in: path
+        required: true
+        schema: *id001
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Snapshot'
+        '403':
+          description: Denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Version/idempotency conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Policy or validation rejection
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Capacity limit
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Dependency unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /internal/routing/step-intents:
+    post:
+      operationId: classifyStepIntent
+      security:
+      - serviceAuth: []
+      x-required-scope: internal
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 16
+          maxLength: 128
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StepDecision'
+        '403':
+          description: Denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Version/idempotency conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Policy or validation rejection
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Capacity limit
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Dependency unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StepIntent'
+components:
+  securitySchemes:
+    sessionAuth:
+      type: http
+      scheme: bearer
+    serviceAuth:
+      type: mutualTLS
+  schemas:
+    Error:
+      type: object
+      additionalProperties: false
+      required:
+      - code
+      - message
+      - trace_id
+      properties:
+        code: &id006
+          type: string
+          maxLength: 64
+        message: &id004
+          type: string
+          maxLength: 1000
+        trace_id:
+          type: string
+          maxLength: 64
+    ModeChange:
+      type: object
+      additionalProperties: false
+      required:
+      - expected_version
+      - mode
+      properties:
+        expected_version: &id003
+          type: string
+          pattern: ^(0|[1-9][0-9]{0,18})$
+        mode: &id002
+          type: string
+          enum:
+          - AUTO
+          - SELECTED
+          - LOCAL_ONLY
+        selected_model_id: *id001
+    ModeView:
+      type: object
+      additionalProperties: false
+      required:
+      - run_id
+      - mode
+      - mode_version
+      - cancel_epoch
+      - closed_for_new
+      properties:
+        run_id: *id001
+        mode: *id002
+        mode_version: *id003
+        cancel_epoch: *id003
+        closed_for_new: &id005
+          type: boolean
+        selected_model_id: *id001
+    Clarification:
+      type: object
+      additionalProperties: false
+      required:
+      - decision_id
+      - answer
+      - expected_mode_version
+      properties:
+        decision_id: *id001
+        answer: *id004
+        expected_mode_version: *id003
+    Candidate:
+      type: object
+      additionalProperties: false
+      required:
+      - model_id
+      - eligible
+      - reason_codes
+      properties:
+        model_id: *id001
+        eligible: *id005
+        reason_codes:
+          type: array
+          items: *id006
+          maxItems: 30
+        score_bps:
+          type: integer
+          minimum: 0
+          maximum: 10000
+    RouteView:
+      type: object
+      additionalProperties: false
+      required:
+      - run_id
+      - decision_id
+      - mode
+      - route
+      - intent
+      - reason_codes
+      - policy_id
+      - candidates
+      properties:
+        run_id: *id001
+        decision_id: *id001
+        mode: *id002
+        route:
+          type: string
+          enum:
+          - LOCAL_EXECUTE
+          - LOCAL_MODEL
+          - CLARIFY
+          - PREVIEW
+          - NEED_BUDGET
+          - CLOUD_EXECUTE
+          - UNAVAILABLE
+          - DENY
+        intent:
+          type: string
+          maxLength: 100
+        reason_codes:
+          type: array
+          items: *id006
+          maxItems: 30
+        policy_id: *id001
+        candidates:
+          type: array
+          items:
+            $ref: '#/components/schemas/Candidate'
+          maxItems: 100
+        selected_model_id: *id001
+    Rule:
+      type: object
+      additionalProperties: false
+      required:
+      - intent
+      - required_capabilities
+      - quality_min_bps
+      - weight_quality_bps
+      - weight_cost_bps
+      - weight_latency_bps
+      - max_cost_minor
+      - currency
+      - allow_external
+      properties:
+        intent:
+          type: string
+          maxLength: 100
+        required_capabilities:
+          type: array
+          items:
+            type: string
+            enum:
+            - TEXT
+            - TOOLS
+            - VISION
+            - AUDIO
+            - STRUCTURED
+            - EMBEDDING
+            - RERANK
+            - OCR
+          maxItems: 8
+        quality_min_bps:
+          type: integer
+          minimum: 0
+          maximum: 10000
+        weight_quality_bps:
+          type: integer
+          minimum: 0
+          maximum: 10000
+        weight_cost_bps:
+          type: integer
+          minimum: 0
+          maximum: 10000
+        weight_latency_bps:
+          type: integer
+          minimum: 0
+          maximum: 10000
+        max_cost_minor:
+          type: string
+          pattern: ^[0-9]{1,16}(\.[0-9]{1,8})?$
+        currency:
+          type: string
+          pattern: ^[A-Z]{3}$
+        allow_external: *id005
+    RouteDraft:
+      type: object
+      additionalProperties: false
+      required:
+      - environment
+      - rules
+      - reason
+      properties:
+        environment: &id007
+          type: string
+          enum:
+          - TEST
+          - STAGING
+          - PRODUCTION
+        rules:
+          type: array
+          items:
+            $ref: '#/components/schemas/Rule'
+          maxItems: 100
+        reason: *id004
+    RoutePolicy:
+      type: object
+      additionalProperties: false
+      required:
+      - policy_id
+      - revision
+      - state
+      - environment
+      - content_hash
+      - rules
+      properties:
+        policy_id: *id001
+        revision: *id003
+        state:
+          type: string
+          enum:
+          - DRAFT
+          - APPROVED
+          - RETIRED
+        environment: *id007
+        content_hash: &id008
+          type: string
+          pattern: ^[a-f0-9]{64}$
+        rules:
+          type: array
+          items:
+            $ref: '#/components/schemas/Rule'
+          maxItems: 100
+    SimulationRequest:
+      type: object
+      additionalProperties: false
+      required:
+      - intent
+      - mode
+      - fixture_id
+      properties:
+        intent:
+          type: string
+          maxLength: 100
+        mode: *id002
+        fixture_id: *id001
+        selected_model_id: *id001
+    SimulationResult:
+      type: object
+      additionalProperties: false
+      required:
+      - policy_id
+      - fixture_id
+      - candidates
+      - decision
+      - external_calls
+      properties:
+        policy_id: *id001
+        fixture_id: *id001
+        candidates:
+          type: array
+          items:
+            $ref: '#/components/schemas/Candidate'
+          maxItems: 100
+        decision: *id006
+        external_calls:
+          type: integer
+          minimum: 0
+          maximum: 0
+    ActivationRequest:
+      type: object
+      additionalProperties: false
+      required:
+      - expected_revision
+      - expected_head_version
+      - content_hash
+      - reason
+      properties:
+        expected_revision: *id003
+        expected_head_version: *id003
+        content_hash: *id008
+        reason: *id004
+    ChangeView:
+      type: object
+      additionalProperties: false
+      required:
+      - change_id
+      - state
+      - target_id
+      properties:
+        change_id: *id001
+        state:
+          type: string
+          enum:
+          - PENDING
+          - APPROVED
+          - REJECTED
+          - STALE
+          - APPLIED
+          - FAILED
+        target_id: *id001
+    LimitRule:
+      type: object
+      additionalProperties: false
+      required:
+      - scope
+      - scope_id
+      - rpm
+      - tpm
+      - burst_requests
+      - burst_tokens
+      - concurrency
+      - queue_cap
+      - queue_deadline_ms
+      properties:
+        scope:
+          type: string
+          enum:
+          - PROVIDER
+          - MODEL
+          - PROVIDER_USER
+          - GLOBAL_USER
+        scope_id: *id001
+        rpm:
+          type: integer
+          minimum: 1
+          maximum: 1000000
+        tpm:
+          type: integer
+          minimum: 1
+          maximum: 1000000000
+        burst_requests:
+          type: integer
+          minimum: 1
+          maximum: 1000000
+        burst_tokens:
+          type: integer
+          minimum: 1
+          maximum: 1000000000
+        concurrency:
+          type: integer
+          minimum: 1
+          maximum: 10000
+        queue_cap:
+          type: integer
+          minimum: 1
+          maximum: 100000
+        queue_deadline_ms:
+          type: integer
+          minimum: 100
+          maximum: 120000
+    LimitDraft:
+      type: object
+      additionalProperties: false
+      required:
+      - environment
+      - rules
+      - reason
+      properties:
+        environment: *id007
+        rules:
+          type: array
+          items:
+            $ref: '#/components/schemas/LimitRule'
+          maxItems: 200
+        reason: *id004
+    LimitView:
+      type: object
+      additionalProperties: false
+      required:
+      - policy_id
+      - revision
+      - environment
+      - state
+      - content_hash
+      - rules
+      properties:
+        policy_id: *id001
+        revision: *id003
+        environment: *id007
+        state:
+          type: string
+          enum:
+          - DRAFT
+          - APPROVED
+          - RETIRED
+        content_hash: *id008
+        rules:
+          type: array
+          items:
+            $ref: '#/components/schemas/LimitRule'
+          maxItems: 200
+    PrepareRequest:
+      type: object
+      additionalProperties: false
+      required:
+      - model_id
+      - expected_mode_version
+      - max_output_tokens
+      - context_exclusions
+      properties:
+        model_id: *id001
+        expected_mode_version: *id003
+        max_output_tokens:
+          type: integer
+          minimum: 1
+          maximum: 1000000
+        context_exclusions:
+          type: array
+          items: *id001
+          maxItems: 100
+    PayloadItem:
+      type: object
+      additionalProperties: false
+      required:
+      - kind
+      - source_label
+      - version
+      - required
+      - token_upper
+      properties:
+        kind:
+          type: string
+          enum:
+          - SYSTEM
+          - TASK
+          - HISTORY
+          - MEMORY
+          - RAG
+          - ATTACHMENT
+          - TOOL
+        source_label:
+          type: string
+          maxLength: 160
+        version:
+          type: string
+          maxLength: 64
+        required: *id005
+        token_upper:
+          type: integer
+          minimum: 0
+          maximum: 100000000
+    PreparedView:
+      type: object
+      additionalProperties: false
+      required:
+      - payload_id
+      - run_id
+      - model_id
+      - payload_hash
+      - input_upper
+      - output_upper
+      - protocol_overhead_upper
+      - window
+      - items
+      - expires_at
+      - state
+      properties:
+        payload_id: *id001
+        run_id: *id001
+        model_id: *id001
+        payload_hash: *id008
+        input_upper:
+          type: integer
+          minimum: 0
+          maximum: 100000000
+        output_upper:
+          type: integer
+          minimum: 1
+          maximum: 100000000
+        protocol_overhead_upper:
+          type: integer
+          minimum: 0
+          maximum: 100000000
+        window:
+          type: integer
+          minimum: 1
+          maximum: 100000000
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/PayloadItem'
+          maxItems: 200
+        expires_at: &id009
+          type: string
+          format: date-time
+        state:
+          type: string
+          enum:
+          - READY
+          - INVALIDATED
+          - EXPIRED
+    JobView:
+      type: object
+      additionalProperties: false
+      required:
+      - job_id
+      - request_id
+      - step_key
+      - attempt
+      - state
+      - deadline_at
+      - billing_state
+      properties:
+        job_id: *id001
+        request_id: *id001
+        step_key:
+          type: string
+          maxLength: 100
+        attempt:
+          type: integer
+          minimum: 0
+          maximum: 10000
+        state:
+          type: string
+          enum:
+          - WAITING
+          - LEASED
+          - PREPARING
+          - CLAIMED
+          - DONE
+          - UNKNOWN
+          - CANCELLED
+          - EXPIRED
+          - FAILED
+        deadline_at: *id009
+        billing_state:
+          type: string
+          enum:
+          - NONE
+          - HELD
+          - UNKNOWN
+          - SETTLED
+          - RELEASED
+        reason_code: *id006
+    DispatchView:
+      type: object
+      additionalProperties: false
+      required:
+      - run_id
+      - jobs
+      - closed_for_new
+      - as_of
+      properties:
+        run_id: *id001
+        jobs:
+          type: array
+          items:
+            $ref: '#/components/schemas/JobView'
+          maxItems: 200
+        closed_for_new: *id005
+        as_of: *id009
+    RetryRequest:
+      type: object
+      additionalProperties: false
+      required:
+      - previous_job_id
+      - acknowledged_billing_state
+      properties:
+        previous_job_id: *id001
+        acknowledged_billing_state:
+          type: string
+          enum:
+          - NONE
+          - UNKNOWN
+          - SETTLED
+          - RELEASED
+          - HELD
+        preferred_model_id: *id001
+    RetryDraft:
+      type: object
+      additionalProperties: false
+      required:
+      - run_id
+      - previous_job_id
+      - next_action
+      - requires_new_consent
+      - reason_code
+      properties:
+        run_id: *id001
+        previous_job_id: *id001
+        next_action:
+          type: string
+          enum:
+          - WAIT_RECONCILIATION
+          - PREPARE_NEW_QUOTE
+          - REQUEUE_NO_SEND
+          - DENY
+        requires_new_consent: *id005
+        reason_code: *id006
+    CircuitView:
+      type: object
+      additionalProperties: false
+      required:
+      - circuit_id
+      - scope_kind
+      - scope_id
+      - state
+      - version
+      - known_sample_count
+      - unknown_count
+      - failure_count
+      properties:
+        circuit_id: *id001
+        scope_kind:
+          type: string
+          enum:
+          - PROVIDER
+          - MODEL
+        scope_id: *id001
+        state:
+          type: string
+          enum:
+          - CLOSED
+          - OPEN
+          - HALF_OPEN
+        version: *id003
+        known_sample_count:
+          type: integer
+          minimum: 0
+          maximum: 10000000
+        unknown_count:
+          type: integer
+          minimum: 0
+          maximum: 10000000
+        failure_count:
+          type: integer
+          minimum: 0
+          maximum: 10000000
+        probe_after: *id009
+    CircuitCommand:
+      type: object
+      additionalProperties: false
+      required:
+      - expected_version
+      - reason
+      properties:
+        expected_version: *id003
+        reason: *id004
+    ProbeView:
+      type: object
+      additionalProperties: false
+      required:
+      - probe_id
+      - state
+      properties:
+        probe_id: *id001
+        state:
+          type: string
+          enum:
+          - QUEUED
+          - DENIED
+          - RUNNING
+          - COMPLETE
+          - UNKNOWN
+    Metric:
+      type: object
+      additionalProperties: false
+      required:
+      - metric
+      - value
+      - unit
+      - coverage
+      - window_start
+      - window_end
+      properties:
+        metric: *id006
+        value:
+          type:
+          - number
+          - 'null'
+        unit: *id006
+        coverage:
+          type: string
+          enum:
+          - COMPLETE
+          - PARTIAL
+          - UNKNOWN
+        window_start: *id009
+        window_end: *id009
+    MetricsView:
+      type: object
+      additionalProperties: false
+      required:
+      - as_of
+      - items
+      properties:
+        as_of: *id009
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Metric'
+          maxItems: 200
+    InvalidationRequest:
+      type: object
+      additionalProperties: false
+      required:
+      - content_ref
+      - content_version
+      - reason
+      properties:
+        content_ref:
+          type: string
+          maxLength: 160
+        content_version:
+          type: string
+          maxLength: 64
+        reason: *id004
+    InvalidationView:
+      type: object
+      additionalProperties: false
+      required:
+      - event_id
+      - state
+      properties:
+        event_id: *id001
+        state:
+          type: string
+          enum:
+          - PENDING
+          - DONE
+          - FAILED
+    Snapshot:
+      type: object
+      additionalProperties: false
+      required:
+      - run_id
+      - cursor
+      - state
+      - verified_text
+      - billing_state
+      - source
+      - partial
+      properties:
+        run_id: *id001
+        cursor: *id003
+        state:
+          type: string
+          maxLength: 24
+        verified_text:
+          type: string
+          maxLength: 100000
+        billing_state:
+          type: string
+          enum:
+          - NONE
+          - HELD
+          - UNKNOWN
+          - SETTLED
+          - RELEASED
+        source:
+          type: string
+          enum:
+          - DEVICE
+          - PLATFORM_SERVER
+          - PLATFORM_LOCAL_MODEL
+          - EXTERNAL_MODEL
+        actual_model_id: *id001
+        partial: *id005
+    StepIntent:
+      type: object
+      additionalProperties: false
+      required:
+      - run_id
+      - step_key
+      - purpose
+      - expected_mode_version
+      - context_ref
+      - requires_external
+      properties:
+        run_id: *id001
+        step_key:
+          type: string
+          maxLength: 100
+        purpose:
+          type: string
+          enum:
+          - LEARNING
+          - TUTORING
+          - EMBEDDING
+          - OCR
+          - RERANK
+          - VOICE
+          - VERIFICATION
+          - TOOL
+        expected_mode_version: *id003
+        context_ref:
+          type: string
+          maxLength: 160
+        requires_external: *id005
+    StepDecision:
+      type: object
+      additionalProperties: false
+      required:
+      - run_id
+      - step_key
+      - next_action
+      - reason_code
+      properties:
+        run_id: *id001
+        step_key:
+          type: string
+          maxLength: 100
+        next_action:
+          type: string
+          enum:
+          - LOCAL
+          - PREPARE
+          - DENY
+          - CLARIFY
+          - PREVIEW
+        reason_code: *id006

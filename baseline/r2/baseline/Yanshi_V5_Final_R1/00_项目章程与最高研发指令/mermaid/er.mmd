@@ -1,0 +1,12 @@
+erDiagram
+ USERS ||--o{ QUOTA_GRANTS : owns
+ USERS ||--o{ ORDERS : creates
+ ORDERS ||--o{ PAYMENTS : has
+ QUOTA_GRANTS ||--o{ QUOTA_LEDGER : records
+ QUOTA_RESERVATIONS ||--o{ QUOTA_LEDGER : settles
+ MODEL_PRICE_VERSIONS ||--o{ QUOTA_RESERVATIONS : locks
+ USERS ||--o{ AGENT_RUNS : starts
+ AGENT_RUNS ||--o{ AGENT_STEPS : contains
+ AGENT_RUNS ||--o{ APPROVALS : requires
+ KNOWLEDGE_POINTS ||--o{ KNOWLEDGE_VERSIONS : versions
+ USERS ||--o{ LEARNING_ATTEMPTS : submits

@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "component_id",
+    "props",
+    "allowed_actions",
+    "run_id",
+    "fallback"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "component_id": {
+      "enum": [
+        "control.step_response",
+        "math.derivative",
+        "cs.tree_traversal",
+        "english.syntax",
+        "politics.timeline",
+        "quiz.card"
+      ]
+    },
+    "props": {
+      "type": "object"
+    },
+    "allowed_actions": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "change_parameter",
+          "reset",
+          "step",
+          "submit_answer"
+        ]
+      }
+    },
+    "run_id": {
+      "type": "string"
+    },
+    "fallback": {
+      "type": "string"
+    }
+  }
+}

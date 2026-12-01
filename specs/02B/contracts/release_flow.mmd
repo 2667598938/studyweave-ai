@@ -1,0 +1,14 @@
+stateDiagram-v2
+ [*] --> DRAFT
+ DRAFT --> CANARY: approved gates
+ CANARY --> CANARY: approved expansion
+ CANARY --> ACTIVE: approved promotion
+ CANARY --> DRAINING: approved drain
+ ACTIVE --> DRAINING: approved drain
+ DRAINING --> DISABLED: settled all
+ DRAFT --> BLOCKED: emergency
+ CANARY --> BLOCKED: emergency
+ ACTIVE --> BLOCKED: emergency
+ DRAINING --> BLOCKED: emergency
+ DISABLED --> CANARY: approved recovery
+ BLOCKED --> CANARY: approved recovery

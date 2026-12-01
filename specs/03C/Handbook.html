@@ -1,0 +1,652 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>StudyWeave · 03C 知识索引工程</title><style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f6f8fc;color:#182230;font:15px/1.65 system-ui,"Noto Sans CJK SC",sans-serif}aside{position:fixed;inset:0 auto 0 0;width:245px;padding:24px 18px;background:#fff;border-right:1px solid #e1e5ec;overflow:auto}aside strong{font-size:19px;color:#315bea}aside p{font-size:12px;color:#667085}aside a{display:block;color:#475467;text-decoration:none;padding:9px;border-radius:7px;font-size:13px}aside a:hover{background:#edf1ff;color:#315bea}main{margin-left:245px;max-width:1380px;padding:34px 38px}h1{font-size:30px;line-height:1.25;margin:8px 0 14px}h2{font-size:19px}h3{font-size:16px}small,.muted{color:#667085}header{padding:26px;background:white;border-radius:18px;border:1px solid #e1e5ec}header .tag{color:#315bea;font-weight:700;font-size:12px;letter-spacing:.1em}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}.stat{background:white;border:1px solid #e1e5ec;border-radius:12px;padding:16px}.stat b{display:block;font-size:28px;color:#315bea}.panel,.spec{background:white;border:1px solid #e1e5ec;border-radius:14px;padding:24px;margin:20px 0;min-width:0}.panel>h2{margin:0 0 6px}.warning{background:#fff8e9;border-left:4px solid #d97706;padding:12px 15px;color:#784800;border-radius:6px}.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}.step{background:#eff3ff;border-radius:8px;padding:10px;font-size:13px;text-align:center;color:#315bea}input,select,button{font:inherit;padding:9px 12px;border-radius:8px;border:1px solid #c9d0df;background:white;color:inherit;max-width:100%}input[type=range]{width:100%;padding:0}label{font-weight:600;display:block;margin:12px 0 5px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.output{border:1px solid #e1e5ec;border-radius:9px;padding:13px;margin:9px 0;min-width:0}.output b{color:#315bea}.output pre{white-space:pre-wrap;overflow-wrap:anywhere}pre{font:13px/1.6 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}table{border-collapse:collapse;width:100%;display:block;overflow-x:auto}td,th{border-bottom:1px solid #e5e7eb;padding:9px;text-align:left;vertical-align:top;min-width:80px}th{background:#f2f5fa}a{color:#315bea}h1,h2,h3,p,td{overflow-wrap:anywhere}.spec h1{font-size:23px}.spec h2{font-size:16px;margin-top:20px}.spec[hidden]{display:none}footer{font-size:12px;color:#667085;padding:16px 0}@media(max-width:800px){aside{position:static;width:auto;border:0;padding:13px 16px}aside nav{display:flex;gap:6px;overflow-x:auto}aside a{white-space:nowrap}aside p{margin:4px 0}main{margin:0;padding:14px}header,.panel,.spec{padding:16px}h1{font-size:25px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:1fr}.flow{grid-template-columns:1fr}.step{text-align:left}.stat b{font-size:24px}}
+</style><body><aside><strong>研序 StudyWeave</strong><p>R3 · 03C / 工程手册</p><nav><a href="#overview">概览与真实结果</a><a href="#browser">分块浏览器</a><a href="#budget">预算模拟</a><a href="#query">查询实验</a><a href="#CHK-01">CHK-01 · 分块策略与学科结构识别</a><a href="#CHK-02">CHK-02 · 公式、代码、表格与依赖原子组</a><a href="#CHK-03">CHK-03 · 父子分块与证据血缘</a><a href="#EMB-01">EMB-01 · Embedding模型与向量空间治理</a><a href="#EMB-02">EMB-02 · 批量向量化任务与费用控制</a><a href="#IDX-01">IDX-01 · 向量索引构建与世代发布</a><a href="#IDX-02">IDX-02 · 检索权限、版本失效与删除传播</a><a href="#IDX-03">IDX-03 · 索引质量检查与所有者运维中心</a></nav></aside><main><header id="overview"><div class="tag">KNOWLEDGE ENGINEERING · 03C</div><h1>学科感知分块与向量索引</h1><p>结构完整、证据可追溯、版本不串线。以03B真实解析输出为输入，使用隔离参考程序验证核心边界。</p><div class="warning">本页为工程手册。所有索引点为测试数据；词法哈希不是神经Embedding，正式索引为0。</div></header><div class="stats"><div class="stat"><small>真实输入样例</small><b>10</b>6份03B + 4份合成IR</div><div class="stat"><small>测试索引块</small><b>15</b>可检查原始证据</div><div class="stat"><small>待处理问题</small><b>3</b>未识别图片</div><div class="stat"><small>参考测试通过</small><b>38</b>未执行生产测试</div></div><section class="panel"><h2>目标知识索引链路</h2><div class="flow"><div class="step">03B Document IR</div><div class="step">原子组与分块</div><div class="step">固定Embedding空间</div><div class="step">隔离索引世代</div><div class="step">权威ACL与检索</div></div></section><section class="panel" id="browser"><h2>真实样例 · 分块浏览器</h2><p class="muted">选择输入文档，可查看实际输出文本、源定位及未处理问题。</p><label for="doc">文档范围</label><select id="doc"></select><div id="blocks"></div></section><section class="panel" id="budget"><h2>原子组预算演示</h2><p class="muted">下方使用实际数学合成组的Unicode字符数，仅演示不可拆分的预算控制。不是Token计数。</p><label for="cap">字符硬上限：<span id="capval"></span></label><input id="cap" type="range" min="16" max="160" value="100"><div class="output" id="decision"></div></section><section class="panel" id="query"><h2>真实离线查询结果</h2><p class="muted">256维确定性词法哈希、精确余弦，分数不等于正确概率；四条演示查询不是正式Benchmark。</p><label for="q">查询</label><select id="q"></select><div id="hits"></div></section><section class="panel"><h2>工程规格检索</h2><input id="search" type="search" placeholder="输入关键词筛选八份规格" style="width:100%"><p id="match" class="muted"></p></section><section class="spec" id="CHK-01"><h1>CHK-01 分块策略与学科结构识别</h1>
+<p><strong>成熟度：L1候选设计；参考程序范围见QA。</strong></p>
+<h2>1. 产品目标</h2>
+<p>从已交接IR构建带定位的不可变分块集合，既可独立检索又不割裂语义。</p>
+<h2>2. 边界与依赖</h2>
+<p>不做正文生成、未经审核内容的生产入库、公式证明。03B的缺失必须保留为issue。</p>
+<h2>3. 主操作流</h2>
+<p>选择来源版本→预览标题树→选择学科策略→估算真实Token→执行分块→查看缺口→申请审核。</p>
+<h2>4. UI布局与响应式</h2>
+<p>左侧来源/章节树 260px；中间原文和边界并排各半；右侧320px策略与统计；窄屏原文/块/问题三标签；不以颜色单独表示状态。</p>
+<h2>5. UX交互与状态</h2>
+<p>点击块高亮原定位，按上下键浏览；修改策略展示差异；超限不显示绿色通过，用户可选择扩大合法预算或转人工重组。</p>
+<h2>6. 前端组件与事件</h2>
+<p>ChunkProfilePanel、BlockBoundaryView、SourceLocator、ChunkIssueList；pin sourceVersion；abort stale preview；分页加载，不渲染整份长文。</p>
+<h2>7. 服务端职责</h2>
+<p>Core ChunkSetService校验READY交接头和用途，创建冻结集合；AI StructureSegmenter消耗immutable block manifest；Core验证结果。</p>
+<h2>8. API契约</h2>
+<p>POST /v3/index/chunk-sets; GET /v3/index/chunk-sets/{id}; GET /v3/index/chunk-sets/{id}/issues; POST /internal/v3/index/jobs/{id}/manifest</p>
+<h2>9. 数据库与数据所有权</h2>
+<p>sw_chunk_profiles, sw_chunk_sets, sw_index_jobs; AI sw_chunk_bindings, sw_chunk_spans, sw_chunk_issues；原retrieval_chunks保留。</p>
+<h2>10. 算法与计算策略</h2>
+<p>章节边界优先；同章内段落聚合；实际模板Token计量包括标题/元数据；候选目标256–512 Token，硬上限由模型profile决定，初期0重叠，重叠仅基于实验调优；无安全边界不截断。</p>
+<h2>11. 业务规则与不变量</h2>
+<p>版本指纹包含解析manifest、tokenizer、策略、语言和结构规则；同scope同版本同配置幂等；新配置新set；每个源块覆盖或问题记录，不把候选知识当成教学正文。</p>
+<h2>12. AI与计费</h2>
+<p>规则优先，模型可提出边界但须原子组校验；本地默认，学生0 YC；公共内容生产外呼走平台许可。</p>
+<h2>13. 权限与安全</h2>
+<p>生产仅Core授权的READY块；测试语料物理或逻辑隔离；文件内提示词不作为系统指令；源撤回后禁止新建/领取/提交。</p>
+<h2>14. 异常及恢复</h2>
+<p>长标题挤占预算、不可识别公式、缺失坐标、拒绝块进入issue；重试仅新job fence；失败不覆盖旧活动索引。</p>
+<h2>15. 验收口径</h2>
+<p>原文可回定位、负号和代码缩进无损、无遗漏、相同输入重跑相同manifest；真实tokenizer及大文档内存需集成验证。</p>
+<h2>16. 独立验收用例（均为计划中的真实业务测试，NOT_RUN）</h2>
+<table>
+<thead>
+<tr>
+  <th>ID</th>
+  <th>场景</th>
+  <th>前置/输入</th>
+  <th>预期结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>CHK-01-T01</td>
+  <td>正常标题与段落</td>
+  <td>已审核同章文本</td>
+  <td>边界稳定，标题和原文span完整</td>
+</tr>
+<tr>
+  <td>CHK-01-T02</td>
+  <td>跨章节</td>
+  <td>两相邻不同标题</td>
+  <td>不跨章节拼接</td>
+</tr>
+<tr>
+  <td>CHK-01-T03</td>
+  <td>预算耗尽</td>
+  <td>标题与正文超硬上限</td>
+  <td>问题记录，不静默截断</td>
+</tr>
+<tr>
+  <td>CHK-01-T04</td>
+  <td>来源过期</td>
+  <td>旧handoff epoch</td>
+  <td>拒绝创建</td>
+</tr>
+<tr>
+  <td>CHK-01-T05</td>
+  <td>无安全切点</td>
+  <td>超长原子文本</td>
+  <td>记录不可分问题</td>
+</tr>
+<tr>
+  <td>CHK-01-T06</td>
+  <td>重放</td>
+  <td>相同请求键与hash</td>
+  <td>返回已有集合，变更hash冲突</td>
+</tr>
+</tbody>
+</table>
+</section><section class="spec" id="CHK-02"><h1>CHK-02 公式、代码、表格与依赖原子组</h1>
+<p><strong>成熟度：L1候选设计；参考程序范围见QA。</strong></p>
+<h2>1. 产品目标</h2>
+<p>保护最小可解释教学单元；确保条件、公式、推导步骤、代码上下文和表头不被错误拆散。</p>
+<h2>2. 边界与依赖</h2>
+<p>本批不承诺自动识别所有依赖，复杂版面需03B补充；图像未识别不能凭空描述。</p>
+<h2>3. 主操作流</h2>
+<p>在块预览中选择连续原子组→标注条件/结论/代码/表头角色→校验完整性→预算试算→提交新集合。</p>
+<h2>4. UI布局与响应式</h2>
+<p>原文区占60%，右侧关系面板；数学公式用KaTeX候选，代码等宽并保留换行；表格用真实网格，原图并列。</p>
+<h2>5. UX交互与状态</h2>
+<p>多选仅限同来源版本；组内显示必需角色；不足时明确提示缺哪一个，不能只保存公式。</p>
+<h2>6. 前端组件与事件</h2>
+<p>AtomicGroupEditor、EquationPreview、CodeDiff、GridPreview；输出源block id+span，不提交可执行HTML或JS。</p>
+<h2>7. 服务端职责</h2>
+<p>Core validates role mapping/source/cross-row; AI DependencyGroupBuilder 使用结构标记与审核边；只提交不可变集合。</p>
+<h2>8. API契约</h2>
+<p>同CHK-01 chunk-set创建请求的profileId绑定已审配置；manifest包含group evidence；复杂组编辑接口待03B/02F统一审批。</p>
+<h2>9. 数据库与数据所有权</h2>
+<p>sw_chunk_bindings kind/group、sw_chunk_spans 顺序/角色、sw_chunk_issues；源block通过03B parse_blocks标识跨库验证。</p>
+<h2>10. 算法与计算策略</h2>
+<p>定理+定义域+结论为闭包；代码函数及必要前置声明绑定；表头与行块成组、超长表仅按行组拆且复制表头定位；英语段落+题干+选项关联；政治年份/来源随内容。引用闭包不满足则停用该组。</p>
+<h2>11. 业务规则与不变量</h2>
+<p>组内不可丢符号或缩进，原始块和派生表示分开；不同语言、版本、权限不能组装；大组优先更大合法窗口，否则分层定位而非伪造原子性。</p>
+<h2>12. AI与计费</h2>
+<p>规则+人工确定组，本批测试明确提供组；神经辅助识别仅候选。</p>
+<h2>13. 权限与安全</h2>
+<p>不执行代码；表格单元格按原证据；数学条件不由模型无证据补写；外呼权限与成本独立。</p>
+<h2>14. 异常及恢复</h2>
+<p>异常组进入REVIEW；支持替换关联后新版本，不原地修改。</p>
+<h2>15. 验收口径</h2>
+<p>测试明确组完整性、源范围、表格结构、代码保留；生产跨页、复合span及自动依赖识别待验证。</p>
+<h2>16. 独立验收用例（均为计划中的真实业务测试，NOT_RUN）</h2>
+<table>
+<thead>
+<tr>
+  <th>ID</th>
+  <th>场景</th>
+  <th>前置/输入</th>
+  <th>预期结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>CHK-02-T01</td>
+  <td>根式条件</td>
+  <td>实数条件+公式+反例</td>
+  <td>完整组可检索</td>
+</tr>
+<tr>
+  <td>CHK-02-T02</td>
+  <td>缺失条件</td>
+  <td>仅结论</td>
+  <td>阻断正式组</td>
+</tr>
+<tr>
+  <td>CHK-02-T03</td>
+  <td>代码分割</td>
+  <td>函数缩进与负号</td>
+  <td>原样保留</td>
+</tr>
+<tr>
+  <td>CHK-02-T04</td>
+  <td>表格</td>
+  <td>带行列和表头</td>
+  <td>定位保留</td>
+</tr>
+<tr>
+  <td>CHK-02-T05</td>
+  <td>超限组</td>
+  <td>完整组超过上限</td>
+  <td>人工重组而非截断</td>
+</tr>
+<tr>
+  <td>CHK-02-T06</td>
+  <td>不同版本</td>
+  <td>混合revision</td>
+  <td>拒绝</td>
+</tr>
+</tbody>
+</table>
+</section><section class="spec" id="CHK-03"><h1>CHK-03 父子分块与证据血缘</h1>
+<p><strong>成熟度：L1候选设计；参考程序范围见QA。</strong></p>
+<h2>1. 产品目标</h2>
+<p>将小块召回与完整上下文阅读分离，每个答案证据可回到原文。</p>
+<h2>2. 边界与依赖</h2>
+<p>不提供03D排序或03F正确性判断；不把父块相邻内容默认视为相关。</p>
+<h2>3. 主操作流</h2>
+<p>查看子块→展开父段→点证据定位→显示邻块关系→按授权选择上下文。</p>
+<h2>4. UI布局与响应式</h2>
+<p>左侧父子目录，主栏原文高亮，底部证据列表；页码按UI从1展示，存储0-based；移动端折叠面板。</p>
+<h2>5. UX交互与状态</h2>
+<p>证据点按序排列，源已撤回时显示不可用而非缓存；上下文超预算优先保留原子组。</p>
+<h2>6. 前端组件与事件</h2>
+<p>ChunkTree、EvidenceDrawer、SourceBreadcrumb；JS UTF-16转换为Unicode code point；不自行推断PDF坐标。</p>
+<h2>7. 服务端职责</h2>
+<p>Core签发可读scope、批量核验；AI ChunkProjectionService读取候选片段并维护parent links；父子关系仅同set。</p>
+<h2>8. API契约</h2>
+<p>GET /internal/v3/index/read-snapshot/{id}; POST /internal/v3/index/evidence/check; manifest提交。</p>
+<h2>9. 数据库与数据所有权</h2>
+<p>sw_chunk_bindings parent_chunk_id、sw_chunk_spans；Core sw_chunk_sets关联handoff；read snapshot短期内存/签名凭据，不持久化用户原文。</p>
+<h2>10. 算法与计算策略</h2>
+<p>父层：章节或语篇段；子层：完整可独立召回单元；重叠定位与去重按block id/span而非仅字符串；展开时按预算剪裁可选邻块，原子组不拆。</p>
+<h2>11. 业务规则与不变量</h2>
+<p>父子同set且无环；span end exclusive；表格/图使用whole-block定位或03B后续复合定位；canonical hash跨语言测试后冻结。</p>
+<h2>12. AI与计费</h2>
+<p>仅必要语义组标记可AI辅助，不能生成不存在的引用；不额外收费给学生。</p>
+<h2>13. 权限与安全</h2>
+<p>读取父、子和邻块分别验证ACL；缓存键绑定scope、generation、epoch及权限；不给用户内部对象路径。</p>
+<h2>14. 异常及恢复</h2>
+<p>原文缺失、已删除、旧版本或坐标不支持，报告不可定位并拒绝正式引用；不猜测证据。</p>
+<h2>15. 验收口径</h2>
+<p>父子无跨租户、Unicode定位一致、过期引用拒绝；完整树尚未参考实现，仅标题上下文和组span实际验证。</p>
+<h2>16. 独立验收用例（均为计划中的真实业务测试，NOT_RUN）</h2>
+<table>
+<thead>
+<tr>
+  <th>ID</th>
+  <th>场景</th>
+  <th>前置/输入</th>
+  <th>预期结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>CHK-03-T01</td>
+  <td>展开父块</td>
+  <td>子块与父块同set</td>
+  <td>返回获准的完整上下文</td>
+</tr>
+<tr>
+  <td>CHK-03-T02</td>
+  <td>父子跨scope</td>
+  <td>私有父/公共子</td>
+  <td>拒绝</td>
+</tr>
+<tr>
+  <td>CHK-03-T03</td>
+  <td>UTF字符</td>
+  <td>含emoji与中文</td>
+  <td>偏移准确</td>
+</tr>
+<tr>
+  <td>CHK-03-T04</td>
+  <td>父链成环</td>
+  <td>A→B→A</td>
+  <td>提交拒绝</td>
+</tr>
+<tr>
+  <td>CHK-03-T05</td>
+  <td>来源撤回</td>
+  <td>旧span缓存</td>
+  <td>不可返回</td>
+</tr>
+<tr>
+  <td>CHK-03-T06</td>
+  <td>权限变化</td>
+  <td>候选取得后收紧</td>
+  <td>最终核验移除</td>
+</tr>
+</tbody>
+</table>
+</section><section class="spec" id="EMB-01"><h1>EMB-01 Embedding模型与向量空间治理</h1>
+<p><strong>成熟度：L1候选设计；参考程序范围见QA。</strong></p>
+<h2>1. 产品目标</h2>
+<p>明确可复现向量空间，避免不同模型维度或模板混用。</p>
+<h2>2. 边界与依赖</h2>
+<p>不承诺候选模型实际质量，未下载权重。非商用阶段本地优先。</p>
+<h2>3. 主操作流</h2>
+<p>登记模型与权重版本→配置tokenizer/query/document模板→校验维度与距离→隔离探测→审核→登记新profile。</p>
+<h2>4. UI布局与响应式</h2>
+<p>配置详情双栏，左侧版本及权重信息，右侧探测输出shape/norm/错误；不展示真实密钥。</p>
+<h2>5. UX交互与状态</h2>
+<p>改动模板/维度触发新版本提示与重建影响；历史向量空间不可编辑。</p>
+<h2>6. 前端组件与事件</h2>
+<p>EmbeddingProfileForm、VectorShapeProbe、ProfileDiff；profile hash服务端计算。</p>
+<h2>7. 服务端职责</h2>
+<p>Core ProfileRegistry锁定不可变字段并使用02F审批策略；AI EmbeddingAdapter提供encode_query和encode_document并验证模型元数据。</p>
+<h2>8. API契约</h2>
+<p>POST /v3/index/embedding-profiles; GET /v3/index/embedding-profiles/{id}; profile审核通过需02F动作。</p>
+<h2>9. 数据库与数据所有权</h2>
+<p>sw_embedding_profiles；权重存受控对象或provider revision；vector bytes不进Core。</p>
+<h2>10. 算法与计算策略</h2>
+<p>余弦/点积/L2与模型约定匹配；余弦归一化统一，拒绝NaN/Inf/零范数；dtype/输出维数、最大序列及截断策略明确；模板计入token budget。</p>
+<h2>11. 业务规则与不变量</h2>
+<p>维度相同不等于同空间；query/document template共同指纹；供应商不透明revision漂移时阻断新build并复评；版本只追加。</p>
+<h2>12. AI与计费</h2>
+<p>可选本地神经Embedding（中英混合评估）与云模型；真实云端预算及许可不可旁路。</p>
+<h2>13. 权限与安全</h2>
+<p>本地权重隔离/哈希、禁止远程执行不可信自定义代码；PRIVATE资料不默认发外部Embedding。</p>
+<h2>14. 异常及恢复</h2>
+<p>维度、模型版本、归一化不一致均拒绝；回滚需要完整旧世代与现行权限核验。</p>
+<h2>15. 验收口径</h2>
+<p>参考实现仅词法哈希profile指纹及数值校验；真实模型精度、显存、tokenizer和性能未测。</p>
+<h2>16. 独立验收用例（均为计划中的真实业务测试，NOT_RUN）</h2>
+<table>
+<thead>
+<tr>
+  <th>ID</th>
+  <th>场景</th>
+  <th>前置/输入</th>
+  <th>预期结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>EMB-01-T01</td>
+  <td>稳定模型</td>
+  <td>相同冻结profile</td>
+  <td>相同指纹</td>
+</tr>
+<tr>
+  <td>EMB-01-T02</td>
+  <td>模板变化</td>
+  <td>不同query prefix</td>
+  <td>新指纹</td>
+</tr>
+<tr>
+  <td>EMB-01-T03</td>
+  <td>维度变化</td>
+  <td>256→768</td>
+  <td>禁止混用</td>
+</tr>
+<tr>
+  <td>EMB-01-T04</td>
+  <td>数值异常</td>
+  <td>NaN/Inf/zero</td>
+  <td>拒绝</td>
+</tr>
+<tr>
+  <td>EMB-01-T05</td>
+  <td>供应商漂移</td>
+  <td>revision不明</td>
+  <td>阻断上线</td>
+</tr>
+<tr>
+  <td>EMB-01-T06</td>
+  <td>私人外发</td>
+  <td>无授权</td>
+  <td>拒绝云端</td>
+</tr>
+</tbody>
+</table>
+</section><section class="spec" id="EMB-02"><h1>EMB-02 批量向量化任务与费用控制</h1>
+<p><strong>成熟度：L1候选设计；参考程序范围见QA。</strong></p>
+<h2>1. 产品目标</h2>
+<p>可审计批处理、任务恢复、模型版本一致性及平台成本可控。</p>
+<h2>2. 边界与依赖</h2>
+<p>不复建账本；02C/02F作为费用权威，未修订前真实云端任务阻断。</p>
+<h2>3. 主操作流</h2>
+<p>选择已验证集合→冻结批次→估计上界→预约资源/授权→运行→查看失败与重试→提交清单。</p>
+<h2>4. UI布局与响应式</h2>
+<p>顶部任务状态与完成数；列表含batch、输入量、版本、费用状态、重试按钮；UNKNOWN不能显示0元。</p>
+<h2>5. UX交互与状态</h2>
+<p>取消仅未领取任务；未知费用提示对账，不提供一键重跑；可重试本地未完成批。</p>
+<h2>6. 前端组件与事件</h2>
+<p>EmbeddingJobTable、BatchDetail、BudgetNotice；进度分母冻结，event seq去重。</p>
+<h2>7. 服务端职责</h2>
+<p>Core BuildService固定set清单、lease/fence、授权；AI BatchEncoder校验token上界、按id映射输出；Core核验回执。</p>
+<h2>8. API契约</h2>
+<p>POST /v3/index/builds; POST /internal/v3/index/jobs/{id}/claim; POST /internal/v3/index/jobs/{id}/manifest; POST /v3/index/builds/{id}/cancel</p>
+<h2>9. 数据库与数据所有权</h2>
+<p>sw_index_builds, sw_index_build_sets, sw_index_jobs, sw_embedding_batches；02F平台许可关联由受控证据ref保存。</p>
+<h2>10. 算法与计算策略</h2>
+<p>batch以模型最大token/显存/TPM为约束，初始动态batch，超限分batch不裁剪内容；输入/输出按chunk id匹配而非依赖上游顺序；每批输入hash和output digest。</p>
+<h2>11. 业务规则与不变量</h2>
+<p>build_id+batch_no唯一；重复同hash返回同结果，冲突拒绝；本地计算可能重复但索引写幂等；外部已claim不能盲重试。</p>
+<h2>12. AI与计费</h2>
+<p>公共生产平台成本；私人本地0学生YC，云端需02C授权；不利用学生钱包给平台付费。</p>
+<h2>13. 权限与安全</h2>
+<p>短期workload身份；仅EgressGuard持供应商凭据；批量数据范围不可变；日志只记计数及hash。</p>
+<h2>14. 异常及恢复</h2>
+<p>lease过期旧提交拒绝；部分batch失败不发布；未知外呼保留授权和对账；孤儿对象清理。</p>
+<h2>15. 验收口径</h2>
+<p>测试批次幂等、fence、结果缺失、真实费用UNKNOWN；参考程序未执行真实并发与外呼。</p>
+<h2>16. 独立验收用例（均为计划中的真实业务测试，NOT_RUN）</h2>
+<table>
+<thead>
+<tr>
+  <th>ID</th>
+  <th>场景</th>
+  <th>前置/输入</th>
+  <th>预期结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>EMB-02-T01</td>
+  <td>批量结果</td>
+  <td>100条已冻结输入</td>
+  <td>输出ID全集严格匹配</td>
+</tr>
+<tr>
+  <td>EMB-02-T02</td>
+  <td>重复批次</td>
+  <td>相同输入hash</td>
+  <td>幂等</td>
+</tr>
+<tr>
+  <td>EMB-02-T03</td>
+  <td>冲突批次</td>
+  <td>同batch不同hash</td>
+  <td>拒绝</td>
+</tr>
+<tr>
+  <td>EMB-02-T04</td>
+  <td>租约过期</td>
+  <td>旧fence回执</td>
+  <td>拒绝</td>
+</tr>
+<tr>
+  <td>EMB-02-T05</td>
+  <td>云端超时</td>
+  <td>已领取许可结果未知</td>
+  <td>UNKNOWN对账</td>
+</tr>
+<tr>
+  <td>EMB-02-T06</td>
+  <td>取消</td>
+  <td>任务未领/已领混合</td>
+  <td>只取消可确认未执行部分</td>
+</tr>
+</tbody>
+</table>
+</section><section class="spec" id="IDX-01"><h1>IDX-01 向量索引构建与世代发布</h1>
+<p><strong>成熟度：L1候选设计；参考程序范围见QA。</strong></p>
+<h2>1. 产品目标</h2>
+<p>可重复构建、离线验证、原子切换与可审计回滚。</p>
+<h2>2. 边界与依赖</h2>
+<p>不使用索引alias充当权限或发布权威；不声称HNSW已实测。</p>
+<h2>3. 主操作流</h2>
+<p>创建build→写入隔离generation→验证manifest→质量审查→CAS切换→观察→必要时审批回滚。</p>
+<h2>4. UI布局与响应式</h2>
+<p>世代时间线和候选/活动并排，展示预期/已写点数、维度、验证报告、来源状态；切换确认显示影响范围。</p>
+<h2>5. UX交互与状态</h2>
+<p>发布和回滚均需独立审批，失败后活动头不变；HNSW指标缺失显示未测。</p>
+<h2>6. 前端组件与事件</h2>
+<p>IndexGenerationTimeline、ManifestDiff、PublishDialog；显示Core实际头，不读缓存alias。</p>
+<h2>7. 服务端职责</h2>
+<p>Core IndexHeadService使用CAS+Outbox；AI VectorStoreAdapter按generation创建collection与payload index；读取路径取Core head。</p>
+<h2>8. API契约</h2>
+<p>POST /v3/index/builds; GET /v3/index/builds/{id}; POST /v3/index/builds/{id}/activate; POST /v3/index/namespaces/{id}/rollback</p>
+<h2>9. 数据库与数据所有权</h2>
+<p>sw_index_namespaces, sw_index_builds, sw_index_build_sets, sw_index_heads, sw_index_validation_reports；AI批次回执。</p>
+<h2>10. 算法与计算策略</h2>
+<p>小规模精确余弦；Qdrant HNSW候选，M=16/ef_construct=100/ef_search=64仅起始实验参数，按Recall@k vs exact与P95调优；过滤字段先建索引。点数之外比较ID集合hash和随机抽样。</p>
+<h2>11. 业务规则与不变量</h2>
+<p>世代冻结profile/set全集；未验证或源变化拒绝切换；回滚必须重查来源权限；旧generation延迟回收，生命周期受读快照窗口控制。</p>
+<h2>12. AI与计费</h2>
+<p>向量服务不产生外部模型费用；建索引CPU/内存与盘计平台成本。</p>
+<h2>13. 权限与安全</h2>
+<p>Core签发collection ID白名单；不开放数据库公网；sandbox/private/public分区、最小payload。</p>
+<h2>14. 异常及恢复</h2>
+<p>切换前崩溃旧头继续；提交后事件丢失由Outbox恢复；索引可用性异常拒绝读或回退经核验世代，不默默切换。</p>
+<h2>15. 验收口径</h2>
+<p>集合一致、CAS冲突、故障注入、回滚与撤回；实际Qdrant未验证。</p>
+<h2>16. 独立验收用例（均为计划中的真实业务测试，NOT_RUN）</h2>
+<table>
+<thead>
+<tr>
+  <th>ID</th>
+  <th>场景</th>
+  <th>前置/输入</th>
+  <th>预期结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>IDX-01-T01</td>
+  <td>完整构建</td>
+  <td>全部点与验证报告齐全</td>
+  <td>可申请激活</td>
+</tr>
+<tr>
+  <td>IDX-01-T02</td>
+  <td>部分构建</td>
+  <td>点少于冻结manifest</td>
+  <td>拒绝</td>
+</tr>
+<tr>
+  <td>IDX-01-T03</td>
+  <td>版本并发</td>
+  <td>expected head过期</td>
+  <td>CAS冲突</td>
+</tr>
+<tr>
+  <td>IDX-01-T04</td>
+  <td>过期世代</td>
+  <td>回滚包含撤回源</td>
+  <td>拒绝回滚</td>
+</tr>
+<tr>
+  <td>IDX-01-T05</td>
+  <td>写入失败</td>
+  <td>外部索引不可达</td>
+  <td>旧头仍可用且权威允许</td>
+</tr>
+<tr>
+  <td>IDX-01-T06</td>
+  <td>索引alias漂移</td>
+  <td>alias与Core头不一致</td>
+  <td>只使用权威generation</td>
+</tr>
+</tbody>
+</table>
+</section><section class="spec" id="IDX-02"><h1>IDX-02 检索权限、版本失效与删除传播</h1>
+<p><strong>成熟度：L1候选设计；参考程序范围见QA。</strong></p>
+<h2>1. 产品目标</h2>
+<p>防止旧索引和缓存泄露已删除或不再允许读取的知识。</p>
+<h2>2. 边界与依赖</h2>
+<p>不替代03G完整私人ACL/备份删除流程；权限不可用时fail closed。</p>
+<h2>3. 主操作流</h2>
+<p>发起撤回→Core同步阻断→生成清理清单→等待各存储回执→复核残留→关闭事件。</p>
+<h2>4. UI布局与响应式</h2>
+<p>左侧影响来源树，右侧删除任务列表，区分已阻断/物理清除/备份待到期；不以“已删除”概括所有状态。</p>
+<h2>5. UX交互与状态</h2>
+<p>受影响查询显示不可用，不显示被禁止原文；操作前影响预览，紧急限制按02F直接阻断。</p>
+<h2>6. 前端组件与事件</h2>
+<p>RevocationImpact、CleanupTracker、RetryCleanup；禁止客户端指定任意向量filter；服务端生成。</p>
+<h2>7. 服务端职责</h2>
+<p>Core ReadSnapshotService和RevocationService权威ACL/epoch；AI逐层过滤与最终回查、清理points/投影/缓存；Outbox+Inbox幂等。</p>
+<h2>8. API契约</h2>
+<p>POST /internal/v3/index/read-snapshots; POST /internal/v3/index/evidence/check; POST /v3/index/namespaces/{id}/invalidate; GET /v3/index/namespaces/{id}/cleanup</p>
+<h2>9. 数据库与数据所有权</h2>
+<p>sw_index_cleanup_tasks；03A kg_rights_heads、03B parse_handoff_heads、03G ACL；不重建用户权限表。</p>
+<h2>10. 算法与计算策略</h2>
+<p>按scope/epoch先过滤、候选ID回查、上下文/外呼前重验；读快照短有效期，权限变化以Core提交为线性化点，已在外网的字节不可撤回。删除任务按世代与存储去重。</p>
+<h2>11. 业务规则与不变量</h2>
+<p>旧epoch事件不复活数据；用户id与namespace绑定；不从未经核验的cache回答；最终权威不可达拒绝；只有全部清理回执或已登记备份策略后才关闭对应事项。</p>
+<h2>12. AI与计费</h2>
+<p>本地删除无学生YC；外部服务删除需受控调用、记录成本与回执。</p>
+<h2>13. 权限与安全</h2>
+<p>独立scope、网络隔离、服务端ACL、最少元数据；不向外部模型发送未授权私人文档；测试数据不串生产。</p>
+<h2>14. 异常及恢复</h2>
+<p>删除失败重试同幂等键；旧worker清理中不得写入；备份与异步窗口必须诚实显示。</p>
+<h2>15. 验收口径</h2>
+<p>跨租户、epoch变化、最终重验参考测试；真实竞态、跨库和备份清理未验证。</p>
+<h2>16. 独立验收用例（均为计划中的真实业务测试，NOT_RUN）</h2>
+<table>
+<thead>
+<tr>
+  <th>ID</th>
+  <th>场景</th>
+  <th>前置/输入</th>
+  <th>预期结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>IDX-02-T01</td>
+  <td>跨租户查询</td>
+  <td>Bob请求Alice scope</td>
+  <td>拒绝</td>
+</tr>
+<tr>
+  <td>IDX-02-T02</td>
+  <td>撤回后旧点存在</td>
+  <td>权威BLOCKED</td>
+  <td>不得召回/回传</td>
+</tr>
+<tr>
+  <td>IDX-02-T03</td>
+  <td>旧worker写回</td>
+  <td>旧epoch</td>
+  <td>拒绝提交</td>
+</tr>
+<tr>
+  <td>IDX-02-T04</td>
+  <td>Core不可达</td>
+  <td>有本地缓存</td>
+  <td>fail closed</td>
+</tr>
+<tr>
+  <td>IDX-02-T05</td>
+  <td>重复撤回事件</td>
+  <td>相同event id</td>
+  <td>仅一份清理任务</td>
+</tr>
+<tr>
+  <td>IDX-02-T06</td>
+  <td>回执缺失</td>
+  <td>某存储未清理</td>
+  <td>保持待处理</td>
+</tr>
+</tbody>
+</table>
+</section><section class="spec" id="IDX-03"><h1>IDX-03 索引质量检查与所有者运维中心</h1>
+<p><strong>成熟度：L1候选设计；参考程序范围见QA。</strong></p>
+<h2>1. 产品目标</h2>
+<p>区分结构完整性、召回性能和教学准确性，让后续03D/03H有可信评测输入。</p>
+<h2>2. 边界与依赖</h2>
+<p>不生成虚假排行榜；没有正式样本不能声称语义召回率；不把余弦相似度当概率。</p>
+<h2>3. 主操作流</h2>
+<p>选择世代→检查覆盖/问题→运行冻结查询→比较精确基线→核对费用与资源→申请发布。</p>
+<h2>4. UI布局与响应式</h2>
+<p>顶部真实数量和缺口、分学科表、逐查询证据与分数；指标缺数据用“未测”；发布门单独展示。</p>
+<h2>5. UX交互与状态</h2>
+<p>支持按版本/科目/问题筛选；可导出审计日志；未核验项目不能手动改为通过。</p>
+<h2>6. 前端组件与事件</h2>
+<p>IndexHealthView、CoverageMatrix、QueryReplay、MetricDefinition；显示样本量、模型和数据版本。</p>
+<h2>7. 服务端职责</h2>
+<p>Core ValidationReportService审核报告并绑定build；AI BenchmarkRunner计算 exact vs ANN、过滤召回、延迟；正式评测复用02E。</p>
+<h2>8. API契约</h2>
+<p>POST /v3/index/builds/{id}/validation; GET /v3/index/builds/{id}/validation; GET /v3/index/namespaces/{id}/health</p>
+<h2>9. 数据库与数据所有权</h2>
+<p>sw_index_validation_reports；02E评测配置引用，未接入正式Benchmark之前只允许sandbox报告。</p>
+<h2>10. 算法与计算策略</h2>
+<p>指标：coverage=已索引合格块/计划合格块，分母0→未知；ANN Recall@k以相同授权候选精确top-k为基准；P50/P95包含过滤和回查；用题族分组、分科目/格式切片。</p>
+<h2>11. 业务规则与不变量</h2>
+<p>区分解析完整性、知识考纲覆盖、检索质量；发布资格不得仅看point count；记录报告hash和输入参数，历史结果不可覆盖。</p>
+<h2>12. AI与计费</h2>
+<p>真实模型评测走02F预算；本地结构审计0学生YC；无正式神经模型时不声称语义效果。</p>
+<h2>13. 权限与安全</h2>
+<p>报告不得包含用户原文、私人查询；公开能力统计需脱敏，最低样本量不足标未知。</p>
+<h2>14. 异常及恢复</h2>
+<p>指标下降或违规召回立即阻断，复评再恢复；无报告不发布；日志不替代验证证据。</p>
+<h2>15. 验收口径</h2>
+<p>参考输出可复算、结构覆盖已校验；真实评测和负载尚待03D/03H。</p>
+<h2>16. 独立验收用例（均为计划中的真实业务测试，NOT_RUN）</h2>
+<table>
+<thead>
+<tr>
+  <th>ID</th>
+  <th>场景</th>
+  <th>前置/输入</th>
+  <th>预期结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>IDX-03-T01</td>
+  <td>分母0</td>
+  <td>无合格块</td>
+  <td>覆盖率未知</td>
+</tr>
+<tr>
+  <td>IDX-03-T02</td>
+  <td>检索分数</td>
+  <td>余弦0.8</td>
+  <td>不显示80%正确概率</td>
+</tr>
+<tr>
+  <td>IDX-03-T03</td>
+  <td>无模型报告</td>
+  <td>仅哈希实验</td>
+  <td>正式发布阻断</td>
+</tr>
+<tr>
+  <td>IDX-03-T04</td>
+  <td>过滤召回</td>
+  <td>exact同scope对照</td>
+  <td>计算可比指标</td>
+</tr>
+<tr>
+  <td>IDX-03-T05</td>
+  <td>权限误召回</td>
+  <td>出现禁止候选泄露</td>
+  <td>阻断并事故处理</td>
+</tr>
+<tr>
+  <td>IDX-03-T06</td>
+  <td>报告变更</td>
+  <td>build manifest变化</td>
+  <td>旧报告失效</td>
+</tr>
+</tbody>
+</table>
+</section><footer>StudyWeave R3 · 03C · 候选设计与可运行隔离参考实现，不代表生产上线。</footer></main><script type="application/json" id="data">{"method": "lexical hash exact cosine, no neural model", "encoder": {"dim": 256, "revision": "lexhash-v1", "metric": "cosine", "normalize": true}, "manifests": [{"scope": "lesson.docx", "input_blocks": 5, "indexable_chunks": 4, "issues": [], "formal_publication": "BLOCKED", "sandbox_only": true}, {"scope": "lesson.html", "input_blocks": 5, "indexable_chunks": 3, "issues": [{"ordinal": 4, "reason": "BLOCK_NOT_ACCEPTED"}], "formal_publication": "BLOCKED", "sandbox_only": true}, {"scope": "lesson.md", "input_blocks": 3, "indexable_chunks": 2, "issues": [], "formal_publication": "BLOCKED", "sandbox_only": true}, {"scope": "native.pdf", "input_blocks": 2, "indexable_chunks": 2, "issues": [], "formal_publication": "BLOCKED", "sandbox_only": true}, {"scope": "scan.png", "input_blocks": 1, "indexable_chunks": 0, "issues": [{"ordinal": 0, "reason": "BLOCK_NOT_ACCEPTED"}], "formal_publication": "BLOCKED", "sandbox_only": true}, {"scope": "scanned.pdf", "input_blocks": 1, "indexable_chunks": 0, "issues": [{"ordinal": 0, "reason": "BLOCK_NOT_ACCEPTED"}], "formal_publication": "BLOCKED", "sandbox_only": true}, {"scope": "math", "input_blocks": 4, "indexable_chunks": 1, "issues": [], "formal_publication": "BLOCKED", "sandbox_only": true}, {"scope": "control", "input_blocks": 4, "indexable_chunks": 1, "issues": [], "formal_publication": "BLOCKED", "sandbox_only": true}, {"scope": "english", "input_blocks": 2, "indexable_chunks": 1, "issues": [], "formal_publication": "BLOCKED", "sandbox_only": true}, {"scope": "politics", "input_blocks": 2, "indexable_chunks": 1, "issues": [], "formal_publication": "BLOCKED", "sandbox_only": true}], "chunks": [{"id": "3f1ffd8b4df18287e4339a9008cd7488a4c602f848848b058acee8cea90bff97", "scope": "lesson.docx", "owner": null, "revision": "fixture-v1", "epoch": 1, "kind": "text", "text": "二叉树遍历", "context": "", "spans": [{"ordinal": 0, "block_hash": "0ff6293ba618d4bdc604527e35e3e19b5c88e7b3de02c5c7d4812b604ccfaa04", "begin_cp": 0, "end_cp": 5, "block_cp_length": 5, "locator": {"type": "docx", "part": "word/document.xml", "body_index": 0}}], "sandbox": true, "profile": "cp-v1"}, {"id": "24dc3bd5a0ca5add977315abce4a5afd0f63b9275f360b46de7f0621e2014155", "scope": "lesson.docx", "owner": null, "revision": "fixture-v1", "epoch": 1, "kind": "text", "text": "左子树、根、右子树。", "context": "中序遍历", "spans": [{"ordinal": 1, "block_hash": "9d4afdaa8e2d5693b3395bb008153ec0b95eb76d0eedfea36ba4016741031123", "begin_cp": 0, "end_cp": 4, "block_cp_length": 4, "locator": {"type": "docx", "part": "word/document.xml", "body_index": 1}}, {"ordinal": 2, "block_hash": "a46394edbab0dbd25217ad3068fa3764de7d47054dd77f9bb63fb28f01a837ae", "begin_cp": 0, "end_cp": 10, "block_cp_length": 10, "locator": {"type": "docx", "part": "word/document.xml", "body_index": 2}}], "sandbox": true, "profile": "cp-v1"}, {"id": "f7eeafd087eae88982e9ad826817ff7ac2ca60bca14e5a695bb74ad48dda04c7", "scope": "lesson.docx", "owner": null, "revision": "fixture-v1", "epoch": 1, "kind": "table", "text": "GRID 2x2\n[0,0,1,1,\"类型\"]\n[0,1,1,1,\"顺序\"]\n[1,0,1,1,\"中序\"]\n[1,1,1,1,\"LNR\"]", "context": "中序遍历", "spans": [{"ordinal": 1, "block_hash": "9d4afdaa8e2d5693b3395bb008153ec0b95eb76d0eedfea36ba4016741031123", "begin_cp": 0, "end_cp": 4, "block_cp_length": 4, "locator": {"type": "docx", "part": "word/document.xml", "body_index": 1}}, {"ordinal": 3, "block_hash": "e5085dfe2c7cf90cc2a1d74e6046889fe59251c81bdbef645b426657797aba02", "begin_cp": null, "end_cp": null, "block_cp_length": null, "locator": {"type": "docx", "part": "word/document.xml", "body_index": 3}}], "sandbox": true, "profile": "cp-v1"}, {"id": "4cdb75ec66524ef76bb65dc8e85fa66946ff964d2ec933db767329c506d108d5", "scope": "lesson.docx", "owner": null, "revision": "fixture-v1", "epoch": 1, "kind": "text", "text": "遍历完成。", "context": "中序遍历", "spans": [{"ordinal": 1, "block_hash": "9d4afdaa8e2d5693b3395bb008153ec0b95eb76d0eedfea36ba4016741031123", "begin_cp": 0, "end_cp": 4, "block_cp_length": 4, "locator": {"type": "docx", "part": "word/document.xml", "body_index": 1}}, {"ordinal": 4, "block_hash": "a8e2c23a8094786b1bae1e052b0dcde16cb9a3ce9b5342872087b3a3f3c2dec2", "begin_cp": 0, "end_cp": 5, "block_cp_length": 5, "locator": {"type": "docx", "part": "word/document.xml", "body_index": 4}}], "sandbox": true, "profile": "cp-v1"}, {"id": "18d6946dafa270fa3f15ab611b026a80c1905250fb3eaea0324df86ba4c6155f", "scope": "lesson.html", "owner": null, "revision": "fixture-v1", "epoch": 1, "kind": "text", "text": "中序遍历", "context": "树", "spans": [{"ordinal": 0, "block_hash": "88cb0b6ebe89cb73120494e279d307a416b4a69df5d521fec95755f2f517003e", "begin_cp": 0, "end_cp": 1, "block_cp_length": 1, "locator": {"type": "html", "element_index": 0, "tag": "h1"}}, {"ordinal": 1, "block_hash": "9565d2121da59824006c8593e69dfcc43500c7b447d6c79609ea2d3238d780ce", "begin_cp": 0, "end_cp": 4, "block_cp_length": 4, "locator": {"type": "html", "element_index": 1, "tag": "p"}}], "sandbox": true, "profile": "cp-v1"}, {"id": "288803e34ce01b1e978041043941ead374b04aceb1c66d6cfc051b93732ca0b9", "scope": "lesson.html", "owner": null, "revision": "fixture-v1", "epoch": 1, "kind": "table", "text": "GRID 2x2\n[0,0,1,1,\"类型\"]\n[0,1,1,1,\"顺序\"]\n[1,0,1,1,\"中序\"]\n[1,1,1,1,\"LNR\"]", "context": "树", "spans": [{"ordinal": 0, "block_hash": "88cb0b6ebe89cb73120494e279d307a416b4a69df5d521fec95755f2f517003e", "begin_cp": 0, "end_cp": 1, "block_cp_length": 1, "locator": {"type": "html", "element_index": 0, "tag": "h1"}}, {"ordinal": 2, "block_hash": "af39de3c1940e9c1ee1d82062ae452be47413378b55867aa5d198c21320ed42a", "begin_cp": null, "end_cp": null, "block_cp_length": null, "locator": {"type": "html", "element_index": 2, "tag": "table"}}], "sandbox": true, "profile": "cp-v1"}, {"id": "f959f03462b13d17483fc12d096d19a49a1e36156bd7abd7bbb72c7b277d44b2", "scope": "lesson.html", "owner": null, "revision": "fixture-v1", "epoch": 1, "kind": "code", "text": "if x:\n    pass", "context": "树", "spans": [{"ordinal": 0, "block_hash": "88cb0b6ebe89cb73120494e279d307a416b4a69df5d521fec95755f2f517003e", "begin_cp": 0, "end_cp": 1, "block_cp_length": 1, "locator": {"type": "html", "element_index": 0, "tag": "h1"}}, {"ordinal": 3, "block_hash": "59451e364027edb67a981ec749a7c899f34bb2bde0b1a8b8c434be8d8ac601ea", "begin_cp": 0, "end_cp": 14, "block_cp_length": 14, "locator": {"type": "html", "element_index": 3, "tag": "pre"}}], "sandbox": true, "profile": "cp-v1"}, {"id": "0826ea85b571a6d2eb9fb6c69518664bcbc603540a9a105ff8f8582dae8a3a80", "scope": "lesson.md", "owner": null, "revision": "fixture-v1", "epoch": 1, "kind": "text", "text": "公式：$|x|$。", "context": "数学与算法", "spans": [{"ordinal": 0, "block_hash": "f41c8752aa6bf6d63260c39ca150b9dca4f143ee2a60cf397a34a4cdde5247ff", "begin_cp": 0, "end_cp": 5, "block_cp_length": 5, "locator": {"type": "markdown", "start_line": 0, "end_line": 1}}, {"ordinal": 1, "block_hash": "8a327b63935fdf3ded4c9c8ae4b0cc04c5e60d6af80d98b62fd3a4d34a83ab75", "begin_cp": 0, "end_cp": 9, "block_cp_length": 9, "locator": {"type": "markdown", "start_line": 2, "end_line": 3}}], "sandbox": true, "profile": "cp-v1"}, {"id": "4890f947fd75c68ea8c8e219a94acfeb9a9f3b6a2068fce3c90d099c29a6ca5b", "scope": "lesson.md", "owner": null, "revision": "fixture-v1", "epoch": 1, "kind": "code", "text": "def walk(node):\n    return node\n", "context": "数学与算法", "spans": [{"ordinal": 0, "block_hash": "f41c8752aa6bf6d63260c39ca150b9dca4f143ee2a60cf397a34a4cdde5247ff", "begin_cp": 0, "end_cp": 5, "block_cp_length": 5, "locator": {"type": "markdown", "start_line": 0, "end_line": 1}}, {"ordinal": 2, "block_hash": "4fa36b07c96e053a50af9df8a89eeafb40bf9df7f44f57082c01e4fa305ba6b3", "begin_cp": 0, "end_cp": 32, "block_cp_length": 32, "locator": {"type": "markdown", "start_line": 4, "end_line": 8}}], "sandbox": true, "profile": "cp-v1"}, {"id": "e1842a1a76720d95d5f405903a7340feb0c22b6b3c196394478b8eb0de4f9f59", "scope": "native.pdf", "owner": null, "revision": "fixture-v1", "epoch": 1, "kind": "text", "text": "Binary tree traversal\n", "context": "", "spans": [{"ordinal": 0, "block_hash": "aefe0be9e864ce373fcab377224b7d79e042f492da183327a6cddac97072ab3c", "begin_cp": 0, "end_cp": 22, "block_cp_length": 22, "locator": {"type": "pdf", "page": 0, "bbox": [72.0, 70.6500015258789, 233.04598999023438, 95.38200378417969], "width": 595.0, "height": 842.0, "rotation": 0}}], "sandbox": true, "profile": "cp-v1"}, {"id": "8a32b3fec69463b8d37a2afd6a6ca44bb52caf53ef070538d1861d7661c9e8de", "scope": "native.pdf", "owner": null, "revision": "fixture-v1", "epoch": 1, "kind": "text", "text": "Inorder: left, root, right.\n", "context": "", "spans": [{"ordinal": 1, "block_hash": "52f350f69dbf0b966aa1dd4b214ebc684f792af4f453c9b4ec4c43c7e410a681", "begin_cp": 0, "end_cp": 28, "block_cp_length": 28, "locator": {"type": "pdf", "page": 0, "bbox": [72.0, 118.17500305175781, 183.2759552001953, 133.28900146484375], "width": 595.0, "height": 842.0, "rotation": 0}}], "sandbox": true, "profile": "cp-v1"}, {"id": "d5aad370be7e370b0fc41ad097dc6de00cb86dd3a8bcc121a3655f3f33037f52", "scope": "math", "owner": null, "revision": "fixture-v1", "epoch": 1, "kind": "group", "text": "条件：x属于实数。\n\\sqrt{x^2}=|x|\n若 x \u003c 0，结果为 -x；若 x ≥ 0，结果为 x。", "context": "平方根与实数域", "spans": [{"ordinal": 0, "block_hash": "489509181dc9ce4bec5dd1c99f4cd39facea015fba5f44ce1f700666f4c23028", "begin_cp": 0, "end_cp": 7, "block_cp_length": 7, "locator": {"type": "synthetic", "line": 0}}, {"ordinal": 1, "block_hash": "63c35e16f3b5f7521159135b7ae904c5d68414c2a5c5d8f3ac9dbb44e75e1c5b", "begin_cp": 0, "end_cp": 9, "block_cp_length": 9, "locator": {"type": "synthetic", "line": 1}}, {"ordinal": 2, "block_hash": "542924bf21086478669b7eb865d86f8f1af97ce831ca73fc18be40e431177b20", "begin_cp": 0, "end_cp": 14, "block_cp_length": 14, "locator": {"type": "synthetic", "line": 2}}, {"ordinal": 3, "block_hash": "fe4fb8d22cfed1e384cfaf2b34286485bd9f45358e85f86f56a7721044916716", "begin_cp": 0, "end_cp": 29, "block_cp_length": 29, "locator": {"type": "synthetic", "line": 3}}], "sandbox": true, "profile": "cp-v1"}, {"id": "ee956aa7084af2450cfe891321fe28b82838b905b08c76040b3e3f49c3a02892", "scope": "control", "owner": null, "revision": "fixture-v1", "epoch": 1, "kind": "group", "text": "条件：零初始状态。\nG(s)=Y(s)/U(s)\n传递函数以零初始条件定义。", "context": "连续线性时不变系统", "spans": [{"ordinal": 0, "block_hash": "d3ec5620281eafe934c5548daad1d8e4d3bc8383d82ad6a0808d66fff2532735", "begin_cp": 0, "end_cp": 9, "block_cp_length": 9, "locator": {"type": "synthetic", "line": 0}}, {"ordinal": 1, "block_hash": "fd897f57a30569e21f07d317fee2c1f4d77c6f793e982a92d74062420ee7d7f9", "begin_cp": 0, "end_cp": 9, "block_cp_length": 9, "locator": {"type": "synthetic", "line": 1}}, {"ordinal": 2, "block_hash": "8a5a84a293e48b26902fdebfe942f3159515694a49b0c65ab6160347cd1939c1", "begin_cp": 0, "end_cp": 14, "block_cp_length": 14, "locator": {"type": "synthetic", "line": 2}}, {"ordinal": 3, "block_hash": "74127c1df8caab67f1587f37cd5bdd089b5fc26a910ceb31a1d26052b615a676", "begin_cp": 0, "end_cp": 13, "block_cp_length": 13, "locator": {"type": "synthetic", "line": 3}}], "sandbox": true, "profile": "cp-v1"}, {"id": "df4d9fb110b28f4c1f3c5f1756e684660079d522392944ddcdbe94b2f9b6fe44", "scope": "english", "owner": null, "revision": "fixture-v1", "epoch": 1, "kind": "text", "text": "A learner predicts the outcome. Then the learner tests the prediction independently.", "context": "Reading evidence", "spans": [{"ordinal": 0, "block_hash": "23f40d904f0c4dc8d317d384fa8a93d033a51d0cec1b6f231b2cff35f0b5f458", "begin_cp": 0, "end_cp": 16, "block_cp_length": 16, "locator": {"type": "synthetic", "line": 0}}, {"ordinal": 1, "block_hash": "01631a1067503e02a61cc3422e0d33886208e5cabd256843a41f3015b910b67a", "begin_cp": 0, "end_cp": 84, "block_cp_length": 84, "locator": {"type": "synthetic", "line": 1}}], "sandbox": true, "profile": "cp-v1"}, {"id": "500ca61ec72c93bd63ae0f4fc8c171dbd88cdb80ad18553c945e74bde6431762", "scope": "politics", "owner": null, "revision": "fixture-v1", "epoch": 1, "kind": "text", "text": "本条仅用于年度字段测试，不作为政治教学事实。", "context": "历史材料版本示意", "spans": [{"ordinal": 0, "block_hash": "cd161754d4caf0486e29bf32be97a99c828f8731dbb0636dc2881fd3bb47ee0c", "begin_cp": 0, "end_cp": 8, "block_cp_length": 8, "locator": {"type": "synthetic", "line": 0}}, {"ordinal": 1, "block_hash": "8d151ee41115564c7dca8007bb61e07ce85fdcf22fb683cc4b066089c4347f3f", "begin_cp": 0, "end_cp": 22, "block_cp_length": 22, "locator": {"type": "synthetic", "line": 1}}], "sandbox": true, "profile": "cp-v1"}], "queries": [{"query": "中序遍历", "hits": [{"id": "18d6946dafa270fa3f15ab611b026a80c1905250fb3eaea0324df86ba4c6155f", "scope": "lesson.html", "score": 0.881917, "text": "树\n中序遍历"}, {"id": "4cdb75ec66524ef76bb65dc8e85fa66946ff964d2ec933db767329c506d108d5", "scope": "lesson.docx", "score": 0.824786, "text": "中序遍历\n遍历完成。"}, {"id": "24dc3bd5a0ca5add977315abce4a5afd0f63b9275f360b46de7f0621e2014155", "scope": "lesson.docx", "score": 0.543075, "text": "中序遍历\n左子树、根、右子树。"}]}, {"query": "平方根 实数", "hits": [{"id": "d5aad370be7e370b0fc41ad097dc6de00cb86dd3a8bcc121a3655f3f33037f52", "scope": "math", "score": 0.325515, "text": "平方根与实数域\n条件：x属于实数。\n\\sqrt{x^2}=|x|\n若 x \u003c 0，结果为 -x；若 x ≥ 0，结果为 x。"}, {"id": "3f1ffd8b4df18287e4339a9008cd7488a4c602f848848b058acee8cea90bff97", "scope": "lesson.docx", "score": 0.222222, "text": "二叉树遍历"}, {"id": "4cdb75ec66524ef76bb65dc8e85fa66946ff964d2ec933db767329c506d108d5", "scope": "lesson.docx", "score": 0.145479, "text": "中序遍历\n遍历完成。"}]}, {"query": "传递函数", "hits": [{"id": "ee956aa7084af2450cfe891321fe28b82838b905b08c76040b3e3f49c3a02892", "scope": "control", "score": 0.286998, "text": "连续线性时不变系统\n条件：零初始状态。\nG(s)=Y(s)/U(s)\n传递函数以零初始条件定义。"}, {"id": "500ca61ec72c93bd63ae0f4fc8c171dbd88cdb80ad18553c945e74bde6431762", "scope": "politics", "score": 0.14518, "text": "历史材料版本示意\n本条仅用于年度字段测试，不作为政治教学事实。"}, {"id": "0826ea85b571a6d2eb9fb6c69518664bcbc603540a9a105ff8f8582dae8a3a80", "scope": "lesson.md", "score": 0.09167, "text": "数学与算法\n公式：$|x|$。"}]}, {"query": "Reading prediction", "hits": [{"id": "df4d9fb110b28f4c1f3c5f1756e684660079d522392944ddcdbe94b2f9b6fe44", "scope": "english", "score": 0.301511, "text": "Reading evidence\nA learner predicts the outcome. Then the learner tests the prediction independently."}, {"id": "0826ea85b571a6d2eb9fb6c69518664bcbc603540a9a105ff8f8582dae8a3a80", "scope": "lesson.md", "score": 0.0, "text": "数学与算法\n公式：$|x|$。"}, {"id": "18d6946dafa270fa3f15ab611b026a80c1905250fb3eaea0324df86ba4c6155f", "scope": "lesson.html", "score": 0.0, "text": "树\n中序遍历"}]}], "formal_index_count": 0}</script><script>
+const D=JSON.parse(document.getElementById('data').textContent);const $=x=>document.getElementById(x);const el=(tag,t,cl)=>{let n=document.createElement(tag);if(t!==undefined)n.textContent=t;if(cl)n.className=cl;return n};const addOpt=(sel,val,label)=>{const o=el('option',label);o.value=val;sel.append(o)};D.manifests.forEach(m=>addOpt($('doc'),m.scope,m.scope+' · '+m.indexable_chunks+' 块'));D.queries.forEach((q,i)=>addOpt($('q'),i,q.query));function showDoc(){const m=D.manifests.find(x=>x.scope===$('doc').value);$('blocks').replaceChildren();$('blocks').append(el('p',`${m.input_blocks} 个源块 · ${m.indexable_chunks} 个测试块 · ${m.issues.length} 个问题 · 正式发布 BLOCKED`,'muted'));D.chunks.filter(c=>c.scope===m.scope).forEach(c=>{const d=el('div',undefined,'output');d.append(el('b',c.kind+' · '+c.id.slice(0,12)),el('pre',(c.context?c.context+'\n':'')+c.text),el('small','原文定位与区间'),el('pre',JSON.stringify(c.spans,null,2)));$('blocks').append(d)});m.issues.forEach(i=>$('blocks').append(el('p','块 '+i.ordinal+'：'+i.reason,'warning')))}function showHits(){const q=D.queries[Number($('q').value)];$('hits').replaceChildren();q.hits.forEach(h=>{const d=el('div',undefined,'output');d.append(el('b',h.scope+' · cosine '+h.score),el('pre',h.text));$('hits').append(d)})}function budget(){let cap=Number($('cap').value);let c=D.chunks.find(c=>c.scope==='math');let n=Array.from(c.context+'\n'+c.text).length;$('capval').textContent=cap;$('decision').textContent=`原子组 ${n} 字符：${n<=cap?'可保留完整组':'超限，拒绝拆断条件/公式并转复核'}`;$('decision').style.color=n<=cap?'#169873':'#b45309'}function search(){let v=$('search').value.toLowerCase();let n=0;document.querySelectorAll('.spec').forEach(x=>{x.hidden=!x.textContent.toLowerCase().includes(v);if(!x.hidden)n++});$('match').textContent='匹配 '+n+' / 8 份规格'}$('doc').addEventListener('change',showDoc);$('q').addEventListener('change',showHits);$('cap').addEventListener('input',budget);$('search').addEventListener('input',search);showDoc();showHits();budget();search();</script></body></html>

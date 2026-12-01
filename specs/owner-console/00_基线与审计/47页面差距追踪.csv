@@ -1,0 +1,48 @@
+﻿page_id,title,r2_route,r2_operations,R3具体待补,本批映射,状态
+U01,落地页/公开知识,/,publicKnowledge,SEO/公开知识授权与来源版本，匿名限流,,后续批次深化
+U02,注册/登录/恢复,/auth,register;login;refresh;logout;recover;resetPassword,MFA/恢复防枚举/会话撤销与设备管理,,后续批次深化
+U03,首次建档,/onboarding,readProfile;saveProfile,前测、可用时段约束、跳过与回填,,后续批次深化
+U04,今日工作台,/today,today;duration,继续学习指针、到期队列、真实时长时区,,后续批次深化
+U05,计划与日历,/plans,listPlans;createPlan;planTasks;previewPlan;commitPlan,CP-SAT约束字段、无解解释、预览与并发,,后续批次深化
+U06,专注计时,/focus,startFocus;transitionFocus,暂停恢复、多端冲突、服务端时长计算,,后续批次深化
+U07,知识中心,/learn,subjects;searchKnowledge,七科考纲共享节点与独立版本筛选,,后续批次深化
+U08,知识详情,/learn/:knowledgeId,knowledgeDetail,内容块Schema、公式条件、实验和AI上下文,,后续批次深化
+U09,交互实验室,/experiments,experiments;computeExperiment,参数Schema、分镜、回放、降级与性能,,后续批次深化
+U10,题库与练习,/practice,questions;attempt;feedback,题型、评分rubric、提示梯度、变式题,,后续批次深化
+U11,模考,/exams/:examId?,createExam;readExam;submitExam,服务端锁、计时、答卷保存与提交幂等,,后续批次深化
+U12,错题本,/mistakes,mistakes;updateMistake,错因结构、盲重做、复习证据,,后续批次深化
+U13,笔记编辑,/notes/:noteId?,notes;createNote;updateNote;deleteNote,编辑器块协议、历史版本、冲突合并,,后续批次深化
+U14,资料库/PDF伴读,/documents/:documentId?,uploadInit;uploadComplete;documents,上传分片、OCR、定位、索引ACL与删除,,后续批次深化
+U15,知识图谱,/graph,knowledgeGraph,关系类型、版本、路径探索与无障碍,,后续批次深化
+U16,复习卡片,/review,reviewsDue;reviewRate,FSRS参数、评分、复习时间区间,,后续批次深化
+U17,学情报告,/insights,learningReport,指标口径、同难度对照、未知状态,,后续批次深化
+U18,全局AI对话,/ai/:conversationId?,conversations;createRun;runEvents;cancelRun;authorizeRun,模型适配、流式事件、预算、GenUI,,后续批次深化
+U19,AI任务中心,/ai/tasks,aiTasks;approveAction,租约、检查点、取消、UNKNOWN及恢复,,后续批次深化
+U20,模型广场,/models,models,能力矩阵、价格版本、可用地区及授权,,后续批次深化
+U21,会员/权益,/membership,products;membership,权益快照、续费策略、到期与退款,,后续批次深化
+U22,额度增购/收银台,/checkout/:orderId?,order;orderStatus,支付回调、签名、状态查证和幂等,,后续批次深化
+U23,账单与用量,/billing,balance;ledger;refund,额度流水、分摊、争议、导出与对账,,后续批次深化
+U24,院校情报/择校,/admissions,admissions;admissionWatch,官方采集、差异比对、订阅和来源,,后续批次深化
+U25,复试与调剂,/retest,retestChecklist,机试、口试、材料、导师及复试计算,,后续批次深化
+U26,研友/圈子,/community,groupsList;createGroup;createPost;shareResource;revokeShare,分享ACL、匹配、举报、申诉与撤回,,后续批次深化
+U27,设置与隐私,/settings,consents;setConsent;privacyRequest;syncPush;syncPull,隐私请求、导出、删除、设备和同步,,后续批次深化
+U28,通知与反馈,/notifications,notifications;readNotification,反馈生命周期、通知去重、失败重试,,后续批次深化
+U29,智能白板/语音,/whiteboard,interpret,笔迹/语音协议、同意、转写、实时通道,,后续批次深化
+U30,深度研究/微课,/research,research,研究任务DAG、来源、预算、微课结构,,后续批次深化
+U31,教师工作台,/teacher,assign;teacherSummary,教师身份、班组ACL、作业与聚合学情,,后续批次深化
+U32,主动学习会话 / U08,/learn/session/:sessionId,startLearning;readLearning;advanceLearning,教学状态机、提示渐隐、独立检查、复测,,后续批次深化
+U33,答案验证详情 / U18,/ai/run/:runId/verification,verifyDetails;reportQuality,声明/证据/步骤维度与纠错工单,,后续批次深化
+U34,实验沙盒 / U09,/experiments/:sceneId,scene;experimentRecord,真实仿真、随机种子、trace与时间轴,,后续批次深化
+U35,个人学习证据 / U17,/insights/evidence,evidence,独立/辅助/迁移/延迟证据及统计置信,,后续批次深化
+A01,后台概览,/admin/overview,adminOverview,控制台读模型、细化审批、对象权限、数据投影与专项测试；剩余写操作待展开,"O01,O02,O20",待实施；控制台部分L1细化
+A02,知识CMS,/admin/knowledge,registerSource;draftKnowledge;publishKnowledge,控制台读模型、细化审批、对象权限、数据投影与专项测试；剩余写操作待展开,"O05,O07,O09,O14",待实施；控制台部分L1细化
+A03,题库管理,/admin/questions,draftQuestion;publishQuestion,控制台读模型、细化审批、对象权限、数据投影与专项测试；剩余写操作待展开,O06,待实施；控制台部分L1细化
+A04,供应商/模型,/admin/models,updateModel,控制台读模型、细化审批、对象权限、数据投影与专项测试；剩余写操作待展开,"O11,O12",待实施；控制台部分L1细化
+A05,价格/商品/权益,/admin/pricing,priceDraft;pricePublish,控制台读模型、细化审批、对象权限、数据投影与专项测试；剩余写操作待展开,"O02,O12,O16,O18",待实施；控制台部分L1细化
+A06,订单/退款/对账,/admin/reconciliation,reconciliation;approveRefund,控制台读模型、细化审批、对象权限、数据投影与专项测试；剩余写操作待展开,"O02,O17,O18",待实施；控制台部分L1细化
+A07,用户/权限/举报,/admin/moderation,moderationReports;resolveReport,控制台读模型、细化审批、对象权限、数据投影与专项测试；剩余写操作待展开,"O03,O04,O10,O22",待实施；控制台部分L1细化
+A08,评测/实验,/admin/evaluations,evalStart;evalResult,控制台读模型、细化审批、对象权限、数据投影与专项测试；剩余写操作待展开,"O13,O15",待实施；控制台部分L1细化
+A09,运维/安全,/admin/operations,opsHealth,控制台读模型、细化审批、对象权限、数据投影与专项测试；剩余写操作待展开,"O02,O13,O14,O19,O20,O21,O22,O23",待实施；控制台部分L1细化
+A10,用户反馈/增长,/admin/growth,growth,控制台读模型、细化审批、对象权限、数据投影与专项测试；剩余写操作待展开,"O01,O04,O09,O10,O23,O24",待实施；控制台部分L1细化
+A11,教学场景工厂 / A02,/admin/scenes,sceneDraft;scenePublish,控制台读模型、细化审批、对象权限、数据投影与专项测试；剩余写操作待展开,O07,待实施；控制台部分L1细化
+A12,教学质量与事故 / A08,/admin/quality,incidents;resolveIncident,控制台读模型、细化审批、对象权限、数据投影与专项测试；剩余写操作待展开,"O02,O08",待实施；控制台部分L1细化

@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "client_event_id",
+    "session_id",
+    "version",
+    "event_type",
+    "payload"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "client_event_id": {
+      "type": "string",
+      "maxLength": 128
+    },
+    "session_id": {
+      "type": "string",
+      "maxLength": 128
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "event_type": {
+      "enum": [
+        "START",
+        "PREDICT",
+        "EXPERIMENT",
+        "REQUEST_HINT",
+        "SUBMIT",
+        "PAUSE",
+        "RESUME",
+        "FINISH"
+      ]
+    },
+    "payload": {
+      "type": "object"
+    }
+  }
+}

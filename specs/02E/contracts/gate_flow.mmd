@@ -1,0 +1,14 @@
+flowchart TD
+ A[Freeze lawful dataset and manifest] --> B[Approved immutable bundle]
+ B --> C{Platform evaluation permit ready?}
+ C -- No --> D[Local fixture only; no production qualification]
+ C -- Yes --> E[Real evaluation under isolated budget]
+ E --> F[Independent scoring and report]
+ F --> G{Scope, quality, evidence and approval pass?}
+ G -- No --> H[Reject or insufficient]
+ G -- Yes --> I[CANARY qualification]
+ I --> J[02B release and claim checks]
+ J --> K[Canary monitoring and evidence]
+ K --> L[ACTIVE qualification with separate review]
+ J --> M[Incident or expiry: revoke and block new claims]
+ L --> M

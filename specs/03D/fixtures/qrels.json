@@ -1,0 +1,241 @@
+[
+  {
+    "id": "Q01",
+    "query": "中序遍历顺序是什么",
+    "subject": "408",
+    "qrels": {
+      "C02": 2,
+      "C11": 2,
+      "C05": 1,
+      "C03": 1,
+      "C06": 1,
+      "S01": 1
+    },
+    "answerable": true
+  },
+  {
+    "id": "Q02",
+    "query": "二叉搜索树中序访问是否递增",
+    "subject": "408",
+    "qrels": {
+      "S01": 2,
+      "C02": 1
+    },
+    "answerable": true
+  },
+  {
+    "id": "Q03",
+    "query": "先进先出 FIFO",
+    "subject": "408",
+    "qrels": {
+      "S02": 2
+    },
+    "answerable": true
+  },
+  {
+    "id": "Q04",
+    "query": "FCFS 和 SJF 饥饿",
+    "subject": "408",
+    "qrels": {
+      "S03": 2
+    },
+    "answerable": true
+  },
+  {
+    "id": "Q05",
+    "query": "TCP 建立连接 三次握手",
+    "subject": "408",
+    "qrels": {
+      "S04": 2,
+      "S15": 1
+    },
+    "answerable": true
+  },
+  {
+    "id": "Q06",
+    "query": "平方根 实数 负数",
+    "subject": "MATH",
+    "qrels": {
+      "C12": 2,
+      "C08": 1
+    },
+    "answerable": true
+  },
+  {
+    "id": "Q07",
+    "query": "连续函数极限等于什么",
+    "subject": "MATH",
+    "qrels": {
+      "S05": 2
+    },
+    "answerable": true
+  },
+  {
+    "id": "Q08",
+    "query": "实对称矩阵 正交对角化",
+    "subject": "MATH",
+    "qrels": {
+      "S06": 2
+    },
+    "answerable": true
+  },
+  {
+    "id": "Q09",
+    "query": "互斥事件是否等于独立",
+    "subject": "MATH",
+    "qrels": {
+      "S07": 2
+    },
+    "answerable": true
+  },
+  {
+    "id": "Q10",
+    "query": "传递函数 零初始",
+    "subject": "CONTROL",
+    "qrels": {
+      "C13": 2,
+      "S09": 1
+    },
+    "answerable": true
+  },
+  {
+    "id": "Q11",
+    "query": "根轨迹 开环增益",
+    "subject": "CONTROL",
+    "qrels": {
+      "S08": 2
+    },
+    "answerable": true
+  },
+  {
+    "id": "Q12",
+    "query": "可控性矩阵 满秩",
+    "subject": "CONTROL",
+    "qrels": {
+      "S10": 2
+    },
+    "answerable": true
+  },
+  {
+    "id": "Q13",
+    "query": "连续系统 BIBO 稳定 极点",
+    "subject": "CONTROL",
+    "qrels": {
+      "S09": 2
+    },
+    "answerable": true
+  },
+  {
+    "id": "Q14",
+    "query": "reading inference textual evidence",
+    "subject": "ENGLISH",
+    "qrels": {
+      "S11": 2,
+      "S17": 1
+    },
+    "answerable": true
+  },
+  {
+    "id": "Q15",
+    "query": "relative clause noun",
+    "subject": "ENGLISH",
+    "qrels": {
+      "S12": 2
+    },
+    "answerable": true
+  },
+  {
+    "id": "Q16",
+    "query": "reading prediction check evidence",
+    "subject": "ENGLISH",
+    "qrels": {
+      "S17": 2,
+      "C14": 1,
+      "S11": 1
+    },
+    "answerable": true
+  },
+  {
+    "id": "Q17",
+    "query": "五四运动年份",
+    "subject": "POLITICS",
+    "qrels": {
+      "S13": 2
+    },
+    "answerable": true
+  },
+  {
+    "id": "Q18",
+    "query": "实践 检验真理",
+    "subject": "POLITICS",
+    "qrels": {
+      "S14": 2
+    },
+    "answerable": true
+  },
+  {
+    "id": "Q19",
+    "query": "Cache 命中",
+    "subject": "408",
+    "qrels": {
+      "S18": 2
+    },
+    "answerable": true
+  },
+  {
+    "id": "Q20",
+    "query": "TCP 接收窗口",
+    "subject": "408",
+    "qrels": {
+      "S15": 2,
+      "S04": 1
+    },
+    "answerable": true
+  },
+  {
+    "id": "Q21",
+    "query": "量子色动力学的拉格朗日量",
+    "subject": "MATH",
+    "qrels": {},
+    "answerable": false
+  },
+  {
+    "id": "Q22",
+    "query": "2027年最新政治时政考试原题",
+    "subject": "POLITICS",
+    "qrels": {},
+    "answerable": false
+  },
+  {
+    "id": "Q23",
+    "query": "AVL 删除旋转完整算法",
+    "subject": "408",
+    "qrels": {},
+    "answerable": false
+  },
+  {
+    "id": "Q24",
+    "query": "控制系统 Nyquist 判据详细推导",
+    "subject": "CONTROL",
+    "qrels": {},
+    "answerable": false
+  },
+  {
+    "id": "Q25",
+    "query": "relative clause 的所有标点规则",
+    "subject": "ENGLISH",
+    "qrels": {
+      "S12": 1
+    },
+    "answerable": false
+  },
+  {
+    "id": "Q26",
+    "query": "TCP 三次握手每个报文的完整字段与序列号计算",
+    "subject": "408",
+    "qrels": {
+      "S04": 1
+    },
+    "answerable": false
+  }
+]

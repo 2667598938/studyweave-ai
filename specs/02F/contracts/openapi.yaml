@@ -1,0 +1,639 @@
+openapi: 3.1.0
+info:
+  title: Yanshi R3 02F Platform AI Budget and Approval Executor API
+  version: 0.2.0-candidate
+  description: Incremental candidate contract. Not a replacement for R2/R3 APIs; no production implementation is implied.
+servers:
+  - url: /api/v1
+security:
+  - bearerAuth: []
+paths:
+  /owner/platform-ai/budgets/requests:
+    post:
+      operationId: requestPlatformAiBudget
+      summary: Request a platform AI budget envelope (approval required)
+      x-permission: owner.o12.request
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/PlatformBudgetRequest' }
+      responses:
+        '202': { description: Request accepted, not yet active, content: { application/json: { schema: { $ref: '#/components/schemas/ChangeReceipt' } } } }
+        '403': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+        '422': { $ref: '#/components/responses/Error' }
+  /owner/platform-ai/budgets:
+    get:
+      operationId: listPlatformAiBudgets
+      summary: List budgets by environment, purpose, provider and currency
+      x-permission: owner.o12.read
+      parameters:
+        - { name: environment, in: query, required: true, schema: { type: string, enum: [TEST, STAGING, PRODUCTION] } }
+        - { name: purpose, in: query, required: false, schema: { type: string } }
+        - { name: provider_id, in: query, required: false, schema: { type: string, pattern: '^[0-9A-HJKMNP-TV-Z]{26}$' } }
+        - { name: currency, in: query, required: false, schema: { type: string, pattern: '^[A-Z]{3}$' } }
+        - { name: cursor, in: query, required: false, schema: { type: string, maxLength: 512 } }
+      responses:
+        '200': { description: Page, content: { application/json: { schema: { $ref: '#/components/schemas/PlatformBudgetPage' } } } }
+        '403': { $ref: '#/components/responses/Error' }
+  /owner/platform-ai/budgets/{budget_id}/amendment-requests:
+    post:
+      operationId: requestPlatformAiBudgetAmendment
+      summary: Request a cap revision; cannot change currency or window
+      x-permission: owner.o12.request
+      parameters:
+        - { name: budget_id, in: path, required: true, schema: { $ref: '#/components/schemas/Ulid' } }
+        - $ref: '#/components/parameters/IdempotencyKey'
+        - $ref: '#/components/parameters/IfMatch'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/BudgetAmendment' }
+      responses:
+        '202': { description: Pending approval, content: { application/json: { schema: { $ref: '#/components/schemas/ChangeReceipt' } } } }
+        '409': { $ref: '#/components/responses/Error' }
+        '422': { $ref: '#/components/responses/Error' }
+  /owner/platform-ai/authorizations/requests:
+    post:
+      operationId: requestPlatformAiAuthorization
+      summary: Request purpose/data/model-scoped internal AI authorization
+      x-permission: owner.o15.request
+      parameters: [ { $ref: '#/components/parameters/IdempotencyKey' } ]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/PlatformAuthorizationRequest' }
+      responses:
+        '202': { description: Pending approval, content: { application/json: { schema: { $ref: '#/components/schemas/ChangeReceipt' } } } }
+        '403': { $ref: '#/components/responses/Error' }
+        '422': { $ref: '#/components/responses/Error' }
+  /owner/platform-ai/authorizations/{authorization_id}:
+    get:
+      operationId: getPlatformAiAuthorization
+      summary: Read authorization envelope
+      x-permission: owner.o15.read
+      parameters: [ { name: authorization_id, in: path, required: true, schema: { $ref: '#/components/schemas/Ulid' } } ]
+      responses:
+        '200': { description: Authorization, content: { application/json: { schema: { $ref: '#/components/schemas/PlatformAuthorizationView' } } } }
+        '404': { $ref: '#/components/responses/Error' }
+  /owner/platform-ai/authorizations/{authorization_id}/revocation-requests:
+    post:
+      operationId: requestPlatformAiAuthorizationRevocation
+      summary: Request authorization revocation
+      x-permission: owner.o15.request
+      parameters: [ { name: authorization_id, in: path, required: true, schema: { $ref: '#/components/schemas/Ulid' } }, { $ref: '#/components/parameters/IdempotencyKey' } ]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ReasonRequest' }
+      responses:
+        '202': { description: Revocation request accepted, content: { application/json: { schema: { $ref: '#/components/schemas/ChangeReceipt' } } } }
+  /owner/changes/{change_id}/review:
+    post:
+      operationId: reviewOwnerChange02F
+      summary: Submit independent owner review (extends existing endpoint contract)
+      x-permission: owner.change.review
+      parameters:
+        - { name: change_id, in: path, required: true, schema: { $ref: '#/components/schemas/Ulid' } }
+        - $ref: '#/components/parameters/IdempotencyKey'
+        - $ref: '#/components/parameters/IfMatch'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ReviewRequest' }
+      responses:
+        '200': { description: Review accepted; execution may be queued only when quorum reached, content: { application/json: { schema: { $ref: '#/components/schemas/ChangeReceipt' } } } }
+        '403': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+  /owner/changes/{change_id}/execution:
+    get:
+      operationId: getOwnerChangeExecution02F
+      summary: Read execution job and current attempt
+      x-permission: owner.o02.read
+      parameters: [ { name: change_id, in: path, required: true, schema: { $ref: '#/components/schemas/Ulid' } } ]
+      responses:
+        '200': { description: Execution state, content: { application/json: { schema: { $ref: '#/components/schemas/ExecutionView' } } } }
+        '404': { $ref: '#/components/responses/Error' }
+  /owner/changes/emergency-restrictions:
+    post:
+      operationId: requestEmergencyRestriction02F
+      summary: Request a pre-authorized restrictive-only emergency action
+      x-permission: owner.change.emergency
+      parameters: [ { $ref: '#/components/parameters/IdempotencyKey' } ]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/EmergencyRestrictionRequest' }
+      responses:
+        '202': { description: Accepted only if restrictive policy and fresh MFA pass, content: { application/json: { schema: { $ref: '#/components/schemas/ChangeReceipt' } } } }
+        '403': { $ref: '#/components/responses/Error' }
+        '422': { $ref: '#/components/responses/Error' }
+  /internal/platform-ai/permits:
+    post:
+      operationId: createPlatformAiPermit
+      summary: Create one platform-owned model-call permit
+      security: [ { workloadMtls: [] } ]
+      x-service-scope: platform-ai:permit:create
+      parameters: [ { $ref: '#/components/parameters/IdempotencyKey' } ]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/PlatformPermitRequest' }
+      responses:
+        '201': { description: Permit issued, content: { application/json: { schema: { $ref: '#/components/schemas/PlatformPermitView' } } } }
+        '403': { $ref: '#/components/responses/Error' }
+        '409': { $ref: '#/components/responses/Error' }
+        '422': { $ref: '#/components/responses/Error' }
+  /internal/platform-ai/permits/{permit_id}/claim:
+    post:
+      operationId: claimPlatformAiPermit
+      summary: Atomically claim a permit exactly once before egress
+      security: [ { workloadMtls: [] } ]
+      x-service-scope: platform-ai:permit:claim
+      parameters: [ { name: permit_id, in: path, required: true, schema: { $ref: '#/components/schemas/Ulid' } }, { $ref: '#/components/parameters/IdempotencyKey' } ]
+      responses:
+        '200': { description: Claim receipt, content: { application/json: { schema: { $ref: '#/components/schemas/PlatformClaimView' } } } }
+        '409': { $ref: '#/components/responses/Error' }
+        '410': { $ref: '#/components/responses/Error' }
+  /internal/platform-ai/permits/{permit_id}/usage-evidence:
+    post:
+      operationId: submitPlatformAiUsageEvidence
+      summary: Submit normalized usage evidence reference and hash
+      security: [ { workloadMtls: [] } ]
+      x-service-scope: platform-ai:usage:submit
+      parameters: [ { name: permit_id, in: path, required: true, schema: { $ref: '#/components/schemas/Ulid' } }, { $ref: '#/components/parameters/IdempotencyKey' } ]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/UsageEvidenceRequest' }
+      responses:
+        '202': { description: Evidence received for verification, content: { application/json: { schema: { $ref: '#/components/schemas/ResourceReceipt' } } } }
+        '409': { $ref: '#/components/responses/Error' }
+  /internal/platform-ai/permits/{permit_id}/settlement:
+    post:
+      operationId: settlePlatformAiPermit
+      summary: Settle verified platform cost; never accepts client-computed amount as authority
+      security: [ { workloadMtls: [] } ]
+      x-service-scope: platform-ai:settlement:execute
+      parameters: [ { name: permit_id, in: path, required: true, schema: { $ref: '#/components/schemas/Ulid' } }, { $ref: '#/components/parameters/IdempotencyKey' } ]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/SettlementRequest' }
+      responses:
+        '200': { description: Settlement state, content: { application/json: { schema: { $ref: '#/components/schemas/PlatformSettlementView' } } } }
+        '409': { $ref: '#/components/responses/Error' }
+        '422': { $ref: '#/components/responses/Error' }
+  /owner/platform-ai/budgets/{budget_id}/freeze-requests:
+    post:
+      operationId: requestPlatformAiBudgetFreeze
+      summary: Request a restrictive budget freeze
+      x-permission: owner.o12.request
+      parameters: [ { name: budget_id, in: path, required: true, schema: { $ref: '#/components/schemas/Ulid' } }, { $ref: '#/components/parameters/IdempotencyKey' } ]
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: '#/components/schemas/ReasonRequest' } } }
+      responses:
+        '202': { description: Pending approval or emergency restrictive flow, content: { application/json: { schema: { $ref: '#/components/schemas/ChangeReceipt' } } } }
+  /owner/platform-ai/budgets/{budget_id}/restore-requests:
+    post:
+      operationId: requestPlatformAiBudgetRestore
+      summary: Request budget restore after freeze; independent approval required
+      x-permission: owner.o12.request
+      parameters: [ { name: budget_id, in: path, required: true, schema: { $ref: '#/components/schemas/Ulid' } }, { $ref: '#/components/parameters/IdempotencyKey' } ]
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: '#/components/schemas/ReasonRequest' } } }
+      responses:
+        '202': { description: Pending independent approval, content: { application/json: { schema: { $ref: '#/components/schemas/ChangeReceipt' } } } }
+  /owner/platform-ai/permits:
+    get:
+      operationId: listPlatformAiPermits
+      summary: Search platform call permits with redacted metadata only
+      x-permission: owner.o12.read
+      parameters:
+        - { name: environment, in: query, required: true, schema: { type: string, enum: [TEST, STAGING, PRODUCTION] } }
+        - { name: purpose, in: query, required: false, schema: { type: string } }
+        - { name: state, in: query, required: false, schema: { type: string } }
+        - { name: cursor, in: query, required: false, schema: { type: string, maxLength: 512 } }
+      responses:
+        '200': { description: Permit page, content: { application/json: { schema: { $ref: '#/components/schemas/PlatformPermitPage' } } } }
+  /owner/platform-ai/reconciliation:
+    get:
+      operationId: listPlatformAiReconciliation
+      summary: List unknown or conflicting platform cost evidence
+      x-permission: owner.o12.read
+      parameters:
+        - { name: environment, in: query, required: true, schema: { type: string, enum: [TEST, STAGING, PRODUCTION] } }
+        - { name: currency, in: query, required: false, schema: { type: string, pattern: '^[A-Z]{3}$' } }
+      responses:
+        '200': { description: Reconciliation page, content: { application/json: { schema: { $ref: '#/components/schemas/PlatformPermitPage' } } } }
+  /owner/platform-ai/settlements/{settlement_id}:
+    get:
+      operationId: getPlatformAiSettlement
+      summary: Read one settlement and evidence metadata without prompt content
+      x-permission: owner.o12.read
+      parameters: [ { name: settlement_id, in: path, required: true, schema: { $ref: '#/components/schemas/Ulid' } } ]
+      responses:
+        '200': { description: Settlement, content: { application/json: { schema: { $ref: '#/components/schemas/PlatformSettlementView' } } } }
+  /owner/o02/approval-simulations:
+    post:
+      operationId: simulateOwnerApproval02F
+      summary: Run a no-side-effect approval policy simulation in TEST only
+      x-permission: owner.o02.simulate
+      parameters: [ { $ref: '#/components/parameters/IdempotencyKey' } ]
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: '#/components/schemas/ApprovalSimulationRequest' } } }
+      responses:
+        '200': { description: Simulation result; never creates a real review or execution job, content: { application/json: { schema: { $ref: '#/components/schemas/ApprovalSimulationView' } } } }
+        '403': { $ref: '#/components/responses/Error' }
+        '422': { $ref: '#/components/responses/Error' }
+  /owner/o02/action-policies:
+    get:
+      operationId: listOwnerActionPolicies02F
+      summary: Read active action policies and required reviewers
+      x-permission: owner.o02.read
+      parameters: [ { name: environment, in: query, required: true, schema: { type: string, enum: [TEST, STAGING, PRODUCTION] } } ]
+      responses:
+        '200': { description: Policy list, content: { application/json: { schema: { type: array, items: { type: object } } } } }
+  /owner/changes/{change_id}/reviews:
+    get:
+      operationId: listOwnerChangeReviews02F
+      summary: Read redacted review decisions and MFA evidence metadata
+      x-permission: owner.o02.read
+      parameters: [ { name: change_id, in: path, required: true, schema: { $ref: '#/components/schemas/Ulid' } } ]
+      responses:
+        '200': { description: Review list, content: { application/json: { schema: { type: array, items: { type: object } } } } }
+  /owner/changes/{change_id}/attempts:
+    get:
+      operationId: listOwnerChangeAttempts02F
+      summary: Read execution attempts and fence history
+      x-permission: owner.o02.read
+      parameters: [ { name: change_id, in: path, required: true, schema: { $ref: '#/components/schemas/Ulid' } } ]
+      responses:
+        '200': { description: Attempt list, content: { application/json: { schema: { type: array, items: { type: object } } } } }
+  /owner/changes/{change_id}/post-review:
+    get:
+      operationId: getEmergencyPostReview02F
+      summary: Read emergency action post-review state
+      x-permission: owner.o02.read
+      parameters: [ { name: change_id, in: path, required: true, schema: { $ref: '#/components/schemas/Ulid' } } ]
+      responses:
+        '200': { description: Post-review state, content: { application/json: { schema: { type: object } } } }
+  /internal/platform-ai/permits/{permit_id}/release:
+    post:
+      operationId: releasePlatformAiPermit
+      summary: Release only with verified no-send proof
+      security: [ { workloadMtls: [] } ]
+      x-service-scope: platform-ai:permit:release
+      parameters: [ { name: permit_id, in: path, required: true, schema: { $ref: '#/components/schemas/Ulid' } }, { $ref: '#/components/parameters/IdempotencyKey' } ]
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: '#/components/schemas/NoSendProofRequest' } } }
+      responses:
+        '200': { description: Released, content: { application/json: { schema: { $ref: '#/components/schemas/PlatformSettlementView' } } } }
+        '409': { $ref: '#/components/responses/Error' }
+  /owner/o02/action-policies/requests:
+    post:
+      operationId: requestOwnerActionPolicyRevision02F
+      summary: Request a new immutable action policy revision
+      x-permission: owner.o02.policy.request
+      parameters: [ { $ref: '#/components/parameters/IdempotencyKey' } ]
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: '#/components/schemas/ActionPolicyRevisionRequest' } } }
+      responses:
+        '202': { description: Pending approval under the currently active policy, content: { application/json: { schema: { $ref: '#/components/schemas/ChangeReceipt' } } } }
+        '409': { $ref: '#/components/responses/Error' }
+  /owner/changes/{change_id}/cancel:
+    post:
+      operationId: cancelOwnerChange02F
+      summary: Cancel a pending change before execution is claimed
+      x-permission: owner.change.cancel
+      parameters: [ { name: change_id, in: path, required: true, schema: { $ref: '#/components/schemas/Ulid' } }, { $ref: '#/components/parameters/IdempotencyKey' }, { $ref: '#/components/parameters/IfMatch' } ]
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: '#/components/schemas/ReasonRequest' } } }
+      responses:
+        '200': { description: Cancelled only if no execution side effect has started, content: { application/json: { schema: { $ref: '#/components/schemas/ChangeReceipt' } } } }
+        '409': { $ref: '#/components/responses/Error' }
+  /internal/platform-ai/permits/{permit_id}:
+    get:
+      operationId: getPlatformAiPermitInternal
+      summary: Read permit and egress state for the owning workload only
+      security: [ { workloadMtls: [] } ]
+      x-service-scope: platform-ai:permit:read
+      parameters: [ { name: permit_id, in: path, required: true, schema: { $ref: '#/components/schemas/Ulid' } } ]
+      responses:
+        '200': { description: Permit state, content: { application/json: { schema: { $ref: '#/components/schemas/PlatformPermitView' } } } }
+        '404': { $ref: '#/components/responses/Error' }
+  /owner/platform-ai/overview:
+    get:
+      operationId: getPlatformAiOverview
+      summary: Read platform AI budget and permit health projections
+      x-permission: owner.o12.read
+      parameters: [ { name: environment, in: query, required: true, schema: { type: string, enum: [TEST, STAGING, PRODUCTION] } } ]
+      responses:
+        '200': { description: Overview, content: { application/json: { schema: { $ref: '#/components/schemas/PlatformAiOverview' } } } }
+components:
+  securitySchemes:
+    bearerAuth: { type: http, scheme: bearer }
+    workloadMtls: { type: mutualTLS, description: Service identity must also present a short-lived audience- and scope-bound access token; certificate-bound token is recommended. }
+  parameters:
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      schema: { type: string, minLength: 16, maxLength: 128 }
+    IfMatch:
+      name: If-Match
+      in: header
+      required: true
+      schema: { type: string, maxLength: 128 }
+  responses:
+    Error:
+      description: Error
+      content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+  schemas:
+    Ulid: { type: string, pattern: '^[0-9A-HJKMNP-TV-Z]{26}$' }
+    Error:
+      type: object
+      additionalProperties: false
+      required: [code, message, trace_id]
+      properties:
+        code: { type: string, maxLength: 80 }
+        message: { type: string, maxLength: 512 }
+        trace_id: { type: string, maxLength: 64 }
+    ChangeReceipt:
+      type: object
+      additionalProperties: false
+      required: [change_id, state, accepted_at]
+      properties:
+        change_id: { $ref: '#/components/schemas/Ulid' }
+        state: { type: string, enum: [PENDING, APPROVED, EXECUTING, SUCCEEDED, FAILED, UNKNOWN] }
+        accepted_at: { type: string, format: date-time }
+    ResourceReceipt:
+      type: object
+      additionalProperties: false
+      required: [resource_id, state]
+      properties:
+        resource_id: { $ref: '#/components/schemas/Ulid' }
+        state: { type: string }
+    PlatformBudgetRequest:
+      type: object
+      additionalProperties: false
+      required: [environment, project_key, purpose_code, provider_id, currency, window_start, window_end, cap_minor, reason]
+      properties:
+        environment: { type: string, enum: [TEST, STAGING, PRODUCTION] }
+        project_key: { type: string, minLength: 2, maxLength: 100 }
+        purpose_code: { type: string, enum: [EVAL_BENCHMARK, EVAL_JUDGE, CONTENT_GENERATION, CONTENT_REVIEW, EMBEDDING_INDEX, RERANK_INDEX, OWNER_ASSISTANT, SECURITY_TEST] }
+        provider_id: { $ref: '#/components/schemas/Ulid' }
+        currency: { type: string, pattern: '^[A-Z]{3}$' }
+        window_start: { type: string, format: date-time }
+        window_end: { type: string, format: date-time }
+        cap_minor: { type: string, pattern: '^[0-9]+(\.[0-9]{1,8})?$' }
+        reason: { type: string, minLength: 10, maxLength: 1000 }
+    BudgetAmendment:
+      type: object
+      additionalProperties: false
+      required: [new_cap_minor, reason]
+      properties:
+        new_cap_minor: { type: string, pattern: '^[0-9]+(\.[0-9]{1,8})?$' }
+        reason: { type: string, minLength: 10, maxLength: 1000 }
+    PlatformAuthorizationRequest:
+      type: object
+      additionalProperties: false
+      required: [project_key, purpose_code, environment, data_scope, data_policy_hash, max_calls, expires_at, targets, reason]
+      properties:
+        project_key: { type: string, minLength: 2, maxLength: 100 }
+        purpose_code: { type: string, enum: [EVAL_BENCHMARK, EVAL_JUDGE, CONTENT_GENERATION, CONTENT_REVIEW, EMBEDDING_INDEX, RERANK_INDEX, OWNER_ASSISTANT, SECURITY_TEST] }
+        environment: { type: string, enum: [TEST, STAGING, PRODUCTION] }
+        region_code: { type: string, maxLength: 24 }
+        data_scope: { type: string, enum: [SYNTHETIC, LICENSED_PUBLIC, INTERNAL_REDACTED], description: LICENSED_PUBLIC requires license_evidence_ref and license_evidence_hash; PRIVATE_USER_CONTENT is not supported in this release. }
+        dataset_ref: { type: string, maxLength: 512 }
+        dataset_hash: { type: string, pattern: '^[a-f0-9]{64}$' }
+        license_evidence_ref: { type: string, maxLength: 512 }
+        license_evidence_hash: { type: string, pattern: '^[a-f0-9]{64}$' }
+        data_policy_hash: { type: string, pattern: '^[a-f0-9]{64}$' }
+        max_calls: { type: integer, minimum: 1, maximum: 1000000 }
+        expires_at: { type: string, format: date-time }
+        targets:
+          type: array
+          minItems: 1
+          maxItems: 20
+          items:
+            type: object
+            additionalProperties: false
+            required: [provider_id, provider_authorization_id, provider_use_scope_id, model_id, bundle_hash, config_hash, cost_version_id, budget_id, currency, scope_key, operation_code, max_calls, max_total_minor, max_usage]
+            properties:
+              provider_id: { $ref: '#/components/schemas/Ulid' }
+              provider_authorization_id: { $ref: '#/components/schemas/Ulid' }
+              provider_use_scope_id: { $ref: '#/components/schemas/Ulid' }
+              model_id: { $ref: '#/components/schemas/Ulid' }
+              bundle_id: { $ref: '#/components/schemas/Ulid' }
+              bundle_hash: { type: string, pattern: '^[a-f0-9]{64}$' }
+              config_hash: { type: string, pattern: '^[a-f0-9]{64}$' }
+              cost_version_id: { $ref: '#/components/schemas/Ulid' }
+              budget_id: { $ref: '#/components/schemas/Ulid' }
+              currency: { type: string, pattern: '^[A-Z]{3}$' }
+              scope_key: { type: string, maxLength: 128 }
+              operation_code: { type: string, enum: [CHAT, EMBEDDING, RERANK, IMAGE, JUDGE, AUDIO] }
+              max_calls: { type: integer, minimum: 1, maximum: 1000000 }
+              max_total_minor: { type: string, pattern: '^[0-9]+(\.[0-9]{1,8})?$' }
+              max_usage: { type: object }
+        reason: { type: string, minLength: 10, maxLength: 1000 }
+    PlatformAuthorizationView:
+      type: object
+      additionalProperties: false
+      required: [authorization_id, project_key, purpose_code, environment, region_code, data_scope, state, expires_at, calls_issued]
+      properties:
+        authorization_id: { $ref: '#/components/schemas/Ulid' }
+        project_key: { type: string }
+        purpose_code: { type: string }
+        environment: { type: string }
+        region_code: { type: string }
+        data_scope: { type: string }
+        state: { type: string, enum: [ACTIVE, SUSPENDED, REVOKED, EXPIRED] }
+        expires_at: { type: string, format: date-time }
+        calls_issued: { type: integer, minimum: 0 }
+    ReviewRequest:
+      type: object
+      additionalProperties: false
+      required: [decision, payload_hash, version, reason]
+      properties:
+        decision: { type: string, enum: [APPROVE, REJECT] }
+        payload_hash: { type: string, pattern: '^[a-f0-9]{64}$' }
+        version: { type: integer, minimum: 1 }
+        reason: { type: string, minLength: 10, maxLength: 1000 }
+    ExecutionView:
+      type: object
+      additionalProperties: false
+      required: [change_id, state, attempts, handler_key, updated_at]
+      properties:
+        change_id: { $ref: '#/components/schemas/Ulid' }
+        state: { type: string, enum: [READY, RUNNING, SUCCEEDED, FAILED, UNKNOWN, RECONCILIATION_REQUIRED] }
+        attempts: { type: integer, minimum: 0 }
+        handler_key: { type: string }
+        updated_at: { type: string, format: date-time }
+        last_error_code: { type: string }
+        result_ref: { type: string }
+    EmergencyRestrictionRequest:
+      type: object
+      additionalProperties: false
+      required: [action_key, target_type, target_id, target_version, incident_ref, reason]
+      properties:
+        action_key: { type: string, enum: [model.block_new_calls, provider.block_egress, credential.revoke, platform_budget.freeze, feature.disable, write_path.disable] }
+        target_type: { type: string, maxLength: 32 }
+        target_id: { type: string, maxLength: 128 }
+        target_version: { type: integer, minimum: 1 }
+        incident_ref: { type: string, minLength: 4, maxLength: 160 }
+        reason: { type: string, minLength: 10, maxLength: 1000 }
+    ReasonRequest:
+      type: object
+      additionalProperties: false
+      required: [reason]
+      properties:
+        reason: { type: string, minLength: 10, maxLength: 1000 }
+    PlatformPermitRequest:
+      type: object
+      additionalProperties: false
+      required: [authorization_id, target_id, request_id, work_ref, payload_hash, data_ref_hash, max_usage]
+      properties:
+        authorization_id: { $ref: '#/components/schemas/Ulid' }
+        target_id: { $ref: '#/components/schemas/Ulid' }
+        request_id: { $ref: '#/components/schemas/Ulid' }
+        work_ref: { type: string, maxLength: 160 }
+        payload_hash: { type: string, pattern: '^[a-f0-9]{64}$' }
+        data_ref_hash: { type: string, pattern: '^[a-f0-9]{64}$' }
+        max_usage: { type: object, description: Core recalculates cost upper bound from approved cost_version; caller cannot set price or currency. }
+    PlatformPermitView:
+      type: object
+      additionalProperties: false
+      required: [permit_id, state, expires_at, max_cost_minor, currency]
+      properties:
+        permit_id: { $ref: '#/components/schemas/Ulid' }
+        state: { type: string, enum: [ISSUED, CLAIMED, UNKNOWN, SETTLED, RELEASED, REVOKED, EXPIRED] }
+        expires_at: { type: string, format: date-time }
+        max_cost_minor: { type: string }
+        currency: { type: string }
+    PlatformClaimView:
+      type: object
+      additionalProperties: false
+      required: [permit_id, state, claim_id, claim_fence]
+      properties:
+        permit_id: { $ref: '#/components/schemas/Ulid' }
+        state: { type: string, const: CLAIMED }
+        claim_id: { $ref: '#/components/schemas/Ulid' }
+        claim_fence: { type: integer, minimum: 1 }
+    UsageEvidenceRequest:
+      type: object
+      additionalProperties: false
+      required: [provider_request_id, adapter_version, normalizer_version, evidence_hash, evidence_ref, usage_lines]
+      properties:
+        provider_request_id: { type: string, maxLength: 160 }
+        adapter_version: { type: string, maxLength: 100 }
+        normalizer_version: { type: string, maxLength: 100 }
+        evidence_hash: { type: string, pattern: '^[a-f0-9]{64}$' }
+        evidence_ref: { type: string, maxLength: 512 }
+        usage_lines:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required: [dimension, quantity]
+            properties:
+              dimension: { type: string, maxLength: 32 }
+              quantity: { type: integer, minimum: 0, maximum: 1000000000000 }
+    SettlementRequest:
+      type: object
+      additionalProperties: false
+      required: [evidence_id, terminal_hash]
+      properties:
+        evidence_id: { $ref: '#/components/schemas/Ulid' }
+        terminal_hash: { type: string, pattern: '^[a-f0-9]{64}$' }
+    PlatformSettlementView:
+      type: object
+      additionalProperties: false
+      required: [permit_id, state, actual_cost_minor, currency]
+      properties:
+        permit_id: { $ref: '#/components/schemas/Ulid' }
+        state: { type: string, enum: [SETTLED, RELEASED, UNKNOWN] }
+        actual_cost_minor: { type: string }
+        currency: { type: string }
+        overage_minor: { type: string }
+    ApprovalSimulationRequest:
+      type: object
+      additionalProperties: false
+      required: [environment, action_key, policy_revision, scenario_key]
+      properties:
+        environment: { type: string, const: TEST }
+        action_key: { type: string, maxLength: 100 }
+        policy_revision: { type: integer, minimum: 1 }
+        scenario_key: { type: string, enum: [VALID_QUORUM, SELF_REVIEW, MFA_EXPIRED, ROLE_MISSING, TARGET_STALE, POLICY_STALE, QUORUM_INCOMPLETE, EMERGENCY_RESTRICTIVE, EMERGENCY_FORBIDDEN] }
+    ApprovalSimulationView:
+      type: object
+      additionalProperties: false
+      required: [simulation_id, result, side_effects, explanation]
+      properties:
+        simulation_id: { $ref: '#/components/schemas/Ulid' }
+        result: { type: string, enum: [SIMULATED_APPROVED, SIMULATED_PENDING, SIMULATED_REJECTED] }
+        side_effects: { type: boolean, const: false }
+        explanation: { type: string, maxLength: 1000 }
+    ActionPolicyRevisionRequest:
+      type: object
+      additionalProperties: false
+      required: [action_key, base_revision, policy_ref, policy_hash, reason]
+      properties:
+        action_key: { type: string, minLength: 3, maxLength: 100 }
+        base_revision: { type: integer, minimum: 1 }
+        policy_ref: { type: string, maxLength: 512 }
+        policy_hash: { type: string, pattern: '^[a-f0-9]{64}$' }
+        reason: { type: string, minLength: 10, maxLength: 1000 }
+    NoSendProofRequest:
+      type: object
+      additionalProperties: false
+      required: [proof_ref, proof_hash, reason]
+      properties:
+        proof_ref: { type: string, maxLength: 512 }
+        proof_hash: { type: string, pattern: '^[a-f0-9]{64}$' }
+        reason: { type: string, minLength: 10, maxLength: 1000 }
+    PlatformPermitPage:
+      type: object
+      additionalProperties: false
+      required: [items, as_of, environment, next_cursor]
+      properties:
+        items: { type: array, items: { type: object } }
+        as_of: { type: string, format: date-time }
+        environment: { type: string }
+        next_cursor: { type: string }
+    PlatformBudgetPage:
+      type: object
+      additionalProperties: false
+      required: [items, as_of, environment, next_cursor]
+      properties:
+        items: { type: array, items: { type: object } }
+        as_of: { type: string, format: date-time }
+        environment: { type: string }
+        next_cursor: { type: string }
+    PlatformAiOverview:
+      type: object
+      additionalProperties: false
+      required: [environment, as_of, freshness, budgets, permit_states]
+      properties:
+        environment: { type: string }
+        as_of: { type: string, format: date-time }
+        freshness: { type: string, enum: [FRESH, STALE, UNKNOWN] }
+        budgets: { type: array, items: { type: object } }
+        permit_states: { type: object }

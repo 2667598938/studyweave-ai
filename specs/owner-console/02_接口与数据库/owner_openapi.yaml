@@ -1,0 +1,4986 @@
+openapi: 3.1.0
+info:
+  title: Yanshi R3 Owner Console candidate extension
+  version: 0.3.0-batch01
+  description: 新增控制台读模型与变更申请，不替代 R2 API；所有变更审批后由域服务执行，命令执行接口不暴露浏览器。
+servers:
+- url: /api/v1
+security:
+- bearerAuth: []
+paths:
+  /owner/o01:
+    get:
+      operationId: ownerReadO01
+      summary: 经营总览
+      x-permission: owner.o01.read
+      x-data-sources:
+      - orders
+      - payments
+      - refunds
+      - model_calls
+      - learning_attempts
+      description: 只读；实际成本未对账标记暂估。跨服务数据通过内部只读接口；禁止跨库直接写。
+      parameters:
+      - name: environment
+        in: query
+        required: true
+        schema:
+          type: string
+          enum:
+          - TEST
+          - STAGING
+          - PRODUCTION
+      - name: cursor
+        in: query
+        schema:
+          type: string
+          maxLength: 512
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: from
+        in: query
+        schema:
+          type: string
+          format: date
+      - name: to
+        in: query
+        schema:
+          type: string
+          format: date
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/O01Page'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limit
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /owner/o02:
+    get:
+      operationId: ownerReadO02
+      summary: 全局待办与审批
+      x-permission: owner.o02.read
+      x-data-sources:
+      - owner_change_requests
+      - owner_change_reviews
+      description: 不允许以总控权限跳过双人审批。跨服务数据通过内部只读接口；禁止跨库直接写。
+      parameters:
+      - name: environment
+        in: query
+        required: true
+        schema:
+          type: string
+          enum:
+          - TEST
+          - STAGING
+          - PRODUCTION
+      - name: cursor
+        in: query
+        schema:
+          type: string
+          maxLength: 512
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: from
+        in: query
+        schema:
+          type: string
+          format: date
+      - name: to
+        in: query
+        schema:
+          type: string
+          format: date
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/O02Page'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limit
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /owner/o03:
+    get:
+      operationId: ownerReadO03
+      summary: 用户与账号
+      x-permission: owner.o03.read
+      x-data-sources:
+      - users
+      - auth_sessions
+      - user_roles
+      - learner_profiles
+      description: 无默认私人学习内容权限；冻结不销毁数据。跨服务数据通过内部只读接口；禁止跨库直接写。
+      parameters:
+      - name: environment
+        in: query
+        required: true
+        schema:
+          type: string
+          enum:
+          - TEST
+          - STAGING
+          - PRODUCTION
+      - name: cursor
+        in: query
+        schema:
+          type: string
+          maxLength: 512
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: from
+        in: query
+        schema:
+          type: string
+          format: date
+      - name: to
+        in: query
+        schema:
+          type: string
+          format: date
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/O03Page'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limit
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /owner/o04:
+    get:
+      operationId: ownerReadO04
+      summary: 客服与申诉
+      x-permission: owner.o04.read
+      x-data-sources:
+      - owner_support_cases
+      - reports
+      description: 客服不直接退款、不读取原始密钥。跨服务数据通过内部只读接口；禁止跨库直接写。
+      parameters:
+      - name: environment
+        in: query
+        required: true
+        schema:
+          type: string
+          enum:
+          - TEST
+          - STAGING
+          - PRODUCTION
+      - name: cursor
+        in: query
+        schema:
+          type: string
+          maxLength: 512
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: from
+        in: query
+        schema:
+          type: string
+          format: date
+      - name: to
+        in: query
+        schema:
+          type: string
+          format: date
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/O04Page'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limit
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /owner/o05:
+    get:
+      operationId: ownerReadO05
+      summary: 七科知识CMS
+      x-permission: owner.o05.read
+      x-data-sources:
+      - subjects
+      - knowledge_points
+      - knowledge_versions
+      - source_registry
+      - review_records
+      description: 作者不得审核自己的版本；正式内容人工复核。跨服务数据通过内部只读接口；禁止跨库直接写。
+      parameters:
+      - name: environment
+        in: query
+        required: true
+        schema:
+          type: string
+          enum:
+          - TEST
+          - STAGING
+          - PRODUCTION
+      - name: cursor
+        in: query
+        schema:
+          type: string
+          maxLength: 512
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: from
+        in: query
+        schema:
+          type: string
+          format: date
+      - name: to
+        in: query
+        schema:
+          type: string
+          format: date
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/O05Page'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limit
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /owner/o06:
+    get:
+      operationId: ownerReadO06
+      summary: 题库与模考运营
+      x-permission: owner.o06.read
+      x-data-sources:
+      - questions
+      - question_versions
+      - exam_runs
+      - review_records
+      description: 不将生成题冒充真题；禁止泄漏在考答案。跨服务数据通过内部只读接口；禁止跨库直接写。
+      parameters:
+      - name: environment
+        in: query
+        required: true
+        schema:
+          type: string
+          enum:
+          - TEST
+          - STAGING
+          - PRODUCTION
+      - name: cursor
+        in: query
+        schema:
+          type: string
+          maxLength: 512
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: from
+        in: query
+        schema:
+          type: string
+          format: date
+      - name: to
+        in: query
+        schema:
+          type: string
+          format: date
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/O06Page'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limit
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /owner/o07:
+    get:
+      operationId: ownerReadO07
+      summary: 动画与视觉资产工厂
+      x-permission: owner.o07.read
+      x-data-sources:
+      - scene_versions
+      - knowledge_versions
+      - owner_asset_registry
+      description: 禁止任意JS；素材登记不等于获准发布。跨服务数据通过内部只读接口；禁止跨库直接写。
+      parameters:
+      - name: environment
+        in: query
+        required: true
+        schema:
+          type: string
+          enum:
+          - TEST
+          - STAGING
+          - PRODUCTION
+      - name: cursor
+        in: query
+        schema:
+          type: string
+          maxLength: 512
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: from
+        in: query
+        schema:
+          type: string
+          format: date
+      - name: to
+        in: query
+        schema:
+          type: string
+          format: date
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/O07Page'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limit
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /owner/o08:
+    get:
+      operationId: ownerReadO08
+      summary: 教学质量事故
+      x-permission: owner.o08.read
+      x-data-sources:
+      - quality_incidents
+      - review_records
+      - notifications
+      description: 仅访问必要脱敏证据；重大错误优先停用。跨服务数据通过内部只读接口；禁止跨库直接写。
+      parameters:
+      - name: environment
+        in: query
+        required: true
+        schema:
+          type: string
+          enum:
+          - TEST
+          - STAGING
+          - PRODUCTION
+      - name: cursor
+        in: query
+        schema:
+          type: string
+          maxLength: 512
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: from
+        in: query
+        schema:
+          type: string
+          format: date
+      - name: to
+        in: query
+        schema:
+          type: string
+          format: date
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/O08Page'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limit
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /owner/o09:
+    get:
+      operationId: ownerReadO09
+      summary: 院校与考纲情报
+      x-permission: owner.o09.read
+      x-data-sources:
+      - institutions
+      - admission_snapshots
+      - admission_watches
+      description: 无来源不发布；不编造录取概率。跨服务数据通过内部只读接口；禁止跨库直接写。
+      parameters:
+      - name: environment
+        in: query
+        required: true
+        schema:
+          type: string
+          enum:
+          - TEST
+          - STAGING
+          - PRODUCTION
+      - name: cursor
+        in: query
+        schema:
+          type: string
+          maxLength: 512
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: from
+        in: query
+        schema:
+          type: string
+          format: date
+      - name: to
+        in: query
+        schema:
+          type: string
+          format: date
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/O09Page'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limit
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /owner/o10:
+    get:
+      operationId: ownerReadO10
+      summary: 社区与教师生态
+      x-permission: owner.o10.read
+      x-data-sources:
+      - groups
+      - group_members
+      - reports
+      - assignments
+      description: 不能代替学生提交作答；群组私人资料默认隔离。跨服务数据通过内部只读接口；禁止跨库直接写。
+      parameters:
+      - name: environment
+        in: query
+        required: true
+        schema:
+          type: string
+          enum:
+          - TEST
+          - STAGING
+          - PRODUCTION
+      - name: cursor
+        in: query
+        schema:
+          type: string
+          maxLength: 512
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: from
+        in: query
+        schema:
+          type: string
+          format: date
+      - name: to
+        in: query
+        schema:
+          type: string
+          format: date
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/O10Page'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limit
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /owner/o11:
+    get:
+      operationId: ownerReadO11
+      summary: 模型供应商与密钥
+      x-permission: owner.o11.read
+      x-data-sources:
+      - model_catalog
+      - owner_provider_configs
+      description: 密钥保存在专用密钥管理服务；仅写入口受限。跨服务数据通过内部只读接口；禁止跨库直接写。
+      parameters:
+      - name: environment
+        in: query
+        required: true
+        schema:
+          type: string
+          enum:
+          - TEST
+          - STAGING
+          - PRODUCTION
+      - name: cursor
+        in: query
+        schema:
+          type: string
+          maxLength: 512
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: from
+        in: query
+        schema:
+          type: string
+          format: date
+      - name: to
+        in: query
+        schema:
+          type: string
+          format: date
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/O11Page'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limit
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /owner/o12:
+    get:
+      operationId: ownerReadO12
+      summary: 模型路由与成本
+      x-permission: owner.o12.read
+      x-data-sources:
+      - model_catalog
+      - model_price_versions
+      - model_calls
+      - owner_policy_versions
+      description: 成本缺失不能当0；修改价格走审批。跨服务数据通过内部只读接口；禁止跨库直接写。
+      parameters:
+      - name: environment
+        in: query
+        required: true
+        schema:
+          type: string
+          enum:
+          - TEST
+          - STAGING
+          - PRODUCTION
+      - name: cursor
+        in: query
+        schema:
+          type: string
+          maxLength: 512
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: from
+        in: query
+        schema:
+          type: string
+          format: date
+      - name: to
+        in: query
+        schema:
+          type: string
+          format: date
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/O12Page'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limit
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /owner/o13:
+    get:
+      operationId: ownerReadO13
+      summary: Agent与任务控制
+      x-permission: owner.o13.read
+      x-data-sources:
+      - agent_runs
+      - tool_runs
+      - owner_policy_versions
+      description: 不直接修改运行状态；通过runtime命令执行。跨服务数据通过内部只读接口；禁止跨库直接写。
+      parameters:
+      - name: environment
+        in: query
+        required: true
+        schema:
+          type: string
+          enum:
+          - TEST
+          - STAGING
+          - PRODUCTION
+      - name: cursor
+        in: query
+        schema:
+          type: string
+          maxLength: 512
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: from
+        in: query
+        schema:
+          type: string
+          format: date
+      - name: to
+        in: query
+        schema:
+          type: string
+          format: date
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/O13Page'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limit
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /owner/o14:
+    get:
+      operationId: ownerReadO14
+      summary: RAG与记忆治理
+      x-permission: owner.o14.read
+      x-data-sources:
+      - knowledge_versions
+      - documents
+      - owner_policy_versions
+      description: 所有者不默认查看私人记忆或文档。跨服务数据通过内部只读接口；禁止跨库直接写。
+      parameters:
+      - name: environment
+        in: query
+        required: true
+        schema:
+          type: string
+          enum:
+          - TEST
+          - STAGING
+          - PRODUCTION
+      - name: cursor
+        in: query
+        schema:
+          type: string
+          maxLength: 512
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: from
+        in: query
+        schema:
+          type: string
+          format: date
+      - name: to
+        in: query
+        schema:
+          type: string
+          format: date
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/O14Page'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limit
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /owner/o15:
+    get:
+      operationId: ownerReadO15
+      summary: 模型与算法评测
+      x-permission: owner.o15.read
+      x-data-sources:
+      - eval_runs
+      - eval_results
+      description: 禁止伪造指标；真实学习实验需同意。跨服务数据通过内部只读接口；禁止跨库直接写。
+      parameters:
+      - name: environment
+        in: query
+        required: true
+        schema:
+          type: string
+          enum:
+          - TEST
+          - STAGING
+          - PRODUCTION
+      - name: cursor
+        in: query
+        schema:
+          type: string
+          maxLength: 512
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: from
+        in: query
+        schema:
+          type: string
+          format: date
+      - name: to
+        in: query
+        schema:
+          type: string
+          format: date
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/O15Page'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limit
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /owner/o16:
+    get:
+      operationId: ownerReadO16
+      summary: 会员与价格商品
+      x-permission: owner.o16.read
+      x-data-sources:
+      - products
+      - product_versions
+      - model_price_versions
+      description: 禁止直接修改用户余额；真实定价需成本数据。跨服务数据通过内部只读接口；禁止跨库直接写。
+      parameters:
+      - name: environment
+        in: query
+        required: true
+        schema:
+          type: string
+          enum:
+          - TEST
+          - STAGING
+          - PRODUCTION
+      - name: cursor
+        in: query
+        schema:
+          type: string
+          maxLength: 512
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: from
+        in: query
+        schema:
+          type: string
+          format: date
+      - name: to
+        in: query
+        schema:
+          type: string
+          format: date
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/O16Page'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limit
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /owner/o17:
+    get:
+      operationId: ownerReadO17
+      summary: 订单退款与对账
+      x-permission: owner.o17.read
+      x-data-sources:
+      - orders
+      - payments
+      - refunds
+      - reconciliation_cases
+      description: 禁止直接改历史交易；退款执行独立worker。跨服务数据通过内部只读接口；禁止跨库直接写。
+      parameters:
+      - name: environment
+        in: query
+        required: true
+        schema:
+          type: string
+          enum:
+          - TEST
+          - STAGING
+          - PRODUCTION
+      - name: cursor
+        in: query
+        schema:
+          type: string
+          maxLength: 512
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: from
+        in: query
+        schema:
+          type: string
+          format: date
+      - name: to
+        in: query
+        schema:
+          type: string
+          format: date
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/O17Page'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limit
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /owner/o18:
+    get:
+      operationId: ownerReadO18
+      summary: YC账本与额度
+      x-permission: owner.o18.read
+      x-data-sources:
+      - quota_grants
+      - quota_reservations
+      - quota_allocations
+      - quota_ledger
+      - task_budgets
+      description: 禁止UPDATE历史账本；按授权范围导出。跨服务数据通过内部只读接口；禁止跨库直接写。
+      parameters:
+      - name: environment
+        in: query
+        required: true
+        schema:
+          type: string
+          enum:
+          - TEST
+          - STAGING
+          - PRODUCTION
+      - name: cursor
+        in: query
+        schema:
+          type: string
+          maxLength: 512
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: from
+        in: query
+        schema:
+          type: string
+          format: date
+      - name: to
+        in: query
+        schema:
+          type: string
+          format: date
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/O18Page'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limit
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /owner/o19:
+    get:
+      operationId: ownerReadO19
+      summary: 产品功能与版本
+      x-permission: owner.o19.read
+      x-data-sources:
+      - owner_feature_flags
+      - owner_policy_versions
+      description: 开关不能绕过安全门；不执行任意脚本。跨服务数据通过内部只读接口；禁止跨库直接写。
+      parameters:
+      - name: environment
+        in: query
+        required: true
+        schema:
+          type: string
+          enum:
+          - TEST
+          - STAGING
+          - PRODUCTION
+      - name: cursor
+        in: query
+        schema:
+          type: string
+          maxLength: 512
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: from
+        in: query
+        schema:
+          type: string
+          format: date
+      - name: to
+        in: query
+        schema:
+          type: string
+          format: date
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/O19Page'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limit
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /owner/o20:
+    get:
+      operationId: ownerReadO20
+      summary: 研发进度与验收
+      x-permission: owner.o20.read
+      x-data-sources:
+      - owner_work_items
+      - owner_delivery_evidence
+      description: 不把文档/Mock当生产完成；只读连接仓库默认。跨服务数据通过内部只读接口；禁止跨库直接写。
+      parameters:
+      - name: environment
+        in: query
+        required: true
+        schema:
+          type: string
+          enum:
+          - TEST
+          - STAGING
+          - PRODUCTION
+      - name: cursor
+        in: query
+        schema:
+          type: string
+          maxLength: 512
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: from
+        in: query
+        schema:
+          type: string
+          format: date
+      - name: to
+        in: query
+        schema:
+          type: string
+          format: date
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/O20Page'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limit
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /owner/o21:
+    get:
+      operationId: ownerReadO21
+      summary: 平台系统监控
+      x-permission: owner.o21.read
+      x-data-sources:
+      - outbox
+      - owner_incidents
+      description: 不能从网页执行shell或数据库命令。跨服务数据通过内部只读接口；禁止跨库直接写。
+      parameters:
+      - name: environment
+        in: query
+        required: true
+        schema:
+          type: string
+          enum:
+          - TEST
+          - STAGING
+          - PRODUCTION
+      - name: cursor
+        in: query
+        schema:
+          type: string
+          maxLength: 512
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: from
+        in: query
+        schema:
+          type: string
+          format: date
+      - name: to
+        in: query
+        schema:
+          type: string
+          format: date
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/O21Page'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limit
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /owner/o22:
+    get:
+      operationId: ownerReadO22
+      summary: 权限与安全审计
+      x-permission: owner.o22.read
+      x-data-sources:
+      - roles
+      - user_roles
+      - auth_sessions
+      - audit_logs
+      - owner_role_grants
+      description: 所有者MFA；紧急访问限时、范围、理由、复核。跨服务数据通过内部只读接口；禁止跨库直接写。
+      parameters:
+      - name: environment
+        in: query
+        required: true
+        schema:
+          type: string
+          enum:
+          - TEST
+          - STAGING
+          - PRODUCTION
+      - name: cursor
+        in: query
+        schema:
+          type: string
+          maxLength: 512
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: from
+        in: query
+        schema:
+          type: string
+          format: date
+      - name: to
+        in: query
+        schema:
+          type: string
+          format: date
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/O22Page'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limit
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /owner/o23:
+    get:
+      operationId: ownerReadO23
+      summary: 数据治理与隐私
+      x-permission: owner.o23.read
+      x-data-sources:
+      - consents
+      - documents
+      - owner_privacy_requests
+      description: 私人资料不因管理员身份自动开放。跨服务数据通过内部只读接口；禁止跨库直接写。
+      parameters:
+      - name: environment
+        in: query
+        required: true
+        schema:
+          type: string
+          enum:
+          - TEST
+          - STAGING
+          - PRODUCTION
+      - name: cursor
+        in: query
+        schema:
+          type: string
+          maxLength: 512
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: from
+        in: query
+        schema:
+          type: string
+          format: date
+      - name: to
+        in: query
+        schema:
+          type: string
+          format: date
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/O23Page'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limit
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /owner/o24:
+    get:
+      operationId: ownerReadO24
+      summary: 用户增长与实验
+      x-permission: owner.o24.read
+      x-data-sources:
+      - learning_attempts
+      - orders
+      - owner_growth_experiments
+      description: 隐私最小化；实验不能降低教学正确性。跨服务数据通过内部只读接口；禁止跨库直接写。
+      parameters:
+      - name: environment
+        in: query
+        required: true
+        schema:
+          type: string
+          enum:
+          - TEST
+          - STAGING
+          - PRODUCTION
+      - name: cursor
+        in: query
+        schema:
+          type: string
+          maxLength: 512
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 20
+      - name: from
+        in: query
+        schema:
+          type: string
+          format: date
+      - name: to
+        in: query
+        schema:
+          type: string
+          format: date
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/O24Page'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limit
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /owner/changes/freeze-user:
+    post:
+      operationId: requestChangeFreezeUser
+      summary: 创建变更申请（不直接执行）
+      x-permission: owner.o03.request
+      x-target-table: users
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 16
+          maxLength: 128
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChangeFreezeUser'
+      responses:
+        '202':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChangeResult'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limit
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /owner/changes/withdraw-asset:
+    post:
+      operationId: requestChangeWithdrawAsset
+      summary: 创建变更申请（不直接执行）
+      x-permission: owner.o07.request
+      x-target-table: owner_asset_registry
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 16
+          maxLength: 128
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChangeWithdrawAsset'
+      responses:
+        '202':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChangeResult'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limit
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /owner/changes/contain-incident:
+    post:
+      operationId: requestChangeContainIncident
+      summary: 创建变更申请（不直接执行）
+      x-permission: owner.o08.request
+      x-target-table: quality_incidents
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 16
+          maxLength: 128
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChangeContainIncident'
+      responses:
+        '202':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChangeResult'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limit
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /owner/changes/disable-provider:
+    post:
+      operationId: requestChangeDisableProvider
+      summary: 创建变更申请（不直接执行）
+      x-permission: owner.o11.request
+      x-target-table: owner_provider_configs
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 16
+          maxLength: 128
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChangeDisableProvider'
+      responses:
+        '202':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChangeResult'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limit
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /owner/changes/change-route-cap:
+    post:
+      operationId: requestChangeChangeRouteCap
+      summary: 创建变更申请（不直接执行）
+      x-permission: owner.o12.request
+      x-target-table: owner_policy_versions
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 16
+          maxLength: 128
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChangeChangeRouteCap'
+      responses:
+        '202':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChangeResult'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limit
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /owner/changes/cancel-agent:
+    post:
+      operationId: requestChangeCancelAgent
+      summary: 创建变更申请（不直接执行）
+      x-permission: owner.o13.request
+      x-target-table: agent_runs
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 16
+          maxLength: 128
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChangeCancelAgent'
+      responses:
+        '202':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChangeResult'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limit
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /owner/changes/publish-product:
+    post:
+      operationId: requestChangePublishProduct
+      summary: 创建变更申请（不直接执行）
+      x-permission: owner.o16.request
+      x-target-table: product_versions
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 16
+          maxLength: 128
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChangePublishProduct'
+      responses:
+        '202':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChangeResult'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limit
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /owner/changes/request-refund:
+    post:
+      operationId: requestChangeRequestRefund
+      summary: 创建变更申请（不直接执行）
+      x-permission: owner.o17.request
+      x-target-table: refunds
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 16
+          maxLength: 128
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChangeRequestRefund'
+      responses:
+        '202':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChangeResult'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limit
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /owner/changes/grant-compensation:
+    post:
+      operationId: requestChangeGrantCompensation
+      summary: 创建变更申请（不直接执行）
+      x-permission: owner.o18.request
+      x-target-table: quota_grants
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 16
+          maxLength: 128
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChangeGrantCompensation'
+      responses:
+        '202':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChangeResult'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limit
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /owner/changes/set-feature-flag:
+    post:
+      operationId: requestChangeSetFeatureFlag
+      summary: 创建变更申请（不直接执行）
+      x-permission: owner.o19.request
+      x-target-table: owner_feature_flags
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 16
+          maxLength: 128
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChangeSetFeatureFlag'
+      responses:
+        '202':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChangeResult'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limit
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /owner/changes/accept-work:
+    post:
+      operationId: requestChangeAcceptWork
+      summary: 创建变更申请（不直接执行）
+      x-permission: owner.o20.request
+      x-target-table: owner_work_items
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 16
+          maxLength: 128
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChangeAcceptWork'
+      responses:
+        '202':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChangeResult'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limit
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /owner/changes/revoke-grant:
+    post:
+      operationId: requestChangeRevokeGrant
+      summary: 创建变更申请（不直接执行）
+      x-permission: owner.o22.request
+      x-target-table: owner_role_grants
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 16
+          maxLength: 128
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChangeRevokeGrant'
+      responses:
+        '202':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChangeResult'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limit
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /owner/changes/process-privacy:
+    post:
+      operationId: requestChangeProcessPrivacy
+      summary: 创建变更申请（不直接执行）
+      x-permission: owner.o23.request
+      x-target-table: owner_privacy_requests
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 16
+          maxLength: 128
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChangeProcessPrivacy'
+      responses:
+        '202':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChangeResult'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limit
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /owner/changes/stop-experiment:
+    post:
+      operationId: requestChangeStopExperiment
+      summary: 创建变更申请（不直接执行）
+      x-permission: owner.o24.request
+      x-target-table: owner_growth_experiments
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 16
+          maxLength: 128
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChangeStopExperiment'
+      responses:
+        '202':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChangeResult'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limit
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /owner/changes/{change_id}/review:
+    post:
+      operationId: reviewOwnerChange
+      x-permission: owner.change.review
+      parameters:
+      - name: change_id
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^[0-9A-HJKMNP-TV-Z]{26}$
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReviewBody'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChangeResult'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limit
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+  schemas:
+    Error:
+      type: object
+      properties:
+        code:
+          type: string
+          maxLength: 512
+        message:
+          type: string
+          maxLength: 512
+        trace_id:
+          type: string
+          maxLength: 512
+      required:
+      - code
+      - message
+      - trace_id
+      additionalProperties: false
+    ChangeResult:
+      type: object
+      properties:
+        change_id:
+          type: string
+          pattern: ^[0-9A-HJKMNP-TV-Z]{26}$
+        state:
+          type: string
+          enum:
+          - PENDING
+          - APPROVED
+          - REJECTED
+          - EXECUTING
+          - SUCCEEDED
+          - FAILED
+          - UNKNOWN
+          - EXPIRED
+          - CANCELLED
+        version:
+          type: integer
+          minimum: 0
+      required:
+      - change_id
+      - state
+      - version
+      additionalProperties: false
+    O01Row:
+      type: object
+      properties:
+        paid_minor:
+          anyOf:
+          - type: integer
+            minimum: 0
+          - type: 'null'
+        refund_minor:
+          anyOf:
+          - type: integer
+            minimum: 0
+          - type: 'null'
+        provider_cost_minor:
+          anyOf:
+          - type: integer
+            minimum: 0
+          - type: 'null'
+        active_learners:
+          anyOf:
+          - type: integer
+            minimum: 0
+          - type: 'null'
+        local_completed:
+          anyOf:
+          - type: integer
+            minimum: 0
+          - type: 'null'
+        cloud_completed:
+          anyOf:
+          - type: integer
+            minimum: 0
+          - type: 'null'
+        open_incidents:
+          anyOf:
+          - type: integer
+            minimum: 0
+          - type: 'null'
+      required:
+      - paid_minor
+      - refund_minor
+      - provider_cost_minor
+      - active_learners
+      - local_completed
+      - cloud_completed
+      - open_incidents
+      additionalProperties: false
+    O01Page:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/O01Row'
+          maxItems: 100
+        next_cursor:
+          type:
+          - string
+          - 'null'
+        as_of:
+          type:
+          - string
+          - 'null'
+          format: date-time
+        freshness:
+          type: string
+          enum:
+          - FRESH
+          - STALE
+          - UNKNOWN
+        environment:
+          type: string
+          enum:
+          - TEST
+          - STAGING
+          - PRODUCTION
+        currency:
+          type:
+          - string
+          - 'null'
+          pattern: ^[A-Z]{3}$
+      required:
+      - items
+      - next_cursor
+      - as_of
+      - freshness
+      - environment
+      - currency
+      additionalProperties: false
+    O02Row:
+      type: object
+      properties:
+        change_id:
+          type: string
+          pattern: ^[0-9A-HJKMNP-TV-Z]{26}$
+        action:
+          type: string
+          maxLength: 512
+        state:
+          type: string
+          maxLength: 512
+        risk:
+          type: string
+          maxLength: 512
+        expires_at:
+          type: string
+          format: date-time
+      required:
+      - change_id
+      - action
+      - state
+      - risk
+      - expires_at
+      additionalProperties: false
+    O02Page:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/O02Row'
+          maxItems: 100
+        next_cursor:
+          type:
+          - string
+          - 'null'
+        as_of:
+          type:
+          - string
+          - 'null'
+          format: date-time
+        freshness:
+          type: string
+          enum:
+          - FRESH
+          - STALE
+          - UNKNOWN
+        environment:
+          type: string
+          enum:
+          - TEST
+          - STAGING
+          - PRODUCTION
+        currency:
+          type:
+          - string
+          - 'null'
+          pattern: ^[A-Z]{3}$
+      required:
+      - items
+      - next_cursor
+      - as_of
+      - freshness
+      - environment
+      - currency
+      additionalProperties: false
+    O03Row:
+      type: object
+      properties:
+        user_id:
+          type: string
+          pattern: ^[0-9A-HJKMNP-TV-Z]{26}$
+        masked_email:
+          type: string
+          maxLength: 512
+        status:
+          type: string
+          maxLength: 512
+        created_at:
+          type: string
+          format: date-time
+        active_session_count:
+          type: integer
+          minimum: 0
+      required:
+      - user_id
+      - masked_email
+      - status
+      - created_at
+      - active_session_count
+      additionalProperties: false
+    O03Page:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/O03Row'
+          maxItems: 100
+        next_cursor:
+          type:
+          - string
+          - 'null'
+        as_of:
+          type:
+          - string
+          - 'null'
+          format: date-time
+        freshness:
+          type: string
+          enum:
+          - FRESH
+          - STALE
+          - UNKNOWN
+        environment:
+          type: string
+          enum:
+          - TEST
+          - STAGING
+          - PRODUCTION
+        currency:
+          type:
+          - string
+          - 'null'
+          pattern: ^[A-Z]{3}$
+      required:
+      - items
+      - next_cursor
+      - as_of
+      - freshness
+      - environment
+      - currency
+      additionalProperties: false
+    O04Row:
+      type: object
+      properties:
+        case_id:
+          type: string
+          pattern: ^[0-9A-HJKMNP-TV-Z]{26}$
+        category:
+          type: string
+          maxLength: 512
+        state:
+          type: string
+          maxLength: 512
+        assignee_id:
+          type: string
+          pattern: ^[0-9A-HJKMNP-TV-Z]{26}$
+        updated_at:
+          type: string
+          format: date-time
+      required:
+      - case_id
+      - category
+      - state
+      - assignee_id
+      - updated_at
+      additionalProperties: false
+    O04Page:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/O04Row'
+          maxItems: 100
+        next_cursor:
+          type:
+          - string
+          - 'null'
+        as_of:
+          type:
+          - string
+          - 'null'
+          format: date-time
+        freshness:
+          type: string
+          enum:
+          - FRESH
+          - STALE
+          - UNKNOWN
+        environment:
+          type: string
+          enum:
+          - TEST
+          - STAGING
+          - PRODUCTION
+        currency:
+          type:
+          - string
+          - 'null'
+          pattern: ^[A-Z]{3}$
+      required:
+      - items
+      - next_cursor
+      - as_of
+      - freshness
+      - environment
+      - currency
+      additionalProperties: false
+    O05Row:
+      type: object
+      properties:
+        knowledge_id:
+          type: string
+          pattern: ^[0-9A-HJKMNP-TV-Z]{26}$
+        subject_code:
+          type: string
+          maxLength: 512
+        version_id:
+          type: string
+          pattern: ^[0-9A-HJKMNP-TV-Z]{26}$
+        state:
+          type: string
+          maxLength: 512
+        license_status:
+          type: string
+          maxLength: 512
+      required:
+      - knowledge_id
+      - subject_code
+      - version_id
+      - state
+      - license_status
+      additionalProperties: false
+    O05Page:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/O05Row'
+          maxItems: 100
+        next_cursor:
+          type:
+          - string
+          - 'null'
+        as_of:
+          type:
+          - string
+          - 'null'
+          format: date-time
+        freshness:
+          type: string
+          enum:
+          - FRESH
+          - STALE
+          - UNKNOWN
+        environment:
+          type: string
+          enum:
+          - TEST
+          - STAGING
+          - PRODUCTION
+        currency:
+          type:
+          - string
+          - 'null'
+          pattern: ^[A-Z]{3}$
+      required:
+      - items
+      - next_cursor
+      - as_of
+      - freshness
+      - environment
+      - currency
+      additionalProperties: false
+    O06Row:
+      type: object
+      properties:
+        question_id:
+          type: string
+          pattern: ^[0-9A-HJKMNP-TV-Z]{26}$
+        version_id:
+          type: string
+          pattern: ^[0-9A-HJKMNP-TV-Z]{26}$
+        subject_code:
+          type: string
+          maxLength: 512
+        state:
+          type: string
+          maxLength: 512
+        verification_status:
+          type: string
+          maxLength: 512
+      required:
+      - question_id
+      - version_id
+      - subject_code
+      - state
+      - verification_status
+      additionalProperties: false
+    O06Page:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/O06Row'
+          maxItems: 100
+        next_cursor:
+          type:
+          - string
+          - 'null'
+        as_of:
+          type:
+          - string
+          - 'null'
+          format: date-time
+        freshness:
+          type: string
+          enum:
+          - FRESH
+          - STALE
+          - UNKNOWN
+        environment:
+          type: string
+          enum:
+          - TEST
+          - STAGING
+          - PRODUCTION
+        currency:
+          type:
+          - string
+          - 'null'
+          pattern: ^[A-Z]{3}$
+      required:
+      - items
+      - next_cursor
+      - as_of
+      - freshness
+      - environment
+      - currency
+      additionalProperties: false
+    O07Row:
+      type: object
+      properties:
+        asset_id:
+          type: string
+          pattern: ^[0-9A-HJKMNP-TV-Z]{26}$
+        asset_kind:
+          type: string
+          maxLength: 512
+        version_id:
+          type: string
+          pattern: ^[0-9A-HJKMNP-TV-Z]{26}$
+        state:
+          type: string
+          maxLength: 512
+        license_status:
+          type: string
+          maxLength: 512
+      required:
+      - asset_id
+      - asset_kind
+      - version_id
+      - state
+      - license_status
+      additionalProperties: false
+    O07Page:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/O07Row'
+          maxItems: 100
+        next_cursor:
+          type:
+          - string
+          - 'null'
+        as_of:
+          type:
+          - string
+          - 'null'
+          format: date-time
+        freshness:
+          type: string
+          enum:
+          - FRESH
+          - STALE
+          - UNKNOWN
+        environment:
+          type: string
+          enum:
+          - TEST
+          - STAGING
+          - PRODUCTION
+        currency:
+          type:
+          - string
+          - 'null'
+          pattern: ^[A-Z]{3}$
+      required:
+      - items
+      - next_cursor
+      - as_of
+      - freshness
+      - environment
+      - currency
+      additionalProperties: false
+    O08Row:
+      type: object
+      properties:
+        incident_id:
+          type: string
+          pattern: ^[0-9A-HJKMNP-TV-Z]{26}$
+        severity:
+          type: string
+          maxLength: 512
+        state:
+          type: string
+          maxLength: 512
+        affected_count:
+          type: integer
+          minimum: 0
+        updated_at:
+          type: string
+          format: date-time
+      required:
+      - incident_id
+      - severity
+      - state
+      - affected_count
+      - updated_at
+      additionalProperties: false
+    O08Page:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/O08Row'
+          maxItems: 100
+        next_cursor:
+          type:
+          - string
+          - 'null'
+        as_of:
+          type:
+          - string
+          - 'null'
+          format: date-time
+        freshness:
+          type: string
+          enum:
+          - FRESH
+          - STALE
+          - UNKNOWN
+        environment:
+          type: string
+          enum:
+          - TEST
+          - STAGING
+          - PRODUCTION
+        currency:
+          type:
+          - string
+          - 'null'
+          pattern: ^[A-Z]{3}$
+      required:
+      - items
+      - next_cursor
+      - as_of
+      - freshness
+      - environment
+      - currency
+      additionalProperties: false
+    O09Row:
+      type: object
+      properties:
+        institution_id:
+          type: string
+          pattern: ^[0-9A-HJKMNP-TV-Z]{26}$
+        snapshot_id:
+          type: string
+          pattern: ^[0-9A-HJKMNP-TV-Z]{26}$
+        year:
+          type: integer
+          minimum: 0
+        source_url:
+          type: string
+          maxLength: 512
+        state:
+          type: string
+          maxLength: 512
+      required:
+      - institution_id
+      - snapshot_id
+      - year
+      - source_url
+      - state
+      additionalProperties: false
+    O09Page:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/O09Row'
+          maxItems: 100
+        next_cursor:
+          type:
+          - string
+          - 'null'
+        as_of:
+          type:
+          - string
+          - 'null'
+          format: date-time
+        freshness:
+          type: string
+          enum:
+          - FRESH
+          - STALE
+          - UNKNOWN
+        environment:
+          type: string
+          enum:
+          - TEST
+          - STAGING
+          - PRODUCTION
+        currency:
+          type:
+          - string
+          - 'null'
+          pattern: ^[A-Z]{3}$
+      required:
+      - items
+      - next_cursor
+      - as_of
+      - freshness
+      - environment
+      - currency
+      additionalProperties: false
+    O10Row:
+      type: object
+      properties:
+        report_id:
+          type: string
+          pattern: ^[0-9A-HJKMNP-TV-Z]{26}$
+        group_id:
+          type: string
+          pattern: ^[0-9A-HJKMNP-TV-Z]{26}$
+        state:
+          type: string
+          maxLength: 512
+        category:
+          type: string
+          maxLength: 512
+      required:
+      - report_id
+      - group_id
+      - state
+      - category
+      additionalProperties: false
+    O10Page:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/O10Row'
+          maxItems: 100
+        next_cursor:
+          type:
+          - string
+          - 'null'
+        as_of:
+          type:
+          - string
+          - 'null'
+          format: date-time
+        freshness:
+          type: string
+          enum:
+          - FRESH
+          - STALE
+          - UNKNOWN
+        environment:
+          type: string
+          enum:
+          - TEST
+          - STAGING
+          - PRODUCTION
+        currency:
+          type:
+          - string
+          - 'null'
+          pattern: ^[A-Z]{3}$
+      required:
+      - items
+      - next_cursor
+      - as_of
+      - freshness
+      - environment
+      - currency
+      additionalProperties: false
+    O11Row:
+      type: object
+      properties:
+        provider_id:
+          type: string
+          pattern: ^[0-9A-HJKMNP-TV-Z]{26}$
+        provider_key:
+          type: string
+          maxLength: 512
+        state:
+          type: string
+          maxLength: 512
+        credential_ref:
+          type: string
+          maxLength: 512
+        health_state:
+          type: string
+          maxLength: 512
+      required:
+      - provider_id
+      - provider_key
+      - state
+      - credential_ref
+      - health_state
+      additionalProperties: false
+    O11Page:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/O11Row'
+          maxItems: 100
+        next_cursor:
+          type:
+          - string
+          - 'null'
+        as_of:
+          type:
+          - string
+          - 'null'
+          format: date-time
+        freshness:
+          type: string
+          enum:
+          - FRESH
+          - STALE
+          - UNKNOWN
+        environment:
+          type: string
+          enum:
+          - TEST
+          - STAGING
+          - PRODUCTION
+        currency:
+          type:
+          - string
+          - 'null'
+          pattern: ^[A-Z]{3}$
+      required:
+      - items
+      - next_cursor
+      - as_of
+      - freshness
+      - environment
+      - currency
+      additionalProperties: false
+    O12Row:
+      type: object
+      properties:
+        policy_id:
+          type: string
+          pattern: ^[0-9A-HJKMNP-TV-Z]{26}$
+        revision:
+          type: integer
+          minimum: 0
+        state:
+          type: string
+          maxLength: 512
+        local_rate_basis_points:
+          anyOf:
+          - type: integer
+            minimum: 0
+            maximum: 10000
+          - type: 'null'
+        cloud_cost_minor:
+          type:
+          - integer
+          - 'null'
+          minimum: 0
+      required:
+      - policy_id
+      - revision
+      - state
+      - local_rate_basis_points
+      - cloud_cost_minor
+      additionalProperties: false
+    O12Page:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/O12Row'
+          maxItems: 100
+        next_cursor:
+          type:
+          - string
+          - 'null'
+        as_of:
+          type:
+          - string
+          - 'null'
+          format: date-time
+        freshness:
+          type: string
+          enum:
+          - FRESH
+          - STALE
+          - UNKNOWN
+        environment:
+          type: string
+          enum:
+          - TEST
+          - STAGING
+          - PRODUCTION
+        currency:
+          type:
+          - string
+          - 'null'
+          pattern: ^[A-Z]{3}$
+      required:
+      - items
+      - next_cursor
+      - as_of
+      - freshness
+      - environment
+      - currency
+      additionalProperties: false
+    O13Row:
+      type: object
+      properties:
+        run_id:
+          type: string
+          pattern: ^[0-9A-HJKMNP-TV-Z]{26}$
+        state:
+          type: string
+          maxLength: 512
+        step_count:
+          type: integer
+          minimum: 0
+        updated_at:
+          type: string
+          format: date-time
+      required:
+      - run_id
+      - state
+      - step_count
+      - updated_at
+      additionalProperties: false
+    O13Page:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/O13Row'
+          maxItems: 100
+        next_cursor:
+          type:
+          - string
+          - 'null'
+        as_of:
+          type:
+          - string
+          - 'null'
+          format: date-time
+        freshness:
+          type: string
+          enum:
+          - FRESH
+          - STALE
+          - UNKNOWN
+        environment:
+          type: string
+          enum:
+          - TEST
+          - STAGING
+          - PRODUCTION
+        currency:
+          type:
+          - string
+          - 'null'
+          pattern: ^[A-Z]{3}$
+      required:
+      - items
+      - next_cursor
+      - as_of
+      - freshness
+      - environment
+      - currency
+      additionalProperties: false
+    O14Row:
+      type: object
+      properties:
+        index_id:
+          type: string
+          pattern: ^[0-9A-HJKMNP-TV-Z]{26}$
+        revision:
+          type: integer
+          minimum: 0
+        state:
+          type: string
+          maxLength: 512
+        document_count:
+          type: integer
+          minimum: 0
+        as_of:
+          type: string
+          format: date-time
+      required:
+      - index_id
+      - revision
+      - state
+      - document_count
+      - as_of
+      additionalProperties: false
+    O14Page:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/O14Row'
+          maxItems: 100
+        next_cursor:
+          type:
+          - string
+          - 'null'
+        as_of:
+          type:
+          - string
+          - 'null'
+          format: date-time
+        freshness:
+          type: string
+          enum:
+          - FRESH
+          - STALE
+          - UNKNOWN
+        environment:
+          type: string
+          enum:
+          - TEST
+          - STAGING
+          - PRODUCTION
+        currency:
+          type:
+          - string
+          - 'null'
+          pattern: ^[A-Z]{3}$
+      required:
+      - items
+      - next_cursor
+      - as_of
+      - freshness
+      - environment
+      - currency
+      additionalProperties: false
+    O15Row:
+      type: object
+      properties:
+        run_id:
+          type: string
+          pattern: ^[0-9A-HJKMNP-TV-Z]{26}$
+        state:
+          type: string
+          maxLength: 512
+        dataset_version:
+          type: string
+          maxLength: 512
+        sample_count:
+          type: integer
+          minimum: 0
+      required:
+      - run_id
+      - state
+      - dataset_version
+      - sample_count
+      additionalProperties: false
+    O15Page:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/O15Row'
+          maxItems: 100
+        next_cursor:
+          type:
+          - string
+          - 'null'
+        as_of:
+          type:
+          - string
+          - 'null'
+          format: date-time
+        freshness:
+          type: string
+          enum:
+          - FRESH
+          - STALE
+          - UNKNOWN
+        environment:
+          type: string
+          enum:
+          - TEST
+          - STAGING
+          - PRODUCTION
+        currency:
+          type:
+          - string
+          - 'null'
+          pattern: ^[A-Z]{3}$
+      required:
+      - items
+      - next_cursor
+      - as_of
+      - freshness
+      - environment
+      - currency
+      additionalProperties: false
+    O16Row:
+      type: object
+      properties:
+        product_id:
+          type: string
+          pattern: ^[0-9A-HJKMNP-TV-Z]{26}$
+        revision:
+          type: integer
+          minimum: 0
+        price_minor:
+          type: integer
+          minimum: 0
+        currency:
+          type: string
+          maxLength: 512
+        state:
+          type: string
+          maxLength: 512
+      required:
+      - product_id
+      - revision
+      - price_minor
+      - currency
+      - state
+      additionalProperties: false
+    O16Page:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/O16Row'
+          maxItems: 100
+        next_cursor:
+          type:
+          - string
+          - 'null'
+        as_of:
+          type:
+          - string
+          - 'null'
+          format: date-time
+        freshness:
+          type: string
+          enum:
+          - FRESH
+          - STALE
+          - UNKNOWN
+        environment:
+          type: string
+          enum:
+          - TEST
+          - STAGING
+          - PRODUCTION
+        currency:
+          type:
+          - string
+          - 'null'
+          pattern: ^[A-Z]{3}$
+      required:
+      - items
+      - next_cursor
+      - as_of
+      - freshness
+      - environment
+      - currency
+      additionalProperties: false
+    O17Row:
+      type: object
+      properties:
+        order_id:
+          type: string
+          pattern: ^[0-9A-HJKMNP-TV-Z]{26}$
+        state:
+          type: string
+          maxLength: 512
+        paid_minor:
+          type: integer
+          minimum: 0
+        refund_minor:
+          type: integer
+          minimum: 0
+        currency:
+          type: string
+          maxLength: 512
+      required:
+      - order_id
+      - state
+      - paid_minor
+      - refund_minor
+      - currency
+      additionalProperties: false
+    O17Page:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/O17Row'
+          maxItems: 100
+        next_cursor:
+          type:
+          - string
+          - 'null'
+        as_of:
+          type:
+          - string
+          - 'null'
+          format: date-time
+        freshness:
+          type: string
+          enum:
+          - FRESH
+          - STALE
+          - UNKNOWN
+        environment:
+          type: string
+          enum:
+          - TEST
+          - STAGING
+          - PRODUCTION
+        currency:
+          type:
+          - string
+          - 'null'
+          pattern: ^[A-Z]{3}$
+      required:
+      - items
+      - next_cursor
+      - as_of
+      - freshness
+      - environment
+      - currency
+      additionalProperties: false
+    O18Row:
+      type: object
+      properties:
+        user_id:
+          type: string
+          pattern: ^[0-9A-HJKMNP-TV-Z]{26}$
+        available_yc:
+          type: integer
+          minimum: 0
+        reserved_yc:
+          type: integer
+          minimum: 0
+        used_yc:
+          type: integer
+          minimum: 0
+        unknown_reservation_count:
+          type: integer
+          minimum: 0
+      required:
+      - user_id
+      - available_yc
+      - reserved_yc
+      - used_yc
+      - unknown_reservation_count
+      additionalProperties: false
+    O18Page:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/O18Row'
+          maxItems: 100
+        next_cursor:
+          type:
+          - string
+          - 'null'
+        as_of:
+          type:
+          - string
+          - 'null'
+          format: date-time
+        freshness:
+          type: string
+          enum:
+          - FRESH
+          - STALE
+          - UNKNOWN
+        environment:
+          type: string
+          enum:
+          - TEST
+          - STAGING
+          - PRODUCTION
+        currency:
+          type:
+          - string
+          - 'null'
+          pattern: ^[A-Z]{3}$
+      required:
+      - items
+      - next_cursor
+      - as_of
+      - freshness
+      - environment
+      - currency
+      additionalProperties: false
+    O19Row:
+      type: object
+      properties:
+        flag_key:
+          type: string
+          maxLength: 512
+        revision:
+          type: integer
+          minimum: 0
+        state:
+          type: string
+          maxLength: 512
+        rollout_basis_points:
+          type: integer
+          minimum: 0
+      required:
+      - flag_key
+      - revision
+      - state
+      - rollout_basis_points
+      additionalProperties: false
+    O19Page:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/O19Row'
+          maxItems: 100
+        next_cursor:
+          type:
+          - string
+          - 'null'
+        as_of:
+          type:
+          - string
+          - 'null'
+          format: date-time
+        freshness:
+          type: string
+          enum:
+          - FRESH
+          - STALE
+          - UNKNOWN
+        environment:
+          type: string
+          enum:
+          - TEST
+          - STAGING
+          - PRODUCTION
+        currency:
+          type:
+          - string
+          - 'null'
+          pattern: ^[A-Z]{3}$
+      required:
+      - items
+      - next_cursor
+      - as_of
+      - freshness
+      - environment
+      - currency
+      additionalProperties: false
+    O20Row:
+      type: object
+      properties:
+        work_id:
+          type: string
+          maxLength: 512
+        package_id:
+          type: string
+          maxLength: 512
+        level:
+          type: string
+          maxLength: 512
+        commit_sha:
+          type: string
+          maxLength: 512
+        evidence_count:
+          type: integer
+          minimum: 0
+      required:
+      - work_id
+      - package_id
+      - level
+      - commit_sha
+      - evidence_count
+      additionalProperties: false
+    O20Page:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/O20Row'
+          maxItems: 100
+        next_cursor:
+          type:
+          - string
+          - 'null'
+        as_of:
+          type:
+          - string
+          - 'null'
+          format: date-time
+        freshness:
+          type: string
+          enum:
+          - FRESH
+          - STALE
+          - UNKNOWN
+        environment:
+          type: string
+          enum:
+          - TEST
+          - STAGING
+          - PRODUCTION
+        currency:
+          type:
+          - string
+          - 'null'
+          pattern: ^[A-Z]{3}$
+      required:
+      - items
+      - next_cursor
+      - as_of
+      - freshness
+      - environment
+      - currency
+      additionalProperties: false
+    O21Row:
+      type: object
+      properties:
+        incident_id:
+          type: string
+          pattern: ^[0-9A-HJKMNP-TV-Z]{26}$
+        service:
+          type: string
+          maxLength: 512
+        state:
+          type: string
+          maxLength: 512
+        severity:
+          type: string
+          maxLength: 512
+        as_of:
+          type: string
+          format: date-time
+      required:
+      - incident_id
+      - service
+      - state
+      - severity
+      - as_of
+      additionalProperties: false
+    O21Page:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/O21Row'
+          maxItems: 100
+        next_cursor:
+          type:
+          - string
+          - 'null'
+        as_of:
+          type:
+          - string
+          - 'null'
+          format: date-time
+        freshness:
+          type: string
+          enum:
+          - FRESH
+          - STALE
+          - UNKNOWN
+        environment:
+          type: string
+          enum:
+          - TEST
+          - STAGING
+          - PRODUCTION
+        currency:
+          type:
+          - string
+          - 'null'
+          pattern: ^[A-Z]{3}$
+      required:
+      - items
+      - next_cursor
+      - as_of
+      - freshness
+      - environment
+      - currency
+      additionalProperties: false
+    O22Row:
+      type: object
+      properties:
+        grant_id:
+          type: string
+          pattern: ^[0-9A-HJKMNP-TV-Z]{26}$
+        principal_id:
+          type: string
+          pattern: ^[0-9A-HJKMNP-TV-Z]{26}$
+        role_code:
+          type: string
+          maxLength: 512
+        scope:
+          type: string
+          maxLength: 512
+        state:
+          type: string
+          maxLength: 512
+      required:
+      - grant_id
+      - principal_id
+      - role_code
+      - scope
+      - state
+      additionalProperties: false
+    O22Page:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/O22Row'
+          maxItems: 100
+        next_cursor:
+          type:
+          - string
+          - 'null'
+        as_of:
+          type:
+          - string
+          - 'null'
+          format: date-time
+        freshness:
+          type: string
+          enum:
+          - FRESH
+          - STALE
+          - UNKNOWN
+        environment:
+          type: string
+          enum:
+          - TEST
+          - STAGING
+          - PRODUCTION
+        currency:
+          type:
+          - string
+          - 'null'
+          pattern: ^[A-Z]{3}$
+      required:
+      - items
+      - next_cursor
+      - as_of
+      - freshness
+      - environment
+      - currency
+      additionalProperties: false
+    O23Row:
+      type: object
+      properties:
+        request_id:
+          type: string
+          pattern: ^[0-9A-HJKMNP-TV-Z]{26}$
+        user_id:
+          type: string
+          pattern: ^[0-9A-HJKMNP-TV-Z]{26}$
+        kind:
+          type: string
+          maxLength: 512
+        state:
+          type: string
+          maxLength: 512
+        due_at:
+          type: string
+          format: date-time
+      required:
+      - request_id
+      - user_id
+      - kind
+      - state
+      - due_at
+      additionalProperties: false
+    O23Page:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/O23Row'
+          maxItems: 100
+        next_cursor:
+          type:
+          - string
+          - 'null'
+        as_of:
+          type:
+          - string
+          - 'null'
+          format: date-time
+        freshness:
+          type: string
+          enum:
+          - FRESH
+          - STALE
+          - UNKNOWN
+        environment:
+          type: string
+          enum:
+          - TEST
+          - STAGING
+          - PRODUCTION
+        currency:
+          type:
+          - string
+          - 'null'
+          pattern: ^[A-Z]{3}$
+      required:
+      - items
+      - next_cursor
+      - as_of
+      - freshness
+      - environment
+      - currency
+      additionalProperties: false
+    O24Row:
+      type: object
+      properties:
+        experiment_id:
+          type: string
+          pattern: ^[0-9A-HJKMNP-TV-Z]{26}$
+        state:
+          type: string
+          maxLength: 512
+        eligible_count:
+          type: integer
+          minimum: 0
+        assigned_count:
+          type: integer
+          minimum: 0
+        metric_key:
+          type: string
+          maxLength: 512
+      required:
+      - experiment_id
+      - state
+      - eligible_count
+      - assigned_count
+      - metric_key
+      additionalProperties: false
+    O24Page:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/O24Row'
+          maxItems: 100
+        next_cursor:
+          type:
+          - string
+          - 'null'
+        as_of:
+          type:
+          - string
+          - 'null'
+          format: date-time
+        freshness:
+          type: string
+          enum:
+          - FRESH
+          - STALE
+          - UNKNOWN
+        environment:
+          type: string
+          enum:
+          - TEST
+          - STAGING
+          - PRODUCTION
+        currency:
+          type:
+          - string
+          - 'null'
+          pattern: ^[A-Z]{3}$
+      required:
+      - items
+      - next_cursor
+      - as_of
+      - freshness
+      - environment
+      - currency
+      additionalProperties: false
+    ChangeFreezeUser:
+      type: object
+      properties:
+        user_id:
+          type: string
+          pattern: ^[0-9A-HJKMNP-TV-Z]{26}$
+        freeze:
+          type: boolean
+        target_version:
+          type: integer
+          minimum: 0
+        reason:
+          type: string
+          minLength: 10
+          maxLength: 1000
+      required:
+      - user_id
+      - freeze
+      - target_version
+      - reason
+      additionalProperties: false
+    ChangeWithdrawAsset:
+      type: object
+      properties:
+        asset_id:
+          type: string
+          pattern: ^[0-9A-HJKMNP-TV-Z]{26}$
+        target_version:
+          type: integer
+          minimum: 0
+        reason:
+          type: string
+          minLength: 10
+          maxLength: 1000
+      required:
+      - asset_id
+      - target_version
+      - reason
+      additionalProperties: false
+    ChangeContainIncident:
+      type: object
+      properties:
+        incident_id:
+          type: string
+          pattern: ^[0-9A-HJKMNP-TV-Z]{26}$
+        target_version:
+          type: integer
+          minimum: 0
+        reason:
+          type: string
+          minLength: 10
+          maxLength: 1000
+      required:
+      - incident_id
+      - target_version
+      - reason
+      additionalProperties: false
+    ChangeDisableProvider:
+      type: object
+      properties:
+        provider_id:
+          type: string
+          pattern: ^[0-9A-HJKMNP-TV-Z]{26}$
+        target_version:
+          type: integer
+          minimum: 0
+        reason:
+          type: string
+          minLength: 10
+          maxLength: 1000
+      required:
+      - provider_id
+      - target_version
+      - reason
+      additionalProperties: false
+    ChangeChangeRouteCap:
+      type: object
+      properties:
+        policy_id:
+          type: string
+          pattern: ^[0-9A-HJKMNP-TV-Z]{26}$
+        max_yc:
+          type: integer
+          minimum: 0
+        target_version:
+          type: integer
+          minimum: 0
+        reason:
+          type: string
+          minLength: 10
+          maxLength: 1000
+      required:
+      - policy_id
+      - max_yc
+      - target_version
+      - reason
+      additionalProperties: false
+    ChangeCancelAgent:
+      type: object
+      properties:
+        run_id:
+          type: string
+          pattern: ^[0-9A-HJKMNP-TV-Z]{26}$
+        target_version:
+          type: integer
+          minimum: 0
+        reason:
+          type: string
+          minLength: 10
+          maxLength: 1000
+      required:
+      - run_id
+      - target_version
+      - reason
+      additionalProperties: false
+    ChangePublishProduct:
+      type: object
+      properties:
+        product_version_id:
+          type: string
+          pattern: ^[0-9A-HJKMNP-TV-Z]{26}$
+        target_version:
+          type: integer
+          minimum: 0
+        reason:
+          type: string
+          minLength: 10
+          maxLength: 1000
+      required:
+      - product_version_id
+      - target_version
+      - reason
+      additionalProperties: false
+    ChangeRequestRefund:
+      type: object
+      properties:
+        refund_id:
+          type: string
+          pattern: ^[0-9A-HJKMNP-TV-Z]{26}$
+        amount_minor:
+          type: integer
+          minimum: 0
+        currency:
+          type: string
+          pattern: ^[A-Z]{3}$
+        target_version:
+          type: integer
+          minimum: 0
+        reason:
+          type: string
+          minLength: 10
+          maxLength: 1000
+      required:
+      - refund_id
+      - amount_minor
+      - currency
+      - target_version
+      - reason
+      additionalProperties: false
+    ChangeGrantCompensation:
+      type: object
+      properties:
+        user_id:
+          type: string
+          pattern: ^[0-9A-HJKMNP-TV-Z]{26}$
+        amount_yc:
+          type: integer
+          minimum: 0
+        target_version:
+          type: integer
+          minimum: 0
+        reason:
+          type: string
+          minLength: 10
+          maxLength: 1000
+      required:
+      - user_id
+      - amount_yc
+      - target_version
+      - reason
+      additionalProperties: false
+    ChangeSetFeatureFlag:
+      type: object
+      properties:
+        flag_id:
+          type: string
+          pattern: ^[0-9A-HJKMNP-TV-Z]{26}$
+        enabled:
+          type: boolean
+        rollout_basis_points:
+          type: integer
+          minimum: 0
+          maximum: 10000
+        target_version:
+          type: integer
+          minimum: 0
+        reason:
+          type: string
+          minLength: 10
+          maxLength: 1000
+      required:
+      - flag_id
+      - enabled
+      - rollout_basis_points
+      - target_version
+      - reason
+      additionalProperties: false
+    ChangeAcceptWork:
+      type: object
+      properties:
+        work_id:
+          type: string
+          pattern: ^[0-9A-HJKMNP-TV-Z]{26}$
+        expected_level:
+          type: string
+          enum:
+          - L1
+          - L2
+          - L3
+          - L4
+          - L5
+        commit_sha:
+          type: string
+          maxLength: 512
+        evidence_id:
+          type: string
+          pattern: ^[0-9A-HJKMNP-TV-Z]{26}$
+        target_version:
+          type: integer
+          minimum: 0
+        reason:
+          type: string
+          minLength: 10
+          maxLength: 1000
+      required:
+      - work_id
+      - expected_level
+      - commit_sha
+      - evidence_id
+      - target_version
+      - reason
+      additionalProperties: false
+    ChangeRevokeGrant:
+      type: object
+      properties:
+        grant_id:
+          type: string
+          pattern: ^[0-9A-HJKMNP-TV-Z]{26}$
+        target_version:
+          type: integer
+          minimum: 0
+        reason:
+          type: string
+          minLength: 10
+          maxLength: 1000
+      required:
+      - grant_id
+      - target_version
+      - reason
+      additionalProperties: false
+    ChangeProcessPrivacy:
+      type: object
+      properties:
+        request_id:
+          type: string
+          pattern: ^[0-9A-HJKMNP-TV-Z]{26}$
+        target_version:
+          type: integer
+          minimum: 0
+        reason:
+          type: string
+          minLength: 10
+          maxLength: 1000
+      required:
+      - request_id
+      - target_version
+      - reason
+      additionalProperties: false
+    ChangeStopExperiment:
+      type: object
+      properties:
+        experiment_id:
+          type: string
+          pattern: ^[0-9A-HJKMNP-TV-Z]{26}$
+        target_version:
+          type: integer
+          minimum: 0
+        reason:
+          type: string
+          minLength: 10
+          maxLength: 1000
+      required:
+      - experiment_id
+      - target_version
+      - reason
+      additionalProperties: false
+    ReviewBody:
+      type: object
+      properties:
+        decision:
+          type: string
+          enum:
+          - APPROVE
+          - REJECT
+        payload_hash:
+          type: string
+          pattern: ^[a-f0-9]{64}$
+        version:
+          type: integer
+          minimum: 0
+        reason:
+          type: string
+          minLength: 10
+          maxLength: 1000
+      required:
+      - decision
+      - payload_hash
+      - version
+      - reason
+      additionalProperties: false

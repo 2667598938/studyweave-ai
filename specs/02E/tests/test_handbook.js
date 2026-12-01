@@ -1,0 +1,1 @@
+const a=require('node:assert/strict');const {wilson,summarizeDemo}=require('./handbook.js');a.equal(wilson(0,0),null);a.ok(wilson(100,100)[0]>.963);a.equal(summarizeDemo(100,0,0).coverage,0);a.equal(summarizeDemo(100,0,0).selective,null);a.equal(summarizeDemo(100,90,91),null);a.equal(summarizeDemo(100,90,90).accuracy,.9);console.log('6 assertions passed')

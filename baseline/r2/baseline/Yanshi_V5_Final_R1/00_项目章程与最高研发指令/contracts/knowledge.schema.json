@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "id",
+    "version",
+    "title",
+    "blocks",
+    "source_refs"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "title": {
+      "type": "string"
+    },
+    "blocks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "type",
+          "props"
+        ],
+        "properties": {
+          "type": {
+            "enum": [
+              "concept",
+              "formula",
+              "code",
+              "experiment",
+              "quiz",
+              "flashcard",
+              "graph",
+              "guided_example"
+            ]
+          },
+          "props": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "source_refs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

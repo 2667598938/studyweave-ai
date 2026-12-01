@@ -1,0 +1,48 @@
+test_acl_change (__main__.Admission.test_acl_change) ... ok
+test_budget (__main__.Admission.test_budget) ... ok
+test_cancel (__main__.Admission.test_cancel) ... ok
+test_capacity_down (__main__.Admission.test_capacity_down) ... ok
+test_circuit (__main__.Admission.test_circuit) ... ok
+test_claimed (__main__.Admission.test_claimed) ... ok
+test_core_down (__main__.Admission.test_core_down) ... ok
+test_expiry (__main__.Admission.test_expiry) ... ok
+test_mode_change (__main__.Admission.test_mode_change) ... ok
+test_no_send (__main__.Admission.test_no_send) ... ok
+test_once (__main__.Admission.test_once) ... ok
+test_payload (__main__.Admission.test_payload) ... ok
+test_policy (__main__.Admission.test_policy) ... ok
+test_release (__main__.Admission.test_release) ... ok
+test_stale_mode (__main__.Admission.test_stale_mode) ... ok
+test_unknown (__main__.Admission.test_unknown) ... ok
+test_cache_exam (__main__.ContextAndStream.test_cache_exam) ... ok
+test_cache_private (__main__.ContextAndStream.test_cache_private) ... ok
+test_cache_semantic (__main__.ContextAndStream.test_cache_semantic) ... ok
+test_cache_stale (__main__.ContextAndStream.test_cache_stale) ... ok
+test_circuit_small (__main__.ContextAndStream.test_circuit_small) ... ok
+test_circuit_threshold (__main__.ContextAndStream.test_circuit_threshold) ... ok
+test_context_fit (__main__.ContextAndStream.test_context_fit) ... ok
+test_required_overflow (__main__.ContextAndStream.test_required_overflow) ... ok
+test_stream_duplicate (__main__.ContextAndStream.test_stream_duplicate) ... ok
+test_stream_gap (__main__.ContextAndStream.test_stream_gap) ... ok
+test_stream_order (__main__.ContextAndStream.test_stream_order) ... ok
+test_atomic_deny (__main__.Limit.test_atomic_deny) ... ok
+test_backward (__main__.Limit.test_backward) ... ok
+test_cap (__main__.Limit.test_cap) ... ok
+test_fractional_refill (__main__.Limit.test_fractional_refill) ... ok
+test_oversize (__main__.Limit.test_oversize) ... ok
+test_success (__main__.Limit.test_success) ... ok
+test_acl (__main__.Routing.test_acl) ... ok
+test_ambiguity (__main__.Routing.test_ambiguity) ... ok
+test_bad_weights (__main__.Routing.test_bad_weights) ... ok
+test_consent (__main__.Routing.test_consent) ... ok
+test_exam (__main__.Routing.test_exam) ... ok
+test_local (__main__.Routing.test_local) ... ok
+test_only_local (__main__.Routing.test_only_local) ... ok
+test_only_local_available (__main__.Routing.test_only_local_available) ... ok
+test_rank (__main__.Routing.test_rank) ... ok
+test_selected_down (__main__.Routing.test_selected_down) ... ok
+
+----------------------------------------------------------------------
+Ran 43 tests in 0.001s
+
+OK

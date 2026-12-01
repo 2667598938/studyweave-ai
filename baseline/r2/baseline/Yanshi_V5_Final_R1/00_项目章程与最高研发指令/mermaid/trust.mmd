@@ -1,0 +1,9 @@
+flowchart TD
+ A[Versioned evidence] --> B[Candidate answer and claims]
+ B --> C[Subject tools and evidence checks]
+ C --> D{Release gate}
+ D -->|PASS in scope| E[Display answer and verification]
+ D -->|FAIL| F[Correct and revalidate]
+ D -->|UNKNOWN| G[State limits or reviewed fallback]
+ E --> H[Error report and incident]
+ H --> A

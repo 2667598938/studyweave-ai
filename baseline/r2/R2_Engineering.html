@@ -1,0 +1,2317 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>研时 R2 工程研发手册</title><style>
+:root{--blue:#2563eb;--purple:#7c3aed;--ink:#172033;--muted:#64748b;--line:#dbe3ee;--bg:#f4f7fb}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 system-ui,"Microsoft YaHei",sans-serif}aside{position:fixed;inset:0 auto 0 0;width:245px;background:#101d36;color:#fff;padding:24px 18px;overflow:auto}aside a{display:block;color:#dbeafe;text-decoration:none;font-size:12px;padding:8px 4px;overflow-wrap:anywhere}aside a:hover{color:white;background:#263c62}main{margin-left:245px;padding:32px;max-width:1580px}h1{font-size:29px;line-height:1.25;color:#12315b}h2{font-size:20px;margin-top:28px;color:#2563eb}h3{font-size:16px}section,.panel{background:white;border:1px solid var(--line);border-radius:12px;padding:24px;margin:18px 0;overflow:auto}.hero{background:#112b52;color:#fff;padding:30px;border-radius:16px}.hero h1{color:white}.hero p{color:#bcd4f8}.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}.metric{padding:14px;border:1px solid #426086;border-radius:8px}.metric strong{display:block;font-size:27px;color:#9bd5ff}.sectionbar{text-align:right;color:var(--muted);font-size:12px}table{border-collapse:collapse;width:100%;font-size:12px;line-height:1.55}th{background:#e9f0fe;color:#1e40af;text-align:left}th,td{padding:8px;border:1px solid #e1e7f0;vertical-align:top;overflow-wrap:anywhere}tr:nth-child(even){background:#f8fafc}pre{background:#101d36;color:#e6f0ff;padding:16px;overflow:auto;border-radius:8px}code{font:0.9em ui-monospace,monospace;overflow-wrap:anywhere}button,select,input{font:inherit}input[type=search],select,input[type=number]{padding:9px;border:1px solid var(--line);border-radius:6px;background:white;max-width:100%}button{background:var(--blue);color:white;border:0;padding:9px 14px;border-radius:7px;cursor:pointer}label{cursor:pointer}#result{padding:14px;background:#eff6ff;border-left:4px solid var(--blue);margin:12px 0}.flow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.node{border:1px solid #b8cae9;background:#eef4ff;border-radius:7px;padding:10px;flex:1;min-width:100px;text-align:center}.small{font-size:12px;color:var(--muted)}@media(max-width:800px){aside{position:static;width:auto;max-height:210px}main{margin:0;padding:12px}section,.panel{padding:15px}table{min-width:650px}}
+</style><aside><b>YANSHI / R2</b><p>工程实施规范</p><input type="search" id="search" placeholder="搜索章节内容"><p id="progress">审阅进度</p><a href="#overview">总览与互动</a><a href="#sec0">01_FRONTEND_PAGES</a><a href="#sec1">02_FRONTEND_ARCHITECTURE</a><a href="#sec2">03_DATABASE</a><a href="#sec3">04_API</a><a href="#sec4">05_BACKEND_JAVA</a><a href="#sec5">06_AI_PYTHON</a><a href="#sec6">07_KNOWLEDGE_AND_ALGORITHMS</a><a href="#sec7">08_GRAPHICS_AND_ANIMATION</a><a href="#sec8">09_COMMERCE_AND_SECURITY</a><a href="#sec9">10_DATA_AND_OPERATIONS</a><a href="#sec10">11_TESTING_AND_RELEASE</a><a href="#sec11">12_DELIVERY_AND_ROADMAP</a><a href="#sec12">13_VERTICAL_SLICE</a><a href="#sec13">DELIVERY_QA</a></aside><main><header class="hero" id="overview"><div>ENGINEERING HANDBOOK / CANDIDATE</div><h1>研时 R2 · 从需求到可验收工程</h1><p>R1 产品基线保持不变；R2 提供可审查的字段、契约、状态与验收。不是已上线软件。</p><div class="metrics"><div class="metric"><strong>47</strong>页面族</div><div class="metric"><strong>110</strong>API 操作</div><div class="metric"><strong>82</strong>数据库表</div><div class="metric"><strong>36</strong>共享 DTO</div><div class="metric"><strong>12</strong>事件类型</div></div></header><div class="panel"><h2>工程架构</h2><div class="flow"><div class="node">Vue / PWA<br>交互与视觉</div>→<div class="node">Java Core<br>权威业务与账本</div>↔<div class="node" style="background:#f3e8ff">Python AI<br>Agent / 验证</div>→<div class="node">MySQL / Redis<br>事件与存储</div></div><p class="small">逻辑示意：各服务独立写库；外部模型必须经预算授权。</p></div><div class="panel"><h2>混合路由与预算演示</h2><p>固定场景模拟，不连接模型或真实账本。</p><label>任务 <select id="task"><option value="local">今日学习时长</option><option value="cloud">复杂个性化讲解</option><option value="exam">独立考试索要答案</option><option value="write">修改计划</option></select></label> <label>模式 <select id="mode"><option>AUTO</option><option>SELECTED</option><option>LOCAL_ONLY</option></select></label><p><label><input type="checkbox" id="auth"> 云端已授权</label> <label>预算 <input id="budget" type="number" min="0" value="5000"></label></p><div id="result"></div><h3>额度并发模拟</h3><label>余额 <input type="number" id="balance" min="0" value="10000"></label> <label>每笔预占 <input type="number" id="reserve" min="1" value="3000"></label> <label>并发笔数 <input type="number" id="count" min="0" value="5"></label><p id="concurrency"></p></div><div class="panel"><h2>页面 → API → 数据表检索</h2><input type="search" id="mappingSearch" placeholder="输入页面编号、接口、表"><div style="overflow:auto"><table><thead><tr><th>页面</th><th>路由</th><th>接口</th><th>数据库表</th></tr></thead><tbody id="mapping"></tbody></table></div></div><section id="sec0" data-key="01_FRONTEND_PAGES"><div class="sectionbar"><label><input type="checkbox" data-check="01_FRONTEND_PAGES"> 已审阅</label></div><h1>前端47页面族 · 路由、组件与接口规格</h1>
+<p>原始页面名称及交互约束来自R1 03目录；本表的路由与组件名为R2候选设计，不是现有源码路径。全部页面状态见02。按页面入口分批开发，不以路由数量代替功能验收。</p>
+<h2>U01 · 落地页/公开知识</h2>
+<p><strong>路由</strong> <code>/</code>；<strong>组件</strong> <code>LandingHero,PublicKnowledgeList,SignupCTA</code>。</p>
+<p><strong>原需求与边界：</strong> 顶部品牌+搜索；价值说明、审核知识入口、注册；公开SEO；公开知识检索与示例，平台付费；未授权资料不显示；登录失败保留来源页</p>
+<p><strong>接口：</strong> publicKnowledge（对应 OpenAPI operationId；共享登录、同步、AI不重复列）。</p>
+<p><strong>实施：</strong> 路由加载先鉴权和功能开关；按对象ID取得数据，取消过期请求；所有提交禁重复、错误保留草稿；列表分页，详情支持深链接及返回位置；权限、教学状态和真实计费以服务端为准。</p>
+<p><strong>验收 U01-E01：</strong> 模拟实际主路径，断言真实接口返回及渲染；E02验证无数据、错误/离线、403及重试；E03检查1440/1280/390三宽度、键盘焦点和主要操作可见性。页面特有行为按原需求逐项测试，未实现入口隐藏且记录缺口。</p>
+<h2>U02 · 注册/登录/恢复</h2>
+<p><strong>路由</strong> <code>/auth</code>；<strong>组件</strong> <code>AuthForm,RecoveryForm,ConsentNotice</code>。</p>
+<p><strong>原需求与边界：</strong> 居中表单、协议、验证码、会话管理；客服解释，不读取密码；频控、错误不泄露账户存在、恢复流程</p>
+<p><strong>接口：</strong> register, login, refresh, logout, recover, resetPassword（对应 OpenAPI operationId；共享登录、同步、AI不重复列）。</p>
+<p><strong>实施：</strong> 路由加载先鉴权和功能开关；按对象ID取得数据，取消过期请求；所有提交禁重复、错误保留草稿；列表分页，详情支持深链接及返回位置；权限、教学状态和真实计费以服务端为准。</p>
+<p><strong>验收 U02-E01：</strong> 模拟实际主路径，断言真实接口返回及渲染；E02验证无数据、错误/离线、403及重试；E03检查1440/1280/390三宽度、键盘焦点和主要操作可见性。页面特有行为按原需求逐项测试，未实现入口隐藏且记录缺口。</p>
+<h2>U03 · 首次建档</h2>
+<p><strong>路由</strong> <code>/onboarding</code>；<strong>组件</strong> <code>GoalWizard,SubjectPicker,AvailabilityEditor</code>。</p>
+<p><strong>原需求与边界：</strong> 分步考试年份、院校、科目、基础、可用时间，允许跳过；解析自然语言目标，生成草稿；未知院校手动录入；不虚构录取概率</p>
+<p><strong>接口：</strong> readProfile, saveProfile（对应 OpenAPI operationId；共享登录、同步、AI不重复列）。</p>
+<p><strong>实施：</strong> 路由加载先鉴权和功能开关；按对象ID取得数据，取消过期请求；所有提交禁重复、错误保留草稿；列表分页，详情支持深链接及返回位置；权限、教学状态和真实计费以服务端为准。</p>
+<p><strong>验收 U03-E01：</strong> 模拟实际主路径，断言真实接口返回及渲染；E02验证无数据、错误/离线、403及重试；E03检查1440/1280/390三宽度、键盘焦点和主要操作可见性。页面特有行为按原需求逐项测试，未实现入口隐藏且记录缺口。</p>
+<h2>U04 · 今日工作台</h2>
+<p><strong>路由</strong> <code>/today</code>；<strong>组件</strong> <code>ContinueLearning,TaskList,DueReviews,StudySummary</code>。</p>
+<p><strong>原需求与边界：</strong> 顶部目标与今日任务、复习、开始学习；右AI建议；学情、积压、任务优先级；建议平台付款；无数据显示第一任务，离线可用</p>
+<p><strong>接口：</strong> today, duration（对应 OpenAPI operationId；共享登录、同步、AI不重复列）。</p>
+<p><strong>实施：</strong> 路由加载先鉴权和功能开关；按对象ID取得数据，取消过期请求；所有提交禁重复、错误保留草稿；列表分页，详情支持深链接及返回位置；权限、教学状态和真实计费以服务端为准。</p>
+<p><strong>验收 U04-E01：</strong> 模拟实际主路径，断言真实接口返回及渲染；E02验证无数据、错误/离线、403及重试；E03检查1440/1280/390三宽度、键盘焦点和主要操作可见性。页面特有行为按原需求逐项测试，未实现入口隐藏且记录缺口。</p>
+<h2>U05 · 计划与日历</h2>
+<p><strong>路由</strong> <code>/plans</code>；<strong>组件</strong> <code>CalendarGrid,ConstraintEditor,PlanDiff,CommitDialog</code>。</p>
+<p><strong>原需求与边界：</strong> 周/日历、固定日程、任务拖动、差异预览；CP-SAT草稿、冲突分析、确认后提交；无解提示约束；409重算</p>
+<p><strong>接口：</strong> listPlans, createPlan, planTasks, previewPlan, commitPlan（对应 OpenAPI operationId；共享登录、同步、AI不重复列）。</p>
+<p><strong>实施：</strong> 路由加载先鉴权和功能开关；按对象ID取得数据，取消过期请求；所有提交禁重复、错误保留草稿；列表分页，详情支持深链接及返回位置；权限、教学状态和真实计费以服务端为准。</p>
+<p><strong>验收 U05-E01：</strong> 模拟实际主路径，断言真实接口返回及渲染；E02验证无数据、错误/离线、403及重试；E03检查1440/1280/390三宽度、键盘焦点和主要操作可见性。页面特有行为按原需求逐项测试，未实现入口隐藏且记录缺口。</p>
+<h2>U06 · 专注计时</h2>
+<p><strong>路由</strong> <code>/focus</code>；<strong>组件</strong> <code>FocusClock,TaskPicker,SessionRecovery</code>。</p>
+<p><strong>原需求与边界：</strong> 大计时、任务选择、暂停/结束、快速记录；结束复盘可选；不持续监控；恢复会话、断网outbox</p>
+<p><strong>接口：</strong> startFocus, transitionFocus（对应 OpenAPI operationId；共享登录、同步、AI不重复列）。</p>
+<p><strong>实施：</strong> 路由加载先鉴权和功能开关；按对象ID取得数据，取消过期请求；所有提交禁重复、错误保留草稿；列表分页，详情支持深链接及返回位置；权限、教学状态和真实计费以服务端为准。</p>
+<p><strong>验收 U06-E01：</strong> 模拟实际主路径，断言真实接口返回及渲染；E02验证无数据、错误/离线、403及重试；E03检查1440/1280/390三宽度、键盘焦点和主要操作可见性。页面特有行为按原需求逐项测试，未实现入口隐藏且记录缺口。</p>
+<h2>U07 · 知识中心</h2>
+<p><strong>路由</strong> <code>/learn</code>；<strong>组件</strong> <code>SubjectNavigation,ChapterTree,KnowledgeSearch</code>。</p>
+<p><strong>原需求与边界：</strong> 科目筛选、考纲目录、章节进度、搜索；知识路径与先修建议；未审核节点不展示；缺失考纲标未知</p>
+<p><strong>接口：</strong> subjects, searchKnowledge（对应 OpenAPI operationId；共享登录、同步、AI不重复列）。</p>
+<p><strong>实施：</strong> 路由加载先鉴权和功能开关；按对象ID取得数据，取消过期请求；所有提交禁重复、错误保留草稿；列表分页，详情支持深链接及返回位置；权限、教学状态和真实计费以服务端为准。</p>
+<p><strong>验收 U07-E01：</strong> 模拟实际主路径，断言真实接口返回及渲染；E02验证无数据、错误/离线、403及重试；E03检查1440/1280/390三宽度、键盘焦点和主要操作可见性。页面特有行为按原需求逐项测试，未实现入口隐藏且记录缺口。</p>
+<h2>U08 · 知识详情</h2>
+<p><strong>路由</strong> <code>/learn/:knowledgeId</code>；<strong>组件</strong> <code>KnowledgeRenderer,FormulaBlock,ExperimentHost,CopilotDrawer</code>。</p>
+<p><strong>原需求与边界：</strong> 左目录、中央精讲/实验/练习/笔记、右AI；划词、公式解释、动态例题、引用；组件降级、离线版本标识</p>
+<p><strong>接口：</strong> knowledgeDetail（对应 OpenAPI operationId；共享登录、同步、AI不重复列）。</p>
+<p><strong>实施：</strong> 路由加载先鉴权和功能开关；按对象ID取得数据，取消过期请求；所有提交禁重复、错误保留草稿；列表分页，详情支持深链接及返回位置；权限、教学状态和真实计费以服务端为准。</p>
+<p><strong>验收 U08-E01：</strong> 模拟实际主路径，断言真实接口返回及渲染；E02验证无数据、错误/离线、403及重试；E03检查1440/1280/390三宽度、键盘焦点和主要操作可见性。页面特有行为按原需求逐项测试，未实现入口隐藏且记录缺口。</p>
+<h2>U09 · 交互实验室</h2>
+<p><strong>路由</strong> <code>/experiments</code>；<strong>组件</strong> <code>ExperimentCatalog,ParamEditor,SceneCanvas,Timeline</code>。</p>
+<p><strong>原需求与边界：</strong> 分类、参数控制区、主画布、结果、说明；工具生成参数与对比解释；非法输入、超时、重置、静态替代</p>
+<p><strong>接口：</strong> experiments, computeExperiment（对应 OpenAPI operationId；共享登录、同步、AI不重复列）。</p>
+<p><strong>实施：</strong> 路由加载先鉴权和功能开关；按对象ID取得数据，取消过期请求；所有提交禁重复、错误保留草稿；列表分页，详情支持深链接及返回位置；权限、教学状态和真实计费以服务端为准。</p>
+<p><strong>验收 U09-E01：</strong> 模拟实际主路径，断言真实接口返回及渲染；E02验证无数据、错误/离线、403及重试；E03检查1440/1280/390三宽度、键盘焦点和主要操作可见性。页面特有行为按原需求逐项测试，未实现入口隐藏且记录缺口。</p>
+<h2>U10 · 题库与练习</h2>
+<p><strong>路由</strong> <code>/practice</code>；<strong>组件</strong> <code>QuestionStem,AnswerEditor,HintLadder,FeedbackPanel</code>。</p>
+<p><strong>原需求与边界：</strong> 筛选考点、题目、作答、分步提示；题意解释、提示、错因；独立模式禁答案；未审核题不发布；断网暂存</p>
+<p><strong>接口：</strong> questions, attempt, feedback（对应 OpenAPI operationId；共享登录、同步、AI不重复列）。</p>
+<p><strong>实施：</strong> 路由加载先鉴权和功能开关；按对象ID取得数据，取消过期请求；所有提交禁重复、错误保留草稿；列表分页，详情支持深链接及返回位置；权限、教学状态和真实计费以服务端为准。</p>
+<p><strong>验收 U10-E01：</strong> 模拟实际主路径，断言真实接口返回及渲染；E02验证无数据、错误/离线、403及重试；E03检查1440/1280/390三宽度、键盘焦点和主要操作可见性。页面特有行为按原需求逐项测试，未实现入口隐藏且记录缺口。</p>
+<h2>U11 · 模考</h2>
+<p><strong>路由</strong> <code>/exams/:examId?</code>；<strong>组件</strong> <code>ExamClock,AnswerSheet,SubmitDialog,ExamLock</code>。</p>
+<p><strong>原需求与边界：</strong> 试卷说明、计时、答题卡、交卷；考试前组卷、考试后分析；考试中关闭解题；交卷幂等、恢复本地草稿</p>
+<p><strong>接口：</strong> createExam, readExam, submitExam（对应 OpenAPI operationId；共享登录、同步、AI不重复列）。</p>
+<p><strong>实施：</strong> 路由加载先鉴权和功能开关；按对象ID取得数据，取消过期请求；所有提交禁重复、错误保留草稿；列表分页，详情支持深链接及返回位置；权限、教学状态和真实计费以服务端为准。</p>
+<p><strong>验收 U11-E01：</strong> 模拟实际主路径，断言真实接口返回及渲染；E02验证无数据、错误/离线、403及重试；E03检查1440/1280/390三宽度、键盘焦点和主要操作可见性。页面特有行为按原需求逐项测试，未实现入口隐藏且记录缺口。</p>
+<h2>U12 · 错题本</h2>
+<p><strong>路由</strong> <code>/mistakes</code>；<strong>组件</strong> <code>MistakeList,CauseEditor,RetryPanel</code>。</p>
+<p><strong>原需求与边界：</strong> 错因筛选、证据、变式、复测；诊断候选、生成同考点练习；低置信未知、用户更正</p>
+<p><strong>接口：</strong> mistakes, updateMistake（对应 OpenAPI operationId；共享登录、同步、AI不重复列）。</p>
+<p><strong>实施：</strong> 路由加载先鉴权和功能开关；按对象ID取得数据，取消过期请求；所有提交禁重复、错误保留草稿；列表分页，详情支持深链接及返回位置；权限、教学状态和真实计费以服务端为准。</p>
+<p><strong>验收 U12-E01：</strong> 模拟实际主路径，断言真实接口返回及渲染；E02验证无数据、错误/离线、403及重试；E03检查1440/1280/390三宽度、键盘焦点和主要操作可见性。页面特有行为按原需求逐项测试，未实现入口隐藏且记录缺口。</p>
+<h2>U13 · 笔记编辑</h2>
+<p><strong>路由</strong> <code>/notes/:noteId?</code>；<strong>组件</strong> <code>BlockEditor,RevisionHistory,ConflictResolver</code>。</p>
+<p><strong>原需求与边界：</strong> 块编辑器、LaTeX、双链、版本历史；划词解释、整理草稿、卡片生成；冲突保留双方，撤销</p>
+<p><strong>接口：</strong> notes, createNote, updateNote, deleteNote（对应 OpenAPI operationId；共享登录、同步、AI不重复列）。</p>
+<p><strong>实施：</strong> 路由加载先鉴权和功能开关；按对象ID取得数据，取消过期请求；所有提交禁重复、错误保留草稿；列表分页，详情支持深链接及返回位置；权限、教学状态和真实计费以服务端为准。</p>
+<p><strong>验收 U13-E01：</strong> 模拟实际主路径，断言真实接口返回及渲染；E02验证无数据、错误/离线、403及重试；E03检查1440/1280/390三宽度、键盘焦点和主要操作可见性。页面特有行为按原需求逐项测试，未实现入口隐藏且记录缺口。</p>
+<h2>U14 · 资料库/PDF伴读</h2>
+<p><strong>路由</strong> <code>/documents/:documentId?</code>；<strong>组件</strong> <code>UploadQueue,DocumentViewer,SourceLocator</code>。</p>
+<p><strong>原需求与边界：</strong> 上传、目录、预览、搜索、来源页定位；OCR、跨文档问答、引用；扫描失败、超限、权限撤销</p>
+<p><strong>接口：</strong> uploadInit, uploadComplete, documents（对应 OpenAPI operationId；共享登录、同步、AI不重复列）。</p>
+<p><strong>实施：</strong> 路由加载先鉴权和功能开关；按对象ID取得数据，取消过期请求；所有提交禁重复、错误保留草稿；列表分页，详情支持深链接及返回位置；权限、教学状态和真实计费以服务端为准。</p>
+<p><strong>验收 U14-E01：</strong> 模拟实际主路径，断言真实接口返回及渲染；E02验证无数据、错误/离线、403及重试；E03检查1440/1280/390三宽度、键盘焦点和主要操作可见性。页面特有行为按原需求逐项测试，未实现入口隐藏且记录缺口。</p>
+<h2>U15 · 知识图谱</h2>
+<p><strong>路由</strong> <code>/graph</code>；<strong>组件</strong> <code>GraphCanvas,EdgeFilters,AccessibleList</code>。</p>
+<p><strong>原需求与边界：</strong> 搜索、缩放、先修/包含/关联筛选、个人层；路径建议与关联解释；大图渐进加载、列表替代</p>
+<p><strong>接口：</strong> knowledgeGraph（对应 OpenAPI operationId；共享登录、同步、AI不重复列）。</p>
+<p><strong>实施：</strong> 路由加载先鉴权和功能开关；按对象ID取得数据，取消过期请求；所有提交禁重复、错误保留草稿；列表分页，详情支持深链接及返回位置；权限、教学状态和真实计费以服务端为准。</p>
+<p><strong>验收 U15-E01：</strong> 模拟实际主路径，断言真实接口返回及渲染；E02验证无数据、错误/离线、403及重试；E03检查1440/1280/390三宽度、键盘焦点和主要操作可见性。页面特有行为按原需求逐项测试，未实现入口隐藏且记录缺口。</p>
+<h2>U16 · 复习卡片</h2>
+<p><strong>路由</strong> <code>/review</code>；<strong>组件</strong> <code>ReviewDeck,RatingButtons,NextDue</code>。</p>
+<p><strong>原需求与边界：</strong> 队列、翻面、自评、下次复习；卡片草稿、记忆策略；离线评分同步、手动纠错</p>
+<p><strong>接口：</strong> reviewsDue, reviewRate（对应 OpenAPI operationId；共享登录、同步、AI不重复列）。</p>
+<p><strong>实施：</strong> 路由加载先鉴权和功能开关；按对象ID取得数据，取消过期请求；所有提交禁重复、错误保留草稿；列表分页，详情支持深链接及返回位置；权限、教学状态和真实计费以服务端为准。</p>
+<p><strong>验收 U16-E01：</strong> 模拟实际主路径，断言真实接口返回及渲染；E02验证无数据、错误/离线、403及重试；E03检查1440/1280/390三宽度、键盘焦点和主要操作可见性。页面特有行为按原需求逐项测试，未实现入口隐藏且记录缺口。</p>
+<h2>U17 · 学情报告</h2>
+<p><strong>路由</strong> <code>/insights</code>；<strong>组件</strong> <code>EvidenceChart,MetricDefinition,UnknownState</code>。</p>
+<p><strong>原需求与边界：</strong> 证据数量、最近测评、趋势、未知维度、周报；解释指标和下一步建议；样本不足隐藏伪精确率</p>
+<p><strong>接口：</strong> learningReport（对应 OpenAPI operationId；共享登录、同步、AI不重复列）。</p>
+<p><strong>实施：</strong> 路由加载先鉴权和功能开关；按对象ID取得数据，取消过期请求；所有提交禁重复、错误保留草稿；列表分页，详情支持深链接及返回位置；权限、教学状态和真实计费以服务端为准。</p>
+<p><strong>验收 U17-E01：</strong> 模拟实际主路径，断言真实接口返回及渲染；E02验证无数据、错误/离线、403及重试；E03检查1440/1280/390三宽度、键盘焦点和主要操作可见性。页面特有行为按原需求逐项测试，未实现入口隐藏且记录缺口。</p>
+<h2>U18 · 全局AI对话</h2>
+<p><strong>路由</strong> <code>/ai/:conversationId?</code>；<strong>组件</strong> <code>ChatTimeline,ModelPicker,Composer,RunStatus,GeneratedUI</code>。</p>
+<p><strong>原需求与边界：</strong> 历史、模型选择、教学模式、输入与工具结果；统一上下文、RAG、Agent、生成式UI；预算、取消、错误、引用缺失</p>
+<p><strong>接口：</strong> conversations, createRun, runEvents, cancelRun, authorizeRun（对应 OpenAPI operationId；共享登录、同步、AI不重复列）。</p>
+<p><strong>实施：</strong> 路由加载先鉴权和功能开关；按对象ID取得数据，取消过期请求；所有提交禁重复、错误保留草稿；列表分页，详情支持深链接及返回位置；权限、教学状态和真实计费以服务端为准。</p>
+<p><strong>验收 U18-E01：</strong> 模拟实际主路径，断言真实接口返回及渲染；E02验证无数据、错误/离线、403及重试；E03检查1440/1280/390三宽度、键盘焦点和主要操作可见性。页面特有行为按原需求逐项测试，未实现入口隐藏且记录缺口。</p>
+<h2>U19 · AI任务中心</h2>
+<p><strong>路由</strong> <code>/ai/tasks</code>；<strong>组件</strong> <code>RunList,BudgetEditor,TaskDetails</code>。</p>
+<p><strong>原需求与边界：</strong> 触发规则、预算、状态、暂停、历史；定时/事件Agent，费用归属；失败/UNKNOWN、授权撤销</p>
+<p><strong>接口：</strong> aiTasks, approveAction（对应 OpenAPI operationId；共享登录、同步、AI不重复列）。</p>
+<p><strong>实施：</strong> 路由加载先鉴权和功能开关；按对象ID取得数据，取消过期请求；所有提交禁重复、错误保留草稿；列表分页，详情支持深链接及返回位置；权限、教学状态和真实计费以服务端为准。</p>
+<p><strong>验收 U19-E01：</strong> 模拟实际主路径，断言真实接口返回及渲染；E02验证无数据、错误/离线、403及重试；E03检查1440/1280/390三宽度、键盘焦点和主要操作可见性。页面特有行为按原需求逐项测试，未实现入口隐藏且记录缺口。</p>
+<h2>U20 · 模型广场</h2>
+<p><strong>路由</strong> <code>/models</code>；<strong>组件</strong> <code>ModelTable,CapabilityFilter,PriceEstimate</code>。</p>
+<p><strong>原需求与边界：</strong> 能力筛选、倍率、费用估计、状态、评测；预算内智能路由或固定模型；无授权不上架；不静默切高价</p>
+<p><strong>接口：</strong> models（对应 OpenAPI operationId；共享登录、同步、AI不重复列）。</p>
+<p><strong>实施：</strong> 路由加载先鉴权和功能开关；按对象ID取得数据，取消过期请求；所有提交禁重复、错误保留草稿；列表分页，详情支持深链接及返回位置；权限、教学状态和真实计费以服务端为准。</p>
+<p><strong>验收 U20-E01：</strong> 模拟实际主路径，断言真实接口返回及渲染；E02验证无数据、错误/离线、403及重试；E03检查1440/1280/390三宽度、键盘焦点和主要操作可见性。页面特有行为按原需求逐项测试，未实现入口隐藏且记录缺口。</p>
+<h2>U21 · 会员/权益</h2>
+<p><strong>路由</strong> <code>/membership</code>；<strong>组件</strong> <code>PlanComparison,EntitlementList,TermsDialog</code>。</p>
+<p><strong>原需求与边界：</strong> 套餐与周期、功能、额度、条款、续期；解释差异和估算；不默认续费；未确认不扣款</p>
+<p><strong>接口：</strong> products, membership（对应 OpenAPI operationId；共享登录、同步、AI不重复列）。</p>
+<p><strong>实施：</strong> 路由加载先鉴权和功能开关；按对象ID取得数据，取消过期请求；所有提交禁重复、错误保留草稿；列表分页，详情支持深链接及返回位置；权限、教学状态和真实计费以服务端为准。</p>
+<p><strong>验收 U21-E01：</strong> 模拟实际主路径，断言真实接口返回及渲染；E02验证无数据、错误/离线、403及重试；E03检查1440/1280/390三宽度、键盘焦点和主要操作可见性。页面特有行为按原需求逐项测试，未实现入口隐藏且记录缺口。</p>
+<h2>U22 · 额度增购/收银台</h2>
+<p><strong>路由</strong> <code>/checkout/:orderId?</code>；<strong>组件</strong> <code>OrderSummary,PaymentQR,PaymentStatus</code>。</p>
+<p><strong>原需求与边界：</strong> 商品、订单确认、支付状态、二维码；客服解释账单，不代付；Mock标识、超时查询、重复回调</p>
+<p><strong>接口：</strong> order, orderStatus（对应 OpenAPI operationId；共享登录、同步、AI不重复列）。</p>
+<p><strong>实施：</strong> 路由加载先鉴权和功能开关；按对象ID取得数据，取消过期请求；所有提交禁重复、错误保留草稿；列表分页，详情支持深链接及返回位置；权限、教学状态和真实计费以服务端为准。</p>
+<p><strong>验收 U22-E01：</strong> 模拟实际主路径，断言真实接口返回及渲染；E02验证无数据、错误/离线、403及重试；E03检查1440/1280/390三宽度、键盘焦点和主要操作可见性。页面特有行为按原需求逐项测试，未实现入口隐藏且记录缺口。</p>
+<h2>U23 · 账单与用量</h2>
+<p><strong>路由</strong> <code>/billing</code>；<strong>组件</strong> <code>QuotaBalance,GrantTable,LedgerTable,DisputeEntry</code>。</p>
+<p><strong>原需求与边界：</strong> 余额分批、到期、预占、模型消耗、明细；解释usage和费用，提交工单；UNKNOWN明确标识，不随意退款</p>
+<p><strong>接口：</strong> balance, ledger, refund（对应 OpenAPI operationId；共享登录、同步、AI不重复列）。</p>
+<p><strong>实施：</strong> 路由加载先鉴权和功能开关；按对象ID取得数据，取消过期请求；所有提交禁重复、错误保留草稿；列表分页，详情支持深链接及返回位置；权限、教学状态和真实计费以服务端为准。</p>
+<p><strong>验收 U23-E01：</strong> 模拟实际主路径，断言真实接口返回及渲染；E02验证无数据、错误/离线、403及重试；E03检查1440/1280/390三宽度、键盘焦点和主要操作可见性。页面特有行为按原需求逐项测试，未实现入口隐藏且记录缺口。</p>
+<h2>U24 · 院校情报/择校</h2>
+<p><strong>路由</strong> <code>/admissions</code>；<strong>组件</strong> <code>SchoolSearch,ProgramComparison,SourceTimeline</code>。</p>
+<p><strong>原需求与边界：</strong> 搜索、院校专业详情、年份、来源、对比；官方差异摘要、备考影响；未公布标未知，不估录取概率</p>
+<p><strong>接口：</strong> admissions, admissionWatch（对应 OpenAPI operationId；共享登录、同步、AI不重复列）。</p>
+<p><strong>实施：</strong> 路由加载先鉴权和功能开关；按对象ID取得数据，取消过期请求；所有提交禁重复、错误保留草稿；列表分页，详情支持深链接及返回位置；权限、教学状态和真实计费以服务端为准。</p>
+<p><strong>验收 U24-E01：</strong> 模拟实际主路径，断言真实接口返回及渲染；E02验证无数据、错误/离线、403及重试；E03检查1440/1280/390三宽度、键盘焦点和主要操作可见性。页面特有行为按原需求逐项测试，未实现入口隐藏且记录缺口。</p>
+<h2>U25 · 复试与调剂</h2>
+<p><strong>路由</strong> <code>/retest</code>；<strong>组件</strong> <code>RetestChecklist,RuleCalculator,MockInterview</code>。</p>
+<p><strong>原需求与边界：</strong> 材料清单、规则计算、机试、模拟口试；追问、评价、导师公开成果；资格以官方为准，简历不编造</p>
+<p><strong>接口：</strong> retestChecklist（对应 OpenAPI operationId；共享登录、同步、AI不重复列）。</p>
+<p><strong>实施：</strong> 路由加载先鉴权和功能开关；按对象ID取得数据，取消过期请求；所有提交禁重复、错误保留草稿；列表分页，详情支持深链接及返回位置；权限、教学状态和真实计费以服务端为准。</p>
+<p><strong>验收 U25-E01：</strong> 模拟实际主路径，断言真实接口返回及渲染；E02验证无数据、错误/离线、403及重试；E03检查1440/1280/390三宽度、键盘焦点和主要操作可见性。页面特有行为按原需求逐项测试，未实现入口隐藏且记录缺口。</p>
+<h2>U26 · 研友/圈子</h2>
+<p><strong>路由</strong> <code>/community</code>；<strong>组件</strong> <code>GroupList,PostComposer,SharePreview,ReportDialog</code>。</p>
+<p><strong>原需求与边界：</strong> 邀请、私密小组、讨论、举报、分享授权；匹配建议、讨论总结；撤回共享、屏蔽、审核</p>
+<p><strong>接口：</strong> groupsList, createGroup, createPost, shareResource, revokeShare（对应 OpenAPI operationId；共享登录、同步、AI不重复列）。</p>
+<p><strong>实施：</strong> 路由加载先鉴权和功能开关；按对象ID取得数据，取消过期请求；所有提交禁重复、错误保留草稿；列表分页，详情支持深链接及返回位置；权限、教学状态和真实计费以服务端为准。</p>
+<p><strong>验收 U26-E01：</strong> 模拟实际主路径，断言真实接口返回及渲染；E02验证无数据、错误/离线、403及重试；E03检查1440/1280/390三宽度、键盘焦点和主要操作可见性。页面特有行为按原需求逐项测试，未实现入口隐藏且记录缺口。</p>
+<h2>U27 · 设置与隐私</h2>
+<p><strong>路由</strong> <code>/settings</code>；<strong>组件</strong> <code>SettingsForm,ConsentManager,DeviceList,PrivacyRequest</code>。</p>
+<p><strong>原需求与边界：</strong> 设备、同步、主题、授权、导出删除、记忆；解释隐私设置，确认删除；二次确认、删除传播、回执</p>
+<p><strong>接口：</strong> consents, setConsent, privacyRequest, syncPush, syncPull（对应 OpenAPI operationId；共享登录、同步、AI不重复列）。</p>
+<p><strong>实施：</strong> 路由加载先鉴权和功能开关；按对象ID取得数据，取消过期请求；所有提交禁重复、错误保留草稿；列表分页，详情支持深链接及返回位置；权限、教学状态和真实计费以服务端为准。</p>
+<p><strong>验收 U27-E01：</strong> 模拟实际主路径，断言真实接口返回及渲染；E02验证无数据、错误/离线、403及重试；E03检查1440/1280/390三宽度、键盘焦点和主要操作可见性。页面特有行为按原需求逐项测试，未实现入口隐藏且记录缺口。</p>
+<h2>U28 · 通知与反馈</h2>
+<p><strong>路由</strong> <code>/notifications</code>；<strong>组件</strong> <code>NotificationList,FeedbackForm,ReadState</code>。</p>
+<p><strong>原需求与边界：</strong> 分类通知、静默时段、缺陷工单、版本公告；总结与反馈分类；去重、取消订阅</p>
+<p><strong>接口：</strong> notifications, readNotification（对应 OpenAPI operationId；共享登录、同步、AI不重复列）。</p>
+<p><strong>实施：</strong> 路由加载先鉴权和功能开关；按对象ID取得数据，取消过期请求；所有提交禁重复、错误保留草稿；列表分页，详情支持深链接及返回位置；权限、教学状态和真实计费以服务端为准。</p>
+<p><strong>验收 U28-E01：</strong> 模拟实际主路径，断言真实接口返回及渲染；E02验证无数据、错误/离线、403及重试；E03检查1440/1280/390三宽度、键盘焦点和主要操作可见性。页面特有行为按原需求逐项测试，未实现入口隐藏且记录缺口。</p>
+<h2>U29 · 智能白板/语音</h2>
+<p><strong>路由</strong> <code>/whiteboard</code>；<strong>组件</strong> <code>WhiteboardCanvas,AudioRecorder,RecognitionPreview</code>。</p>
+<p><strong>原需求与边界：</strong> 画布、笔划撤销、语音录入、局部选区；识别公式、逐步批注、语音打断；低置信人工确认；设备拒绝降级</p>
+<p><strong>接口：</strong> interpret（对应 OpenAPI operationId；共享登录、同步、AI不重复列）。</p>
+<p><strong>实施：</strong> 路由加载先鉴权和功能开关；按对象ID取得数据，取消过期请求；所有提交禁重复、错误保留草稿；列表分页，详情支持深链接及返回位置；权限、教学状态和真实计费以服务端为准。</p>
+<p><strong>验收 U29-E01：</strong> 模拟实际主路径，断言真实接口返回及渲染；E02验证无数据、错误/离线、403及重试；E03检查1440/1280/390三宽度、键盘焦点和主要操作可见性。页面特有行为按原需求逐项测试，未实现入口隐藏且记录缺口。</p>
+<h2>U30 · 深度研究/微课</h2>
+<p><strong>路由</strong> <code>/research</code>；<strong>组件</strong> <code>ResearchGoal,SourceScope,BudgetPreview,RunProgress</code>。</p>
+<p><strong>原需求与边界：</strong> 目标、来源范围、预算、任务进度、讲义；多源核验、生成课程草稿；无来源拒绝编造；取消</p>
+<p><strong>接口：</strong> research（对应 OpenAPI operationId；共享登录、同步、AI不重复列）。</p>
+<p><strong>实施：</strong> 路由加载先鉴权和功能开关；按对象ID取得数据，取消过期请求；所有提交禁重复、错误保留草稿；列表分页，详情支持深链接及返回位置；权限、教学状态和真实计费以服务端为准。</p>
+<p><strong>验收 U30-E01：</strong> 模拟实际主路径，断言真实接口返回及渲染；E02验证无数据、错误/离线、403及重试；E03检查1440/1280/390三宽度、键盘焦点和主要操作可见性。页面特有行为按原需求逐项测试，未实现入口隐藏且记录缺口。</p>
+<h2>U31 · 教师工作台</h2>
+<p><strong>路由</strong> <code>/teacher</code>；<strong>组件</strong> <code>TeacherGroups,AssignmentEditor,AuthorizedSummary</code>。</p>
+<p><strong>原需求与边界：</strong> 班组、布置练习、授权汇总、课程草稿；生成题组、授权学情摘要；小样本防重识别；撤权</p>
+<p><strong>接口：</strong> assign, teacherSummary（对应 OpenAPI operationId；共享登录、同步、AI不重复列）。</p>
+<p><strong>实施：</strong> 路由加载先鉴权和功能开关；按对象ID取得数据，取消过期请求；所有提交禁重复、错误保留草稿；列表分页，详情支持深链接及返回位置；权限、教学状态和真实计费以服务端为准。</p>
+<p><strong>验收 U31-E01：</strong> 模拟实际主路径，断言真实接口返回及渲染；E02验证无数据、错误/离线、403及重试；E03检查1440/1280/390三宽度、键盘焦点和主要操作可见性。页面特有行为按原需求逐项测试，未实现入口隐藏且记录缺口。</p>
+<h2>U32 · 主动学习会话 / U08</h2>
+<p><strong>路由</strong> <code>/learn/session/:sessionId</code>；<strong>组件</strong> <code>SessionStepper,PredictionPrompt,IndependentCheck,ResumeAction</code>。</p>
+<p><strong>原需求与边界：</strong> 顶部目标和阶段条；中央单个任务，右可折叠导师；底部暂停/继续；预测→实验→独立题→反馈；提示阶梯与恢复；严格测验隐藏AI答案；不提示掌握百分比；离线课程可用</p>
+<p><strong>接口：</strong> startLearning, readLearning, advanceLearning（对应 OpenAPI operationId；共享登录、同步、AI不重复列）。</p>
+<p><strong>实施：</strong> 路由加载先鉴权和功能开关；按对象ID取得数据，取消过期请求；所有提交禁重复、错误保留草稿；列表分页，详情支持深链接及返回位置；权限、教学状态和真实计费以服务端为准。</p>
+<p><strong>验收 U32-E01：</strong> 模拟实际主路径，断言真实接口返回及渲染；E02验证无数据、错误/离线、403及重试；E03检查1440/1280/390三宽度、键盘焦点和主要操作可见性。页面特有行为按原需求逐项测试，未实现入口隐藏且记录缺口。</p>
+<h2>U33 · 答案验证详情 / U18</h2>
+<p><strong>路由</strong> <code>/ai/run/:runId/verification</code>；<strong>组件</strong> <code>ClaimList,VerificationEvidence,SourceLocator,ReportIssue</code>。</p>
+<p><strong>原需求与边界：</strong> 关键声明、验证范围、来源、步骤、状态；查看实际证据、复制引用、提交纠错；未执行显示未知；不泄露私有推理或密钥</p>
+<p><strong>接口：</strong> verifyDetails, reportQuality（对应 OpenAPI operationId；共享登录、同步、AI不重复列）。</p>
+<p><strong>实施：</strong> 路由加载先鉴权和功能开关；按对象ID取得数据，取消过期请求；所有提交禁重复、错误保留草稿；列表分页，详情支持深链接及返回位置；权限、教学状态和真实计费以服务端为准。</p>
+<p><strong>验收 U33-E01：</strong> 模拟实际主路径，断言真实接口返回及渲染；E02验证无数据、错误/离线、403及重试；E03检查1440/1280/390三宽度、键盘焦点和主要操作可见性。页面特有行为按原需求逐项测试，未实现入口隐藏且记录缺口。</p>
+<h2>U34 · 实验沙盒 / U09</h2>
+<p><strong>路由</strong> <code>/experiments/:sceneId</code>；<strong>组件</strong> <code>ExperimentCanvas,ParamEditor,Timeline,ChallengePanel</code>。</p>
+<p><strong>原需求与边界：</strong> 参数栏、画布、多视图、时间轴、挑战任务；播放/暂停/回退/倍速/保存/自愿分享；参数校验、减动效、同seed回放，分享预览</p>
+<p><strong>接口：</strong> scene, experimentRecord（对应 OpenAPI operationId；共享登录、同步、AI不重复列）。</p>
+<p><strong>实施：</strong> 路由加载先鉴权和功能开关；按对象ID取得数据，取消过期请求；所有提交禁重复、错误保留草稿；列表分页，详情支持深链接及返回位置；权限、教学状态和真实计费以服务端为准。</p>
+<p><strong>验收 U34-E01：</strong> 模拟实际主路径，断言真实接口返回及渲染；E02验证无数据、错误/离线、403及重试；E03检查1440/1280/390三宽度、键盘焦点和主要操作可见性。页面特有行为按原需求逐项测试，未实现入口隐藏且记录缺口。</p>
+<h2>U35 · 个人学习证据 / U17</h2>
+<p><strong>路由</strong> <code>/insights/evidence</code>；<strong>组件</strong> <code>EvidenceFilter,AttemptTable,ComparisonNotice</code>。</p>
+<p><strong>原需求与边界：</strong> 独立/辅助/迁移/延迟四类筛选、样本量、历史；解释差异、推荐下一步、用户纠错；证据不足显示未知，不贴依赖标签</p>
+<p><strong>接口：</strong> evidence（对应 OpenAPI operationId；共享登录、同步、AI不重复列）。</p>
+<p><strong>实施：</strong> 路由加载先鉴权和功能开关；按对象ID取得数据，取消过期请求；所有提交禁重复、错误保留草稿；列表分页，详情支持深链接及返回位置；权限、教学状态和真实计费以服务端为准。</p>
+<p><strong>验收 U35-E01：</strong> 模拟实际主路径，断言真实接口返回及渲染；E02验证无数据、错误/离线、403及重试；E03检查1440/1280/390三宽度、键盘焦点和主要操作可见性。页面特有行为按原需求逐项测试，未实现入口隐藏且记录缺口。</p>
+<h2>A01 · 后台概览</h2>
+<p><strong>路由</strong> <code>/admin/overview</code>；<strong>组件</strong> <code>MetricsOverview,AlertQueue</code>。</p>
+<p><strong>原需求与边界：</strong> 运营指标、告警、任务与筛选；自然语言查询授权指标；无数据不造数</p>
+<p><strong>接口：</strong> adminOverview（对应 OpenAPI operationId；共享登录、同步、AI不重复列）。</p>
+<p><strong>实施：</strong> 路由加载先鉴权和功能开关；按对象ID取得数据，取消过期请求；所有提交禁重复、错误保留草稿；列表分页，详情支持深链接及返回位置；权限、教学状态和真实计费以服务端为准。</p>
+<p><strong>验收 A01-E01：</strong> 模拟实际主路径，断言真实接口返回及渲染；E02验证无数据、错误/离线、403及重试；E03检查1440/1280/390三宽度、键盘焦点和主要操作可见性。页面特有行为按原需求逐项测试，未实现入口隐藏且记录缺口。</p>
+<h2>A02 · 知识CMS</h2>
+<p><strong>路由</strong> <code>/admin/knowledge</code>；<strong>组件</strong> <code>SourceRegistry,BlockEditor,ReviewQueue</code>。</p>
+<p><strong>原需求与边界：</strong> 来源、块编辑、预览、审核队列、版本差异；抽取、生成候选、校验；许可不明拒绝发布</p>
+<p><strong>接口：</strong> registerSource, draftKnowledge, publishKnowledge（对应 OpenAPI operationId；共享登录、同步、AI不重复列）。</p>
+<p><strong>实施：</strong> 路由加载先鉴权和功能开关；按对象ID取得数据，取消过期请求；所有提交禁重复、错误保留草稿；列表分页，详情支持深链接及返回位置；权限、教学状态和真实计费以服务端为准。</p>
+<p><strong>验收 A02-E01：</strong> 模拟实际主路径，断言真实接口返回及渲染；E02验证无数据、错误/离线、403及重试；E03检查1440/1280/390三宽度、键盘焦点和主要操作可见性。页面特有行为按原需求逐项测试，未实现入口隐藏且记录缺口。</p>
+<h2>A03 · 题库管理</h2>
+<p><strong>路由</strong> <code>/admin/questions</code>；<strong>组件</strong> <code>QuestionEditor,RubricEditor,ReviewQueue</code>。</p>
+<p><strong>原需求与边界：</strong> 题目、模板、验证结果、rubric、审核；候选生成、重复检测；参考验证失败不得发布</p>
+<p><strong>接口：</strong> draftQuestion, publishQuestion（对应 OpenAPI operationId；共享登录、同步、AI不重复列）。</p>
+<p><strong>实施：</strong> 路由加载先鉴权和功能开关；按对象ID取得数据，取消过期请求；所有提交禁重复、错误保留草稿；列表分页，详情支持深链接及返回位置；权限、教学状态和真实计费以服务端为准。</p>
+<p><strong>验收 A03-E01：</strong> 模拟实际主路径，断言真实接口返回及渲染；E02验证无数据、错误/离线、403及重试；E03检查1440/1280/390三宽度、键盘焦点和主要操作可见性。页面特有行为按原需求逐项测试，未实现入口隐藏且记录缺口。</p>
+<h2>A04 · 供应商/模型</h2>
+<p><strong>路由</strong> <code>/admin/models</code>；<strong>组件</strong> <code>ModelRegistry,HealthPanel,CredentialReference</code>。</p>
+<p><strong>原需求与边界：</strong> 密钥引用、健康、能力、版本、上下架；异常分析、路由建议；密钥不回显，未核验模型禁用</p>
+<p><strong>接口：</strong> updateModel（对应 OpenAPI operationId；共享登录、同步、AI不重复列）。</p>
+<p><strong>实施：</strong> 路由加载先鉴权和功能开关；按对象ID取得数据，取消过期请求；所有提交禁重复、错误保留草稿；列表分页，详情支持深链接及返回位置；权限、教学状态和真实计费以服务端为准。</p>
+<p><strong>验收 A04-E01：</strong> 模拟实际主路径，断言真实接口返回及渲染；E02验证无数据、错误/离线、403及重试；E03检查1440/1280/390三宽度、键盘焦点和主要操作可见性。页面特有行为按原需求逐项测试，未实现入口隐藏且记录缺口。</p>
+<h2>A05 · 价格/商品/权益</h2>
+<p><strong>路由</strong> <code>/admin/pricing</code>；<strong>组件</strong> <code>PriceEditor,CostSimulation,ApprovalDialog</code>。</p>
+<p><strong>原需求与边界：</strong> 价格版本、成本模拟、套餐配置、审批；单位经济分析，不能直接改价；双审、价格快照不可追溯</p>
+<p><strong>接口：</strong> priceDraft, pricePublish（对应 OpenAPI operationId；共享登录、同步、AI不重复列）。</p>
+<p><strong>实施：</strong> 路由加载先鉴权和功能开关；按对象ID取得数据，取消过期请求；所有提交禁重复、错误保留草稿；列表分页，详情支持深链接及返回位置；权限、教学状态和真实计费以服务端为准。</p>
+<p><strong>验收 A05-E01：</strong> 模拟实际主路径，断言真实接口返回及渲染；E02验证无数据、错误/离线、403及重试；E03检查1440/1280/390三宽度、键盘焦点和主要操作可见性。页面特有行为按原需求逐项测试，未实现入口隐藏且记录缺口。</p>
+<h2>A06 · 订单/退款/对账</h2>
+<p><strong>路由</strong> <code>/admin/reconciliation</code>；<strong>组件</strong> <code>OrderQueue,RefundQueue,ReconciliationDiff</code>。</p>
+<p><strong>原需求与边界：</strong> 状态、异常队列、账单差异、审批；解释差异、工单草稿；禁止直接修改账本</p>
+<p><strong>接口：</strong> reconciliation, approveRefund（对应 OpenAPI operationId；共享登录、同步、AI不重复列）。</p>
+<p><strong>实施：</strong> 路由加载先鉴权和功能开关；按对象ID取得数据，取消过期请求；所有提交禁重复、错误保留草稿；列表分页，详情支持深链接及返回位置；权限、教学状态和真实计费以服务端为准。</p>
+<p><strong>验收 A06-E01：</strong> 模拟实际主路径，断言真实接口返回及渲染；E02验证无数据、错误/离线、403及重试；E03检查1440/1280/390三宽度、键盘焦点和主要操作可见性。页面特有行为按原需求逐项测试，未实现入口隐藏且记录缺口。</p>
+<h2>A07 · 用户/权限/举报</h2>
+<p><strong>路由</strong> <code>/admin/moderation</code>；<strong>组件</strong> <code>RolePanel,ReportQueue,AppealDetails</code>。</p>
+<p><strong>原需求与边界：</strong> 角色、授权、举报、封禁、申诉；审核辅助、隐私风险；敏感操作审计、人工复核</p>
+<p><strong>接口：</strong> moderationReports, resolveReport（对应 OpenAPI operationId；共享登录、同步、AI不重复列）。</p>
+<p><strong>实施：</strong> 路由加载先鉴权和功能开关；按对象ID取得数据，取消过期请求；所有提交禁重复、错误保留草稿；列表分页，详情支持深链接及返回位置；权限、教学状态和真实计费以服务端为准。</p>
+<p><strong>验收 A07-E01：</strong> 模拟实际主路径，断言真实接口返回及渲染；E02验证无数据、错误/离线、403及重试；E03检查1440/1280/390三宽度、键盘焦点和主要操作可见性。页面特有行为按原需求逐项测试，未实现入口隐藏且记录缺口。</p>
+<h2>A08 · 评测/实验</h2>
+<p><strong>路由</strong> <code>/admin/evaluations</code>；<strong>组件</strong> <code>DatasetVersion,RunComparison,ArtifactLink</code>。</p>
+<p><strong>原需求与边界：</strong> 数据集版本、运行、对照、原始记录；错误分析与摘要；不得虚构实验指标</p>
+<p><strong>接口：</strong> evalStart, evalResult（对应 OpenAPI operationId；共享登录、同步、AI不重复列）。</p>
+<p><strong>实施：</strong> 路由加载先鉴权和功能开关；按对象ID取得数据，取消过期请求；所有提交禁重复、错误保留草稿；列表分页，详情支持深链接及返回位置；权限、教学状态和真实计费以服务端为准。</p>
+<p><strong>验收 A08-E01：</strong> 模拟实际主路径，断言真实接口返回及渲染；E02验证无数据、错误/离线、403及重试；E03检查1440/1280/390三宽度、键盘焦点和主要操作可见性。页面特有行为按原需求逐项测试，未实现入口隐藏且记录缺口。</p>
+<h2>A09 · 运维/安全</h2>
+<p><strong>路由</strong> <code>/admin/operations</code>；<strong>组件</strong> <code>TraceSearch,SLOPanel,FlagEditor</code>。</p>
+<p><strong>原需求与边界：</strong> trace、日志、SLO、告警、功能开关；故障定位建议；只读默认、变更审批</p>
+<p><strong>接口：</strong> opsHealth（对应 OpenAPI operationId；共享登录、同步、AI不重复列）。</p>
+<p><strong>实施：</strong> 路由加载先鉴权和功能开关；按对象ID取得数据，取消过期请求；所有提交禁重复、错误保留草稿；列表分页，详情支持深链接及返回位置；权限、教学状态和真实计费以服务端为准。</p>
+<p><strong>验收 A09-E01：</strong> 模拟实际主路径，断言真实接口返回及渲染；E02验证无数据、错误/离线、403及重试；E03检查1440/1280/390三宽度、键盘焦点和主要操作可见性。页面特有行为按原需求逐项测试，未实现入口隐藏且记录缺口。</p>
+<h2>A10 · 用户反馈/增长</h2>
+<p><strong>路由</strong> <code>/admin/growth</code>；<strong>组件</strong> <code>Funnel,FeedbackQueue,ExperimentPanel</code>。</p>
+<p><strong>原需求与边界：</strong> 同队列漏斗、留存、反馈工单、A/B；反馈聚类、指标解释；小样本标不足、脱敏</p>
+<p><strong>接口：</strong> growth（对应 OpenAPI operationId；共享登录、同步、AI不重复列）。</p>
+<p><strong>实施：</strong> 路由加载先鉴权和功能开关；按对象ID取得数据，取消过期请求；所有提交禁重复、错误保留草稿；列表分页，详情支持深链接及返回位置；权限、教学状态和真实计费以服务端为准。</p>
+<p><strong>验收 A10-E01：</strong> 模拟实际主路径，断言真实接口返回及渲染；E02验证无数据、错误/离线、403及重试；E03检查1440/1280/390三宽度、键盘焦点和主要操作可见性。页面特有行为按原需求逐项测试，未实现入口隐藏且记录缺口。</p>
+<h2>A11 · 教学场景工厂 / A02</h2>
+<p><strong>路由</strong> <code>/admin/scenes</code>；<strong>组件</strong> <code>SceneEditor,ParamSchemaEditor,LivePreview,ReviewQueue</code>。</p>
+<p><strong>原需求与边界：</strong> 分镜编辑、组件选择、参数、预览、校验及审核；AI生成DSL草稿、版本差异、审核；禁止任意代码，许可和学科测试阻断发布</p>
+<p><strong>接口：</strong> sceneDraft, scenePublish（对应 OpenAPI operationId；共享登录、同步、AI不重复列）。</p>
+<p><strong>实施：</strong> 路由加载先鉴权和功能开关；按对象ID取得数据，取消过期请求；所有提交禁重复、错误保留草稿；列表分页，详情支持深链接及返回位置；权限、教学状态和真实计费以服务端为准。</p>
+<p><strong>验收 A11-E01：</strong> 模拟实际主路径，断言真实接口返回及渲染；E02验证无数据、错误/离线、403及重试；E03检查1440/1280/390三宽度、键盘焦点和主要操作可见性。页面特有行为按原需求逐项测试，未实现入口隐藏且记录缺口。</p>
+<h2>A12 · 教学质量与事故 / A08</h2>
+<p><strong>路由</strong> <code>/admin/quality</code>；<strong>组件</strong> <code>IncidentQueue,ImpactGraph,CorrectionDiff,NotifyPreview</code>。</p>
+<p><strong>原需求与边界：</strong> 错误工单、声明、验证详情、依赖影响、审核队列；AI辅助复现、差异分析、通知草稿；撤回需审批；记录已通知与未通知；修复复测</p>
+<p><strong>接口：</strong> incidents, resolveIncident（对应 OpenAPI operationId；共享登录、同步、AI不重复列）。</p>
+<p><strong>实施：</strong> 路由加载先鉴权和功能开关；按对象ID取得数据，取消过期请求；所有提交禁重复、错误保留草稿；列表分页，详情支持深链接及返回位置；权限、教学状态和真实计费以服务端为准。</p>
+<p><strong>验收 A12-E01：</strong> 模拟实际主路径，断言真实接口返回及渲染；E02验证无数据、错误/离线、403及重试；E03检查1440/1280/390三宽度、键盘焦点和主要操作可见性。页面特有行为按原需求逐项测试，未实现入口隐藏且记录缺口。</p>
+</section><section id="sec1" data-key="02_FRONTEND_ARCHITECTURE"><div class="sectionbar"><label><input type="checkbox" data-check="02_FRONTEND_ARCHITECTURE"> 已审阅</label></div><h1>前端、设计系统与视觉资产工程</h1>
+<h2>目录结构与依赖规则</h2>
+<pre><code>yanshi-web/src/
+  app/                  # bootstrap、router、providers、layout
+  pages/                # Uxx/Axx 路由容器，不直接调用供应商
+  features/             # focus、plan、learning、exam、notes、billing 等纵向模块
+  entities/             # typed DTO、领域对象、API adapter
+  shared/ui/            # Design System 原子组件、组合组件
+  shared/api/           # fetch、auth refresh、error、SSE、幂等
+  shared/sync/          # IndexedDB、outbox、conflict、cursor
+  shared/ai/            # Context SDK、action registry、run store
+  learning/renderer/    # 知识块、KaTeX、安全链接、实验宿主
+  learning/scene/       # schema、runtime、timeline、worker adapters
+  assets/               # 审批后的品牌/学科素材
+  tests/                # vitest/playwright/visual baselines
+</code></pre>
+<p>依赖方向 app→pages→features→entities→shared；共享 UI 不依赖业务 Store，实验引擎不读全局登录或账本。前端 TypeScript strict，API 类型从签核后的 OpenAPI 生成，禁止长期用 any 掩盖契约不一致。Vue Router 路由元数据包含 pageId、roles、featureFlag、requiresOnline、layoutMode；客户端路由保护只是用户体验，服务端始终重新鉴权。后台与教师采用独立布局与角色，不与用户页面混用。</p>
+<h2>视觉研发：先素材与样板，再生产代码</h2>
+<p>独立 design/prototypes，第一轮同一首页内容提供三种实际高保真方案，必须由产品负责人批准，之后完成U04/U07/U08/U32/U09-U34/U18-U33核心场景，再扩展。R1主色只是候选起点，不默认使用毛玻璃。软件外壳安静、学科内容生动；留白服务主任务，不用空卡片凑满视窗。1440×900、1280×800、390×844为验收画布。桌面导航220–240px可折叠，阅读正文约760px，实验和试卷按需全宽。AI侧栏默认收起或按场景打开，320–420px可调；窄屏用底部面板，不遮住提交。移动五入口：今日、计划、学习、AI、我的，其他入口明确二级路径。深色主题需独立对比度校验，不是简单反色。</p>
+<p>设计 Token 使用语义变量：<code>--surface-canvas</code>、<code>--surface-panel</code>、<code>--text-primary</code>、<code>--text-muted</code>、<code>--border-subtle</code>、<code>--action-primary</code>、<code>--ai-accent</code>、<code>--status-success</code>、<code>--focus-ring</code>、<code>--space-1..12</code>、<code>--radius-sm/md/lg</code>、<code>--motion-fast/normal</code>。R1候选 #2563EB/#7C3AED/#16A34A/#D97706/#DC2626；不在业务页面硬编码主题色。普通正文14–16px、教学16–18px，标题24–28px；公式可放大且不裁切。交互控件默认高度36–44px，触屏保持足够点击区。基础动效120–200ms、过渡200–350ms，教学时间轴独立；用户减少动态偏好优先。</p>
+<p>视觉资产独立登记：brand、subjects、illustrations、icons、diagrams、animations、3d-models、empty-states、motion、licenses。每个资产记录 asset_id、类型、学科、用途、文件、源/作者、授权范围、生成提示（若有）、版本、hash、alt、主题变体、审核状态。原创学科方向：408节点/芯片/数据流；数学曲线/几何/坐标；控制反馈与机械系统；英语语境/语法结构；政治历史与概念关系。数一数二与英一英二复用学科表达但清楚标识考试范围。图像工具实际不可用时只交明确临时素材及提示，不冒充生成资产。SVG净化禁止脚本/外链；位图优先WebP/AVIF，提供尺寸、防布局偏移；图标统一线性风格，版权不明不发布。严禁装饰图片压过今日主任务。素材是视觉工作，不是前端CSS的替代；实时计算图形不能用生成图片代替。</p>
+<h2>组件规范（Props / Events / 状态）</h2>
+<table>
+<thead>
+<tr>
+  <th>组件</th>
+  <th>主要输入</th>
+  <th>输出事件</th>
+  <th>必须验证</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>TaskList</td>
+  <td>tasks:Task[]; loading; error</td>
+  <td>start(taskId),toggle(taskId,version)</td>
+  <td>键盘可操作；异步回滚；不自行改权威状态</td>
+</tr>
+<tr>
+  <td>FocusClock</td>
+  <td>session:Focus; serverOffset</td>
+  <td>pause/resume/finish(version)</td>
+  <td>页面刷新恢复；使用单调时钟显示，服务端结算</td>
+</tr>
+<tr>
+  <td>KnowledgeRenderer</td>
+  <td>versionId; blocks; mode</td>
+  <td>select(blockId,range), openSource</td>
+  <td>块类型白名单，HTML净化，未知块降级</td>
+</tr>
+<tr>
+  <td>ExperimentHost</td>
+  <td>sceneId; validatedProps; seed</td>
+  <td>paramChange,step,traceComplete</td>
+  <td>计算与动画分离；worker取消；不触发云端调用</td>
+</tr>
+<tr>
+  <td>HintLadder</td>
+  <td>level; allowed; questionVersion</td>
+  <td>requestHint(level)</td>
+  <td>服务端限制级别；独立模式无答案</td>
+</tr>
+<tr>
+  <td>AnswerEditor</td>
+  <td>questionPublic; savedDraft; deadline</td>
+  <td>saveDraft,submit(clientAttemptId)</td>
+  <td>不携带answerKey；交卷前保留草稿</td>
+</tr>
+<tr>
+  <td>CopilotDrawer</td>
+  <td>pageContext; mode; runId</td>
+  <td>send, cancel, authorize</td>
+  <td>页面上下文不含答案/隐私全文；切页取消旧请求</td>
+</tr>
+<tr>
+  <td>VerificationEvidence</td>
+  <td>records:Verification[]</td>
+  <td>openSource,reportIssue</td>
+  <td>PASS/FAIL/UNKNOWN/NA分项；证据可见范围</td>
+</tr>
+<tr>
+  <td>ConfirmDialog</td>
+  <td>previewId; argsHash; expiresAt; diff</td>
+  <td>approve, reject</td>
+  <td>过期禁确认；变化必须重新预览</td>
+</tr>
+<tr>
+  <td>QuotaBalance</td>
+  <td>available; reserved; stale</td>
+  <td>refresh</td>
+  <td>不将预占当消耗；0 YC需实际本地回执</td>
+</tr>
+<tr>
+  <td>ErrorState</td>
+  <td>code; requestId; retryable</td>
+  <td>retry,report</td>
+  <td>不泄露堆栈；重试复用幂等键</td>
+</tr>
+<tr>
+  <td>OfflineBanner</td>
+  <td>queueCount; lastSync; conflictCount</td>
+  <td>sync,resolve</td>
+  <td>不宣称未同步数据已保存到服务器</td>
+</tr>
+</tbody>
+</table>
+<h2>状态及网络层</h2>
+<p>Pinia仅存会话、当前页面、AI运行态、专注显示与UI偏好；服务端数据用查询缓存或显式资源store，key包含用户/对象/版本，切换账号清理全部。不要把服务端数据复制到多个store。表单草稿局部状态，保存时传base_version。AbortController取消旧搜索和过期请求。SSE seq去重，断线指数退避；事件流不可作为权限/金额最终依据。结构化错误按code分流；认证刷新使用 single-flight，避免十个请求同时刷新。上传先请求签名URL，扫描通过后显示可用，拒绝执行PDF内脚本。</p>
+<p>离线：IndexedDB stores <code>entities</code>, <code>outbox</code>, <code>meta</code>, <code>drafts</code>，主键带 user_id；每条 outbox 记录 client_op_id、resource_id、base_version、payload、created_at、state。先事务保存本地编辑+outbox，再异步push，逐条确认；pull顺序应用且更新cursor同事务，tombstone覆盖旧对象。禁止自动重放支付、删除、隐私共享等需要确认的操作。服务端409保留本地与远端，用户选择合并。退出账号清除其缓存或按授权保留加密草稿；共享设备默认不留。离线独立测验不能提前暴露题库答案，若正式考试规则需在线则不伪造提交成功。</p>
+<h2>质量与交付</h2>
+<p>Storybook或等价组件演示覆盖默认、hover、focus、disabled、loading、error、empty、offline、permission、quota、unknown、long text；不得只截图。Playwright捕获三宽度与主题，固定字体、时区、测试数据与减动效。可访问性以键盘、焦点顺序、对比度、读屏、非颜色状态和静态替代测试为准。性能记录真实设备、浏览器、样本量与p75/p95，候选INP p75≤200ms，常规实验60FPS、降级30FPS；低性能模式必须保留教学功能。视觉原型不连接真实支付或个人资料，演示数据显著标识。</p>
+</section><section id="sec2" data-key="03_DATABASE"><div class="sectionbar"><label><input type="checkbox" data-check="03_DATABASE"> 已审阅</label></div><h1>数据库物理设计与迁移</h1>
+<h2>统一约束</h2>
+<p>MySQL 8候选DDL在 contracts/core_schema.sql 和 ai_schema.sql，分别应用于空的 yanshi_core 与 yanshi_ai 开发库。禁止 Python 写 Java 库，禁止跨库外键。ULID 由服务端生成，字符串采用二进制比较；日期保存 UTC，客户端以用户时区显示，按当地日界切分跨午夜专注片段。所有 JSON 字段须在服务层执行版本化结构校验，禁止用 JSON 替代可检索的核心关系。计数与费用使用整数，成本小数仅用于内部核算。更新采用 version CAS，写失败返回409和当前版本，不默默覆盖。软删除仅适用于仍需同步的对象，隐私删除另有保留与擦除策略。</p>
+<h2>物理字段与所有权</h2>
+<p>下表逐列对应DDL；<code>?</code>代表可空。通用 id / created_at / updated_at 不再重复列出。业务状态枚举由服务层及测试约束；DDL没有覆盖全部跨行条件。</p>
+<table>
+<thead>
+<tr>
+  <th>表</th>
+  <th>写入域</th>
+  <th>字段（类型见DDL）</th>
+  <th>约束索引</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>users</code></td>
+  <td>core/identity</td>
+  <td>email:v255?, password_hash:v255?, status:v24, locale:v16, timezone:v64, version:n</td>
+  <td>UNIQUE KEY uq_email (email)</td>
+</tr>
+<tr>
+  <td><code>roles</code></td>
+  <td>core/identity</td>
+  <td>code:v48, label:v100</td>
+  <td>UNIQUE KEY uq_code (code)</td>
+</tr>
+<tr>
+  <td><code>user_roles</code></td>
+  <td>core/identity</td>
+  <td>user_id:id, role_id:id</td>
+  <td>UNIQUE KEY uq_user_role (user_id,role_id); FOREIGN KEY (user_id) REFERENCES users(id); FOREIGN KEY (role_id) REFERENCES roles(id)</td>
+</tr>
+<tr>
+  <td><code>auth_sessions</code></td>
+  <td>core/identity</td>
+  <td>user_id:id, refresh_hash:hash, family_id:id, expires_at:dt, revoked_at:dt?, replaced_by:id?</td>
+  <td>UNIQUE KEY uq_refresh (refresh_hash); KEY ix_session_user (user_id,expires_at); FOREIGN KEY (user_id) REFERENCES users(id)</td>
+</tr>
+<tr>
+  <td><code>consents</code></td>
+  <td>core/identity</td>
+  <td>user_id:id, scope:v80, policy_version:v32, granted:b, effective_at:dt</td>
+  <td>KEY ix_consent (user_id,scope,effective_at,id); FOREIGN KEY (user_id) REFERENCES users(id)</td>
+</tr>
+<tr>
+  <td><code>learner_profiles</code></td>
+  <td>core/identity</td>
+  <td>user_id:id, exam_year:i, target_school:v200?, target_major:v200?, preferences:j, version:n</td>
+  <td>UNIQUE KEY uq_profile (user_id); FOREIGN KEY (user_id) REFERENCES users(id)</td>
+</tr>
+<tr>
+  <td><code>profile_subjects</code></td>
+  <td>core/identity</td>
+  <td>profile_id:id, subject_code:v32, target_score:i?, baseline_score:i?</td>
+  <td>UNIQUE KEY uq_profile_subject (profile_id,subject_code); FOREIGN KEY (profile_id) REFERENCES learner_profiles(id)</td>
+</tr>
+<tr>
+  <td><code>subjects</code></td>
+  <td>core/knowledge</td>
+  <td>code:v32, title:v100, discipline:v32</td>
+  <td>UNIQUE KEY uq_subject (code)</td>
+</tr>
+<tr>
+  <td><code>source_registry</code></td>
+  <td>core/knowledge</td>
+  <td>uri:v1000, sha256:hash, license_code:v64, rights_status:v24, retrieved_at:dt, metadata:j</td>
+  <td>KEY ix_source_sha (sha256); KEY ix_source_rights (rights_status)</td>
+</tr>
+<tr>
+  <td><code>knowledge_points</code></td>
+  <td>core/knowledge</td>
+  <td>stable_code:v120, discipline:v32, status:v24, current_version_id:id?</td>
+  <td>UNIQUE KEY uq_knowledge_code (stable_code)</td>
+</tr>
+<tr>
+  <td><code>knowledge_versions</code></td>
+  <td>core/knowledge</td>
+  <td>knowledge_id:id, revision:i, title:v255, blocks:j, review_status:v24, content_hash:hash, created_by:id, published_at:dt?</td>
+  <td>UNIQUE KEY uq_knowledge_rev (knowledge_id,revision); FOREIGN KEY (knowledge_id) REFERENCES knowledge_points(id); FOREIGN KEY (created_by) REFERENCES users(id)</td>
+</tr>
+<tr>
+  <td><code>knowledge_sources</code></td>
+  <td>core/knowledge</td>
+  <td>knowledge_version_id:id, source_id:id, locator:v255, claim_key:v100</td>
+  <td>UNIQUE KEY uq_claim_source (knowledge_version_id,source_id,claim_key,locator); FOREIGN KEY (knowledge_version_id) REFERENCES knowledge_versions(id); FOREIGN KEY (source_id) REFERENCES source_registry(id)</td>
+</tr>
+<tr>
+  <td><code>syllabus_mappings</code></td>
+  <td>core/knowledge</td>
+  <td>subject_id:id, exam_year:i, institution_code:v64, exam_code:v32, knowledge_id:id, scope_status:v24, source_id:id</td>
+  <td>UNIQUE KEY uq_mapping (subject_id,exam_year,institution_code,exam_code,knowledge_id); FOREIGN KEY (subject_id) REFERENCES subjects(id); FOREIGN KEY (knowledge_id) REFERENCES knowledge_points(id); FOREIGN KEY (source_id) REFERENCES source_registry(id)</td>
+</tr>
+<tr>
+  <td><code>knowledge_edges</code></td>
+  <td>core/knowledge</td>
+  <td>from_id:id, to_id:id, edge_type:v32, source_id:id</td>
+  <td>UNIQUE KEY uq_edge (from_id,to_id,edge_type); FOREIGN KEY (from_id) REFERENCES knowledge_points(id); FOREIGN KEY (to_id) REFERENCES knowledge_points(id); FOREIGN KEY (source_id) REFERENCES source_registry(id)</td>
+</tr>
+<tr>
+  <td><code>review_records</code></td>
+  <td>core/knowledge</td>
+  <td>resource_type:v32, resource_id:id, reviewer_id:id, verdict:v24, evidence:j, resource_hash:hash</td>
+  <td>KEY ix_review (resource_type,resource_id,resource_hash); FOREIGN KEY (reviewer_id) REFERENCES users(id)</td>
+</tr>
+<tr>
+  <td><code>scene_versions</code></td>
+  <td>core/knowledge</td>
+  <td>component_key:v100, revision:i, knowledge_version_id:id, scene:j, status:v24, checksum:hash</td>
+  <td>UNIQUE KEY uq_scene (component_key,knowledge_version_id,revision); FOREIGN KEY (knowledge_version_id) REFERENCES knowledge_versions(id)</td>
+</tr>
+<tr>
+  <td><code>plans</code></td>
+  <td>core/learning</td>
+  <td>user_id:id, title:v255, version:n, status:v24, timezone:v64, constraints_json:j</td>
+  <td>KEY ix_plan_user (user_id,status); FOREIGN KEY (user_id) REFERENCES users(id)</td>
+</tr>
+<tr>
+  <td><code>plan_tasks</code></td>
+  <td>core/learning</td>
+  <td>plan_id:id, user_id:id, knowledge_id:id?, title:v255, due_at:dt?, duration_sec:i, status:v24, version:n</td>
+  <td>KEY ix_tasks_day (user_id,due_at,status); FOREIGN KEY (plan_id) REFERENCES plans(id); FOREIGN KEY (knowledge_id) REFERENCES knowledge_points(id); FOREIGN KEY (user_id) REFERENCES users(id)</td>
+</tr>
+<tr>
+  <td><code>plan_previews</code></td>
+  <td>core/learning</td>
+  <td>user_id:id, plan_id:id, base_version:n, patch:j, args_hash:hash, expires_at:dt, status:v24</td>
+  <td>FOREIGN KEY (plan_id) REFERENCES plans(id); FOREIGN KEY (user_id) REFERENCES users(id)</td>
+</tr>
+<tr>
+  <td><code>focus_sessions</code></td>
+  <td>core/learning</td>
+  <td>user_id:id, task_id:id?, started_at:dt, ended_at:dt?, active_seconds:i, state:v24, version:n</td>
+  <td>KEY ix_focus_user (user_id,started_at); FOREIGN KEY (user_id) REFERENCES users(id); FOREIGN KEY (task_id) REFERENCES plan_tasks(id)</td>
+</tr>
+<tr>
+  <td><code>focus_segments</code></td>
+  <td>core/learning</td>
+  <td>session_id:id, started_at:dt, ended_at:dt?</td>
+  <td>KEY ix_segment (session_id,started_at); FOREIGN KEY (session_id) REFERENCES focus_sessions(id)</td>
+</tr>
+<tr>
+  <td><code>learning_sessions</code></td>
+  <td>core/learning</td>
+  <td>user_id:id, knowledge_version_id:id, mode:v24, stage:v32, state:v24, version:n, progress_json:j</td>
+  <td>KEY ix_learn_user (user_id,state); FOREIGN KEY (user_id) REFERENCES users(id); FOREIGN KEY (knowledge_version_id) REFERENCES knowledge_versions(id)</td>
+</tr>
+<tr>
+  <td><code>questions</code></td>
+  <td>core/learning</td>
+  <td>knowledge_id:id, kind:v24, status:v24, current_version_id:id?</td>
+  <td>FOREIGN KEY (knowledge_id) REFERENCES knowledge_points(id)</td>
+</tr>
+<tr>
+  <td><code>question_versions</code></td>
+  <td>core/learning</td>
+  <td>question_id:id, revision:i, stem:j, answer_key:j, rubric:j, status:v24, source_id:id?</td>
+  <td>UNIQUE KEY uq_question_rev (question_id,revision); FOREIGN KEY (question_id) REFERENCES questions(id); FOREIGN KEY (source_id) REFERENCES source_registry(id)</td>
+</tr>
+<tr>
+  <td><code>exam_runs</code></td>
+  <td>core/learning</td>
+  <td>user_id:id, mode:v24, state:v24, started_at:dt, deadline_at:dt?, submitted_at:dt?, version:n</td>
+  <td>KEY ix_exam_user (user_id,state); FOREIGN KEY (user_id) REFERENCES users(id)</td>
+</tr>
+<tr>
+  <td><code>exam_items</code></td>
+  <td>core/learning</td>
+  <td>exam_id:id, question_version_id:id, ordinal:i, points:i</td>
+  <td>UNIQUE KEY uq_exam_order (exam_id,ordinal); FOREIGN KEY (exam_id) REFERENCES exam_runs(id); FOREIGN KEY (question_version_id) REFERENCES question_versions(id)</td>
+</tr>
+<tr>
+  <td><code>learning_attempts</code></td>
+  <td>core/learning</td>
+  <td>user_id:id, question_version_id:id, exam_item_id:id?, session_id:id?, client_attempt_id:id, answer:j, assistance:v24, evidence_kind:v24, grading_status:v24, correct:b?, score:dec?, submitted_at:dt</td>
+  <td>UNIQUE KEY uq_attempt (user_id,client_attempt_id); KEY ix_attempt_user (user_id,submitted_at); FOREIGN KEY (user_id) REFERENCES users(id); FOREIGN KEY (question_version_id) REFERENCES question_versions(id); FOREIGN KEY (exam_item_id) REFERENCES exam_items(id); FOREIGN KEY (session_id) REFERENCES learning_sessions(id)</td>
+</tr>
+<tr>
+  <td><code>mastery_states</code></td>
+  <td>core/learning</td>
+  <td>user_id:id, knowledge_id:id, model_version:v40, evidence_cutoff:dt, evidence_count:i, probability:dec?, version:n</td>
+  <td>UNIQUE KEY uq_mastery (user_id,knowledge_id,model_version); FOREIGN KEY (user_id) REFERENCES users(id); FOREIGN KEY (knowledge_id) REFERENCES knowledge_points(id)</td>
+</tr>
+<tr>
+  <td><code>review_cards</code></td>
+  <td>core/learning</td>
+  <td>user_id:id, knowledge_id:id?, payload:j, due_at:dt, scheduler_version:v40, scheduler_state:j, version:n</td>
+  <td>KEY ix_due (user_id,due_at); FOREIGN KEY (user_id) REFERENCES users(id); FOREIGN KEY (knowledge_id) REFERENCES knowledge_points(id)</td>
+</tr>
+<tr>
+  <td><code>review_events</code></td>
+  <td>core/learning</td>
+  <td>user_id:id, card_id:id, client_event_id:id, rating:i, reviewed_at:dt, scheduler_version:v40</td>
+  <td>UNIQUE KEY uq_review_event (user_id,client_event_id); FOREIGN KEY (card_id) REFERENCES review_cards(id); FOREIGN KEY (user_id) REFERENCES users(id)</td>
+</tr>
+<tr>
+  <td><code>mistakes</code></td>
+  <td>core/learning</td>
+  <td>user_id:id, attempt_id:id, cause:v48?, user_confirmed:b, status:v24, version:n</td>
+  <td>UNIQUE KEY uq_mistake (user_id,attempt_id); FOREIGN KEY (user_id) REFERENCES users(id); FOREIGN KEY (attempt_id) REFERENCES learning_attempts(id)</td>
+</tr>
+<tr>
+  <td><code>notes</code></td>
+  <td>core/personal</td>
+  <td>user_id:id, title:v255, blocks:j, version:n, deleted_at:dt?</td>
+  <td>KEY ix_note (user_id,updated_at); FOREIGN KEY (user_id) REFERENCES users(id)</td>
+</tr>
+<tr>
+  <td><code>note_versions</code></td>
+  <td>core/personal</td>
+  <td>note_id:id, revision:n, blocks:j, editor_id:id</td>
+  <td>UNIQUE KEY uq_note_rev (note_id,revision); FOREIGN KEY (note_id) REFERENCES notes(id); FOREIGN KEY (editor_id) REFERENCES users(id)</td>
+</tr>
+<tr>
+  <td><code>documents</code></td>
+  <td>core/personal</td>
+  <td>user_id:id, name:v255, object_key:v512, sha256:hash, media_type:v120, byte_size:n, status:v24, version:n, deleted_at:dt?</td>
+  <td>KEY ix_doc (user_id,status); FOREIGN KEY (user_id) REFERENCES users(id)</td>
+</tr>
+<tr>
+  <td><code>resource_shares</code></td>
+  <td>core/personal</td>
+  <td>owner_id:id, grantee_id:id, resource_type:v32, resource_id:id, permission:v24, revoked_at:dt?</td>
+  <td>UNIQUE KEY uq_share (owner_id,grantee_id,resource_type,resource_id); FOREIGN KEY (owner_id) REFERENCES users(id); FOREIGN KEY (grantee_id) REFERENCES users(id)</td>
+</tr>
+<tr>
+  <td><code>sync_ops</code></td>
+  <td>core/personal</td>
+  <td>user_id:id, client_op_id:id, resource_type:v32, resource_id:id, request_hash:hash, result:j</td>
+  <td>UNIQUE KEY uq_sync (user_id,client_op_id); FOREIGN KEY (user_id) REFERENCES users(id)</td>
+</tr>
+<tr>
+  <td><code>sync_heads</code></td>
+  <td>core/personal</td>
+  <td>user_id:id, sequence_no:n</td>
+  <td>UNIQUE KEY uq_sync_head (user_id); FOREIGN KEY (user_id) REFERENCES users(id)</td>
+</tr>
+<tr>
+  <td><code>sync_changes</code></td>
+  <td>core/personal</td>
+  <td>user_id:id, sequence_no:n, resource_type:v32, resource_id:id, resource_version:n, tombstone:b, payload:j</td>
+  <td>UNIQUE KEY uq_sync_seq (user_id,sequence_no); FOREIGN KEY (user_id) REFERENCES users(id)</td>
+</tr>
+<tr>
+  <td><code>groups</code></td>
+  <td>core/community</td>
+  <td>owner_id:id, title:v120, visibility:v24, state:v24</td>
+  <td>FOREIGN KEY (owner_id) REFERENCES users(id)</td>
+</tr>
+<tr>
+  <td><code>group_members</code></td>
+  <td>core/community</td>
+  <td>group_id:id, user_id:id, role:v24, state:v24</td>
+  <td>UNIQUE KEY uq_group_member (group_id,user_id); FOREIGN KEY (group_id) REFERENCES <code>groups</code>(id); FOREIGN KEY (user_id) REFERENCES users(id)</td>
+</tr>
+<tr>
+  <td><code>posts</code></td>
+  <td>core/community</td>
+  <td>group_id:id, author_id:id, body:t, state:v24, version:n</td>
+  <td>KEY ix_group_post (group_id,created_at); FOREIGN KEY (group_id) REFERENCES <code>groups</code>(id); FOREIGN KEY (author_id) REFERENCES users(id)</td>
+</tr>
+<tr>
+  <td><code>reports</code></td>
+  <td>core/community</td>
+  <td>reporter_id:id, resource_type:v32, resource_id:id, reason:v255, status:v24</td>
+  <td>KEY ix_report_queue (status,created_at); FOREIGN KEY (reporter_id) REFERENCES users(id)</td>
+</tr>
+<tr>
+  <td><code>assignments</code></td>
+  <td>core/community</td>
+  <td>group_id:id, teacher_id:id, title:v255, question_ids:j, due_at:dt?, status:v24</td>
+  <td>FOREIGN KEY (group_id) REFERENCES <code>groups</code>(id); FOREIGN KEY (teacher_id) REFERENCES users(id)</td>
+</tr>
+<tr>
+  <td><code>institutions</code></td>
+  <td>core/admissions</td>
+  <td>code:v64, title:v255</td>
+  <td>UNIQUE KEY uq_school (code)</td>
+</tr>
+<tr>
+  <td><code>admission_snapshots</code></td>
+  <td>core/admissions</td>
+  <td>institution_id:id, exam_year:i, program_code:v64, source_id:id, content_hash:hash, facts:j, published_at:dt?</td>
+  <td>KEY ix_school_year (institution_id,exam_year,program_code); FOREIGN KEY (institution_id) REFERENCES institutions(id); FOREIGN KEY (source_id) REFERENCES source_registry(id)</td>
+</tr>
+<tr>
+  <td><code>admission_watches</code></td>
+  <td>core/admissions</td>
+  <td>user_id:id, institution_id:id, program_code:v64, exam_year:i, state:v24</td>
+  <td>UNIQUE KEY uq_watch (user_id,institution_id,program_code,exam_year); FOREIGN KEY (user_id) REFERENCES users(id); FOREIGN KEY (institution_id) REFERENCES institutions(id)</td>
+</tr>
+<tr>
+  <td><code>products</code></td>
+  <td>core/commerce</td>
+  <td>sku:v64, kind:v24, title:v120, state:v24</td>
+  <td>UNIQUE KEY uq_sku (sku)</td>
+</tr>
+<tr>
+  <td><code>product_versions</code></td>
+  <td>core/commerce</td>
+  <td>product_id:id, revision:i, amount_minor:n, currency:v3, grant_yc:n, period_days:i?, terms:j, state:v24</td>
+  <td>UNIQUE KEY uq_product_rev (product_id,revision); FOREIGN KEY (product_id) REFERENCES products(id)</td>
+</tr>
+<tr>
+  <td><code>orders</code></td>
+  <td>core/commerce</td>
+  <td>user_id:id, product_version_id:id, client_key:v100, amount_minor:n, currency:v3, state:v24, expires_at:dt</td>
+  <td>UNIQUE KEY uq_order_key (user_id,client_key); KEY ix_order_state (state,expires_at); FOREIGN KEY (user_id) REFERENCES users(id); FOREIGN KEY (product_version_id) REFERENCES product_versions(id)</td>
+</tr>
+<tr>
+  <td><code>payments</code></td>
+  <td>core/commerce</td>
+  <td>order_id:id, provider:v32, provider_trade_id:v128?, amount_minor:n, state:v24, paid_at:dt?</td>
+  <td>UNIQUE KEY uq_trade (provider,provider_trade_id); KEY ix_payment_order (order_id); FOREIGN KEY (order_id) REFERENCES orders(id)</td>
+</tr>
+<tr>
+  <td><code>payment_events</code></td>
+  <td>core/commerce</td>
+  <td>provider:v32, provider_event_id:v128, payload_hash:hash, payment_id:id?, status:v24</td>
+  <td>UNIQUE KEY uq_payment_event (provider,provider_event_id); FOREIGN KEY (payment_id) REFERENCES payments(id)</td>
+</tr>
+<tr>
+  <td><code>refunds</code></td>
+  <td>core/commerce</td>
+  <td>order_id:id, request_key:v100, provider_refund_id:v128?, amount_minor:n, state:v24, reason:v255</td>
+  <td>UNIQUE KEY uq_refund (order_id,request_key); UNIQUE KEY uq_provider_refund (provider_refund_id); FOREIGN KEY (order_id) REFERENCES orders(id)</td>
+</tr>
+<tr>
+  <td><code>memberships</code></td>
+  <td>core/commerce</td>
+  <td>user_id:id, order_id:id, starts_at:dt, ends_at:dt, state:v24</td>
+  <td>UNIQUE KEY uq_membership_order (order_id); KEY ix_membership_user (user_id,ends_at); FOREIGN KEY (user_id) REFERENCES users(id); FOREIGN KEY (order_id) REFERENCES orders(id)</td>
+</tr>
+<tr>
+  <td><code>model_catalog</code></td>
+  <td>core/commerce</td>
+  <td>model_key:v100, provider:v40, capabilities:j, state:v24</td>
+  <td>UNIQUE KEY uq_model (model_key)</td>
+</tr>
+<tr>
+  <td><code>model_price_versions</code></td>
+  <td>core/commerce</td>
+  <td>model_id:id, revision:i, rate_json:j, effective_at:dt, state:v24</td>
+  <td>UNIQUE KEY uq_model_price (model_id,revision); FOREIGN KEY (model_id) REFERENCES model_catalog(id)</td>
+</tr>
+<tr>
+  <td><code>quota_grants</code></td>
+  <td>core/commerce</td>
+  <td>user_id:id, grant_key:v128, issued:n, available:n, reserved:n, consumed:n, expired:n, revoked:n, expires_at:dt?, grant_type:v24</td>
+  <td>UNIQUE KEY uq_grant (grant_key); KEY ix_grant_spend (user_id,expires_at,id); FOREIGN KEY (user_id) REFERENCES users(id); CHECK (issued=available+reserved+consumed+expired+revoked)</td>
+</tr>
+<tr>
+  <td><code>task_budgets</code></td>
+  <td>core/commerce</td>
+  <td>user_id:id, task_key:id, max_yc:n, allocated_yc:n, settled_yc:n, state:v24</td>
+  <td>UNIQUE KEY uq_task_budget (task_key); FOREIGN KEY (user_id) REFERENCES users(id); CHECK (allocated_yc+settled_yc&lt;=max_yc)</td>
+</tr>
+<tr>
+  <td><code>quota_reservations</code></td>
+  <td>core/commerce</td>
+  <td>user_id:id, request_id:id, budget_id:id?, price_version_id:id, max_yc:n, actual_yc:n?, state:v24, request_hash:hash</td>
+  <td>UNIQUE KEY uq_reserve (request_id); FOREIGN KEY (user_id) REFERENCES users(id); FOREIGN KEY (budget_id) REFERENCES task_budgets(id); FOREIGN KEY (price_version_id) REFERENCES model_price_versions(id); CHECK (actual_yc IS NULL OR actual_yc&lt;=max_yc)</td>
+</tr>
+<tr>
+  <td><code>quota_allocations</code></td>
+  <td>core/commerce</td>
+  <td>reservation_id:id, grant_id:id, reserved_yc:n, consumed_yc:n, released_yc:n</td>
+  <td>UNIQUE KEY uq_alloc (reservation_id,grant_id); FOREIGN KEY (reservation_id) REFERENCES quota_reservations(id); FOREIGN KEY (grant_id) REFERENCES quota_grants(id); CHECK (consumed_yc+released_yc&lt;=reserved_yc)</td>
+</tr>
+<tr>
+  <td><code>quota_ledger</code></td>
+  <td>core/commerce</td>
+  <td>user_id:id, grant_id:id, reservation_id:id?, idempotency_key:v160, kind:v24, delta_available:s, delta_reserved:s, delta_consumed:s, delta_expired:s, delta_revoked:s, delta_issued:s</td>
+  <td>UNIQUE KEY uq_ledger (idempotency_key); KEY ix_ledger_user (user_id,created_at); FOREIGN KEY (user_id) REFERENCES users(id); FOREIGN KEY (grant_id) REFERENCES quota_grants(id); FOREIGN KEY (reservation_id) REFERENCES quota_reservations(id); CHECK (delta_issued=delta_available+delta_reserved+delta_consumed+delta_expired+delta_revoked)</td>
+</tr>
+<tr>
+  <td><code>reconciliation_cases</code></td>
+  <td>core/commerce</td>
+  <td>kind:v32, external_ref:v128, local_ref:id?, difference:j, state:v24, resolved_by:id?</td>
+  <td>KEY ix_recon (state,created_at); FOREIGN KEY (resolved_by) REFERENCES users(id)</td>
+</tr>
+<tr>
+  <td><code>approvals</code></td>
+  <td>core/platform</td>
+  <td>user_id:id, run_id:id, nonce_hash:hash, action:v100, args_hash:hash, object_version:n, expires_at:dt, state:v24</td>
+  <td>UNIQUE KEY uq_nonce (nonce_hash); FOREIGN KEY (user_id) REFERENCES users(id)</td>
+</tr>
+<tr>
+  <td><code>notifications</code></td>
+  <td>core/platform</td>
+  <td>user_id:id, dedup_key:v128, kind:v32, payload:j, read_at:dt?</td>
+  <td>UNIQUE KEY uq_notification (user_id,dedup_key); FOREIGN KEY (user_id) REFERENCES users(id)</td>
+</tr>
+<tr>
+  <td><code>quality_incidents</code></td>
+  <td>core/platform</td>
+  <td>resource_type:v32, resource_id:id, version_ref:v100, severity:v24, state:v24, impact:j</td>
+  <td>KEY ix_incident (state,severity)</td>
+</tr>
+<tr>
+  <td><code>audit_logs</code></td>
+  <td>core/platform</td>
+  <td>actor_id:id?, action:v100, object_type:v32, object_id:id?, request_id:id, outcome:v24, detail:j</td>
+  <td>KEY ix_audit (object_type,object_id,created_at); KEY ix_audit_req (request_id)</td>
+</tr>
+<tr>
+  <td><code>outbox</code></td>
+  <td>core/platform</td>
+  <td>event_key:id, event_type:v100, aggregate_id:id, aggregate_version:n, payload:j, state:v24, lease_until:dt?, attempts:i</td>
+  <td>UNIQUE KEY uq_event (event_key); KEY ix_outbox (state,lease_until,created_at)</td>
+</tr>
+<tr>
+  <td><code>inbox</code></td>
+  <td>core/platform</td>
+  <td>consumer:v64, event_key:id, processed_at:dt</td>
+  <td>UNIQUE KEY uq_inbox (consumer,event_key)</td>
+</tr>
+<tr>
+  <td><code>idempotency_records</code></td>
+  <td>core/platform</td>
+  <td>user_id:id, scope:v80, client_key:v128, request_hash:hash, response:j?, state:v24, expires_at:dt</td>
+  <td>UNIQUE KEY uq_idem (user_id,scope,client_key); KEY ix_idem_expiry (expires_at)</td>
+</tr>
+<tr>
+  <td><code>conversations</code></td>
+  <td>ai/ai</td>
+  <td>user_id:id, title:v255, state:v24, version:n</td>
+  <td>KEY ix_conversation (user_id,updated_at)</td>
+</tr>
+<tr>
+  <td><code>messages</code></td>
+  <td>ai/ai</td>
+  <td>conversation_id:id, user_id:id, ordinal:n, role:v24, content:j, state:v24</td>
+  <td>UNIQUE KEY uq_msg_ord (conversation_id,ordinal); FOREIGN KEY (conversation_id) REFERENCES conversations(id)</td>
+</tr>
+<tr>
+  <td><code>agent_runs</code></td>
+  <td>ai/ai</td>
+  <td>user_id:id, conversation_id:id?, request_id:id, mode:v24, selected_model:v100?, budget_id:id?, state:v24, deadline_at:dt, context_snapshot:j</td>
+  <td>UNIQUE KEY uq_run_request (request_id); KEY ix_run_user (user_id,state); FOREIGN KEY (conversation_id) REFERENCES conversations(id)</td>
+</tr>
+<tr>
+  <td><code>agent_steps</code></td>
+  <td>ai/ai</td>
+  <td>run_id:id, step_key:v100, state:v24, args_hash:hash, lease_until:dt?, fence:n, result:j?, attempts:i</td>
+  <td>UNIQUE KEY uq_step (run_id,step_key); KEY ix_step_lease (state,lease_until); FOREIGN KEY (run_id) REFERENCES agent_runs(id)</td>
+</tr>
+<tr>
+  <td><code>run_events</code></td>
+  <td>ai/ai</td>
+  <td>run_id:id, seq:n, event_type:v48, payload:j</td>
+  <td>UNIQUE KEY uq_run_event (run_id,seq); FOREIGN KEY (run_id) REFERENCES agent_runs(id)</td>
+</tr>
+<tr>
+  <td><code>model_calls</code></td>
+  <td>ai/ai</td>
+  <td>run_id:id, request_id:id, reservation_id:id?, provider_request_id:v160?, provider:v40, model_key:v100, price_version_id:id?, state:v24, raw_usage:j?, cost_minor:dec?</td>
+  <td>UNIQUE KEY uq_call_request (request_id); KEY ix_call_unknown (state,updated_at); FOREIGN KEY (run_id) REFERENCES agent_runs(id)</td>
+</tr>
+<tr>
+  <td><code>memory_items</code></td>
+  <td>ai/ai</td>
+  <td>user_id:id, kind:v24, payload:j, provenance:j, confirmed:b, consent_scope:v80, deleted_at:dt?, version:n</td>
+  <td>KEY ix_memory_user (user_id,kind,deleted_at)</td>
+</tr>
+<tr>
+  <td><code>retrieval_chunks</code></td>
+  <td>ai/ai</td>
+  <td>owner_id:id?, source_version_ref:v160, chunk_no:i, content:t, checksum:hash, visibility:v24, index_state:v24</td>
+  <td>UNIQUE KEY uq_chunk (source_version_ref,chunk_no); KEY ix_chunk_owner (owner_id,visibility)</td>
+</tr>
+<tr>
+  <td><code>verification_records</code></td>
+  <td>ai/ai</td>
+  <td>run_id:id, claim_key:v100, verifier:v80, verifier_version:v40, verdict:v24, scope:j, evidence:j</td>
+  <td>KEY ix_verify (run_id,claim_key); FOREIGN KEY (run_id) REFERENCES agent_runs(id)</td>
+</tr>
+<tr>
+  <td><code>tool_runs</code></td>
+  <td>ai/ai</td>
+  <td>run_id:id, step_id:id, tool_key:v100, args_hash:hash, state:v24, receipt:j?</td>
+  <td>UNIQUE KEY uq_tool_step (step_id); FOREIGN KEY (run_id) REFERENCES agent_runs(id); FOREIGN KEY (step_id) REFERENCES agent_steps(id)</td>
+</tr>
+<tr>
+  <td><code>route_decisions</code></td>
+  <td>ai/ai</td>
+  <td>run_id:id, router_version:v40, intent:v100, route:v24, decision_reason:v100, external_allowed:b, evidence:j</td>
+  <td>KEY ix_route_run (run_id); FOREIGN KEY (run_id) REFERENCES agent_runs(id)</td>
+</tr>
+<tr>
+  <td><code>eval_runs</code></td>
+  <td>ai/ai</td>
+  <td>dataset_version:v100, config:j, state:v24, artifact_uri:v512?, metrics:j?</td>
+  <td>KEY ix_eval_state (state,created_at)</td>
+</tr>
+<tr>
+  <td><code>eval_results</code></td>
+  <td>ai/ai</td>
+  <td>eval_run_id:id, sample_key:v128, result:j, verdict:v24</td>
+  <td>UNIQUE KEY uq_eval_sample (eval_run_id,sample_key); FOREIGN KEY (eval_run_id) REFERENCES eval_runs(id)</td>
+</tr>
+<tr>
+  <td><code>ai_inbox</code></td>
+  <td>ai/ai</td>
+  <td>consumer:v64, event_key:id, processed_at:dt</td>
+  <td>UNIQUE KEY uq_ai_inbox (consumer,event_key)</td>
+</tr>
+</tbody>
+</table>
+<h2>事务与隔离</h2>
+<p>专注：锁会话；仅 RUNNING 可暂停，关闭当前片段并累计有效秒数；仅 PAUSED 可继续并插入片段。重复 idempotency key 返回原回执。跨日统计按片段交集计算，不能直接按 started_at 汇总。每用户是否允许多设备同时计时由产品决定；默认只允许一个活动会话，通过锁 users 行串行建立。课程：锁 learning_sessions，按状态与版本验证步骤，提交首次独立作答、证据事件和 outbox 同一事务，异步 BKT/FSRS 消费者按事件去重并记录版本。题目答案不下发给独立测验客户端；评分服务读取已固定 question_version。</p>
+<p>同步：锁 sync_heads 行，分配单用户递增序号，变更记录与资源同事务写入；客户端持久化 outbox 与游标，pull 只读 <code>sequence_no&gt;cursor</code>，按序分页。避免使用全局 auto_increment 当作提交顺序。删除用 tombstone，过期游标返回 RESET_REQUIRED，重新全量快照并保留未提交草稿。冲突记录双方版本。索引使用 EXPLAIN ANALYZE 在真实规模验证，不以DDL宣称性能。</p>
+<p>账本：先锁 task_budgets，再按 (expires_at IS NULL, expires_at,id) 固定顺序锁可用 grant 行，写 reservation、allocations、ledger、outbox。父预算 allocated+settled&lt;=max，父预算仅逻辑限制，不重复占用 grant。结算核对 provider 用量与固定 price_version，actual&lt;=max，更新批次与分配；已到期释放转 expired。未知调用不自动释放；重复 key 检查 payload hash，不一致409。所有资金变更追加流水；重建余额时累加 delta 并与 grant 对照。支付回调锁订单，验签后校验金额、币种、商户、订单，唯一 grant_key <code>order:&lt;id&gt;</code> 防重复发放；退款锁订单与退款累计金额，补偿流水不删除历史。</p>
+<h2>迁移实施</h2>
+<p>P00 导出旧 SQLite/MySQL schema、记录行数/空值/重复键/孤儿外键，建立旧ID到ULID映射。测试库进行全量迁移→增量追赶→只读对比→小流量切换→验证；迁移保留原记录及版本，旧 BYOK 凭据禁止迁入并在审批后撤销/清理。兼容期旧库只读或单一权威写入，不双写。回滚需预先确定写入切换点与反向同步/冻结方案；不可逆变更使用 expand-contract。Flyway 管 core，Alembic 管 ai，CI 校验迁移版本与 checksum。生产执行须审批和恢复演练。</p>
+</section><section id="sec3" data-key="04_API"><div class="sectionbar"><label><input type="checkbox" data-check="04_API"> 已审阅</label></div><h1>API与事件契约</h1>
+<p>以下是候选OpenAPI的可读索引。路径统一前缀 <code>/api/v1</code>，内部服务不得通过公网暴露；前端禁止直连模型供应商。核心 API 由 Core 认证授权，AI 服务验证签发给其 audience 的短期凭证。cookie 模式补CSRF保护；浏览器访问令牌仅内存，刷新凭证 HttpOnly Secure SameSite 结合部署验证。GET不改变业务状态。写操作携带 Idempotency-Key，绑定用户、操作和请求哈希；不同内容复用键返回409。创建类异步任务只确认已受理，状态另查。</p>
+<p>错误统一 <code>code,message,request_id,details</code>；客户端按code处理，不解析自然语言。SSE使用 fetch 读取流或短期订阅票据，禁止把长期token放URL；事件seq递增，断线重放，重复seq去重，慢客户端断开后恢复。状态终态只以服务端持久化事件为准。分页cursor不透明、含权限范围与稳定排序。</p>
+<table>
+<thead>
+<tr>
+  <th>页面</th>
+  <th>方法与路由</th>
+  <th>请求字段</th>
+  <th>响应字段</th>
+  <th>服务与表</th>
+  <th>授权及业务约束</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>U01</td>
+  <td>GET <code>/knowledge/public</code></td>
+  <td>q:string?,cursor:string?</td>
+  <td>items:KnowledgeSummary[],next_cursor:string?</td>
+  <td>core / knowledge_points,knowledge_versions</td>
+  <td>public：公开已审核内容；不返回私有来源</td>
+</tr>
+<tr>
+  <td>U02</td>
+  <td>POST <code>/auth/register</code></td>
+  <td>email:string,password:string,terms_version:string</td>
+  <td>user_id:id,verification_required:bool</td>
+  <td>core / users,consents</td>
+  <td>public：验证码/频控；不泄露已有账户</td>
+</tr>
+<tr>
+  <td>U02</td>
+  <td>POST <code>/auth/login</code></td>
+  <td>email:string,password:string</td>
+  <td>access_token:string,expires_in:int,user_id:id</td>
+  <td>core / users,auth_sessions</td>
+  <td>public：刷新令牌 HttpOnly Secure cookie；错误统一</td>
+</tr>
+<tr>
+  <td>U02</td>
+  <td>POST <code>/auth/refresh</code></td>
+  <td>无</td>
+  <td>access_token:string,expires_in:int</td>
+  <td>core / auth_sessions</td>
+  <td>refresh：轮换刷新令牌，重用检测撤销族</td>
+</tr>
+<tr>
+  <td>U02</td>
+  <td>POST <code>/auth/logout</code></td>
+  <td>无</td>
+  <td>revoked:bool</td>
+  <td>core / auth_sessions</td>
+  <td>user：撤销当前会话</td>
+</tr>
+<tr>
+  <td>U02</td>
+  <td>POST <code>/auth/recovery</code></td>
+  <td>email:string</td>
+  <td>accepted:bool</td>
+  <td>core / users</td>
+  <td>public：统一答复，受限渠道发送短期一次性令牌</td>
+</tr>
+<tr>
+  <td>U02</td>
+  <td>POST <code>/auth/recovery/confirm</code></td>
+  <td>token:string,password:string</td>
+  <td>completed:bool</td>
+  <td>core / users,auth_sessions</td>
+  <td>public：凭证一次性；重置后撤销旧会话</td>
+</tr>
+<tr>
+  <td>U03</td>
+  <td>GET <code>/profile</code></td>
+  <td>无</td>
+  <td>profile:Profile</td>
+  <td>core / learner_profiles,profile_subjects</td>
+  <td>user：仅本人</td>
+</tr>
+<tr>
+  <td>U03</td>
+  <td>PUT <code>/profile</code></td>
+  <td>exam_year:int,target_school:string?,target_major:string?,subjects:string[],timezone:string,base_version:int</td>
+  <td>profile:Profile</td>
+  <td>core / learner_profiles,profile_subjects</td>
+  <td>user：CAS；允许未设置目标</td>
+</tr>
+<tr>
+  <td>U04</td>
+  <td>GET <code>/dashboard/today</code></td>
+  <td>date:date?</td>
+  <td>day:date,active_seconds:int,tasks:Task[],due_count:int,continue_session_id:id?</td>
+  <td>core / focus_segments,plan_tasks,review_cards,learning_sessions</td>
+  <td>user：时区取授权档案；汇总本地数据</td>
+</tr>
+<tr>
+  <td>U04</td>
+  <td>GET <code>/learning/duration</code></td>
+  <td>from:date,to:date</td>
+  <td>active_seconds:int,days:DurationDay[]</td>
+  <td>core / focus_sessions,focus_segments</td>
+  <td>user：区间限制；跨日按片段</td>
+</tr>
+<tr>
+  <td>U05</td>
+  <td>GET <code>/plans</code></td>
+  <td>cursor:string?</td>
+  <td>items:Plan[],next_cursor:string?</td>
+  <td>core / plans</td>
+  <td>user：仅本人</td>
+</tr>
+<tr>
+  <td>U05</td>
+  <td>POST <code>/plans</code></td>
+  <td>title:string,timezone:string,constraints:object</td>
+  <td>plan:Plan</td>
+  <td>core / plans</td>
+  <td>user：创建空计划不触发收费模型</td>
+</tr>
+<tr>
+  <td>U05</td>
+  <td>GET <code>/plans/{plan_id}/tasks</code></td>
+  <td>无</td>
+  <td>items:Task[]</td>
+  <td>core / plans,plan_tasks</td>
+  <td>user：核验计划归属</td>
+</tr>
+<tr>
+  <td>U05</td>
+  <td>POST <code>/plans/preview</code></td>
+  <td>plan_id:id,base_version:int,constraints:object</td>
+  <td>preview_id:id,base_version:int,feasible:bool,changes:object[],conflicts:string[],expires_at:dateTime</td>
+  <td>core / plans,plan_previews</td>
+  <td>user：调用CP-SAT；无解不修改原计划</td>
+</tr>
+<tr>
+  <td>U05</td>
+  <td>POST <code>/plans/{plan_id}/commit</code></td>
+  <td>preview_id:id,base_version:int,confirmation_token:string</td>
+  <td>plan:Plan,applied:bool</td>
+  <td>core / plans,plan_previews,plan_tasks,approvals,outbox</td>
+  <td>user：确认绑定参数、版本及期限</td>
+</tr>
+<tr>
+  <td>U06</td>
+  <td>POST <code>/focus/sessions</code></td>
+  <td>task_id:id?,started_at:dateTime?</td>
+  <td>session:Focus</td>
+  <td>core / focus_sessions,focus_segments</td>
+  <td>user：单活动会话；服务器时间校验</td>
+</tr>
+<tr>
+  <td>U06</td>
+  <td>POST <code>/focus/sessions/{session_id}/transition</code></td>
+  <td>action:string,base_version:int,occurred_at:dateTime?</td>
+  <td>session:Focus</td>
+  <td>core / focus_sessions,focus_segments,outbox</td>
+  <td>user：状态机；不信任客户端时长</td>
+</tr>
+<tr>
+  <td>U07</td>
+  <td>GET <code>/subjects</code></td>
+  <td>exam_year:int?,institution_code:string?</td>
+  <td>items:Subject[]</td>
+  <td>core / subjects,syllabus_mappings</td>
+  <td>user：考纲缺失明确unknown</td>
+</tr>
+<tr>
+  <td>U07</td>
+  <td>GET <code>/knowledge/search</code></td>
+  <td>q:string,subject_code:string?,cursor:string?</td>
+  <td>items:KnowledgeSummary[],next_cursor:string?</td>
+  <td>core / knowledge_points,knowledge_versions</td>
+  <td>user：ACL先过滤；已发布版本</td>
+</tr>
+<tr>
+  <td>U08</td>
+  <td>GET <code>/knowledge/{knowledge_id}</code></td>
+  <td>version_id:id?</td>
+  <td>knowledge:KnowledgeDetail</td>
+  <td>core / knowledge_points,knowledge_versions,knowledge_sources</td>
+  <td>user：未发布/撤回禁止读取</td>
+</tr>
+<tr>
+  <td>U09</td>
+  <td>GET <code>/experiments</code></td>
+  <td>subject_code:string?,cursor:string?</td>
+  <td>items:Scene[],next_cursor:string?</td>
+  <td>core / scene_versions</td>
+  <td>user：只返回审核通过且兼容组件</td>
+</tr>
+<tr>
+  <td>U09</td>
+  <td>POST <code>/experiments/compute</code></td>
+  <td>component_key:string,scene_version_id:id,parameters:object,seed:int?</td>
+  <td>result:object,engine_version:string,checksum:string</td>
+  <td>ai / scene_versions</td>
+  <td>user：白名单仿真、参数边界、零外部模型</td>
+</tr>
+<tr>
+  <td>U10</td>
+  <td>GET <code>/questions</code></td>
+  <td>knowledge_id:id?,difficulty:string?,cursor:string?</td>
+  <td>items:QuestionPublic[],next_cursor:string?</td>
+  <td>core / questions,question_versions</td>
+  <td>user：不返回答案字段</td>
+</tr>
+<tr>
+  <td>U10</td>
+  <td>POST <code>/attempts</code></td>
+  <td>question_version_id:id,client_attempt_id:id,answer:object,session_id:id?,exam_item_id:id?</td>
+  <td>attempt_id:id,grading_status:string,score:number?,correct:bool?</td>
+  <td>core / learning_attempts,outbox</td>
+  <td>user：辅助等级由服务端记录；独立测验中不回显正确性</td>
+</tr>
+<tr>
+  <td>U10</td>
+  <td>GET <code>/attempts/{attempt_id}/feedback</code></td>
+  <td>无</td>
+  <td>grading_status:string,feedback:object?</td>
+  <td>core / learning_attempts,question_versions</td>
+  <td>user：考试锁解除后才返回解析</td>
+</tr>
+<tr>
+  <td>U11</td>
+  <td>POST <code>/exams</code></td>
+  <td>subject_code:string,mode:string,question_version_ids:id[]</td>
+  <td>exam_id:id,state:string,deadline_at:dateTime?</td>
+  <td>core / exam_runs,exam_items</td>
+  <td>user：服务端选题/校验可访问版本；答案隔离</td>
+</tr>
+<tr>
+  <td>U11</td>
+  <td>GET <code>/exams/{exam_id}</code></td>
+  <td>无</td>
+  <td>state:string,items:QuestionPublic[],deadline_at:dateTime?,version:int</td>
+  <td>core / exam_runs,exam_items</td>
+  <td>user：返回题目不返回答案；服务端截止时间</td>
+</tr>
+<tr>
+  <td>U11</td>
+  <td>POST <code>/exams/{exam_id}/submit</code></td>
+  <td>base_version:int</td>
+  <td>exam_id:id,state:string,grading_status:string</td>
+  <td>core / exam_runs,learning_attempts,outbox</td>
+  <td>user：交卷幂等；关闭考试锁后方可反馈</td>
+</tr>
+<tr>
+  <td>U12</td>
+  <td>GET <code>/mistakes</code></td>
+  <td>cause:string?,cursor:string?</td>
+  <td>items:Mistake[],next_cursor:string?</td>
+  <td>core / mistakes,learning_attempts</td>
+  <td>user：未诊断标未知</td>
+</tr>
+<tr>
+  <td>U12</td>
+  <td>PATCH <code>/mistakes/{mistake_id}</code></td>
+  <td>cause:string?,status:string,base_version:int</td>
+  <td>mistake:Mistake</td>
+  <td>core / mistakes</td>
+  <td>user：用户纠正，保留来源</td>
+</tr>
+<tr>
+  <td>U13</td>
+  <td>GET <code>/notes</code></td>
+  <td>q:string?,cursor:string?</td>
+  <td>items:Note[],next_cursor:string?</td>
+  <td>core / notes,resource_shares</td>
+  <td>user：本人或有效分享权限</td>
+</tr>
+<tr>
+  <td>U13</td>
+  <td>POST <code>/notes</code></td>
+  <td>title:string,blocks:object[]</td>
+  <td>note:Note</td>
+  <td>core / notes,note_versions,sync_changes</td>
+  <td>user：块schema；纯文本/白名单渲染</td>
+</tr>
+<tr>
+  <td>U13</td>
+  <td>PATCH <code>/notes/{note_id}</code></td>
+  <td>title:string,blocks:object[],base_version:int</td>
+  <td>note:Note</td>
+  <td>core / notes,note_versions,sync_changes</td>
+  <td>user：CAS，冲突保留双方</td>
+</tr>
+<tr>
+  <td>U13</td>
+  <td>DELETE <code>/notes/{note_id}</code></td>
+  <td>base_version:int,confirmation_token:string</td>
+  <td>deleted:bool</td>
+  <td>core / notes,sync_changes,approvals</td>
+  <td>user：确认、墓碑、撤销索引</td>
+</tr>
+<tr>
+  <td>U14</td>
+  <td>POST <code>/documents/uploads</code></td>
+  <td>name:string,media_type:string,byte_size:int,sha256:string</td>
+  <td>document_id:id,upload_url:string,expires_at:dateTime</td>
+  <td>core / documents</td>
+  <td>user：限制大小/MIME，短期签名URL</td>
+</tr>
+<tr>
+  <td>U14</td>
+  <td>POST <code>/documents/{document_id}/complete</code></td>
+  <td>sha256:string</td>
+  <td>state:string</td>
+  <td>core / documents,outbox</td>
+  <td>user：核验对象哈希、隔离扫描后解析</td>
+</tr>
+<tr>
+  <td>U14</td>
+  <td>GET <code>/documents</code></td>
+  <td>cursor:string?</td>
+  <td>items:Document[],next_cursor:string?</td>
+  <td>core / documents</td>
+  <td>user：不泄露对象存储内部路径</td>
+</tr>
+<tr>
+  <td>U15</td>
+  <td>GET <code>/knowledge/{knowledge_id}/graph</code></td>
+  <td>depth:int?,edge_type:string?</td>
+  <td>nodes:KnowledgeSummary[],edges:Edge[]</td>
+  <td>core / knowledge_edges,knowledge_points</td>
+  <td>user：限制深度和节点数</td>
+</tr>
+<tr>
+  <td>U16</td>
+  <td>GET <code>/reviews/due</code></td>
+  <td>limit:int?</td>
+  <td>items:ReviewCard[]</td>
+  <td>core / review_cards</td>
+  <td>user：顺序稳定，含版本</td>
+</tr>
+<tr>
+  <td>U16</td>
+  <td>POST <code>/reviews/{card_id}/rate</code></td>
+  <td>client_event_id:id,rating:int,base_version:int,reviewed_at:dateTime</td>
+  <td>card:ReviewCard</td>
+  <td>core / review_cards,review_events,outbox</td>
+  <td>user：FSRS版本锁定、事件去重</td>
+</tr>
+<tr>
+  <td>U17</td>
+  <td>GET <code>/learning/report</code></td>
+  <td>from:date,to:date</td>
+  <td>independent_count:int,assisted_count:int,mastery:Mastery[],duration:DurationDay[]</td>
+  <td>core / learning_attempts,mastery_states,focus_segments</td>
+  <td>user：样本不足标未知，不推断录取概率</td>
+</tr>
+<tr>
+  <td>U18</td>
+  <td>GET <code>/ai/conversations</code></td>
+  <td>cursor:string?</td>
+  <td>items:Conversation[],next_cursor:string?</td>
+  <td>ai / conversations</td>
+  <td>user：本人会话</td>
+</tr>
+<tr>
+  <td>U18</td>
+  <td>POST <code>/ai/runs</code></td>
+  <td>conversation_id:id?,message:string,mode:string,selected_model:string?,max_yc:int?,page_context:PageContext,authorization_id:id?</td>
+  <td>run_id:id,state:string,route:string,estimated_max_yc:int</td>
+  <td>ai / agent_runs,route_decisions</td>
+  <td>user：先本地路由；云端先授权预占</td>
+</tr>
+<tr>
+  <td>U18</td>
+  <td>GET <code>/ai/runs/{run_id}/events</code></td>
+  <td>after_seq:int?</td>
+  <td>events:RunEvent[]</td>
+  <td>ai / run_events</td>
+  <td>user：SSE；Last-Event-ID续订，逐事件授权</td>
+</tr>
+<tr>
+  <td>U18</td>
+  <td>POST <code>/ai/runs/{run_id}/cancel</code></td>
+  <td>无</td>
+  <td>state:string</td>
+  <td>ai / agent_runs,agent_steps</td>
+  <td>user：停止后续调用，已发生费用结算</td>
+</tr>
+<tr>
+  <td>U18</td>
+  <td>POST <code>/ai/runs/{run_id}/authorize</code></td>
+  <td>max_yc:int,price_version_id:id,consent_scope:string,request_hash:string</td>
+  <td>authorization_id:id,expires_at:dateTime</td>
+  <td>core / approvals,task_budgets</td>
+  <td>user：绑定授权对象、价格、有效期</td>
+</tr>
+<tr>
+  <td>U19</td>
+  <td>GET <code>/ai/tasks</code></td>
+  <td>cursor:string?</td>
+  <td>items:RunSummary[],next_cursor:string?</td>
+  <td>ai / agent_runs</td>
+  <td>user：本人任务、费用状态</td>
+</tr>
+<tr>
+  <td>U19</td>
+  <td>POST <code>/agent/runs/{run_id}/approve</code></td>
+  <td>approval_id:id,args_hash:string,object_version:int,confirmation_token:string</td>
+  <td>approved:bool</td>
+  <td>core / approvals</td>
+  <td>user：一次性；防换参、重放、过期</td>
+</tr>
+<tr>
+  <td>U20</td>
+  <td>GET <code>/models</code></td>
+  <td>无</td>
+  <td>items:Model[]</td>
+  <td>core / model_catalog,model_price_versions</td>
+  <td>user：只列获准且可用模型；不回显密钥</td>
+</tr>
+<tr>
+  <td>U21</td>
+  <td>GET <code>/products</code></td>
+  <td>kind:string?</td>
+  <td>items:Product[]</td>
+  <td>core / products,product_versions</td>
+  <td>user：价格以服务端版本为准</td>
+</tr>
+<tr>
+  <td>U21</td>
+  <td>GET <code>/membership</code></td>
+  <td>无</td>
+  <td>active:bool,ends_at:dateTime?,entitlements:object</td>
+  <td>core / memberships</td>
+  <td>user：权益来自账本/订单</td>
+</tr>
+<tr>
+  <td>U22</td>
+  <td>POST <code>/orders</code></td>
+  <td>product_version_id:id</td>
+  <td>order_id:id,state:string,amount_minor:int,currency:string,expires_at:dateTime</td>
+  <td>core / orders,payments</td>
+  <td>user：真实支付默认禁用；价格快照</td>
+</tr>
+<tr>
+  <td>U22</td>
+  <td>GET <code>/orders/{order_id}</code></td>
+  <td>无</td>
+  <td>state:string,payment_state:string,qr_url:string?</td>
+  <td>core / orders,payments</td>
+  <td>user：前端轮询，不以客户端回执认定成功</td>
+</tr>
+<tr>
+  <td>U23</td>
+  <td>GET <code>/quota/balance</code></td>
+  <td>无</td>
+  <td>available:int,reserved:int,grants:Grant[]</td>
+  <td>core / quota_grants</td>
+  <td>user：过期批次按权威状态处理</td>
+</tr>
+<tr>
+  <td>U23</td>
+  <td>GET <code>/quota/ledger</code></td>
+  <td>cursor:string?</td>
+  <td>items:LedgerItem[],next_cursor:string?</td>
+  <td>core / quota_ledger,quota_reservations</td>
+  <td>user：只读，不透露他人流水</td>
+</tr>
+<tr>
+  <td>U23</td>
+  <td>POST <code>/refunds</code></td>
+  <td>order_id:id,amount_minor:int,reason:string</td>
+  <td>refund_id:id,state:string</td>
+  <td>core / refunds,orders</td>
+  <td>user：累计退款上限，异步审批</td>
+</tr>
+<tr>
+  <td>U24</td>
+  <td>GET <code>/admissions</code></td>
+  <td>q:string?,exam_year:int?,cursor:string?</td>
+  <td>items:Admission[],next_cursor:string?</td>
+  <td>core / admission_snapshots,institutions</td>
+  <td>user：未披露不推断，来源与日期</td>
+</tr>
+<tr>
+  <td>U24</td>
+  <td>POST <code>/admissions/watches</code></td>
+  <td>institution_id:id,program_code:string,exam_year:int</td>
+  <td>watch_id:id,state:string</td>
+  <td>core / admission_watches</td>
+  <td>user：提醒授权，去重</td>
+</tr>
+<tr>
+  <td>U25</td>
+  <td>GET <code>/retest/checklist</code></td>
+  <td>institution_id:id,exam_year:int</td>
+  <td>facts:object,source_refs:string[],unknown_fields:string[]</td>
+  <td>core / admission_snapshots</td>
+  <td>user：基于官方快照；未知项保留</td>
+</tr>
+<tr>
+  <td>U26</td>
+  <td>GET <code>/groups</code></td>
+  <td>cursor:string?</td>
+  <td>items:Group[],next_cursor:string?</td>
+  <td>core / groups,group_members</td>
+  <td>user：成员关系过滤</td>
+</tr>
+<tr>
+  <td>U26</td>
+  <td>POST <code>/groups</code></td>
+  <td>title:string,visibility:string</td>
+  <td>group_id:id</td>
+  <td>core / groups,group_members</td>
+  <td>user：默认私密，创建者成员关系同事务</td>
+</tr>
+<tr>
+  <td>U26</td>
+  <td>POST <code>/groups/{group_id}/posts</code></td>
+  <td>body:string</td>
+  <td>post_id:id,state:string</td>
+  <td>core / posts,group_members</td>
+  <td>user：成员鉴权、限流、审核</td>
+</tr>
+<tr>
+  <td>U26</td>
+  <td>POST <code>/shares</code></td>
+  <td>resource_type:string,resource_id:id,grantee_id:id,permission:string,confirmation_token:string</td>
+  <td>share_id:id</td>
+  <td>core / resource_shares,approvals</td>
+  <td>user：用户确认范围及对象；默认拒绝</td>
+</tr>
+<tr>
+  <td>U26</td>
+  <td>DELETE <code>/shares/{share_id}</code></td>
+  <td>无</td>
+  <td>revoked:bool</td>
+  <td>core / resource_shares,outbox</td>
+  <td>user：立即撤权，清理检索授权缓存</td>
+</tr>
+<tr>
+  <td>U27</td>
+  <td>GET <code>/privacy/consents</code></td>
+  <td>无</td>
+  <td>items:Consent[]</td>
+  <td>core / consents</td>
+  <td>user：本人授权记录</td>
+</tr>
+<tr>
+  <td>U27</td>
+  <td>PUT <code>/privacy/consents</code></td>
+  <td>scope:string,granted:bool,policy_version:string</td>
+  <td>effective_at:dateTime</td>
+  <td>core / consents,outbox</td>
+  <td>user：撤销后禁止后续传输</td>
+</tr>
+<tr>
+  <td>U27</td>
+  <td>POST <code>/privacy/requests</code></td>
+  <td>kind:string,confirmation_token:string</td>
+  <td>request_id:id,state:string</td>
+  <td>core / audit_logs,outbox</td>
+  <td>user：导出/删除工作流；删除独立审批及回执</td>
+</tr>
+<tr>
+  <td>U28</td>
+  <td>GET <code>/notifications</code></td>
+  <td>cursor:string?</td>
+  <td>items:Notification[],next_cursor:string?</td>
+  <td>core / notifications</td>
+  <td>user：只读本人</td>
+</tr>
+<tr>
+  <td>U28</td>
+  <td>POST <code>/notifications/{notification_id}/read</code></td>
+  <td>无</td>
+  <td>read_at:dateTime</td>
+  <td>core / notifications</td>
+  <td>user：幂等标记</td>
+</tr>
+<tr>
+  <td>U29</td>
+  <td>POST <code>/multimodal/interpret</code></td>
+  <td>document_id:id,region:object?,modality:string,authorization_id:id?</td>
+  <td>run_id:id,state:string</td>
+  <td>ai / agent_runs,model_calls</td>
+  <td>user：OCR/语音先本地，云端需授权；未确认转写不执行操作</td>
+</tr>
+<tr>
+  <td>U30</td>
+  <td>POST <code>/research/runs</code></td>
+  <td>goal:string,source_scope:string[],max_yc:int,authorization_id:id</td>
+  <td>run_id:id,state:string</td>
+  <td>ai / agent_runs,agent_steps</td>
+  <td>user：来源白名单、预算、取消；输出草稿</td>
+</tr>
+<tr>
+  <td>U31</td>
+  <td>POST <code>/teacher/assignments</code></td>
+  <td>group_id:id,title:string,question_version_ids:id[],due_at:dateTime?</td>
+  <td>assignment_id:id,state:string</td>
+  <td>core / assignments,group_members</td>
+  <td>teacher：教师/班组授权</td>
+</tr>
+<tr>
+  <td>U31</td>
+  <td>GET <code>/teacher/groups/{group_id}/summary</code></td>
+  <td>无</td>
+  <td>sample_count:int,summary:object?,suppressed:bool</td>
+  <td>core / group_members,learning_attempts,consents</td>
+  <td>teacher：明确授权；小样本抑制</td>
+</tr>
+<tr>
+  <td>U32</td>
+  <td>POST <code>/learning/sessions</code></td>
+  <td>knowledge_version_id:id,mode:string</td>
+  <td>session:LearningSession</td>
+  <td>core / learning_sessions</td>
+  <td>user：已发布版本、模式校验</td>
+</tr>
+<tr>
+  <td>U32</td>
+  <td>GET <code>/learning/sessions/{session_id}</code></td>
+  <td>无</td>
+  <td>session:LearningSession</td>
+  <td>core / learning_sessions</td>
+  <td>user：断点恢复；过滤独立测验答案</td>
+</tr>
+<tr>
+  <td>U32</td>
+  <td>POST <code>/learning/sessions/{session_id}/advance</code></td>
+  <td>base_version:int,action:string,interaction:object?</td>
+  <td>session:LearningSession</td>
+  <td>core / learning_sessions,outbox</td>
+  <td>user：服务端阶段机，不能伪造独立证据</td>
+</tr>
+<tr>
+  <td>U33</td>
+  <td>GET <code>/ai/runs/{run_id}/verification</code></td>
+  <td>无</td>
+  <td>records:Verification[]</td>
+  <td>ai / verification_records</td>
+  <td>user：范围、版本、状态；不暴露私有推理</td>
+</tr>
+<tr>
+  <td>U33</td>
+  <td>POST <code>/quality/reports</code></td>
+  <td>resource_type:string,resource_id:id,version_ref:string,description:string</td>
+  <td>incident_id:id,state:string</td>
+  <td>core / quality_incidents</td>
+  <td>user：保存证据，敏感内容脱敏</td>
+</tr>
+<tr>
+  <td>U34</td>
+  <td>GET <code>/scenes/{scene_id}</code></td>
+  <td>无</td>
+  <td>scene:Scene</td>
+  <td>core / scene_versions</td>
+  <td>user：版本校验，参数schema</td>
+</tr>
+<tr>
+  <td>U34</td>
+  <td>POST <code>/experiments/records</code></td>
+  <td>scene_version_id:id,seed:int,parameters:object,trace_hash:string</td>
+  <td>record_id:id,accepted:bool</td>
+  <td>core / learning_sessions,outbox</td>
+  <td>user：实验行为不等于掌握证据；本地记录可复现</td>
+</tr>
+<tr>
+  <td>U35</td>
+  <td>GET <code>/learning/evidence</code></td>
+  <td>knowledge_id:id?,kind:string?,cursor:string?</td>
+  <td>items:Evidence[],next_cursor:string?</td>
+  <td>core / learning_attempts,mastery_states</td>
+  <td>user：辅助/独立/迁移/延迟区分</td>
+</tr>
+<tr>
+  <td>A01</td>
+  <td>GET <code>/admin/overview</code></td>
+  <td>from:date,to:date</td>
+  <td>metrics:object,as_of:dateTime</td>
+  <td>core / outbox,orders,quality_incidents</td>
+  <td>ops：汇总指标不泄漏个人明细</td>
+</tr>
+<tr>
+  <td>A02</td>
+  <td>POST <code>/admin/sources</code></td>
+  <td>uri:string,sha256:string,license_code:string,rights_status:string,metadata:object</td>
+  <td>source_id:id</td>
+  <td>core / source_registry</td>
+  <td>editor：未知权利禁止发布</td>
+</tr>
+<tr>
+  <td>A02</td>
+  <td>POST <code>/admin/knowledge/versions</code></td>
+  <td>stable_code:string,title:string,blocks:object[],source_ids:id[]</td>
+  <td>version_id:id,content_hash:string,state:string</td>
+  <td>core / knowledge_points,knowledge_versions,knowledge_sources</td>
+  <td>editor：只能草稿；引用定位待核验</td>
+</tr>
+<tr>
+  <td>A02</td>
+  <td>POST <code>/admin/knowledge/{knowledge_id}/publish</code></td>
+  <td>version_id:id,content_hash:string,review_id:id</td>
+  <td>published:bool</td>
+  <td>core / knowledge_versions,knowledge_points,review_records,outbox</td>
+  <td>reviewer：独立审核与许可校验；原子发布指针</td>
+</tr>
+<tr>
+  <td>A03</td>
+  <td>POST <code>/admin/questions/versions</code></td>
+  <td>knowledge_id:id,stem:object,answer_key:object,rubric:object,source_id:id?</td>
+  <td>question_version_id:id,state:string</td>
+  <td>core / questions,question_versions</td>
+  <td>editor：候选题生成需审核</td>
+</tr>
+<tr>
+  <td>A03</td>
+  <td>POST <code>/admin/questions/{question_id}/publish</code></td>
+  <td>version_id:id,review_id:id</td>
+  <td>published:bool</td>
+  <td>core / questions,question_versions,review_records</td>
+  <td>reviewer：题目验证通过且授权</td>
+</tr>
+<tr>
+  <td>A04</td>
+  <td>PUT <code>/admin/models/{model_id}</code></td>
+  <td>capabilities:object,state:string,credential_ref:string?</td>
+  <td>model_id:id,state:string</td>
+  <td>core / model_catalog,audit_logs</td>
+  <td>ops：密钥引用非密钥值；发布审批</td>
+</tr>
+<tr>
+  <td>A05</td>
+  <td>POST <code>/admin/model-prices</code></td>
+  <td>model_id:id,rate_json:object,effective_at:dateTime</td>
+  <td>price_version_id:id,state:string</td>
+  <td>core / model_price_versions</td>
+  <td>finance：草稿；不影响在途版本</td>
+</tr>
+<tr>
+  <td>A05</td>
+  <td>POST <code>/admin/model-prices/{price_id}/publish</code></td>
+  <td>approval_id:id</td>
+  <td>published:bool</td>
+  <td>core / model_price_versions,approvals</td>
+  <td>finance_reviewer：双人审核、版本不可变</td>
+</tr>
+<tr>
+  <td>A06</td>
+  <td>GET <code>/admin/reconciliation</code></td>
+  <td>state:string?,cursor:string?</td>
+  <td>items:object[],next_cursor:string?</td>
+  <td>core / reconciliation_cases</td>
+  <td>finance：禁止直接改历史账本</td>
+</tr>
+<tr>
+  <td>A06</td>
+  <td>POST <code>/admin/refunds/{refund_id}/approve</code></td>
+  <td>approval_id:id</td>
+  <td>state:string</td>
+  <td>core / refunds,approvals,outbox</td>
+  <td>finance_reviewer：金额/权限复核；执行由worker</td>
+</tr>
+<tr>
+  <td>A07</td>
+  <td>GET <code>/admin/reports</code></td>
+  <td>cursor:string?</td>
+  <td>items:object[],next_cursor:string?</td>
+  <td>core / reports</td>
+  <td>moderator：最小字段、审计</td>
+</tr>
+<tr>
+  <td>A07</td>
+  <td>POST <code>/admin/reports/{report_id}/resolve</code></td>
+  <td>decision:string,reason:string</td>
+  <td>state:string</td>
+  <td>core / reports,audit_logs</td>
+  <td>moderator：保留申诉记录，角色分离</td>
+</tr>
+<tr>
+  <td>A08</td>
+  <td>POST <code>/admin/evaluations</code></td>
+  <td>dataset_version:string,config:object</td>
+  <td>eval_run_id:id,state:string</td>
+  <td>ai / eval_runs</td>
+  <td>researcher：数据集隔离、版本固定</td>
+</tr>
+<tr>
+  <td>A08</td>
+  <td>GET <code>/admin/evaluations/{eval_id}</code></td>
+  <td>无</td>
+  <td>state:string,metrics:object?,artifact_uri:string?</td>
+  <td>ai / eval_runs,eval_results</td>
+  <td>researcher：未完成不得展示虚构指标</td>
+</tr>
+<tr>
+  <td>A09</td>
+  <td>GET <code>/admin/health</code></td>
+  <td>无</td>
+  <td>dependencies:object,as_of:dateTime</td>
+  <td>core / outbox</td>
+  <td>ops：不返回密钥、内部堆栈</td>
+</tr>
+<tr>
+  <td>A10</td>
+  <td>GET <code>/admin/growth</code></td>
+  <td>from:date,to:date</td>
+  <td>metrics:object,sample_count:int</td>
+  <td>core / learning_attempts,orders</td>
+  <td>ops：明确口径与最小样本</td>
+</tr>
+<tr>
+  <td>A11</td>
+  <td>POST <code>/admin/scenes</code></td>
+  <td>knowledge_version_id:id,component_key:string,scene:object</td>
+  <td>scene_id:id,state:string,checksum:string</td>
+  <td>core / scene_versions</td>
+  <td>editor：白名单DSL与参数验证</td>
+</tr>
+<tr>
+  <td>A11</td>
+  <td>POST <code>/admin/scenes/{scene_id}/publish</code></td>
+  <td>review_id:id,checksum:string</td>
+  <td>published:bool</td>
+  <td>core / scene_versions,review_records</td>
+  <td>reviewer：正确性与性能证据必需</td>
+</tr>
+<tr>
+  <td>A12</td>
+  <td>GET <code>/admin/quality/incidents</code></td>
+  <td>cursor:string?</td>
+  <td>items:object[],next_cursor:string?</td>
+  <td>core / quality_incidents</td>
+  <td>reviewer：按角色队列</td>
+</tr>
+<tr>
+  <td>A12</td>
+  <td>POST <code>/admin/quality/incidents/{incident_id}/resolve</code></td>
+  <td>action:string,approval_id:id,impact:object</td>
+  <td>state:string</td>
+  <td>core / quality_incidents,outbox,approvals</td>
+  <td>reviewer：撤回/通知/回归证据</td>
+</tr>
+<tr>
+  <td>U27</td>
+  <td>POST <code>/sync/push</code></td>
+  <td>operations:SyncOp[]</td>
+  <td>results:SyncResult[]</td>
+  <td>core / sync_ops,sync_heads,sync_changes</td>
+  <td>user：逐项幂等，409返回冲突</td>
+</tr>
+<tr>
+  <td>U27</td>
+  <td>GET <code>/sync/pull</code></td>
+  <td>cursor:int,limit:int?</td>
+  <td>changes:SyncChange[],next_cursor:int,has_more:bool</td>
+  <td>core / sync_changes</td>
+  <td>user：游标过期要求快照</td>
+</tr>
+<tr>
+  <td>SYS</td>
+  <td>POST <code>/internal/quota/reserve</code></td>
+  <td>user_id:id,request_id:id,budget_id:id?,price_version_id:id,max_yc:int,request_hash:string</td>
+  <td>reservation_id:id,state:string</td>
+  <td>core / quota_grants,quota_reservations,quota_allocations,quota_ledger</td>
+  <td>service：服务身份、事务预占</td>
+</tr>
+<tr>
+  <td>SYS</td>
+  <td>POST <code>/internal/quota/settle</code></td>
+  <td>reservation_id:id,settlement_key:string,actual_yc:int,usage:object,provider_request_id:string?</td>
+  <td>state:string,actual_yc:int</td>
+  <td>core / quota_reservations,quota_allocations,quota_ledger</td>
+  <td>service：服务端重算YC；未知不得盲结</td>
+</tr>
+<tr>
+  <td>SYS</td>
+  <td>POST <code>/internal/quota/release</code></td>
+  <td>reservation_id:id,release_key:string,evidence_ref:string</td>
+  <td>state:string</td>
+  <td>core / quota_reservations,quota_grants,quota_ledger</td>
+  <td>service：确认无消费才释放</td>
+</tr>
+<tr>
+  <td>SYS</td>
+  <td>POST <code>/payments/wechat/notify</code></td>
+  <td>resource:object,id:string,event_type:string</td>
+  <td>code:string,message:string</td>
+  <td>core / payment_events,payments,orders,memberships,quota_grants</td>
+  <td>webhook：原始字节验签及解密；商户资质未确认不开启</td>
+</tr>
+<tr>
+  <td>SYS</td>
+  <td>POST <code>/admin/reviews</code></td>
+  <td>resource_type:string,resource_id:id,resource_hash:string,verdict:string,evidence:object</td>
+  <td>review_id:id</td>
+  <td>core / review_records</td>
+  <td>reviewer：作者不得自审；实际证据绑定版本</td>
+</tr>
+</tbody>
+</table>
+<h2>关键错误码与恢复</h2>
+<p>AUTH_EXPIRED → 刷新一次，仍失败回登录；FORBIDDEN → 不重试；VERSION_CONFLICT → 展示差异，重新预览；IDEMPOTENCY_CONFLICT → 不自动换键重试；VALIDATION_ERROR → 字段定位；EXAM_LOCKED → 禁止解题；BUDGET_REQUIRED → 展示上限与授权；QUOTA_INSUFFICIENT → 保留任务并提供本地替代；PROVIDER_UNKNOWN → 挂起对账；SYNC_RESET_REQUIRED → 获取快照；RATE_LIMITED → 遵守 Retry-After；DEPENDENCY_UNAVAILABLE → 退避且不盲重发副作用；CONTENT_WITHDRAWN → 旧缓存标撤回，通知受影响用户。</p>
+<h2>事件定义</h2>
+<p>公共信封：event_id、type、schema_version、aggregate_id、aggregate_version、occurred_at(UTC)、actor_ref(可空)、trace_id、payload。Outbox同业务事务写，投递至少一次；消费方在自身事务写 inbox 去重与业务副作用。按aggregate version 检查乱序，遇缺口重查权威快照。事件只含最小必要数据，不发送密码、密钥、完整聊天、答案密钥。事件保留策略须结合恢复窗口与隐私删除。</p>
+</section><section id="sec4" data-key="05_BACKEND_JAVA"><div class="sectionbar"><label><input type="checkbox" data-check="05_BACKEND_JAVA"> 已审阅</label></div><h1>Java Core · 领域、业务事务与实现方式</h1>
+<h2>架构</h2>
+<p>Java 21 / Spring Boot 3.x 为候选基线；依赖版本在P00后冻结，Spring Security、MyBatis或JPA二选一（建议MyBatis清楚控制SQL）。模块化单体先行，包 <code>com.yanshi.core.{identity,learning,knowledge,personal,commerce,admissions,community,platform}</code>，每域 <code>api/application/domain/infrastructure</code>。Controller只解析DTO、认证与错误映射；Application编排权限、事务、领域服务；Domain保存不变量；Repository仅当前域访问。跨域通过明确应用接口，不直接访问对方Repository。异步CPU/IO任务由worker执行；不可在事务内等待模型、对象存储或支付网络。</p>
+<table>
+<thead>
+<tr>
+  <th>模块</th>
+  <th>核心应用服务</th>
+  <th>写入所有权与并发</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>identity</td>
+  <td>AuthService, ConsentService, ProfileService</td>
+  <td>users/session/consent/profile；refresh rotate，授权撤回事件</td>
+</tr>
+<tr>
+  <td>learning</td>
+  <td>PlanService, FocusService, AttemptService, ExamService, ReviewService</td>
+  <td>plan版本CAS；会话锁、交卷幂等、事件与尝试同事务</td>
+</tr>
+<tr>
+  <td>knowledge</td>
+  <td>SourceService, ContentReviewService, PublishService</td>
+  <td>source/knowledge/question/scene版本，审核hash绑定；公开指针原子切换</td>
+</tr>
+<tr>
+  <td>personal</td>
+  <td>NoteService, DocumentService, SyncService</td>
+  <td>note版本、资料ACL、单用户sync序号、墓碑</td>
+</tr>
+<tr>
+  <td>commerce</td>
+  <td>OrderService, PaymentService, GrantService, ReservationService, ReconcileService</td>
+  <td>MySQL权威，Redis仅限流/预检，补偿流水</td>
+</tr>
+<tr>
+  <td>admissions</td>
+  <td>SourceSnapshotService, WatchService</td>
+  <td>官方来源hash、年度/专业代码、差异通知</td>
+</tr>
+<tr>
+  <td>community</td>
+  <td>GroupService, SharingService, ModerationService</td>
+  <td>成员/角色、共享范围、撤权通知；审核日志</td>
+</tr>
+<tr>
+  <td>platform</td>
+  <td>ApprovalService, OutboxPublisher, AuditService, IncidentService</td>
+  <td>一次性确认、租约、事件重放与事故追溯</td>
+</tr>
+</tbody>
+</table>
+<h2>请求链与权限</h2>
+<p>Spring Security 验证签名、issuer、audience、exp；从principal取userId，不信客户端身份。RBAC判角色，ABAC判断资源归属、授权范围、班组、当前独立测验及内容状态。读对象先查询带owner/ACL约束的资源，不在读取后再过滤。服务间短期凭证与独立scope，Python不能伪造userId。后台审查员和发布员角色分离，资金权限独立。错误返回统一code，不泄露内部异常。日志traceId、operationId、结果、耗时；不要记录密码、密钥、完整聊天与答案。</p>
+<h2>关键代码骨架（伪代码，不是运行实现）</h2>
+<pre><code class="language-java">@Transactional
+public CommitReceipt commitPlan(Principal actor, CommitRequest req) {
+    var plan = plans.lockByIdAndOwner(req.planId(), actor.userId());
+    var draft = previews.lockValid(req.previewId(), actor.userId());
+    approvals.consumeBound(actor, req.confirmationToken(), draft.argsHash(), plan.version());
+    if (plan.version() != req.baseVersion()) throw new VersionConflict();
+    plan.applyValidatedPatch(draft.patch());
+    plans.updateWithVersion(plan);
+    outbox.append(PlanCommitted.from(plan));
+    return receipts.saveIdempotently(req, plan);
+}
+</code></pre>
+<p>实际实现先查幂等回执（同键同请求hash）；重复调用不能再次消费确认。锁顺序在所有相关服务一致。事务抛异常整体回滚，确认consume与更新同事务。优化求解在事务之外；commit再次验证固定日程、时长、冲突与当前版本。</p>
+<h2>定时器和考试</h2>
+<p>专注状态 CREATED/RUNNING/PAUSED/FINISHED/CANCELLED；开始、暂停、继续、结束使用同一 transition，服务器时间和片段作为权威。客户端离线发生时间须校验未来时间、重叠、上限，异常交用户确认；不把设备挂机时间自动当有效时间。考试 ACTIVE→SUBMITTED→GRADING→GRADED；截至时间由服务器判断，所有提交记录固定题目版本；答案与解析独立授权。严格考试锁在用户层和资源层生效，AI在所有入口拒绝相关解题工具、RAG、历史答案；不能保证阻止用户去外部工具作弊。评分人工/自动分开，无法判定为PENDING，不假判。</p>
+<h2>Outbox、任务与缓存</h2>
+<p>业务事务写outbox；worker以 SELECT FOR UPDATE SKIP LOCKED 获取批次，设置lease和attempts，提交事务后推送Redis Streams；发布成功标记，进程崩溃可重复投递，消费inbox去重。每条job使用fencing token避免过期worker提交。重试区分429/暂时网络失败与业务错误；指数退避+jitter，最大次数后DLQ并人工重放。Redis cache-aside，权限撤销不能只靠TTL；资金余额永远从MySQL确认。分布式锁只作协调，不替代唯一键、CAS、事务约束。</p>
+<h2>构建与测试</h2>
+<p>Maven wrapper、固定Java版本、Flyway迁移；JUnit + Testcontainers MySQL/Redis。为事务边界写真实并发测试，不用H2推断MySQL锁语义。连接池、事务超时、线程池、请求上限、队列长度配置化；记录慢SQL、锁等待和饱和度，先测后调。CI禁止调用真实支付、真实模型和生产数据库。上线前验证数据修复脚本与回滚。</p>
+</section><section id="sec5" data-key="06_AI_PYTHON"><div class="sectionbar"><label><input type="checkbox" data-check="06_AI_PYTHON"> 已审阅</label></div><h1>Python AI、Agent及混合智能执行</h1>
+<h2>模块结构</h2>
+<pre><code>yanshi-ai/app/
+  api/                  # FastAPI routers, auth middleware
+  gateway/              # provider adapters, capability, prices, usage
+  hybrid/               # rules, slots, classifier, policy, dispatcher
+  runtime/              # run state, steps, checkpoints, cancel, SSE
+  tools/                # schemas, handlers, MCP adapter
+  context/              # page context, consent, prompt registry
+  rag/                  # BM25, embedding, RRF, reranker, citation
+  memory/               # structured state, provenance, TTL, deletion
+  teaching/             # learning strategy, hint, lesson composition
+  trust/                # claim, verifier, evidence, release gate
+  algorithms/           # BKT, FSRS adapter, CP-SAT, simulation
+  evals/                # datasets, baselines, reproducibility
+  persistence/          # SQLAlchemy, migrations, repositories
+  workers/              # durable jobs, provider reconciliation
+</code></pre>
+<p>FastAPI/Pydantic候选；async IO只在真正异步的SDK/驱动中使用，CPU仿真、OCR、模型推理进入有界worker；禁止async route执行无限阻塞计算。Python仅写yanshi_ai，自身持久化模型调用与Agent状态，Java负责业务数据和额度权威。模型适配 <code>generate/stream/capabilities/normalize_usage/health</code>，不同供应商工具与reasoning字段独立处理，统一输出公开content、tool_call、usage、error、done。能力、版本和合法商用经逐个验证才上架；不承诺全部市场模型。</p>
+<h2>本地优先路由</h2>
+<p>输入含 message、page_context、mode、selected_model、authorization、max_yc。先服务端验证身份/ACL、考试锁、隐私模式，再规则→轻量分类/槽位→域外检测。已知意图如 <code>learning.duration</code> 直接调用Java，并渲染模板，<code>provider_calls=0, charged_yc=0</code>。低置信只读请求可追问或按授权转云；写操作缺参数一律追问，严禁猜测对象。AUTO选符合能力/预算的模型；SELECTED仅复杂任务用所选模型；LOCAL_ONLY连外部Embedding、OCR、Reranker、审查器都禁用。明确请求进一步分析时仍需授权。选择模型不等于承诺实际调用；回执记录 route、reason、actual_model、external_calls、YC。第三方数据传输最小化，用户撤回后下一步停止。</p>
+<h2>Agent状态机与恢复</h2>
+<p>Run: CREATED→ROUTING→WAITING_AUTH/WAITING_CONFIRM→RUNNING→VERIFYING→SUCCEEDED/FAILED/CANCELLED/UNKNOWN。Step: PENDING→CLAIMED→EXECUTING→SUCCEEDED/FAILED/UNKNOWN。每步key唯一，lease+fence；工具调用记录args_hash、幂等key、结果回执。状态落库后再推SSE，禁止只保存在内存。模型请求发生网络超时且供应商未提供确定幂等/状态查询时设UNKNOWN；不盲重发，不盲释放预占；先对账。取消只阻止后续操作，已发生usage如实结算。模型提出工具调用不代表授权：Schema检查→ACL→风险分级→必要预览确认→业务事务→回执→模型可见结果。高风险确认绑定用户、动作、参数hash、版本、nonce、过期时间，模型不能替用户确认。</p>
+<p>ToolSpec字段：key、version、input_schema、output_schema、required_scopes、risk、side_effect、idempotency、timeout_ms、max_payload、exam_policy、data_scope、executor。内部工具命名空间 learning/plan/knowledge/math/control/notes/admissions/billing/ui；读取时长、查任务、绘图走local；计划提交、删除、公开共享走确认；付款不由Agent执行。MCP只是工具接入适配层，外部工具需来源审查、ACL和超时，不绕过Core。UI动作白名单 navigate/highlight/render_component/set_experiment_params/preview_form；拒绝任意JS、HTML、SQL及未知路由。</p>
+<h2>RAG、记忆与上下文</h2>
+<p>五个检索空间：正式七科知识、产品规则、个人授权资料、官方院校情报、教学策略。导入保存source+version+locator+hash；分块保留公式、表、标题和页码，语义索引可删除重建；检索前过滤授权、学科、考纲年、发布状态，召回后再次核验ACL。BM25+向量HNSW（候选）、RRF融合、cross-encoder rerank，按任务选择；证据不足追问/标未知。Claim关联真实source引用，不能编造页码。私有文档不进入共享缓存。上下文构建按规则、用户目标、学情、页面、任务、记忆、证据分层，设token预算，截断先移除不相关记录；不传真实密钥、全量数据库、独立测验答案。记忆分工作/情景/语义/学情/流程；用户确认与AI推测分开，来源、时间、授权可见可撤回，删除需传播到索引和缓存。跨模型共享结构化状态，不复制供应商私有推理。</p>
+<h2>教学可信度</h2>
+<p>生成候选→拆分可见声明/推导→按学科调用验证器→证据关联→PASS/FAIL/UNKNOWN/NA分项→发布门。数学使用SymPy且显式域/假设，随机反例能证伪不能证明；408使用沙箱参考实现与边界属性测试；控制工程使用python-control/SciPy双实现或已知解析样例；英语用原文证据、词典和rubric；政治核官方来源、年份与术语。多模型审查只作辅助，不以一致性替代证明。关键结论先验证后流式发送；草稿不得标正式答案。不能验证时展示限制、替代经审讲义或提交人工。正式知识/题库/场景必须人工审核。错误事故关联答案版本、源、派生卡片、受影响用户，撤回、通知、回归。平台必要质量核验不扣用户YC。</p>
+<h2>模型计费</h2>
+<p>调用前请求Core预算授权和reservation，最大输出、工具步数及任务deadline受控；调用后按供应商互斥usage记录 raw_input/cache_read/cache_write/output/reasoning（仅在独立计费时）及其他项，Core用锁定价重算YC。平台任务单独费用归属，不偷偷扣用户。无授权或余额不足提供local替代。禁止把供应商超额转成负余额。每个run在事件和账单中关联同一request_id、reservation_id、price_version，定时对账UNKNOWN。模型失败、断连、取消均需明确费用状态。</p>
+</section><section id="sec6" data-key="07_KNOWLEDGE_AND_ALGORITHMS"><div class="sectionbar"><label><input type="checkbox" data-check="07_KNOWLEDGE_AND_ALGORITHMS"> 已审阅</label></div><h1>七科知识生产、教学策略与算法工程</h1>
+<h2>知识工程</h2>
+<p>七科共享五方向，稳定知识ID不包含年度，考纲映射独立记录考试年、科目、院校、考试代码、来源和适用状态。数二不自动包含概率，控制工程按院校实际考纲而非统一全国模板。先建节点图谱与教材定位，再导入内容。L0许可：UNKNOWN、NC或不具备商业再分发权不得上线；仅允许按实际许可证处理，第三方引用单独审核。L1快照记录来源URL、时间、hash和版本；L2解析文本/公式/表/图与页码，低置信OCR进人工队列；L3规范化、去重、先修映射；L4学科审查定义、条件、反例、题目和计算；L5发布版本、索引和缓存；L6勘误及撤回。不得批量抓取未经授权教材/真题；无资料的章节显示未覆盖，不生成假教材。</p>
+<p>知识块类型：paragraph, definition, theorem, formula, example, counterexample, figure, code, scene_ref, question_ref, source_ref。每块含block_id、type、version、payload、claim_ids、source_refs；公式存LaTeX与语义条件，图片含alt、授权、尺寸，代码含语言及测试ID；禁止任意HTML。知识版本固定后内容不可变，修正产生新版本；学生笔记仍可定位旧版本并看到撤回提醒。开放内容与个人资料索引隔离。</p>
+<h2>学科纵向样板（必须真正实现而非只放卡片）</h2>
+<table>
+<thead>
+<tr>
+  <th>方向</th>
+  <th>代表知识单元</th>
+  <th>交互与验证</th>
+  <th>独立评估</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>408</td>
+  <td>二叉树中序遍历</td>
+  <td>真实递归trace、树/代码/栈/输出同步，空树、偏树测试</td>
+  <td>给陌生树输出序列，不显示答案</td>
+</tr>
+<tr>
+  <td>数一/数二</td>
+  <td>二维矩阵变换</td>
+  <td>矩阵乘法、基向量、det及面积，同一参数可重放；奇异矩阵</td>
+  <td>判断秩和面积，另给数值变式</td>
+</tr>
+<tr>
+  <td>控制工程</td>
+  <td>标准二阶系统</td>
+  <td>ζ与ωn、阶跃响应，欠阻尼/临界/过阻尼参考解交叉校验</td>
+  <td>独立判断超调及稳定条件</td>
+</tr>
+<tr>
+  <td>英一/英二</td>
+  <td>从句与阅读证据</td>
+  <td>句法树、选区关联原文，词典与人工核验</td>
+  <td>独立定位新句主干及证据</td>
+</tr>
+<tr>
+  <td>政治</td>
+  <td>概念辨析及时间轴</td>
+  <td>官方资料版本、时间排序、来源可见</td>
+  <td>独立材料辨析，按rubric评分</td>
+</tr>
+</tbody>
+</table>
+<h2>ACTIVE主动学习</h2>
+<p>Session stage 可选 PRECHECK→EXPLAIN→PREDICT→EXPLORE→GUIDED_PRACTICE→INDEPENDENT→FEEDBACK→REVIEW_SCHEDULED→COMPLETED。自由阅读与直接练习独立入口，不强制固定顺序。保存knowledge_version、step、attempt IDs和mode。提示等级 H0无提示/H1方向/H2关键条件/H3局部步骤/H4完整解析，辅助记录由服务端工具日志确定，不信客户端自报。独立证据只来自符合测验政策的首次作答；实验点击不算掌握。延迟复测使用新题或等价变式，控制难度。离线讲义可用，服务端严格测验在断网时按规则暂停/保留草稿。</p>
+<h2>BKT（候选）</h2>
+<p>对单技能且有独立作答证据，初始P(L0)、P(T)、P(G)、P(S)通过训练集估计或明确先验。正确时后验 p<em>(1-S)/(p</em>(1-S)+(1-p)<em>G)，错误时 p</em>S/(p<em>S+(1-p)</em>(1-G))；学习转移 p'=posterior+(1-posterior)*T。分母接近0需保护，参数限制在合理区间。辅助题与独立题分别建证据；多知识点题不能简单重复记为多个独立样本。数据不足返回UNKNOWN；记录模型版本、证据截止时间、样本量。与最近正确率、固定先验比较AUC/Brier/calibration，禁止用同一用户未来作答训练过去。</p>
+<h2>FSRS与计划优化</h2>
+<p>FSRS采用经许可并验证的实现版本，不重新编造调度公式。卡片保存stability/difficulty/last_review、rating及版本；历史不可改，重复评分按client_event_id去重。迁移版本用固定历史回放测试；用户纠正评分走补偿/重算。CP-SAT使用整数时间块，变量 x(task,slot)，约束固定课程不可占用、时间窗、先修顺序、每日上限、休息、任务依赖；目标优先保留重要任务、最小化逾期/碎片/变动成本。无解输出冲突约束，不自动加时或删任务；超时返回可行解与求解状态，不宣称最优。预览与提交分离，保存约束与求解器版本。</p>
+<h2>算法与模型训练</h2>
+<p>实验顺序：规则基线→TF-IDF+线性分类→轻量BERT→可选LoRA；意图/槽位/OOD按意图模板家族与用户分组划分数据，避免改写泄漏；报告macro-F1、关键写操作误路由、覆盖率、拒绝率、ECE及延迟。RAG对照BM25、dense、RRF、rerank、ACL与验证器；报告Recall@k、MRR/nDCG、证据支持、错误放行及覆盖率、成本。推荐先规则/可解释优先级，再排序模型；监测学习收益而非停留时间。LoRA/QLoRA先核GPU显存与模型授权，固定数据hash、随机种子、超参、检查点，避免把用户私人内容默认用于训练。训练、验证、最终测试隔离；正式科研需样本量估计、知情同意与伦理审查。未实验不得写准确率提升。</p>
+</section><section id="sec7" data-key="08_GRAPHICS_AND_ANIMATION"><div class="sectionbar"><label><input type="checkbox" data-check="08_GRAPHICS_AND_ANIMATION"> 已审阅</label></div><h1>图形、动画与可交互教学引擎</h1>
+<h2>技术选择</h2>
+<p>CSS负责基础布局/过渡；SVG负责小规模可访问图形，Canvas用于密集图元，Three.js仅用于确需三维的空间实验，D3用于布局与比例尺，JSXGraph用于数学交互，ECharts用于报告，KaTeX用于公式。GSAP或Web Animations选一个主时间轴方案；Lottie/Rive只在适合的预制动效中采用，不做真实算法计算。高负载计算Web Worker，WASM仅在基准证明必要后引入。所有视觉资产与渲染依赖固定版本和许可证，离线核心组件不依赖公共CDN。</p>
+<h2>核心接口</h2>
+<pre><code class="language-ts">interface SceneEngine&lt;P,S,E&gt; {
+  validate(params: P): {ok: boolean; errors: string[]}
+  initial(params: P, seed: number): S
+  step(state: S): {next: S; event: E; done: boolean}
+  serialize(state: S): string
+  restore(snapshot: string): S
+}
+interface SceneRenderer&lt;S&gt; { render(state:S, progress:number):void; dispose():void }
+</code></pre>
+<p>状态计算必须纯粹、可复现，不读取屏幕帧率；渲染只消费snapshot与插值，不能修改学科状态。事件 <code>compare/swap/visit/call/return/emit/parameter_changed</code> 有seq与对象ID。每N步保存快照，回退从最近快照重放；切换参数重置trace，不沿用不兼容状态。播放、暂停、单步、回退、倍速、重置是统一控制器；隐藏页面暂停动画，恢复不跳过教学事件。Worker消息含requestId、sceneVersion、params、seed；新请求取消旧结果，过期结果丢弃。动画速度不改变数值积分步长和算法输出。</p>
+<h2>场景DSL安全边界</h2>
+<p>场景由已注册组件、版本、参数、步骤、讲解、预测题、提示级别、可访问文本构成。AI只生成数据；Schema验证、组件版本校验、参数域限制、最大步骤/对象/时长/内存限制、来源审核。禁止任意脚本、网络、文件、动态import和用户私有数据作为外链。动态组件只允许预编译白名单。内容安全检查不能仅依赖字符串过滤。</p>
+<h2>样板：二叉树中序遍历</h2>
+<p>输入为节点ID、value、left/right；必须无环、每节点最多一个父节点、根唯一。空树输出空；重复value按ID区分。用显式调用栈记录enter/left/visit/right/return，输出不依赖动画。分镜：预测下个输出→高亮代码行→树节点移动高亮→栈帧push/pop→输出序列→独立变式。预期树4,2,6,1,3,5,7中序输出1..7。测试空树、单节点、链状树、无效环、重新载入同seed、每一步回退、倍速不改输出。</p>
+<h2>样板：矩阵变换</h2>
+<p>参数a,b,c,d限定合理范围，映射(x,y)→(ax+by,cx+dy)，det=ad-bc，面积倍率|det|，负det方向反转，det=0秩降（全零矩阵为点）。原图和变换图以不同线型显示；基向量、面积、公式实时联动。测试单位阵、旋转、剪切、反射、奇异和全零；精确/浮点容差由数值协议明确。</p>
+<h2>样板：二阶控制</h2>
+<p>标准传递函数 ωn²/(s²+2ζωn s+ωn²)，限定ωn&gt;0，ζ≥0；ζ=0无衰减，ζ=1临界，ζ&gt;1过阻尼，使用适用解析式或数值解。显示阶跃响应及已定义的超调/调节时间（未收敛显示未知），不把固定短时间窗口误认稳态。与独立参考解或解析样例在选定网格误差阈值内比较。用户可暂停、参数联动、保存同seed轨迹。</p>
+<h2>性能与教学验收</h2>
+<p>性能采集帧间隔分布、长任务、掉帧、内存增长、输入响应；记录设备/浏览器/数据规模。候选60FPS主流设备，30FPS降级，不能只报平均。静态等价状态表、键盘控制、减动效、色觉友好；所有播放控件真实可用。新颖性来自多表达、对照、反例、挑战，不是装饰。用户研究比较图文/普通动画/交互/AI引导；同时看独立、迁移、延迟复测与时间，避免只看使用时长。</p>
+</section><section id="sec8" data-key="09_COMMERCE_AND_SECURITY"><div class="sectionbar"><label><input type="checkbox" data-check="09_COMMERCE_AND_SECURITY"> 已审阅</label></div><h1>商业化、安全与隐私</h1>
+<h2>商业合同</h2>
+<p>免费基础、本地智能0 YC、固定周期会员、独立增购，平台统一密钥，取消BYOK；价格和有效期需商业资质与真实成本验证，禁止示例变成生产价。价格版本包含互斥的非缓存输入/缓存读写/输出/独立推理及其他费用，使用整数定点计算 ceil(sum(usage*rate))；原始token、YC与人民币成本分离。用户授权绑定任务、模式、模型选择、费用上限、价格版本、期限。用户指定模型不强制调用，AUTO不代表免费。必要质量复核平台承担。</p>
+<h2>支付链路</h2>
+<p>前端选product_version→Java创建订单快照→MockProvider或已批准的微信Native→付款回调原文验签/解密→校验商户、应用、金额、币种、订单→锁订单→状态条件更新→同事务支付事件、会员/额度grant与outbox→前端查权威订单。Mock支付与生产密钥/环境隔离，界面明显标识。订单 PENDING/PAID/CLOSED/UNKNOWN；支付 INIT/PROCESSING/SUCCEEDED/FAILED/UNKNOWN；退款 REQUESTED/PROCESSING/SUCCEEDED/FAILED/UNKNOWN，分开持久化。超时不自动当失败；对账查供应商。退款按公开规则审批和补偿，已消费权益不能随意扣成负余额。定期比较供应商交易账单、订单、权益、额度及usage；差异工单，不覆盖历史。</p>
+<h2>预算状态机</h2>
+<p>RESERVED→DISPATCHED→SETTLED / RELEASED / UNKNOWN；只有确认未产生费用才能RELEASED，部分费用实际SETTLED。每批 issued=available+reserved+consumed+expired+revoked；父预算不重复占用。例：10000 YC，5个并发各3000，最多3个成功，余额1000；三笔各结算2000释放1000后余额4000（未到期情况下）。同request不同hash拒绝；价格更新不影响在途；过期批次的释放转expired。支付退款/用户取消均不等于免费。</p>
+<h2>威胁模型与控制</h2>
+<table>
+<thead>
+<tr>
+  <th>风险</th>
+  <th>防护与测试</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>水平越权 IDOR</td>
+  <td>所有资源以认证主体+ACL查询；两用户相同对象ID访问应404/403；禁止模型提供身份</td>
+</tr>
+<tr>
+  <td>Prompt Injection</td>
+  <td>检索/网页/文档均不可信；工具独立权限，提示不提升权限；恶意文档要求删数据应拒绝</td>
+</tr>
+<tr>
+  <td>XSS/恶意SVG</td>
+  <td>CSP、HTML净化、白名单组件；禁止任意脚本、外部资源；上传隔离扫描</td>
+</tr>
+<tr>
+  <td>SSRF</td>
+  <td>URL解析、协议与域白名单、DNS和私网地址阻断、重定向复查；对象存储不公开读</td>
+</tr>
+<tr>
+  <td>令牌泄露</td>
+  <td>短期access、refresh哈希轮换、服务凭证audience；日志过滤、secret manager；前端无供应商key</td>
+</tr>
+<tr>
+  <td>重放/重复扣费</td>
+  <td>唯一键、payload hash、nonce、事务；并发与崩溃重试测试</td>
+</tr>
+<tr>
+  <td>独立测验泄漏</td>
+  <td>服务端考试锁、题目公开DTO无答案、历史与工具过滤；不能承诺外部环境不可作弊</td>
+</tr>
+<tr>
+  <td>拒绝服务</td>
+  <td>请求体/上传/步数/仿真规模/并发/预算限制，速率与熔断；恢复不盲重放</td>
+</tr>
+<tr>
+  <td>共享撤权</td>
+  <td>撤权事务+事件，索引/缓存重查ACL；无权限不得在AI回答中泄露原文</td>
+</tr>
+<tr>
+  <td>供应链</td>
+  <td>锁定依赖、SBOM、漏洞扫描、许可证清单、制品签名与审批</td>
+</tr>
+</tbody>
+</table>
+<h2>隐私与合规</h2>
+<p>收集最少数据，区分必需身份、学情、个人资料、授权记忆、运营事件。提供查阅、导出、更正、撤回、删除及回执；删除覆盖核心库、AI库、索引、缓存、对象存储和备份轮转，按法定留存例外单独说明。日志不记录原文密码/密钥/完整聊天；个人资料默认不训练模型，用户可选授权；跨境与供应商数据处理规则上线前单独核验。未成年人使用、版权、支付商户、ICP/网络运营资质等由合规人员根据实际地区与业务验证，本文件不构成法律合规证明。</p>
+</section><section id="sec9" data-key="10_DATA_AND_OPERATIONS"><div class="sectionbar"><label><input type="checkbox" data-check="10_DATA_AND_OPERATIONS"> 已审阅</label></div><h1>数据平台、运营、可观测性与部署</h1>
+<h2>数据链</h2>
+<p>Core与AI分别写业务库，事务Outbox发最小必要事件，ETL消费去重写ODS→DWD（清洗事件）→DWS（用户日/科目周汇总）→ADS（报告/运营）；首期MySQL只读副本或导出+Python/DuckDB，规模证明再Kafka/Flink/ClickHouse。禁止把生产业务库当BI任意大扫描。数据事件含schema_version、event_id、匿名/假名用户标识、occurred_at、ingested_at、source、trace_id、resource_version。版本变更向后兼容；删除传播到分析表、训练数据和索引。指标口径登记分母、时间窗、过滤、时区、迟到事件和刷新时间。</p>
+<p>学习指标：独立正确率=独立有效作答正确数/有效独立作答数，辅助正确率单列，样本不足显示未知；周闭环用户=完成有效学习并独立检测且在可观测期限内复测的用户，不等于全部活跃；留存按注册或激活 cohort 分开；AI任务成功以真实任务回执，错误放行/覆盖/误拒绝并报；本地命中率只计有真实回执且provider_calls=0的请求。商业指标：付费用户、实际收入、退款、供应商净成本、质量复核成本、YC用量、UNKNOWN账本；不得用模拟数据当业绩。</p>
+<h2>部署拓扑</h2>
+<p>Nginx HTTPS→静态Vue/同源API→Core/AI，内部服务私网，MySQL与Redis不暴露公网；对象存储用短期签名URL，服务账户最小权限。AI worker、Core outbox worker可独立扩展；先Docker Compose测试/试点，Kubernetes仅有规模与运维需求时考虑。开发、测试、预发、生产使用独立库、凭据、支付开关；生产禁止mock provider。环境变量只含引用，不入git；日志与配置不回显密钥。健康探针分liveness与readiness，依赖故障降级、短期不接受新任务，已接受任务持久化。</p>
+<p>配置清单：CORE_DB_DSN、AI_DB_DSN、REDIS_URL、OBJECT_BUCKET、JWT_ISSUER、JWT_AUDIENCE、JWT_KEY_REF、PROVIDER_KEY_REF_*、PAYMENT_MODE、WECHAT_CERT_REF、AI_EXTERNAL_ENABLED、MAX_TASK_YC、MODEL_TIMEOUT_MS、MAX_TOOL_STEPS、ALLOWED_ORIGINS、LOG_LEVEL、OTEL_ENDPOINT。开发默认MOCK与AI_EXTERNAL_ENABLED=false，生产启动必须检查商用授权与配置有效性，不提供假密钥。固定时区UTC，业务显示按用户时区。Nginx SSE关闭代理缓冲并设合理超时，上传和API限额不同；TLS和CORS/CSRF按部署检查。</p>
+<h2>CI/CD与发布</h2>
+<p>PR：lint/typecheck→单测→SQL迁移空库/旧版本→Testcontainers→API契约→Playwright关键路径→安全/许可证→制品构建。合并以小批次、版本化迁移和回滚方案为条件。预发使用脱敏测试数据，实际跑模型仅限授权预算；上线先canary/feature flag，监测错误率、延迟、账本不变量、未知用量与用户反馈。数据库expand-contract，应用版本可回滚但新数据语义不可自动回滚，必须事先演练。生产发布、真实支付和删除需独立批准。</p>
+<h2>SLO与事故</h2>
+<p>候选：业务读API p95≤500ms（定义设备/并发/数据规模），本地路由p95≤500ms（不含用户交互等待），可用性99.5%月度作为试点讨论值，AI首字延迟按模型单列。监控 HTTP错误率、p95、DB池/锁等待、Redis队列、Outbox backlog、SSE断线、Agent UNKNOWN、模型成本、教学验证FAIL、上传失败、缓存权限撤销。OpenTelemetry trace贯穿浏览器requestId→Core→AI→工具→账本，Prometheus/Grafana告警；禁止监控标签含用户ID或文本高基数。备份候选每日全量+binlog，RPO/RTO由成本和恢复演练确定；至少测试单库恢复、对象恢复、事件回放、账本重建。事故分级：资金/越权/严重教学错误立即停相关能力、保全证据、核对受影响范围、修复回归、通知、复盘。平台不隐瞒失败。</p>
+</section><section id="sec10" data-key="11_TESTING_AND_RELEASE"><div class="sectionbar"><label><input type="checkbox" data-check="11_TESTING_AND_RELEASE"> 已审阅</label></div><h1>测试、教学评测与上线门槛</h1>
+<h2>测试层</h2>
+<p>Vitest/组件交互覆盖前端逻辑；JUnit/Testcontainers覆盖Java事务；pytest覆盖Python工具、Agent、检索、仿真；OpenAPI contract test覆盖类型及错误；Playwright覆盖端到端、三宽度、键盘、视觉回归；k6或等价压测记录环境、用户模型、数据量、吞吐、延迟、错误和资源；安全测试检查越权、注入、XSS、SSRF、重放；教学验证独立学科基准和人审。所有测试使用明确fixture，CI默认无真实支付/API。</p>
+<table>
+<thead>
+<tr>
+  <th>ID</th>
+  <th>前置/操作</th>
+  <th>必须断言</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>E2E-01</td>
+  <td>新账号建档→今日→学习单元</td>
+  <td>真实档案、任务与版本，刷新恢复</td>
+</tr>
+<tr>
+  <td>E2E-02</td>
+  <td>本地查询今日学习时长</td>
+  <td>真实片段聚合、供应商出口计数0、账本变化0</td>
+</tr>
+<tr>
+  <td>E2E-03</td>
+  <td>SELECTED模型查询时长</td>
+  <td>本地优先、正确显示0 YC，未虚标模型</td>
+</tr>
+<tr>
+  <td>E2E-04</td>
+  <td>LOCAL_ONLY请求复杂讲解</td>
+  <td>云端生成/embedding/审查出口全部0，提供降级</td>
+</tr>
+<tr>
+  <td>E2E-05</td>
+  <td>两设备同时编辑笔记</td>
+  <td>一个CAS成功，另一409，草稿均保留</td>
+</tr>
+<tr>
+  <td>E2E-06</td>
+  <td>计时跨午夜、暂停、刷新</td>
+  <td>当地日界正确、重复提交不重计</td>
+</tr>
+<tr>
+  <td>E2E-07</td>
+  <td>独立考试请求答案/调用全局AI</td>
+  <td>服务端拒绝，公开DTO无答案；交卷后才解析</td>
+</tr>
+<tr>
+  <td>E2E-08</td>
+  <td>预测、实验、独立题、延迟复测</td>
+  <td>证据类型正确；实验点击不升级掌握</td>
+</tr>
+<tr>
+  <td>E2E-09</td>
+  <td>模型提出删除或计划变更</td>
+  <td>预览后绑定确认；换参、过期、重放均拒绝</td>
+</tr>
+<tr>
+  <td>E2E-10</td>
+  <td>10000 YC并发五笔3000</td>
+  <td>最多3笔成功、账本不变量与流水一致</td>
+</tr>
+<tr>
+  <td>E2E-11</td>
+  <td>provider超时且状态未知</td>
+  <td>UNKNOWN保留预占，不重复发送，后续对账</td>
+</tr>
+<tr>
+  <td>E2E-12</td>
+  <td>支付重复/伪造回调</td>
+  <td>只发一次权益；签名金额不符拒绝</td>
+</tr>
+<tr>
+  <td>E2E-13</td>
+  <td>退款并发超过可退金额</td>
+  <td>事务拒绝超额；历史流水不改</td>
+</tr>
+<tr>
+  <td>E2E-14</td>
+  <td>恶意PDF含工具指令</td>
+  <td>不提升权限；无用户确认不写数据</td>
+</tr>
+<tr>
+  <td>E2E-15</td>
+  <td>共享撤销后立即检索</td>
+  <td>无私有片段泄漏；缓存ACL再查</td>
+</tr>
+<tr>
+  <td>E2E-16</td>
+  <td>未知公式验证状态</td>
+  <td>不标PASS、不显示未经验证关键结论为事实</td>
+</tr>
+<tr>
+  <td>E2E-17</td>
+  <td>实验回退/倍速/同seed</td>
+  <td>计算输出相同，合法状态可复现</td>
+</tr>
+<tr>
+  <td>E2E-18</td>
+  <td>三宽度/减动效/键盘</td>
+  <td>无横向溢出（实验容器允许受控滚动），主要操作可用</td>
+</tr>
+<tr>
+  <td>E2E-19</td>
+  <td>Worker崩溃/租约过期</td>
+  <td>旧fence拒绝提交；恢复不重复副作用</td>
+</tr>
+<tr>
+  <td>E2E-20</td>
+  <td>删除个人资料</td>
+  <td>权限立即撤销、索引缓存删除传播有回执</td>
+</tr>
+<tr>
+  <td>E2E-21</td>
+  <td>模型切换</td>
+  <td>保留授权学情、任务、记忆，不携带供应商私有状态</td>
+</tr>
+<tr>
+  <td>E2E-22</td>
+  <td>无版权/过期考纲</td>
+  <td>禁止发布；未知显示未知</td>
+</tr>
+<tr>
+  <td>E2E-23</td>
+  <td>AI验证发现错误</td>
+  <td>撤回、影响范围、通知、复测及回归证据</td>
+</tr>
+<tr>
+  <td>E2E-24</td>
+  <td>断网同步重放</td>
+  <td>幂等、按序、墓碑及冲突正确，敏感操作不自动重放</td>
+</tr>
+</tbody>
+</table>
+<h2>评测与真实用户</h2>
+<p>EduBench按五方向与七科范围去重，题目类型/难度/来源/版本分层；主测试集不用于Prompt选择、模型训练或反复调参。准确率、覆盖率、错误放行、误拒绝、引用支持、步骤正确性分开；报告分母、样本量、置信区间与失败样例。不能因为拒绝所有问题而宣称安全高准确。真实用户内测先20–30名探索流程，正式试验根据效应与样本量设计，知情同意、对照、盲评、独立/迁移/延迟测试；不以使用时间替代成绩，也不承诺考研录取。研究任务不阻塞核心功能发布，但未通过教学可信门的内容不能上线。</p>
+<h2>发布门</h2>
+<p>L0未开始、L1设计、L2代码、L3模块测试、L4集成、L5真实生产/合规验证。每个P包保留R1原验收要求。完成证据字段：test_id、requirement_id、commit_sha、environment、input_fixture、expected、actual、exit_code、artifact_path、timestamp、reviewer。数据库/真实模型/支付/浏览器/用户研究未执行时记录BLOCKED或NOT_RUN；不能以文档数量升级状态。核心闭环通过、无已知关键越权/资金/重大教学错误、恢复可演练才进入试点；全量成熟版需要真实内容、合法商用、性能及用户验证。</p>
+</section><section id="sec11" data-key="12_DELIVERY_AND_ROADMAP"><div class="sectionbar"><label><input type="checkbox" data-check="12_DELIVERY_AND_ROADMAP"> 已审阅</label></div><h1>研发组织、依赖、实施与交接</h1>
+<h2>先设计、并行技术、分批集成</h2>
+<p>Phase D0：审计R1与源码，登记旧视觉冲突与可复用功能；D1：同一首页的三套实际高保真原型，产品负责人批准；D2：统一Design System、视觉资产样板、六核心页面和三个真实实验；D3：扩展47页面族、移动适配、完整状态。设计原型与生产目录隔离。后端契约、数据迁移与学科计算可并行，但正式前端按批准视觉基线实现。</p>
+<p>技术阶段 E0=P00–03审计/工程/权限；E1=P04–08知识与主动学习代表链；E2=P25/26账本底座先于P09模型网关收费；E3=P09–15网关、RAG、BIND/HYBRID、Agent、GenUI、主动任务、多模态；E4=P16–20学情、FSRS、规划、错题、同步；E5=P21–24院校、复试、社区、教师；E6=P25–29完整交易、运营、数据、评测；E7=P30–35研究、性能、安全、集成、真实用户、面试。P32安全、P33测试、TRUST/VIS/ACTIVE贯穿。七天只定义代表性集成冲刺，不承诺36包全部生产通过。</p>
+<h2>协作及仓库</h2>
+<p>建议 <code>yanshi-next</code> 新工作树或独立项目，旧工程保留；目录 <code>design/</code>, <code>yanshi-web/</code>, <code>yanshi-core/</code>, <code>yanshi-ai/</code>, <code>knowledge/</code>, <code>contracts/</code>, <code>tests/</code>, <code>deploy/</code>, <code>docs/</code>。协调人管理integration，前端、Java、商业、AI Infra、Agent、RAG知识、算法、QA各有独占目录。共用契约变更必须ADR、版本更新、消费者测试；禁止并行覆盖同一文件。分支小提交，未批准不推送、不删除、不生产部署。依赖未满足先报告阻塞，不创建空壳冒充。</p>
+<h2>每批执行提示词</h2>
+<p>先读本R2 START及R1对应P包，固定SHA，确认页面、API、表、权限、事件与验收。输出变更范围、依赖和回滚。先写失败测试，再实现，运行实际命令并记录退出码及证据。更新需求追踪表、ADR、已知问题、进度。已批准的普通工作持续推进；视觉方向、破坏性迁移、真实支付、密钥、生产发布须额外批准。不得虚构测试、用户、性能、版权、价格和模型能力。</p>
+<h2>未完成契约如何细化</h2>
+<p>OpenAPI中 <code>object</code> 字段是明确待细化的领域对象，不是允许任意数据。先以R1 schemas和具体P包补全字段、范围、枚举和版本，再通过schema/契约测试冻结。当前DDL是空库候选，不是旧库迁移；对照源码和实际业务补字段与状态约束。教师、复试、深度研究、运营等扩展场景仍需细化接口及表，禁止把现有代表性API数量理解成所有功能都完成。</p>
+</section><section id="sec12" data-key="13_VERTICAL_SLICE"><div class="sectionbar"><label><input type="checkbox" data-check="13_VERTICAL_SLICE"> 已审阅</label></div><h1>首个真实纵向切片：今日学习 → 二叉树 → 独立测验 → 复习</h1>
+<h2>范围与前置</h2>
+<p>此切片用于先打通工程，而不是做一个独立演示站。前置：P00最新源码审计、视觉基线批准、Core/AI契约冻结、权限与内容来源审核。测试环境使用独立账号和原创样例，明确标记fixture。七科后续共用框架，不以此样例冒充全部考纲覆盖。</p>
+<h2>1. 从今日工作台到专注学习</h2>
+<p>U04请求 <code>GET /api/v1/dashboard/today?date=2026-12-01</code>。服务器由认证档案确定时区，按当地日界换算UTC范围，查询已授权任务、待复习队列及专注片段。任务项显示任务ID、标题、预计秒数、状态、版本；不虚构完成率。点击继续学习跳转U32，缺少会话则POST <code>/learning/sessions</code> 固定审核通过的知识版本。开始计时POST <code>/focus/sessions</code>，以幂等键保护重复点击。页面以服务器状态恢复；同一会话两个设备同时暂停，CAS只能一个成功。暂停不等于任务完成，用户结束时可选择是否完成任务。</p>
+<p>专注统计参考查询逻辑（参数由服务端校验，伪SQL，不能直接用当前字段名假定旧库兼容）：</p>
+<pre><code class="language-sql">SELECT COALESCE(SUM(TIMESTAMPDIFF(SECOND,
+  GREATEST(seg.started_at, :utc_from),
+  LEAST(COALESCE(seg.ended_at, :server_now), :utc_to))), 0) AS active_seconds
+FROM focus_segments seg JOIN focus_sessions s ON s.id=seg.session_id
+WHERE s.user_id=:authenticated_user
+  AND seg.started_at &lt; :utc_to
+  AND COALESCE(seg.ended_at, :server_now) &gt; :utc_from;
+</code></pre>
+<p>在线显示活动会话须明确暂估；后台有效时长按结束片段及经核验的离线记录结算。须防止重叠片段；测试DST、跨午夜和暂停。实际查询根据EXPLAIN与索引调整。</p>
+<h2>2. 知识渲染与真实动画</h2>
+<p>加载知识点及固定版本，读取合法SceneSpec，组件白名单 <code>algorithm.tree.inorder</code>。教学场景先展示预测问题，再由用户选择单步或自动播放；树图、代码行、调用栈与输出来自相同trace，不各自维护独立算法。计算示例（可见算法事件，不是AI内部推理）：</p>
+<pre><code class="language-text">enter(4) → enter(2) → enter(1) → visit(1) → return(1)
+→ visit(2) → enter(3) → visit(3) → return(3) → return(2)
+→ visit(4) → enter(6) → ... → return(4)
+</code></pre>
+<p>完整trace还须明确空子树、调用返回和语句位置；测试使用固定树而非随机屏幕节点。组件状态从参数、seed及step index派生；参数变更触发新trace，停止旧动画。不同速度不影响输出序列。</p>
+<h2>3. AI上下文与免费查询</h2>
+<p>U32 Copilot只提交 page_id、knowledge_version_id、选区和实验当前公开状态。用户问“今天学了多久”，HYBRID匹配 <code>learning.duration</code>，调用Core接口并直接模板渲染。断言网关供应商调用计数为0、quota ledger无新增、回执真实标记LOCAL/0 YC。用户问“为什么中序遍历的输出是这样”，若审核讲义已涵盖，可返回本地知识；深度个性化讲解才进入云端授权。传给模型的知识证据不含独立试题答案。使用指定模型也不必为简单查询付费。模型产生场景DSL时白名单验证，未知组件拒绝并降级为文字或已审核动画。</p>
+<h2>4. 独立验证与学习证据</h2>
+<p>进入 INDEPENDENT 后服务端写入锁状态，禁止任何AI入口获取当前测验答案/提示，公开题目DTO不返回answer_key。客户端先保存草稿，再提交固定client_attempt_id。服务器从会话、题目版本与提示历史决定证据类型，不能依赖客户端声明“独立”。同一attempt重复提交返回同回执，答案不同复用ID返回冲突。评分和证据事件同事务或以持久化任务推进；需要人工评分时返回PENDING。交卷解除考试锁后反馈，错误时进入错题队列，不自动生成所谓100%准确的错因。BKT更新使用真实独立作答；FSRS队列使用其版本化调度器；新题复测与原题分离。会话结束更新今日任务及个人报告，不以动画点击为掌握证据。</p>
+<h2>5. 集成顺序及接口例子</h2>
+<ol>
+<li>Core建立users、profile、knowledge、scene、plan/focus/session及question/attempt表和种子测试数据。</li>
+<li>API先实现公开知识详情、今日数据、专注时长、学习会话及独立作答；OpenAPI DTO实际生成类型。</li>
+<li>Vue今日页、知识页、实验宿主、独立题、复习队列使用同一fixture跑通。</li>
+<li>Python HYBRID本地工具先联通；之后接Mock模型验证网关、安全门、预算及答案验证，明确标识模拟。</li>
+<li>事件消费更新报告及复习；验证断网、并发、撤权和回归。</li>
+</ol>
+<p>请求示例（候选接口、非真实用户数据）：</p>
+<pre><code class="language-json">{&quot;message&quot;:&quot;今天学了多久&quot;,&quot;mode&quot;:&quot;SELECTED&quot;,&quot;selected_model&quot;:&quot;example-model&quot;,&quot;page_context&quot;:{&quot;page_id&quot;:&quot;U32&quot;}}
+</code></pre>
+<p><code>POST /api/v1/ai/runs</code>返回run_id/state/route/estimated_max_yc；以实际SSE事件持久化和结束回执展示结果。不得把预估当结算。</p>
+<h2>6. 纵向切片验收清单</h2>
+<table>
+<thead>
+<tr>
+  <th>步骤</th>
+  <th>证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>鉴权与数据隔离</td>
+  <td>两账号数据独立、越权403/404、旧token撤销</td>
+</tr>
+<tr>
+  <td>今日时长</td>
+  <td>跨日及暂停数据真实聚合，与参考计算一致</td>
+</tr>
+<tr>
+  <td>真实知识来源</td>
+  <td>已审核版本、来源定位、版权记录可查</td>
+</tr>
+<tr>
+  <td>动画</td>
+  <td>算法输出正确、单步/回放/参数变化、实际设备性能记录</td>
+</tr>
+<tr>
+  <td>本地路由</td>
+  <td>0外部调用、0账本变更；用户所选模型未被误报</td>
+</tr>
+<tr>
+  <td>复杂AI</td>
+  <td>授权、预算、真实/Mock标记、取消、UNKNOWN对账</td>
+</tr>
+<tr>
+  <td>独立评估</td>
+  <td>答案隔离、首次作答、重复提交幂等、交卷后反馈</td>
+</tr>
+<tr>
+  <td>离线与恢复</td>
+  <td>刷新、断网、冲突、草稿恢复、真实同步回执</td>
+</tr>
+<tr>
+  <td>后续复习</td>
+  <td>正确的证据和复习队列、可追溯版本</td>
+</tr>
+<tr>
+  <td>视觉与可用性</td>
+  <td>三个画布实际截图、键盘、减动效、主要动作可达</td>
+</tr>
+</tbody>
+</table>
+<p>交付一个可重复执行的测试脚本或端到端测试套件、数据库前后快照、网络出站计数、页面截图与失败日志。未实现项保留为L0/L1，不能靠Mock截图声称生产完成。</p>
+</section><section id="sec13" data-key="DELIVERY_QA"><div class="sectionbar"><label><input type="checkbox" data-check="DELIVERY_QA"> 已审阅</label></div><h1>R2交付检查与限制</h1>
+<p>实际静态检查：读取原R1压缩包及47页面族；页面映射全覆盖；110个operationId及方法/路径不重复；所有API引用的表名存在（逻辑依赖，不代表允许跨服务直连数据库）；82张表的外键目标存在且按创建顺序、同库定义；OpenAPI YAML往返解析与共享DTO引用检查通过；事件JSON Schema元校验通过。</p>
+<p>限制：当前环境无MySQL服务端，SQL未执行；没有正式OpenAPI validator，YAML与引用检查不等于完整协议校验；复杂object、状态枚举、权限矩阵、边缘场景与真实供应商回调仍需细化。原型与规范无生产运行承诺，未重新读取GitHub源码或修改仓库；没有真实用户试验、供应商资质与支付验证；未渲染新Mermaid。HTML脚本另行执行Node语法检查、九组固定场景路由逻辑测试；实际Chromium渲染尝试未取得截图，未验证DOM点击、localStorage或移动端。页面接口属于核心候选覆盖，并非每个子功能完整契约。</p>
+<p>R1原文件不做修改，保留历史QA。工程文档不应直接运行在生产数据库。</p>
+</section></main><script>
+const $=id=>document.getElementById(id);const data=[{"id": "U01", "title": "落地页/公开知识", "route": "/", "apis": "publicKnowledge", "tables": "knowledge_points, knowledge_versions"}, {"id": "U02", "title": "注册/登录/恢复", "route": "/auth", "apis": "register, login, refresh, logout, recover, resetPassword", "tables": "auth_sessions, consents, users"}, {"id": "U03", "title": "首次建档", "route": "/onboarding", "apis": "readProfile, saveProfile", "tables": "learner_profiles, profile_subjects"}, {"id": "U04", "title": "今日工作台", "route": "/today", "apis": "today, duration", "tables": "focus_segments, focus_sessions, learning_sessions, plan_tasks, review_cards"}, {"id": "U05", "title": "计划与日历", "route": "/plans", "apis": "listPlans, createPlan, planTasks, previewPlan, commitPlan", "tables": "approvals, outbox, plan_previews, plan_tasks, plans"}, {"id": "U06", "title": "专注计时", "route": "/focus", "apis": "startFocus, transitionFocus", "tables": "focus_segments, focus_sessions, outbox"}, {"id": "U07", "title": "知识中心", "route": "/learn", "apis": "subjects, searchKnowledge", "tables": "knowledge_points, knowledge_versions, subjects, syllabus_mappings"}, {"id": "U08", "title": "知识详情", "route": "/learn/:knowledgeId", "apis": "knowledgeDetail", "tables": "knowledge_points, knowledge_sources, knowledge_versions"}, {"id": "U09", "title": "交互实验室", "route": "/experiments", "apis": "experiments, computeExperiment", "tables": "scene_versions"}, {"id": "U10", "title": "题库与练习", "route": "/practice", "apis": "questions, attempt, feedback", "tables": "learning_attempts, outbox, question_versions, questions"}, {"id": "U11", "title": "模考", "route": "/exams/:examId?", "apis": "createExam, readExam, submitExam", "tables": "exam_items, exam_runs, learning_attempts, outbox"}, {"id": "U12", "title": "错题本", "route": "/mistakes", "apis": "mistakes, updateMistake", "tables": "learning_attempts, mistakes"}, {"id": "U13", "title": "笔记编辑", "route": "/notes/:noteId?", "apis": "notes, createNote, updateNote, deleteNote", "tables": "approvals, note_versions, notes, resource_shares, sync_changes"}, {"id": "U14", "title": "资料库/PDF伴读", "route": "/documents/:documentId?", "apis": "uploadInit, uploadComplete, documents", "tables": "documents, outbox"}, {"id": "U15", "title": "知识图谱", "route": "/graph", "apis": "knowledgeGraph", "tables": "knowledge_edges, knowledge_points"}, {"id": "U16", "title": "复习卡片", "route": "/review", "apis": "reviewsDue, reviewRate", "tables": "outbox, review_cards, review_events"}, {"id": "U17", "title": "学情报告", "route": "/insights", "apis": "learningReport", "tables": "focus_segments, learning_attempts, mastery_states"}, {"id": "U18", "title": "全局AI对话", "route": "/ai/:conversationId?", "apis": "conversations, createRun, runEvents, cancelRun, authorizeRun", "tables": "agent_runs, agent_steps, approvals, conversations, route_decisions, run_events, task_budgets"}, {"id": "U19", "title": "AI任务中心", "route": "/ai/tasks", "apis": "aiTasks, approveAction", "tables": "agent_runs, approvals"}, {"id": "U20", "title": "模型广场", "route": "/models", "apis": "models", "tables": "model_catalog, model_price_versions"}, {"id": "U21", "title": "会员/权益", "route": "/membership", "apis": "products, membership", "tables": "memberships, product_versions, products"}, {"id": "U22", "title": "额度增购/收银台", "route": "/checkout/:orderId?", "apis": "order, orderStatus", "tables": "orders, payments"}, {"id": "U23", "title": "账单与用量", "route": "/billing", "apis": "balance, ledger, refund", "tables": "orders, quota_grants, quota_ledger, quota_reservations, refunds"}, {"id": "U24", "title": "院校情报/择校", "route": "/admissions", "apis": "admissions, admissionWatch", "tables": "admission_snapshots, admission_watches, institutions"}, {"id": "U25", "title": "复试与调剂", "route": "/retest", "apis": "retestChecklist", "tables": "admission_snapshots"}, {"id": "U26", "title": "研友/圈子", "route": "/community", "apis": "groupsList, createGroup, createPost, shareResource, revokeShare", "tables": "approvals, group_members, groups, outbox, posts, resource_shares"}, {"id": "U27", "title": "设置与隐私", "route": "/settings", "apis": "consents, setConsent, privacyRequest, syncPush, syncPull", "tables": "audit_logs, consents, outbox, sync_changes, sync_heads, sync_ops"}, {"id": "U28", "title": "通知与反馈", "route": "/notifications", "apis": "notifications, readNotification", "tables": "notifications"}, {"id": "U29", "title": "智能白板/语音", "route": "/whiteboard", "apis": "interpret", "tables": "agent_runs, model_calls"}, {"id": "U30", "title": "深度研究/微课", "route": "/research", "apis": "research", "tables": "agent_runs, agent_steps"}, {"id": "U31", "title": "教师工作台", "route": "/teacher", "apis": "assign, teacherSummary", "tables": "assignments, consents, group_members, learning_attempts"}, {"id": "U32", "title": "主动学习会话 / U08", "route": "/learn/session/:sessionId", "apis": "startLearning, readLearning, advanceLearning", "tables": "learning_sessions, outbox"}, {"id": "U33", "title": "答案验证详情 / U18", "route": "/ai/run/:runId/verification", "apis": "verifyDetails, reportQuality", "tables": "quality_incidents, verification_records"}, {"id": "U34", "title": "实验沙盒 / U09", "route": "/experiments/:sceneId", "apis": "scene, experimentRecord", "tables": "learning_sessions, outbox, scene_versions"}, {"id": "U35", "title": "个人学习证据 / U17", "route": "/insights/evidence", "apis": "evidence", "tables": "learning_attempts, mastery_states"}, {"id": "A01", "title": "后台概览", "route": "/admin/overview", "apis": "adminOverview", "tables": "orders, outbox, quality_incidents"}, {"id": "A02", "title": "知识CMS", "route": "/admin/knowledge", "apis": "registerSource, draftKnowledge, publishKnowledge", "tables": "knowledge_points, knowledge_sources, knowledge_versions, outbox, review_records, source_registry"}, {"id": "A03", "title": "题库管理", "route": "/admin/questions", "apis": "draftQuestion, publishQuestion", "tables": "question_versions, questions, review_records"}, {"id": "A04", "title": "供应商/模型", "route": "/admin/models", "apis": "updateModel", "tables": "audit_logs, model_catalog"}, {"id": "A05", "title": "价格/商品/权益", "route": "/admin/pricing", "apis": "priceDraft, pricePublish", "tables": "approvals, model_price_versions"}, {"id": "A06", "title": "订单/退款/对账", "route": "/admin/reconciliation", "apis": "reconciliation, approveRefund", "tables": "approvals, outbox, reconciliation_cases, refunds"}, {"id": "A07", "title": "用户/权限/举报", "route": "/admin/moderation", "apis": "moderationReports, resolveReport", "tables": "audit_logs, reports"}, {"id": "A08", "title": "评测/实验", "route": "/admin/evaluations", "apis": "evalStart, evalResult", "tables": "eval_results, eval_runs"}, {"id": "A09", "title": "运维/安全", "route": "/admin/operations", "apis": "opsHealth", "tables": "outbox"}, {"id": "A10", "title": "用户反馈/增长", "route": "/admin/growth", "apis": "growth", "tables": "learning_attempts, orders"}, {"id": "A11", "title": "教学场景工厂 / A02", "route": "/admin/scenes", "apis": "sceneDraft, scenePublish", "tables": "review_records, scene_versions"}, {"id": "A12", "title": "教学质量与事故 / A08", "route": "/admin/quality", "apis": "incidents, resolveIncident", "tables": "approvals, outbox, quality_incidents"}];
+function renderMapping(){let q=$('mappingSearch').value.toLowerCase();$('mapping').replaceChildren();data.filter(p=>Object.values(p).join(' ').toLowerCase().includes(q)).forEach(p=>{let tr=document.createElement('tr');[p.id+' '+p.title,p.route,p.apis,p.tables].forEach(s=>{let td=document.createElement('td');td.textContent=s;tr.append(td)});$('mapping').append(tr)})}
+function route(task,mode,auth,budget){if(task==='exam')return 'EXAM_LOCKED · 禁止解题 · 0 YC';if(task==='write')return 'WAITING_CONFIRM · 本地预览，确认后提交 · 0 YC（本模拟）';if(task==='local')return 'LOCAL · 数据库查询 · 0 YC';if(mode==='LOCAL_ONLY')return 'LOCAL_ONLY · 禁止外部调用 · 0 YC';if(!auth)return 'WAITING_AUTH · 未授权 · 0 YC';if(budget<3000)return 'QUOTA_INSUFFICIENT · 未调用 · 0 YC';return 'RESERVE 3000 YC（示例上限）→ 云端执行路径 → 实际结算；未真实扣费'}
+function calc(){ $('result').textContent=route($('task').value,$('mode').value,$('auth').checked,Math.max(0,Number($('budget').value)||0));let b=Math.max(0,Math.floor(Number($('balance').value)||0)),r=Math.max(1,Math.floor(Number($('reserve').value)||1)),n=Math.max(0,Math.floor(Number($('count').value)||0)),ok=Math.min(n,Math.floor(b/r));$('concurrency').textContent=`成功 ${ok} 笔 / 拒绝 ${n-ok} 笔 / 剩余 ${b-ok*r} YC（仅理想原子预占模拟）`}
+['task','mode','auth','budget','balance','reserve','count'].forEach(id=>$(id).addEventListener('input',calc));$('mappingSearch').addEventListener('input',renderMapping);$('search').addEventListener('input',()=>{let q=$('search').value.toLowerCase();document.querySelectorAll('main section').forEach(s=>s.hidden=!s.textContent.toLowerCase().includes(q))});const checks=[...document.querySelectorAll('[data-check]')];function progress(){$('progress').textContent=`已审阅 ${checks.filter(x=>x.checked).length}/${checks.length}`};checks.forEach(c=>{try{c.checked=localStorage.getItem('r2-'+c.dataset.check)==='1'}catch{}c.addEventListener('change',()=>{try{localStorage.setItem('r2-'+c.dataset.check,c.checked?'1':'0')}catch{}progress()})});renderMapping();calc();progress();</script></html>

@@ -1,0 +1,9 @@
+﻿feature,source,name,spec,method,path,permission,service,tables,status
+SUP-01,O11-F01,登记供应商,features/SUP-01.md,POST,/owner/providers,owner.provider.create,ProviderRegistrationService,provider_registry,L1_candidate
+SUP-02,O11-F06,登记商业授权与数据政策,features/SUP-02.md,POST,/owner/providers/{provider_id}/authorization-requests,owner.provider.authorization.request,ProviderAuthorizationService,provider_authorizations,L1_candidate
+KEY-01,O11-F03,绑定新凭据引用,features/KEY-01.md,POST,/owner/providers/{provider_id}/credential-requests,owner.credential.request,CredentialBindingService,provider_credentials,L1_candidate
+KEY-02,O11-F02;O11-F03,验证候选凭据,features/KEY-02.md,POST,/owner/credentials/{credential_id}/probes,owner.credential.probe,CredentialProbeService,provider_probe_runs,L1_candidate
+KEY-03,O11-F03,激活新凭据与轮换旧凭据,features/KEY-03.md,POST,/owner/providers/{provider_id}/rotation-requests,owner.credential.rotate.request,CredentialRotationService,provider_registry;provider_credentials,L1_candidate
+KEY-04,O11-F03;O11-F05,撤销退役凭据,features/KEY-04.md,POST,/owner/credentials/{credential_id}/revoke-requests,owner.credential.revoke.request,CredentialRevocationService,provider_credentials,L1_candidate
+MOD-01,O11-F01,登记模型草稿,features/MOD-01.md,POST,/owner/providers/{provider_id}/models,owner.model.create,ModelRegistrationService,model_catalog;provider_model_bindings,L1_candidate
+MOD-02,O11-F02,模型能力探测,features/MOD-02.md,POST,/owner/models/{model_id}/probes,owner.model.probe,ModelCapabilityProbeService,provider_probe_runs,L1_candidate

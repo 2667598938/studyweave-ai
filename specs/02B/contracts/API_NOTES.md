@@ -1,0 +1,5 @@
+# 接口执行补充
+所有管理POST使用Idempotency-Key、expected_version、认证身份、环境、MFA（风险操作）；403 DENIED/ENV_MISMATCH/NOT_IN_COHORT；409 VERSION_CONFLICT/STALE_EVIDENCE/ALREADY_CLAIMED/IDEMPOTENCY_CONFLICT；422 RELEASE_BLOCKED/AUTH_EXPIRED/BUDGET_INSUFFICIENT；503 DEPENDENCY_UNAVAILABLE。GET preflight 返回检查失败清单仍200。预检摘要绑定服务端存储或签名快照，不信任客户端hash。审批沿用R3通用review，动作scope单独校验；审批执行及状态查询仍依赖O02。
+内部issue的user_id仅允许受认证的AI runtime主体代表已经验证的用户会话，Core从预约及服务端授权记录核验，不接受客户端伪造；reservation必须匹配user/request/price及已授权cap。permit领取绑定mTLS实例与audience；相同幂等键重复claim也只返回send_granted=false（区别于普通POST回放响应），首次响应丢失必须查询并对账，不能靠重试发送。claim_id不等于供应商幂等键。回执UNKNOWN允许后续有证据的终态回执，FINAL不允许覆盖；evidence_ref缺失不得完成已知用量/未发送终态。内部回执验证与账本在Core执行，禁止根据模型自报费用直接扣除。价格版本的实际合法状态、评测门及运行限流由02C/D/E冻结前拒绝生产。接口细节为候选增量，不是完整审批/计费系统。
+
+服务端对请求和回执进行规范化后自行重算摘要，不信任客户端提供的hash；包含状态、用量证据ref及绑定字段。领取时从真实授权会话、权益、地区、测验与预算服务重新核对，且必须匹配授权上下文与能力；有效预占不得在许可未终结时因普通TTL被释放。撤销授权必须验证指定记录属于目标供应商且是当前生效授权，历史记录不允许冒充当前授权。

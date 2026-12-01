@@ -1,0 +1,1688 @@
+openapi: 3.1.0
+info:
+  title: R3 02B Model release delta
+  version: 0.1.0
+servers:
+- url: /api/v1
+paths:
+  /owner/models/{model_id}/release/preflight:
+    get:
+      operationId: releasePreflight
+      x-permission: owner.model.release.read
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: model_id
+        in: path
+        required: true
+        schema: &id001
+          type: string
+          pattern: ^[0-9A-HJKMNP-TV-Z]{26}$
+      responses:
+        '200':
+          description: Accepted or current state; not proof of upstream execution
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Preflight'
+        '400':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /owner/models/{model_id}/release:
+    get:
+      operationId: releaseView
+      x-permission: owner.model.release.read
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: model_id
+        in: path
+        required: true
+        schema: *id001
+      responses:
+        '200':
+          description: Accepted or current state; not proof of upstream execution
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReleaseView'
+        '400':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /owner/providers/{provider_id}/release:
+    get:
+      operationId: providerReleaseView
+      x-permission: owner.o11.read
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: provider_id
+        in: path
+        required: true
+        schema: *id001
+      responses:
+        '200':
+          description: Accepted or current state; not proof of upstream execution
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProviderView'
+        '400':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /owner/models/{model_id}/release/requests:
+    post:
+      operationId: releaseRequest
+      x-permission: owner.model.release.request
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: model_id
+        in: path
+        required: true
+        schema: *id001
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 16
+          maxLength: 128
+      responses:
+        '202':
+          description: Accepted or current state; not proof of upstream execution
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Accepted'
+        '400':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReleaseRequest'
+  /owner/models/{model_id}/release/canary:
+    post:
+      operationId: canaryRequest
+      x-permission: owner.model.release.request
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: model_id
+        in: path
+        required: true
+        schema: *id001
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 16
+          maxLength: 128
+      responses:
+        '202':
+          description: Accepted or current state; not proof of upstream execution
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Accepted'
+        '400':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CanaryRequest'
+  /owner/models/{model_id}/release/promote:
+    post:
+      operationId: promotionRequest
+      x-permission: owner.model.release.request
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: model_id
+        in: path
+        required: true
+        schema: *id001
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 16
+          maxLength: 128
+      responses:
+        '202':
+          description: Accepted or current state; not proof of upstream execution
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Accepted'
+        '400':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PromotionRequest'
+  /owner/models/{model_id}/release/drain:
+    post:
+      operationId: drainRequest
+      x-permission: owner.model.release.request
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: model_id
+        in: path
+        required: true
+        schema: *id001
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 16
+          maxLength: 128
+      responses:
+        '202':
+          description: Accepted or current state; not proof of upstream execution
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Accepted'
+        '400':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReasonRequest'
+  /owner/models/{model_id}/release/recover:
+    post:
+      operationId: modelRecover
+      x-permission: owner.model.release.recover
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: model_id
+        in: path
+        required: true
+        schema: *id001
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 16
+          maxLength: 128
+      responses:
+        '202':
+          description: Accepted or current state; not proof of upstream execution
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Accepted'
+        '400':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RecoveryRequest'
+  /owner/models/{model_id}/release/emergency-stop:
+    post:
+      operationId: modelStop
+      x-permission: owner.model.release.emergency_stop
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: model_id
+        in: path
+        required: true
+        schema: *id001
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 16
+          maxLength: 128
+      responses:
+        '200':
+          description: Accepted or current state; not proof of upstream execution
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Stopped'
+        '400':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EmergencyRequest'
+  /owner/providers/{provider_id}/release/emergency-stop:
+    post:
+      operationId: providerStop
+      x-permission: owner.provider.emergency_stop
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: provider_id
+        in: path
+        required: true
+        schema: *id001
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 16
+          maxLength: 128
+      responses:
+        '200':
+          description: Accepted or current state; not proof of upstream execution
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Stopped'
+        '400':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EmergencyRequest'
+  /owner/providers/{provider_id}/release/recover:
+    post:
+      operationId: providerRecover
+      x-permission: owner.provider.recover
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: provider_id
+        in: path
+        required: true
+        schema: *id001
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 16
+          maxLength: 128
+      responses:
+        '202':
+          description: Accepted or current state; not proof of upstream execution
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Accepted'
+        '400':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProviderRecoveryRequest'
+  /owner/providers/{provider_id}/release/revoke-authorization:
+    post:
+      operationId: revokeAuthorization
+      x-permission: owner.provider.authorization.revoke
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: provider_id
+        in: path
+        required: true
+        schema: *id001
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 16
+          maxLength: 128
+      responses:
+        '200':
+          description: Accepted or current state; not proof of upstream execution
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Stopped'
+        '400':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RevokeRequest'
+  /internal/model-dispatch/permits:
+    post:
+      operationId: issuePermit
+      x-permission: internal.dispatch.issue
+      security:
+      - serviceAuth: []
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 16
+          maxLength: 128
+      responses:
+        '201':
+          description: Accepted or current state; not proof of upstream execution
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PermitView'
+        '400':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/IssuePermit'
+  /internal/model-dispatch/permits/{permit_id}:
+    get:
+      operationId: getPermit
+      x-permission: internal.dispatch.read
+      security:
+      - serviceAuth: []
+      parameters:
+      - name: permit_id
+        in: path
+        required: true
+        schema: *id001
+      responses:
+        '200':
+          description: Accepted or current state; not proof of upstream execution
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PermitView'
+        '400':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /internal/model-dispatch/permits/{permit_id}/claim:
+    post:
+      operationId: claimPermit
+      x-permission: internal.dispatch.claim
+      security:
+      - serviceAuth: []
+      parameters:
+      - name: permit_id
+        in: path
+        required: true
+        schema: *id001
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 16
+          maxLength: 128
+      responses:
+        '200':
+          description: Accepted or current state; not proof of upstream execution
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ClaimView'
+        '400':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ClaimRequest'
+  /internal/model-dispatch/permits/{permit_id}/receipt:
+    post:
+      operationId: receiptPermit
+      x-permission: internal.dispatch.receipt
+      security:
+      - serviceAuth: []
+      parameters:
+      - name: permit_id
+        in: path
+        required: true
+        schema: *id001
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 16
+          maxLength: 128
+      responses:
+        '200':
+          description: Accepted or current state; not proof of upstream execution
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReceiptView'
+        '400':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Rejected or unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReceiptRequest'
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+    serviceAuth:
+      type: mutualTLS
+  schemas:
+    Audience:
+      type: object
+      additionalProperties: false
+      properties:
+        kind:
+          type: string
+          enum:
+          - AUTHORIZED_TEST_COHORT
+          - ELIGIBLE_USERS
+        cohort_id:
+          anyOf:
+          - *id001
+          - type: 'null'
+        basis_points:
+          type: integer
+          minimum: 0
+          maximum: 10000
+      required:
+      - kind
+      - cohort_id
+      - basis_points
+    ReleaseRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        expected_version: &id002
+          type: integer
+          minimum: 1
+        reason: &id003
+          type: string
+          minLength: 1
+          maxLength: 1000
+        preflight_hash: &id004
+          type: string
+          pattern: ^[0-9a-f]{64}$
+        audience:
+          $ref: '#/components/schemas/Audience'
+      required:
+      - expected_version
+      - reason
+      - preflight_hash
+      - audience
+    CanaryRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        expected_version: *id002
+        reason: *id003
+        evidence_hash: *id004
+        audience:
+          $ref: '#/components/schemas/Audience'
+      required:
+      - expected_version
+      - reason
+      - evidence_hash
+      - audience
+    PromotionRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        expected_version: *id002
+        reason: *id003
+        evidence_hash: *id004
+      required:
+      - expected_version
+      - reason
+      - evidence_hash
+    ReasonRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        expected_version: *id002
+        reason: *id003
+      required:
+      - expected_version
+      - reason
+    EmergencyRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        expected_version: *id002
+        reason: *id003
+        incident_ref:
+          type: string
+          minLength: 1
+          maxLength: 128
+      required:
+      - expected_version
+      - reason
+      - incident_ref
+    RecoveryRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        expected_version: *id002
+        reason: *id003
+        incident_ref:
+          type: string
+          minLength: 1
+          maxLength: 128
+        evidence_hash: *id004
+        audience:
+          $ref: '#/components/schemas/Audience'
+      required:
+      - expected_version
+      - reason
+      - incident_ref
+      - evidence_hash
+      - audience
+    ProviderRecoveryRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        expected_version: *id002
+        reason: *id003
+        incident_ref:
+          type: string
+          minLength: 1
+          maxLength: 128
+        evidence_hash: *id004
+      required:
+      - expected_version
+      - reason
+      - incident_ref
+      - evidence_hash
+    RevokeRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        expected_version: *id002
+        reason: *id003
+        authorization_id: *id001
+        incident_ref:
+          type: string
+          minLength: 1
+          maxLength: 128
+      required:
+      - expected_version
+      - reason
+      - authorization_id
+      - incident_ref
+    Check:
+      type: object
+      additionalProperties: false
+      properties:
+        key:
+          type: string
+          minLength: 1
+          maxLength: 100
+        status:
+          type: string
+          enum:
+          - PASS
+          - FAIL
+          - UNKNOWN
+          - STALE
+        reason:
+          type: string
+          minLength: 1
+          maxLength: 1000
+        evidence_ref:
+          anyOf:
+          - type: string
+            minLength: 1
+            maxLength: 200
+          - type: 'null'
+      required:
+      - key
+      - status
+      - reason
+      - evidence_ref
+    Preflight:
+      type: object
+      additionalProperties: false
+      properties:
+        model_id: *id001
+        release_version: *id002
+        as_of: &id005
+          type: string
+          format: date-time
+        digest: *id004
+        ready:
+          type: boolean
+        checks:
+          type: array
+          items:
+            $ref: '#/components/schemas/Check'
+      required:
+      - model_id
+      - release_version
+      - as_of
+      - digest
+      - ready
+      - checks
+    ReleaseView:
+      type: object
+      additionalProperties: false
+      properties:
+        model_id: *id001
+        state:
+          type: string
+          enum:
+          - DRAFT
+          - CANARY
+          - ACTIVE
+          - DRAINING
+          - DISABLED
+          - BLOCKED
+        release_version: *id002
+        epoch: *id002
+        provider_epoch: *id002
+        as_of: *id005
+        issued_count:
+          anyOf:
+          - type: integer
+            minimum: 0
+          - type: 'null'
+        inflight_count:
+          anyOf:
+          - type: integer
+            minimum: 0
+          - type: 'null'
+        unknown_count:
+          anyOf:
+          - type: integer
+            minimum: 0
+          - type: 'null'
+        admission_allowed:
+          type: boolean
+      required:
+      - model_id
+      - state
+      - release_version
+      - epoch
+      - provider_epoch
+      - as_of
+      - issued_count
+      - inflight_count
+      - unknown_count
+      - admission_allowed
+    ProviderView:
+      type: object
+      additionalProperties: false
+      properties:
+        provider_id: *id001
+        state:
+          type: string
+          enum:
+          - DRAFT
+          - ENABLED
+          - SUSPENDED
+        version: *id002
+        epoch: *id002
+        authorization_id:
+          anyOf:
+          - *id001
+          - type: 'null'
+        valid_until:
+          anyOf:
+          - *id005
+          - type: 'null'
+        as_of: *id005
+      required:
+      - provider_id
+      - state
+      - version
+      - epoch
+      - authorization_id
+      - valid_until
+      - as_of
+    Accepted:
+      type: object
+      additionalProperties: false
+      properties:
+        change_id: *id001
+        state:
+          type: string
+          enum:
+          - PENDING_REVIEW
+        as_of: *id005
+      required:
+      - change_id
+      - state
+      - as_of
+    Stopped:
+      type: object
+      additionalProperties: false
+      properties:
+        target_id: *id001
+        state:
+          type: string
+          enum:
+          - BLOCKED
+          - SUSPENDED
+        version: *id002
+        incident_ref:
+          type: string
+          minLength: 1
+          maxLength: 128
+        as_of: *id005
+      required:
+      - target_id
+      - state
+      - version
+      - incident_ref
+      - as_of
+    Error:
+      type: object
+      additionalProperties: false
+      properties:
+        code:
+          type: string
+          minLength: 1
+          maxLength: 100
+        message:
+          type: string
+          minLength: 1
+          maxLength: 1000
+        request_id:
+          type: string
+          minLength: 1
+          maxLength: 128
+      required:
+      - code
+      - message
+      - request_id
+    IssuePermit:
+      type: object
+      additionalProperties: false
+      properties:
+        request_id: *id001
+        user_id: *id001
+        model_id: *id001
+        reservation_id: *id001
+        payload_hash: *id004
+        required_capability:
+          type: string
+          enum:
+          - text
+          - stream
+          - json
+          - tool
+          - vision
+      required:
+      - request_id
+      - user_id
+      - model_id
+      - reservation_id
+      - payload_hash
+      - required_capability
+    PermitView:
+      type: object
+      additionalProperties: false
+      properties:
+        permit_id: *id001
+        request_id: *id001
+        state:
+          type: string
+          enum:
+          - ISSUED
+          - CLAIMED
+          - REVOKED
+          - EXPIRED
+          - UNKNOWN
+          - FINAL
+        expires_at: *id005
+        release_version: *id002
+        model_version: *id002
+        provider_version: *id002
+        credential_id: *id001
+        credential_version: *id002
+        model_id: *id001
+        provider_id: *id001
+        price_version_id: *id001
+      required:
+      - permit_id
+      - request_id
+      - state
+      - expires_at
+      - release_version
+      - model_version
+      - provider_version
+      - credential_id
+      - credential_version
+      - model_id
+      - provider_id
+      - price_version_id
+    ClaimRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        payload_hash: *id004
+        request_id: *id001
+      required:
+      - payload_hash
+      - request_id
+    ClaimView:
+      type: object
+      additionalProperties: false
+      properties:
+        permit_id: *id001
+        claim_id: *id001
+        state:
+          type: string
+          enum:
+          - CLAIMED
+        send_granted:
+          type: boolean
+      required:
+      - permit_id
+      - claim_id
+      - state
+      - send_granted
+    ReceiptRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        claim_id: *id001
+        request_id: *id001
+        payload_hash: *id004
+        price_version_id: *id001
+        outcome:
+          type: string
+          enum:
+          - KNOWN_USAGE
+          - PROVEN_NOT_SENT
+          - UNKNOWN
+        evidence_ref:
+          anyOf:
+          - type: string
+            minLength: 1
+            maxLength: 200
+          - type: 'null'
+        receipt_hash: *id004
+      required:
+      - claim_id
+      - request_id
+      - payload_hash
+      - price_version_id
+      - outcome
+      - evidence_ref
+      - receipt_hash
+    ReceiptView:
+      type: object
+      additionalProperties: false
+      properties:
+        permit_id: *id001
+        state:
+          type: string
+          enum:
+          - UNKNOWN
+          - FINAL
+        settlement_state:
+          type: string
+          enum:
+          - RESERVED
+          - SETTLED
+          - RELEASED
+          - RECONCILING
+      required:
+      - permit_id
+      - state
+      - settlement_state

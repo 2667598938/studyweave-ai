@@ -1,0 +1,16 @@
+flowchart TB
+ U[Web / PWA / Admin] --> N[Nginx]
+ N --> J[Java Core]
+ N --> P[Python AI]
+ J --> M[(MySQL authority)]
+ J --> R[(Redis cache)]
+ J --> O[Transactional Outbox]
+ O --> E[Redis Streams / Worker]
+ E --> P
+ P --> J
+ P --> V[(BM25 / HNSW)]
+ P --> G[Provider Gateway]
+ G --> X[Authorized models]
+ J --> S[Object storage]
+ P --> T[Agent Runtime / Safety Gate]
+ T --> J

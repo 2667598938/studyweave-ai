@@ -1,0 +1,1666 @@
+openapi: 3.1.0
+info:
+  title: StudyWeave 03C candidate contracts
+  version: 0.1.0
+  description: L1 only. All production operations require upstream gates. Private
+    ACL and 02F approval implementation pending. Never deploy as-is.
+paths:
+  /v3/index/chunk-sets:
+    post:
+      operationId: createChunkSet
+      tags:
+      - CHK-01
+      summary: Create frozen chunk-set from authoritative handoff
+      security:
+      - bearerAuth: []
+      responses:
+        '202':
+          description: Accepted/Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChunkSetView'
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Scope denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Version or identity conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Unmet gate
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Authority unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChunkSetCreate'
+  /v3/index/chunk-sets/{id}:
+    get:
+      operationId: getChunkSet
+      tags:
+      - CHK-01
+      summary: Read authoritative set
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Accepted/Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChunkSetView'
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Scope denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Version or identity conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Unmet gate
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Authority unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema: &id001
+          type: string
+          pattern: ^[0-9A-HJKMNP-TV-Z]{26}$
+  /v3/index/chunk-sets/{id}/issues:
+    get:
+      operationId: listChunkIssues
+      tags:
+      - CHK-01
+      summary: Read authorized issues
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Accepted/Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IssuePage'
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Scope denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Version or identity conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Unmet gate
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Authority unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema: *id001
+      - name: cursor
+        in: query
+        required: false
+        schema: &id002
+          type: string
+          minLength: 1
+          maxLength: 512
+  /v3/index/embedding-profiles:
+    post:
+      operationId: registerEmbeddingProfile
+      tags:
+      - EMB-01
+      summary: Create immutable DRAFT profile
+      security:
+      - bearerAuth: []
+      responses:
+        '201':
+          description: Accepted/Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProfileView'
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Scope denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Version or identity conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Unmet gate
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Authority unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EmbeddingProfileCreate'
+  /v3/index/embedding-profiles/{id}:
+    get:
+      operationId: getEmbeddingProfile
+      tags:
+      - EMB-01
+      summary: Read immutable profile
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Accepted/Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProfileView'
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Scope denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Version or identity conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Unmet gate
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Authority unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema: *id001
+  /v3/index/builds:
+    post:
+      operationId: createIndexBuild
+      tags:
+      - EMB-02
+      summary: Freeze target set list and create isolated generation
+      security:
+      - bearerAuth: []
+      responses:
+        '202':
+          description: Accepted/Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BuildView'
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Scope denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Version or identity conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Unmet gate
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Authority unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BuildCreate'
+  /v3/index/builds/{id}:
+    get:
+      operationId: getIndexBuild
+      tags:
+      - IDX-01
+      summary: Read generation status
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Accepted/Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BuildView'
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Scope denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Version or identity conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Unmet gate
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Authority unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema: *id001
+  /v3/index/builds/{id}/cancel:
+    post:
+      operationId: cancelIndexBuild
+      tags:
+      - EMB-02
+      summary: Request cancellation; preserve claimed unknown costs
+      security:
+      - bearerAuth: []
+      responses:
+        '202':
+          description: Accepted/Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BuildView'
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Scope denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Version or identity conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Unmet gate
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Authority unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema: *id001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VersionCommand'
+  /internal/v3/index/jobs/{id}/claim:
+    post:
+      operationId: claimIndexJob
+      tags:
+      - EMB-02
+      summary: Core-issued scoped claim; verify worker identity and lease
+      security:
+      - workloadToken: []
+      responses:
+        '200':
+          description: Accepted/Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ClaimView'
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Scope denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Version or identity conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Unmet gate
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Authority unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema: *id001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ClaimRequest'
+  /internal/v3/index/jobs/{id}/manifest:
+    post:
+      operationId: commitIndexJob
+      tags:
+      - CHK-01
+      summary: Commit validated manifest with current fence
+      security:
+      - workloadToken: []
+      responses:
+        '200':
+          description: Accepted/Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JobView'
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Scope denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Version or identity conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Unmet gate
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Authority unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema: *id001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ManifestCommit'
+  /v3/index/builds/{id}/activate:
+    post:
+      operationId: requestIndexActivation
+      tags:
+      - IDX-01
+      summary: Register/resolve 02F approval; no immediate activation
+      security:
+      - bearerAuth: []
+      responses:
+        '202':
+          description: Accepted/Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChangeRequestView'
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Scope denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Version or identity conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Unmet gate
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Authority unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema: *id001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ActivateRequest'
+  /v3/index/namespaces/{id}/rollback:
+    post:
+      operationId: requestIndexRollback
+      tags:
+      - IDX-01
+      summary: Request approved rollback; revalidate source scope
+      security:
+      - bearerAuth: []
+      responses:
+        '202':
+          description: Accepted/Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChangeRequestView'
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Scope denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Version or identity conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Unmet gate
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Authority unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema: *id001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RollbackRequest'
+  /internal/v3/index/read-snapshots:
+    post:
+      operationId: createReadSnapshot
+      tags:
+      - IDX-02
+      summary: Derive principal from authorized run, never client user id
+      security:
+      - workloadToken: []
+      responses:
+        '200':
+          description: Accepted/Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReadSnapshot'
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Scope denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Version or identity conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Unmet gate
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Authority unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SnapshotRequest'
+  /internal/v3/index/read-snapshot/{id}:
+    get:
+      operationId: getReadSnapshot
+      tags:
+      - CHK-03
+      summary: Read short-lived snapshot after authority check
+      security:
+      - workloadToken: []
+      responses:
+        '200':
+          description: Accepted/Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReadSnapshot'
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Scope denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Version or identity conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Unmet gate
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Authority unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema: *id001
+  /internal/v3/index/evidence/check:
+    post:
+      operationId: checkEvidence
+      tags:
+      - IDX-02
+      summary: Check candidate IDs against authoritative scope and generation
+      security:
+      - workloadToken: []
+      responses:
+        '200':
+          description: Accepted/Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EvidenceResult'
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Scope denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Version or identity conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Unmet gate
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Authority unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EvidenceCheck'
+  /v3/index/namespaces/{id}/invalidate:
+    post:
+      operationId: invalidateIndexNamespace
+      tags:
+      - IDX-02
+      summary: Synchronous restrictive gate, then async cleanup
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Accepted/Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HeadView'
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Scope denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Version or identity conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Unmet gate
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Authority unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema: *id001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InvalidateRequest'
+  /v3/index/namespaces/{id}/cleanup:
+    get:
+      operationId: listIndexCleanup
+      tags:
+      - IDX-02
+      summary: Read cleanup receipts
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Accepted/Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CleanupPage'
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Scope denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Version or identity conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Unmet gate
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Authority unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema: *id001
+      - name: cursor
+        in: query
+        required: false
+        schema: *id002
+  /v3/index/builds/{id}/validation:
+    post:
+      operationId: submitIndexValidation
+      tags:
+      - IDX-03
+      summary: Submit report evidence; verdict derived by server
+      security:
+      - bearerAuth: []
+      responses:
+        '202':
+          description: Accepted/Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationView'
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Scope denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Version or identity conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Unmet gate
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Authority unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema: *id001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ValidationSubmit'
+    get:
+      operationId: getIndexValidation
+      tags:
+      - IDX-03
+      summary: Read selected verified report
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Accepted/Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationView'
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Scope denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Version or identity conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Unmet gate
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Authority unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema: *id001
+  /v3/index/namespaces/{id}/health:
+    get:
+      operationId: getIndexHealth
+      tags:
+      - IDX-03
+      summary: Read actual health or null unknown metrics
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Accepted/Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthView'
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Scope denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Version or identity conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Unmet gate
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Authority unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema: *id001
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+    workloadToken:
+      type: http
+      scheme: bearer
+      description: mTLS-bound workload token, audience and job scope enforced independently
+  schemas:
+    Error:
+      type: object
+      additionalProperties: false
+      properties:
+        code: *id002
+        message: *id002
+        traceId: *id002
+      required:
+      - code
+      - message
+      - traceId
+    ChunkSetCreate:
+      type: object
+      additionalProperties: false
+      properties:
+        handoffId: *id001
+        expectedHandoffVersion: &id003
+          type: integer
+          minimum: 1
+        profileId: *id001
+        requestKey: *id002
+      required:
+      - handoffId
+      - expectedHandoffVersion
+      - profileId
+      - requestKey
+    ChunkSetView:
+      type: object
+      additionalProperties: false
+      properties:
+        id: *id001
+        state:
+          type: string
+          enum:
+          - DRAFT
+          - BUILDING
+          - REVIEW
+          - READY
+          - BLOCKED
+          - FAILED
+          - SUPERSEDED
+        version: *id003
+        sourceEpoch: *id003
+        chunkCount:
+          type:
+          - integer
+          - 'null'
+          minimum: 0
+        issueCount:
+          type:
+          - integer
+          - 'null'
+          minimum: 0
+        manifestHash:
+          anyOf:
+          - &id004
+            type: string
+            pattern: ^[a-f0-9]{64}$
+          - type: 'null'
+      required:
+      - id
+      - state
+      - version
+      - sourceEpoch
+      - chunkCount
+      - issueCount
+      - manifestHash
+    Issue:
+      type: object
+      additionalProperties: false
+      properties:
+        blockId: *id001
+        code: *id002
+        severity:
+          type: string
+          enum:
+          - BLOCKING
+          - REVIEW
+        evidenceHash: *id004
+      required:
+      - blockId
+      - code
+      - severity
+      - evidenceHash
+    IssuePage:
+      type: object
+      additionalProperties: false
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Issue'
+          maxItems: 100
+        nextCursor: &id008
+          type:
+          - string
+          - 'null'
+          maxLength: 512
+      required:
+      - items
+      - nextCursor
+    EmbeddingProfileCreate:
+      type: object
+      additionalProperties: false
+      properties:
+        profileKey: *id002
+        modelRef: *id002
+        modelRevision: *id002
+        tokenizerRef: *id002
+        queryTemplate:
+          type: string
+          maxLength: 4096
+        documentTemplate:
+          type: string
+          maxLength: 4096
+        dimension: *id003
+        metric:
+          type: string
+          enum:
+          - COSINE
+          - DOT
+          - L2
+        normalized: &id007
+          type: boolean
+        dtype:
+          type: string
+          enum:
+          - F32
+          - F16
+        maxTokens: *id003
+        requestKey: *id002
+      required:
+      - profileKey
+      - modelRef
+      - modelRevision
+      - tokenizerRef
+      - queryTemplate
+      - documentTemplate
+      - dimension
+      - metric
+      - normalized
+      - dtype
+      - maxTokens
+      - requestKey
+    ProfileView:
+      type: object
+      additionalProperties: false
+      properties:
+        id: *id001
+        fingerprint: *id004
+        state:
+          type: string
+          enum:
+          - DRAFT
+          - VERIFIED
+          - BLOCKED
+        revision: *id003
+        dimension: *id003
+        metric:
+          type: string
+          enum:
+          - COSINE
+          - DOT
+          - L2
+      required:
+      - id
+      - fingerprint
+      - state
+      - revision
+      - dimension
+      - metric
+    BuildCreate:
+      type: object
+      additionalProperties: false
+      properties:
+        namespaceId: *id001
+        expectedNamespaceEpoch: *id003
+        embeddingProfileId: *id001
+        chunkSetIds:
+          type: array
+          items: *id001
+          minItems: 1
+          maxItems: 1000
+          uniqueItems: true
+        requestKey: *id002
+      required:
+      - namespaceId
+      - expectedNamespaceEpoch
+      - embeddingProfileId
+      - chunkSetIds
+      - requestKey
+    BuildView:
+      type: object
+      additionalProperties: false
+      properties:
+        id: *id001
+        generationKey: *id002
+        version: *id003
+        state:
+          type: string
+          enum:
+          - QUEUED
+          - RUNNING
+          - VERIFYING
+          - VERIFIED
+          - ACTIVE
+          - RETIRED
+          - FAILED
+          - BLOCKED
+          - CANCELLED
+        expectedPoints: &id005
+          type: integer
+          minimum: 0
+        actualPoints:
+          type:
+          - integer
+          - 'null'
+          minimum: 0
+      required:
+      - id
+      - generationKey
+      - version
+      - state
+      - expectedPoints
+      - actualPoints
+    ClaimRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        expectedFence: *id005
+        workerInstance: *id002
+      required:
+      - expectedFence
+      - workerInstance
+    ClaimView:
+      type: object
+      additionalProperties: false
+      properties:
+        jobId: *id001
+        fence: *id003
+        leaseUntil: &id006
+          type: string
+          format: date-time
+        inputHash: *id004
+        stagedInputRef: *id002
+      required:
+      - jobId
+      - fence
+      - leaseUntil
+      - inputHash
+      - stagedInputRef
+    ManifestCommit:
+      type: object
+      additionalProperties: false
+      properties:
+        fence: *id003
+        inputHash: *id004
+        resultHash: *id004
+        stagedObjectRef: *id002
+        resultCount: *id005
+        issueCount: *id005
+      required:
+      - fence
+      - inputHash
+      - resultHash
+      - stagedObjectRef
+      - resultCount
+      - issueCount
+    JobView:
+      type: object
+      additionalProperties: false
+      properties:
+        id: *id001
+        state:
+          type: string
+          enum:
+          - QUEUED
+          - LEASED
+          - DONE
+          - FAILED
+          - UNKNOWN
+          - CANCELLED
+          - BLOCKED
+        fence: *id005
+      required:
+      - id
+      - state
+      - fence
+    VersionCommand:
+      type: object
+      additionalProperties: false
+      properties:
+        expectedVersion: *id003
+        requestKey: *id002
+        reason: *id002
+      required:
+      - expectedVersion
+      - requestKey
+      - reason
+    ActivateRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        expectedHeadVersion: *id003
+        expectedBuildVersion: *id003
+        approvalRequestId: *id001
+        requestKey: *id002
+      required:
+      - expectedHeadVersion
+      - expectedBuildVersion
+      - approvalRequestId
+      - requestKey
+    RollbackRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        targetBuildId: *id001
+        expectedHeadVersion: *id003
+        approvalRequestId: *id001
+        requestKey: *id002
+      required:
+      - targetBuildId
+      - expectedHeadVersion
+      - approvalRequestId
+      - requestKey
+    HeadView:
+      type: object
+      additionalProperties: false
+      properties:
+        namespaceId: *id001
+        buildId:
+          anyOf:
+          - *id001
+          - type: 'null'
+        state:
+          type: string
+          enum:
+          - EMPTY
+          - ACTIVE
+          - BLOCKED
+        version: *id003
+        epoch: *id003
+      required:
+      - namespaceId
+      - buildId
+      - state
+      - version
+      - epoch
+    SnapshotRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        runId: *id001
+        namespaceIds:
+          type: array
+          minItems: 1
+          maxItems: 32
+          uniqueItems: true
+          items: *id001
+        purpose:
+          type: string
+          enum:
+          - RETRIEVE
+          - CONTEXT
+          - TEACH
+      required:
+      - runId
+      - namespaceIds
+      - purpose
+    ScopeGrant:
+      type: object
+      additionalProperties: false
+      properties:
+        namespaceId: *id001
+        generationKey: *id002
+        epoch: *id003
+        scopeSetHash: *id004
+        filterRef: *id002
+      required:
+      - namespaceId
+      - generationKey
+      - epoch
+      - scopeSetHash
+      - filterRef
+    ReadSnapshot:
+      type: object
+      additionalProperties: false
+      properties:
+        id: *id001
+        expiresAt: *id006
+        principalRef: *id002
+        grants:
+          type: array
+          items:
+            $ref: '#/components/schemas/ScopeGrant'
+          maxItems: 32
+        authorityToken: *id002
+      required:
+      - id
+      - expiresAt
+      - principalRef
+      - grants
+      - authorityToken
+    Candidate:
+      type: object
+      additionalProperties: false
+      properties:
+        chunkId: *id001
+        chunkSetId: *id001
+        generationKey: *id002
+        sourceEpoch: *id003
+      required:
+      - chunkId
+      - chunkSetId
+      - generationKey
+      - sourceEpoch
+    EvidenceCheck:
+      type: object
+      additionalProperties: false
+      properties:
+        snapshotId: *id001
+        runId: *id001
+        candidates:
+          type: array
+          items:
+            $ref: '#/components/schemas/Candidate'
+          maxItems: 100
+        stage:
+          type: string
+          enum:
+          - FETCH
+          - CONTEXT
+          - EGRESS
+      required:
+      - snapshotId
+      - runId
+      - candidates
+      - stage
+    EvidenceDecision:
+      type: object
+      additionalProperties: false
+      properties:
+        chunkId: *id001
+        allowed: *id007
+        reasonCode: *id002
+      required:
+      - chunkId
+      - allowed
+      - reasonCode
+    EvidenceResult:
+      type: object
+      additionalProperties: false
+      properties:
+        decisions:
+          type: array
+          items:
+            $ref: '#/components/schemas/EvidenceDecision'
+          maxItems: 100
+      required:
+      - decisions
+    InvalidateRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        expectedEpoch: *id003
+        incidentRef: *id002
+        requestKey: *id002
+        reason: *id002
+      required:
+      - expectedEpoch
+      - incidentRef
+      - requestKey
+      - reason
+    CleanupItem:
+      type: object
+      additionalProperties: false
+      properties:
+        id: *id001
+        store:
+          type: string
+          enum:
+          - VECTOR
+          - TEXT
+          - CACHE
+          - OBJECT
+          - BACKUP
+        state:
+          type: string
+          enum:
+          - PENDING
+          - ACKED
+          - FAILED
+          - RETENTION_PENDING
+      required:
+      - id
+      - store
+      - state
+    CleanupPage:
+      type: object
+      additionalProperties: false
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/CleanupItem'
+          maxItems: 100
+        nextCursor: *id008
+      required:
+      - items
+      - nextCursor
+    ValidationSubmit:
+      type: object
+      additionalProperties: false
+      properties:
+        inputManifestHash: *id004
+        reportHash: *id004
+        stagedObjectRef: *id002
+        sandboxOnly: *id007
+      required:
+      - inputManifestHash
+      - reportHash
+      - stagedObjectRef
+      - sandboxOnly
+    ValidationView:
+      type: object
+      additionalProperties: false
+      properties:
+        id: *id001
+        verdict:
+          type: string
+          enum:
+          - PASS
+          - FAIL
+          - UNKNOWN
+        sandboxOnly: *id007
+        reportHash: *id004
+      required:
+      - id
+      - verdict
+      - sandboxOnly
+      - reportHash
+    HealthView:
+      type: object
+      additionalProperties: false
+      properties:
+        namespaceId: *id001
+        head:
+          $ref: '#/components/schemas/HeadView'
+        coverage:
+          type:
+          - number
+          - 'null'
+          minimum: 0
+          maximum: 1
+        annRecallAtK:
+          type:
+          - number
+          - 'null'
+          minimum: 0
+          maximum: 1
+        validation:
+          type: string
+          enum:
+          - PASS
+          - FAIL
+          - UNKNOWN
+        pendingCleanup: *id005
+      required:
+      - namespaceId
+      - head
+      - coverage
+      - annRecallAtK
+      - validation
+      - pendingCleanup
+    ChangeRequestView:
+      type: object
+      additionalProperties: false
+      properties:
+        changeRequestId: *id001
+        state:
+          type: string
+          enum:
+          - PENDING
+          - APPROVED
+          - REJECTED
+          - EXPIRED
+          - CANCELLED
+      required:
+      - changeRequestId
+      - state

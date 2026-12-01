@@ -1,0 +1,2 @@
+# 增补契约边界
+四份新增JSON Schema为外层候选协议，不是完整API。page-context不允许客户端传user_id/权限；后端按认证加载资源。scene.props必须再走对应组件Schema、action权限、版本、资源限制，learning-event.payload须按event_type校验，不能只靠外层object。verification.evidence_refs必须实际存在并验证对应输入/版本。正式OpenAPI和DDL需在P03根据源码与ADR签核。

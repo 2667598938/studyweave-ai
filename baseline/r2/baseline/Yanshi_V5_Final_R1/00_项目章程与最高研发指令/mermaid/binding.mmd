@@ -1,0 +1,11 @@
+flowchart TD
+ W[Page SDK] --> C[Context and memory ACL]
+ C --> A[Agent runtime]
+ A --> G[Provider adapter]
+ G --> A
+ A --> S[Safety and budget gate]
+ S --> T[Tool registry]
+ T --> J[Java business API]
+ T --> V[Subject verifier]
+ V --> U[Trusted UI action registry]
+ U --> W

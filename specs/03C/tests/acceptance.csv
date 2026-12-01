@@ -1,0 +1,49 @@
+﻿id,feature,scenario,input,expected,status
+CHK-01-T01,CHK-01,正常标题与段落,已审核同章文本,边界稳定，标题和原文span完整,NOT_RUN
+CHK-01-T02,CHK-01,跨章节,两相邻不同标题,不跨章节拼接,NOT_RUN
+CHK-01-T03,CHK-01,预算耗尽,标题与正文超硬上限,问题记录，不静默截断,NOT_RUN
+CHK-01-T04,CHK-01,来源过期,旧handoff epoch,拒绝创建,NOT_RUN
+CHK-01-T05,CHK-01,无安全切点,超长原子文本,记录不可分问题,NOT_RUN
+CHK-01-T06,CHK-01,重放,相同请求键与hash,返回已有集合，变更hash冲突,NOT_RUN
+CHK-02-T01,CHK-02,根式条件,实数条件+公式+反例,完整组可检索,NOT_RUN
+CHK-02-T02,CHK-02,缺失条件,仅结论,阻断正式组,NOT_RUN
+CHK-02-T03,CHK-02,代码分割,函数缩进与负号,原样保留,NOT_RUN
+CHK-02-T04,CHK-02,表格,带行列和表头,定位保留,NOT_RUN
+CHK-02-T05,CHK-02,超限组,完整组超过上限,人工重组而非截断,NOT_RUN
+CHK-02-T06,CHK-02,不同版本,混合revision,拒绝,NOT_RUN
+CHK-03-T01,CHK-03,展开父块,子块与父块同set,返回获准的完整上下文,NOT_RUN
+CHK-03-T02,CHK-03,父子跨scope,私有父/公共子,拒绝,NOT_RUN
+CHK-03-T03,CHK-03,UTF字符,含emoji与中文,偏移准确,NOT_RUN
+CHK-03-T04,CHK-03,父链成环,A→B→A,提交拒绝,NOT_RUN
+CHK-03-T05,CHK-03,来源撤回,旧span缓存,不可返回,NOT_RUN
+CHK-03-T06,CHK-03,权限变化,候选取得后收紧,最终核验移除,NOT_RUN
+EMB-01-T01,EMB-01,稳定模型,相同冻结profile,相同指纹,NOT_RUN
+EMB-01-T02,EMB-01,模板变化,不同query prefix,新指纹,NOT_RUN
+EMB-01-T03,EMB-01,维度变化,256→768,禁止混用,NOT_RUN
+EMB-01-T04,EMB-01,数值异常,NaN/Inf/zero,拒绝,NOT_RUN
+EMB-01-T05,EMB-01,供应商漂移,revision不明,阻断上线,NOT_RUN
+EMB-01-T06,EMB-01,私人外发,无授权,拒绝云端,NOT_RUN
+EMB-02-T01,EMB-02,批量结果,100条已冻结输入,输出ID全集严格匹配,NOT_RUN
+EMB-02-T02,EMB-02,重复批次,相同输入hash,幂等,NOT_RUN
+EMB-02-T03,EMB-02,冲突批次,同batch不同hash,拒绝,NOT_RUN
+EMB-02-T04,EMB-02,租约过期,旧fence回执,拒绝,NOT_RUN
+EMB-02-T05,EMB-02,云端超时,已领取许可结果未知,UNKNOWN对账,NOT_RUN
+EMB-02-T06,EMB-02,取消,任务未领/已领混合,只取消可确认未执行部分,NOT_RUN
+IDX-01-T01,IDX-01,完整构建,全部点与验证报告齐全,可申请激活,NOT_RUN
+IDX-01-T02,IDX-01,部分构建,点少于冻结manifest,拒绝,NOT_RUN
+IDX-01-T03,IDX-01,版本并发,expected head过期,CAS冲突,NOT_RUN
+IDX-01-T04,IDX-01,过期世代,回滚包含撤回源,拒绝回滚,NOT_RUN
+IDX-01-T05,IDX-01,写入失败,外部索引不可达,旧头仍可用且权威允许,NOT_RUN
+IDX-01-T06,IDX-01,索引alias漂移,alias与Core头不一致,只使用权威generation,NOT_RUN
+IDX-02-T01,IDX-02,跨租户查询,Bob请求Alice scope,拒绝,NOT_RUN
+IDX-02-T02,IDX-02,撤回后旧点存在,权威BLOCKED,不得召回/回传,NOT_RUN
+IDX-02-T03,IDX-02,旧worker写回,旧epoch,拒绝提交,NOT_RUN
+IDX-02-T04,IDX-02,Core不可达,有本地缓存,fail closed,NOT_RUN
+IDX-02-T05,IDX-02,重复撤回事件,相同event id,仅一份清理任务,NOT_RUN
+IDX-02-T06,IDX-02,回执缺失,某存储未清理,保持待处理,NOT_RUN
+IDX-03-T01,IDX-03,分母0,无合格块,覆盖率未知,NOT_RUN
+IDX-03-T02,IDX-03,检索分数,余弦0.8,不显示80%正确概率,NOT_RUN
+IDX-03-T03,IDX-03,无模型报告,仅哈希实验,正式发布阻断,NOT_RUN
+IDX-03-T04,IDX-03,过滤召回,exact同scope对照,计算可比指标,NOT_RUN
+IDX-03-T05,IDX-03,权限误召回,出现禁止候选泄露,阻断并事故处理,NOT_RUN
+IDX-03-T06,IDX-03,报告变更,build manifest变化,旧报告失效,NOT_RUN

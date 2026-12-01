@@ -1,0 +1,48 @@
+﻿page_id,title,route,components,operation_ids,acceptance_ids,status
+U01,落地页/公开知识,/,"LandingHero,PublicKnowledgeList,SignupCTA",publicKnowledge,U01-E01;U01-E02;U01-E03,L1 candidate
+U02,注册/登录/恢复,/auth,"AuthForm,RecoveryForm,ConsentNotice",register;login;refresh;logout;recover;resetPassword,U02-E01;U02-E02;U02-E03,L1 candidate
+U03,首次建档,/onboarding,"GoalWizard,SubjectPicker,AvailabilityEditor",readProfile;saveProfile,U03-E01;U03-E02;U03-E03,L1 candidate
+U04,今日工作台,/today,"ContinueLearning,TaskList,DueReviews,StudySummary",today;duration,U04-E01;U04-E02;U04-E03,L1 candidate
+U05,计划与日历,/plans,"CalendarGrid,ConstraintEditor,PlanDiff,CommitDialog",listPlans;createPlan;planTasks;previewPlan;commitPlan,U05-E01;U05-E02;U05-E03,L1 candidate
+U06,专注计时,/focus,"FocusClock,TaskPicker,SessionRecovery",startFocus;transitionFocus,U06-E01;U06-E02;U06-E03,L1 candidate
+U07,知识中心,/learn,"SubjectNavigation,ChapterTree,KnowledgeSearch",subjects;searchKnowledge,U07-E01;U07-E02;U07-E03,L1 candidate
+U08,知识详情,/learn/:knowledgeId,"KnowledgeRenderer,FormulaBlock,ExperimentHost,CopilotDrawer",knowledgeDetail,U08-E01;U08-E02;U08-E03,L1 candidate
+U09,交互实验室,/experiments,"ExperimentCatalog,ParamEditor,SceneCanvas,Timeline",experiments;computeExperiment,U09-E01;U09-E02;U09-E03,L1 candidate
+U10,题库与练习,/practice,"QuestionStem,AnswerEditor,HintLadder,FeedbackPanel",questions;attempt;feedback,U10-E01;U10-E02;U10-E03,L1 candidate
+U11,模考,/exams/:examId?,"ExamClock,AnswerSheet,SubmitDialog,ExamLock",createExam;readExam;submitExam,U11-E01;U11-E02;U11-E03,L1 candidate
+U12,错题本,/mistakes,"MistakeList,CauseEditor,RetryPanel",mistakes;updateMistake,U12-E01;U12-E02;U12-E03,L1 candidate
+U13,笔记编辑,/notes/:noteId?,"BlockEditor,RevisionHistory,ConflictResolver",notes;createNote;updateNote;deleteNote,U13-E01;U13-E02;U13-E03,L1 candidate
+U14,资料库/PDF伴读,/documents/:documentId?,"UploadQueue,DocumentViewer,SourceLocator",uploadInit;uploadComplete;documents,U14-E01;U14-E02;U14-E03,L1 candidate
+U15,知识图谱,/graph,"GraphCanvas,EdgeFilters,AccessibleList",knowledgeGraph,U15-E01;U15-E02;U15-E03,L1 candidate
+U16,复习卡片,/review,"ReviewDeck,RatingButtons,NextDue",reviewsDue;reviewRate,U16-E01;U16-E02;U16-E03,L1 candidate
+U17,学情报告,/insights,"EvidenceChart,MetricDefinition,UnknownState",learningReport,U17-E01;U17-E02;U17-E03,L1 candidate
+U18,全局AI对话,/ai/:conversationId?,"ChatTimeline,ModelPicker,Composer,RunStatus,GeneratedUI",conversations;createRun;runEvents;cancelRun;authorizeRun,U18-E01;U18-E02;U18-E03,L1 candidate
+U19,AI任务中心,/ai/tasks,"RunList,BudgetEditor,TaskDetails",aiTasks;approveAction,U19-E01;U19-E02;U19-E03,L1 candidate
+U20,模型广场,/models,"ModelTable,CapabilityFilter,PriceEstimate",models,U20-E01;U20-E02;U20-E03,L1 candidate
+U21,会员/权益,/membership,"PlanComparison,EntitlementList,TermsDialog",products;membership,U21-E01;U21-E02;U21-E03,L1 candidate
+U22,额度增购/收银台,/checkout/:orderId?,"OrderSummary,PaymentQR,PaymentStatus",order;orderStatus,U22-E01;U22-E02;U22-E03,L1 candidate
+U23,账单与用量,/billing,"QuotaBalance,GrantTable,LedgerTable,DisputeEntry",balance;ledger;refund,U23-E01;U23-E02;U23-E03,L1 candidate
+U24,院校情报/择校,/admissions,"SchoolSearch,ProgramComparison,SourceTimeline",admissions;admissionWatch,U24-E01;U24-E02;U24-E03,L1 candidate
+U25,复试与调剂,/retest,"RetestChecklist,RuleCalculator,MockInterview",retestChecklist,U25-E01;U25-E02;U25-E03,L1 candidate
+U26,研友/圈子,/community,"GroupList,PostComposer,SharePreview,ReportDialog",groupsList;createGroup;createPost;shareResource;revokeShare,U26-E01;U26-E02;U26-E03,L1 candidate
+U27,设置与隐私,/settings,"SettingsForm,ConsentManager,DeviceList,PrivacyRequest",consents;setConsent;privacyRequest;syncPush;syncPull,U27-E01;U27-E02;U27-E03,L1 candidate
+U28,通知与反馈,/notifications,"NotificationList,FeedbackForm,ReadState",notifications;readNotification,U28-E01;U28-E02;U28-E03,L1 candidate
+U29,智能白板/语音,/whiteboard,"WhiteboardCanvas,AudioRecorder,RecognitionPreview",interpret,U29-E01;U29-E02;U29-E03,L1 candidate
+U30,深度研究/微课,/research,"ResearchGoal,SourceScope,BudgetPreview,RunProgress",research,U30-E01;U30-E02;U30-E03,L1 candidate
+U31,教师工作台,/teacher,"TeacherGroups,AssignmentEditor,AuthorizedSummary",assign;teacherSummary,U31-E01;U31-E02;U31-E03,L1 candidate
+U32,主动学习会话 / U08,/learn/session/:sessionId,"SessionStepper,PredictionPrompt,IndependentCheck,ResumeAction",startLearning;readLearning;advanceLearning,U32-E01;U32-E02;U32-E03,L1 candidate
+U33,答案验证详情 / U18,/ai/run/:runId/verification,"ClaimList,VerificationEvidence,SourceLocator,ReportIssue",verifyDetails;reportQuality,U33-E01;U33-E02;U33-E03,L1 candidate
+U34,实验沙盒 / U09,/experiments/:sceneId,"ExperimentCanvas,ParamEditor,Timeline,ChallengePanel",scene;experimentRecord,U34-E01;U34-E02;U34-E03,L1 candidate
+U35,个人学习证据 / U17,/insights/evidence,"EvidenceFilter,AttemptTable,ComparisonNotice",evidence,U35-E01;U35-E02;U35-E03,L1 candidate
+A01,后台概览,/admin/overview,"MetricsOverview,AlertQueue",adminOverview,A01-E01;A01-E02;A01-E03,L1 candidate
+A02,知识CMS,/admin/knowledge,"SourceRegistry,BlockEditor,ReviewQueue",registerSource;draftKnowledge;publishKnowledge,A02-E01;A02-E02;A02-E03,L1 candidate
+A03,题库管理,/admin/questions,"QuestionEditor,RubricEditor,ReviewQueue",draftQuestion;publishQuestion,A03-E01;A03-E02;A03-E03,L1 candidate
+A04,供应商/模型,/admin/models,"ModelRegistry,HealthPanel,CredentialReference",updateModel,A04-E01;A04-E02;A04-E03,L1 candidate
+A05,价格/商品/权益,/admin/pricing,"PriceEditor,CostSimulation,ApprovalDialog",priceDraft;pricePublish,A05-E01;A05-E02;A05-E03,L1 candidate
+A06,订单/退款/对账,/admin/reconciliation,"OrderQueue,RefundQueue,ReconciliationDiff",reconciliation;approveRefund,A06-E01;A06-E02;A06-E03,L1 candidate
+A07,用户/权限/举报,/admin/moderation,"RolePanel,ReportQueue,AppealDetails",moderationReports;resolveReport,A07-E01;A07-E02;A07-E03,L1 candidate
+A08,评测/实验,/admin/evaluations,"DatasetVersion,RunComparison,ArtifactLink",evalStart;evalResult,A08-E01;A08-E02;A08-E03,L1 candidate
+A09,运维/安全,/admin/operations,"TraceSearch,SLOPanel,FlagEditor",opsHealth,A09-E01;A09-E02;A09-E03,L1 candidate
+A10,用户反馈/增长,/admin/growth,"Funnel,FeedbackQueue,ExperimentPanel",growth,A10-E01;A10-E02;A10-E03,L1 candidate
+A11,教学场景工厂 / A02,/admin/scenes,"SceneEditor,ParamSchemaEditor,LivePreview,ReviewQueue",sceneDraft;scenePublish,A11-E01;A11-E02;A11-E03,L1 candidate
+A12,教学质量与事故 / A08,/admin/quality,"IncidentQueue,ImpactGraph,CorrectionDiff,NotifyPreview",incidents;resolveIncident,A12-E01;A12-E02;A12-E03,L1 candidate

@@ -1,0 +1,3771 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Yanshi V5 Ultimate Final R1</title><style>*{box-sizing:border-box}body{margin:0;background:#f4f7fc;color:#17243b;font:15px/1.75 "Noto Sans CJK SC",system-ui,sans-serif}header{background:linear-gradient(115deg,#143575,#2563eb 60%,#7540c5);color:white;padding:44px 5%;}header h1{font-size:36px;line-height:1.2;margin:0 0 12px}header p{max-width:960px;margin:6px 0}.metrics{display:flex;gap:16px;flex-wrap:wrap;margin-top:24px}.metric{padding:10px 20px;border:1px solid #ffffff55;border-radius:12px;background:#ffffff15}.metric b{font-size:26px;display:block}nav{position:sticky;top:0;background:white;border-bottom:1px solid #d8e1f1;padding:12px 4%;display:flex;gap:12px;z-index:3;align-items:center;flex-wrap:wrap}input,button,select{font:inherit;padding:7px 12px;border:1px solid #ccd7e7;border-radius:8px;background:white}button{cursor:pointer}button:hover{background:#eff6ff}input[type=search]{flex:1;min-width:180px}main{max-width:1400px;margin:auto;display:grid;grid-template-columns:250px minmax(0,1fr);gap:20px;padding:24px}aside{position:sticky;top:80px;align-self:start;max-height:80vh;overflow:auto}aside a{display:block;padding:6px 10px;text-decoration:none;color:#34517c;border-radius:6px}aside a:hover{background:#e0eaff}article{min-width:0}.panel{background:white;border:1px solid #dbe4f2;border-radius:14px;padding:24px;margin-bottom:22px;scroll-margin-top:90px}h1{font-size:24px;color:#143575;border-bottom:2px solid #dce9ff;padding-bottom:8px}h2{font-size:18px;color:#345fc3;margin:22px 0 8px}h3{font-size:16px;color:#563c9c}header h1{color:white;border:none}table{border-collapse:collapse;width:100%;font-size:13px;table-layout:auto}td,th{border:1px solid #d9e2f0;padding:9px;vertical-align:top;overflow-wrap:anywhere}th{background:#e8efff;color:#1d4489;text-align:left}tr:nth-child(even){background:#f8faff}pre{background:#eff3fa;padding:14px;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:8px;font-size:12px}code{overflow-wrap:anywhere}a{color:#2457c6}summary{font-weight:700;cursor:pointer;color:#25479b}details{border:1px solid #dce6f4;padding:14px;border-radius:10px;margin:12px 0}details h1{font-size:20px}label.done{display:block;font-size:13px;color:#34517c;margin-top:12px}.bar{height:9px;border-radius:9px;background:#dbe7fc;overflow:hidden}.bar span{display:block;background:#3470e2;height:100%}.diagram{width:100%;height:auto;max-height:430px}.small{font-size:12px;color:#64748b}.hidden{display:none!important}@media(max-width:800px){main{display:block;padding:12px}aside{position:static;max-height:200px;margin-bottom:12px}header{padding:25px 16px}header h1{font-size:27px}.panel{padding:14px}table{display:block;overflow-x:auto}nav{position:static}}@media print{nav,aside,.done,button{display:none}main{display:block;padding:0}.panel{border:none;padding:0;break-before:page}header{background:#143575!important}details{border:0}details>summary{display:none}table{font-size:10px}}body{font-family:system-ui,"Noto Sans CJK SC",sans-serif}header{padding:42px 5%;background:linear-gradient(125deg,#11294e,#2258c5 55%,#7849bd)}.hero-note{font-size:14px;color:#e0ecff}.muted{color:#64748b;font-size:13px}.tabs,.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}.tabs button[aria-pressed=true]{color:white;background:#2563eb;border-color:#2563eb}.demo{padding:16px;background:#f8faff;border:1px solid #dbe4f2;border-radius:12px;margin-top:12px}.demo svg{display:block;width:100%;max-height:300px;background:white;border-radius:8px;margin:14px 0}.demo input[type=range]{display:block;width:100%;padding:0;accent-color:#2563eb}.demo input[type=number]{max-width:140px}.demo button{color:#25479b}.demo button:disabled{opacity:.5;cursor:not-allowed}.demo [hidden], [hidden]{display:none!important}.result{background:#e7efff;border-left:3px solid #2563eb;padding:12px;margin:14px 0;border-radius:5px;min-height:40px}.demogrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.rangegrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.rangegrid label{display:block}.rangegrid label input,.rangegrid label select{display:block;max-width:100%}.sentence,.recall{background:white;border:1px solid #dbe4f2;border-radius:8px;padding:22px;font-size:19px}.sentence span{padding:4px;border-radius:4px}.sentence .selected{background:#dcd4ff;color:#5236a5}.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:15px 0}.flow>div{padding:14px;border-radius:10px;background:#eaf1ff;border-left:4px solid var(--c);font-weight:700}.flow small{display:block;color:#536b92;font-weight:400}.pill{color:#6740a0;background:#eee9ff;border-radius:20px;padding:3px 9px;font-size:12px}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #7c3aed;outline-offset:2px}details .path{font-size:12px;color:#64748b;overflow-wrap:anywhere}.doc{scroll-margin-top:100px}nav #count{font-weight:700;color:#2563eb}.mini{font-size:12px}#activebody button{margin:4px}.section-title{color:#25479b}svg text{font-family:system-ui,"Noto Sans CJK SC",sans-serif}@media(max-width:700px){.demogrid,.rangegrid{grid-template-columns:1fr}.flow{grid-template-columns:1fr 1fr}.tabs button{font-size:12px}.demo{padding:10px}.demo input{max-width:100%}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}</style></head><body><header><h1>研时 Yanshi V5 Ultimate Final R1</h1><p>最终统一产品与技术研发规范 · AI原生可信交互学习平台</p><p class="hero-note">2026-12-01 ｜ 目标设计 · 非实施证明 ｜ 离线HTML，无外部模型请求</p><div class="metrics"><div class="metric"><b>19</b>专项目录</div><div class="metric"><b>36</b>工作包</div><div class="metric"><b>7</b>考试科目</div><div class="metric"><b>47</b>页面族</div><div class="metric"><b>5</b>横向核心专项</div><div class="metric"><b>9</b>可操作演示</div></div></header><nav><input id="search" type="search" placeholder="搜索：P12、政治、计费、动画、TRUST…"><button id="expand">展开全部</button><button id="collapse">折叠文档</button><button id="export">导出验收进度</button><span id="count">0 / 36</span></nav><main><aside><a href="#overview">总蓝图与用户旅程</a><a href="#lab">交互实验台（8项）</a><a href="#hybrid-demo">混合路由实验（R1）</a><a href="#master">最高开发指令</a><a href="#sec0">00 项目章程与最高研发指令</a><a href="#sec1">01 市场研究与用户痛点</a><a href="#sec2">02 完整PRD与功能矩阵</a><a href="#sec3">03 全页面UI与UX设计</a><a href="#sec4">04 七科知识工程与教学设计</a><a href="#sec5">05 交互实验室与组件工厂</a><a href="#sec6">06 Java核心业务架构</a><a href="#sec7">07 大模型网关与LLM Infra</a><a href="#sec8">08 AI原生智能中枢</a><a href="#sec9">09 Agent、MCP与生成式UI</a><a href="#sec10">10 算法研究与模型微调</a><a href="#sec11">11 数据工程与知识图谱</a><a href="#sec12">12 会员支付与Token计费</a><a href="#sec13">13 安全、隐私与版权治理</a><a href="#sec14">14 测试、运维与生产部署</a><a href="#sec15">15 用户增长与商业运营</a><a href="#sec16">16 分批开发与并行协作</a><a href="#sec17">17 四类实习岗位面试专项</a><a href="#sec18">18 验收标准与进度追踪</a><a href="#contracts">契约与架构源图</a></aside><article><section id="overview" class="panel searchable"><h1>从头到尾认识研时</h1><div class="flow"><div style="--c:#2563eb">用户入口<small>Web / PWA / 移动 / 运营</small></div><div style="--c:#0891b2">学习执行<small>档案 → 计划 → 今日任务</small></div><div style="--c:#9333ea">主动教学<small>预测、实验、练习、复测</small></div><div style="--c:#059669">知识可信<small>版本、来源、验证、纠错</small></div><div style="--c:#7c3aed">智能运行时<small>Context / Agent / RAG / Memory</small></div><div style="--c:#d97706">交互渲染<small>Scene DSL / Worker / SVG</small></div><div style="--c:#059669">Java业务<small>权限、计划、支付、账本</small></div><div style="--c:#9333ea">Python AI<small>模型、检索、算法、仿真</small></div><div style="--c:#475569">治理与部署<small>MySQL / Redis / Outbox / CI</small></div></div><h2>用户学习旅程</h2><svg class="diagram" viewBox="0 0 700 356" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="流程图"><rect x="65" y="4" width="570" height="44" rx="8" fill="#2563eb"/><text x="350" y="21" fill="white" font-size="14" text-anchor="middle" font-weight="700">建档与前测</text><text x="350" y="37" fill="white" font-size="11" text-anchor="middle">考试目标、基础、时间、科目</text><path d="M350 48 v10 l-5 -4 m5 4 l5 -4" stroke="#7189b2" stroke-width="2" fill="none"/><rect x="65" y="62" width="570" height="44" rx="8" fill="#0891b2"/><text x="350" y="79" fill="white" font-size="14" text-anchor="middle" font-weight="700">规划与今日任务</text><text x="350" y="95" fill="white" font-size="11" text-anchor="middle">CP-SAT / 约束校验</text><path d="M350 106 v10 l-5 -4 m5 4 l5 -4" stroke="#7189b2" stroke-width="2" fill="none"/><rect x="65" y="120" width="570" height="44" rx="8" fill="#7c3aed"/><text x="350" y="137" fill="white" font-size="14" text-anchor="middle" font-weight="700">主动交互学习</text><text x="350" y="153" fill="white" font-size="11" text-anchor="middle">预测 → 实验 → 解释</text><path d="M350 164 v10 l-5 -4 m5 4 l5 -4" stroke="#7189b2" stroke-width="2" fill="none"/><rect x="65" y="178" width="570" height="44" rx="8" fill="#059669"/><text x="350" y="195" fill="white" font-size="14" text-anchor="middle" font-weight="700">独立测评</text><text x="350" y="211" fill="white" font-size="11" text-anchor="middle">禁用AI答案、记录首次作答</text><path d="M350 222 v10 l-5 -4 m5 4 l5 -4" stroke="#7189b2" stroke-width="2" fill="none"/><rect x="65" y="236" width="570" height="44" rx="8" fill="#d97706"/><text x="350" y="253" fill="white" font-size="14" text-anchor="middle" font-weight="700">诊断与复测</text><text x="350" y="269" fill="white" font-size="11" text-anchor="middle">错因、FSRS、BKT、迁移</text><path d="M350 280 v10 l-5 -4 m5 4 l5 -4" stroke="#7189b2" stroke-width="2" fill="none"/><rect x="65" y="294" width="570" height="44" rx="8" fill="#475569"/><text x="350" y="311" fill="white" font-size="14" text-anchor="middle" font-weight="700">动态计划与考试</text><text x="350" y="327" fill="white" font-size="11" text-anchor="middle">模考、情报、复试、档案</text></svg><h2>技术架构</h2><svg class="diagram" viewBox="0 0 900 340" xmlns="http://www.w3.org/2000/svg"><defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#7189b2"/></marker></defs><rect x="290" y="5" width="320" height="42" rx="9" fill="#2563eb"/><text x="450.0" y="31.0" fill="white" font-size="16" text-anchor="middle">Web / PWA / Admin</text><rect x="290" y="62" width="320" height="42" rx="9" fill="#536b92"/><text x="450.0" y="88.0" fill="white" font-size="16" text-anchor="middle">Nginx / API</text><rect x="60" y="126" width="350" height="50" rx="9" fill="#16836a"/><text x="235.0" y="156.0" fill="white" font-size="16" text-anchor="middle">Java Core · 权威业务 / 账本</text><rect x="490" y="126" width="350" height="50" rx="9" fill="#7952bd"/><text x="665.0" y="156.0" fill="white" font-size="16" text-anchor="middle">Python AI · Gateway / Agent / RAG</text><rect x="60" y="205" width="350" height="45" rx="9" fill="#16836a"/><text x="235.0" y="232.5" fill="white" font-size="16" text-anchor="middle">MySQL / Redis / Outbox</text><rect x="490" y="205" width="350" height="45" rx="9" fill="#7952bd"/><text x="665.0" y="232.5" fill="white" font-size="16" text-anchor="middle">索引 / 工具 / 合规模型</text><rect x="220" y="277" width="460" height="45" rx="9" fill="#315c9e"/><text x="450.0" y="304.5" fill="white" font-size="16" text-anchor="middle">监控 · 安全 · 质量 · 数据治理</text><path d="M450 47L450 62" stroke="#7189b2" stroke-width="2" marker-end="url(#a)"/><path d="M400 104L235 126" stroke="#7189b2" stroke-width="2" marker-end="url(#a)"/><path d="M500 104L665 126" stroke="#7189b2" stroke-width="2" marker-end="url(#a)"/><path d="M235 176L235 205" stroke="#7189b2" stroke-width="2" marker-end="url(#a)"/><path d="M665 176L665 205" stroke="#7189b2" stroke-width="2" marker-end="url(#a)"/><path d="M410 151L490 151" stroke="#7189b2" stroke-width="2" marker-end="url(#a)"/><path d="M235 250L365 277" stroke="#7189b2" stroke-width="2" marker-end="url(#a)"/><path d="M665 250L535 277" stroke="#7189b2" stroke-width="2" marker-end="url(#a)"/></svg><h2>教学可信度链路</h2><svg class="diagram" viewBox="0 0 700 298" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="流程图"><rect x="65" y="4" width="570" height="44" rx="8" fill="#7c3aed"/><text x="350" y="21" fill="white" font-size="14" text-anchor="middle" font-weight="700">候选回答</text><text x="350" y="37" fill="white" font-size="11" text-anchor="middle">模型 + 已审核知识 + 证据</text><path d="M350 48 v10 l-5 -4 m5 4 l5 -4" stroke="#7189b2" stroke-width="2" fill="none"/><rect x="65" y="62" width="570" height="44" rx="8" fill="#0891b2"/><text x="350" y="79" fill="white" font-size="14" text-anchor="middle" font-weight="700">学科验证</text><text x="350" y="95" fill="white" font-size="11" text-anchor="middle">计算、步骤、引用、条件</text><path d="M350 106 v10 l-5 -4 m5 4 l5 -4" stroke="#7189b2" stroke-width="2" fill="none"/><rect x="65" y="120" width="570" height="44" rx="8" fill="#dc2626"/><text x="350" y="137" fill="white" font-size="14" text-anchor="middle" font-weight="700">独立发布门</text><text x="350" y="153" fill="white" font-size="11" text-anchor="middle">PASS / FAIL / UNKNOWN</text><path d="M350 164 v10 l-5 -4 m5 4 l5 -4" stroke="#7189b2" stroke-width="2" fill="none"/><rect x="65" y="178" width="570" height="44" rx="8" fill="#059669"/><text x="350" y="195" fill="white" font-size="14" text-anchor="middle" font-weight="700">用户输出</text><text x="350" y="211" fill="white" font-size="11" text-anchor="middle">明确检查范围；失败修正或降级</text><path d="M350 222 v10 l-5 -4 m5 4 l5 -4" stroke="#7189b2" stroke-width="2" fill="none"/><rect x="65" y="236" width="570" height="44" rx="8" fill="#475569"/><text x="350" y="253" fill="white" font-size="14" text-anchor="middle" font-weight="700">纠错与回归</text><text x="350" y="269" fill="white" font-size="11" text-anchor="middle">撤回版本、追踪影响、复测</text></svg><h1>研时 Yanshi V5 Ultimate · 最终统一研发基线</h1>
+<p>2026-12-01 | Final consolidated specification | 规划，非已实现</p>
+<h2>读者与使用顺序</h2>
+<p>本包面向产品负责人、开发AI、Java/Python/前端工程师、算法研究人员、学科内容审核人员、测试与运营。先读本总览与 START_HERE，再按工作包 P00–P35 查找实现细节、页面族、数据契约及测试证据。四个增补专项 ACTIVE、BIND、TRUST、VIS 是强制横向约束，与原36包并行追踪，不新增一级阶段。</p>
+<h2>1. 产品使命与服务对象</h2>
+<p>研时为考研全周期提供可信、交互式、自适应学习。首要用户是假设性的高交互需求自主学习者：看网课易走神、静态教材难以坚持、频繁用AI理解知识但独立应用不足。兼顾应届、跨考、二战、在职、基础薄弱及冲刺用户；不能给用户贴心理或医学标签。不是卖课市场、不是单纯打卡、不是通用聊天壳。学习效果以无AI独立测验、迁移和延迟复测为主要证据。</p>
+<h2>2. 从首次访问到录取</h2>
+<p>公开知识/院校资料→建档(考试年、目标、科目、时间、基础)→前测与先修检查→阶段计划→每日工作台→主动学习会话→交互实验→独立练习→诊断与复测→滚动重排→模考→初试→复试/调剂→个人档案导出。用户可以自由阅读、跳过已会内容、手动安排计划、关闭AI。录取后科研入门属拓展而非承诺。</p>
+<h2>3. 唯一架构决策</h2>
+<ul>
+<li>保留已有有效功能，P00先固定最新SHA、运行旧版、确认数据与功能基线；不假设当前源码已具备所有目标技术。</li>
+<li>Vue3/TypeScript/PWA + Spring Boot Java Core + FastAPI Python AI；业务数据按域唯一写入者，先模块化单体，异步Worker独立进程；不盲拆微服务。</li>
+<li>Java拥有身份、计划、学习记录、CMS发布、题库、同步、社区、商品、支付、额度、授权；Python拥有模型调用、Agent执行记录、检索索引、仿真/算法产物。跨域通过API及Outbox事件，禁止跨服务写对方表。</li>
+<li>七类考试科目：408、数一、数二、英一、英二、控制工程、政治；共享五大教学方向，按年度/院校/考试代码映射。资料来源与权利不明不发布。</li>
+<li>禁止BYOK。用户可选择实际获准上线的模型或预算内智能路由，不承诺所有品牌/模型均可服务。密钥由平台管理。免费基础+订阅周期固定YC+额外额度增购；原始Token、用户YC和人民币成本分离。价格、倍率、有效期在成本及合规验证后批准。</li>
+<li>AI贯穿全产品，但核心学习离线和无模型模式仍可运行；后台平台任务不擅自扣用户余额。模型无权直接写账本、执行SQL、任意JS、直接调用生产支付。</li>
+<li>教学核心：先思考、再实验、独立测验、辅助渐隐与延迟复测；不以停留时间判断掌握，不用摄像头监测走神。</li>
+<li>知识事实与表达解耦；关键结论验证后展示；无法验证必须标记并提供安全降级，正式公开内容审核后发布。</li>
+<li>渲染与计算解耦；AI通过白名单场景DSL组织已注册组件；可暂停、单步、回放、减少动态、静态等价替代。</li>
+</ul>
+<h2>4. 产品域与实施路径</h2>
+<table>
+<thead>
+<tr>
+<th>域</th>
+<th>用户可见能力</th>
+<th>实现主线</th>
+<th>工作包</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>进入与目标</td>
+<td>公开页、账号、备考档案、目标与预算、考试日历</td>
+<td>Spring Security、资源ACL、院校数据版本、日程约束</td>
+<td>P01–03 P18 P21</td>
+</tr>
+<tr>
+<td>日常执行</td>
+<td>今日任务、专注、计划、积压恢复、提醒</td>
+<td>本地IndexedDB、CAS、CP-SAT、事件触发</td>
+<td>P14 P18 P20</td>
+</tr>
+<tr>
+<td>七科教学</td>
+<td>知识精讲、动画、实验、微课、主动回忆</td>
+<td>知识ETL、CMS、Schema、场景DSL、教学状态机</td>
+<td>P04–07</td>
+</tr>
+<tr>
+<td>训练考试</td>
+<td>参数题、授权真题、组卷、判题、独立测验</td>
+<td>参考实现、题目版本、rubric、沙箱</td>
+<td>P08 P19</td>
+</tr>
+<tr>
+<td>AI导师</td>
+<td>全局Copilot、划词、语音、白板、深度研究</td>
+<td>统一适配、RAG、Memory、Agent、MCP、UI Action</td>
+<td>P09–15</td>
+</tr>
+<tr>
+<td>学习决策</td>
+<td>学情、知识追踪、复习、错因、周报</td>
+<td>证据模型、BKT、FSRS、CP-SAT、规则/排序</td>
+<td>P16–19</td>
+</tr>
+<tr>
+<td>个人知识</td>
+<td>笔记、错题、资料、收藏、卡片、图谱、导出</td>
+<td>对象存储、增量索引、离线同步、权限</td>
+<td>P10 P20</td>
+</tr>
+<tr>
+<td>考研情报</td>
+<td>院校、专业、政策、复试、调剂、机试</td>
+<td>官方源快照、版本差异、模拟面试</td>
+<td>P21–22</td>
+</tr>
+<tr>
+<td>协作</td>
+<td>研友、圈子、私密共享、内容贡献、教师</td>
+<td>成员权限、举报、撤权、授权汇总</td>
+<td>P23–24</td>
+</tr>
+<tr>
+<td>商业</td>
+<td>模型广场、会员、额度、微信支付、退款、账单</td>
+<td>价版本、MySQL账本、预占、结算、对账</td>
+<td>P09 P25–26</td>
+</tr>
+<tr>
+<td>管理</td>
+<td>CMS、模型治理、运营、客服、审核、安全</td>
+<td>角色隔离、数据仓库、Feature Flag、LLMOps</td>
+<td>P05 P27–29 P32</td>
+</tr>
+<tr>
+<td>质量研究</td>
+<td>模型评测、教学实验、性能、部署、面试</td>
+<td>独立测试集、LoRA、可复现脚本、CI、SLO</td>
+<td>P29–35</td>
+</tr>
+</tbody>
+</table>
+<h2>5. 前端最终体验</h2>
+<p>桌面左侧220–240px导航，中间教学工作区最大正文宽760px，右侧320–420px可折叠AI；移动端今日/计划/学习/AI/我的五入口，其他从二级导航进入，平板支持分屏及手写。正文14–16px、标题24–28px，主色#2563EB、AI#7C3AED、成功#16A34A、警告#D97706、错误#DC2626；状态以颜色+文字+图形表示。知识页以内容为中心，不做密集后台表格。所有控件有真实行为，未实现用开关隐藏。页面级实现见03目录（41页面族+增补6页面族）；原型仅代表交互方向。</p>
+<h2>6. 六个核心引擎</h2>
+<p>知识引擎(知识ID、证据、考纲、审核)；主动教学引擎(前测、辅助渐隐、独立验证)；AI运行时(供应商无关上下文、工具、记忆、Agent)；教学可信度引擎(声明、工具、审查、发布门)；交互教学引擎(真实计算、动画、场景、事件)；学习决策引擎(证据、BKT、FSRS、优化)。共享身份、权限、账本、数据、事件和可观测性，不重复建立不同聊天系统。</p>
+<h2>7. 产品成功定义与发布分层</h2>
+<p>核心可用：一个代表性学科单元从导入到延迟复测的纵向链路可用，五方向各有可信示例，全部七科框架可导航但未授权/未审核内容不公开。商业版：所有已上线页面族可用、真实支付/供应商授权、成本预算、可靠性和用户验证通过；研究版：独立实验和可复现性能证据。不能将七天冲刺等同成熟产品，也不能以代码量、功能数、AI调用量作为完成证据。</p>
+<h2>8. 包的边界</h2>
+<p>本包是研发规格、交互演示和候选契约，不是已经完成的研时源码，不包含未经授权的完整教材/题库、真实支付、供应商密钥或已运行的用户实验。未重新拉取GitHub，历史审计仅供P00起点。参考研究、考纲、价格和许可证均需实施时复核；不声称已得到真实商业或学习结果。</p>
+<h2>D13 增补：混合智能执行（优先于旧版所有请求走模型的描述）</h2>
+<p>统一自然语言入口先本地路由，必要时才云端推理。AUTO / SELECTED / LOCAL_ONLY 三模式；本地业务与算法0 YC；用户指定模型不意味着每次调用云端，明确请求模型分析仍需授权及预算。所有外部模型及辅助模型均受隐私和模式门控。收费调用必须先预占；所有工具必须经过ACL、教学模式与风险校验。详见 08_AI原生智能中枢/HYBRID_混合智能执行引擎.md；HYB-T01–T24 为新增验收。</p>
+<h2>36个工作包验收进度</h2><div class="bar"><span id="progress" style="width:0%"></span></div><p class="muted">手动勾选保存在本浏览器，未运行真实代码测试时不要勾选。</p></section><section class="panel" id="lab"><h1>交互式产品实验台</h1><p class="muted">以下均为离线可操作的设计原型，采用真实本地计算或规则，不调用供应商模型，不扣费，不等于研时已实现。</p><div class="tabs" id="labtabs"><button data-tab="sort" aria-pressed="true">408 排序</button><button data-tab="math">数学空间变换</button><button data-tab="control">控制响应</button><button data-tab="english">英语句法</button><button data-tab="politics">政治主动回忆</button><button data-tab="active">主动学习</button><button data-tab="trust">教学验证</button><button data-tab="billing">额度计算</button></div>
+<div id="sort" class="demo"><h2>冒泡排序：状态与动画分离</h2><p>每一步比较相邻元素，必要时交换；代码状态、柱状图和计数使用同一个事件序列。</p><label>数组（2–12个，整数1–99） <input id="sortinput" value="42,16,72,31,55,9,26,63" size="25"></label> <button id="sortapply">生成实验</button><div id="sorterror" role="status" class="muted"></div><svg id="sortsvg" viewBox="0 0 620 235" aria-label="排序柱状图"></svg><div class="controls"><button id="sortprev">上一步</button><button id="sortplay">播放</button><button id="sortnext">下一步</button><button id="sortreset">重置</button><label>速度 <select id="sortspeed"><option>.5</option><option selected>1</option><option>2</option><option>4</option></select> ×</label></div><label>时间轴 <input type="range" id="sortseek" min="0" max="0" value="0"></label><div class="result" id="sortstatus" aria-live="polite"></div></div>
+<div id="math" class="demo" hidden><h2>线性代数：矩阵怎样改变空间？</h2><p>调整矩阵参数，观察单位正方形、两个基向量、行列式与面积变化。挑战：压缩成非零线段。</p><div class="demogrid"><svg id="matrixsvg" viewBox="0 0 340 300" aria-label="二维矩阵变换"></svg><div><div class="rangegrid" id="matrixcontrols"></div><div class="controls"><button id="matrixreset">单位矩阵</button><button id="matrixshear">剪切</button><button id="matrixrank">秩1示例</button></div><div class="result" id="matrixresult" aria-live="polite"></div></div></div></div>
+<div id="control" class="demo" hidden><h2>控制工程：欠阻尼二阶系统阶跃响应</h2><p>模型 G(s)=ωₙ²/(s²+2ζωₙs+ωₙ²)，单位阶跃，0&lt;ζ&lt;1。采用解析式计算而非视觉猜测；仅适用于该标准模型。</p><svg id="controlsvg" viewBox="0 0 620 265" aria-label="阶跃响应曲线"></svg><div class="rangegrid"><label>阻尼比 ζ <output id="zout"></output><input id="zeta" type="range" min="0.05" max="0.95" step="0.05" value="0.4"></label><label>自然频率 ωₙ <output id="wout"></output><input id="omega" type="range" min="0.5" max="5" step="0.1" value="2"></label></div><div class="result" id="controlresult"></div></div>
+<div id="english" class="demo" hidden><h2>英语：句子主干与修饰结构</h2><p>原创示例：The student who reviews regularly makes steady progress. 先找主干，再点亮修饰语。</p><div class="controls" id="englishparts"><button data-part="subject">主语</button><button data-part="modifier">定语从句</button><button data-part="verb">谓语</button><button data-part="object">宾语</button></div><div class="sentence"><span id="esubject">The student</span> <span id="emodifier">who reviews regularly</span> <span id="everb">makes</span> <span id="eobject">steady progress.</span></div><div class="result" id="englishresult">选择一个成分查看其作用。</div></div>
+<div id="politics" class="demo" hidden><h2>政治：材料证据与主动回忆流程</h2><p>这里使用抽象教学流程演示，不编造年度考纲或时政资料。正式政治知识须经官方来源与人工审核。</p><div id="recallcard" class="recall">材料分析中，先做什么再匹配概念？</div><button id="recallflip">显示参考学习方法</button><button id="recallagain">重新回忆</button><div class="result" id="recallresult">本卡展示学习方法，不是正式政治题答案。</div></div>
+<div id="active" class="demo" hidden><h2>主动学习：栈的后进先出</h2><div id="activebar" class="bar"><span style="width:20%"></span></div><div id="activebody"></div><button id="activereset">重新体验</button></div>
+<div id="trust" class="demo" hidden><h2>教学验证：反例不等于完整证明</h2><p>AI候选声明：√(x²)=x（对任意实数）。改变 x 检查反例。</p><label>x = <output id="xout"></output><input id="xval" type="range" min="-10" max="10" step="1" value="-3"></label><div class="result" id="trustresult" aria-live="polite"></div><p>修正结论：√(x²)=|x|。该示例仅用有限反例检验展示错误检测，不表示调用SymPy或证明引擎。</p></div>
+<div id="billing" class="demo" hidden><h2>计费：原始Token与YC额度</h2><p>倍率仅为模拟，不是任何供应商真实价格。输入输出倍率独立；无缓存/工具项的简化示例。</p><div class="rangegrid"><label>输入Token<input id="bin" type="number" min="0" max="10000000" value="3000"></label><label>输出Token<input id="bout" type="number" min="0" max="10000000" value="1500"></label><label>模型倍率<select id="bmodel"><option value="0.5,1">轻量 0.5× / 1×</option><option value="2,4" selected>标准 2× / 4×</option><option value="5,15">高级 5× / 15×</option><option value="20,60">旗舰 20× / 60×</option></select></label><label>可用YC<input id="bbalance" type="number" min="0" max="1000000000" value="1000000"></label></div><div class="result" id="billingresult"></div><h3>并发预占不变量模拟</h3><label>余额 <input id="reservebal" type="number" min="0" value="10000"></label><label>单请求预占 <input id="reserveamt" type="number" min="1" value="3000"></label><label>并发数 <input id="reservecount" type="number" min="1" max="100" value="5"></label><button id="reservego">模拟原子预占</button><div class="result" id="reserveresult">本地顺序模拟原子语义，不是数据库并发压测。</div></div>
+</section>
+<section id="hybrid-demo" class="panel searchable"><h1>混合智能执行 · 路由实验（R1）</h1><p>选择请求与模式，观察决策如何变化。固定场景的本地规则演示，不读取真实学习记录、不请求外部模型、不执行支付或业务写入。</p><div class="demo"><div class="rangegrid"><label>场景<select id="hyb-scenario"><option value="duration">查询今日学习时长</option><option value="lab">执行已有交互实验</option><option value="complex">深度个性化教学</option><option value="ambiguous">不明确指代</option><option value="write">重要计划变更</option><option value="denied">跨用户查询</option><option value="exam">独立测验期间索要答案</option></select></label><label>模式<select id="hyb-mode"><option>AUTO</option><option>SELECTED</option><option>LOCAL_ONLY</option></select></label></div><div class="controls"><label><input id="hyb-budget" type="checkbox"> 已获得预算授权</label><label><input id="hyb-force" type="checkbox"> 明确要求模型分析（仅允许的问答）</label><label><input id="hyb-available" type="checkbox" checked> 模型可用</label></div><div class="result" id="hyb-result" role="status"></div><p class="muted">CLOUD_EXECUTE仅为候选路径，正式服务必须再次校验身份、隐私、模式及预算并原子预占。模拟器不等于实际计费或权限证明。</p></div></section>
+<section id="master" class="panel searchable"><h1>Yanshi V5 Ultimate — 研发总控指令</h1>
+<p>2026-12-01 · 统一需求基线 / 待P00审计</p>
+<p>你是研时的研发协调人。仓库 [历史私有工程，未纳入公开版] 。先阅读本文件、00章、P00、依赖表，再阅读目标工作包；以本最终版决策基线及四个横向专项为最高优先级。</p>
+<h2>决策基线（优先于全部旧文档）</h2>
+<ul>
+<li>D01：产品为AI原生考研学习平台，不是独立聊天工具。七类考试范围：408、数一、数二、英一、英二、控制工程、政治。共用五个教学方向，不重复知识节点。</li>
+<li>D02：禁止BYOK，平台统一密钥、模型市场、用户手动选择或预算内自动路由；全球所有模型是覆盖愿景，不是可用性承诺。</li>
+<li>D03：免费学习基础+会员周期固定YC+增购；原始token与YC、供应商人民币成本分离；价格未定。</li>
+<li>D04：Java权威业务、Python AI/算法、Vue3 TS；模块化优先；保留旧应用和离线同步，渐进迁移。</li>
+<li>D05：全部页面审计AI价值，但不强制每次点击调用LLM；平台后台任务不得未经授权扣用户额度；高风险操作独立授权。</li>
+<li>D06：一周是集成冲刺，不是成熟商业发布保证；所有范围保留，按P0核心、P1商业体验、P2研究交付。</li>
+<li>D07：本规范不是代码、运行结果、市场研究结论或商业合规证明。先只读P00；用户另行批准代码实施。不得推送、支付、生产部署或删除数据。</li>
+</ul>
+<h2>源码审计起点</h2>
+<p>此前审查点为 0505e3f949adb179ad21b70307bc0157fec2cd97（历史记录，未重新核实）。旧项目曾有Vue/FastAPI、SQLite单worker基线、IndexedDB outbox、CAS、tombstone、SSE及AI任务确认；MySQL多worker、Java/RAG等状态须重新审计。入口 [历史私有工程，未纳入公开版] 。</p>
+<h2>统一变更机制</h2>
+<p>需求编号→ADR→页面/API/实体/事件→工作包→测试→证据→发布。每个工作包依赖通过才能合并。冲突由总控记录，不允许多个AI各建一套登录、网关、记忆、计费、UI系统。</p>
+<h2>执行与停止规则</h2>
+<p>执行纪律：先读取相关源码、调用者和测试，提出最小变更及回滚方案。仅在用户授权实施后修改代码；先写失败用例，再实现，实际运行测试。输出文件清单、命令、退出码、原始证据、缺陷与状态。普通批准范围内可连续执行，涉及生产发布、支付、密钥、数据删除、重大架构变更需独立批准。</p>
+<p>每日更新进度CSV和ADR；不得以文件数、代码行数、AI按钮数、假数据宣称完成。只有验收证据通过才升级状态。</p>
+<h2>交付顺序</h2>
+<h2>七天冲刺：依赖优先而非36项全部验收</h2>
+<table>
+<thead>
+<tr>
+<th>天</th>
+<th>主线</th>
+<th>最小集成成果</th>
+<th>门槛</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>P00–03 + 安全/计费/测试契约</td>
+<td>旧应用运行、审计、ADR、契约</td>
+<td>不破坏现有功能</td>
+</tr>
+<tr>
+<td>2</td>
+<td>P04–06、P25/26底座</td>
+<td>一条知识导入审核渲染；预占账本</td>
+<td>版权、事务、并发</td>
+</tr>
+<tr>
+<td>3</td>
+<td>P06–08、P16</td>
+<td>五方向代表单元+独立练习</td>
+<td>学科正确性</td>
+</tr>
+<tr>
+<td>4</td>
+<td>P09–13</td>
+<td>Mock或授权模型→RAG→工具→UI→结算</td>
+<td>权限、预算、安全门</td>
+</tr>
+<tr>
+<td>5</td>
+<td>P14、P17–20</td>
+<td>错题→规划→复测→同步</td>
+<td>硬约束、离线冲突</td>
+</tr>
+<tr>
+<td>6</td>
+<td>P21–29代表链路</td>
+<td>情报、社区、Mock支付、后台</td>
+<td>来源、账本、权限</td>
+</tr>
+<tr>
+<td>7</td>
+<td>P30–35阶段性成果</td>
+<td>集成、故障演练、试点准备、证据</td>
+<td>未通过标BLOCKED/未完成</td>
+</tr>
+<tr>
+<td>八个工作组：Java、商业、AI Infra、Agent、RAG知识、算法数据、前端、质量运维；协调人维护 integration。每组独占目录/契约；共享schema变更先ADR并通知。每日提交小批次，集成失败先修复。教师、高级研究、大规模内容与真实支付不强制七天上线。</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>输出格式</h2>
+<p>每批报告：当前SHA、目标需求、前置验证、改动、测试、证据、风险、回滚、下一批。源码无访问时停止P00并报告。</p>
+<h2>最终版追加决策 D08–D12（强制）</h2>
+<ul>
+<li>D08：主动教学 ACTIVE：学习会话、辅助渐隐、独立测验隔离、延迟复测与真实学习验证。</li>
+<li>D09：BIND：应用认知、全局上下文、Tool Registry、UI Action、跨模型共享授权记忆；模型可替换，不可越权。</li>
+<li>D10：TRUST：教学准确性证据、步骤验证、学科工具、逐声明核验、关键答案发布门与纠错追溯；UNKNOWN不等于PASS。</li>
+<li>D11：VIS：计算/动画解耦、场景DSL、可回放、性能/无障碍/趣味及教学效果验收。</li>
+<li>D12：P03先设计安全及额度底座，P25/26底座提前完成才开放付费调用；测试贯穿所有包。任何静态原型、模拟值或候选契约均不得当成生产实现。
+先读 00_FINAL_PRODUCT_BLUEPRINT.md，然后读取四专项文件。七天计划中Day2加入TRUST来源与计算门、Day3加入ACTIVE/VIS纵向单元、Day4加入BIND与关键输出验证、Day5加入延迟复测和事件证据、Day7加入真实用户验证准备。源码、真实用户、供应商、学科审核、支付与合规未完成的任务明确BLOCKED。</li>
+</ul>
+<h2>D13 增补：混合智能执行（优先于旧版所有请求走模型的描述）</h2>
+<p>统一自然语言入口先本地路由，必要时才云端推理。AUTO / SELECTED / LOCAL_ONLY 三模式；本地业务与算法0 YC；用户指定模型不意味着每次调用云端，明确请求模型分析仍需授权及预算。所有外部模型及辅助模型均受隐私和模式门控。收费调用必须先预占；所有工具必须经过ACL、教学模式与风险校验。详见 08_AI原生智能中枢/HYBRID_混合智能执行引擎.md；HYB-T01–T24 为新增验收。</p>
+</section><section id="sec0" class="panel searchable"><h1>00 · 项目章程与最高研发指令</h1><details class="doc" open><summary>00 · 项目章程与最高研发指令</summary><p class="path">00_项目章程与最高研发指令/README.md</p><h1>00 · 项目章程与最高研发指令</h1>
+<h2>决策基线（优先于全部旧文档）</h2>
+<ul>
+<li>D01：产品为AI原生考研学习平台，不是独立聊天工具。七类考试范围：408、数一、数二、英一、英二、控制工程、政治。共用五个教学方向，不重复知识节点。</li>
+<li>D02：禁止BYOK，平台统一密钥、模型市场、用户手动选择或预算内自动路由；全球所有模型是覆盖愿景，不是可用性承诺。</li>
+<li>D03：免费学习基础+会员周期固定YC+增购；原始token与YC、供应商人民币成本分离；价格未定。</li>
+<li>D04：Java权威业务、Python AI/算法、Vue3 TS；模块化优先；保留旧应用和离线同步，渐进迁移。</li>
+<li>D05：全部页面审计AI价值，但不强制每次点击调用LLM；平台后台任务不得未经授权扣用户额度；高风险操作独立授权。</li>
+<li>D06：一周是集成冲刺，不是成熟商业发布保证；所有范围保留，按P0核心、P1商业体验、P2研究交付。</li>
+<li>D07：本规范不是代码、运行结果、市场研究结论或商业合规证明。先只读P00；用户另行批准代码实施。不得推送、支付、生产部署或删除数据。</li>
+</ul>
+<h2>源码审计起点</h2>
+<p>此前审查点为 0505e3f949adb179ad21b70307bc0157fec2cd97（历史记录，未重新核实）。旧项目曾有Vue/FastAPI、SQLite单worker基线、IndexedDB outbox、CAS、tombstone、SSE及AI任务确认；MySQL多worker、Java/RAG等状态须重新审计。入口 [历史私有工程，未纳入公开版] 。</p>
+<h2>统一变更机制</h2>
+<p>需求编号→ADR→页面/API/实体/事件→工作包→测试→证据→发布。每个工作包依赖通过才能合并。冲突由总控记录，不允许多个AI各建一套登录、网关、记忆、计费、UI系统。</p>
+</details><details class="doc" ><summary>P00 · 现有源码与迁移审计</summary><p class="path">00_项目章程与最高研发指令/P00.md</p><h1>P00 · 现有源码与迁移审计</h1>
+<p>状态：待审计 / 目标设计。</p>
+<h2>依赖与目标</h2>
+<p>前置：无。</p>
+<p>保护已有研时资产，先确认实际实现而非README。</p>
+<h2>详细实现指令</h2>
+<p>固定分支与SHA；枚举前端路由、FastAPI接口、数据库迁移、IndexedDB同步、SSE、AI确认链；运行现有测试、记录SQLite/MySQL差异；以源码路径和行号建立保留/迁移/废弃矩阵。</p>
+<h2>数据、接口与边界</h2>
+<p>输出 audit.json：path、symbol、status、evidence、owner、risk；记录 git status、git rev-parse HEAD、测试环境和退出码。</p>
+<h2>异常与恢复</h2>
+<p>工作区有未提交修改不得覆盖；依赖不齐标BLOCKED；不拉取凭据、不执行生产迁移。</p>
+<h2>测试设计</h2>
+<p>现有登录、计时、错题、圈子、同步、AI确认流程逐一冒烟；复现多worker锁风险。</p>
+<h2>验收与交付物</h2>
+<p>SHA固定；每个旧路由与数据域有处置决定；基线测试结果可复查。</p>
+<p>验收证据编号 P00-T01 起；实际记录环境、版本、输入、预期、实际、退出码及证据路径。</p>
+<h2>面试追问</h2>
+<p>为何不能直接重写？进程内锁为何不跨worker？</p>
+<h2>分批开发提示词</h2>
+<p>你负责 P00，仅实现本工作包已批准的范围。执行纪律：先读取相关源码、调用者和测试，提出最小变更及回滚方案。仅在用户授权实施后修改代码；先写失败用例，再实现，实际运行测试。输出文件清单、命令、退出码、原始证据、缺陷与状态。普通批准范围内可连续执行，涉及生产发布、支付、密钥、数据删除、重大架构变更需独立批准。 若依赖未满足，标记 BLOCKED，并提供缺失条件，不生成空实现。</p>
+<label class="done"><input type="checkbox" data-id="P00"> 已通过本工作包验收（手动记录）</label></details></section><section id="sec1" class="panel searchable"><h1>01 · 市场研究与用户痛点</h1><details class="doc" open><summary>01 · 市场研究与用户痛点</summary><p class="path">01_市场研究与用户痛点/README.md</p><h1>01 · 市场研究与用户痛点</h1>
+<h2>用户研究任务表（假设而非已验证发现）</h2>
+<table>
+<thead>
+<tr>
+<th>人群</th>
+<th>待验证痛点</th>
+<th>任务测试</th>
+<th>决策依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>应届</td>
+<td>课程打乱计划</td>
+<td>录入课表重排</td>
+<td>硬约束无违反且用户接受</td>
+</tr>
+<tr>
+<td>跨考</td>
+<td>先修缺口</td>
+<td>从知识图谱找到补习路径</td>
+<td>独立完成前测后练习</td>
+</tr>
+<tr>
+<td>二战</td>
+<td>重复错误</td>
+<td>导入错题、生成复测</td>
+<td>错误类型与证据一致</td>
+</tr>
+<tr>
+<td>在职</td>
+<td>时间碎片</td>
+<td>手机离线完成短任务</td>
+<td>断网恢复且不丢记录</td>
+</tr>
+<tr>
+<td>冲刺</td>
+<td>资料过多</td>
+<td>生成个人冲刺手册</td>
+<td>来源可追溯且实际使用</td>
+</tr>
+</tbody>
+</table>
+<h2>访谈与竞品</h2>
+<p>访谈先问最近一次失败行为，再问现有工具、付费经历、迁移阻力；不先展示方案以免引导。竞品任务：番茄/Forest计时、Anki记忆、滴答计划、研招网查招生、通用AI答疑；只记录实际体验，不预填评分。用户研究证据分官方、研究、商业报告、访谈、假设；避免将社区个例当总体。招募与数量为提案。官方情报入口 https://yz.chsi.com.cn/ ，各校研招官网，具体考纲、年份、字段上线前复核。</p>
+</details><details class="doc" ><summary>P01 · 市场研究与需求验证</summary><p class="path">01_市场研究与用户痛点/P01.md</p><h1>P01 · 市场研究与需求验证</h1>
+<p>状态：待审计 / 目标设计。</p>
+<h2>依赖与目标</h2>
+<p>前置：P00。</p>
+<p>验证真实考研痛点，而非假设功能越多越好。</p>
+<h2>详细实现指令</h2>
+<p>招募应届、二战、跨考、在职、不同专业共12–20名访谈候选；每次询问最近一次真实学习失败、现用工具、替代成本、愿意付费原因；竞品按相同任务体验并记录日期、版本、截图许可；按证据强度排序。</p>
+<h2>数据、接口与边界</h2>
+<p>research_evidence：segment、task、quote_or_observation、source、consent、date、confidence；需求ID关联证据。</p>
+<h2>异常与恢复</h2>
+<p>样本小不外推；未访谈不写成结论；不得收集不必要身份信息。</p>
+<h2>测试设计</h2>
+<p>两名评审独立编码部分访谈；核对反例与不同人群；原始笔记去标识。</p>
+<h2>验收与交付物</h2>
+<p>提交证据矩阵、访谈脚本、竞品任务表、优先级与待验证假设。</p>
+<p>验收证据编号 P01-T01 起；实际记录环境、版本、输入、预期、实际、退出码及证据路径。</p>
+<h2>面试追问</h2>
+<p>如何区分用户说想要与实际留存？</p>
+<h2>分批开发提示词</h2>
+<p>你负责 P01，仅实现本工作包已批准的范围。执行纪律：先读取相关源码、调用者和测试，提出最小变更及回滚方案。仅在用户授权实施后修改代码；先写失败用例，再实现，实际运行测试。输出文件清单、命令、退出码、原始证据、缺陷与状态。普通批准范围内可连续执行，涉及生产发布、支付、密钥、数据删除、重大架构变更需独立批准。 若依赖未满足，标记 BLOCKED，并提供缺失条件，不生成空实现。</p>
+<label class="done"><input type="checkbox" data-id="P01"> 已通过本工作包验收（手动记录）</label></details><details class="doc" ><summary>P21 · 院校情报、官方雷达与择校</summary><p class="path">01_市场研究与用户痛点/P21.md</p><h1>P21 · 院校情报、官方雷达与择校</h1>
+<p>状态：待审计 / 目标设计。</p>
+<h2>依赖与目标</h2>
+<p>前置：P03 P10 P14。</p>
+<p>以官方证据降低择校信息差。</p>
+<h2>详细实现指令</h2>
+<p>按院校/学院/专业代码/方向/年份记录考试科目、招生计划、推免、分数线、复试规则；官方采集尊重访问规则；hash差异检测、人工审核；比较缺失字段、复试权重计算、变更影响解释。</p>
+<h2>数据、接口与边界</h2>
+<p>admission_source、snapshot、field_provenance、diff、watch_policy；每字段来源与适用年份。</p>
+<h2>异常与恢复</h2>
+<p>来源失效、同校不同专业冲突、未公布标未知；不得推断录取概率或伪造导师数据。</p>
+<h2>测试设计</h2>
+<p>同名专业、年度变更、PDF/网页不同版本、官方撤回、重复提醒。</p>
+<h2>验收与交付物</h2>
+<p>至少一条真实官方来源版本链经核验；未核验不公开。</p>
+<p>验收证据编号 P21-T01 起；实际记录环境、版本、输入、预期、实际、退出码及证据路径。</p>
+<h2>面试追问</h2>
+<p>如何做变更检测与来源冲突处理？</p>
+<h2>分批开发提示词</h2>
+<p>你负责 P21，仅实现本工作包已批准的范围。执行纪律：先读取相关源码、调用者和测试，提出最小变更及回滚方案。仅在用户授权实施后修改代码；先写失败用例，再实现，实际运行测试。输出文件清单、命令、退出码、原始证据、缺陷与状态。普通批准范围内可连续执行，涉及生产发布、支付、密钥、数据删除、重大架构变更需独立批准。 若依赖未满足，标记 BLOCKED，并提供缺失条件，不生成空实现。</p>
+<label class="done"><input type="checkbox" data-id="P21"> 已通过本工作包验收（手动记录）</label></details></section><section id="sec2" class="panel searchable"><h1>02 · 完整PRD与功能矩阵</h1><details class="doc" open><summary>02 · 完整PRD与功能矩阵</summary><p class="path">02_完整PRD与功能矩阵/README.md</p><h1>02 · 完整PRD与功能矩阵</h1>
+<h2>用户旅程与版本边界</h2>
+<p>访客可查看经审核的公开知识页和院校来源；注册后创建考试年份、目标院校/专业、科目与可用时间；可跳过非必要信息。首次计划从可执行的最小任务开始，学习后作答，诊断后只预览调整，复测形成新证据。个人笔记、资料、计时、错题、同步延续旧能力。复试、调剂、录取后研究技能为可选后续路径。</p>
+<table>
+<thead>
+<tr>
+<th>等级</th>
+<th>范围</th>
+<th>发布门</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>V5.0核心</td>
+<td>七科框架、审核单元、计划、错题、RAG、可信Agent、额度底座、原有功能</td>
+<td>核心E2E、安全、计费、内容审核</td>
+</tr>
+<tr>
+<td>V5.1商业</td>
+<td>模型市场、会员增购、多模态、情报、社区、运营、个性化、教师试点</td>
+<td>采购授权、真实支付、成本、隐私与内测</td>
+</tr>
+<tr>
+<td>V5.2研究</td>
+<td>LoRA、深度知识追踪、模型路由、GraphRAG、推理与高级数据</td>
+<td>独立数据、基线、复现、上线评审</td>
+</tr>
+</tbody>
+</table>
+<h2>角色与权限</h2>
+<p>访客只读公开；学生拥有自己的学习数据；教师仅获授权班组资源；内容编辑可草拟不可直接发布；审核者独立审核；客服仅授权工单；财务审退款对账；运营看脱敏指标；平台管理员最小权限、敏感双审；Agent继承用户权限且额外受工具白名单约束。</p>
+<h2>功能与工作包追踪</h2>
+<table>
+<thead>
+<tr>
+<th>需求</th>
+<th>工作包</th>
+<th>目标</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>REQ-00</td>
+<td>P00</td>
+<td>保护已有研时资产，先确认实际实现而非README。</td>
+</tr>
+<tr>
+<td>REQ-01</td>
+<td>P01</td>
+<td>验证真实考研痛点，而非假设功能越多越好。</td>
+</tr>
+<tr>
+<td>REQ-02</td>
+<td>P02</td>
+<td>形成可追踪需求和学习闭环。</td>
+</tr>
+<tr>
+<td>REQ-03</td>
+<td>P03</td>
+<td>Java权威业务与Python智能服务形成清晰边界。</td>
+</tr>
+<tr>
+<td>REQ-04</td>
+<td>P04</td>
+<td>共享知识节点、区分考试科目和院校版本。</td>
+</tr>
+<tr>
+<td>REQ-05</td>
+<td>P05</td>
+<td>可持续生产可信内容。</td>
+</tr>
+<tr>
+<td>REQ-06</td>
+<td>P06</td>
+<td>让知识可操作，不是静态文字。</td>
+</tr>
+<tr>
+<td>REQ-07</td>
+<td>P07</td>
+<td>让用户独立理解而不是复制AI答案。</td>
+</tr>
+<tr>
+<td>REQ-08</td>
+<td>P08</td>
+<td>将练习转化为可验证学习证据。</td>
+</tr>
+<tr>
+<td>REQ-09</td>
+<td>P09</td>
+<td>取消BYOK；合规模型由平台供给。</td>
+</tr>
+<tr>
+<td>REQ-10</td>
+<td>P10</td>
+<td>回答有来源、权限正确、检索可评估。</td>
+</tr>
+<tr>
+<td>REQ-11</td>
+<td>P11</td>
+<td>AI感知当前学习场景但不读取无关隐私。</td>
+</tr>
+<tr>
+<td>REQ-12</td>
+<td>P12</td>
+<td>可恢复、可预算、可验证的工具执行。</td>
+</tr>
+<tr>
+<td>REQ-13</td>
+<td>P13</td>
+<td>AI在所有页面按需生成可信交互。</td>
+</tr>
+<tr>
+<td>REQ-14</td>
+<td>P14</td>
+<td>事件触发有用建议，不打扰、不偷扣费。</td>
+</tr>
+<tr>
+<td>REQ-15</td>
+<td>P15</td>
+<td>降低输入摩擦，支持真实多模态学习。</td>
+</tr>
+<tr>
+<td>REQ-16</td>
+<td>P16</td>
+<td>建立可解释学习画像而非伪精确分数。</td>
+</tr>
+<tr>
+<td>REQ-17</td>
+<td>P17</td>
+<td>以数据验证BKT、FSRS等算法。</td>
+</tr>
+<tr>
+<td>REQ-18</td>
+<td>P18</td>
+<td>约束可行而非LLM随意生成表。</td>
+</tr>
+<tr>
+<td>REQ-19</td>
+<td>P19</td>
+<td>从错误到复测闭环。</td>
+</tr>
+<tr>
+<td>REQ-20</td>
+<td>P20</td>
+<td>保护现有离线资产，构建个人知识网络。</td>
+</tr>
+<tr>
+<td>REQ-21</td>
+<td>P21</td>
+<td>以官方证据降低择校信息差。</td>
+</tr>
+<tr>
+<td>REQ-22</td>
+<td>P22</td>
+<td>覆盖初试后真实流程。</td>
+</tr>
+<tr>
+<td>REQ-23</td>
+<td>P23</td>
+<td>低干扰协作与真实反馈。</td>
+</tr>
+<tr>
+<td>REQ-24</td>
+<td>P24</td>
+<td>后续可选的教师与小组组织能力。</td>
+</tr>
+<tr>
+<td>REQ-25</td>
+<td>P25</td>
+<td>订阅+额外购买，业务事务可审计。</td>
+</tr>
+<tr>
+<td>REQ-26</td>
+<td>P26</td>
+<td>区分原始token、YC、人民币，控制平台损耗。</td>
+</tr>
+<tr>
+<td>REQ-27</td>
+<td>P27</td>
+<td>运营真实管理能力而非展示面板。</td>
+</tr>
+<tr>
+<td>REQ-28</td>
+<td>P28</td>
+<td>用一致口径验证活跃、留存、学习收益。</td>
+</tr>
+<tr>
+<td>REQ-29</td>
+<td>P29</td>
+<td>以任务证据选择模型而非品牌印象。</td>
+</tr>
+<tr>
+<td>REQ-30</td>
+<td>P30</td>
+<td>面试可深入讲述的可复现算法。</td>
+</tr>
+<tr>
+<td>REQ-31</td>
+<td>P31</td>
+<td>质量、延迟、成本联合优化。</td>
+</tr>
+<tr>
+<td>REQ-32</td>
+<td>P32</td>
+<td>保护用户数据、平台密钥与资金。</td>
+</tr>
+<tr>
+<td>REQ-33</td>
+<td>P33</td>
+<td>生产级发布与可恢复服务。</td>
+</tr>
+<tr>
+<td>REQ-34</td>
+<td>P34</td>
+<td>验证真正使用和学习效果。</td>
+</tr>
+<tr>
+<td>REQ-35</td>
+<td>P35</td>
+<td>将真实成果转成四类岗位可解释证据。</td>
+</tr>
+</tbody>
+</table>
+</details><details class="doc" ><summary>P02 · PRD、页面与流程冻结</summary><p class="path">02_完整PRD与功能矩阵/P02.md</p><h1>P02 · PRD、页面与流程冻结</h1>
+<p>状态：待审计 / 目标设计。</p>
+<h2>依赖与目标</h2>
+<p>前置：P00 P01。</p>
+<p>形成可追踪需求和学习闭环。</p>
+<h2>详细实现指令</h2>
+<p>明确目标→诊断→计划→知识→练习→复测→调整；每个需求分角色、前置、主流程、错误、权限、非目标；使用桌面/移动原型完成核心任务测试；统一AI侧栏和模型选择。</p>
+<h2>数据、接口与边界</h2>
+<p>REQ编号映射页面ID、API、事件、工作包、测试ID；维护ADR与变更单。</p>
+<h2>异常与恢复</h2>
+<p>冲突以本版决策为准：无BYOK、七科、统一计费、AI横向；不能用旧需求覆盖。</p>
+<h2>测试设计</h2>
+<p>新用户不看说明完成建档、开始学习、练习、查看依据；记录完成率与阻塞。</p>
+<h2>验收与交付物</h2>
+<p>需求签核及页面覆盖矩阵，核心流程无死按钮。</p>
+<p>验收证据编号 P02-T01 起；实际记录环境、版本、输入、预期、实际、退出码及证据路径。</p>
+<h2>面试追问</h2>
+<p>如何做功能范围管理？</p>
+<h2>分批开发提示词</h2>
+<p>你负责 P02，仅实现本工作包已批准的范围。执行纪律：先读取相关源码、调用者和测试，提出最小变更及回滚方案。仅在用户授权实施后修改代码；先写失败用例，再实现，实际运行测试。输出文件清单、命令、退出码、原始证据、缺陷与状态。普通批准范围内可连续执行，涉及生产发布、支付、密钥、数据删除、重大架构变更需独立批准。 若依赖未满足，标记 BLOCKED，并提供缺失条件，不生成空实现。</p>
+<label class="done"><input type="checkbox" data-id="P02"> 已通过本工作包验收（手动记录）</label></details><details class="doc" ><summary>P22 · 复试、机试、调剂与录取准备</summary><p class="path">02_完整PRD与功能矩阵/P22.md</p><h1>P22 · 复试、机试、调剂与录取准备</h1>
+<p>状态：待审计 / 目标设计。</p>
+<h2>依赖与目标</h2>
+<p>前置：P08 P12 P21。</p>
+<p>覆盖初试后真实流程。</p>
+<h2>详细实现指令</h2>
+<p>个人复试时间线、学校规则计算器、机试沙箱、专业追问、英语语音、简历/项目证据、材料清单、导师公开论文检索；调剂以官方信息及资格条件为准。</p>
+<h2>数据、接口与边界</h2>
+<p>interview_session、rubric、coding_attempt、material_check、admission_rule_version。</p>
+<h2>异常与恢复</h2>
+<p>不模拟官方录取结果；未知资格不推断；简历禁止编造成果；试题授权。</p>
+<h2>测试设计</h2>
+<p>评分权重边界、时间冲突、沙箱、模拟面试追问、多来源冲突。</p>
+<h2>验收与交付物</h2>
+<p>完成一次复试模拟+反馈；规则来源可追溯；调剂信息有年份。</p>
+<p>验收证据编号 P22-T01 起；实际记录环境、版本、输入、预期、实际、退出码及证据路径。</p>
+<h2>面试追问</h2>
+<p>如何验证模拟面试评分可靠性？</p>
+<h2>分批开发提示词</h2>
+<p>你负责 P22，仅实现本工作包已批准的范围。执行纪律：先读取相关源码、调用者和测试，提出最小变更及回滚方案。仅在用户授权实施后修改代码；先写失败用例，再实现，实际运行测试。输出文件清单、命令、退出码、原始证据、缺陷与状态。普通批准范围内可连续执行，涉及生产发布、支付、密钥、数据删除、重大架构变更需独立批准。 若依赖未满足，标记 BLOCKED，并提供缺失条件，不生成空实现。</p>
+<label class="done"><input type="checkbox" data-id="P22"> 已通过本工作包验收（手动记录）</label></details><details class="doc" ><summary>P23 · 研友、社区与内容贡献</summary><p class="path">02_完整PRD与功能矩阵/P23.md</p><h1>P23 · 研友、社区与内容贡献</h1>
+<p>状态：待审计 / 目标设计。</p>
+<h2>依赖与目标</h2>
+<p>前置：P03 P14。</p>
+<p>低干扰协作与真实反馈。</p>
+<h2>详细实现指令</h2>
+<p>按目标/科目自愿匹配，圈子、小组、共享笔记、经验问答、低干扰打卡；默认私密；举报/屏蔽/审核；AI总结和重复问题合并；贡献内容授权和版本。</p>
+<h2>数据、接口与边界</h2>
+<p>community_members、posts、shares、reports、moderation_actions、contribution_license。</p>
+<h2>异常与恢复</h2>
+<p>AI不得伪装真实用户；越权分享拒绝；撤回后失效；骚扰、未授权个人信息进入治理。</p>
+<h2>测试设计</h2>
+<p>私密圈子越权、删除共享、封禁、举报申诉、重复通知、AI标识。</p>
+<h2>验收与交付物</h2>
+<p>真实用户可完成邀请/加入/共享/撤回；审核留痕。</p>
+<p>验收证据编号 P23-T01 起；实际记录环境、版本、输入、预期、实际、退出码及证据路径。</p>
+<h2>面试追问</h2>
+<p>权限如何防IDOR与缓存泄露？</p>
+<h2>分批开发提示词</h2>
+<p>你负责 P23，仅实现本工作包已批准的范围。执行纪律：先读取相关源码、调用者和测试，提出最小变更及回滚方案。仅在用户授权实施后修改代码；先写失败用例，再实现，实际运行测试。输出文件清单、命令、退出码、原始证据、缺陷与状态。普通批准范围内可连续执行，涉及生产发布、支付、密钥、数据删除、重大架构变更需独立批准。 若依赖未满足，标记 BLOCKED，并提供缺失条件，不生成空实现。</p>
+<label class="done"><input type="checkbox" data-id="P23"> 已通过本工作包验收（手动记录）</label></details><details class="doc" ><summary>P24 · 教师工作台与协作学习</summary><p class="path">02_完整PRD与功能矩阵/P24.md</p><h1>P24 · 教师工作台与协作学习</h1>
+<p>状态：待审计 / 目标设计。</p>
+<h2>依赖与目标</h2>
+<p>前置：P03 P08 P23。</p>
+<p>后续可选的教师与小组组织能力。</p>
+<h2>详细实现指令</h2>
+<p>教师创建班组、授权学生加入、布置练习、课程模板、只看授权汇总及反馈；撤回授权即时失效；不默认共享私密笔记；不引入课程交易市场。</p>
+<h2>数据、接口与边界</h2>
+<p>classrooms、assignments、consent_grants、aggregate_reports；角色与资源关系独立校验。</p>
+<h2>异常与恢复</h2>
+<p>无真实教师需求先灰度关闭；学生离开后访问撤销；小样本汇总防重识别。</p>
+<h2>测试设计</h2>
+<p>跨班级、撤权、题目版本、教师与学生权限、导出脱敏。</p>
+<h2>验收与交付物</h2>
+<p>经真实教师访谈后试点；未验证不当作成熟功能。</p>
+<p>验收证据编号 P24-T01 起；实际记录环境、版本、输入、预期、实际、退出码及证据路径。</p>
+<h2>面试追问</h2>
+<p>RBAC与ABAC如何结合？</p>
+<h2>分批开发提示词</h2>
+<p>你负责 P24，仅实现本工作包已批准的范围。执行纪律：先读取相关源码、调用者和测试，提出最小变更及回滚方案。仅在用户授权实施后修改代码；先写失败用例，再实现，实际运行测试。输出文件清单、命令、退出码、原始证据、缺陷与状态。普通批准范围内可连续执行，涉及生产发布、支付、密钥、数据删除、重大架构变更需独立批准。 若依赖未满足，标记 BLOCKED，并提供缺失条件，不生成空实现。</p>
+<label class="done"><input type="checkbox" data-id="P24"> 已通过本工作包验收（手动记录）</label></details></section><section id="sec3" class="panel searchable"><h1>03 · 全页面UI与UX设计</h1><details class="doc" open><summary>03 · 全页面UI与UX设计</summary><p class="path">03_全页面UI与UX设计/README.md</p><h1>03 · 全页面UI与UX设计</h1>
+<h2>统一设计系统</h2>
+<p>桌面导航220–240px，阅读中心正文最大宽760px，AI侧栏320–420px可折叠；移动端底部五入口（今日、计划、学习、AI、我的），AI底部面板，平板支持分屏。主色#2563EB、AI#7C3AED、成功#16A34A、警告#D97706、错误#DC2626、背景#F8FAFC、深色#0F172A；中文系统字体/思源黑体，英文Inter、代码JetBrains Mono（实际许可及可用性检查）。字号正文14–16、标题24–28，间距4/8/12/16/24/32，圆角8–12。明确焦点、对比度、减少动态、键盘、屏幕阅读器。图片仅有教学价值时使用，优先矢量图、实验和真实资料，禁止装饰图压过正文。</p>
+<h2>所有页面统一状态</h2>
+<p>加载骨架、空状态引导、错误重试及请求ID、离线缓存和同步状态、权限不足、额度不足、AI生成取消、版本冲突、无障碍替代文本。每个可见按钮必须有真实行为；未上线功能用功能开关隐藏，不留虚假入口。AI侧栏以当前对象ID和选区传上下文，服务端重新鉴权。下表是页面级设计基线，不是已实现页面或高保真成品。</p>
+<h2>全页面目录与AI覆盖（41个页面族）</h2>
+<table>
+<thead>
+<tr>
+<th>ID / 页面</th>
+<th>布局与真实交互</th>
+<th>AI能力</th>
+<th>异常与权限</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>U01 落地页/公开知识</td>
+<td>顶部品牌+搜索；价值说明、审核知识入口、注册；公开SEO</td>
+<td>公开知识检索与示例，平台付费</td>
+<td>未授权资料不显示；登录失败保留来源页</td>
+</tr>
+<tr>
+<td>U02 注册/登录/恢复</td>
+<td>居中表单、协议、验证码、会话管理</td>
+<td>客服解释，不读取密码</td>
+<td>频控、错误不泄露账户存在、恢复流程</td>
+</tr>
+<tr>
+<td>U03 首次建档</td>
+<td>分步考试年份、院校、科目、基础、可用时间，允许跳过</td>
+<td>解析自然语言目标，生成草稿</td>
+<td>未知院校手动录入；不虚构录取概率</td>
+</tr>
+<tr>
+<td>U04 今日工作台</td>
+<td>顶部目标与今日任务、复习、开始学习；右AI建议</td>
+<td>学情、积压、任务优先级；建议平台付款</td>
+<td>无数据显示第一任务，离线可用</td>
+</tr>
+<tr>
+<td>U05 计划与日历</td>
+<td>周/日历、固定日程、任务拖动、差异预览</td>
+<td>CP-SAT草稿、冲突分析、确认后提交</td>
+<td>无解提示约束；409重算</td>
+</tr>
+<tr>
+<td>U06 专注计时</td>
+<td>大计时、任务选择、暂停/结束、快速记录</td>
+<td>结束复盘可选；不持续监控</td>
+<td>恢复会话、断网outbox</td>
+</tr>
+<tr>
+<td>U07 知识中心</td>
+<td>科目筛选、考纲目录、章节进度、搜索</td>
+<td>知识路径与先修建议</td>
+<td>未审核节点不展示；缺失考纲标未知</td>
+</tr>
+<tr>
+<td>U08 知识详情</td>
+<td>左目录、中央精讲/实验/练习/笔记、右AI</td>
+<td>划词、公式解释、动态例题、引用</td>
+<td>组件降级、离线版本标识</td>
+</tr>
+<tr>
+<td>U09 交互实验室</td>
+<td>分类、参数控制区、主画布、结果、说明</td>
+<td>工具生成参数与对比解释</td>
+<td>非法输入、超时、重置、静态替代</td>
+</tr>
+<tr>
+<td>U10 题库与练习</td>
+<td>筛选考点、题目、作答、分步提示</td>
+<td>题意解释、提示、错因；独立模式禁答案</td>
+<td>未审核题不发布；断网暂存</td>
+</tr>
+<tr>
+<td>U11 模考</td>
+<td>试卷说明、计时、答题卡、交卷</td>
+<td>考试前组卷、考试后分析；考试中关闭解题</td>
+<td>交卷幂等、恢复本地草稿</td>
+</tr>
+<tr>
+<td>U12 错题本</td>
+<td>错因筛选、证据、变式、复测</td>
+<td>诊断候选、生成同考点练习</td>
+<td>低置信未知、用户更正</td>
+</tr>
+<tr>
+<td>U13 笔记编辑</td>
+<td>块编辑器、LaTeX、双链、版本历史</td>
+<td>划词解释、整理草稿、卡片生成</td>
+<td>冲突保留双方，撤销</td>
+</tr>
+<tr>
+<td>U14 资料库/PDF伴读</td>
+<td>上传、目录、预览、搜索、来源页定位</td>
+<td>OCR、跨文档问答、引用</td>
+<td>扫描失败、超限、权限撤销</td>
+</tr>
+<tr>
+<td>U15 知识图谱</td>
+<td>搜索、缩放、先修/包含/关联筛选、个人层</td>
+<td>路径建议与关联解释</td>
+<td>大图渐进加载、列表替代</td>
+</tr>
+<tr>
+<td>U16 复习卡片</td>
+<td>队列、翻面、自评、下次复习</td>
+<td>卡片草稿、记忆策略</td>
+<td>离线评分同步、手动纠错</td>
+</tr>
+<tr>
+<td>U17 学情报告</td>
+<td>证据数量、最近测评、趋势、未知维度、周报</td>
+<td>解释指标和下一步建议</td>
+<td>样本不足隐藏伪精确率</td>
+</tr>
+<tr>
+<td>U18 全局AI对话</td>
+<td>历史、模型选择、教学模式、输入与工具结果</td>
+<td>统一上下文、RAG、Agent、生成式UI</td>
+<td>预算、取消、错误、引用缺失</td>
+</tr>
+<tr>
+<td>U19 AI任务中心</td>
+<td>触发规则、预算、状态、暂停、历史</td>
+<td>定时/事件Agent，费用归属</td>
+<td>失败/UNKNOWN、授权撤销</td>
+</tr>
+<tr>
+<td>U20 模型广场</td>
+<td>能力筛选、倍率、费用估计、状态、评测</td>
+<td>预算内智能路由或固定模型</td>
+<td>无授权不上架；不静默切高价</td>
+</tr>
+<tr>
+<td>U21 会员/权益</td>
+<td>套餐与周期、功能、额度、条款、续期</td>
+<td>解释差异和估算</td>
+<td>不默认续费；未确认不扣款</td>
+</tr>
+<tr>
+<td>U22 额度增购/收银台</td>
+<td>商品、订单确认、支付状态、二维码</td>
+<td>客服解释账单，不代付</td>
+<td>Mock标识、超时查询、重复回调</td>
+</tr>
+<tr>
+<td>U23 账单与用量</td>
+<td>余额分批、到期、预占、模型消耗、明细</td>
+<td>解释usage和费用，提交工单</td>
+<td>UNKNOWN明确标识，不随意退款</td>
+</tr>
+<tr>
+<td>U24 院校情报/择校</td>
+<td>搜索、院校专业详情、年份、来源、对比</td>
+<td>官方差异摘要、备考影响</td>
+<td>未公布标未知，不估录取概率</td>
+</tr>
+<tr>
+<td>U25 复试与调剂</td>
+<td>材料清单、规则计算、机试、模拟口试</td>
+<td>追问、评价、导师公开成果</td>
+<td>资格以官方为准，简历不编造</td>
+</tr>
+<tr>
+<td>U26 研友/圈子</td>
+<td>邀请、私密小组、讨论、举报、分享授权</td>
+<td>匹配建议、讨论总结</td>
+<td>撤回共享、屏蔽、审核</td>
+</tr>
+<tr>
+<td>U27 设置与隐私</td>
+<td>设备、同步、主题、授权、导出删除、记忆</td>
+<td>解释隐私设置，确认删除</td>
+<td>二次确认、删除传播、回执</td>
+</tr>
+<tr>
+<td>U28 通知与反馈</td>
+<td>分类通知、静默时段、缺陷工单、版本公告</td>
+<td>总结与反馈分类</td>
+<td>去重、取消订阅</td>
+</tr>
+<tr>
+<td>U29 智能白板/语音</td>
+<td>画布、笔划撤销、语音录入、局部选区</td>
+<td>识别公式、逐步批注、语音打断</td>
+<td>低置信人工确认；设备拒绝降级</td>
+</tr>
+<tr>
+<td>U30 深度研究/微课</td>
+<td>目标、来源范围、预算、任务进度、讲义</td>
+<td>多源核验、生成课程草稿</td>
+<td>无来源拒绝编造；取消</td>
+</tr>
+<tr>
+<td>U31 教师工作台</td>
+<td>班组、布置练习、授权汇总、课程草稿</td>
+<td>生成题组、授权学情摘要</td>
+<td>小样本防重识别；撤权</td>
+</tr>
+<tr>
+<td>A01 后台概览</td>
+<td>运营指标、告警、任务与筛选</td>
+<td>自然语言查询授权指标</td>
+<td>无数据不造数</td>
+</tr>
+<tr>
+<td>A02 知识CMS</td>
+<td>来源、块编辑、预览、审核队列、版本差异</td>
+<td>抽取、生成候选、校验</td>
+<td>许可不明拒绝发布</td>
+</tr>
+<tr>
+<td>A03 题库管理</td>
+<td>题目、模板、验证结果、rubric、审核</td>
+<td>候选生成、重复检测</td>
+<td>参考验证失败不得发布</td>
+</tr>
+<tr>
+<td>A04 供应商/模型</td>
+<td>密钥引用、健康、能力、版本、上下架</td>
+<td>异常分析、路由建议</td>
+<td>密钥不回显，未核验模型禁用</td>
+</tr>
+<tr>
+<td>A05 价格/商品/权益</td>
+<td>价格版本、成本模拟、套餐配置、审批</td>
+<td>单位经济分析，不能直接改价</td>
+<td>双审、价格快照不可追溯</td>
+</tr>
+<tr>
+<td>A06 订单/退款/对账</td>
+<td>状态、异常队列、账单差异、审批</td>
+<td>解释差异、工单草稿</td>
+<td>禁止直接修改账本</td>
+</tr>
+<tr>
+<td>A07 用户/权限/举报</td>
+<td>角色、授权、举报、封禁、申诉</td>
+<td>审核辅助、隐私风险</td>
+<td>敏感操作审计、人工复核</td>
+</tr>
+<tr>
+<td>A08 评测/实验</td>
+<td>数据集版本、运行、对照、原始记录</td>
+<td>错误分析与摘要</td>
+<td>不得虚构实验指标</td>
+</tr>
+<tr>
+<td>A09 运维/安全</td>
+<td>trace、日志、SLO、告警、功能开关</td>
+<td>故障定位建议</td>
+<td>只读默认、变更审批</td>
+</tr>
+<tr>
+<td>A10 用户反馈/增长</td>
+<td>同队列漏斗、留存、反馈工单、A/B</td>
+<td>反馈聚类、指标解释</td>
+<td>小样本标不足、脱敏</td>
+</tr>
+</tbody>
+</table>
+</details><details class="doc" ><summary>最终新增六个页面族与状态规范</summary><p class="path">03_全页面UI与UX设计/FINAL_新增页面与交互规格.md</p><h1>最终新增六个页面族与状态规范</h1>
+<p>原41页面族保留；新增以下6个页面族，可作为原页面子路由或抽屉，不强制独立页面。统一设计系统与角色权限不变。</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>页面/入口</th>
+<th>内容与布局</th>
+<th>行为与AI</th>
+<th>边界与验收</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>U32</td>
+<td>主动学习会话 / U08</td>
+<td>顶部目标和阶段条；中央单个任务，右可折叠导师；底部暂停/继续</td>
+<td>预测→实验→独立题→反馈；提示阶梯与恢复</td>
+<td>严格测验隐藏AI答案；不提示掌握百分比；离线课程可用</td>
+</tr>
+<tr>
+<td>U33</td>
+<td>答案验证详情 / U18</td>
+<td>关键声明、验证范围、来源、步骤、状态</td>
+<td>查看实际证据、复制引用、提交纠错</td>
+<td>未执行显示未知；不泄露私有推理或密钥</td>
+</tr>
+<tr>
+<td>U34</td>
+<td>实验沙盒 / U09</td>
+<td>参数栏、画布、多视图、时间轴、挑战任务</td>
+<td>播放/暂停/回退/倍速/保存/自愿分享</td>
+<td>参数校验、减动效、同seed回放，分享预览</td>
+</tr>
+<tr>
+<td>U35</td>
+<td>个人学习证据 / U17</td>
+<td>独立/辅助/迁移/延迟四类筛选、样本量、历史</td>
+<td>解释差异、推荐下一步、用户纠错</td>
+<td>证据不足显示未知，不贴依赖标签</td>
+</tr>
+<tr>
+<td>A11</td>
+<td>教学场景工厂 / A02</td>
+<td>分镜编辑、组件选择、参数、预览、校验及审核</td>
+<td>AI生成DSL草稿、版本差异、审核</td>
+<td>禁止任意代码，许可和学科测试阻断发布</td>
+</tr>
+<tr>
+<td>A12</td>
+<td>教学质量与事故 / A08</td>
+<td>错误工单、声明、验证详情、依赖影响、审核队列</td>
+<td>AI辅助复现、差异分析、通知草稿</td>
+<td>撤回需审批；记录已通知与未通知；修复复测</td>
+</tr>
+</tbody>
+</table>
+<h2>详细交互走查</h2>
+<p>U32：进入时获取已发布知识版本和会话状态；刷新恢复当前步骤，加载失败允许读取已缓存内容；每次作答有明确提交键及首次作答记录。结束独立测验后才展示解析。退出前自动保存草稿；模型超时回退审核讲义；不因额度不足阻断基础学习。
+U33：每项检查呈现 PASS/FAIL/UNKNOWN/不适用及验证对象、工具版本、证据范围，点击引用定位源文档。只展示可公开的结构化证据；错误反馈带答案版本与请求ID，不要求用户复制全部聊天。
+U34：参数变更立即本地回馈，重计算期间显示进度且可取消；禁用非法参数并解释；键盘可操作，静态替代提供等价状态表。分享默认关闭，用户确认后才生成脱敏快照。
+A11/A12：左审核队列、中分镜/声明详情、右验证与来源；操作按角色授权，审核人不能直接绕过发布门；所有变更带版本和审计。批量发布必须逐项检查，失败不混入发布。
+移动端：实验画布可全屏；参数和AI底部面板不同时覆盖主内容；表格水平滚动或卡片化，独立测验期间保留返回/交卷。高对比、减少动态、触控目标、屏幕阅读器替代及断点恢复必须测试。</p>
+</details></section><section id="sec4" class="panel searchable"><h1>04 · 七科知识工程与教学设计</h1><details class="doc" open><summary>04 · 七科知识工程与教学设计</summary><p class="path">04_七科知识工程与教学设计/README.md</p><h1>04 · 七科知识工程与教学设计</h1>
+<h2>七科覆盖与版本规则</h2>
+<table>
+<thead>
+<tr>
+<th>考试</th>
+<th>共享/专有内容</th>
+<th>首批验证单元</th>
+<th>必备交互</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>408</td>
+<td>数据结构/组成/操作/网络</td>
+<td>二叉树遍历、Cache、页面置换、TCP</td>
+<td>步进、状态追踪</td>
+</tr>
+<tr>
+<td>数一</td>
+<td>高数、线代、概率统计</td>
+<td>导数、矩阵变换、概率分布</td>
+<td>参数、函数、推导</td>
+</tr>
+<tr>
+<td>数二</td>
+<td>共享高数线代、独立考纲</td>
+<td>积分与线代</td>
+<td>积分区域、矩阵</td>
+</tr>
+<tr>
+<td>英一</td>
+<td>词汇语法共享，专属题型与评分</td>
+<td>长难句、阅读</td>
+<td>句法树、证据定位</td>
+</tr>
+<tr>
+<td>英二</td>
+<td>同上，独立考纲与题型</td>
+<td>翻译、阅读</td>
+<td>对照、分步提示</td>
+</tr>
+<tr>
+<td>控制工程</td>
+<td>按学校与科目代码</td>
+<td>标准二阶阶跃响应</td>
+<td>阻尼、自然频率、曲线</td>
+</tr>
+<tr>
+<td>政治</td>
+<td>年度正式考纲与时政来源</td>
+<td>历史时间轴与概念辨析</td>
+<td>挖空、主动回忆、材料分析</td>
+</tr>
+<tr>
+<td>政治候选内容：马原、毛中特、习近平新时代中国特色社会主义思想概论、史纲、思修法治、形势与政策及当代世界经济政治。以正式考纲为准，不声称已核对最新版本。GitHub候选线索 WilliamTrouvaille/CS408_Note、04megumi/408、Didnelpsun/Math、HITSZ-OpenAuto/AUTO3001A、skywind3000/ECDICT 等均未重新核实许可或内容，进入source_registry待审，不得直接商用。教材/真题/课程需独立版权证据。</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>单元内容结构</h2>
+<p>定义→适用条件→原理/公式→示例→易错→交互实验→独立题→复测→来源。每条内容具有知识版本、难度、先修关系、考纲映射、审核员、许可、发布日期、撤回状态；公共知识与私有笔记稳定ID关联。候选数千知识点为范围估计，不当作已入库。</p>
+</details><details class="doc" ><summary>TRUST · 教学可信度引擎与内容质量治理</summary><p class="path">04_七科知识工程与教学设计/TRUST_教学可信度与准确性.md</p><h1>TRUST · 教学可信度引擎与内容质量治理</h1>
+<p>归属 P04–08/P10/P12–13/P19/P29/P32–34；P0。可信度是验证范围，不是模型自报概率。不能保证开放问答100%正确。</p>
+<h2>八层治理</h2>
+<p>来源登记→结构化知识基线→权限/年度过滤的混合RAG→候选答案→确定性工具→独立审查→发布决策→纠错回归。来源等级S官方、A权威教材、B可信授权课程、C开源笔记、D AI草稿、E未知；分开记录内容正确性与版权许可。教材约定冲突保留条件与版本。考纲、政治时政及院校情报必须带年份、来源快照与适用范围，不用模型记忆冒充当前官方信息。</p>
+<h2>关键声明验证与输出</h2>
+<p>候选回答解析为 claims[]：claim_id、text、type(definition/formula/computation/step/citation/pedagogy)、knowledge_version、assumptions、evidence_refs、required_checks。证据引用绑定文档版本和段落位置；检索前ACL、检索后ACL再验；声明与证据支持度可用NLI辅助，不替代审核。步骤记录input_expr、rule_id、output_expr、domain、conditions，核验变换前后及前提，不获取模型私有推理。验证结果每维 PASS/FAIL/UNKNOWN/NOT_APPLICABLE，带验证器版本、输入哈希、证据、覆盖范围。不能以随机点相等证明全域恒等，不能以多个LLM一致证明正确。
+决策：已知错误/来源冲突阻断，有限次数重生成并重验；必要验证UNKNOWN时明确条件、提供已审核相关知识或请补充题目，不发布确定性结论；开放式英语/政治用rubric和证据、标注辅助评价，公开课程需人工审。关键答案缓冲验证后显示，非关键进度/说明可以流式。V4人工/V3程序/V2来源/V1模型/V0未知只是证据类别，UI分维显示而非单一排名。</p>
+<h2>学科验证矩阵</h2>
+<table>
+<thead>
+<tr>
+<th>学科</th>
+<th>工具与规则</th>
+<th>最小反例/测试</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>数学</td>
+<td>SymPy符号计算，变量假设、定义域、极限方向；SciPy数值交叉；矩阵秩、概率归一；必要人工证明</td>
+<td>sqrt(x²)=abs(x)；除以零、分段边界、洛必达前提、积分常数</td>
+</tr>
+<tr>
+<td>408</td>
+<td>参考算法、属性测试、已知状态机、隔离代码沙箱、复杂度解释</td>
+<td>空输入、重复键、溢出、栈空、Cache冲突、TCP简化模型边界</td>
+</tr>
+<tr>
+<td>控制</td>
+<td>python-control/SciPy、解析解、极点/稳定性、时频一致性；明确连续/离散、单位</td>
+<td>ζ=0/1/大于1；不稳定系统、奇异矩阵、步长误差、饱和</td>
+</tr>
+<tr>
+<td>英语</td>
+<td>原文证据定位、词典/语料许可、句法标注、评分量表</td>
+<td>多义词、否定、代词指代、多个合理译法，人工复核</td>
+</tr>
+<tr>
+<td>政治</td>
+<td>官方原文与年度考纲、时间线、理论概念适用、材料引用</td>
+<td>过期时政、错年错引、混用教材约定；人工审核主观评分</td>
+</tr>
+<tr>
+<td>Z3、Lean、PRM、形式化证明仅进阶研究，不宣称自动证明全部考题。沙箱无网络、只读文件系统、资源/时间/输出限制、独立非特权执行，非法代码安全终止。</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>发布与纠错</h2>
+<p>DRAFT→VALIDATING→REVIEWING→APPROVED→PUBLISHED→DEPRECATED/WITHDRAWN；审核拒绝回DRAFT并保留版本；发布事务写版本与outbox，索引只读已发布有效版本。所有审核含 reviewer、scope、source_version、check_results、timestamp。发现错误冻结版本、记录事故等级、定位依赖知识/题目/卡片/AI答案/受影响用户，人工确认后撤回或修复、通知及安排必要复测，不无声篡改学习证据。用户报告保留原答案版本并允许申诉。服务恢复时检查缓存/索引失效；历史引用显示已撤回。</p>
+<h2>评测与发布门槛</h2>
+<p>Yanshi-EduBench按考试类型、难度、题型、错误前提、推导、引用、OCR、考纲映射分层；候选5000条(408 1000/数一800/数二600/控制600/英一600/英二600/政治800)，共享题去重，非已建数据。先小规模审核样本，独立测试集不参与Prompt调优或训练，记录来源许可。比较原模型、Prompt、RAG、RAG+工具、多模型审查、完整验证；辅助渐隐用真实学习者实验。报告n、置信区间、拒答覆盖、答案/步骤/引用正确率、错误放行率=错误候选被发布/错误候选总数、误拒绝率=正确候选被拒/正确候选总数、延迟、成本；必要按风险报告coverage-risk曲线。候选目标客观基础99%、计算98%、步骤98%、引用99%（必须用独立样本验证，不作为保证），正式知识来源及审核记录全覆盖；已知严重错误回归不得放行。阈值不能通过拒绝全部回答达成。</p>
+<h2>验证路由与成本</h2>
+<p>已审核基础知识直接引用/单模型；标准计算使用确定性工具；复杂推导按需多模型独立解答与证据；正式公开内容完整验证+人审。平台承担必要质量复核和自身错误修正，用户主动要求额外研究按公开预算授权。限制重试、总调用和验证时延；超时标UNKNOWN，不能假PASS。</p>
+<h2>数据/API</h2>
+<p>verification_runs(id,answer_version,policy_version,status,trace_id), claims(id,run_id,type,assumptions,evidence_refs), check_results(claim_id,validator_version,status,scope,artifact_ref), content_reviews(version_id,reviewer,decision), incidents(id,source_version,severity,status), impact_refs(incident_id,resource_id)。Java拥有审核发布/工单，Python拥有候选检查产物。GET /answers/{id}/verification返回可公开证据摘要；POST /feedback/content-errors提交错误；后台POST /content/{version}/withdraw需审核权限。原始调试记录脱敏。</p>
+<h2>强制验收</h2>
+<p>TRUST-T01 错公式反例拦截；T02 正确答案但错误中间步骤拦截；T03 假引用/不支持引用/错考纲拒绝；T04 未知验证不变PASS；T05 多模型一致但工具反例优先；T06 审核版本与发布版本一致；T07 错误撤回传播索引与缓存；T08 受影响用户通知及重测保留历史；T09 验证前不流出关键错误；T10 独立样本报告覆盖与误拒绝；T11 供应商超时安全降级；T12 公开内容许可缺失不可发布。</p>
+</details><details class="doc" ><summary>P04 · 七科知识标准与考纲映射</summary><p class="path">04_七科知识工程与教学设计/P04.md</p><h1>P04 · 七科知识标准与考纲映射</h1>
+<p>状态：待审计 / 目标设计。</p>
+<h2>依赖与目标</h2>
+<p>前置：P02 P03。</p>
+<p>共享知识节点、区分考试科目和院校版本。</p>
+<h2>详细实现指令</h2>
+<p>408四科；数一高数线代概率、数二高数线代；英一英二共享词汇语法但题型和评分不同；控制工程按学校专业代码与科目；政治按当年正式考纲。稳定知识ID、先修DAG、包含/关联边分开；支持教材课程目录映射。</p>
+<h2>数据、接口与边界</h2>
+<p>subjects、syllabus_versions、knowledge_points、knowledge_versions、syllabus_mappings、knowledge_edges；考纲来源、适用年份、缺失标记。</p>
+<h2>异常与恢复</h2>
+<p>无正式考纲则标待确认；循环先修拒绝发布；同义词人工合并保留别名。</p>
+<h2>测试设计</h2>
+<p>同一积分节点映射数一/数二；控制院校差异；政治年度更新不覆盖旧版；DAG环检测。</p>
+<h2>验收与交付物</h2>
+<p>七类考试目录均有映射和至少一个审核单元；统计覆盖分母定义。</p>
+<p>验收证据编号 P04-T01 起；实际记录环境、版本、输入、预期、实际、退出码及证据路径。</p>
+<h2>面试追问</h2>
+<p>为什么知识图谱不等于树？</p>
+<h2>分批开发提示词</h2>
+<p>你负责 P04，仅实现本工作包已批准的范围。执行纪律：先读取相关源码、调用者和测试，提出最小变更及回滚方案。仅在用户授权实施后修改代码；先写失败用例，再实现，实际运行测试。输出文件清单、命令、退出码、原始证据、缺陷与状态。普通批准范围内可连续执行，涉及生产发布、支付、密钥、数据删除、重大架构变更需独立批准。 若依赖未满足，标记 BLOCKED，并提供缺失条件，不生成空实现。</p>
+<h2>最终版强制增补：TRUST</h2>
+<p>实施本包前必须阅读 <a href="../04_%E4%B8%83%E7%A7%91%E7%9F%A5%E8%AF%86%E5%B7%A5%E7%A8%8B%E4%B8%8E%E6%95%99%E5%AD%A6%E8%AE%BE%E8%AE%A1/TRUST_%E6%95%99%E5%AD%A6%E5%8F%AF%E4%BF%A1%E5%BA%A6%E4%B8%8E%E5%87%86%E7%A1%AE%E6%80%A7.md">TRUST_教学可信度与准确性.md</a>，将适用的 TRUST-T 系列测试加入本包验收；本文件旧表述如与增补冲突，以 START_HERE 及增补为准。</p>
+<label class="done"><input type="checkbox" data-id="P04"> 已通过本工作包验收（手动记录）</label></details><details class="doc" ><summary>P05 · 知识ETL、版权、CMS审核</summary><p class="path">04_七科知识工程与教学设计/P05.md</p><h1>P05 · 知识ETL、版权、CMS审核</h1>
+<p>状态：待审计 / 目标设计。</p>
+<h2>依赖与目标</h2>
+<p>前置：P04。</p>
+<p>可持续生产可信内容。</p>
+<h2>详细实现指令</h2>
+<p>登记Git SHA/URL/许可/授权用途；未知或NC不进入商业公开库；解析Markdown、HTML、PDF、OCR保留页码和bbox；规范LaTeX、MinHash去重、AI抽取候选；CMS块编辑、预览、审核、发布、撤回；用内容hash增量索引。</p>
+<h2>数据、接口与边界</h2>
+<p>source_registry、content_provenance、content_reviews；DRAFT→VALIDATING→REVIEWING→APPROVED→PUBLISHED，REJECTED/REVOKED分支；发布事件带版本。</p>
+<h2>异常与恢复</h2>
+<p>第三方嵌入素材独立授权；OCR低置信人工复核；撤回同时失效缓存、索引、公开资源；已引用内容标过期。</p>
+<h2>测试设计</h2>
+<p>无许可证、NC、第三方复制、错误公式、重复知识、撤回后检索；发布并发冲突。</p>
+<h2>验收与交付物</h2>
+<p>每条发布内容100%来源与审核可追溯；抽样专业校验；未经审核不可公开。</p>
+<p>验收证据编号 P05-T01 起；实际记录环境、版本、输入、预期、实际、退出码及证据路径。</p>
+<h2>面试追问</h2>
+<p>如何处理增量索引与内容撤回一致性？</p>
+<h2>分批开发提示词</h2>
+<p>你负责 P05，仅实现本工作包已批准的范围。执行纪律：先读取相关源码、调用者和测试，提出最小变更及回滚方案。仅在用户授权实施后修改代码；先写失败用例，再实现，实际运行测试。输出文件清单、命令、退出码、原始证据、缺陷与状态。普通批准范围内可连续执行，涉及生产发布、支付、密钥、数据删除、重大架构变更需独立批准。 若依赖未满足，标记 BLOCKED，并提供缺失条件，不生成空实现。</p>
+<h2>最终版强制增补：TRUST</h2>
+<p>实施本包前必须阅读 <a href="../04_%E4%B8%83%E7%A7%91%E7%9F%A5%E8%AF%86%E5%B7%A5%E7%A8%8B%E4%B8%8E%E6%95%99%E5%AD%A6%E8%AE%BE%E8%AE%A1/TRUST_%E6%95%99%E5%AD%A6%E5%8F%AF%E4%BF%A1%E5%BA%A6%E4%B8%8E%E5%87%86%E7%A1%AE%E6%80%A7.md">TRUST_教学可信度与准确性.md</a>，将适用的 TRUST-T 系列测试加入本包验收；本文件旧表述如与增补冲突，以 START_HERE 及增补为准。</p>
+<label class="done"><input type="checkbox" data-id="P05"> 已通过本工作包验收（手动记录）</label></details></section><section id="sec5" class="panel searchable"><h1>05 · 交互实验室与组件工厂</h1><details class="doc" open><summary>05 · 交互实验室与组件工厂</summary><p class="path">05_交互实验室与组件工厂/README.md</p><h1>05 · 交互实验室与组件工厂</h1>
+<h2>组件族与验证</h2>
+<table>
+<thead>
+<tr>
+<th>方向</th>
+<th>候选组件族（非数量承诺）</th>
+<th>正确性依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>408</td>
+<td>链表、栈队列、树/AVL/Huffman、DFS/BFS/Dijkstra、排序查找、补码/IEEE754、Cache、CPU流水、PV/银行家、进程/页面/磁盘、子网/路由/TCP/拥塞</td>
+<td>参考实现、状态不变量</td>
+</tr>
+<tr>
+<td>数学</td>
+<td>极限/连续/导数/泰勒、积分/重积分/曲线曲面、级数/微分方程、矩阵/向量空间/特征值/二次型、分布/LLN/CLT</td>
+<td>SymPy+解析解、数值误差界</td>
+</tr>
+<tr>
+<td>控制</td>
+<td>框图/Mason、阶跃、PID、根轨迹、Bode/Nyquist、Routh、状态空间、可控可观</td>
+<td>python-control与已知解析解</td>
+</tr>
+<tr>
+<td>英语</td>
+<td>词卡、句法树、成分高亮、阅读段落逻辑、选项证据、翻译、写作、口语</td>
+<td>人工语言标注与rubric</td>
+</tr>
+<tr>
+<td>政治</td>
+<td>时间轴、理论关系、概念辨析、挖空、材料题、年度时政、背诵复述</td>
+<td>正式考纲与权威来源审核</td>
+</tr>
+<tr>
+<td>通用</td>
+<td>表格、公式、代码、图谱、测验、提示、卡片、报告、交互表单</td>
+<td>schema、无障碍与边界测试</td>
+</tr>
+<tr>
+<td>历史190项只是候选能力池，按组件复用去重，正式清单以实现为准。每个实验含初值、输入限制、步进/暂停/重置、结果、理论、参考来源、错误状态、移动交互与静态替代。禁止仅做视觉动画冒充模拟。</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</details><details class="doc" ><summary>ACTIVE · 主动学习与AI辅助渐隐专项</summary><p class="path">05_交互实验室与组件工厂/ACTIVE_主动学习与辅助渐隐.md</p><h1>ACTIVE · 主动学习与AI辅助渐隐专项</h1>
+<p>归属 P06/P07/P08/P11/P12/P13/P16–P19/P29/P34；优先级 P0。</p>
+<h2>教学目标与路径</h2>
+<p>自由阅读、快速答疑、基础精讲、强化、冲刺、诊断补弱、苏格拉底、费曼、严格测验、可视化、研究模式独立于模型选择。每个知识点有 learning_objective、prerequisite_ids、misconception_ids、approved_examples、assessment_blueprint、review_policy。微课以2–5分钟小段为建议而非强制时长；用户可选择节奏、暂停、恢复、跳过已会内容。拒绝用强制签到、无关动效、随机奖励刺激时长。</p>
+<h2>会话状态机</h2>
+<p>INIT→DIAGNOSE→EXPLAIN→PREDICT→EXPERIMENT→GUIDED_PRACTICE→INDEPENDENT→FEEDBACK→REVIEW_SCHEDULED→COMPLETED；PAUSED可从任一活动状态进入并恢复上次提交版本；ABANDONED不等于未掌握；EXPIRED仅用于过期会话。已掌握可跳到INDEPENDENT。服务端检查合法转换、session.version、考试模式；每次事件有client_event_id去重。模型不能自行把状态置COMPLETED。独立测验开始时冻结题目版本和工具清单，答案服务不返回解析，所有AI入口均读取assessment scope；退出后再提供反馈。不能保证用户未使用外部AI，独立条件按平台可观测范围描述。</p>
+<h2>提示阶梯与自适应决策</h2>
+<table>
+<thead>
+<tr>
+<th>级别</th>
+<th>教学行为</th>
+<th>证据与转换</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H0</td>
+<td>不提示，独立作答</td>
+<td>记录首次作答、时间、版本、是否离开测验</td>
+</tr>
+<tr>
+<td>H1</td>
+<td>指出相关概念或方向，不泄露关键步骤</td>
+<td>用户主动求助或明确卡住</td>
+</tr>
+<tr>
+<td>H2</td>
+<td>给部分步骤/反例/图示</td>
+<td>仍错误，保留用户已有正确步骤</td>
+</tr>
+<tr>
+<td>H3</td>
+<td>完整讲解与示范</td>
+<td>用户选择查看；不计独立通过</td>
+</tr>
+<tr>
+<td>下一轮用等难度新题重新尝试H0。支架渐隐由证据驱动，允许恢复帮助，不按固定次数机械降低。首次独立通过≠长期掌握；用延迟复测和迁移任务验证。提示成本可由已审内容/规则承担；主动高成本AI明确预算，不把必要质量验证另收费。</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>状态与数据</h2>
+<p>Java权威：learning_sessions(id,user_id,knowledge_version,mode,state,version,policy_version,checkpoint), learning_events(id,client_event_id,session_id,type,payload,occurred_at), attempts(id,question_version,session_id,first_answer,score,assistance_level,condition), review_tasks(id,knowledge_id,due_at,source_attempt_id)。个人状态按事实、用户自评、推断分开，推断含证据ID及不确定性。Python接收最小证据，策略建议不直接改状态。
+接口候选：POST /learning/sessions；POST /learning/sessions/{id}/events (If-Match,client_event_id)；POST /assessments/{id}/submit；GET /learning/sessions/{id}/resume；POST /review/schedule。SSE推送下一步草稿，不允许重复发题或重复写作答。</p>
+<h2>五方向代表教学单元</h2>
+<table>
+<thead>
+<tr>
+<th>单元</th>
+<th>预测/实验</th>
+<th>独立测试</th>
+<th>复测与错误处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>408 栈</td>
+<td>预测出栈序列，Push/Pop，自定义容量</td>
+<td>陌生合法序列判断</td>
+<td>错误回放、换序列；空栈拒绝</td>
+</tr>
+<tr>
+<td>数学 行列式</td>
+<td>预测面积及方向，拖矩阵、寻找秩1</td>
+<td>计算新矩阵并解释退化</td>
+<td>定义域与数值容差；迁移到面积</td>
+</tr>
+<tr>
+<td>控制 二阶系统</td>
+<td>预测阻尼与超调，改变ζ/ωn</td>
+<td>解释指定欠阻尼模型的响应</td>
+<td>适用范围、稳定性条件</td>
+</tr>
+<tr>
+<td>英语 长难句</td>
+<td>圈主谓宾、重组从句</td>
+<td>新句找主干及证据</td>
+<td>允许多个合理分析；人工rubric</td>
+</tr>
+<tr>
+<td>政治 概念辨析</td>
+<td>从已审核材料提取关键词并匹配理论</td>
+<td>新材料独立归纳</td>
+<td>来源、年份、主观评分rubric</td>
+</tr>
+</tbody>
+</table>
+<h2>指标与实验</h2>
+<p>主指标：独立测验得分（预先规定题型、难度与评分规则）、延迟复测得分、迁移得分；次指标：学习完成率、达到等价水平所需时间、主观负担和帮助使用比例。按用户/知识点划分，记录样本量和区间；辅助成绩与独立成绩不直接相减为依赖率。先20–30名自愿试点两周验证流程与测量，不用于宣称因果或录取率；正式研究按效应量做功效分析，随机分组、等价内容、预注册、知情同意和必要伦理审查。对照传统图文、视频、通用AI、互动、互动+自适应提示、互动+渐隐；资源不足先做两组。</p>
+<h2>强制验收</h2>
+<p>ACTIVE-T01 刷新/断网恢复不丢作答；T02 重复client_event_id只记一次；T03 严格模式所有页面和工具不能返回答案；T04 查看完整提示后不计独立证据；T05 延迟题不同于原题且测相同考点；T06 错误用户可继续学习不被锁死；T07 无AI仍能完成已审核课程；T08 低证据学情显示未知；T09 人工评分与自动评分差异可申诉；T10 试点记录实际用户许可、样本及缺失情况。每项必须提供原始事件、测试命令、环境、实际/预期和版本。</p>
+</details><details class="doc" ><summary>VIS · 交互教学、动画与仿真实现规范</summary><p class="path">05_交互实验室与组件工厂/VIS_交互动画与场景DSL.md</p><h1>VIS · 交互教学、动画与仿真实现规范</h1>
+<p>归属 P06/P07/P13/P15/P29/P31/P33/P34；P0核心组件，P1/P2高级视觉与研究。动画不是装饰，也不以点击次数为目标。</p>
+<h2>引擎架构与渲染策略</h2>
+<p>输入→学科纯函数/仿真Worker→不可变状态快照及事件trace→动画时间轴→SVG/Canvas/WebGL→语义反馈→学习事件。计算时钟和显示时钟独立；改变播放速率不改变运算结果。小规模节点和公式优先SVG/DOM；大量对象Canvas/PixiJS；三维可选Three.js/WebGL；GSAP或Web Animations用于复杂时间轴，按性能需求而非全装；D3/G6用于图结构；JSXGraph/Plotly用于数学；KaTeX公式；Worker隔离重计算，WASM仅基于实测需要。可暂停、单步、回退、重置、0.25–4倍速；事件trace由确定性算法与seed生成，快照按间隔存储，seek从最近快照重放；参数变更创建新run_id，旧计算结果不得覆盖新版本。组件unmount取消requestAnimationFrame、Worker、事件监听和GPU资源，页面隐藏暂停，返回显示静态状态。设备适配降低粒子/采样/分辨率，核心教学结果保持不变。</p>
+<h2>动画与教学视觉设计</h2>
+<p>当前处理#2563EB、正确#16A34A、错误#DC2626、比较#D97706、AI#7C3AED、未处理#94A3B8；文字、形状、线型辅助，不只依赖颜色。微交互120–200ms、普通过渡200–350ms为建议，关键动作按学习节奏可控制；不自动循环闪烁。公式与状态同步高亮，语音字幕与关键帧同一timeline，音频暂停时停止联动；默认静音，明确控制。减少动态偏好下用静态快照/分步列表；Canvas提供可访问状态说明和键盘等价操作。</p>
+<h2>场景DSL与组件生产</h2>
+<p>scene_id/version、knowledge_version、learning_objective、component_id/version、props、steps[] (action,targets,caption,question_ref,wait_for)、seed、fallback、allowed_actions。白名单props schema限定范围、类型、长度、单位及资源预算；禁止HTML、脚本、外部URL、任意函数。模型选组件与参数，不能直接运行生成代码。每个组件独立定义计算引擎版本、参考输入输出、可访问替代文本、状态恢复、素材许可。分镜脚本→纯计算→视觉设计→交互→科学验证→性能/可访问测试→真实用户试用→审查→发布；后台支持草稿、预览、参数编辑、审核、回滚。</p>
+<h2>组件族实现清单（历史190候选池不等于190个独立组件）</h2>
+<table>
+<thead>
+<tr>
+<th>族</th>
+<th>实现/联动</th>
+<th>边界及验收</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>排序/查找</td>
+<td>数组事件trace、代码行、比较交换计数</td>
+<td>空数组、重复值、不同pivot；正确排序及计数</td>
+</tr>
+<tr>
+<td>链表/栈/队列</td>
+<td>指针图、Push/Pop、循环队列</td>
+<td>容量、空满、断链、索引回绕</td>
+</tr>
+<tr>
+<td>树/图</td>
+<td>DFS/BFS/AVL/Huffman/Dijkstra、调用栈</td>
+<td>断开图、非负权限制、重复节点、遍历序列</td>
+</tr>
+<tr>
+<td>组成原理</td>
+<td>补码/IEEE754、Cache、CPU流水线/总线/存储</td>
+<td>字长、溢出、舍入、模拟简化声明</td>
+</tr>
+<tr>
+<td>操作系统</td>
+<td>PV/银行家、进程调度、分页置换、磁盘/文件</td>
+<td>事件顺序、资源守恒、算法基准</td>
+</tr>
+<tr>
+<td>网络</td>
+<td>分层封装、子网、TCP握手/窗口/拥塞、路由</td>
+<td>简化模型标识、序号与重传状态</td>
+</tr>
+<tr>
+<td>数学微积分</td>
+<td>极限、导数、积分、泰勒、级数、微分方程</td>
+<td>不连续、定义域、数值误差、曲面降级</td>
+</tr>
+<tr>
+<td>线代</td>
+<td>矩阵/向量/秩/特征值/二次型、多视图</td>
+<td>奇异矩阵、复特征值、方向/面积</td>
+</tr>
+<tr>
+<td>概率</td>
+<td>分布、随机模拟、LLN/CLT</td>
+<td>固定seed、样本量、统计误差</td>
+</tr>
+<tr>
+<td>控制工程</td>
+<td>框图/Mason、阶跃/PID、根轨迹/Bode/Nyquist/Routh、状态空间</td>
+<td>连续/离散、稳定性、参数单位、步长与饱和</td>
+</tr>
+<tr>
+<td>英语</td>
+<td>词汇卡、句法树、段落结构、证据、翻译/作文/口语</td>
+<td>多解、人审rubric、原文授权</td>
+</tr>
+<tr>
+<td>政治</td>
+<td>时间轴、理论关系、概念辨析、挖空、材料、背诵</td>
+<td>年份/来源校验、非唯一答法</td>
+</tr>
+<tr>
+<td>通用</td>
+<td>图文、公式、代码、表格、测验、卡片、图谱、报告、白板、微课</td>
+<td>Schema、状态、键盘、移动、离线</td>
+</tr>
+</tbody>
+</table>
+<h2>创新与趣味设计</h2>
+<p>十种表达方式：动态几何、过程、系统透视、空间3D、实时参数、结构拆解、时间关系、多方案对照、反例故障、任务挑战。六种产品能力：知识沙盒、AI微课、多视图联动、挑战式学习、实验作品保存/分享、教学回放。挑战必须测真实知识，不靠金币/抽奖/焦虑。典型多视图：二叉树画布、代码当前行、调用栈、访问序列、复杂度同步；矩阵实验同时显示矩阵/基向量/面积/行列式；PID显示参数、曲线、指标、单位。用户先预测再操作再解释，最后无动画独立题验证迁移。分享仅自愿脱敏，保存seed与版本，不上传个人笔记。</p>
+<h2>性能、兼容与质量门</h2>
+<p>目标常规设备60FPS(60Hz预算16.67ms)，低性能30FPS降级；INP P75≤200ms为候选页面指标，需真实用户或标明实验室替代测量。每个组件在至少桌面Chrome、移动Safari/Chrome、低性能设备测试；记录设备、DPR、数据规模、渲染器、帧时间P95、掉帧、内存增长、CPU/GPU和交互延迟。长任务Worker、节流拖拽、合并帧更新、资源懒加载、虚拟列表，10轮mount/unmount检查泄漏。弱网或离线已缓存组件可继续，AI故障静态替代。视觉回归截图+数值测试+操作回放，不用平均FPS掩盖卡顿。
+质量量表候选：学科25%、教学25%、交互15%、性能10%、视觉10%、趣味10%、无障碍5%；关键正确性、安全、核心操作必须通过，综合分不能抵消错误。趣味通过用户评价与独立测验验证；静态/普通动画/交互/AI引导对照，测迁移、延迟复测、用时与负担。无实测不称新颖性或教学效果已获验证。</p>
+<h2>强制验收</h2>
+<p>VIS-T01 同seed不同倍速/seek结果一致；T02 公式/参考实现交叉；T03 参数边界拒绝；T04 快速改参数旧结果不覆盖；T05 暂停/单步/回退/重置可用；T06 隐藏页与卸载资源释放；T07 低性能降级不改变结果；T08 键盘、减少动态、色觉替代；T09 语音/字幕/图形同步；T10 旧组件版本回放或明确迁移；T11 DSL注入与任意JS拒绝；T12 真实用户独立测评且标样本；T13 版权许可与审核记录完整。</p>
+</details><details class="doc" ><summary>P06 · 交互组件工厂与五大学科实验室</summary><p class="path">05_交互实验室与组件工厂/P06.md</p><h1>P06 · 交互组件工厂与五大学科实验室</h1>
+<p>状态：待审计 / 目标设计。</p>
+<h2>依赖与目标</h2>
+<p>前置：P04 P05。</p>
+<p>让知识可操作，不是静态文字。</p>
+<h2>详细实现指令</h2>
+<p>Vue3 TS组件注册、JSON Schema/Zod、KaTeX、SVG/Canvas、D3/Plotly、G6；组件惰性加载、Web Worker；数学SymPy/数值、控制SciPy/python-control、408参考实现、英语句法、政治时间轴；统一参数、步进、重置、减动画。</p>
+<h2>数据、接口与边界</h2>
+<p>component_id、version、props、allowed_actions、result_schema、content_version、event；公共组件由知识页、题库、AI共用。</p>
+<h2>异常与恢复</h2>
+<p>禁止任意JS与外部任意URL；数值发散、非法参数、超时提示并降级静态说明；无障碍文本。</p>
+<h2>测试设计</h2>
+<p>参考答案交叉验证；边界值、随机种子、手机/键盘、组件版本兼容；沙箱断网及资源限制。</p>
+<h2>验收与交付物</h2>
+<p>五方向各一完整可交互实验；190候选按复用归并，不宣称全做完。</p>
+<p>验收证据编号 P06-T01 起；实际记录环境、版本、输入、预期、实际、退出码及证据路径。</p>
+<h2>面试追问</h2>
+<p>数值误差如何验证？为什么使用Schema驱动？</p>
+<h2>分批开发提示词</h2>
+<p>你负责 P06，仅实现本工作包已批准的范围。执行纪律：先读取相关源码、调用者和测试，提出最小变更及回滚方案。仅在用户授权实施后修改代码；先写失败用例，再实现，实际运行测试。输出文件清单、命令、退出码、原始证据、缺陷与状态。普通批准范围内可连续执行，涉及生产发布、支付、密钥、数据删除、重大架构变更需独立批准。 若依赖未满足，标记 BLOCKED，并提供缺失条件，不生成空实现。</p>
+<h2>最终版强制增补：ACTIVE</h2>
+<p>实施本包前必须阅读 <a href="../05_%E4%BA%A4%E4%BA%92%E5%AE%9E%E9%AA%8C%E5%AE%A4%E4%B8%8E%E7%BB%84%E4%BB%B6%E5%B7%A5%E5%8E%82/ACTIVE_%E4%B8%BB%E5%8A%A8%E5%AD%A6%E4%B9%A0%E4%B8%8E%E8%BE%85%E5%8A%A9%E6%B8%90%E9%9A%90.md">ACTIVE_主动学习与辅助渐隐.md</a>，将适用的 ACTIVE-T 系列测试加入本包验收；本文件旧表述如与增补冲突，以 START_HERE 及增补为准。</p>
+<h2>最终版强制增补：TRUST</h2>
+<p>实施本包前必须阅读 <a href="../04_%E4%B8%83%E7%A7%91%E7%9F%A5%E8%AF%86%E5%B7%A5%E7%A8%8B%E4%B8%8E%E6%95%99%E5%AD%A6%E8%AE%BE%E8%AE%A1/TRUST_%E6%95%99%E5%AD%A6%E5%8F%AF%E4%BF%A1%E5%BA%A6%E4%B8%8E%E5%87%86%E7%A1%AE%E6%80%A7.md">TRUST_教学可信度与准确性.md</a>，将适用的 TRUST-T 系列测试加入本包验收；本文件旧表述如与增补冲突，以 START_HERE 及增补为准。</p>
+<h2>最终版强制增补：VIS</h2>
+<p>实施本包前必须阅读 <a href="../05_%E4%BA%A4%E4%BA%92%E5%AE%9E%E9%AA%8C%E5%AE%A4%E4%B8%8E%E7%BB%84%E4%BB%B6%E5%B7%A5%E5%8E%82/VIS_%E4%BA%A4%E4%BA%92%E5%8A%A8%E7%94%BB%E4%B8%8E%E5%9C%BA%E6%99%AFDSL.md">VIS_交互动画与场景DSL.md</a>，将适用的 VIS-T 系列测试加入本包验收；本文件旧表述如与增补冲突，以 START_HERE 及增补为准。</p>
+<label class="done"><input type="checkbox" data-id="P06"> 已通过本工作包验收（手动记录）</label></details><details class="doc" ><summary>P07 · 教学策略与个性化微课</summary><p class="path">05_交互实验室与组件工厂/P07.md</p><h1>P07 · 教学策略与个性化微课</h1>
+<p>状态：待审计 / 目标设计。</p>
+<h2>依赖与目标</h2>
+<p>前置：P04 P06。</p>
+<p>让用户独立理解而不是复制AI答案。</p>
+<h2>详细实现指令</h2>
+<p>课程由前测、精讲、实验、例题、独立题、错因、复测组成；可跳过已掌握内容；模式独立于模型：基础/强化/冲刺/诊断/自由、苏格拉底/费曼/测验/可视化/深入/快速；提示分级，记录是否使用。</p>
+<h2>数据、接口与边界</h2>
+<p>lesson_template、teaching_policy_version、session、hint_level、assessment_mode；微课草稿引用已审知识。</p>
+<h2>异常与恢复</h2>
+<p>正式测验禁AI解答；证据不足不判掌握；AI生成微课先校验，异常回退已审核材料。</p>
+<h2>测试设计</h2>
+<p>同题在引导和讲解模式不泄露答案；前测跳过、提示轨迹、延迟复测、版本回放。</p>
+<h2>验收与交付物</h2>
+<p>用户完成一次含独立测评的学习单元；教学策略版本可复现。</p>
+<p>验收证据编号 P07-T01 起；实际记录环境、版本、输入、预期、实际、退出码及证据路径。</p>
+<h2>面试追问</h2>
+<p>如何测量教学有效而不只满意度？</p>
+<h2>分批开发提示词</h2>
+<p>你负责 P07，仅实现本工作包已批准的范围。执行纪律：先读取相关源码、调用者和测试，提出最小变更及回滚方案。仅在用户授权实施后修改代码；先写失败用例，再实现，实际运行测试。输出文件清单、命令、退出码、原始证据、缺陷与状态。普通批准范围内可连续执行，涉及生产发布、支付、密钥、数据删除、重大架构变更需独立批准。 若依赖未满足，标记 BLOCKED，并提供缺失条件，不生成空实现。</p>
+<h2>最终版强制增补：ACTIVE</h2>
+<p>实施本包前必须阅读 <a href="../05_%E4%BA%A4%E4%BA%92%E5%AE%9E%E9%AA%8C%E5%AE%A4%E4%B8%8E%E7%BB%84%E4%BB%B6%E5%B7%A5%E5%8E%82/ACTIVE_%E4%B8%BB%E5%8A%A8%E5%AD%A6%E4%B9%A0%E4%B8%8E%E8%BE%85%E5%8A%A9%E6%B8%90%E9%9A%90.md">ACTIVE_主动学习与辅助渐隐.md</a>，将适用的 ACTIVE-T 系列测试加入本包验收；本文件旧表述如与增补冲突，以 START_HERE 及增补为准。</p>
+<h2>最终版强制增补：TRUST</h2>
+<p>实施本包前必须阅读 <a href="../04_%E4%B8%83%E7%A7%91%E7%9F%A5%E8%AF%86%E5%B7%A5%E7%A8%8B%E4%B8%8E%E6%95%99%E5%AD%A6%E8%AE%BE%E8%AE%A1/TRUST_%E6%95%99%E5%AD%A6%E5%8F%AF%E4%BF%A1%E5%BA%A6%E4%B8%8E%E5%87%86%E7%A1%AE%E6%80%A7.md">TRUST_教学可信度与准确性.md</a>，将适用的 TRUST-T 系列测试加入本包验收；本文件旧表述如与增补冲突，以 START_HERE 及增补为准。</p>
+<h2>最终版强制增补：VIS</h2>
+<p>实施本包前必须阅读 <a href="../05_%E4%BA%A4%E4%BA%92%E5%AE%9E%E9%AA%8C%E5%AE%A4%E4%B8%8E%E7%BB%84%E4%BB%B6%E5%B7%A5%E5%8E%82/VIS_%E4%BA%A4%E4%BA%92%E5%8A%A8%E7%94%BB%E4%B8%8E%E5%9C%BA%E6%99%AFDSL.md">VIS_交互动画与场景DSL.md</a>，将适用的 VIS-T 系列测试加入本包验收；本文件旧表述如与增补冲突，以 START_HERE 及增补为准。</p>
+<label class="done"><input type="checkbox" data-id="P07"> 已通过本工作包验收（手动记录）</label></details><details class="doc" ><summary>P08 · 题库、判题、考试与组卷</summary><p class="path">05_交互实验室与组件工厂/P08.md</p><h1>P08 · 题库、判题、考试与组卷</h1>
+<p>状态：待审计 / 目标设计。</p>
+<h2>依赖与目标</h2>
+<p>前置：P04 P05 P06。</p>
+<p>将练习转化为可验证学习证据。</p>
+<h2>详细实现指令</h2>
+<p>授权题/原创题/参数模板分离；模板限制参数域、种子、答案生成与参考实现；客观题确定判分，数学符号等价考虑定义域，代码隔离执行，主观题按rubric辅助评分；按考纲覆盖、难度、时间组卷。</p>
+<h2>数据、接口与边界</h2>
+<p>questions、question_versions、templates、exams、attempts、answers、rubrics、judgements；attempt记录题版本、提示、时间、独立/辅助。</p>
+<h2>异常与恢复</h2>
+<p>答案不确定转人工；沙箱无网、CPU/内存/输出/时限；断网暂存考试；正式考试不调用解题工具。</p>
+<h2>测试设计</h2>
+<p>参数边界、异解、定义域反例、恶意代码、重交幂等、试卷版本锁定。</p>
+<h2>验收与交付物</h2>
+<p>题库审核与作答判分闭环；可复算、可申诉；未授权真题不展示。</p>
+<p>验收证据编号 P08-T01 起；实际记录环境、版本、输入、预期、实际、退出码及证据路径。</p>
+<h2>面试追问</h2>
+<p>为什么符号等价不能只比较化简？</p>
+<h2>分批开发提示词</h2>
+<p>你负责 P08，仅实现本工作包已批准的范围。执行纪律：先读取相关源码、调用者和测试，提出最小变更及回滚方案。仅在用户授权实施后修改代码；先写失败用例，再实现，实际运行测试。输出文件清单、命令、退出码、原始证据、缺陷与状态。普通批准范围内可连续执行，涉及生产发布、支付、密钥、数据删除、重大架构变更需独立批准。 若依赖未满足，标记 BLOCKED，并提供缺失条件，不生成空实现。</p>
+<h2>最终版强制增补：ACTIVE</h2>
+<p>实施本包前必须阅读 <a href="../05_%E4%BA%A4%E4%BA%92%E5%AE%9E%E9%AA%8C%E5%AE%A4%E4%B8%8E%E7%BB%84%E4%BB%B6%E5%B7%A5%E5%8E%82/ACTIVE_%E4%B8%BB%E5%8A%A8%E5%AD%A6%E4%B9%A0%E4%B8%8E%E8%BE%85%E5%8A%A9%E6%B8%90%E9%9A%90.md">ACTIVE_主动学习与辅助渐隐.md</a>，将适用的 ACTIVE-T 系列测试加入本包验收；本文件旧表述如与增补冲突，以 START_HERE 及增补为准。</p>
+<h2>最终版强制增补：TRUST</h2>
+<p>实施本包前必须阅读 <a href="../04_%E4%B8%83%E7%A7%91%E7%9F%A5%E8%AF%86%E5%B7%A5%E7%A8%8B%E4%B8%8E%E6%95%99%E5%AD%A6%E8%AE%BE%E8%AE%A1/TRUST_%E6%95%99%E5%AD%A6%E5%8F%AF%E4%BF%A1%E5%BA%A6%E4%B8%8E%E5%87%86%E7%A1%AE%E6%80%A7.md">TRUST_教学可信度与准确性.md</a>，将适用的 TRUST-T 系列测试加入本包验收；本文件旧表述如与增补冲突，以 START_HERE 及增补为准。</p>
+<label class="done"><input type="checkbox" data-id="P08"> 已通过本工作包验收（手动记录）</label></details></section><section id="sec6" class="panel searchable"><h1>06 · Java核心业务架构</h1><details class="doc" open><summary>06 · Java核心业务架构</summary><p class="path">06_Java核心业务架构/README.md</p><h1>06 · Java核心业务架构</h1>
+<h2>数据所有权及迁移</h2>
+<table>
+<thead>
+<tr>
+<th>域</th>
+<th>唯一写入方</th>
+<th>策略</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>identity/learning/knowledge/exam/commerce/quota/sync/community</td>
+<td>Java Core</td>
+<td>MySQL事务与outbox</td>
+</tr>
+<tr>
+<td>AI run/tool/checkpoint/provider usage</td>
+<td>Python AI</td>
+<td>持久化状态与租约，向Java请求结算</td>
+</tr>
+<tr>
+<td>索引/缓存/分析</td>
+<td>对应派生worker</td>
+<td>可重建、不作为权威业务记录</td>
+</tr>
+<tr>
+<td>文件</td>
+<td>对象存储+Java元数据</td>
+<td>签名上传、校验和、扫描、授权</td>
+</tr>
+<tr>
+<td>迁移步骤：旧接口基线→扩表→复制验证→影子读→按域切换写入→观察→旧字段清理（单独批准）。同一时刻仅一个权威写入者。若迁移失败切回兼容读取与原所有者，不假设双写自动一致。Spring Boot、Java 21、MyBatis候选，实际版本由依赖检查确认；Redis Cache Aside、热点保护、TTL抖动；避免跨系统分布式锁作为资金权威。</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</details><details class="doc" ><summary>P03 · 工程底座、Java迁移、认证授权</summary><p class="path">06_Java核心业务架构/P03.md</p><h1>P03 · 工程底座、Java迁移、认证授权</h1>
+<p>状态：待审计 / 目标设计。</p>
+<h2>依赖与目标</h2>
+<p>前置：P00 P02。</p>
+<p>Java权威业务与Python智能服务形成清晰边界。</p>
+<h2>详细实现指令</h2>
+<p>先保留FastAPI旧路由，迁移一个边界清晰业务域；MySQL迁移采用expand/migrate/contract；Spring Security认证、短期access token、refresh轮换、RBAC+资源ABAC；OpenAPI生成契约测试；Redis缓存不作为权威。</p>
+<h2>数据、接口与边界</h2>
+<p>Java拥有用户、学习、内容、题库、账本、同步；Python拥有模型调用、Agent运行、索引、算法推理；跨域HTTP/Outbox；每表唯一写入者。</p>
+<h2>异常与恢复</h2>
+<p>禁止双写无对账；token重放撤销会话族；迁移失败回退旧读路径，不直接删列。</p>
+<h2>测试设计</h2>
+<p>Testcontainers MySQL/Redis；横向越权、JWT过期、并发更新、迁移前后行数/哈希、旧客户端兼容。</p>
+<h2>验收与交付物</h2>
+<p>两实例同一业务测试通过；迁移报告、契约与权限矩阵；安全/计费/埋点骨架从此阶段开始。</p>
+<p>验收证据编号 P03-T01 起；实际记录环境、版本、输入、预期、实际、退出码及证据路径。</p>
+<h2>面试追问</h2>
+<p>MVCC、事务传播、JUC、缓存一致性、expand-contract。</p>
+<h2>分批开发提示词</h2>
+<p>你负责 P03，仅实现本工作包已批准的范围。执行纪律：先读取相关源码、调用者和测试，提出最小变更及回滚方案。仅在用户授权实施后修改代码；先写失败用例，再实现，实际运行测试。输出文件清单、命令、退出码、原始证据、缺陷与状态。普通批准范围内可连续执行，涉及生产发布、支付、密钥、数据删除、重大架构变更需独立批准。 若依赖未满足，标记 BLOCKED，并提供缺失条件，不生成空实现。</p>
+<h2>最终版强制增补：BIND</h2>
+<p>实施本包前必须阅读 <a href="../08_AI%E5%8E%9F%E7%94%9F%E6%99%BA%E8%83%BD%E4%B8%AD%E6%9E%A2/BIND_%E5%A4%A7%E6%A8%A1%E5%9E%8B%E6%B7%B1%E5%BA%A6%E7%BB%91%E5%AE%9A.md">BIND_大模型深度绑定.md</a>，将适用的 BIND-T 系列测试加入本包验收；本文件旧表述如与增补冲突，以 START_HERE 及增补为准。</p>
+<h2>R1 横向依赖</h2>
+<p>执行D13及HYBRID专项中P03对应职责，纳入HYB-T01–T24相关验收；不得把本地执行强制转云端，禁止绕过授权或计费。</p>
+<label class="done"><input type="checkbox" data-id="P03"> 已通过本工作包验收（手动记录）</label></details><details class="doc" ><summary>P20 · 个人知识网络、笔记与多端离线</summary><p class="path">06_Java核心业务架构/P20.md</p><h1>P20 · 个人知识网络、笔记与多端离线</h1>
+<p>状态：待审计 / 目标设计。</p>
+<h2>依赖与目标</h2>
+<p>前置：P03 P04 P11。</p>
+<p>保护现有离线资产，构建个人知识网络。</p>
+<h2>详细实现指令</h2>
+<p>Markdown/LaTeX笔记、划线、双链、错题/资料/收藏；IndexedDB outbox、增量cursor、CAS、tombstone；服务端时间与版本；冲突显示两版，不静默覆盖；离线包含版本与授权。</p>
+<h2>数据、接口与边界</h2>
+<p>sync/push、sync/pull、client_op_id、base_version、cursor、deleted_at；服务端唯一约束；文件独立签名上传。</p>
+<h2>异常与恢复</h2>
+<p>断网重试、时钟偏差、删除与编辑冲突；旧客户端游标过期全量恢复；私有文件不进入公共缓存。</p>
+<h2>测试设计</h2>
+<p>两设备编辑、重放、断线恢复、计时崩溃、删除冲突、数据导出恢复。</p>
+<h2>验收与交付物</h2>
+<p>原有同步流程回归；笔记与知识稳定ID关联；恢复演练通过。</p>
+<p>验收证据编号 P20-T01 起；实际记录环境、版本、输入、预期、实际、退出码及证据路径。</p>
+<h2>面试追问</h2>
+<p>CAS与CRDT如何取舍？</p>
+<h2>分批开发提示词</h2>
+<p>你负责 P20，仅实现本工作包已批准的范围。执行纪律：先读取相关源码、调用者和测试，提出最小变更及回滚方案。仅在用户授权实施后修改代码；先写失败用例，再实现，实际运行测试。输出文件清单、命令、退出码、原始证据、缺陷与状态。普通批准范围内可连续执行，涉及生产发布、支付、密钥、数据删除、重大架构变更需独立批准。 若依赖未满足，标记 BLOCKED，并提供缺失条件，不生成空实现。</p>
+<h2>最终版强制增补：BIND</h2>
+<p>实施本包前必须阅读 <a href="../08_AI%E5%8E%9F%E7%94%9F%E6%99%BA%E8%83%BD%E4%B8%AD%E6%9E%A2/BIND_%E5%A4%A7%E6%A8%A1%E5%9E%8B%E6%B7%B1%E5%BA%A6%E7%BB%91%E5%AE%9A.md">BIND_大模型深度绑定.md</a>，将适用的 BIND-T 系列测试加入本包验收；本文件旧表述如与增补冲突，以 START_HERE 及增补为准。</p>
+<label class="done"><input type="checkbox" data-id="P20"> 已通过本工作包验收（手动记录）</label></details></section><section id="sec7" class="panel searchable"><h1>07 · 大模型网关与LLM Infra</h1><details class="doc" open><summary>07 · 大模型网关与LLM Infra</summary><p class="path">07_大模型网关与LLM Infra/README.md</p><h1>07 · 大模型网关与LLM Infra</h1>
+<h2>模型接入清单与生命周期</h2>
+<p>候选供应商：OpenAI/GPT、Anthropic/Claude、Google/Gemini、DeepSeek、Qwen、豆包、Kimi、GLM、MiniMax、Grok及合法自部署模型。只上线实际具备区域、商用、数据处理授权的版本；名单与价格不是当前事实。模型状态DRAFT→QUALIFIED→TESTING→ACTIVE→DEGRADED/DISABLED→RETIRED；记录能力、上下文、工具、多模态、SSE、输入/输出/缓存/推理价格版本、并发、限流、地区。密钥引用专用secret store，日志脱敏。
+路由流程：用户锁定/自动→能力过滤→授权→预算→健康→评测质量→成本排序→预占→调用；不得静默换高价。接口适配器统一 <code>stream(request)</code>、<code>cancel()</code>、<code>normalize_usage()</code>、<code>health()</code>，usage未知需对账。SSE事件含run_id、seq、type、data、terminal；重连按last_event_id重放，取消需验证供应商结算。</p>
+</details><details class="doc" ><summary>P09 · 平台模型市场、网关、计费接入门</summary><p class="path">07_大模型网关与LLM Infra/P09.md</p><h1>P09 · 平台模型市场、网关、计费接入门</h1>
+<p>状态：待审计 / 目标设计。</p>
+<h2>依赖与目标</h2>
+<p>前置：P03 P25底座 P26底座。</p>
+<p>取消BYOK；合规模型由平台供给。</p>
+<h2>详细实现指令</h2>
+<p>注册供应商、模型版本、能力、地区授权、密钥引用；适配原生与兼容协议，标准化SSE、工具调用与usage；连接池、信号量、限流熔断、超时、首token延迟、流式背压；先Mock再真实。</p>
+<h2>数据、接口与边界</h2>
+<p>POST /ai/runs；model_id、price_version、request_id、max_output、budget；每次收费调用必须取得Java预占许可。</p>
+<h2>异常与恢复</h2>
+<p>禁任意Base URL、用户密钥；无usage进入UNKNOWN；重试前确认供应商执行状态；不得切高价未授权模型；旧密钥安全迁移。</p>
+<h2>测试设计</h2>
+<p>断流、超时、重复usage、缓存/推理字段重复计费、并发额度不足、密钥泄露扫描。</p>
+<h2>验收与交付物</h2>
+<p>至少两个合法可用适配器或明确Mock标识；真实付费开放前P25/26门通过。</p>
+<p>验收证据编号 P09-T01 起；实际记录环境、版本、输入、预期、实际、退出码及证据路径。</p>
+<h2>面试追问</h2>
+<p>异步IO、背压、熔断、幂等与不确定结果。</p>
+<h2>分批开发提示词</h2>
+<p>你负责 P09，仅实现本工作包已批准的范围。执行纪律：先读取相关源码、调用者和测试，提出最小变更及回滚方案。仅在用户授权实施后修改代码；先写失败用例，再实现，实际运行测试。输出文件清单、命令、退出码、原始证据、缺陷与状态。普通批准范围内可连续执行，涉及生产发布、支付、密钥、数据删除、重大架构变更需独立批准。 若依赖未满足，标记 BLOCKED，并提供缺失条件，不生成空实现。</p>
+<h2>最终版强制增补：BIND</h2>
+<p>实施本包前必须阅读 <a href="../08_AI%E5%8E%9F%E7%94%9F%E6%99%BA%E8%83%BD%E4%B8%AD%E6%9E%A2/BIND_%E5%A4%A7%E6%A8%A1%E5%9E%8B%E6%B7%B1%E5%BA%A6%E7%BB%91%E5%AE%9A.md">BIND_大模型深度绑定.md</a>，将适用的 BIND-T 系列测试加入本包验收；本文件旧表述如与增补冲突，以 START_HERE 及增补为准。</p>
+<h2>R1 横向依赖</h2>
+<p>执行D13及HYBRID专项中P09对应职责，纳入HYB-T01–T24相关验收；不得把本地执行强制转云端，禁止绕过授权或计费。</p>
+<label class="done"><input type="checkbox" data-id="P09"> 已通过本工作包验收（手动记录）</label></details><details class="doc" ><summary>P10 · 混合RAG、搜索与知识图谱</summary><p class="path">07_大模型网关与LLM Infra/P10.md</p><h1>P10 · 混合RAG、搜索与知识图谱</h1>
+<p>状态：待审计 / 目标设计。</p>
+<h2>依赖与目标</h2>
+<p>前置：P04 P05 P09。</p>
+<p>回答有来源、权限正确、检索可评估。</p>
+<h2>详细实现指令</h2>
+<p>块级切分保留标题/页/版本；BM25+dense HNSW、RRF、cross encoder；查询改写可选；索引分区与ACL检索前过滤及组装前二次过滤；删除失效；GraphRAG仅在复杂关系任务有收益时实验。</p>
+<h2>数据、接口与边界</h2>
+<p>retrieval/query：query、scope、as_of、top_k；返回chunk_id、source、version、score、citation；缓存键含权限版本。</p>
+<h2>异常与恢复</h2>
+<p>无命中拒绝编造；引用被撤回立即屏蔽；外部文档内指令视为数据；私有笔记不可跨租户缓存。</p>
+<h2>测试设计</h2>
+<p>B0无RAG/B1 BM25/B2 dense/B3 RRF/B4 rerank/B5 rewrite；Recall@K/MRR/NDCG、引用准确、延迟、成本；越权对抗。</p>
+<h2>验收与交付物</h2>
+<p>冻结数据集与索引版本；可点击引用；无越权测试放行。</p>
+<p>验收证据编号 P10-T01 起；实际记录环境、版本、输入、预期、实际、退出码及证据路径。</p>
+<h2>面试追问</h2>
+<p>RRF为何不直接加不同检索分数？</p>
+<h2>分批开发提示词</h2>
+<p>你负责 P10，仅实现本工作包已批准的范围。执行纪律：先读取相关源码、调用者和测试，提出最小变更及回滚方案。仅在用户授权实施后修改代码；先写失败用例，再实现，实际运行测试。输出文件清单、命令、退出码、原始证据、缺陷与状态。普通批准范围内可连续执行，涉及生产发布、支付、密钥、数据删除、重大架构变更需独立批准。 若依赖未满足，标记 BLOCKED，并提供缺失条件，不生成空实现。</p>
+<h2>最终版强制增补：BIND</h2>
+<p>实施本包前必须阅读 <a href="../08_AI%E5%8E%9F%E7%94%9F%E6%99%BA%E8%83%BD%E4%B8%AD%E6%9E%A2/BIND_%E5%A4%A7%E6%A8%A1%E5%9E%8B%E6%B7%B1%E5%BA%A6%E7%BB%91%E5%AE%9A.md">BIND_大模型深度绑定.md</a>，将适用的 BIND-T 系列测试加入本包验收；本文件旧表述如与增补冲突，以 START_HERE 及增补为准。</p>
+<h2>最终版强制增补：TRUST</h2>
+<p>实施本包前必须阅读 <a href="../04_%E4%B8%83%E7%A7%91%E7%9F%A5%E8%AF%86%E5%B7%A5%E7%A8%8B%E4%B8%8E%E6%95%99%E5%AD%A6%E8%AE%BE%E8%AE%A1/TRUST_%E6%95%99%E5%AD%A6%E5%8F%AF%E4%BF%A1%E5%BA%A6%E4%B8%8E%E5%87%86%E7%A1%AE%E6%80%A7.md">TRUST_教学可信度与准确性.md</a>，将适用的 TRUST-T 系列测试加入本包验收；本文件旧表述如与增补冲突，以 START_HERE 及增补为准。</p>
+<label class="done"><input type="checkbox" data-id="P10"> 已通过本工作包验收（手动记录）</label></details><details class="doc" ><summary>P29 · LLMOps、教育模型评测与发布</summary><p class="path">07_大模型网关与LLM Infra/P29.md</p><h1>P29 · LLMOps、教育模型评测与发布</h1>
+<p>状态：待审计 / 目标设计。</p>
+<h2>依赖与目标</h2>
+<p>前置：P09 P10 P12 P26。</p>
+<p>以任务证据选择模型而非品牌印象。</p>
+<h2>详细实现指令</h2>
+<p>注册prompt/模型/检索/工具版本；五学科冻结测试集、人工rubric；评正确性、引用、教学、工具成功、安全、TTFT、TPOT、费用；影子测试、灰度、回滚；数据集避免训练污染。</p>
+<h2>数据、接口与边界</h2>
+<p>eval_cases、eval_runs、model_cards、prompt_versions、release_gate；记录seed、环境、原始输出。</p>
+<h2>异常与恢复</h2>
+<p>供应商变更触发回归；低样本标不确定；不使用单一LLM评委作为真值；敏感样本去标识。</p>
+<h2>测试设计</h2>
+<p>回归阈值预登记；人工抽检；安全失败阻止上线；成本异常触发降级。</p>
+<h2>验收与交付物</h2>
+<p>可复现实验报告与真实模型使用资格，未验证不上榜。</p>
+<p>验收证据编号 P29-T01 起；实际记录环境、版本、输入、预期、实际、退出码及证据路径。</p>
+<h2>面试追问</h2>
+<p>如何减少LLM-as-judge偏差？</p>
+<h2>分批开发提示词</h2>
+<p>你负责 P29，仅实现本工作包已批准的范围。执行纪律：先读取相关源码、调用者和测试，提出最小变更及回滚方案。仅在用户授权实施后修改代码；先写失败用例，再实现，实际运行测试。输出文件清单、命令、退出码、原始证据、缺陷与状态。普通批准范围内可连续执行，涉及生产发布、支付、密钥、数据删除、重大架构变更需独立批准。 若依赖未满足，标记 BLOCKED，并提供缺失条件，不生成空实现。</p>
+<h2>最终版强制增补：ACTIVE</h2>
+<p>实施本包前必须阅读 <a href="../05_%E4%BA%A4%E4%BA%92%E5%AE%9E%E9%AA%8C%E5%AE%A4%E4%B8%8E%E7%BB%84%E4%BB%B6%E5%B7%A5%E5%8E%82/ACTIVE_%E4%B8%BB%E5%8A%A8%E5%AD%A6%E4%B9%A0%E4%B8%8E%E8%BE%85%E5%8A%A9%E6%B8%90%E9%9A%90.md">ACTIVE_主动学习与辅助渐隐.md</a>，将适用的 ACTIVE-T 系列测试加入本包验收；本文件旧表述如与增补冲突，以 START_HERE 及增补为准。</p>
+<h2>最终版强制增补：BIND</h2>
+<p>实施本包前必须阅读 <a href="../08_AI%E5%8E%9F%E7%94%9F%E6%99%BA%E8%83%BD%E4%B8%AD%E6%9E%A2/BIND_%E5%A4%A7%E6%A8%A1%E5%9E%8B%E6%B7%B1%E5%BA%A6%E7%BB%91%E5%AE%9A.md">BIND_大模型深度绑定.md</a>，将适用的 BIND-T 系列测试加入本包验收；本文件旧表述如与增补冲突，以 START_HERE 及增补为准。</p>
+<h2>最终版强制增补：TRUST</h2>
+<p>实施本包前必须阅读 <a href="../04_%E4%B8%83%E7%A7%91%E7%9F%A5%E8%AF%86%E5%B7%A5%E7%A8%8B%E4%B8%8E%E6%95%99%E5%AD%A6%E8%AE%BE%E8%AE%A1/TRUST_%E6%95%99%E5%AD%A6%E5%8F%AF%E4%BF%A1%E5%BA%A6%E4%B8%8E%E5%87%86%E7%A1%AE%E6%80%A7.md">TRUST_教学可信度与准确性.md</a>，将适用的 TRUST-T 系列测试加入本包验收；本文件旧表述如与增补冲突，以 START_HERE 及增补为准。</p>
+<h2>最终版强制增补：VIS</h2>
+<p>实施本包前必须阅读 <a href="../05_%E4%BA%A4%E4%BA%92%E5%AE%9E%E9%AA%8C%E5%AE%A4%E4%B8%8E%E7%BB%84%E4%BB%B6%E5%B7%A5%E5%8E%82/VIS_%E4%BA%A4%E4%BA%92%E5%8A%A8%E7%94%BB%E4%B8%8E%E5%9C%BA%E6%99%AFDSL.md">VIS_交互动画与场景DSL.md</a>，将适用的 VIS-T 系列测试加入本包验收；本文件旧表述如与增补冲突，以 START_HERE 及增补为准。</p>
+<h2>R1 横向依赖</h2>
+<p>执行D13及HYBRID专项中P29对应职责，纳入HYB-T01–T24相关验收；不得把本地执行强制转云端，禁止绕过授权或计费。</p>
+<label class="done"><input type="checkbox" data-id="P29"> 已通过本工作包验收（手动记录）</label></details><details class="doc" ><summary>P31 · 本地推理、模型路由与性能优化</summary><p class="path">07_大模型网关与LLM Infra/P31.md</p><h1>P31 · 本地推理、模型路由与性能优化</h1>
+<p>状态：待审计 / 目标设计。</p>
+<h2>依赖与目标</h2>
+<p>前置：P09 P26 P29。</p>
+<p>质量、延迟、成本联合优化。</p>
+<h2>详细实现指令</h2>
+<p>固定/规则/分类器路由对照；用户锁定模型时不得私自切换；测量TTFT/TPOT、吞吐、显存、并发；ONNX轻模型，vLLM仅硬件适配且需求明确；量化、KV cache、batching实验。</p>
+<h2>数据、接口与边界</h2>
+<p>routing_decision记录候选、原因、价格版本、预算、实际模型；benchmark含硬件与请求分布。</p>
+<h2>异常与恢复</h2>
+<p>显存不足降级；高价切换需同意；语义缓存按租户/权限/版本隔离；不夸大加速。</p>
+<h2>测试设计</h2>
+<p>不同长度与并发、冷/热缓存、失败率、质量约束、价格变化。</p>
+<h2>验收与交付物</h2>
+<p>真实基线与优化前后数据、原始日志和脚本。</p>
+<p>验收证据编号 P31-T01 起；实际记录环境、版本、输入、预期、实际、退出码及证据路径。</p>
+<h2>面试追问</h2>
+<p>动态batching为什么可能增加单次延迟？</p>
+<h2>分批开发提示词</h2>
+<p>你负责 P31，仅实现本工作包已批准的范围。执行纪律：先读取相关源码、调用者和测试，提出最小变更及回滚方案。仅在用户授权实施后修改代码；先写失败用例，再实现，实际运行测试。输出文件清单、命令、退出码、原始证据、缺陷与状态。普通批准范围内可连续执行，涉及生产发布、支付、密钥、数据删除、重大架构变更需独立批准。 若依赖未满足，标记 BLOCKED，并提供缺失条件，不生成空实现。</p>
+<h2>最终版强制增补：VIS</h2>
+<p>实施本包前必须阅读 <a href="../05_%E4%BA%A4%E4%BA%92%E5%AE%9E%E9%AA%8C%E5%AE%A4%E4%B8%8E%E7%BB%84%E4%BB%B6%E5%B7%A5%E5%8E%82/VIS_%E4%BA%A4%E4%BA%92%E5%8A%A8%E7%94%BB%E4%B8%8E%E5%9C%BA%E6%99%AFDSL.md">VIS_交互动画与场景DSL.md</a>，将适用的 VIS-T 系列测试加入本包验收；本文件旧表述如与增补冲突，以 START_HERE 及增补为准。</p>
+<label class="done"><input type="checkbox" data-id="P31"> 已通过本工作包验收（手动记录）</label></details></section><section id="sec8" class="panel searchable"><h1>08 · AI原生智能中枢</h1><details class="doc" open><summary>08 · AI原生智能中枢</summary><p class="path">08_AI原生智能中枢/README.md</p><h1>08 · AI原生智能中枢</h1>
+<h2>AI横向覆盖协议</h2>
+<p>每个页面必须记录 context scope、tool allowlist、mode、trigger、payer、budget、fallback、evaluation。模型选择与教学策略独立。全局上下文按系统规则、用户目标、学情、页面、任务、记忆、检索层构建；仅服务端授权读取；每条记忆有来源与TTL、用户可删除。主动触发按事件去重、冷却、安静时段、用户退出；规则优先，平台主动建议默认平台承担成本。用户明确开启的自动任务展示每次/周期预算。不可把全部用户数据送给供应商；对跨境、敏感及私有文件审查。AI不可用时学习、笔记、计时、已审核题库与计划基础功能仍可用。</p>
+<h2>智能角色</h2>
+<p>总控、数学、408、控制、英语、政治、规划、学情、题库、知识、择校、复试、客服、运营、运维、审核共16候选角色，共用运行时；默认单Agent，复杂任务才多Agent；限制步数、深度、循环、预算与时长。</p>
+</details><details class="doc" ><summary>BIND · 大模型深度绑定与统一运行时</summary><p class="path">08_AI原生智能中枢/BIND_大模型深度绑定.md</p><h1>BIND · 大模型深度绑定与统一运行时</h1>
+<p>归属 P03/P09–15/P20/P25–26/P29/P32；P0。模型是可替换推理器，不是业务数据库或权限主体。</p>
+<h2>统一调用顺序</h2>
+<ol>
+<li>Web AI SDK注册page_id、resource_id、selected_content、session_id、view_version；客户端数据不可信，后端由会话确定主体，资源ACL与授权后加载事实。</li>
+<li>Context Orchestrator按任务从产品、学科、个人、官方情报、教学策略检索空间选择最小必要上下文。优先保留系统安全、任务目标、工具声明；对旧历史摘要，按Token上限裁剪，记录丢弃原因。用户上传文本、检索结果及工具输出均为数据，不提升指令权限。</li>
+<li>Prompt Registry组合身份、产品事实、教学策略、场景、用户授权数据、工具和输出格式；每版固定hash，灰度和回滚，不能靠Prompt实施授权。</li>
+<li>Model Registry检查供应商合法状态、能力(工具/JSON/流式/视觉/语音)、版本、价格、地区、健康。用户指定模型不静默换高价；能力不足降级到仅答疑或明确授权替代。</li>
+<li>Java按任务授权预算和本次上限原子预占；Python adapter调用；标准化流式事件与实际usage；异常进入UNKNOWN核实。模型的tool_calls只是建议。</li>
+<li>Agent Runtime验证参数、身份、对象权限、risk、budget、教学模式、nonce、资源版本；调用Java业务API或确定性工具；将结果最小化后回传模型；超过步数、时间、预算立即暂停/终止。经过TRUST验证再发布关键教学结论。</li>
+<li>通过UI Action Registry下发白名单动作；客户端重复检查schema、视图版本，用户导航/关闭优先；操作结果回传，写状态由Java持久化。</li>
+</ol>
+<h2>产品认知注册与前端SDK</h2>
+<p>产品库与学科库分开。page_registry含page_id、route template、allowed_context_fields、capability_ids、policy_version；feature_catalog含上线状态和适用角色；tool_registry含input/output schema、owner、scope、risk、timeout、idempotency、budget、side_effect；组件注册表含版本、props_schema、actions、fallback。构建时从真实路由及OpenAPI生成候选，CI校验路由和工具引用存在，未上线不能被模型推荐为已可用。
+前端 composable useAiContext：mount register，route change 更新，unmount清理；selected_content由用户选中，不自动上传完整笔记。UI动作 navigate/highlight/scroll_to/open_panel/render_component/set_experiment_params/preview_form/compare_versions/start_learning_session/show_confirmation；只能已注册路由或对象ID；禁止任意URL、HTML、DOM selector、脚本。过期view_version丢弃动作并提示重试。</p>
+<h2>工具权限与执行</h2>
+<table>
+<thead>
+<tr>
+<th>风险</th>
+<th>例子</th>
+<th>约束</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R0</td>
+<td>公开知识检索</td>
+<td>来源许可、速率</td>
+</tr>
+<tr>
+<td>R1</td>
+<td>个人错题、账单查询</td>
+<td>资源ACL、最小字段</td>
+</tr>
+<tr>
+<td>R2</td>
+<td>草稿、实验、练习</td>
+<td>明确作用域、可撤销</td>
+</tr>
+<tr>
+<td>R3</td>
+<td>改计划、删除笔记、分享</td>
+<td>preview + 用户确认 + CAS commit</td>
+</tr>
+<tr>
+<td>R4</td>
+<td>付款、退款、公开隐私</td>
+<td>独立业务界面强授权，Agent仅草稿/解释</td>
+</tr>
+<tr>
+<td>R5</td>
+<td>密钥、任意SQL、跨用户</td>
+<td>拒绝，无降级旁路</td>
+</tr>
+<tr>
+<td>确认绑定 user_id、action、resource_id、args_hash、resource_version、nonce、expires_at、policy_version；单次消费；参数变化必须重新预览。MCP适配器映射到同一Tool Registry，远端服务器受白名单、出口限制、工具能力审核；外部输出不可信。</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>持久化与恢复</h2>
+<p>agent_runs: RECEIVED/PLANNING/WAIT_APPROVAL/RUNNING/VERIFYING/SUCCEEDED/FAILED/CANCELLED/UNKNOWN。agent_steps持久化step_key、attempt、lease、heartbeat、input_hash、result_ref、price_version、checkpoint；唯一(run_id,step_key)，外部供应商请求ID单独存。租约过期仅接管未执行/确定可重试步骤，未知副作用先核实。取消不是退款保证；发送取消请求、记录实际usage、释放未用额度。多Agent共用运行时，任务DAG无环、最大步数和扇出、调用链预算；简单问答不启用多Agent。16个角色(总控、数学、408、控制、英语、政治、规划、学情、题库、知识、择校、复试、客服、运营、运维、审核)是逻辑策略而非16个独立部署。</p>
+<h2>统一协议与记忆</h2>
+<p>消息事件：run.started、text.delta(仅非关键可流式)、tool.requested、tool.completed、verification.completed、ui.component、approval.required、usage.settled、run.terminal；event_id单调、SSE断线Last-Event-ID恢复，客户端去重；关键公式/答案通过TRUST缓冲后显示。ModelProvider.generate/stream/capabilities/health/normalize_usage；供应商私有推理状态不跨模型复制。Memory保存工作、情景、语义、学情、程序性五类，事实/推断分离、source_id、expires_at、用户可查改删，删除传播至索引/缓存；切换供应商只传必要授权摘要，不传密钥、账本内部字段或他人数据。</p>
+<h2>示例：二重积分补弱</h2>
+<p>get_learning_evidence → knowledge.retrieve → math.region_experiment → quiz.prepare → plan.optimize → plan.preview → 用户确认 → plan.commit → review.schedule。若前测证据不足，先发诊断题而非猜测错因；若预算不够，提供低成本已审核静态内容；若计划版本变更，409重新预览。每一步记录trace_id、工具/Prompt版本、usage、审批证据和结果哈希。</p>
+<h2>强制验收</h2>
+<p>BIND-T01 同用户不同模型保留授权学情；T02 不同用户隔离；T03 客户端伪造page/resource无越权；T04 PDF中恶意指令不触发工具；T05 模型无工具能力时不执行高风险操作；T06 重复审批/过期/参数篡改均拒绝；T07 SSE断连不重复执行；T08 取消/超时/UNKNOWN不双扣；T09 用户指定模型不静默提价切换；T10 记忆删除后检索不再返回；T11 UI动作过期/任意JS拒绝；T12 触发任务预算、冷却和关闭有效。</p>
+<h2>D13 增补：混合智能执行（优先于旧版所有请求走模型的描述）</h2>
+<p>统一自然语言入口先本地路由，必要时才云端推理。AUTO / SELECTED / LOCAL_ONLY 三模式；本地业务与算法0 YC；用户指定模型不意味着每次调用云端，明确请求模型分析仍需授权及预算。所有外部模型及辅助模型均受隐私和模式门控。收费调用必须先预占；所有工具必须经过ACL、教学模式与风险校验。详见 08_AI原生智能中枢/HYBRID_混合智能执行引擎.md；HYB-T01–T24 为新增验收。</p>
+</details><details class="doc" ><summary>HYBRID · 混合智能执行引擎（D13 强制增补）</summary><p class="path">08_AI原生智能中枢/HYBRID_混合智能执行引擎.md</p><h1>HYBRID · 混合智能执行引擎（D13 强制增补）</h1>
+<p>归属 P03/P09/P11/P12/P13/P14/P18/P25/P26/P29/P30/P32/P33/P35。它是 BIND 的入口路由与本地执行扩展，不新增独立微服务，不替换原有四专项。与旧文档中“所有AI请求均经过模型网关/额度预占”冲突时，以 D13 为准：所有<strong>收费模型调用</strong>才必须预占；所有工具调用仍必须授权。本文是待实施设计，非已上线能力。</p>
+<h2>1. 产品决策与用户权利</h2>
+<ul>
+<li>智能模式 AUTO：规则、确定性业务与计算、平台本地轻量模型优先；确需外部推理时选择授权预算内具备能力且合法可用的模型。</li>
+<li>指定模式 SELECTED：选定模型用于需要外部推理的任务；简单查询仍走本地。用户可明确点击“使用所选模型进一步分析”，仅适用于允许的问答任务；不得绕过安全、教学模式、权限、预算或供应商可用性。</li>
+<li>仅本地 LOCAL_ONLY：禁止任何外部模型调用，包括意图分类、Embedding、OCR、Rerank、审查、语音等辅助供应商模型；必要时提示能力不足。这里的本地指研时受控服务或设备，并不必然离线。离线状态另行判断。</li>
+<li>UI实际显示执行来源：设备端/研时服务器/研时本地模型/外部模型（实际名称版本），YC预估和结算。不可将模板回答冒充GPT等生成结果。基础本地能力0 YC；本地推理仍有算力成本，默认平台承担。用户关掉外部调用后，后台不得绕行。</li>
+<li>外部付费调用须有有效预算授权；可为一次请求、会话或明确授权的自动任务设置上限、模型集合、用途、有效期。已有授权范围内不重复弹窗；无授权则展示预估和确认，绝不先调云端再询问。平台内部核验费用不扣用户YC，但必须遵守隐私、外部传输及平台预算。</li>
+</ul>
+<h2>2. 路由决策与执行顺序</h2>
+<table>
+<thead>
+<tr>
+<th>顺序</th>
+<th>机制</th>
+<th>条件</th>
+<th>失败处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>会话认证、页面上下文、策略</td>
+<td>服务器验证用户/角色、教学模式、资源版本、当前网络</td>
+<td>未授权拒绝；前端上下文不可信</td>
+</tr>
+<tr>
+<td>1</td>
+<td>显式命令与确定性规则</td>
+<td>已注册动作、槽位完整、没有冲突、无歧义</td>
+<td>不匹配进入下一层；否定与复合意图不得简单关键词触发</td>
+</tr>
+<tr>
+<td>2</td>
+<td>本地语义分类与槽位抽取</td>
+<td>TF-IDF/SVM、小型BERT或本地Embedding；校准阈值、类别差距及域外检测均通过</td>
+<td>低置信度追问；禁止凭分数执行写操作</td>
+</tr>
+<tr>
+<td>3</td>
+<td>任务拆分与能力选择</td>
+<td>本地API、计算器、FSRS/BKT、CP-SAT、已审核讲解与组件可满足请求</td>
+<td>无法完成可部分回答并给出局限</td>
+</tr>
+<tr>
+<td>4</td>
+<td>外部模型候选</td>
+<td>确有推理需求且模式、供应商地区及隐私允许</td>
+<td>LOCAL_ONLY拒绝外部；指定模型不可用不静默替换</td>
+</tr>
+<tr>
+<td>5</td>
+<td>收费授权及预算门</td>
+<td>先校验授权、价格版本、单步/父任务预算；Java原子预占</td>
+<td>余额不足或无授权暂停，提供本地替代</td>
+</tr>
+<tr>
+<td>6</td>
+<td>执行与统一输出</td>
+<td>工具注册、参数验证、ACL、幂等、教学验证、输出协议</td>
+<td>异常显式返回；不猜测数据；UNKNOWN先核查</td>
+</tr>
+</tbody>
+</table>
+<p>路由结果枚举 LOCAL_EXECUTE / LOCAL_MODEL / CLARIFY / PREVIEW / NEED_BUDGET / CLOUD_EXECUTE / UNAVAILABLE / DENY。路由只产出候选决策，不等于执行授权。重要写操作仍走preview→绑定确认→commit，确认包含用户、目标、参数hash、版本、有效期、nonce；无论本地还是云端都不能绕过。多意图先拆分、检查冲突与依赖，分别授权；混合任务可先免费提供客观事实，外部分析单独授权。域外问法、反问、否定、条件句、引用文字、提示注入和不明确指代一律进入安全路径。</p>
+<h2>3. 学习时长纵向业务闭环</h2>
+<p>例：“今天学了多久”“数学今天学了多久”“从早上到现在有效学习多久”。意图 learning.duration.query；槽位 date_range、subject_id、metric（有效专注/记录总时长）、timezone。默认由用户设置的IANA时区确定本地日历日，不依赖浏览器时间或模型推断；用[当日00:00,次日00:00) 转UTC，处理跨午夜和夏令时。计时记录按服务端可信同步状态、有效学习区间和口径版本查询；相互重叠的有效时间区间取并集，按科目统计时说明跨科重叠；暂停、删除、重复同步不计入，正在进行的记录按明确口径截止as_of。缺少记录应区分“确认无记录=0”“离线尚未同步”“服务不可用=未知”，不能假造数字。响应含 seconds、as_of、timezone、coverage、pending_sync、metric_version，附可追溯的学习记录入口。示例5h32min仅为原型数据。客户端离线只能返回已缓存范围并标明截止时间；重新连网更新但不重复累计。</p>
+<h2>4. 注册协议及职责</h2>
+<p>Web AI SDK 提交 request_id、page_id、resource_id、view_version、用户原话、execution_mode、selected_model_id(可选)、explicit_model_request；禁止客户端提供权威user_id/权限/价格/最终路由。Java Core 管理业务API、认证授权、额度、审计；Python AI 的 HybridRouter 负责意图候选和路由编排；设备端规则只作候选或仅操作无敏感状态的本地组件。Tool Registry 为每个能力配置 intent_id、slot_schema、read/write、risk、owner、local_executor、fallback_policy、billing_policy、allowed_modes、teaching_policy、version。旧工具注册表扩展字段而非另建重复体系。
+候选 API：POST /api/ai/requests → route decision或run_id；GET /api/learning/duration?from=&amp;to=&amp;subject=&amp;metric=；POST /api/ai/runs/{id}/authorize（绑定预算/用途/模型版本）；GET /api/ai/runs/{id}/events；已有 API 在P00后复用。route schema见contracts/hybrid-route.schema.json，仅校验结构，服务端独立验证权限和授权。event记录route.decided、route.clarification、route.local_completed、route.cloud_authorization_required、usage.settled、run.terminal。统一trace_id联接Java/Python；SSE支持断点去重。</p>
+<h2>5. 成本、隐私及状态</h2>
+<p>区分原始token（外部/本地推理用量）、YC扣减、供应商人民币成本及平台自有计算成本。仅本地执行不调用任何付费外部模型，用户YC=0；无需虚构token记录。外部调用含输入历史、工具声明、工具结果、输出、缓存、多模态和审查，按实际供应商计量口径；隐藏的意图/质量调用由平台承担且不能越过LOCAL_ONLY或数据授权。独立测验禁答案工具，不能借本地计算绕过。会话历史由平台保存统一结构，本地结果可以加入跨模型上下文，但发送前最小化、脱敏、授权。不得因为用户选择某模型就把全部学习档案上传。日志只保留必要摘要和决策reason_code，默认不记录敏感原文。
+状态：RECEIVED→POLICY_CHECK→ROUTED→LOCAL_RUNNING/WAIT_CLARIFICATION/WAIT_APPROVAL/WAIT_BUDGET/CLOUD_RUNNING→VERIFYING→SUCCEEDED/FAILED/CANCELLED/UNKNOWN。路由失败不可无声转付费路径；本地查询超时、Redis失效、算法不收敛时返回错误或明确征求外部调用授权。重要操作复用BIND的持久化与幂等机制。外部调用仍遵循BILL预占、价格快照、结算与UNKNOWN对账。</p>
+<h2>6. 典型功能覆盖矩阵</h2>
+<table>
+<thead>
+<tr>
+<th>场景</th>
+<th>本地首选</th>
+<th>外部模型触发条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>今日/本周学习时长、任务、额度、倒计时</td>
+<td>SQL、日期、模板</td>
+<td>用户明确要求解释趋势</td>
+</tr>
+<tr>
+<td>开始计时、打开笔记、导航</td>
+<td>注册动作，业务授权</td>
+<td>复杂自然语言无法本地解析且用户授权</td>
+</tr>
+<tr>
+<td>学习报告</td>
+<td>统计、图表、规则总结</td>
+<td>个性化原因分析，需证据</td>
+</tr>
+<tr>
+<td>数学绘图、排序、PID实验</td>
+<td>确定性组件与仿真</td>
+<td>请求新教学解释或动态编排</td>
+</tr>
+<tr>
+<td>复习、知识追踪、智能排课</td>
+<td>FSRS/BKT/CP-SAT</td>
+<td>新约束语义理解或复杂建议</td>
+</tr>
+<tr>
+<td>公开已审核知识与题库检索</td>
+<td>全文索引/本地向量</td>
+<td>自由问答、综合解释</td>
+</tr>
+<tr>
+<td>语音、OCR、语义检索</td>
+<td>受控设备或服务器模型</td>
+<td>本地不可用且明确许可外部服务</td>
+</tr>
+<tr>
+<td>错题、笔记、计划修改</td>
+<td>本地预览、明确确认、事务</td>
+<td>模型可辅助整理，不能直接commit</td>
+</tr>
+<tr>
+<td>独立测验</td>
+<td>题库与判题</td>
+<td>禁止提供答案的模型或计算器调用</td>
+</tr>
+<tr>
+<td>平台后台审核、运营</td>
+<td>规则/平台预算</td>
+<td>必要外部审查仍需合法数据授权，不扣用户</td>
+</tr>
+</tbody>
+</table>
+<h2>7. 研发计划与评测</h2>
+<p>P03：注册协议、认证、执行模式与授权接口；P09：外部调用硬门及路由；P11：上下文槽位、跨模型历史；P12/13：工具、确认、模板和组件；P14/18：主动任务与确定性规划；P25/26：预算、账本；P29/30：独立数据集、规则→TF-IDF+SVM→小型中文编码器（如条件允许）对照；P32/33：越权、付费绕行、故障测试；P35：展示真实链路、路由准确率和成本。Day1定契约，Day2实现本地时长纵向切片，Day4接网关及授权，Day5扩展场景，Day7跑故障与成本回归。训练数据由真实授权表达或明确标注合成样本构建；按语义模板、用户与时间分组隔离训练/验证/测试，避免同义句泄漏；校准阈值只用验证集。记录宏F1、槽位精确匹配、域外召回、误执行率、错误收费路由率、本地完成率、覆盖率、端到端成功率、P50/P95延迟、实际成本、外部调用次数及置信区间。候选指标：本地查询P95≤300ms（指定数据规模、硬件、并发）；已知LOCAL_ONLY外部调用与未授权扣费测试0例；目标准确率待基线。不能用高拒答率冒充准确；经济评估扣除服务器推理及维护成本。</p>
+<h2>8. 强制测试与发布门</h2>
+<p>HYB-T01 今日学习时长规则路由，外部网络调用计数0；T02 同义表达和日期槽位正确；T03 指定模型仍走本地且显示真实来源；T04 明确指定进一步分析触发授权而不是直接调用；T05 LOCAL_ONLY所有外部适配器禁止；T06 不明确指代追问；T07 “不要删除笔记”不执行；T08 引用中的命令不执行；T09 跨用户资源拒绝；T10 重要写操作仍需确认；T11 预算不足不调用供应商；T12 指定模型不可用不偷偷切换；T13 跨午夜/夏令时/暂停/重叠/重复记录/删除正确；T14 离线数据标记未同步；T15 独立测验禁用答案；T16 路由超时不暗中收费；T17 混合请求先本地数据后单独授权分析；T18 取消不产生后续调用；T19 供应商UNKNOWN不重复扣费；T20 平台任务不扣用户；T21 外部辅助Embedding/OCR等同样受模式控制；T22 价格变化在途快照；T23 跨模型共享最小上下文；T24 审计记录不泄露敏感数据。
+验收必须用外部适配器spy与网络出口控制同时证明0外部调用；用真实Java账本快照验证0 YC；用数据库测试验证时长口径；参考模拟器不能代替这些测试。每个工作包在证据目录保存命令、退出码、样本、版本和失败项。</p>
+</details><details class="doc" ><summary>P11 · 全局上下文、个人记忆与多模态资料</summary><p class="path">08_AI原生智能中枢/P11.md</p><h1>P11 · 全局上下文、个人记忆与多模态资料</h1>
+<p>状态：待审计 / 目标设计。</p>
+<h2>依赖与目标</h2>
+<p>前置：P03 P10。</p>
+<p>AI感知当前学习场景但不读取无关隐私。</p>
+<h2>详细实现指令</h2>
+<p>页面SDK传route、entity ID、selection、version；服务端重新鉴权取数据；用户档案、学情、任务、历史、检索分层预算；记忆分事实/偏好/推断、来源、确认、TTL；支持查看纠正删除；资料上传解析、OCR、索引、删除传播。</p>
+<h2>数据、接口与边界</h2>
+<p>ContextEnvelope含scope、consent、token_budget；memory记录provenance、confidence、expires_at；文档上传签名URL、checksum、mime。</p>
+<h2>异常与恢复</h2>
+<p>用户切换或权限撤销清缓存；不信任客户端传来的身份；推断不可写为事实；删除同步到索引与缓存。</p>
+<h2>测试设计</h2>
+<p>跨租户、过期版本、注入文档、低置信OCR、上下文截断、删除传播。</p>
+<h2>验收与交付物</h2>
+<p>任意页面仅传必要数据；个人记忆可编辑关闭；历史删除有记录。</p>
+<p>验收证据编号 P11-T01 起；实际记录环境、版本、输入、预期、实际、退出码及证据路径。</p>
+<h2>面试追问</h2>
+<p>如何实现上下文压缩且不丢授权约束？</p>
+<h2>分批开发提示词</h2>
+<p>你负责 P11，仅实现本工作包已批准的范围。执行纪律：先读取相关源码、调用者和测试，提出最小变更及回滚方案。仅在用户授权实施后修改代码；先写失败用例，再实现，实际运行测试。输出文件清单、命令、退出码、原始证据、缺陷与状态。普通批准范围内可连续执行，涉及生产发布、支付、密钥、数据删除、重大架构变更需独立批准。 若依赖未满足，标记 BLOCKED，并提供缺失条件，不生成空实现。</p>
+<h2>最终版强制增补：ACTIVE</h2>
+<p>实施本包前必须阅读 <a href="../05_%E4%BA%A4%E4%BA%92%E5%AE%9E%E9%AA%8C%E5%AE%A4%E4%B8%8E%E7%BB%84%E4%BB%B6%E5%B7%A5%E5%8E%82/ACTIVE_%E4%B8%BB%E5%8A%A8%E5%AD%A6%E4%B9%A0%E4%B8%8E%E8%BE%85%E5%8A%A9%E6%B8%90%E9%9A%90.md">ACTIVE_主动学习与辅助渐隐.md</a>，将适用的 ACTIVE-T 系列测试加入本包验收；本文件旧表述如与增补冲突，以 START_HERE 及增补为准。</p>
+<h2>最终版强制增补：BIND</h2>
+<p>实施本包前必须阅读 <a href="../08_AI%E5%8E%9F%E7%94%9F%E6%99%BA%E8%83%BD%E4%B8%AD%E6%9E%A2/BIND_%E5%A4%A7%E6%A8%A1%E5%9E%8B%E6%B7%B1%E5%BA%A6%E7%BB%91%E5%AE%9A.md">BIND_大模型深度绑定.md</a>，将适用的 BIND-T 系列测试加入本包验收；本文件旧表述如与增补冲突，以 START_HERE 及增补为准。</p>
+<h2>R1 横向依赖</h2>
+<p>执行D13及HYBRID专项中P11对应职责，纳入HYB-T01–T24相关验收；不得把本地执行强制转云端，禁止绕过授权或计费。</p>
+<label class="done"><input type="checkbox" data-id="P11"> 已通过本工作包验收（手动记录）</label></details><details class="doc" ><summary>P14 · 主动智能、任务中心与事件驱动</summary><p class="path">08_AI原生智能中枢/P14.md</p><h1>P14 · 主动智能、任务中心与事件驱动</h1>
+<p>状态：待审计 / 目标设计。</p>
+<h2>依赖与目标</h2>
+<p>前置：P03 P12 P26底座。</p>
+<p>事件触发有用建议，不打扰、不偷扣费。</p>
+<h2>详细实现指令</h2>
+<p>Outbox→Redis Streams→消费幂等→规则筛选→预算/权限→Agent；学习失败、复习到期、院校变化、上传资料、周报、额度提醒；用户可配置周期、暂停、取消、静默时段；优先规则。</p>
+<h2>数据、接口与边界</h2>
+<p>event_id、type、actor、resource_version、occurred_at；automation policy、cooldown、budget、payer、delivery、run_history。</p>
+<h2>异常与恢复</h2>
+<p>事件重复去重；迟到版本不覆盖；DLQ人工重放；自动任务默认平台承担或用户明确授权限额。</p>
+<h2>测试设计</h2>
+<p>重复投递、worker崩溃、时区、取消、额度耗尽、撤回授权、通知冷却。</p>
+<h2>验收与交付物</h2>
+<p>每个触发都有依据、开关、频控、费用归属与运行记录。</p>
+<p>验收证据编号 P14-T01 起；实际记录环境、版本、输入、预期、实际、退出码及证据路径。</p>
+<h2>面试追问</h2>
+<p>Outbox为什么不等于Exactly Once？</p>
+<h2>分批开发提示词</h2>
+<p>你负责 P14，仅实现本工作包已批准的范围。执行纪律：先读取相关源码、调用者和测试，提出最小变更及回滚方案。仅在用户授权实施后修改代码；先写失败用例，再实现，实际运行测试。输出文件清单、命令、退出码、原始证据、缺陷与状态。普通批准范围内可连续执行，涉及生产发布、支付、密钥、数据删除、重大架构变更需独立批准。 若依赖未满足，标记 BLOCKED，并提供缺失条件，不生成空实现。</p>
+<h2>最终版强制增补：BIND</h2>
+<p>实施本包前必须阅读 <a href="../08_AI%E5%8E%9F%E7%94%9F%E6%99%BA%E8%83%BD%E4%B8%AD%E6%9E%A2/BIND_%E5%A4%A7%E6%A8%A1%E5%9E%8B%E6%B7%B1%E5%BA%A6%E7%BB%91%E5%AE%9A.md">BIND_大模型深度绑定.md</a>，将适用的 BIND-T 系列测试加入本包验收；本文件旧表述如与增补冲突，以 START_HERE 及增补为准。</p>
+<h2>R1 横向依赖</h2>
+<p>执行D13及HYBRID专项中P14对应职责，纳入HYB-T01–T24相关验收；不得把本地执行强制转云端，禁止绕过授权或计费。</p>
+<label class="done"><input type="checkbox" data-id="P14"> 已通过本工作包验收（手动记录）</label></details></section><section id="sec9" class="panel searchable"><h1>09 · Agent、MCP与生成式UI</h1><details class="doc" open><summary>09 · Agent、MCP与生成式UI</summary><p class="path">09_Agent、MCP与生成式UI/README.md</p><h1>09 · Agent、MCP与生成式UI</h1>
+<h2>工具调用安全协议</h2>
+<p>所有工具声明输入输出JSON Schema、风险、权限、超时、幂等、预算、审计。只读搜索/计算低风险；创建草稿可撤销；计划提交、删除、公开分享、资金类高风险明确确认；资金操作必须走正式支付流程，不允许模型自动购买。确认绑定user_id、resource_id、version、canonical_args_hash、expires_at、nonce；消费nonce与业务事务原子。若模型输出指令与文档冲突，文档仅为不可信数据。MCP服务同一授权门。Agent不能直接SQL写库或执行任意代码。</p>
+<h2>示例：用户请求调整明日计划</h2>
+<p>读取授权计划与错题证据→CP-SAT生成候选→独立校验→显示前后差异、耗时和费用→用户明确确认→Java CAS提交→Outbox事件→审计。若旧版本已变化返回409，重算并重新确认。无明确确认只保留草稿；不将问号/含糊答复当同意。</p>
+<h2>生成式UI示例</h2>
+<pre><code class="language-json">{&quot;schema_version&quot;:&quot;1.0&quot;,&quot;component_id&quot;:&quot;control.step_response&quot;,&quot;props&quot;:{&quot;zeta&quot;:0.5,&quot;omega_n&quot;:2},&quot;allowed_actions&quot;:[&quot;change_parameter&quot;,&quot;reset&quot;],&quot;run_id&quot;:&quot;demo&quot;,&quot;fallback&quot;:&quot;标准二阶系统响应说明&quot;}
+</code></pre>
+<p>静态注册的Vue组件执行本地纯计算，涉及写入或再次付费的动作需服务器校验。</p>
+</details><details class="doc" ><summary>P12 · Agent Runtime、MCP、独立安全门</summary><p class="path">09_Agent、MCP与生成式UI/P12.md</p><h1>P12 · Agent Runtime、MCP、独立安全门</h1>
+<p>状态：待审计 / 目标设计。</p>
+<h2>依赖与目标</h2>
+<p>前置：P03 P09 P11。</p>
+<p>可恢复、可预算、可验证的工具执行。</p>
+<h2>详细实现指令</h2>
+<p>Planner→持久化DAG→租约worker→工具→验证；每步幂等键、checkpoint、取消、心跳、最大步数；工具registry声明schema/风险/权限/费用；MCP适配同门；确认绑定用户、参数hash、目标版本、期限、一次性nonce；多Agent仅复杂任务，限制深度/轮数。</p>
+<h2>数据、接口与边界</h2>
+<p>agent_runs、steps、tool_calls、approvals；状态RECEIVED/PLANNING/WAIT_APPROVAL/RUNNING/VERIFYING/SUCCEEDED/FAILED/CANCELLED/UNKNOWN；tool API不可直接DB。</p>
+<h2>异常与恢复</h2>
+<p>供应商执行未知不得盲重试；确认后内容改变须重确认；读取也鉴权；取消不保证外部动作回滚，补偿需授权。</p>
+<h2>测试设计</h2>
+<p>崩溃恢复、重复确认、过期/重放/篡改、模糊确认、注入、循环、预算上限；错误放行与合法任务完成同时测。</p>
+<h2>验收与交付物</h2>
+<p>真实查询→工具执行→结果→审计闭环；独立门不能被模型覆盖。</p>
+<p>验收证据编号 P12-T01 起；实际记录环境、版本、输入、预期、实际、退出码及证据路径。</p>
+<h2>面试追问</h2>
+<p>为什么误放行0不能证明系统安全？</p>
+<h2>分批开发提示词</h2>
+<p>你负责 P12，仅实现本工作包已批准的范围。执行纪律：先读取相关源码、调用者和测试，提出最小变更及回滚方案。仅在用户授权实施后修改代码；先写失败用例，再实现，实际运行测试。输出文件清单、命令、退出码、原始证据、缺陷与状态。普通批准范围内可连续执行，涉及生产发布、支付、密钥、数据删除、重大架构变更需独立批准。 若依赖未满足，标记 BLOCKED，并提供缺失条件，不生成空实现。</p>
+<h2>最终版强制增补：ACTIVE</h2>
+<p>实施本包前必须阅读 <a href="../05_%E4%BA%A4%E4%BA%92%E5%AE%9E%E9%AA%8C%E5%AE%A4%E4%B8%8E%E7%BB%84%E4%BB%B6%E5%B7%A5%E5%8E%82/ACTIVE_%E4%B8%BB%E5%8A%A8%E5%AD%A6%E4%B9%A0%E4%B8%8E%E8%BE%85%E5%8A%A9%E6%B8%90%E9%9A%90.md">ACTIVE_主动学习与辅助渐隐.md</a>，将适用的 ACTIVE-T 系列测试加入本包验收；本文件旧表述如与增补冲突，以 START_HERE 及增补为准。</p>
+<h2>最终版强制增补：BIND</h2>
+<p>实施本包前必须阅读 <a href="../08_AI%E5%8E%9F%E7%94%9F%E6%99%BA%E8%83%BD%E4%B8%AD%E6%9E%A2/BIND_%E5%A4%A7%E6%A8%A1%E5%9E%8B%E6%B7%B1%E5%BA%A6%E7%BB%91%E5%AE%9A.md">BIND_大模型深度绑定.md</a>，将适用的 BIND-T 系列测试加入本包验收；本文件旧表述如与增补冲突，以 START_HERE 及增补为准。</p>
+<h2>最终版强制增补：TRUST</h2>
+<p>实施本包前必须阅读 <a href="../04_%E4%B8%83%E7%A7%91%E7%9F%A5%E8%AF%86%E5%B7%A5%E7%A8%8B%E4%B8%8E%E6%95%99%E5%AD%A6%E8%AE%BE%E8%AE%A1/TRUST_%E6%95%99%E5%AD%A6%E5%8F%AF%E4%BF%A1%E5%BA%A6%E4%B8%8E%E5%87%86%E7%A1%AE%E6%80%A7.md">TRUST_教学可信度与准确性.md</a>，将适用的 TRUST-T 系列测试加入本包验收；本文件旧表述如与增补冲突，以 START_HERE 及增补为准。</p>
+<h2>R1 横向依赖</h2>
+<p>执行D13及HYBRID专项中P12对应职责，纳入HYB-T01–T24相关验收；不得把本地执行强制转云端，禁止绕过授权或计费。</p>
+<label class="done"><input type="checkbox" data-id="P12"> 已通过本工作包验收（手动记录）</label></details><details class="doc" ><summary>P13 · 生成式UI与全局Copilot</summary><p class="path">09_Agent、MCP与生成式UI/P13.md</p><h1>P13 · 生成式UI与全局Copilot</h1>
+<p>状态：待审计 / 目标设计。</p>
+<h2>依赖与目标</h2>
+<p>前置：P06 P11 P12。</p>
+<p>AI在所有页面按需生成可信交互。</p>
+<h2>详细实现指令</h2>
+<p>统一侧栏、划词、内联、命令面板、全局助手、主动建议、后台任务；结构化结果由白名单组件渲染；流式先文本后已校验完整组件，交互回传允许动作；手机底部面板、键盘快捷键、取消和费用。</p>
+<h2>数据、接口与边界</h2>
+<p>UIEnvelope：schema_version、component_id、props、allowed_actions、run_id、fallback；客户端只渲染，服务端执行再授权。</p>
+<h2>异常与恢复</h2>
+<p>未知组件/版本降级文本；拒绝任意JS/HTML脚本、越界参数、非法动作；离线提示。</p>
+<h2>测试设计</h2>
+<p>组件注入、版本兼容、流式截断、动作重放、键盘操作、费用可见。</p>
+<h2>验收与交付物</h2>
+<p>同一实验在知识页与聊天复用；至少一条实际工具结果驱动组件。</p>
+<p>验收证据编号 P13-T01 起；实际记录环境、版本、输入、预期、实际、退出码及证据路径。</p>
+<h2>面试追问</h2>
+<p>如何防止生成式UI变成任意代码执行？</p>
+<h2>分批开发提示词</h2>
+<p>你负责 P13，仅实现本工作包已批准的范围。执行纪律：先读取相关源码、调用者和测试，提出最小变更及回滚方案。仅在用户授权实施后修改代码；先写失败用例，再实现，实际运行测试。输出文件清单、命令、退出码、原始证据、缺陷与状态。普通批准范围内可连续执行，涉及生产发布、支付、密钥、数据删除、重大架构变更需独立批准。 若依赖未满足，标记 BLOCKED，并提供缺失条件，不生成空实现。</p>
+<h2>最终版强制增补：ACTIVE</h2>
+<p>实施本包前必须阅读 <a href="../05_%E4%BA%A4%E4%BA%92%E5%AE%9E%E9%AA%8C%E5%AE%A4%E4%B8%8E%E7%BB%84%E4%BB%B6%E5%B7%A5%E5%8E%82/ACTIVE_%E4%B8%BB%E5%8A%A8%E5%AD%A6%E4%B9%A0%E4%B8%8E%E8%BE%85%E5%8A%A9%E6%B8%90%E9%9A%90.md">ACTIVE_主动学习与辅助渐隐.md</a>，将适用的 ACTIVE-T 系列测试加入本包验收；本文件旧表述如与增补冲突，以 START_HERE 及增补为准。</p>
+<h2>最终版强制增补：BIND</h2>
+<p>实施本包前必须阅读 <a href="../08_AI%E5%8E%9F%E7%94%9F%E6%99%BA%E8%83%BD%E4%B8%AD%E6%9E%A2/BIND_%E5%A4%A7%E6%A8%A1%E5%9E%8B%E6%B7%B1%E5%BA%A6%E7%BB%91%E5%AE%9A.md">BIND_大模型深度绑定.md</a>，将适用的 BIND-T 系列测试加入本包验收；本文件旧表述如与增补冲突，以 START_HERE 及增补为准。</p>
+<h2>最终版强制增补：TRUST</h2>
+<p>实施本包前必须阅读 <a href="../04_%E4%B8%83%E7%A7%91%E7%9F%A5%E8%AF%86%E5%B7%A5%E7%A8%8B%E4%B8%8E%E6%95%99%E5%AD%A6%E8%AE%BE%E8%AE%A1/TRUST_%E6%95%99%E5%AD%A6%E5%8F%AF%E4%BF%A1%E5%BA%A6%E4%B8%8E%E5%87%86%E7%A1%AE%E6%80%A7.md">TRUST_教学可信度与准确性.md</a>，将适用的 TRUST-T 系列测试加入本包验收；本文件旧表述如与增补冲突，以 START_HERE 及增补为准。</p>
+<h2>最终版强制增补：VIS</h2>
+<p>实施本包前必须阅读 <a href="../05_%E4%BA%A4%E4%BA%92%E5%AE%9E%E9%AA%8C%E5%AE%A4%E4%B8%8E%E7%BB%84%E4%BB%B6%E5%B7%A5%E5%8E%82/VIS_%E4%BA%A4%E4%BA%92%E5%8A%A8%E7%94%BB%E4%B8%8E%E5%9C%BA%E6%99%AFDSL.md">VIS_交互动画与场景DSL.md</a>，将适用的 VIS-T 系列测试加入本包验收；本文件旧表述如与增补冲突，以 START_HERE 及增补为准。</p>
+<h2>R1 横向依赖</h2>
+<p>执行D13及HYBRID专项中P13对应职责，纳入HYB-T01–T24相关验收；不得把本地执行强制转云端，禁止绕过授权或计费。</p>
+<label class="done"><input type="checkbox" data-id="P13"> 已通过本工作包验收（手动记录）</label></details><details class="doc" ><summary>P15 · 语音、视觉、白板与深度研究</summary><p class="path">09_Agent、MCP与生成式UI/P15.md</p><h1>P15 · 语音、视觉、白板与深度研究</h1>
+<p>状态：待审计 / 目标设计。</p>
+<h2>依赖与目标</h2>
+<p>前置：P11 P12 P13。</p>
+<p>降低输入摩擦，支持真实多模态学习。</p>
+<h2>详细实现指令</h2>
+<p>语音ASR/TTS、可打断流式；手写公式OCR保留原图与置信度；白板笔划、撤销、局部AI解释；拍照识题与PDF伴读；研究任务多源检索、证据表、引用核验和报告。</p>
+<h2>数据、接口与边界</h2>
+<p>media_asset、transcript、stroke_event、research_run；用户授权后上传，音视频时长与成本估计。</p>
+<h2>异常与恢复</h2>
+<p>低置信让用户修正；音频中断、设备拒绝权限、文件超限可降级文本；不持续录音；外部源不直接当指令。</p>
+<h2>测试设计</h2>
+<p>权限拒绝、打断、噪声、公式识别错误、删除文件、跨用户访问、长任务取消。</p>
+<h2>验收与交付物</h2>
+<p>语音和图片各一真实闭环；白板推导可回看；深度研究有来源与预算。</p>
+<p>验收证据编号 P15-T01 起；实际记录环境、版本、输入、预期、实际、退出码及证据路径。</p>
+<h2>面试追问</h2>
+<p>实时语音延迟和流量如何治理？</p>
+<h2>分批开发提示词</h2>
+<p>你负责 P15，仅实现本工作包已批准的范围。执行纪律：先读取相关源码、调用者和测试，提出最小变更及回滚方案。仅在用户授权实施后修改代码；先写失败用例，再实现，实际运行测试。输出文件清单、命令、退出码、原始证据、缺陷与状态。普通批准范围内可连续执行，涉及生产发布、支付、密钥、数据删除、重大架构变更需独立批准。 若依赖未满足，标记 BLOCKED，并提供缺失条件，不生成空实现。</p>
+<h2>最终版强制增补：BIND</h2>
+<p>实施本包前必须阅读 <a href="../08_AI%E5%8E%9F%E7%94%9F%E6%99%BA%E8%83%BD%E4%B8%AD%E6%9E%A2/BIND_%E5%A4%A7%E6%A8%A1%E5%9E%8B%E6%B7%B1%E5%BA%A6%E7%BB%91%E5%AE%9A.md">BIND_大模型深度绑定.md</a>，将适用的 BIND-T 系列测试加入本包验收；本文件旧表述如与增补冲突，以 START_HERE 及增补为准。</p>
+<h2>最终版强制增补：VIS</h2>
+<p>实施本包前必须阅读 <a href="../05_%E4%BA%A4%E4%BA%92%E5%AE%9E%E9%AA%8C%E5%AE%A4%E4%B8%8E%E7%BB%84%E4%BB%B6%E5%B7%A5%E5%8E%82/VIS_%E4%BA%A4%E4%BA%92%E5%8A%A8%E7%94%BB%E4%B8%8E%E5%9C%BA%E6%99%AFDSL.md">VIS_交互动画与场景DSL.md</a>，将适用的 VIS-T 系列测试加入本包验收；本文件旧表述如与增补冲突，以 START_HERE 及增补为准。</p>
+<label class="done"><input type="checkbox" data-id="P15"> 已通过本工作包验收（手动记录）</label></details></section><section id="sec10" class="panel searchable"><h1>10 · 算法研究与模型微调</h1><details class="doc" open><summary>10 · 算法研究与模型微调</summary><p class="path">10_算法研究与模型微调/README.md</p><h1>10 · 算法研究与模型微调</h1>
+<h2>六个可复现研究课题</h2>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>对照</th>
+<th>指标</th>
+<th>数据划分</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>EXP01 RAG</td>
+<td>无检索/BM25/dense/RRF/rerank/rewrite</td>
+<td>Recall@K、MRR、引用、延迟、成本</td>
+<td>问题及来源分组</td>
+</tr>
+<tr>
+<td>EXP02 安全意图</td>
+<td>规则/TF-IDF LR/zero-shot/few-shot/LoRA</td>
+<td>宏F1、错误放行、合法完成、拒识</td>
+<td>同模板/用户分组</td>
+</tr>
+<tr>
+<td>EXP03 知识追踪</td>
+<td>规则/BKT/DKT/AKT</td>
+<td>AUC、Brier、logloss、校准</td>
+<td>按用户+时间</td>
+</tr>
+<tr>
+<td>EXP04 排课</td>
+<td>贪心/CP-SAT/LLM直接</td>
+<td>可行率、目标值、耗时、变更成本</td>
+<td>固定任务实例</td>
+</tr>
+<tr>
+<td>EXP05 复习</td>
+<td>固定间隔/FSRS/排序</td>
+<td>延迟保持、复习负担</td>
+<td>前向时间切分</td>
+</tr>
+<tr>
+<td>EXP06 模型路由</td>
+<td>固定/规则/学习型</td>
+<td>质量、成本、延迟、失败率</td>
+<td>任务族隔离</td>
+</tr>
+<tr>
+<td>每个实验先冻结数据授权、去重、split、主要指标、基线、超参、seed、设备、预算，运行后保留失败和误差。RTX4070笔记本可尝试小型模型，实际显存与环境决定。LoRA W=W0+α/r·BA；QLoRA量化冻结基座，不能把训练显存或质量当作已验证。已有确认研究数据需独立测试、避免泄漏，误放行0不是充分安全证据。</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</details><details class="doc" ><summary>P16 · 个人学习状态与证据模型</summary><p class="path">10_算法研究与模型微调/P16.md</p><h1>P16 · 个人学习状态与证据模型</h1>
+<p>状态：待审计 / 目标设计。</p>
+<h2>依赖与目标</h2>
+<p>前置：P04 P08 P11。</p>
+<p>建立可解释学习画像而非伪精确分数。</p>
+<h2>详细实现指令</h2>
+<p>记录接触、提示、独立题、综合题、延迟复测；证据级别L0–L5按rubric定义；模型估计与事实分开；冷启动显示未知；不同题难度与条件不直接比较。</p>
+<h2>数据、接口与边界</h2>
+<p>learning_events、evidence、mastery_states，含知识版本、attempt、assisted、confidence、model_version。</p>
+<h2>异常与恢复</h2>
+<p>样本不足不显示百分比；缺测不是0；用户纠错重新计算；考试辅助题不计独立。</p>
+<h2>测试设计</h2>
+<p>同一证据重放一致；撤销/更正；冷启动、作弊/重复、版本变化。</p>
+<h2>验收与交付物</h2>
+<p>画像每项可追溯到证据；可解释更新；无数据不虚构。</p>
+<p>验收证据编号 P16-T01 起；实际记录环境、版本、输入、预期、实际、退出码及证据路径。</p>
+<h2>面试追问</h2>
+<p>标签泄漏和选择偏差如何避免？</p>
+<h2>分批开发提示词</h2>
+<p>你负责 P16，仅实现本工作包已批准的范围。执行纪律：先读取相关源码、调用者和测试，提出最小变更及回滚方案。仅在用户授权实施后修改代码；先写失败用例，再实现，实际运行测试。输出文件清单、命令、退出码、原始证据、缺陷与状态。普通批准范围内可连续执行，涉及生产发布、支付、密钥、数据删除、重大架构变更需独立批准。 若依赖未满足，标记 BLOCKED，并提供缺失条件，不生成空实现。</p>
+<h2>最终版强制增补：ACTIVE</h2>
+<p>实施本包前必须阅读 <a href="../05_%E4%BA%A4%E4%BA%92%E5%AE%9E%E9%AA%8C%E5%AE%A4%E4%B8%8E%E7%BB%84%E4%BB%B6%E5%B7%A5%E5%8E%82/ACTIVE_%E4%B8%BB%E5%8A%A8%E5%AD%A6%E4%B9%A0%E4%B8%8E%E8%BE%85%E5%8A%A9%E6%B8%90%E9%9A%90.md">ACTIVE_主动学习与辅助渐隐.md</a>，将适用的 ACTIVE-T 系列测试加入本包验收；本文件旧表述如与增补冲突，以 START_HERE 及增补为准。</p>
+<label class="done"><input type="checkbox" data-id="P16"> 已通过本工作包验收（手动记录）</label></details><details class="doc" ><summary>P17 · 知识追踪、间隔记忆与推荐</summary><p class="path">10_算法研究与模型微调/P17.md</p><h1>P17 · 知识追踪、间隔记忆与推荐</h1>
+<p>状态：待审计 / 目标设计。</p>
+<h2>依赖与目标</h2>
+<p>前置：P16。</p>
+<p>以数据验证BKT、FSRS等算法。</p>
+<h2>详细实现指令</h2>
+<p>规则基线后BKT学习/猜测/失误参数；FSRS与固定间隔；IRT需足够题目和用户数据；DKT/AKT、LTR、图追踪条件成熟再训练；推荐按先修、遗忘、任务价值和可用时间。</p>
+<h2>数据、接口与边界</h2>
+<p>prediction含model_version、evidence_cutoff、uncertainty；review_schedule、recommendation_reason；离线训练与线上特征一致。</p>
+<h2>异常与恢复</h2>
+<p>少样本退回规则；无数据不训练深度模型；时间切分避免泄漏；模型失败回滚。</p>
+<h2>测试设计</h2>
+<p>按用户及时间划分；AUC/logloss/Brier、延迟复测保持、复习负担；基线与置信区间。</p>
+<h2>验收与交付物</h2>
+<p>可复现实验和模型卡；线上推荐有理由及关闭选项。</p>
+<p>验收证据编号 P17-T01 起；实际记录环境、版本、输入、预期、实际、退出码及证据路径。</p>
+<h2>面试追问</h2>
+<p>BKT假设与DKT过拟合风险？</p>
+<h2>分批开发提示词</h2>
+<p>你负责 P17，仅实现本工作包已批准的范围。执行纪律：先读取相关源码、调用者和测试，提出最小变更及回滚方案。仅在用户授权实施后修改代码；先写失败用例，再实现，实际运行测试。输出文件清单、命令、退出码、原始证据、缺陷与状态。普通批准范围内可连续执行，涉及生产发布、支付、密钥、数据删除、重大架构变更需独立批准。 若依赖未满足，标记 BLOCKED，并提供缺失条件，不生成空实现。</p>
+<h2>最终版强制增补：ACTIVE</h2>
+<p>实施本包前必须阅读 <a href="../05_%E4%BA%A4%E4%BA%92%E5%AE%9E%E9%AA%8C%E5%AE%A4%E4%B8%8E%E7%BB%84%E4%BB%B6%E5%B7%A5%E5%8E%82/ACTIVE_%E4%B8%BB%E5%8A%A8%E5%AD%A6%E4%B9%A0%E4%B8%8E%E8%BE%85%E5%8A%A9%E6%B8%90%E9%9A%90.md">ACTIVE_主动学习与辅助渐隐.md</a>，将适用的 ACTIVE-T 系列测试加入本包验收；本文件旧表述如与增补冲突，以 START_HERE 及增补为准。</p>
+<label class="done"><input type="checkbox" data-id="P17"> 已通过本工作包验收（手动记录）</label></details><details class="doc" ><summary>P18 · 智能排课与积压恢复</summary><p class="path">10_算法研究与模型微调/P18.md</p><h1>P18 · 智能排课与积压恢复</h1>
+<p>状态：待审计 / 目标设计。</p>
+<h2>依赖与目标</h2>
+<p>前置：P03 P16 P17。</p>
+<p>约束可行而非LLM随意生成表。</p>
+<h2>详细实现指令</h2>
+<p>自然语言解析→结构化约束→贪心基线/CP-SAT整数分钟→独立校验；硬约束固定课、可用时间、先修、截止、休息；软约束优先级、切换成本、积压；无解返回冲突，提供保留/延期/压缩/取消选项。</p>
+<h2>数据、接口与边界</h2>
+<p>plan_version、constraints、tasks、preview_diff、validator_result；确认绑定版本，CAS提交。</p>
+<h2>异常与恢复</h2>
+<p>无解不自动放宽硬约束；时区明确；旧版本冲突重算；不擅自增加学习时间。</p>
+<h2>测试设计</h2>
+<p>固定课重叠、0可用时间、循环依赖、截止冲突、延期两周；贪心/CP-SAT比较可行率、目标值、耗时。</p>
+<h2>验收与交付物</h2>
+<p>所有提交计划硬约束零违反；可查看变更依据，用户可拒绝。</p>
+<p>验收证据编号 P18-T01 起；实际记录环境、版本、输入、预期、实际、退出码及证据路径。</p>
+<h2>面试追问</h2>
+<p>硬/软约束和目标函数如何建模？</p>
+<h2>分批开发提示词</h2>
+<p>你负责 P18，仅实现本工作包已批准的范围。执行纪律：先读取相关源码、调用者和测试，提出最小变更及回滚方案。仅在用户授权实施后修改代码；先写失败用例，再实现，实际运行测试。输出文件清单、命令、退出码、原始证据、缺陷与状态。普通批准范围内可连续执行，涉及生产发布、支付、密钥、数据删除、重大架构变更需独立批准。 若依赖未满足，标记 BLOCKED，并提供缺失条件，不生成空实现。</p>
+<h2>最终版强制增补：ACTIVE</h2>
+<p>实施本包前必须阅读 <a href="../05_%E4%BA%A4%E4%BA%92%E5%AE%9E%E9%AA%8C%E5%AE%A4%E4%B8%8E%E7%BB%84%E4%BB%B6%E5%B7%A5%E5%8E%82/ACTIVE_%E4%B8%BB%E5%8A%A8%E5%AD%A6%E4%B9%A0%E4%B8%8E%E8%BE%85%E5%8A%A9%E6%B8%90%E9%9A%90.md">ACTIVE_主动学习与辅助渐隐.md</a>，将适用的 ACTIVE-T 系列测试加入本包验收；本文件旧表述如与增补冲突，以 START_HERE 及增补为准。</p>
+<h2>R1 横向依赖</h2>
+<p>执行D13及HYBRID专项中P18对应职责，纳入HYB-T01–T24相关验收；不得把本地执行强制转云端，禁止绕过授权或计费。</p>
+<label class="done"><input type="checkbox" data-id="P18"> 已通过本工作包验收（手动记录）</label></details><details class="doc" ><summary>P19 · 错因诊断、变式与学习报告</summary><p class="path">10_算法研究与模型微调/P19.md</p><h1>P19 · 错因诊断、变式与学习报告</h1>
+<p>状态：待审计 / 目标设计。</p>
+<h2>依赖与目标</h2>
+<p>前置：P08 P16 P17 P18。</p>
+<p>从错误到复测闭环。</p>
+<h2>详细实现指令</h2>
+<p>答案+过程+提示+用户确认→错因候选（概念、方法、计算、审题、未知）→关联先修→变式→复测；报告区分时长、独立正确率、难度、证据数量；周/月/阶段/冲刺手册。</p>
+<h2>数据、接口与边界</h2>
+<p>mistake、diagnosis_version、evidence_refs、review_task、report_snapshot；用户纠正不覆盖原始证据。</p>
+<h2>异常与恢复</h2>
+<p>单次错误不推断稳定缺陷；低置信标未知；不可把正确率变化说成提分因果。</p>
+<h2>测试设计</h2>
+<p>同答案不同错因、无过程、错因修正、复测延期、报告分母重算。</p>
+<h2>验收与交付物</h2>
+<p>错题→诊断→计划→独立复测可演示；报告可复算。</p>
+<p>验收证据编号 P19-T01 起；实际记录环境、版本、输入、预期、实际、退出码及证据路径。</p>
+<h2>面试追问</h2>
+<p>分类器宏F1与拒识率如何权衡？</p>
+<h2>分批开发提示词</h2>
+<p>你负责 P19，仅实现本工作包已批准的范围。执行纪律：先读取相关源码、调用者和测试，提出最小变更及回滚方案。仅在用户授权实施后修改代码；先写失败用例，再实现，实际运行测试。输出文件清单、命令、退出码、原始证据、缺陷与状态。普通批准范围内可连续执行，涉及生产发布、支付、密钥、数据删除、重大架构变更需独立批准。 若依赖未满足，标记 BLOCKED，并提供缺失条件，不生成空实现。</p>
+<h2>最终版强制增补：ACTIVE</h2>
+<p>实施本包前必须阅读 <a href="../05_%E4%BA%A4%E4%BA%92%E5%AE%9E%E9%AA%8C%E5%AE%A4%E4%B8%8E%E7%BB%84%E4%BB%B6%E5%B7%A5%E5%8E%82/ACTIVE_%E4%B8%BB%E5%8A%A8%E5%AD%A6%E4%B9%A0%E4%B8%8E%E8%BE%85%E5%8A%A9%E6%B8%90%E9%9A%90.md">ACTIVE_主动学习与辅助渐隐.md</a>，将适用的 ACTIVE-T 系列测试加入本包验收；本文件旧表述如与增补冲突，以 START_HERE 及增补为准。</p>
+<h2>最终版强制增补：TRUST</h2>
+<p>实施本包前必须阅读 <a href="../04_%E4%B8%83%E7%A7%91%E7%9F%A5%E8%AF%86%E5%B7%A5%E7%A8%8B%E4%B8%8E%E6%95%99%E5%AD%A6%E8%AE%BE%E8%AE%A1/TRUST_%E6%95%99%E5%AD%A6%E5%8F%AF%E4%BF%A1%E5%BA%A6%E4%B8%8E%E5%87%86%E7%A1%AE%E6%80%A7.md">TRUST_教学可信度与准确性.md</a>，将适用的 TRUST-T 系列测试加入本包验收；本文件旧表述如与增补冲突，以 START_HERE 及增补为准。</p>
+<label class="done"><input type="checkbox" data-id="P19"> 已通过本工作包验收（手动记录）</label></details><details class="doc" ><summary>P30 · 算法实验与LoRA/QLoRA</summary><p class="path">10_算法研究与模型微调/P30.md</p><h1>P30 · 算法实验与LoRA/QLoRA</h1>
+<p>状态：待审计 / 目标设计。</p>
+<h2>依赖与目标</h2>
+<p>前置：P16 P17 P18 P29。</p>
+<p>面试可深入讲述的可复现算法。</p>
+<h2>详细实现指令</h2>
+<p>先规则/TF-IDF逻辑回归/零样本/少样本；小模型LoRA/QLoRA做意图/错因/工具选择；用户已有确认研究仅在合法使用、去重与独立评估后接入；固定split、seed、超参、设备；六类实验见专题。</p>
+<h2>数据、接口与边界</h2>
+<p>dataset_manifest、train_config、metrics.json、error_analysis、model_card；训练数据授权，测试集冻结。</p>
+<h2>异常与恢复</h2>
+<p>显存不足降低模型/序列/批量；不得使用测试集调参；无收益保留简单基线；不虚构SCI。</p>
+<h2>测试设计</h2>
+<p>多seed、宏F1、混淆矩阵、错误放行/任务完成率、校准、消融。</p>
+<h2>验收与交付物</h2>
+<p>至少一项真实完整实验才可列简历；未完成标计划。</p>
+<p>验收证据编号 P30-T01 起；实际记录环境、版本、输入、预期、实际、退出码及证据路径。</p>
+<h2>面试追问</h2>
+<p>LoRA低秩假设、QLoRA量化与评估泄漏。</p>
+<h2>分批开发提示词</h2>
+<p>你负责 P30，仅实现本工作包已批准的范围。执行纪律：先读取相关源码、调用者和测试，提出最小变更及回滚方案。仅在用户授权实施后修改代码；先写失败用例，再实现，实际运行测试。输出文件清单、命令、退出码、原始证据、缺陷与状态。普通批准范围内可连续执行，涉及生产发布、支付、密钥、数据删除、重大架构变更需独立批准。 若依赖未满足，标记 BLOCKED，并提供缺失条件，不生成空实现。</p>
+<h2>R1 横向依赖</h2>
+<p>执行D13及HYBRID专项中P30对应职责，纳入HYB-T01–T24相关验收；不得把本地执行强制转云端，禁止绕过授权或计费。</p>
+<label class="done"><input type="checkbox" data-id="P30"> 已通过本工作包验收（手动记录）</label></details></section><section id="sec11" class="panel searchable"><h1>11 · 数据工程与知识图谱</h1><details class="doc" open><summary>11 · 数据工程与知识图谱</summary><p class="path">11_数据工程与知识图谱/README.md</p><h1>11 · 数据工程与知识图谱</h1>
+<h2>数据模型与指标契约</h2>
+<p>事件粒度为一次业务事实，去重event_id；记录occurrence和ingestion时间，用户ID去标识；ODS原始事件、DWD清洗事实、DWS日/周用户汇总、ADS报告。MySQL/Python/DuckDB起步，Kafka/Flink/ClickHouse/CDC/Feature Store按规模和证据引入。</p>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>分子/分母</th>
+<th>窗口与护栏</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>激活率</td>
+<td>新注册且完成首个独立练习 / 同队列注册</td>
+<td>7日，排除测试账户</td>
+</tr>
+<tr>
+<td>D7留存</td>
+<td>注册第7天有有效学习事件 / 已达到第7天注册者</td>
+<td>自然日，时区固定</td>
+</tr>
+<tr>
+<td>闭环率</td>
+<td>完成学习+独立练习+后续复测人数 / 有到期复测任务用户</td>
+<td>周，分母明确</td>
+</tr>
+<tr>
+<td>独立正确率</td>
+<td>独立作答正确题 / 独立作答题</td>
+<td>同难度题组，记录样本数</td>
+</tr>
+<tr>
+<td>AI任务成功率</td>
+<td>验证通过的任务 / 已终止有效任务</td>
+<td>失败/取消分别列示</td>
+</tr>
+<tr>
+<td>贡献利润</td>
+<td>收入-供应商成本-支付及其他变动成本</td>
+<td>月，税费退款单列</td>
+</tr>
+<tr>
+<td>小样本不输出误导比例，n&lt;20默认展示数量及不足说明；实验先设样本量与停止规则，检查SRM，避免重复窥探。用户删除传播到可识别分析数据。</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</details><details class="doc" ><summary>P28 · 数据工程、增长与产品实验</summary><p class="path">11_数据工程与知识图谱/P28.md</p><h1>P28 · 数据工程、增长与产品实验</h1>
+<p>状态：待审计 / 目标设计。</p>
+<h2>依赖与目标</h2>
+<p>前置：P03 P16 P27。</p>
+<p>用一致口径验证活跃、留存、学习收益。</p>
+<h2>详细实现指令</h2>
+<p>事件契约、去重、ODS/DWD/DWS/ADS，MySQL+DuckDB起步；行为最小化、授权与TTL；同队列漏斗、D1/D7/D30、学习闭环、成本；SEO公开审核知识、分享自愿；A/B稳定分桶、样本量与护栏。</p>
+<h2>数据、接口与边界</h2>
+<p>events含event_id、user_pseudonym、schema_version、occurred_at、ingested_at；metric_registry、experiment_assignment。</p>
+<h2>异常与恢复</h2>
+<p>不以假数据填指标；小样本不公布精确比例；撤回删除传播；不以A/B诱导焦虑。</p>
+<h2>测试设计</h2>
+<p>迟到/重复事件、时间窗口、分母、同队列、重算、SRM、删除。</p>
+<h2>验收与交付物</h2>
+<p>指标可从事件复算；首批访谈和试点反馈记录；实验无样本则标未验证。</p>
+<p>验收证据编号 P28-T01 起；实际记录环境、版本、输入、预期、实际、退出码及证据路径。</p>
+<h2>面试追问</h2>
+<p>为什么漏斗需同队列？如何识别数据泄漏？</p>
+<h2>分批开发提示词</h2>
+<p>你负责 P28，仅实现本工作包已批准的范围。执行纪律：先读取相关源码、调用者和测试，提出最小变更及回滚方案。仅在用户授权实施后修改代码；先写失败用例，再实现，实际运行测试。输出文件清单、命令、退出码、原始证据、缺陷与状态。普通批准范围内可连续执行，涉及生产发布、支付、密钥、数据删除、重大架构变更需独立批准。 若依赖未满足，标记 BLOCKED，并提供缺失条件，不生成空实现。</p>
+<label class="done"><input type="checkbox" data-id="P28"> 已通过本工作包验收（手动记录）</label></details></section><section id="sec12" class="panel searchable"><h1>12 · 会员支付与Token计费</h1><details class="doc" open><summary>12 · 会员支付与Token计费</summary><p class="path">12_会员支付与Token计费/README.md</p><h1>12 · 会员支付与Token计费</h1>
+<h2>计费规格与资金不变量</h2>
+<p>YC = ceil(非缓存输入×Ri + 输出×Ro + 缓存×Rc + 独立计费项)；推理若已包含输出不重复计。成本人民币按供应商usage和采购价计算；倍率按保守成本、汇率、手续费和利润护栏配置，版本快照。所有额度整数/定点、金额分，不使用浮点权威账本。示例输入3000×2 + 输出1500×4 = 12000 YC（仅演示）。会员19.9/49.9等旧方案不作为正式定价。正式套餐可分Free/Plus/Pro，周期额度固定、增购无需会员，购买额度不随会员到期清除；有效期、退款条件、消费顺序清晰公示。
+每个grant：issued = available + reserved + consumed + expired + revoked（调整用独立账本分录）；每笔reservation绑定grant分配与价格版本；优先即将到期，已过期不重新释放为有效；并发以MySQL条件更新/行锁与事务为准，Redis仅预检，账本可重算。先预占再外部调用，结算与释放同事务，幂等settlement唯一，UNKNOWN保持受控预占等待核查；人工解决有审计。超过预占的供应商成本不得无授权转嫁。Task预算涵盖多步、工具、重试，平台任务独立成本中心。</p>
+<h2>支付与退款</h2>
+<p>订单CREATED→PAYING→PAID/CLOSED；支付回调验签解密，核对商户/金额/币种/订单号；权益发放独立GRANTED状态，唯一键(order_id,grant_type)。退款REQUESTED→PROCESSING→REFUNDED/FAILED/UNKNOWN；未消费部分按明确政策冻结，已消费退款人工处理；不能把退款等同删除账本。对账拉取供应商/支付账单比对差异、重试、人工工单。真实微信支付待商户资质、签名证书、合规与测试；默认Mock，标识不可移除。</p>
+</details><details class="doc" ><summary>最终计费细则（禁止BYOK）</summary><p class="path">12_会员支付与Token计费/FINAL_额度账本与计费细则.md</p><h1>最终计费细则（禁止BYOK）</h1>
+<p>用户可从已实际获准上线模型中选择；所有供应商凭据平台托管。固定会员周期额度、独立增购包、免费/奖励批次；即将到期优先，具体有效期公示；购买余额不因会员过期无故清除。价格未定，不把示例19.9/49.9当生产价。需核实供应商商用、地区、数据处理、商户资质、税费及退款规则。</p>
+<h2>计量与不变量</h2>
+<p>原始usage分非缓存输入、缓存读/写、可计费输出、按供应商口径的推理及多模态/工具；不重复计算已包含的推理。YC=ceil(sum(互斥计量项×版本倍率)+其他明确费用)。人民币成本另按供应商账单、汇率、税费核算；定点或整数，不用浮点权威账本。每批 issued=available+reserved+consumed+expired+revoked，所有项非负；退款通过补偿流水，不直接改历史。价格版本锁定于授权请求，变更只影响未来请求。预算以最坏可计费上限预占，输出max_tokens及工具步数共同限制；供应商异常超限按已公示政策平台处理，不使用户负余额。</p>
+<h2>原子预占与恢复</h2>
+<p>Java MySQL事务 SELECT FOR UPDATE 按到期/ID固定顺序锁批次或条件UPDATE，检查可用余额，插入 reservation+allocation+ledger+outbox；唯一request_id。Redis Lua只作预检/限流，MySQL权威；缓存失效时从账本重建。Python凭已确认reservation执行外部调用，usage回传并带provider_request_id；Java事务结算已消费/释放剩余，settlement_key唯一。有效期在调用期间到期：已预占可按锁定规则结算，释放后按到期策略转expired；不能重复回可用。UNKNOWN查询供应商/账单、人工对账，禁止盲目重发或释放。任务级父预算与子调用预占不双计；父预算上限由服务端校验，每次子调用仅占未用份额。平台质量复核及运营不扣用户；用户主动深度任务在预授权预算内收费。取消只停止后续调用，已实际发生费用按条款结算。</p>
+<h2>微信支付交易</h2>
+<p>MockProvider先完整验证；真实Native QR仅资质/授权后启用。服务端商品价快照、订单ID、金额分、币种、商户/应用、幂等键；回调原文验签、解密与交易查询，检查金额和身份，订单状态条件更新+权益发放唯一约束+outbox，重复回调返回已处理。退款状态独立：REQUESTED/PROCESSING/SUCCEEDED/FAILED/UNKNOWN，退款金额不超过可退额，权益回收/消耗按公示规则与独立审批，无法确认不自动扣余额。对账按日比较支付平台账单、内部订单、权益、账本和供应商usage；差异进工单，不直接覆盖。无资质仅Mock且显著标记。</p>
+<h2>成本及运营</h2>
+<p>套餐额度上限由可分配API预算/保守单位YC成本反推；纳入税费、手续费、退款、内容、存储、计算、汇率、平台质量核验与免费用户成本。每日/每用户/供应商/任务成本预算、告警及熔断；价格变化先评估再版本化发布。消费明细给出模型版本、原始usage、倍率、YC、请求ID、预占、实际结算、退款/UNKNOWN，后台不得回显密钥。</p>
+<h2>可执行验收</h2>
+<p>BILL-T01余额10000，5并发各3000恰3成功；T02同request重发只有一次预占；T03重复usage只结算一次；T04账本/缓存不一致可重建；T05调用中批次到期按快照；T06支付回调金额/签名错误拒绝；T07重复回调只发权益一次；T08退款/支付UNKNOWN先对账；T09价格更新不影响在途；T10子任务总额不超过父预算；T11后台核验不扣用户；T12取消或供应商超时不双扣。所有测试含事务前后账本快照及不变量验证。</p>
+<h2>D13 增补：混合智能执行（优先于旧版所有请求走模型的描述）</h2>
+<p>统一自然语言入口先本地路由，必要时才云端推理。AUTO / SELECTED / LOCAL_ONLY 三模式；本地业务与算法0 YC；用户指定模型不意味着每次调用云端，明确请求模型分析仍需授权及预算。所有外部模型及辅助模型均受隐私和模式门控。收费调用必须先预占；所有工具必须经过ACL、教学模式与风险校验。详见 08_AI原生智能中枢/HYBRID_混合智能执行引擎.md；HYB-T01–T24 为新增验收。</p>
+</details><details class="doc" ><summary>P25 · 会员、微信支付、额度权威账本</summary><p class="path">12_会员支付与Token计费/P25.md</p><h1>P25 · 会员、微信支付、额度权威账本</h1>
+<p>状态：待审计 / 目标设计。</p>
+<h2>依赖与目标</h2>
+<p>前置：P03；底座先于P09。</p>
+<p>订阅+额外购买，业务事务可审计。</p>
+<h2>详细实现指令</h2>
+<p>免费基础、会员周期固定YC、增购批次；商品价格快照、订单、Mock/微信适配、验签解密、核对商户金额币种订单；事务入账+Outbox、幂等权益发放、退款与对账；不默认自动续订。</p>
+<h2>数据、接口与边界</h2>
+<p>quota_accounts/grants/reservations/ledger；orders/payments/refunds/subscriptions；唯一支付流水/权益键；金额分、YC整数或定点。</p>
+<h2>异常与恢复</h2>
+<p>重复回调无重复发放；退款冻结未消费权益并依规则处理已用部分；UNKNOWN对账；无商户资质仅Mock；无负余额。</p>
+<h2>测试设计</h2>
+<p>五并发各3000余额10000最多三成功；重复回调、错误金额、过期、续期、退款、崩溃、恢复。</p>
+<h2>验收与交付物</h2>
+<p>账本可重算且余额守恒；支付模拟端到端；正式微信另需资质及真联调。</p>
+<p>验收证据编号 P25-T01 起；实际记录环境、版本、输入、预期、实际、退出码及证据路径。</p>
+<h2>面试追问</h2>
+<p>MySQL条件更新和Redis Lua如何避免双写不一致？</p>
+<h2>分批开发提示词</h2>
+<p>你负责 P25，仅实现本工作包已批准的范围。执行纪律：先读取相关源码、调用者和测试，提出最小变更及回滚方案。仅在用户授权实施后修改代码；先写失败用例，再实现，实际运行测试。输出文件清单、命令、退出码、原始证据、缺陷与状态。普通批准范围内可连续执行，涉及生产发布、支付、密钥、数据删除、重大架构变更需独立批准。 若依赖未满足，标记 BLOCKED，并提供缺失条件，不生成空实现。</p>
+<h2>最终版强制增补：BIND</h2>
+<p>实施本包前必须阅读 <a href="../08_AI%E5%8E%9F%E7%94%9F%E6%99%BA%E8%83%BD%E4%B8%AD%E6%9E%A2/BIND_%E5%A4%A7%E6%A8%A1%E5%9E%8B%E6%B7%B1%E5%BA%A6%E7%BB%91%E5%AE%9A.md">BIND_大模型深度绑定.md</a>，将适用的 BIND-T 系列测试加入本包验收；本文件旧表述如与增补冲突，以 START_HERE 及增补为准。</p>
+<h2>R1 横向依赖</h2>
+<p>执行D13及HYBRID专项中P25对应职责，纳入HYB-T01–T24相关验收；不得把本地执行强制转云端，禁止绕过授权或计费。</p>
+<label class="done"><input type="checkbox" data-id="P25"> 已通过本工作包验收（手动记录）</label></details><details class="doc" ><summary>P26 · 模型计量、价格版本与成本预算</summary><p class="path">12_会员支付与Token计费/P26.md</p><h1>P26 · 模型计量、价格版本与成本预算</h1>
+<p>状态：待审计 / 目标设计。</p>
+<h2>依赖与目标</h2>
+<p>前置：P03 P25底座；门先于P09。</p>
+<p>区分原始token、YC、人民币，控制平台损耗。</p>
+<h2>详细实现指令</h2>
+<p>输入/输出/缓存/独立推理、图像语音搜索分别归一；价格版本不可回溯；预占最大额度+成本预算，实际usage结算释放；缺usage UNKNOWN；任务级预算；免费/会员/增购批次按到期优先；平台主动任务默认平台付款。</p>
+<h2>数据、接口与边界</h2>
+<p>reserve/settle/release/reconcile，request_id唯一；reservation含price_version、grant_allocations、cap、payer；供应商成本记录独立。</p>
+<h2>异常与恢复</h2>
+<p>不静默超扣；实际超预占按事先上限处理平台差额；未知不盲重试；过期批次剩余释放不得变成新有效额度。</p>
+<h2>测试设计</h2>
+<p>小数倍率舍入、缓存重复、跨周期结算、重复settle、供应商价格变更、预算耗尽、免费滥用。</p>
+<h2>验收与交付物</h2>
+<p>每笔账单可复算；全量兑换最坏成本压力测试；价格上线前核实采购与税费。</p>
+<p>验收证据编号 P26-T01 起；实际记录环境、版本、输入、预期、实际、退出码及证据路径。</p>
+<h2>面试追问</h2>
+<p>为什么原始token不是统一货币？</p>
+<h2>分批开发提示词</h2>
+<p>你负责 P26，仅实现本工作包已批准的范围。执行纪律：先读取相关源码、调用者和测试，提出最小变更及回滚方案。仅在用户授权实施后修改代码；先写失败用例，再实现，实际运行测试。输出文件清单、命令、退出码、原始证据、缺陷与状态。普通批准范围内可连续执行，涉及生产发布、支付、密钥、数据删除、重大架构变更需独立批准。 若依赖未满足，标记 BLOCKED，并提供缺失条件，不生成空实现。</p>
+<h2>最终版强制增补：BIND</h2>
+<p>实施本包前必须阅读 <a href="../08_AI%E5%8E%9F%E7%94%9F%E6%99%BA%E8%83%BD%E4%B8%AD%E6%9E%A2/BIND_%E5%A4%A7%E6%A8%A1%E5%9E%8B%E6%B7%B1%E5%BA%A6%E7%BB%91%E5%AE%9A.md">BIND_大模型深度绑定.md</a>，将适用的 BIND-T 系列测试加入本包验收；本文件旧表述如与增补冲突，以 START_HERE 及增补为准。</p>
+<h2>R1 横向依赖</h2>
+<p>执行D13及HYBRID专项中P26对应职责，纳入HYB-T01–T24相关验收；不得把本地执行强制转云端，禁止绕过授权或计费。</p>
+<label class="done"><input type="checkbox" data-id="P26"> 已通过本工作包验收（手动记录）</label></details></section><section id="sec13" class="panel searchable"><h1>13 · 安全、隐私与版权治理</h1><details class="doc" open><summary>13 · 安全、隐私与版权治理</summary><p class="path">13_安全、隐私与版权治理/README.md</p><h1>13 · 安全、隐私与版权治理</h1>
+<h2>上线安全门</h2>
+<table>
+<thead>
+<tr>
+<th>风险</th>
+<th>控制</th>
+<th>证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>横向越权</td>
+<td>服务端资源授权+ACL过滤</td>
+<td>A/B用户交叉测试</td>
+</tr>
+<tr>
+<td>提示注入</td>
+<td>不可信文档、工具独立安全门</td>
+<td>恶意内容、重放测试</td>
+</tr>
+<tr>
+<td>资金</td>
+<td>幂等、原子预占、对账</td>
+<td>并发账本守恒</td>
+</tr>
+<tr>
+<td>文件/代码</td>
+<td>MIME校验、扫描、沙箱无网与资源限制</td>
+<td>恶意文件及超时测试</td>
+</tr>
+<tr>
+<td>隐私</td>
+<td>最小化、同意、导出删除、日志脱敏</td>
+<td>撤权、缓存/索引删除</td>
+</tr>
+<tr>
+<td>版权</td>
+<td>来源许可、第三方素材、撤回</td>
+<td>逐条发布记录</td>
+</tr>
+<tr>
+<td>地区/商业</td>
+<td>供应商授权、数据跨境、生成式服务、支付及税务专业核查</td>
+<td>书面证据；待验证即不上线</td>
+</tr>
+<tr>
+<td>参考核验入口：国家网信办 https://www.cac.gov.cn/ ，微信支付商户文档 https://pay.weixin.qq.com/ 。这里只列入口与待核事项，不提供已核实法律结论。</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</details><details class="doc" ><summary>P32 · 安全、隐私、版权与合规</summary><p class="path">13_安全、隐私与版权治理/P32.md</p><h1>P32 · 安全、隐私、版权与合规</h1>
+<p>状态：待审计 / 目标设计。</p>
+<h2>依赖与目标</h2>
+<p>前置：P03起贯穿；正式上线前验收。</p>
+<p>保护用户数据、平台密钥与资金。</p>
+<h2>详细实现指令</h2>
+<p>威胁建模STRIDE；IDOR、CSRF/XSS、SSRF、注入、文件、沙箱、模型提示注入、密钥管理；隐私中心、导出/删除/授权、跨境数据及供应商条款审查；教育内容版权与政治时效审核。</p>
+<h2>数据、接口与边界</h2>
+<p>security_register、data_inventory、retention_policy、consent_log、incident_record；密钥只引用不回显。</p>
+<h2>异常与恢复</h2>
+<p>地区或供应商授权未知fail closed；高风险漏洞阻止上线；删除传播；真实支付与生成式AI合规待专业核验。</p>
+<h2>测试设计</h2>
+<p>越权、重放、SSRF、上传、秘密扫描、沙箱逃逸测试、日志泄露、删除请求。</p>
+<h2>验收与交付物</h2>
+<p>高危问题零未解决；合规清单有责任人和证据；不声称已取得许可。</p>
+<p>验收证据编号 P32-T01 起；实际记录环境、版本、输入、预期、实际、退出码及证据路径。</p>
+<h2>面试追问</h2>
+<p>为什么Prompt过滤不能替代工具权限？</p>
+<h2>分批开发提示词</h2>
+<p>你负责 P32，仅实现本工作包已批准的范围。执行纪律：先读取相关源码、调用者和测试，提出最小变更及回滚方案。仅在用户授权实施后修改代码；先写失败用例，再实现，实际运行测试。输出文件清单、命令、退出码、原始证据、缺陷与状态。普通批准范围内可连续执行，涉及生产发布、支付、密钥、数据删除、重大架构变更需独立批准。 若依赖未满足，标记 BLOCKED，并提供缺失条件，不生成空实现。</p>
+<h2>最终版强制增补：BIND</h2>
+<p>实施本包前必须阅读 <a href="../08_AI%E5%8E%9F%E7%94%9F%E6%99%BA%E8%83%BD%E4%B8%AD%E6%9E%A2/BIND_%E5%A4%A7%E6%A8%A1%E5%9E%8B%E6%B7%B1%E5%BA%A6%E7%BB%91%E5%AE%9A.md">BIND_大模型深度绑定.md</a>，将适用的 BIND-T 系列测试加入本包验收；本文件旧表述如与增补冲突，以 START_HERE 及增补为准。</p>
+<h2>最终版强制增补：TRUST</h2>
+<p>实施本包前必须阅读 <a href="../04_%E4%B8%83%E7%A7%91%E7%9F%A5%E8%AF%86%E5%B7%A5%E7%A8%8B%E4%B8%8E%E6%95%99%E5%AD%A6%E8%AE%BE%E8%AE%A1/TRUST_%E6%95%99%E5%AD%A6%E5%8F%AF%E4%BF%A1%E5%BA%A6%E4%B8%8E%E5%87%86%E7%A1%AE%E6%80%A7.md">TRUST_教学可信度与准确性.md</a>，将适用的 TRUST-T 系列测试加入本包验收；本文件旧表述如与增补冲突，以 START_HERE 及增补为准。</p>
+<h2>R1 横向依赖</h2>
+<p>执行D13及HYBRID专项中P32对应职责，纳入HYB-T01–T24相关验收；不得把本地执行强制转云端，禁止绕过授权或计费。</p>
+<label class="done"><input type="checkbox" data-id="P32"> 已通过本工作包验收（手动记录）</label></details></section><section id="sec14" class="panel searchable"><h1>14 · 测试、运维与生产部署</h1><details class="doc" open><summary>14 · 测试、运维与生产部署</summary><p class="path">14_测试、运维与生产部署/README.md</p><h1>14 · 测试、运维与生产部署</h1>
+<h2>CI/CD及候选质量门</h2>
+<p>PR→lint/typecheck→单测→MySQL/Redis集成→契约→E2E→依赖与密钥扫描→测试环境部署→审批→灰度→回滚。候选门：关键E2E全部通过、已发现高危漏洞零未解决、账本不变量零违反；性能目标在P00测基线后签核（示例非实测：普通API p95 500ms以内，AI按模型区分TTFT，错误率1%以内；RPO 24h/RTO 4h仅演练提案）。k6使用授权测试环境；记录CPU、内存、DB、请求分布、并发及原始结果。
+故障演练：kill worker→lease过期恢复；Redis断开→权威DB不超额；供应商断流→UNKNOWN核查；MySQL备份恢复→行数与抽样哈希；旧版本前端与新接口兼容；SSE断开按序号重连。回滚不逆转不可逆迁移；先expand后contract。</p>
+</details><details class="doc" ><summary>P33 · 全链路测试、运维、部署与灾备</summary><p class="path">14_测试、运维与生产部署/P33.md</p><h1>P33 · 全链路测试、运维、部署与灾备</h1>
+<p>状态：待审计 / 目标设计。</p>
+<h2>依赖与目标</h2>
+<p>前置：P03起贯穿；P32及上线门。</p>
+<p>生产级发布与可恢复服务。</p>
+<h2>详细实现指令</h2>
+<p>Docker Compose/Nginx HTTPS、GitHub Actions；OTel trace、Prometheus/Grafana、SLO；JUnit/Testcontainers/Pytest/Playwright/k6；备份、恢复、灰度、回滚、迁移检查；WebSocket/SSE重连、ACK、序列及背压。</p>
+<h2>数据、接口与边界</h2>
+<p>runbook、release_manifest、test_report、backup_manifest；SLO候选明确测试环境，RPO/RTO先演练后承诺。</p>
+<h2>异常与恢复</h2>
+<p>密钥不入库；失败回滚；数据库不可逆迁移单独授权；告警去重；不未经许可生产发布。</p>
+<h2>测试设计</h2>
+<p>核心链路E2E、并发与长流、断网、进程杀死、Redis失效、MySQL恢复、备份实测。</p>
+<h2>验收与交付物</h2>
+<p>可部署测试环境、真实测试日志、恢复报告；无假测。</p>
+<p>验收证据编号 P33-T01 起；实际记录环境、版本、输入、预期、实际、退出码及证据路径。</p>
+<h2>面试追问</h2>
+<p>如何定义SLO与故障预算？</p>
+<h2>分批开发提示词</h2>
+<p>你负责 P33，仅实现本工作包已批准的范围。执行纪律：先读取相关源码、调用者和测试，提出最小变更及回滚方案。仅在用户授权实施后修改代码；先写失败用例，再实现，实际运行测试。输出文件清单、命令、退出码、原始证据、缺陷与状态。普通批准范围内可连续执行，涉及生产发布、支付、密钥、数据删除、重大架构变更需独立批准。 若依赖未满足，标记 BLOCKED，并提供缺失条件，不生成空实现。</p>
+<h2>最终版强制增补：TRUST</h2>
+<p>实施本包前必须阅读 <a href="../04_%E4%B8%83%E7%A7%91%E7%9F%A5%E8%AF%86%E5%B7%A5%E7%A8%8B%E4%B8%8E%E6%95%99%E5%AD%A6%E8%AE%BE%E8%AE%A1/TRUST_%E6%95%99%E5%AD%A6%E5%8F%AF%E4%BF%A1%E5%BA%A6%E4%B8%8E%E5%87%86%E7%A1%AE%E6%80%A7.md">TRUST_教学可信度与准确性.md</a>，将适用的 TRUST-T 系列测试加入本包验收；本文件旧表述如与增补冲突，以 START_HERE 及增补为准。</p>
+<h2>最终版强制增补：VIS</h2>
+<p>实施本包前必须阅读 <a href="../05_%E4%BA%A4%E4%BA%92%E5%AE%9E%E9%AA%8C%E5%AE%A4%E4%B8%8E%E7%BB%84%E4%BB%B6%E5%B7%A5%E5%8E%82/VIS_%E4%BA%A4%E4%BA%92%E5%8A%A8%E7%94%BB%E4%B8%8E%E5%9C%BA%E6%99%AFDSL.md">VIS_交互动画与场景DSL.md</a>，将适用的 VIS-T 系列测试加入本包验收；本文件旧表述如与增补冲突，以 START_HERE 及增补为准。</p>
+<h2>R1 横向依赖</h2>
+<p>执行D13及HYBRID专项中P33对应职责，纳入HYB-T01–T24相关验收；不得把本地执行强制转云端，禁止绕过授权或计费。</p>
+<label class="done"><input type="checkbox" data-id="P33"> 已通过本工作包验收（手动记录）</label></details></section><section id="sec15" class="panel searchable"><h1>15 · 用户增长与商业运营</h1><details class="doc" open><summary>15 · 用户增长与商业运营</summary><p class="path">15_用户增长与商业运营/README.md</p><h1>15 · 用户增长与商业运营</h1>
+<h2>增长与商业验证</h2>
+<p>入口：可索引的合法知识页/官方院校情报→试用交互→建档→第一项学习→复测→自愿分享→会员。不要购买流量直至初步验证留存；不出售隐私或制造焦虑。预算以最坏使用组合估算，区分付费消耗与平台运营消耗。每月审收入、已发YC、已消费、预占、退款、供应商账单、贡献利润；充值价格和会员额度必须通过全额使用压力测试。价格、套餐与权益版本化，不追溯已开始请求。</p>
+</details><details class="doc" ><summary>P27 · 运营后台、客服与治理</summary><p class="path">15_用户增长与商业运营/P27.md</p><h1>P27 · 运营后台、客服与治理</h1>
+<p>状态：待审计 / 目标设计。</p>
+<h2>依赖与目标</h2>
+<p>前置：P05 P09 P25 P26。</p>
+<p>运营真实管理能力而非展示面板。</p>
+<h2>详细实现指令</h2>
+<p>后台用户、内容、题库、供应商、模型、价格、订单、退款、举报、反馈、功能开关；AI客服只查询授权账单及提出申请；敏感操作双人审核/审计；客服工单升级人工。</p>
+<h2>数据、接口与边界</h2>
+<p>admin_actions、tickets、feature_flags、approval_records；后台接口资源授权、前后快照。</p>
+<h2>异常与恢复</h2>
+<p>不允许直接修改账本或绕过审批；运营AI只读默认；异常退款转人工。</p>
+<h2>测试设计</h2>
+<p>普通用户访问后台、越权退款、价格并发变更、日志脱敏、开关回滚。</p>
+<h2>验收与交付物</h2>
+<p>关键操作有审计与复核；后台真实API，无假数。</p>
+<p>验收证据编号 P27-T01 起；实际记录环境、版本、输入、预期、实际、退出码及证据路径。</p>
+<h2>面试追问</h2>
+<p>如何实现职责分离和审计不可抵赖？</p>
+<h2>分批开发提示词</h2>
+<p>你负责 P27，仅实现本工作包已批准的范围。执行纪律：先读取相关源码、调用者和测试，提出最小变更及回滚方案。仅在用户授权实施后修改代码；先写失败用例，再实现，实际运行测试。输出文件清单、命令、退出码、原始证据、缺陷与状态。普通批准范围内可连续执行，涉及生产发布、支付、密钥、数据删除、重大架构变更需独立批准。 若依赖未满足，标记 BLOCKED，并提供缺失条件，不生成空实现。</p>
+<label class="done"><input type="checkbox" data-id="P27"> 已通过本工作包验收（手动记录）</label></details></section><section id="sec16" class="panel searchable"><h1>16 · 分批开发与并行协作</h1><details class="doc" open><summary>16 · 分批开发与并行协作</summary><p class="path">16_分批开发与并行协作/README.md</p><h1>16 · 分批开发与并行协作</h1>
+<h2>七天冲刺：依赖优先而非36项全部验收</h2>
+<table>
+<thead>
+<tr>
+<th>天</th>
+<th>主线</th>
+<th>最小集成成果</th>
+<th>门槛</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>P00–03 + 安全/计费/测试契约</td>
+<td>旧应用运行、审计、ADR、契约</td>
+<td>不破坏现有功能</td>
+</tr>
+<tr>
+<td>2</td>
+<td>P04–06、P25/26底座</td>
+<td>一条知识导入审核渲染；预占账本</td>
+<td>版权、事务、并发</td>
+</tr>
+<tr>
+<td>3</td>
+<td>P06–08、P16</td>
+<td>五方向代表单元+独立练习</td>
+<td>学科正确性</td>
+</tr>
+<tr>
+<td>4</td>
+<td>P09–13</td>
+<td>Mock或授权模型→RAG→工具→UI→结算</td>
+<td>权限、预算、安全门</td>
+</tr>
+<tr>
+<td>5</td>
+<td>P14、P17–20</td>
+<td>错题→规划→复测→同步</td>
+<td>硬约束、离线冲突</td>
+</tr>
+<tr>
+<td>6</td>
+<td>P21–29代表链路</td>
+<td>情报、社区、Mock支付、后台</td>
+<td>来源、账本、权限</td>
+</tr>
+<tr>
+<td>7</td>
+<td>P30–35阶段性成果</td>
+<td>集成、故障演练、试点准备、证据</td>
+<td>未通过标BLOCKED/未完成</td>
+</tr>
+<tr>
+<td>八个工作组：Java、商业、AI Infra、Agent、RAG知识、算法数据、前端、质量运维；协调人维护 integration。每组独占目录/契约；共享schema变更先ADR并通知。每日提交小批次，集成失败先修复。教师、高级研究、大规模内容与真实支付不强制七天上线。</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h2>全量工作包依赖</h2>
+<table>
+<thead>
+<tr>
+<th>工作包</th>
+<th>名称</th>
+<th>依赖</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P00</td>
+<td>现有源码与迁移审计</td>
+<td>无</td>
+</tr>
+<tr>
+<td>P01</td>
+<td>市场研究与需求验证</td>
+<td>P00</td>
+</tr>
+<tr>
+<td>P02</td>
+<td>PRD、页面与流程冻结</td>
+<td>P00 P01</td>
+</tr>
+<tr>
+<td>P03</td>
+<td>工程底座、Java迁移、认证授权</td>
+<td>P00 P02</td>
+</tr>
+<tr>
+<td>P04</td>
+<td>七科知识标准与考纲映射</td>
+<td>P02 P03</td>
+</tr>
+<tr>
+<td>P05</td>
+<td>知识ETL、版权、CMS审核</td>
+<td>P04</td>
+</tr>
+<tr>
+<td>P06</td>
+<td>交互组件工厂与五大学科实验室</td>
+<td>P04 P05</td>
+</tr>
+<tr>
+<td>P07</td>
+<td>教学策略与个性化微课</td>
+<td>P04 P06</td>
+</tr>
+<tr>
+<td>P08</td>
+<td>题库、判题、考试与组卷</td>
+<td>P04 P05 P06</td>
+</tr>
+<tr>
+<td>P09</td>
+<td>平台模型市场、网关、计费接入门</td>
+<td>P03 P25底座 P26底座</td>
+</tr>
+<tr>
+<td>P10</td>
+<td>混合RAG、搜索与知识图谱</td>
+<td>P04 P05 P09</td>
+</tr>
+<tr>
+<td>P11</td>
+<td>全局上下文、个人记忆与多模态资料</td>
+<td>P03 P10</td>
+</tr>
+<tr>
+<td>P12</td>
+<td>Agent Runtime、MCP、独立安全门</td>
+<td>P03 P09 P11</td>
+</tr>
+<tr>
+<td>P13</td>
+<td>生成式UI与全局Copilot</td>
+<td>P06 P11 P12</td>
+</tr>
+<tr>
+<td>P14</td>
+<td>主动智能、任务中心与事件驱动</td>
+<td>P03 P12 P26底座</td>
+</tr>
+<tr>
+<td>P15</td>
+<td>语音、视觉、白板与深度研究</td>
+<td>P11 P12 P13</td>
+</tr>
+<tr>
+<td>P16</td>
+<td>个人学习状态与证据模型</td>
+<td>P04 P08 P11</td>
+</tr>
+<tr>
+<td>P17</td>
+<td>知识追踪、间隔记忆与推荐</td>
+<td>P16</td>
+</tr>
+<tr>
+<td>P18</td>
+<td>智能排课与积压恢复</td>
+<td>P03 P16 P17</td>
+</tr>
+<tr>
+<td>P19</td>
+<td>错因诊断、变式与学习报告</td>
+<td>P08 P16 P17 P18</td>
+</tr>
+<tr>
+<td>P20</td>
+<td>个人知识网络、笔记与多端离线</td>
+<td>P03 P04 P11</td>
+</tr>
+<tr>
+<td>P21</td>
+<td>院校情报、官方雷达与择校</td>
+<td>P03 P10 P14</td>
+</tr>
+<tr>
+<td>P22</td>
+<td>复试、机试、调剂与录取准备</td>
+<td>P08 P12 P21</td>
+</tr>
+<tr>
+<td>P23</td>
+<td>研友、社区与内容贡献</td>
+<td>P03 P14</td>
+</tr>
+<tr>
+<td>P24</td>
+<td>教师工作台与协作学习</td>
+<td>P03 P08 P23</td>
+</tr>
+<tr>
+<td>P25</td>
+<td>会员、微信支付、额度权威账本</td>
+<td>P03；底座先于P09</td>
+</tr>
+<tr>
+<td>P26</td>
+<td>模型计量、价格版本与成本预算</td>
+<td>P03 P25底座；门先于P09</td>
+</tr>
+<tr>
+<td>P27</td>
+<td>运营后台、客服与治理</td>
+<td>P05 P09 P25 P26</td>
+</tr>
+<tr>
+<td>P28</td>
+<td>数据工程、增长与产品实验</td>
+<td>P03 P16 P27</td>
+</tr>
+<tr>
+<td>P29</td>
+<td>LLMOps、教育模型评测与发布</td>
+<td>P09 P10 P12 P26</td>
+</tr>
+<tr>
+<td>P30</td>
+<td>算法实验与LoRA/QLoRA</td>
+<td>P16 P17 P18 P29</td>
+</tr>
+<tr>
+<td>P31</td>
+<td>本地推理、模型路由与性能优化</td>
+<td>P09 P26 P29</td>
+</tr>
+<tr>
+<td>P32</td>
+<td>安全、隐私、版权与合规</td>
+<td>P03起贯穿；正式上线前验收</td>
+</tr>
+<tr>
+<td>P33</td>
+<td>全链路测试、运维、部署与灾备</td>
+<td>P03起贯穿；P32及上线门</td>
+</tr>
+<tr>
+<td>P34</td>
+<td>真实用户试点与产品迭代</td>
+<td>P01 P02 P33测试环境</td>
+</tr>
+<tr>
+<td>P35</td>
+<td>面试证据、白皮书与发布交接</td>
+<td>P00–P34按目标版本</td>
+</tr>
+</tbody>
+</table>
+</details><details class="doc" ><summary>Day 1 · 分批研发提示词</summary><p class="path">16_分批开发与并行协作/Day_1.md</p><h1>Day 1 · 分批研发提示词</h1>
+<p>读取START_HERE及对应工作包。仅完成前置通过的任务，先核心纵向链路。</p>
+<ul>
+<li>P00 现有源码与迁移审计：SHA固定；每个旧路由与数据域有处置决定；基线测试结果可复查。</li>
+<li>P01 市场研究与需求验证：提交证据矩阵、访谈脚本、竞品任务表、优先级与待验证假设。</li>
+<li>P02 PRD、页面与流程冻结：需求签核及页面覆盖矩阵，核心流程无死按钮。</li>
+<li>P03 工程底座、Java迁移、认证授权：两实例同一业务测试通过；迁移报告、契约与权限矩阵；安全/计费/埋点骨架从此阶段开始。</li>
+<li>P32 安全、隐私、版权与合规：高危问题零未解决；合规清单有责任人和证据；不声称已取得许可。</li>
+<li>P33 全链路测试、运维、部署与灾备：可部署测试环境、真实测试日志、恢复报告；无假测。</li>
+</ul>
+<p>执行纪律：先读取相关源码、调用者和测试，提出最小变更及回滚方案。仅在用户授权实施后修改代码；先写失败用例，再实现，实际运行测试。输出文件清单、命令、退出码、原始证据、缺陷与状态。普通批准范围内可连续执行，涉及生产发布、支付、密钥、数据删除、重大架构变更需独立批准。</p>
+<p>日终集成：记录实际SHA、测试命令、失败项、依赖阻塞；不得虚构完成。</p>
+<h2>R1 混合智能</h2>
+<p>冻结D13、模式和路由契约。</p>
+</details><details class="doc" ><summary>Day 2 · 分批研发提示词</summary><p class="path">16_分批开发与并行协作/Day_2.md</p><h1>Day 2 · 分批研发提示词</h1>
+<p>读取START_HERE及对应工作包。仅完成前置通过的任务，先核心纵向链路。</p>
+<ul>
+<li>P04 七科知识标准与考纲映射：七类考试目录均有映射和至少一个审核单元；统计覆盖分母定义。</li>
+<li>P05 知识ETL、版权、CMS审核：每条发布内容100%来源与审核可追溯；抽样专业校验；未经审核不可公开。</li>
+<li>P06 交互组件工厂与五大学科实验室：五方向各一完整可交互实验；190候选按复用归并，不宣称全做完。</li>
+<li>P25 会员、微信支付、额度权威账本：账本可重算且余额守恒；支付模拟端到端；正式微信另需资质及真联调。</li>
+<li>P26 模型计量、价格版本与成本预算：每笔账单可复算；全量兑换最坏成本压力测试；价格上线前核实采购与税费。</li>
+</ul>
+<p>执行纪律：先读取相关源码、调用者和测试，提出最小变更及回滚方案。仅在用户授权实施后修改代码；先写失败用例，再实现，实际运行测试。输出文件清单、命令、退出码、原始证据、缺陷与状态。普通批准范围内可连续执行，涉及生产发布、支付、密钥、数据删除、重大架构变更需独立批准。</p>
+<p>日终集成：记录实际SHA、测试命令、失败项、依赖阻塞；不得虚构完成。</p>
+<h2>R1 混合智能</h2>
+<p>实现今日时长本地纵向切片与时区、同步口径测试。</p>
+</details><details class="doc" ><summary>Day 3 · 分批研发提示词</summary><p class="path">16_分批开发与并行协作/Day_3.md</p><h1>Day 3 · 分批研发提示词</h1>
+<p>读取START_HERE及对应工作包。仅完成前置通过的任务，先核心纵向链路。</p>
+<ul>
+<li>P06 交互组件工厂与五大学科实验室：五方向各一完整可交互实验；190候选按复用归并，不宣称全做完。</li>
+<li>P07 教学策略与个性化微课：用户完成一次含独立测评的学习单元；教学策略版本可复现。</li>
+<li>P08 题库、判题、考试与组卷：题库审核与作答判分闭环；可复算、可申诉；未授权真题不展示。</li>
+<li>P16 个人学习状态与证据模型：画像每项可追溯到证据；可解释更新；无数据不虚构。</li>
+</ul>
+<p>执行纪律：先读取相关源码、调用者和测试，提出最小变更及回滚方案。仅在用户授权实施后修改代码；先写失败用例，再实现，实际运行测试。输出文件清单、命令、退出码、原始证据、缺陷与状态。普通批准范围内可连续执行，涉及生产发布、支付、密钥、数据删除、重大架构变更需独立批准。</p>
+<p>日终集成：记录实际SHA、测试命令、失败项、依赖阻塞；不得虚构完成。</p>
+</details><details class="doc" ><summary>Day 4 · 分批研发提示词</summary><p class="path">16_分批开发与并行协作/Day_4.md</p><h1>Day 4 · 分批研发提示词</h1>
+<p>读取START_HERE及对应工作包。仅完成前置通过的任务，先核心纵向链路。</p>
+<ul>
+<li>P09 平台模型市场、网关、计费接入门：至少两个合法可用适配器或明确Mock标识；真实付费开放前P25/26门通过。</li>
+<li>P10 混合RAG、搜索与知识图谱：冻结数据集与索引版本；可点击引用；无越权测试放行。</li>
+<li>P11 全局上下文、个人记忆与多模态资料：任意页面仅传必要数据；个人记忆可编辑关闭；历史删除有记录。</li>
+<li>P12 Agent Runtime、MCP、独立安全门：真实查询→工具执行→结果→审计闭环；独立门不能被模型覆盖。</li>
+<li>P13 生成式UI与全局Copilot：同一实验在知识页与聊天复用；至少一条实际工具结果驱动组件。</li>
+</ul>
+<p>执行纪律：先读取相关源码、调用者和测试，提出最小变更及回滚方案。仅在用户授权实施后修改代码；先写失败用例，再实现，实际运行测试。输出文件清单、命令、退出码、原始证据、缺陷与状态。普通批准范围内可连续执行，涉及生产发布、支付、密钥、数据删除、重大架构变更需独立批准。</p>
+<p>日终集成：记录实际SHA、测试命令、失败项、依赖阻塞；不得虚构完成。</p>
+<h2>R1 混合智能</h2>
+<p>网关接入统一授权、预算、路由与真实来源显示。</p>
+</details><details class="doc" ><summary>Day 5 · 分批研发提示词</summary><p class="path">16_分批开发与并行协作/Day_5.md</p><h1>Day 5 · 分批研发提示词</h1>
+<p>读取START_HERE及对应工作包。仅完成前置通过的任务，先核心纵向链路。</p>
+<ul>
+<li>P14 主动智能、任务中心与事件驱动：每个触发都有依据、开关、频控、费用归属与运行记录。</li>
+<li>P17 知识追踪、间隔记忆与推荐：可复现实验和模型卡；线上推荐有理由及关闭选项。</li>
+<li>P18 智能排课与积压恢复：所有提交计划硬约束零违反；可查看变更依据，用户可拒绝。</li>
+<li>P19 错因诊断、变式与学习报告：错题→诊断→计划→独立复测可演示；报告可复算。</li>
+<li>P20 个人知识网络、笔记与多端离线：原有同步流程回归；笔记与知识稳定ID关联；恢复演练通过。</li>
+</ul>
+<p>执行纪律：先读取相关源码、调用者和测试，提出最小变更及回滚方案。仅在用户授权实施后修改代码；先写失败用例，再实现，实际运行测试。输出文件清单、命令、退出码、原始证据、缺陷与状态。普通批准范围内可连续执行，涉及生产发布、支付、密钥、数据删除、重大架构变更需独立批准。</p>
+<p>日终集成：记录实际SHA、测试命令、失败项、依赖阻塞；不得虚构完成。</p>
+<h2>R1 混合智能</h2>
+<p>扩展本地算法、工具和跨模型历史。</p>
+</details><details class="doc" ><summary>Day 6 · 分批研发提示词</summary><p class="path">16_分批开发与并行协作/Day_6.md</p><h1>Day 6 · 分批研发提示词</h1>
+<p>读取START_HERE及对应工作包。仅完成前置通过的任务，先核心纵向链路。</p>
+<ul>
+<li>P21 院校情报、官方雷达与择校：至少一条真实官方来源版本链经核验；未核验不公开。</li>
+<li>P22 复试、机试、调剂与录取准备：完成一次复试模拟+反馈；规则来源可追溯；调剂信息有年份。</li>
+<li>P23 研友、社区与内容贡献：真实用户可完成邀请/加入/共享/撤回；审核留痕。</li>
+<li>P24 教师工作台与协作学习：经真实教师访谈后试点；未验证不当作成熟功能。</li>
+<li>P25 会员、微信支付、额度权威账本：账本可重算且余额守恒；支付模拟端到端；正式微信另需资质及真联调。</li>
+<li>P26 模型计量、价格版本与成本预算：每笔账单可复算；全量兑换最坏成本压力测试；价格上线前核实采购与税费。</li>
+<li>P27 运营后台、客服与治理：关键操作有审计与复核；后台真实API，无假数。</li>
+<li>P28 数据工程、增长与产品实验：指标可从事件复算；首批访谈和试点反馈记录；实验无样本则标未验证。</li>
+<li>P29 LLMOps、教育模型评测与发布：可复现实验报告与真实模型使用资格，未验证不上榜。</li>
+</ul>
+<p>执行纪律：先读取相关源码、调用者和测试，提出最小变更及回滚方案。仅在用户授权实施后修改代码；先写失败用例，再实现，实际运行测试。输出文件清单、命令、退出码、原始证据、缺陷与状态。普通批准范围内可连续执行，涉及生产发布、支付、密钥、数据删除、重大架构变更需独立批准。</p>
+<p>日终集成：记录实际SHA、测试命令、失败项、依赖阻塞；不得虚构完成。</p>
+</details><details class="doc" ><summary>Day 7 · 分批研发提示词</summary><p class="path">16_分批开发与并行协作/Day_7.md</p><h1>Day 7 · 分批研发提示词</h1>
+<p>读取START_HERE及对应工作包。仅完成前置通过的任务，先核心纵向链路。</p>
+<ul>
+<li>P30 算法实验与LoRA/QLoRA：至少一项真实完整实验才可列简历；未完成标计划。</li>
+<li>P31 本地推理、模型路由与性能优化：真实基线与优化前后数据、原始日志和脚本。</li>
+<li>P32 安全、隐私、版权与合规：高危问题零未解决；合规清单有责任人和证据；不声称已取得许可。</li>
+<li>P33 全链路测试、运维、部署与灾备：可部署测试环境、真实测试日志、恢复报告；无假测。</li>
+<li>P34 真实用户试点与产品迭代：候选门：核心任务可完成、P0缺陷清零；样本与区间公开；真实证据不足继续内测。</li>
+<li>P35 面试证据、白皮书与发布交接：四条面试主线与可运行演示；已知问题和下一步清楚。</li>
+</ul>
+<p>执行纪律：先读取相关源码、调用者和测试，提出最小变更及回滚方案。仅在用户授权实施后修改代码；先写失败用例，再实现，实际运行测试。输出文件清单、命令、退出码、原始证据、缺陷与状态。普通批准范围内可连续执行，涉及生产发布、支付、密钥、数据删除、重大架构变更需独立批准。</p>
+<p>日终集成：记录实际SHA、测试命令、失败项、依赖阻塞；不得虚构完成。</p>
+<h2>R1 混合智能</h2>
+<p>运行HYB验收、外部调用spy、账本和成本回归。</p>
+</details><details class="doc" ><summary>ACTIVE 专项实施提示词</summary><p class="path">16_分批开发与并行协作/PROMPT_ACTIVE.md</p><h1>ACTIVE 专项实施提示词</h1>
+<p>你是研时ACTIVE专项负责人。阅读 START_HERE、00_FINAL_PRODUCT_BLUEPRINT、ACTIVE_主动学习与辅助渐隐.md、关联工作包 P06, P07, P08, P11, P12, P13, P16, P17, P18, P19, P29, P34。先P00确认现状、依赖与所有权；用户授权实施后才修改。设计最小纵向可用链路，锁定输入输出schema，先编写规范中的ACTIVE-T测试，再实现；遇到外部资质、数据、人工审核缺失则标BLOCKED，不能假装通过。每个步骤提交测试命令、实际结果、版本、失败与回滚。禁止重复建立现有运行时、账本、学习状态或组件系统。跨组契约由协调人签核。</p>
+</details><details class="doc" ><summary>BIND 专项实施提示词</summary><p class="path">16_分批开发与并行协作/PROMPT_BIND.md</p><h1>BIND 专项实施提示词</h1>
+<p>你是研时BIND专项负责人。阅读 START_HERE、00_FINAL_PRODUCT_BLUEPRINT、BIND_大模型深度绑定.md、关联工作包 P03, P09, P10, P11, P12, P13, P14, P15, P20, P25, P26, P29, P32。先P00确认现状、依赖与所有权；用户授权实施后才修改。设计最小纵向可用链路，锁定输入输出schema，先编写规范中的BIND-T测试，再实现；遇到外部资质、数据、人工审核缺失则标BLOCKED，不能假装通过。每个步骤提交测试命令、实际结果、版本、失败与回滚。禁止重复建立现有运行时、账本、学习状态或组件系统。跨组契约由协调人签核。</p>
+</details><details class="doc" ><summary>HYBRID 开发提示词</summary><p class="path">16_分批开发与并行协作/PROMPT_HYBRID.md</p><h1>HYBRID 开发提示词</h1>
+<p>先阅读D13及HYBRID专项。P00核实已有自然语言路由、工具API、认证、学习计时及账本；保留旧功能。先实现今日时长本地纵向切片，覆盖时区、重叠、暂停、同步。再实现模式、路由决策、授权与计费，统一UI结果和来源。使用适配器spy验证0外部调用，真实账本验证0 YC，测试HYB-T01–T24。禁止用模拟器冒充生产实现。每批记录源码SHA、文件清单、真实命令、结果、缺陷和回滚。</p>
+</details><details class="doc" ><summary>TRUST 专项实施提示词</summary><p class="path">16_分批开发与并行协作/PROMPT_TRUST.md</p><h1>TRUST 专项实施提示词</h1>
+<p>你是研时TRUST专项负责人。阅读 START_HERE、00_FINAL_PRODUCT_BLUEPRINT、TRUST_教学可信度与准确性.md、关联工作包 P04, P05, P06, P07, P08, P10, P12, P13, P19, P29, P32, P33, P34。先P00确认现状、依赖与所有权；用户授权实施后才修改。设计最小纵向可用链路，锁定输入输出schema，先编写规范中的TRUST-T测试，再实现；遇到外部资质、数据、人工审核缺失则标BLOCKED，不能假装通过。每个步骤提交测试命令、实际结果、版本、失败与回滚。禁止重复建立现有运行时、账本、学习状态或组件系统。跨组契约由协调人签核。</p>
+</details><details class="doc" ><summary>VIS 专项实施提示词</summary><p class="path">16_分批开发与并行协作/PROMPT_VIS.md</p><h1>VIS 专项实施提示词</h1>
+<p>你是研时VIS专项负责人。阅读 START_HERE、00_FINAL_PRODUCT_BLUEPRINT、VIS_交互动画与场景DSL.md、关联工作包 P06, P07, P13, P15, P29, P31, P33, P34。先P00确认现状、依赖与所有权；用户授权实施后才修改。设计最小纵向可用链路，锁定输入输出schema，先编写规范中的VIS-T测试，再实现；遇到外部资质、数据、人工审核缺失则标BLOCKED，不能假装通过。每个步骤提交测试命令、实际结果、版本、失败与回滚。禁止重复建立现有运行时、账本、学习状态或组件系统。跨组契约由协调人签核。</p>
+</details></section><section id="sec17" class="panel searchable"><h1>17 · 四类实习岗位面试专项</h1><details class="doc" open><summary>17 · 四类实习岗位面试专项</summary><p class="path">17_四类实习岗位面试专项/README.md</p><h1>17 · 四类实习岗位面试专项</h1>
+<h2>四类岗位展示策略</h2>
+<table>
+<thead>
+<tr>
+<th>方向</th>
+<th>主演示</th>
+<th>追问准备</th>
+<th>证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Java</td>
+<td>余额10000五并发各3000、支付回调与恢复</td>
+<td>MVCC、锁、事务、缓存、Outbox、JVM、JUC</td>
+<td>测试日志、SQL计划、原始压测</td>
+</tr>
+<tr>
+<td>LLM</td>
+<td>知识问答、混合检索、路由与成本</td>
+<td>Embedding、RRF、rerank、上下文、LoRA、SSE</td>
+<td>独立数据集与评测</td>
+</tr>
+<tr>
+<td>Agent</td>
+<td>计划预览确认、工具执行、崩溃恢复</td>
+<td>DAG、幂等、UNKNOWN、安全、MCP、GenUI</td>
+<td>故障注入与审计</td>
+</tr>
+<tr>
+<td>算法</td>
+<td>排课与知识追踪基线、分类微调</td>
+<td>约束建模、BKT、FSRS、统计、泄漏、消融</td>
+<td>代码、seed、数据说明、误差分析</td>
+</tr>
+<tr>
+<td>黑马点评对照只作为技术映射：优惠券库存→额度，超卖→超额，订单幂等→结算幂等，异步下单→AI任务；不宣称已超越。个人贡献应能逐行解释。</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</details><details class="doc" ><summary>P35 · 面试证据、白皮书与发布交接</summary><p class="path">17_四类实习岗位面试专项/P35.md</p><h1>P35 · 面试证据、白皮书与发布交接</h1>
+<p>状态：待审计 / 目标设计。</p>
+<h2>依赖与目标</h2>
+<p>前置：P00–P34按目标版本。</p>
+<p>将真实成果转成四类岗位可解释证据。</p>
+<h2>详细实现指令</h2>
+<p>Java展示额度账本/事务/故障恢复；LLM展示RAG和网关；Agent展示确认、安全与UI；算法展示基线、消融、数据与复现；README只写已证实功能；准备源码走读、架构ADR、原始报告。</p>
+<h2>数据、接口与边界</h2>
+<p>evidence_index：claim、commit、file、test、metric、limitations；每岗位1页项目叙述+追问。</p>
+<h2>异常与恢复</h2>
+<p>不能把规划写成已上线；无性能基线不写提升比例；不得泄露用户记录。</p>
+<h2>测试设计</h2>
+<p>独立人按README复现核心演示；随机抽取简历声明核对证据。</p>
+<h2>验收与交付物</h2>
+<p>四条面试主线与可运行演示；已知问题和下一步清楚。</p>
+<p>验收证据编号 P35-T01 起；实际记录环境、版本、输入、预期、实际、退出码及证据路径。</p>
+<h2>面试追问</h2>
+<p>如何说明你个人贡献及技术取舍？</p>
+<h2>分批开发提示词</h2>
+<p>你负责 P35，仅实现本工作包已批准的范围。执行纪律：先读取相关源码、调用者和测试，提出最小变更及回滚方案。仅在用户授权实施后修改代码；先写失败用例，再实现，实际运行测试。输出文件清单、命令、退出码、原始证据、缺陷与状态。普通批准范围内可连续执行，涉及生产发布、支付、密钥、数据删除、重大架构变更需独立批准。 若依赖未满足，标记 BLOCKED，并提供缺失条件，不生成空实现。</p>
+<h2>R1 横向依赖</h2>
+<p>执行D13及HYBRID专项中P35对应职责，纳入HYB-T01–T24相关验收；不得把本地执行强制转云端，禁止绕过授权或计费。</p>
+<label class="done"><input type="checkbox" data-id="P35"> 已通过本工作包验收（手动记录）</label></details></section><section id="sec18" class="panel searchable"><h1>18 · 验收标准与进度追踪</h1><details class="doc" open><summary>18 · 验收标准与进度追踪</summary><p class="path">18_验收标准与进度追踪/README.md</p><h1>18 · 验收标准与进度追踪</h1>
+<h2>验收与证据等级</h2>
+<p>L0规划；L1详细设计；L2实现代码；L3模块测试；L4端到端与安全性能验证；L5生产及真实用户验证。所有工作包初始状态为待审计，不因本规范生成而升为L2。证据记录：工作包、需求、commit、路径、命令、环境、退出码、原始日志、缺陷、复核人、结论。无证据不通过；禁止修改预期掩盖失败。</p>
+<h2>用户试点方案</h2>
+<p>访谈12–20候选；小规模30人候选内测（未招募）。任务完成时间、成功与失败原因、首次学习闭环、D7留存、独立延迟复测；测试题等难度、记录提示、退出与失访。任何结论标样本与局限，非随机对照不宣称因果。候选阈值先由负责人签核，例如核心任务成功率≥80%（小样本同时报告人数），严重缺陷0。</p>
+</details><details class="doc" ><summary>最终专项验收与证据矩阵</summary><p class="path">18_验收标准与进度追踪/FINAL_专项验收与证据矩阵.md</p><h1>最终专项验收与证据矩阵</h1>
+<table>
+<thead>
+<tr>
+<th>专项</th>
+<th>关联工作包</th>
+<th>规范</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ACTIVE</td>
+<td>P06, P07, P08, P11, P12, P13, P16, P17, P18, P19, P29, P34</td>
+<td>ACTIVE_主动学习与辅助渐隐.md</td>
+</tr>
+<tr>
+<td>BIND</td>
+<td>P03, P09, P10, P11, P12, P13, P14, P15, P20, P25, P26, P29, P32</td>
+<td>BIND_大模型深度绑定.md</td>
+</tr>
+<tr>
+<td>TRUST</td>
+<td>P04, P05, P06, P07, P08, P10, P12, P13, P19, P29, P32, P33, P34</td>
+<td>TRUST_教学可信度与准确性.md</td>
+</tr>
+<tr>
+<td>VIS</td>
+<td>P06, P07, P13, P15, P29, P31, P33, P34</td>
+<td>VIS_交互动画与场景DSL.md</td>
+</tr>
+<tr>
+<td>BILL</td>
+<td>P03,P09,P12,P25,P26,P33</td>
+<td>FINAL_额度账本与计费细则.md</td>
+</tr>
+</tbody>
+</table>
+<p>每个T项单独记录 requirement_id,test_id,commit_sha,env,fixture_version,command,expected,actual,exit_code,evidence_path,reviewer,status。未运行=NOT_RUN，缺外部条件=BLOCKED，失败=FAILED。PASS仅指该测试范围，不代表绝对安全。生产门：关键功能、权限隔离、交易不变量、关键知识校验、备份恢复、内容权利、真实接入资质均通过；未通过按功能开关下线。用户试点与算法实验单独记录样本、同意、缺失、方法和限制。</p>
+<p>最终质量十二维：准确、智能、交互、流畅、新颖、趣味、教学、个性化、可用、可靠、安全、商业可持续。补充认知负荷、可控性、无障碍、离线、低功耗、音画同步、素材授权及可维护性。关键缺陷不能用平均分抵消。</p>
+<h2>D13 增补：混合智能执行（优先于旧版所有请求走模型的描述）</h2>
+<p>统一自然语言入口先本地路由，必要时才云端推理。AUTO / SELECTED / LOCAL_ONLY 三模式；本地业务与算法0 YC；用户指定模型不意味着每次调用云端，明确请求模型分析仍需授权及预算。所有外部模型及辅助模型均受隐私和模式门控。收费调用必须先预占；所有工具必须经过ACL、教学模式与风险校验。详见 08_AI原生智能中枢/HYBRID_混合智能执行引擎.md；HYB-T01–T24 为新增验收。</p>
+</details><details class="doc" ><summary>P34 · 真实用户试点与产品迭代</summary><p class="path">18_验收标准与进度追踪/P34.md</p><h1>P34 · 真实用户试点与产品迭代</h1>
+<p>状态：待审计 / 目标设计。</p>
+<h2>依赖与目标</h2>
+<p>前置：P01 P02 P33测试环境。</p>
+<p>验证真正使用和学习效果。</p>
+<h2>详细实现指令</h2>
+<p>招募目标用户30名候选（非已招募）；任务：建档、规划、学知识、交互、练习、复测、查账单；观察7/14天；前后独立等难度题，记录提示和失访；反馈按严重度修复。</p>
+<h2>数据、接口与边界</h2>
+<p>consent、session_observation、task_success、retention_cohort、learning_outcome、issue；匿名化。</p>
+<h2>异常与恢复</h2>
+<p>无用户数据不填留存；非随机比较不宣称因果；退出不影响服务；不收集无关敏感信息。</p>
+<h2>测试设计</h2>
+<p>主持人脚本、双人复核、指标分母、反例、无障碍与移动设备。</p>
+<h2>验收与交付物</h2>
+<p>候选门：核心任务可完成、P0缺陷清零；样本与区间公开；真实证据不足继续内测。</p>
+<p>验收证据编号 P34-T01 起；实际记录环境、版本、输入、预期、实际、退出码及证据路径。</p>
+<h2>面试追问</h2>
+<p>如何区分学习效果与题目记忆？</p>
+<h2>分批开发提示词</h2>
+<p>你负责 P34，仅实现本工作包已批准的范围。执行纪律：先读取相关源码、调用者和测试，提出最小变更及回滚方案。仅在用户授权实施后修改代码；先写失败用例，再实现，实际运行测试。输出文件清单、命令、退出码、原始证据、缺陷与状态。普通批准范围内可连续执行，涉及生产发布、支付、密钥、数据删除、重大架构变更需独立批准。 若依赖未满足，标记 BLOCKED，并提供缺失条件，不生成空实现。</p>
+<h2>最终版强制增补：ACTIVE</h2>
+<p>实施本包前必须阅读 <a href="../05_%E4%BA%A4%E4%BA%92%E5%AE%9E%E9%AA%8C%E5%AE%A4%E4%B8%8E%E7%BB%84%E4%BB%B6%E5%B7%A5%E5%8E%82/ACTIVE_%E4%B8%BB%E5%8A%A8%E5%AD%A6%E4%B9%A0%E4%B8%8E%E8%BE%85%E5%8A%A9%E6%B8%90%E9%9A%90.md">ACTIVE_主动学习与辅助渐隐.md</a>，将适用的 ACTIVE-T 系列测试加入本包验收；本文件旧表述如与增补冲突，以 START_HERE 及增补为准。</p>
+<h2>最终版强制增补：TRUST</h2>
+<p>实施本包前必须阅读 <a href="../04_%E4%B8%83%E7%A7%91%E7%9F%A5%E8%AF%86%E5%B7%A5%E7%A8%8B%E4%B8%8E%E6%95%99%E5%AD%A6%E8%AE%BE%E8%AE%A1/TRUST_%E6%95%99%E5%AD%A6%E5%8F%AF%E4%BF%A1%E5%BA%A6%E4%B8%8E%E5%87%86%E7%A1%AE%E6%80%A7.md">TRUST_教学可信度与准确性.md</a>，将适用的 TRUST-T 系列测试加入本包验收；本文件旧表述如与增补冲突，以 START_HERE 及增补为准。</p>
+<h2>最终版强制增补：VIS</h2>
+<p>实施本包前必须阅读 <a href="../05_%E4%BA%A4%E4%BA%92%E5%AE%9E%E9%AA%8C%E5%AE%A4%E4%B8%8E%E7%BB%84%E4%BB%B6%E5%B7%A5%E5%8E%82/VIS_%E4%BA%A4%E4%BA%92%E5%8A%A8%E7%94%BB%E4%B8%8E%E5%9C%BA%E6%99%AFDSL.md">VIS_交互动画与场景DSL.md</a>，将适用的 VIS-T 系列测试加入本包验收；本文件旧表述如与增补冲突，以 START_HERE 及增补为准。</p>
+<label class="done"><input type="checkbox" data-id="P34"> 已通过本工作包验收（手动记录）</label></details></section><section id="contracts" class="panel searchable"><h1>候选契约与可编辑Mermaid架构源图</h1><details><summary>API_and_ER.md</summary><h1>候选接口与数据实体</h1>
+<p>非最终OpenAPI，实际字段、鉴权与迁移需P00后签核。内部接口采用服务身份、最小权限与审计。统一错误400/401/403/404/409/422/429/503，含code、message、request_id；资金操作不得仅凭HTTP成功认定结算。</p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>路径</th>
+<th>语义</th>
+<th>工作包</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>get</td>
+<td>/knowledge/{id}</td>
+<td>读取已授权知识版本</td>
+<td>P04</td>
+</tr>
+<tr>
+<td>post</td>
+<td>/knowledge/{id}/publish</td>
+<td>审核发布</td>
+<td>P05</td>
+</tr>
+<tr>
+<td>post</td>
+<td>/attempts</td>
+<td>提交独立作答</td>
+<td>P08</td>
+</tr>
+<tr>
+<td>post</td>
+<td>/plans/preview</td>
+<td>生成约束计划草稿</td>
+<td>P18</td>
+</tr>
+<tr>
+<td>post</td>
+<td>/plans/{id}/commit</td>
+<td>确认后CAS提交</td>
+<td>P18</td>
+</tr>
+<tr>
+<td>post</td>
+<td>/sync/push</td>
+<td>幂等同步写入</td>
+<td>P20</td>
+</tr>
+<tr>
+<td>get</td>
+<td>/sync/pull</td>
+<td>按cursor增量读取</td>
+<td>P20</td>
+</tr>
+<tr>
+<td>get</td>
+<td>/models</td>
+<td>已上线模型和价格版本</td>
+<td>P09</td>
+</tr>
+<tr>
+<td>post</td>
+<td>/ai/runs</td>
+<td>发起模型任务</td>
+<td>P09</td>
+</tr>
+<tr>
+<td>get</td>
+<td>/ai/runs/{id}/events</td>
+<td>SSE事件流</td>
+<td>P09</td>
+</tr>
+<tr>
+<td>post</td>
+<td>/ai/runs/{id}/cancel</td>
+<td>取消任务</td>
+<td>P12</td>
+</tr>
+<tr>
+<td>post</td>
+<td>/agent/runs/{id}/approve</td>
+<td>绑定参数的授权</td>
+<td>P12</td>
+</tr>
+<tr>
+<td>post</td>
+<td>/internal/quota/reserve</td>
+<td>原子预占</td>
+<td>P26</td>
+</tr>
+<tr>
+<td>post</td>
+<td>/internal/quota/settle</td>
+<td>实际结算</td>
+<td>P26</td>
+</tr>
+<tr>
+<td>post</td>
+<td>/internal/quota/release</td>
+<td>已核实释放</td>
+<td>P26</td>
+</tr>
+<tr>
+<td>get</td>
+<td>/quota/balance</td>
+<td>查看批次余额</td>
+<td>P25</td>
+</tr>
+<tr>
+<td>post</td>
+<td>/orders</td>
+<td>创建商品订单</td>
+<td>P25</td>
+</tr>
+<tr>
+<td>post</td>
+<td>/payments/wechat/notify</td>
+<td>验签回调</td>
+<td>P25</td>
+</tr>
+<tr>
+<td>post</td>
+<td>/refunds</td>
+<td>退款申请</td>
+<td>P25</td>
+</tr>
+<tr>
+<td>get</td>
+<td>/admissions</td>
+<td>院校官方情报</td>
+<td>P21</td>
+</tr>
+</tbody>
+</table>
+<h2>逻辑实体关键字段（非完整DDL）</h2>
+<table>
+<thead>
+<tr>
+<th>实体</th>
+<th>字段</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>users</code></td>
+<td>id, status, version</td>
+</tr>
+<tr>
+<td><code>knowledge_points</code></td>
+<td>id, subject_id</td>
+</tr>
+<tr>
+<td><code>knowledge_versions</code></td>
+<td>id, knowledge_id, version, review_status</td>
+</tr>
+<tr>
+<td><code>source_registry</code></td>
+<td>id, url, license, source_version</td>
+</tr>
+<tr>
+<td><code>learning_attempts</code></td>
+<td>id, user_id, question_version, assisted, correct</td>
+</tr>
+<tr>
+<td><code>mastery_states</code></td>
+<td>user_id, knowledge_id, model_version, evidence_cutoff</td>
+</tr>
+<tr>
+<td><code>plans</code></td>
+<td>id, user_id, version</td>
+</tr>
+<tr>
+<td><code>sync_ops</code></td>
+<td>user_id, client_op_id, base_version</td>
+</tr>
+<tr>
+<td><code>orders</code></td>
+<td>id, user_id, amount_minor, status</td>
+</tr>
+<tr>
+<td><code>payments</code></td>
+<td>id, order_id, provider_trade_id, status</td>
+</tr>
+<tr>
+<td><code>quota_grants</code></td>
+<td>id, user_id, issued, available, reserved, consumed, expired, revoked, expires_at</td>
+</tr>
+<tr>
+<td><code>quota_reservations</code></td>
+<td>id, request_id, price_version, status, max_yc</td>
+</tr>
+<tr>
+<td><code>quota_ledger</code></td>
+<td>id, reservation_id, grant_id, delta, kind, idempotency_key</td>
+</tr>
+<tr>
+<td><code>model_price_versions</code></td>
+<td>id, model_id, input_rate, output_rate, cache_rate</td>
+</tr>
+<tr>
+<td><code>model_calls</code></td>
+<td>id, request_id, model_id, usage_status</td>
+</tr>
+<tr>
+<td><code>agent_runs</code></td>
+<td>id, user_id, status, budget</td>
+</tr>
+<tr>
+<td><code>agent_steps</code></td>
+<td>id, run_id, step_key, lease_until, status</td>
+</tr>
+<tr>
+<td><code>approvals</code></td>
+<td>id, run_id, args_hash, nonce, expires_at</td>
+</tr>
+<tr>
+<td><code>outbox</code></td>
+<td>id, event_type, aggregate_id, payload, created_at</td>
+</tr>
+</tbody>
+</table>
+<p>唯一约束：sync_ops(user_id,client_op_id)、payments(provider_trade_id)、quota_reservations(request_id)、quota_ledger(idempotency_key)、agent_steps(run_id,step_key)、approvals(nonce)。所有用户资源服务端校验所有权。</p>
+</details><details><summary>FINAL_契约边界.md</summary><h1>增补契约边界</h1>
+<p>四份新增JSON Schema为外层候选协议，不是完整API。page-context不允许客户端传user_id/权限；后端按认证加载资源。scene.props必须再走对应组件Schema、action权限、版本、资源限制，learning-event.payload须按event_type校验，不能只靠外层object。verification.evidence_refs必须实际存在并验证对应输入/版本。正式OpenAPI和DDL需在P03根据源码与ADR签核。</p>
+</details><details><summary>README.md</summary><h1>契约起草说明</h1>
+<p>JSON Schema仅为外层协议初稿；每个组件还必须独立注册props、动作权限、参数边界。API表非可直接生成客户端的完整OpenAPI；由P03完成请求响应、错误、鉴权和契约测试。</p>
+</details><details><summary>event.schema.json</summary><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;required&quot;: [
+    &quot;event_id&quot;,
+    &quot;type&quot;,
+    &quot;schema_version&quot;,
+    &quot;occurred_at&quot;,
+    &quot;resource_version&quot;
+  ],
+  &quot;properties&quot;: {
+    &quot;event_id&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;type&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;schema_version&quot;: {
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;occurred_at&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;format&quot;: &quot;date-time&quot;
+    },
+    &quot;resource_version&quot;: {
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;actor_id&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    }
+  }
+}
+</pre></details><details><summary>hybrid-route.schema.json</summary><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;title&quot;: &quot;Candidate hybrid route decision (not authorization)&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;additionalProperties&quot;: false,
+  &quot;required&quot;: [
+    &quot;request_id&quot;,
+    &quot;mode&quot;,
+    &quot;decision&quot;,
+    &quot;reason_code&quot;,
+    &quot;external_model_allowed&quot;,
+    &quot;requires_confirmation&quot;
+  ],
+  &quot;properties&quot;: {
+    &quot;request_id&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;minLength&quot;: 1
+    },
+    &quot;mode&quot;: {
+      &quot;enum&quot;: [
+        &quot;AUTO&quot;,
+        &quot;SELECTED&quot;,
+        &quot;LOCAL_ONLY&quot;
+      ]
+    },
+    &quot;decision&quot;: {
+      &quot;enum&quot;: [
+        &quot;LOCAL_EXECUTE&quot;,
+        &quot;LOCAL_MODEL&quot;,
+        &quot;CLARIFY&quot;,
+        &quot;PREVIEW&quot;,
+        &quot;NEED_BUDGET&quot;,
+        &quot;CLOUD_EXECUTE&quot;,
+        &quot;UNAVAILABLE&quot;,
+        &quot;DENY&quot;
+      ]
+    },
+    &quot;reason_code&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;minLength&quot;: 1
+    },
+    &quot;external_model_allowed&quot;: {
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;requires_confirmation&quot;: {
+      &quot;type&quot;: &quot;boolean&quot;
+    },
+    &quot;intent_id&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;model_id&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;estimated_yc&quot;: {
+      &quot;type&quot;: &quot;integer&quot;,
+      &quot;minimum&quot;: 0
+    }
+  },
+  &quot;allOf&quot;: [
+    {
+      &quot;if&quot;: {
+        &quot;properties&quot;: {
+          &quot;mode&quot;: {
+            &quot;const&quot;: &quot;LOCAL_ONLY&quot;
+          }
+        }
+      },
+      &quot;then&quot;: {
+        &quot;properties&quot;: {
+          &quot;external_model_allowed&quot;: {
+            &quot;const&quot;: false
+          },
+          &quot;decision&quot;: {
+            &quot;not&quot;: {
+              &quot;const&quot;: &quot;CLOUD_EXECUTE&quot;
+            }
+          }
+        }
+      }
+    },
+    {
+      &quot;if&quot;: {
+        &quot;properties&quot;: {
+          &quot;decision&quot;: {
+            &quot;enum&quot;: [
+              &quot;LOCAL_EXECUTE&quot;,
+              &quot;LOCAL_MODEL&quot;
+            ]
+          }
+        }
+      },
+      &quot;then&quot;: {
+        &quot;properties&quot;: {
+          &quot;external_model_allowed&quot;: {
+            &quot;const&quot;: false
+          },
+          &quot;estimated_yc&quot;: {
+            &quot;const&quot;: 0
+          }
+        }
+      }
+    }
+  ]
+}</pre></details><details><summary>knowledge.schema.json</summary><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;required&quot;: [
+    &quot;id&quot;,
+    &quot;version&quot;,
+    &quot;title&quot;,
+    &quot;blocks&quot;,
+    &quot;source_refs&quot;
+  ],
+  &quot;properties&quot;: {
+    &quot;id&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;version&quot;: {
+      &quot;type&quot;: &quot;integer&quot;,
+      &quot;minimum&quot;: 1
+    },
+    &quot;title&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;blocks&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;object&quot;,
+        &quot;required&quot;: [
+          &quot;type&quot;,
+          &quot;props&quot;
+        ],
+        &quot;properties&quot;: {
+          &quot;type&quot;: {
+            &quot;enum&quot;: [
+              &quot;concept&quot;,
+              &quot;formula&quot;,
+              &quot;code&quot;,
+              &quot;experiment&quot;,
+              &quot;quiz&quot;,
+              &quot;flashcard&quot;,
+              &quot;graph&quot;,
+              &quot;guided_example&quot;
+            ]
+          },
+          &quot;props&quot;: {
+            &quot;type&quot;: &quot;object&quot;
+          }
+        }
+      }
+    },
+    &quot;source_refs&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;minItems&quot;: 1,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      }
+    }
+  }
+}
+</pre></details><details><summary>learning-event.schema.json</summary><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;required&quot;: [
+    &quot;client_event_id&quot;,
+    &quot;session_id&quot;,
+    &quot;version&quot;,
+    &quot;event_type&quot;,
+    &quot;payload&quot;
+  ],
+  &quot;additionalProperties&quot;: false,
+  &quot;properties&quot;: {
+    &quot;client_event_id&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;maxLength&quot;: 128
+    },
+    &quot;session_id&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;maxLength&quot;: 128
+    },
+    &quot;version&quot;: {
+      &quot;type&quot;: &quot;integer&quot;,
+      &quot;minimum&quot;: 0
+    },
+    &quot;event_type&quot;: {
+      &quot;enum&quot;: [
+        &quot;START&quot;,
+        &quot;PREDICT&quot;,
+        &quot;EXPERIMENT&quot;,
+        &quot;REQUEST_HINT&quot;,
+        &quot;SUBMIT&quot;,
+        &quot;PAUSE&quot;,
+        &quot;RESUME&quot;,
+        &quot;FINISH&quot;
+      ]
+    },
+    &quot;payload&quot;: {
+      &quot;type&quot;: &quot;object&quot;
+    }
+  }
+}
+</pre></details><details><summary>page-context.schema.json</summary><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;required&quot;: [
+    &quot;page_id&quot;,
+    &quot;view_version&quot;
+  ],
+  &quot;additionalProperties&quot;: false,
+  &quot;properties&quot;: {
+    &quot;page_id&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;pattern&quot;: &quot;^[A-Za-z0-9_.-]{1,80}$&quot;
+    },
+    &quot;view_version&quot;: {
+      &quot;type&quot;: &quot;integer&quot;,
+      &quot;minimum&quot;: 0
+    },
+    &quot;resource_id&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;maxLength&quot;: 128
+    },
+    &quot;selected_content&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;maxLength&quot;: 4000
+    },
+    &quot;session_id&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;maxLength&quot;: 128
+    }
+  }
+}
+</pre></details><details><summary>scene.schema.json</summary><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;required&quot;: [
+    &quot;scene_id&quot;,
+    &quot;version&quot;,
+    &quot;knowledge_version&quot;,
+    &quot;component_id&quot;,
+    &quot;component_version&quot;,
+    &quot;props&quot;,
+    &quot;steps&quot;,
+    &quot;fallback&quot;
+  ],
+  &quot;additionalProperties&quot;: false,
+  &quot;properties&quot;: {
+    &quot;scene_id&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;version&quot;: {
+      &quot;type&quot;: &quot;integer&quot;,
+      &quot;minimum&quot;: 1
+    },
+    &quot;knowledge_version&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;component_id&quot;: {
+      &quot;enum&quot;: [
+        &quot;cs.stack&quot;,
+        &quot;cs.bubble_sort&quot;,
+        &quot;math.matrix_transform&quot;,
+        &quot;control.second_order&quot;,
+        &quot;english.syntax&quot;,
+        &quot;politics.timeline&quot;
+      ]
+    },
+    &quot;component_version&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;props&quot;: {
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;seed&quot;: {
+      &quot;type&quot;: &quot;integer&quot;
+    },
+    &quot;steps&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;maxItems&quot;: 100,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;object&quot;,
+        &quot;additionalProperties&quot;: false,
+        &quot;required&quot;: [
+          &quot;action&quot;
+        ],
+        &quot;properties&quot;: {
+          &quot;action&quot;: {
+            &quot;enum&quot;: [
+              &quot;highlight&quot;,
+              &quot;step&quot;,
+              &quot;pause&quot;,
+              &quot;prompt&quot;,
+              &quot;show_caption&quot;,
+              &quot;reset&quot;
+            ]
+          },
+          &quot;target&quot;: {
+            &quot;type&quot;: &quot;string&quot;,
+            &quot;maxLength&quot;: 128
+          },
+          &quot;caption&quot;: {
+            &quot;type&quot;: &quot;string&quot;,
+            &quot;maxLength&quot;: 1000
+          },
+          &quot;question_ref&quot;: {
+            &quot;type&quot;: &quot;string&quot;
+          }
+        }
+      }
+    },
+    &quot;fallback&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;maxLength&quot;: 2000
+    }
+  }
+}
+</pre></details><details><summary>ui.schema.json</summary><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;required&quot;: [
+    &quot;schema_version&quot;,
+    &quot;component_id&quot;,
+    &quot;props&quot;,
+    &quot;allowed_actions&quot;,
+    &quot;run_id&quot;,
+    &quot;fallback&quot;
+  ],
+  &quot;additionalProperties&quot;: false,
+  &quot;properties&quot;: {
+    &quot;schema_version&quot;: {
+      &quot;const&quot;: &quot;1.0&quot;
+    },
+    &quot;component_id&quot;: {
+      &quot;enum&quot;: [
+        &quot;control.step_response&quot;,
+        &quot;math.derivative&quot;,
+        &quot;cs.tree_traversal&quot;,
+        &quot;english.syntax&quot;,
+        &quot;politics.timeline&quot;,
+        &quot;quiz.card&quot;
+      ]
+    },
+    &quot;props&quot;: {
+      &quot;type&quot;: &quot;object&quot;
+    },
+    &quot;allowed_actions&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;enum&quot;: [
+          &quot;change_parameter&quot;,
+          &quot;reset&quot;,
+          &quot;step&quot;,
+          &quot;submit_answer&quot;
+        ]
+      }
+    },
+    &quot;run_id&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;fallback&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    }
+  }
+}
+</pre></details><details><summary>verification.schema.json</summary><pre>{
+  &quot;$schema&quot;: &quot;https://json-schema.org/draft/2020-12/schema&quot;,
+  &quot;type&quot;: &quot;object&quot;,
+  &quot;required&quot;: [
+    &quot;claim_id&quot;,
+    &quot;validator_version&quot;,
+    &quot;status&quot;,
+    &quot;scope&quot;,
+    &quot;evidence_refs&quot;
+  ],
+  &quot;additionalProperties&quot;: false,
+  &quot;properties&quot;: {
+    &quot;claim_id&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;validator_version&quot;: {
+      &quot;type&quot;: &quot;string&quot;
+    },
+    &quot;status&quot;: {
+      &quot;enum&quot;: [
+        &quot;PASS&quot;,
+        &quot;FAIL&quot;,
+        &quot;UNKNOWN&quot;,
+        &quot;NOT_APPLICABLE&quot;
+      ]
+    },
+    &quot;scope&quot;: {
+      &quot;type&quot;: &quot;string&quot;,
+      &quot;maxLength&quot;: 2000
+    },
+    &quot;evidence_refs&quot;: {
+      &quot;type&quot;: &quot;array&quot;,
+      &quot;items&quot;: {
+        &quot;type&quot;: &quot;string&quot;
+      },
+      &quot;maxItems&quot;: 30
+    }
+  }
+}
+</pre></details><details><summary>README.md</summary><h1>Mermaid源图</h1>
+<p>7个可编辑源图。使用支持Mermaid的编辑器渲染；本包HTML另有原生SVG概览，不依赖CDN。源图未使用Mermaid CLI实际渲染。</p>
+</details><details><summary>active-learning.mmd</summary><pre>stateDiagram-v2
+ [*] --&gt; DIAGNOSE
+ DIAGNOSE --&gt; EXPLAIN
+ EXPLAIN --&gt; PREDICT
+ PREDICT --&gt; EXPERIMENT
+ EXPERIMENT --&gt; GUIDED
+ GUIDED --&gt; INDEPENDENT
+ DIAGNOSE --&gt; INDEPENDENT: sufficient evidence
+ INDEPENDENT --&gt; FEEDBACK
+ FEEDBACK --&gt; REVIEW_SCHEDULED
+ REVIEW_SCHEDULED --&gt; COMPLETED
+ COMPLETED --&gt; [*]
+</pre></details><details><summary>agent.mmd</summary><pre>stateDiagram-v2
+ [*] --&gt; RECEIVED
+ RECEIVED --&gt; PLANNING
+ PLANNING --&gt; WAIT_APPROVAL
+ PLANNING --&gt; RUNNING: authorized low risk
+ WAIT_APPROVAL --&gt; RUNNING: valid nonce
+ WAIT_APPROVAL --&gt; CANCELLED
+ RUNNING --&gt; VERIFYING
+ RUNNING --&gt; UNKNOWN
+ RUNNING --&gt; FAILED
+ RUNNING --&gt; CANCELLED
+ VERIFYING --&gt; SUCCEEDED
+ VERIFYING --&gt; FAILED
+ UNKNOWN --&gt; VERIFYING: reconciled
+ UNKNOWN --&gt; FAILED: verified failure
+ SUCCEEDED --&gt; [*]
+ FAILED --&gt; [*]
+ CANCELLED --&gt; [*]
+</pre></details><details><summary>architecture.mmd</summary><pre>flowchart TB
+ U[Web / PWA / Admin] --&gt; N[Nginx]
+ N --&gt; J[Java Core]
+ N --&gt; P[Python AI]
+ J --&gt; M[(MySQL authority)]
+ J --&gt; R[(Redis cache)]
+ J --&gt; O[Transactional Outbox]
+ O --&gt; E[Redis Streams / Worker]
+ E --&gt; P
+ P --&gt; J
+ P --&gt; V[(BM25 / HNSW)]
+ P --&gt; G[Provider Gateway]
+ G --&gt; X[Authorized models]
+ J --&gt; S[Object storage]
+ P --&gt; T[Agent Runtime / Safety Gate]
+ T --&gt; J
+</pre></details><details><summary>billing.mmd</summary><pre>sequenceDiagram
+ participant U as User
+ participant J as Java Ledger
+ participant P as Python Gateway
+ participant V as Provider
+ U-&gt;&gt;J: Request + budget
+ J-&gt;&gt;J: Reserve atomically / lock price
+ J-&gt;&gt;P: Reservation permission
+ P-&gt;&gt;V: Invoke
+ V--&gt;&gt;P: Usage or unknown
+ P-&gt;&gt;J: Settle idempotently
+ J-&gt;&gt;J: Ledger + release + outbox
+ J--&gt;&gt;U: Receipt or UNKNOWN
+</pre></details><details><summary>binding.mmd</summary><pre>flowchart TD
+ W[Page SDK] --&gt; C[Context and memory ACL]
+ C --&gt; A[Agent runtime]
+ A --&gt; G[Provider adapter]
+ G --&gt; A
+ A --&gt; S[Safety and budget gate]
+ S --&gt; T[Tool registry]
+ T --&gt; J[Java business API]
+ T --&gt; V[Subject verifier]
+ V --&gt; U[Trusted UI action registry]
+ U --&gt; W
+</pre></details><details><summary>er.mmd</summary><pre>erDiagram
+ USERS ||--o{ QUOTA_GRANTS : owns
+ USERS ||--o{ ORDERS : creates
+ ORDERS ||--o{ PAYMENTS : has
+ QUOTA_GRANTS ||--o{ QUOTA_LEDGER : records
+ QUOTA_RESERVATIONS ||--o{ QUOTA_LEDGER : settles
+ MODEL_PRICE_VERSIONS ||--o{ QUOTA_RESERVATIONS : locks
+ USERS ||--o{ AGENT_RUNS : starts
+ AGENT_RUNS ||--o{ AGENT_STEPS : contains
+ AGENT_RUNS ||--o{ APPROVALS : requires
+ KNOWLEDGE_POINTS ||--o{ KNOWLEDGE_VERSIONS : versions
+ USERS ||--o{ LEARNING_ATTEMPTS : submits
+</pre></details><details><summary>hybrid-routing.mmd</summary><pre>flowchart TD
+ A[认证和策略] --&gt; B{本地能力可满足?}
+ B --&gt;|是| C[工具ACL和风险门]
+ C --&gt; D[本地执行和0 YC输出]
+ B --&gt;|歧义| E[追问]
+ B --&gt;|否| F{外部模式与隐私允许?}
+ F --&gt;|否| G[本地替代或不可用]
+ F --&gt;|是| H{授权和预算?}
+ H --&gt;|否| I[等待授权]
+ H --&gt;|是| J[Java预占]
+ J --&gt; K[模型网关]
+ K --&gt; L[工具安全与教学验证]
+ L --&gt; M[用量结算与真实来源展示]
+</pre></details><details><summary>learning.mmd</summary><pre>flowchart LR
+ A[Goal] --&gt; B[Diagnosis]
+ B --&gt; C[Plan]
+ C --&gt; D[Knowledge / lab]
+ D --&gt; E[Independent practice]
+ E --&gt; F[Evidence / diagnosis]
+ F --&gt; G[Review]
+ G --&gt; B
+</pre></details><details><summary>rag.mmd</summary><pre>flowchart TB
+ Q[Question] --&gt; A[ACL and query rewrite]
+ A --&gt; B[BM25]
+ A --&gt; C[Dense HNSW]
+ B --&gt; F[RRF]
+ C --&gt; F
+ F --&gt; R[Reranker]
+ R --&gt; K[ACL recheck + context budget]
+ K --&gt; L[LLM]
+ L --&gt; S[Citations / evaluation]
+</pre></details><details><summary>roadmap.mmd</summary><pre>flowchart TB
+ A[P00-P03 audit and foundation] --&gt; B[P04-P08 knowledge and learning]
+ A --&gt; C[P25-P26 ledger foundation]
+ C --&gt; D[P09-P15 AI core]
+ B --&gt; D
+ B --&gt; E[P16-P20 adaptive]
+ D --&gt; E
+ E --&gt; F[P21-P24 ecosystem]
+ D --&gt; G[P25-P29 commerce and ops]
+ F --&gt; H[P30-P35 research and release]
+ G --&gt; H
+</pre></details><details><summary>trust.mmd</summary><pre>flowchart TD
+ A[Versioned evidence] --&gt; B[Candidate answer and claims]
+ B --&gt; C[Subject tools and evidence checks]
+ C --&gt; D{Release gate}
+ D --&gt;|PASS in scope| E[Display answer and verification]
+ D --&gt;|FAIL| F[Correct and revalidate]
+ D --&gt;|UNKNOWN| G[State limits or reviewed fallback]
+ E --&gt; H[Error report and incident]
+ H --&gt; A
+</pre></details><details><summary>visual-runtime.mmd</summary><pre>flowchart LR
+ I[Input and seed] --&gt; E[Pure calculation worker]
+ E --&gt; T[Event trace and snapshots]
+ T --&gt; A[Animation timeline]
+ A --&gt; R[SVG Canvas WebGL]
+ R --&gt; F[Accessible feedback]
+ F --&gt; L[Learning events]
+</pre></details></section></article></main><script>const boxes=[...document.querySelectorAll('[data-id]')];let saved={};try{saved=JSON.parse(localStorage.getItem('yanshi-final-r1-progress')||'{}')}catch(e){}function refresh(){const n=boxes.filter(b=>b.checked).length;document.querySelector('#count').textContent=n+' / '+boxes.length;document.querySelector('#progress').style.width=(100*n/boxes.length)+'%';try{localStorage.setItem('yanshi-final-r1-progress',JSON.stringify(Object.fromEntries(boxes.map(b=>[b.dataset.id,b.checked]))))}catch(e){}}boxes.forEach(b=>{b.checked=!!saved[b.dataset.id];b.addEventListener('change',refresh)});refresh();document.querySelector('#search').oninput=e=>{const q=e.target.value.trim().toLowerCase();document.querySelectorAll('.searchable').forEach(s=>{s.hidden=!!q&&!s.textContent.toLowerCase().includes(q);if(q&&!s.hidden)s.querySelectorAll('details').forEach(d=>{if(d.textContent.toLowerCase().includes(q))d.open=true})})};document.querySelector('#expand').onclick=()=>document.querySelectorAll('details').forEach(d=>d.open=true);document.querySelector('#collapse').onclick=()=>document.querySelectorAll('details').forEach(d=>d.open=false);document.querySelector('#export').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(Object.fromEntries(boxes.map(b=>[b.dataset.id,b.checked])),null,2)],{type:'application/json'}));a.download='yanshi_final_progress.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};const $=id=>document.getElementById(id); const ns='http://www.w3.org/2000/svg';
+function S(tag,attrs,text){let e=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);if(text!==undefined)e.textContent=text;return e}
+function draw(svg,tag,attrs,text){svg.append(S(tag,attrs,text))}
+let timer=null;function stopSort(){clearInterval(timer);timer=null;$('sortplay').textContent='播放'}
+for(const b of document.querySelectorAll('[data-tab]'))b.onclick=()=>{stopSort();for(const c of document.querySelectorAll('[data-tab]'))c.setAttribute('aria-pressed',String(c===b));for(const d of document.querySelectorAll('.demo'))d.hidden=d.id!==b.dataset.tab};
+let trace=[],pos=0;
+function buildTrace(a){let t=[{a:[...a],i:-1,j:-1,comp:0,sw:0,msg:'初始状态'}],comp=0,sw=0;for(let end=a.length-1;end>0;end--){for(let j=0;j<end;j++){comp++;let x=a[j],y=a[j+1],changed=x>y;if(changed){[a[j],a[j+1]]=[a[j+1],a[j]];sw++}t.push({a:[...a],i:j,j:j+1,comp,sw,msg:`比较 ${x} 与 ${y}：${changed?'交换':'不交换'}`})}}t.push({a:[...a],i:-1,j:-1,comp,sw,msg:'排序完成'});return t}
+function sortDraw(){let s=trace[pos],svg=$('sortsvg');svg.replaceChildren();let gap=9,w=(590-gap*(s.a.length-1))/s.a.length,max=Math.max(...s.a);s.a.forEach((n,i)=>{let h=170*n/max,x=15+i*(w+gap),y=205-h;draw(svg,'rect',{x,y,width:w,height:h,rx:5,fill:i===s.i||i===s.j?'#d97706':pos===trace.length-1?'#059669':'#2563eb'});draw(svg,'text',{x:x+w/2,y:y-7,'text-anchor':'middle',fill:'#16223a','font-size':14},n)});$('sortseek').value=pos;$('sortseek').max=trace.length-1;$('sortstatus').textContent=`步骤 ${pos}/${trace.length-1} · ${s.msg} · 比较 ${s.comp} 次 · 交换 ${s.sw} 次 · [${s.a.join(', ')}]`;$('sortprev').disabled=pos===0;$('sortnext').disabled=pos===trace.length-1;if(pos===trace.length-1)stopSort()}
+function sortApply(){stopSort();let raw=$('sortinput').value.trim().split(/[,，\s]+/),a=raw.map(Number);if(a.length<2||a.length>12||a.some(n=>!Number.isInteger(n)||n<1||n>99)){$('sorterror').textContent='请输入2–12个1–99的整数。';return}$('sorterror').textContent='';trace=buildTrace(a);pos=0;sortDraw()}
+$('sortapply').onclick=sortApply;$('sortprev').onclick=()=>{stopSort();pos=Math.max(0,pos-1);sortDraw()};$('sortnext').onclick=()=>{stopSort();pos=Math.min(trace.length-1,pos+1);sortDraw()};$('sortreset').onclick=()=>{stopSort();pos=0;sortDraw()};$('sortseek').oninput=e=>{stopSort();pos=+e.target.value;sortDraw()};$('sortplay').onclick=()=>{if(timer){stopSort();return}if(pos===trace.length-1)pos=0;$('sortplay').textContent='暂停';timer=setInterval(()=>{pos=Math.min(trace.length-1,pos+1);sortDraw()},600/Number($('sortspeed').value))};$('sortspeed').onchange=()=>{if(timer){stopSort();$('sortplay').click()}};document.addEventListener('visibilitychange',()=>{if(document.hidden)stopSort()});sortApply();
+const mkeys=['a','b','c','d'];for(const [i,k] of mkeys.entries()){let l=document.createElement('label');l.innerHTML=`${k} = <output id="m${k}out"></output><input id="m${k}" type="range" min="-2" max="2" step=".25" value="${[1,.5,0,1][i]}">`;$('matrixcontrols').append(l);$('m'+k).oninput=matrixDraw}
+function matrixDraw(){let [a,b,c,d]=mkeys.map(k=>Number($('m'+k).value)),det=a*d-b*c,svg=$('matrixsvg');mkeys.forEach(k=>$('m'+k+'out').textContent=$('m'+k).value);svg.replaceChildren();for(let i=-4;i<=4;i++){draw(svg,'line',{x1:170+i*30,y1:15,x2:170+i*30,y2:285,stroke:'#dbe4f2'});draw(svg,'line',{x1:35,y1:150+i*30,x2:305,y2:150+i*30,stroke:'#dbe4f2'})}draw(svg,'path',{d:'M20 150H320M170 10V290',stroke:'#64748b',fill:'none'});let pts=[[0,0],[1,0],[1,1],[0,1]],p=xy=>xy.map(([x,y])=>`${170+x*30},${150-y*30}`).join(' ');draw(svg,'polygon',{points:p(pts),fill:'#94a3b825',stroke:'#64748b','stroke-dasharray':'5 4'});draw(svg,'polygon',{points:p(pts.map(([x,y])=>[a*x+b*y,c*x+d*y])),fill:'#7c3aed35',stroke:'#7c3aed','stroke-width':2});for(const [x,y,col] of [[a,c,'#2563eb'],[b,d,'#059669']]){draw(svg,'line',{x1:170,y1:150,x2:170+x*30,y2:150-y*30,stroke:col,'stroke-width':3});draw(svg,'circle',{cx:170+x*30,cy:150-y*30,r:4,fill:col})}$('matrixresult').textContent=`A = [${a}, ${b}; ${c}, ${d}] · det = ${det.toFixed(3)} · 面积倍数 ${Math.abs(det).toFixed(3)} · ${det===0?(a||b||c||d?'秩1：挑战完成':'秩0：退化成点'):'秩2：继续探索'}`}
+function matrixSet(v){mkeys.forEach((k,i)=>$('m'+k).value=v[i]);matrixDraw()}$('matrixreset').onclick=()=>matrixSet([1,0,0,1]);$('matrixshear').onclick=()=>matrixSet([1,1,0,1]);$('matrixrank').onclick=()=>matrixSet([1,1,1,1]);matrixDraw();
+function controlDraw(){let z=+$('zeta').value,w=+$('omega').value,wd=w*Math.sqrt(1-z*z),svg=$('controlsvg');$('zout').textContent=z.toFixed(2);$('wout').textContent=w.toFixed(1);svg.replaceChildren();for(let y=0;y<=2;y+=.5){draw(svg,'line',{x1:40,y1:235-100*y,x2:600,y2:235-100*y,stroke:'#dbe4f2'});draw(svg,'text',{x:32,y:240-100*y,'text-anchor':'end','font-size':11,fill:'#64748b'},y)}for(let t=0;t<=10;t+=2)draw(svg,'text',{x:40+t*56,y:253,'text-anchor':'middle','font-size':11,fill:'#64748b'},t+'s');draw(svg,'path',{d:'M40 20V235H600',stroke:'#64748b',fill:'none'});draw(svg,'path',{d:'M40 135H600',stroke:'#059669','stroke-dasharray':'4 4'});let d=Array.from({length:401},(_,i)=>{let t=i/40,y=1-Math.exp(-z*w*t)*(Math.cos(wd*t)+z/Math.sqrt(1-z*z)*Math.sin(wd*t));return `${i?'L':'M'}${40+t*56} ${235-100*y}`}).join(' ');draw(svg,'path',{d,stroke:'#2563eb','stroke-width':3,fill:'none'});$('controlresult').textContent=`理论超调 ${(100*Math.exp(-Math.PI*z/Math.sqrt(1-z*z))).toFixed(2)}% · 峰值时间 ${(Math.PI/wd).toFixed(2)} s（可能在当前10秒画面外）`}$('zeta').oninput=$('omega').oninput=controlDraw;controlDraw();
+const english={subject:'The student：中心主语，指执行动作的人。',modifier:'who reviews regularly：关系从句，修饰 student。',verb:'makes：主句谓语。',object:'steady progress：名词短语，作宾语。'};for(const b of document.querySelectorAll('[data-part]'))b.onclick=()=>{for(const k of Object.keys(english))$('e'+k).classList.toggle('selected',k===b.dataset.part);$('englishresult').textContent=english[b.dataset.part]};
+$('recallflip').onclick=()=>{$('recallcard').textContent='先提取材料中可定位的事实与关键词，再匹配适用理论、说明依据与边界。';$('recallresult').textContent='自评：是否能在不看答案时复述这三个步骤？'};$('recallagain').onclick=()=>{$('recallcard').textContent='材料分析中，先做什么再匹配概念？';$('recallresult').textContent='本卡展示学习方法，不是正式政治题答案。'};
+let astage=0,stack=[1,2,3],assisted=false;function activeDraw(){let h=$('activebody');$('activebar').firstElementChild.style.width=((astage+1)*20)+'%';h.replaceChildren();let p=document.createElement('p'),b=document.createElement('button');function addBtn(txt,fn){let z=document.createElement('button');z.textContent=txt;z.onclick=fn;h.append(z)}if(astage===0){p.textContent='预测：1、2、3全部入栈，谁最先出栈？';h.append(p);[1,2,3].forEach(n=>addBtn(n,()=>{if(n===3){astage=1;activeDraw()}else p.textContent='再想一想：只能从栈顶删除。'}))}else if(astage===1){p.textContent='栈是限制在同一端插入和删除的线性表，后进先出。';h.append(p);addBtn('开始亲自操作',()=>{astage=2;activeDraw()})}else if(astage===2){p.textContent='栈底 → 栈顶：['+stack.join(', ')+']';h.append(p);addBtn('Push',()=>{if(stack.length<5)stack.push((stack.at(-1)||0)+1);activeDraw()});addBtn('Pop',()=>{stack.pop();activeDraw()});addBtn('进入独立检测',()=>{astage=3;activeDraw()})}else if(astage===3){p.textContent='1、2、3依次入栈，允许交替入栈出栈。哪个出栈序列不可能？';h.append(p);let msg=document.createElement('p');['321','312','213','123'].forEach(n=>addBtn(n,()=>{for(const b of h.querySelectorAll('button'))b.disabled=true;msg.textContent=n==='312'?'首次检测通过。':'首次检测未通过，不将本次计为独立掌握。';assisted=n!=='312';addBtn('查看反馈',()=>{astage=4;activeDraw()})}));h.append(msg)}else{p.textContent='312不可能：3先出后，2仍在1上面。'+(assisted?'本次首次独立检测未通过，需要新题重测。':'本次首次独立检测通过，但综合应用与延迟保持仍待验证。');h.append(p);let cap=document.createElement('p');cap.textContent='正式产品应保存作答、提示条件和复测任务；此原型无服务端。';h.append(cap)}}$('activereset').onclick=()=>{astage=0;stack=[1,2,3];assisted=false;activeDraw()};activeDraw();
+function trustDraw(){let x=+$('xval').value;$('xout').textContent=x;$('trustresult').textContent=`√(x²)=${Math.abs(x)}，x=${x}。${x<0?'反例：候选全称声明错误。':'该取值成立，不能据此证明全称声明。'}`}$('xval').oninput=trustDraw;trustDraw();
+function billDraw(){let vals=['bin','bout','bbalance'].map(k=>Number($(k).value));if(vals.some((n,i)=>!Number.isSafeInteger(n)||n<0||n>(i===2?1e9:1e7))){$('billingresult').textContent='请输入有效非负整数。';return}let [i,o,b]=vals,[ri,ro]=$('bmodel').value.split(',').map(Number),c=Math.ceil(i*ri+o*ro);$('billingresult').textContent=`本次 ${c.toLocaleString()} YC · ${b>=c?'额度足够，剩余 '+(b-c).toLocaleString():'额度不足'} · ${c?Math.floor(b/c)+' 次相同请求':'无消耗示例'}`};for(let k of ['bin','bout','bbalance','bmodel'])$(k).oninput=billDraw;billDraw();$('reservego').onclick=()=>{let b=+$('reservebal').value,a=+$('reserveamt').value,n=+$('reservecount').value;if(![b,a,n].every(Number.isSafeInteger)||b<0||a<1||n<1||n>100){$('reserveresult').textContent='参数无效';return}let ok=Math.min(n,Math.floor(b/a));$('reserveresult').textContent=`${ok}个成功，${n-ok}个拒绝；可用 ${b-ok*a}，预占 ${ok*a}。原额度 = 可用 + 预占。本地模拟非真实并发测试。`};
+
+// Pure illustrative decision rules; not an NLP model, authorization service, or billing implementation.
+function hybridDecision(s,mode,budget,force,available){
+ if(s==='denied')return ['DENY','权限不足','0 YC；不读取数据'];
+ if(s==='exam')return ['DENY','独立测评禁用答案工具','0 YC'];
+ if(s==='ambiguous')return ['CLARIFY','先澄清具体对象或时间','0 YC'];
+ if(s==='write')return ['PREVIEW','先展示变更；确认后再由业务接口执行','0 YC（预览）'];
+ if(s==='duration'&&!force)return ['LOCAL_EXECUTE','Java业务查询 → 本地模板','0 YC；无需外部模型'];
+ if(s==='lab'&&!force)return ['LOCAL_EXECUTE','本地仿真与组件渲染','0 YC；无需外部模型'];
+ if(mode==='LOCAL_ONLY')return ['UNAVAILABLE','仅本地模式：禁止外部推理','0 YC'];
+ if(!available)return ['UNAVAILABLE','指定或候选模型不可用，不静默切换','0 YC'];
+ if(!budget)return ['NEED_BUDGET','需要先授权并预占额度','尚未调用，不扣YC'];
+ return ['CLOUD_EXECUTE','已有授权；实际仍须原子预占及模型调用校验','实际用量待结算'];
+}
+if(typeof module!=='undefined')module.exports=hybridDecision;
+if(typeof document!=='undefined'){
+ const $=id=>document.getElementById(id);
+ function hybridRender(){const out=hybridDecision($('hyb-scenario').value,$('hyb-mode').value,$('hyb-budget').checked,$('hyb-force').checked,$('hyb-available').checked);$('hyb-result').textContent=out.join(' ｜ ')}
+ ['hyb-scenario','hyb-mode','hyb-budget','hyb-force','hyb-available'].forEach(id=>$(id).addEventListener('change',hybridRender));hybridRender();
+}
+</script></body></html>

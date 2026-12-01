@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Candidate hybrid route decision (not authorization)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "request_id",
+    "mode",
+    "decision",
+    "reason_code",
+    "external_model_allowed",
+    "requires_confirmation"
+  ],
+  "properties": {
+    "request_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "mode": {
+      "enum": [
+        "AUTO",
+        "SELECTED",
+        "LOCAL_ONLY"
+      ]
+    },
+    "decision": {
+      "enum": [
+        "LOCAL_EXECUTE",
+        "LOCAL_MODEL",
+        "CLARIFY",
+        "PREVIEW",
+        "NEED_BUDGET",
+        "CLOUD_EXECUTE",
+        "UNAVAILABLE",
+        "DENY"
+      ]
+    },
+    "reason_code": {
+      "type": "string",
+      "minLength": 1
+    },
+    "external_model_allowed": {
+      "type": "boolean"
+    },
+    "requires_confirmation": {
+      "type": "boolean"
+    },
+    "intent_id": {
+      "type": "string"
+    },
+    "model_id": {
+      "type": "string"
+    },
+    "estimated_yc": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "mode": {
+            "const": "LOCAL_ONLY"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "external_model_allowed": {
+            "const": false
+          },
+          "decision": {
+            "not": {
+              "const": "CLOUD_EXECUTE"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "decision": {
+            "enum": [
+              "LOCAL_EXECUTE",
+              "LOCAL_MODEL"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "external_model_allowed": {
+            "const": false
+          },
+          "estimated_yc": {
+            "const": 0
+          }
+        }
+      }
+    }
+  ]
+}

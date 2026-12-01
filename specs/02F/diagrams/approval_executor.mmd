@@ -1,0 +1,22 @@
+flowchart TD
+ A[Owner submits change request] --> B[Canonical payload + target snapshot hash]
+ B --> C[Load immutable action policy]
+ C --> D{Requester role, environment, schema, target valid?}
+ D -- No --> X[Reject / keep draft]
+ D -- Yes --> E[PENDING]
+ E --> F[Independent reviewer step-up MFA]
+ F --> G{Reviewer != requester and role valid?}
+ G -- No --> X
+ G -- Yes --> H[Persist review + review context]
+ H --> I{Quorum reached?}
+ I -- No --> E
+ I -- Yes --> J[Same Core transaction: APPROVED + execution job + outbox]
+ J --> K[Executor claims lease + fence]
+ K --> L[Recheck policy, expiry, target version, role revocation]
+ L --> M{Allowlisted handler?}
+ M -- No --> N[FAILED]
+ M -- Yes --> O[Execute local transaction or remote idempotent command]
+ O --> P{Effect proven?}
+ P -- Yes --> Q[SUCCEEDED]
+ P -- No effect proven --> N
+ P -- Unknown --> R[UNKNOWN / reconciliation; no blind retry]

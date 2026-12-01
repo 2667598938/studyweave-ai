@@ -1,0 +1,28 @@
+sequenceDiagram
+ participant U as User / Vue
+ participant A as Python AI
+ participant C as Java Core
+ participant D as MySQL
+ participant P as Provider
+ U->>A: Intent + mode
+ alt local deterministic
+ A-->>U: Result, 0 YC
+ else cloud required
+ A->>C: Prepared payload, quote
+ C-->>U: Max YC, price version
+ U->>C: Confirm budget
+ A->>C: Reserve quote + consent
+ C->>D: Atomic user + provider holds
+ C-->>A: reservation ID
+ A->>C: Issue and claim permit (02B)
+ A->>P: First send only
+ alt verified final usage
+ P-->>A: Usage evidence
+ A->>C: Verify and settle
+ C->>D: Ledger + cost + outbox
+ C-->>U: Actual YC and release
+ else unknown
+ A->>C: UNKNOWN and reconcile case
+ C-->>U: Pending cost, hold retained
+ end
+ end

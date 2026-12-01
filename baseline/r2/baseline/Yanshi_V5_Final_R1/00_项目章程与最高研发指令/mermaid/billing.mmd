@@ -1,0 +1,13 @@
+sequenceDiagram
+ participant U as User
+ participant J as Java Ledger
+ participant P as Python Gateway
+ participant V as Provider
+ U->>J: Request + budget
+ J->>J: Reserve atomically / lock price
+ J->>P: Reservation permission
+ P->>V: Invoke
+ V-->>P: Usage or unknown
+ P->>J: Settle idempotently
+ J->>J: Ledger + release + outbox
+ J-->>U: Receipt or UNKNOWN

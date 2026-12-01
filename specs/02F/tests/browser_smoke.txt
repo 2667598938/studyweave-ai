@@ -1,0 +1,17 @@
+Chromium browser smoke test (2026-12-01)
+
+Environment:
+- Chromium headless, viewport 1440x1000 desktop and 390x844 mobile.
+- Static HTML handbook loaded via Playwright set_content; no backend or external provider.
+
+Results:
+- pageerror events: 0
+- Desktop document title: Yanshi R3 02F · Platform AI Budget & Approval Executor
+- Budget simulator: PASS; default sample hold=1000 CNY, actual=760 CNY; releases 240 CNY, settled cap-covered amount 760 CNY.
+- Permit simulator: PASS; ISSUED -> CLAIMED -> UNKNOWN; unknown retains hold and indicates no blind retry.
+- Approval simulator: PASS; independent reviewer + valid MFA + current target/policy reaches simulated quorum; message explicitly says execution job is queued, not that side effect completed.
+- Mobile horizontal overflow: false.
+
+Limitations:
+- This validates the static handbook and client-side simulations only.
+- It does not validate the production Vue app, APIs, Core services, MySQL, mTLS, EgressGuard, approval execution, provider calls, or financial settlement.

@@ -1,0 +1,353 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "run_id": {
+          "type": "string",
+          "maxLength": 26
+        },
+        "seq": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]*$"
+        },
+        "type": {
+          "const": "route.decided"
+        },
+        "occurred_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "route": {
+              "type": "string",
+              "enum": [
+                "LOCAL_EXECUTE",
+                "LOCAL_MODEL",
+                "CLARIFY",
+                "PREVIEW",
+                "NEED_BUDGET",
+                "CLOUD_EXECUTE",
+                "UNAVAILABLE",
+                "DENY"
+              ]
+            },
+            "reason_code": {
+              "type": "string",
+              "maxLength": 64
+            }
+          },
+          "required": [
+            "route",
+            "reason_code"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "run_id",
+        "seq",
+        "type",
+        "occurred_at",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "run_id": {
+          "type": "string",
+          "maxLength": 26
+        },
+        "seq": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]*$"
+        },
+        "type": {
+          "const": "queue.changed"
+        },
+        "occurred_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "job_id": {
+              "type": "string",
+              "maxLength": 26
+            },
+            "state": {
+              "type": "string",
+              "enum": [
+                "WAITING",
+                "LEASED",
+                "PREPARING",
+                "CLAIMED",
+                "DONE",
+                "UNKNOWN",
+                "CANCELLED",
+                "EXPIRED",
+                "FAILED"
+              ]
+            }
+          },
+          "required": [
+            "job_id",
+            "state"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "run_id",
+        "seq",
+        "type",
+        "occurred_at",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "run_id": {
+          "type": "string",
+          "maxLength": 26
+        },
+        "seq": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]*$"
+        },
+        "type": {
+          "const": "answer.verified_delta"
+        },
+        "occurred_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "text": {
+              "type": "string",
+              "maxLength": 8000
+            },
+            "verification_ref": {
+              "type": "string",
+              "maxLength": 160
+            }
+          },
+          "required": [
+            "text",
+            "verification_ref"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "run_id",
+        "seq",
+        "type",
+        "occurred_at",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "run_id": {
+          "type": "string",
+          "maxLength": 26
+        },
+        "seq": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]*$"
+        },
+        "type": {
+          "const": "answer.verifying"
+        },
+        "occurred_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "stage": {
+              "type": "string",
+              "maxLength": 48
+            }
+          },
+          "required": [
+            "stage"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "run_id",
+        "seq",
+        "type",
+        "occurred_at",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "run_id": {
+          "type": "string",
+          "maxLength": 26
+        },
+        "seq": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]*$"
+        },
+        "type": {
+          "const": "billing.changed"
+        },
+        "occurred_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "request_id": {
+              "type": "string",
+              "maxLength": 26
+            },
+            "state": {
+              "type": "string",
+              "enum": [
+                "HELD",
+                "UNKNOWN",
+                "SETTLED",
+                "RELEASED"
+              ]
+            },
+            "actual_yc": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "pattern": "^[0-9]+$"
+            }
+          },
+          "required": [
+            "request_id",
+            "state",
+            "actual_yc"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "run_id",
+        "seq",
+        "type",
+        "occurred_at",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "run_id": {
+          "type": "string",
+          "maxLength": 26
+        },
+        "seq": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]*$"
+        },
+        "type": {
+          "const": "run.terminal"
+        },
+        "occurred_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "state": {
+              "type": "string",
+              "enum": [
+                "SUCCEEDED",
+                "FAILED",
+                "CANCELLED",
+                "UNKNOWN"
+              ]
+            },
+            "partial": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "state",
+            "partial"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "run_id",
+        "seq",
+        "type",
+        "occurred_at",
+        "data"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "run_id": {
+          "type": "string",
+          "maxLength": 26
+        },
+        "seq": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]*$"
+        },
+        "type": {
+          "const": "run.error"
+        },
+        "occurred_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "data": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "type": "string",
+              "maxLength": 64
+            }
+          },
+          "required": [
+            "code"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "run_id",
+        "seq",
+        "type",
+        "occurred_at",
+        "data"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

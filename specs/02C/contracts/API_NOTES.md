@@ -1,0 +1,7 @@
+# API 补充契约
+- 所有ID由服务端产生，客户端只提交已获得的引用。准备payload接口（prepared_payload_id）由后续AI Runtime/P09负责：服务端受控组装、规范化hash、token上界和模型限制，禁止客户端上传权威用量；不存在该服务则报价禁用。QuoteView的quote_hash为规范化服务端quote的摘要，confirm必须匹配；本批补字段于OpenAPI。一次确认的max_yc必须等于quote.max_yc；TASK不得低于首个quote且必须受账号/平台限制。quote过期和授权过期分别校验；ONCE仅初始quote可用。
+- /internal/billing/reserve 只接受认证AI Runtime，基于quote解析用户，不接受自报user_id；cost_hold_id等于reservation_id。02B issue/claim在同事务重查成本hold及reservation状态；不得重复签发。release必须由服务端证明no_send且先锁定许可防止后续领取。证据上传路径仅为引用，存储服务权限另由安全/对象存储专项；无可核验数据则UNKNOWN。
+- 统一 409 IDEMPOTENCY_CONFLICT / VERSION_CONFLICT / STALE_QUOTE / TERMINAL_CONFLICT；422 PRICE_UNAVAILABLE / USAGE_UNVERIFIED / QUOTA_INSUFFICIENT / COST_BUDGET_EXHAUSTED / CONSENT_REQUIRED / LIMIT_UNBOUNDED；403 DENIED / ENV_MISMATCH / LOCAL_ONLY；503 DEPENDENCY_UNAVAILABLE。所有写入持久化idempotency主体、路径、规范payload hash；对不确定写入查询而非盲重试。价格、采购价、模型和审批的跨对象版本绑定见INTEGRATION。公开价格只返回ACTIVE，不含采购价。用户账单不显示其他用户、平台原币采购成本或供应商机密。
+- 采购价草稿的独立审核执行仍依赖O02；价格激活审批可同时绑定DRAFT采购价的独立审批证据，但未批准不可执行。采购价审批及成本预算变更申请接口已补充；审批执行与独立恢复冻结、平台后台核验permit、供应商账单导入及完整财务会计专项仍待补充；这些入口未实现前必须禁用。列表游标绑定主体、环境、筛选条件及排序；时间区间半开[begin,end)。所有金额字符串须经服务端BigDecimal校验精度、数量<=10^12、费率<=10^12微YC；JSON Schema只是外层约束，重复维度、金额/币种合法性、状态迁移等须领域校验。UI显示时间及数据完整度。引用的R2接口迁移必须废除绕行写入口。
+
+- 采购价审批申请expected_version指cost revision；批准需核对证据有效期和模型/适配器版本。预算变更申请只可修改cap，不改变窗口或币种；执行时锁budget并核对version，new cap >= reserved+settled+overage，核销overage入settled、记录billing_cost_budget_revisions及审计；维持FROZEN，恢复另审。新建budget也写revision 1。

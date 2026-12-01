@@ -1,0 +1,1359 @@
+openapi: 3.1.0
+info:
+  title: Yanshi R3 02A owner provider engineering delta
+  version: 0.1.0
+servers:
+- url: /api/v1
+security:
+- bearerAuth: []
+paths:
+  /owner/providers:
+    post:
+      operationId: SUP_01
+      summary: 登记供应商
+      x-permission: owner.provider.create
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 16
+          maxLength: 128
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateProvider'
+      responses:
+        '201':
+          description: Created or accepted, not proof of activation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Created'
+        '400':
+          description: Rejected or temporarily unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Rejected or temporarily unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Rejected or temporarily unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Rejected or temporarily unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Rejected or temporarily unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Rejected or temporarily unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rejected or temporarily unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Rejected or temporarily unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    get:
+      operationId: getProviderPage
+      x-permission: owner.o11.read
+      parameters:
+      - name: cursor
+        in: query
+        schema:
+          type: string
+          maxLength: 256
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 30
+      responses:
+        '200':
+          description: Read projection
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProviderPage'
+        '401':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /owner/providers/{provider_id}/authorization-requests:
+    post:
+      operationId: SUP_02
+      summary: 登记商业授权与数据政策
+      x-permission: owner.provider.authorization.request
+      parameters:
+      - name: provider_id
+        in: path
+        required: true
+        schema: &id001
+          type: string
+          pattern: ^[0-9A-HJKMNP-TV-Z]{26}$
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 16
+          maxLength: 128
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AuthorizationRequest'
+      responses:
+        '202':
+          description: Created or accepted, not proof of activation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChangeReceipt'
+        '400':
+          description: Rejected or temporarily unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Rejected or temporarily unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Rejected or temporarily unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Rejected or temporarily unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Rejected or temporarily unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Rejected or temporarily unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rejected or temporarily unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Rejected or temporarily unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /owner/providers/{provider_id}/credential-requests:
+    post:
+      operationId: KEY_01
+      summary: 绑定新凭据引用
+      x-permission: owner.credential.request
+      parameters:
+      - name: provider_id
+        in: path
+        required: true
+        schema: *id001
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 16
+          maxLength: 128
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CredentialRequest'
+      responses:
+        '202':
+          description: Created or accepted, not proof of activation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChangeReceipt'
+        '400':
+          description: Rejected or temporarily unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Rejected or temporarily unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Rejected or temporarily unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Rejected or temporarily unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Rejected or temporarily unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Rejected or temporarily unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rejected or temporarily unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Rejected or temporarily unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /owner/credentials/{credential_id}/probes:
+    post:
+      operationId: KEY_02
+      summary: 验证候选凭据
+      x-permission: owner.credential.probe
+      parameters:
+      - name: credential_id
+        in: path
+        required: true
+        schema: *id001
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 16
+          maxLength: 128
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CredentialProbeRequest'
+      responses:
+        '202':
+          description: Created or accepted, not proof of activation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProbeReceipt'
+        '400':
+          description: Rejected or temporarily unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Rejected or temporarily unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Rejected or temporarily unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Rejected or temporarily unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Rejected or temporarily unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Rejected or temporarily unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rejected or temporarily unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Rejected or temporarily unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /owner/providers/{provider_id}/rotation-requests:
+    post:
+      operationId: KEY_03
+      summary: 激活新凭据与轮换旧凭据
+      x-permission: owner.credential.rotate.request
+      parameters:
+      - name: provider_id
+        in: path
+        required: true
+        schema: *id001
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 16
+          maxLength: 128
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RotationRequest'
+      responses:
+        '202':
+          description: Created or accepted, not proof of activation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChangeReceipt'
+        '400':
+          description: Rejected or temporarily unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Rejected or temporarily unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Rejected or temporarily unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Rejected or temporarily unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Rejected or temporarily unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Rejected or temporarily unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rejected or temporarily unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Rejected or temporarily unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /owner/credentials/{credential_id}/revoke-requests:
+    post:
+      operationId: KEY_04
+      summary: 撤销退役凭据
+      x-permission: owner.credential.revoke.request
+      parameters:
+      - name: credential_id
+        in: path
+        required: true
+        schema: *id001
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 16
+          maxLength: 128
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RevokeRequest'
+      responses:
+        '202':
+          description: Created or accepted, not proof of activation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChangeReceipt'
+        '400':
+          description: Rejected or temporarily unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Rejected or temporarily unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Rejected or temporarily unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Rejected or temporarily unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Rejected or temporarily unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Rejected or temporarily unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rejected or temporarily unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Rejected or temporarily unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /owner/providers/{provider_id}/models:
+    post:
+      operationId: MOD_01
+      summary: 登记模型草稿
+      x-permission: owner.model.create
+      parameters:
+      - name: provider_id
+        in: path
+        required: true
+        schema: *id001
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 16
+          maxLength: 128
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateModel'
+      responses:
+        '201':
+          description: Created or accepted, not proof of activation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Created'
+        '400':
+          description: Rejected or temporarily unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Rejected or temporarily unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Rejected or temporarily unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Rejected or temporarily unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Rejected or temporarily unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Rejected or temporarily unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rejected or temporarily unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Rejected or temporarily unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    get:
+      operationId: getModelPage
+      x-permission: owner.o11.read
+      parameters:
+      - name: provider_id
+        in: path
+        required: true
+        schema: *id001
+      - name: cursor
+        in: query
+        schema:
+          type: string
+          maxLength: 256
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 30
+      responses:
+        '200':
+          description: Read projection
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ModelPage'
+        '401':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /owner/models/{model_id}/probes:
+    post:
+      operationId: MOD_02
+      summary: 模型能力探测
+      x-permission: owner.model.probe
+      parameters:
+      - name: model_id
+        in: path
+        required: true
+        schema: *id001
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 16
+          maxLength: 128
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ModelProbeRequest'
+      responses:
+        '202':
+          description: Created or accepted, not proof of activation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProbeReceipt'
+        '400':
+          description: Rejected or temporarily unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Rejected or temporarily unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Rejected or temporarily unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Rejected or temporarily unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Rejected or temporarily unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Rejected or temporarily unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rejected or temporarily unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Rejected or temporarily unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /owner/providers/{provider_id}:
+    get:
+      operationId: getProviderView
+      x-permission: owner.o11.read
+      parameters:
+      - name: provider_id
+        in: path
+        required: true
+        schema: *id001
+      responses:
+        '200':
+          description: Read projection
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProviderView'
+        '401':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /owner/providers/{provider_id}/credentials:
+    get:
+      operationId: getCredentialPage
+      x-permission: owner.credential.read
+      parameters:
+      - name: provider_id
+        in: path
+        required: true
+        schema: *id001
+      - name: cursor
+        in: query
+        schema:
+          type: string
+          maxLength: 256
+      - name: limit
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 30
+      responses:
+        '200':
+          description: Read projection
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CredentialPage'
+        '401':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /owner/provider-probes/{probe_id}:
+    get:
+      operationId: getProbeView
+      x-permission: owner.o11.read
+      parameters:
+      - name: probe_id
+        in: path
+        required: true
+        schema: *id001
+      responses:
+        '200':
+          description: Read projection
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProbeView'
+        '401':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+  schemas:
+    CreateProvider:
+      type: object
+      additionalProperties: false
+      properties:
+        provider_key:
+          type: string
+          pattern: ^[a-z][a-z0-9_-]{1,39}$
+        display_name:
+          type: string
+          minLength: 1
+          maxLength: 100
+        adapter_key:
+          type: string
+          minLength: 1
+          maxLength: 64
+        endpoint_profile_id: *id001
+      required:
+      - provider_key
+      - display_name
+      - adapter_key
+      - endpoint_profile_id
+    AuthorizationRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        expected_version: &id002
+          type: integer
+          minimum: 1
+        reason: &id003
+          type: string
+          minLength: 4
+          maxLength: 1000
+        authorization_scope:
+          type: string
+          enum:
+          - UNKNOWN
+          - DIRECT_ONLY
+          - END_USER_SERVICE
+        evidence_object_id: *id001
+        valid_from:
+          type: string
+          format: date-time
+        valid_until:
+          type: string
+          format: date-time
+        regions:
+          type: array
+          items:
+            type: string
+            pattern: ^[A-Z]{2}$
+          minItems: 1
+          maxItems: 250
+          uniqueItems: true
+        data_policy_summary:
+          type: string
+          minLength: 1
+          maxLength: 2000
+      required:
+      - expected_version
+      - reason
+      - authorization_scope
+      - evidence_object_id
+      - valid_from
+      - valid_until
+      - regions
+      - data_policy_summary
+    CredentialRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        expected_version: *id002
+        reason: *id003
+        vault_alias_id: *id001
+      required:
+      - expected_version
+      - reason
+      - vault_alias_id
+    CredentialProbeRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        expected_version: *id002
+        reason: *id003
+        platform_budget_id: *id001
+        max_cost_minor:
+          type: integer
+          minimum: 1
+          maximum: 1000000
+      required:
+      - expected_version
+      - reason
+      - platform_budget_id
+      - max_cost_minor
+    RotationRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        expected_version: *id002
+        reason: *id003
+        candidate_credential_id: *id001
+        probe_id: *id001
+      required:
+      - expected_version
+      - reason
+      - candidate_credential_id
+      - probe_id
+    RevokeRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        expected_version: *id002
+        reason: *id003
+      required:
+      - expected_version
+      - reason
+    CreateModel:
+      type: object
+      additionalProperties: false
+      properties:
+        expected_version: *id002
+        reason: *id003
+        model_key:
+          type: string
+          pattern: ^[a-z][a-z0-9._-]{1,99}$
+        display_name:
+          type: string
+          minLength: 1
+          maxLength: 100
+        upstream_model_id:
+          type: string
+          minLength: 1
+          maxLength: 160
+        upstream_revision:
+          type: string
+          minLength: 1
+          maxLength: 100
+        declared_context_window:
+          type: integer
+          minimum: 1
+          maximum: 100000000
+      required:
+      - expected_version
+      - reason
+      - model_key
+      - display_name
+      - upstream_model_id
+      - upstream_revision
+      - declared_context_window
+    ModelProbeRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        expected_version: *id002
+        reason: *id003
+        credential_id: *id001
+        platform_budget_id: *id001
+        max_cost_minor:
+          type: integer
+          minimum: 1
+          maximum: 1000000
+        capabilities:
+          type: array
+          items:
+            type: string
+            enum:
+            - TEXT
+            - STREAM
+            - STRUCTURED
+            - TOOLS
+            - VISION
+          minItems: 1
+          maxItems: 5
+          uniqueItems: true
+      required:
+      - expected_version
+      - reason
+      - credential_id
+      - platform_budget_id
+      - max_cost_minor
+      - capabilities
+    Created:
+      type: object
+      additionalProperties: false
+      properties:
+        id: *id001
+        version: *id002
+        state:
+          type: string
+          enum:
+          - DRAFT
+      required:
+      - id
+      - version
+      - state
+    ChangeReceipt:
+      type: object
+      additionalProperties: false
+      properties:
+        change_id: *id001
+        state:
+          type: string
+          enum:
+          - PENDING_REVIEW
+        target_version: *id002
+        payload_hash:
+          type: string
+          pattern: ^[a-f0-9]{64}$
+        expires_at:
+          type: string
+          format: date-time
+      required:
+      - change_id
+      - state
+      - target_version
+      - payload_hash
+      - expires_at
+    ProbeReceipt:
+      type: object
+      additionalProperties: false
+      properties:
+        probe_id: *id001
+        state:
+          type: string
+          enum:
+          - QUEUED
+      required:
+      - probe_id
+      - state
+    Error:
+      type: object
+      additionalProperties: false
+      properties:
+        code:
+          type: string
+        message:
+          type: string
+        trace_id:
+          type: string
+      required:
+      - code
+      - message
+      - trace_id
+    ProviderView:
+      type: object
+      additionalProperties: false
+      properties:
+        id: *id001
+        provider_key:
+          type: string
+        display_name:
+          type: string
+        adapter_key:
+          type: string
+        state:
+          type: string
+          enum:
+          - DRAFT
+          - SUSPENDED
+        version: *id002
+        authorization_state:
+          type: string
+          enum:
+          - MISSING
+          - PENDING
+          - APPROVED
+          - EXPIRED
+          - REVOKED
+          - UNKNOWN
+        active_credential_id:
+          type:
+          - string
+          - 'null'
+      required:
+      - id
+      - provider_key
+      - display_name
+      - adapter_key
+      - state
+      - version
+      - authorization_state
+      - active_credential_id
+    CredentialView:
+      type: object
+      additionalProperties: false
+      properties:
+        id: *id001
+        revision: *id002
+        version: *id002
+        state:
+          type: string
+          enum:
+          - CANDIDATE
+          - ACTIVE
+          - DRAINING
+          - REVOKE_PENDING
+          - REVOKED
+        last_probe_status:
+          type: string
+          enum:
+          - PASS
+          - FAIL
+          - UNKNOWN
+          - NOT_RUN
+        created_at:
+          type: string
+          format: date-time
+      required:
+      - id
+      - revision
+      - version
+      - state
+      - last_probe_status
+      - created_at
+    ModelView:
+      type: object
+      additionalProperties: false
+      properties:
+        id: *id001
+        model_key:
+          type: string
+        display_name:
+          type: string
+        upstream_model_id:
+          type: string
+        upstream_revision:
+          type: string
+        state:
+          type: string
+          enum:
+          - DRAFT
+        version: *id002
+        declared_context_window:
+          type: integer
+          minimum: 1
+      required:
+      - id
+      - model_key
+      - display_name
+      - upstream_model_id
+      - upstream_revision
+      - state
+      - version
+      - declared_context_window
+    ProbeView:
+      type: object
+      additionalProperties: false
+      properties:
+        id: *id001
+        state:
+          type: string
+          enum:
+          - QUEUED
+          - RUNNING
+          - PASS
+          - FAIL
+          - UNKNOWN
+        results:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            properties:
+              capability:
+                type: string
+                enum:
+                - AUTH
+                - TEXT
+                - STREAM
+                - STRUCTURED
+                - TOOLS
+                - VISION
+              result:
+                type: string
+                enum:
+                - PASS
+                - FAIL
+                - UNKNOWN
+                - NOT_SUPPORTED
+              evidence_ref:
+                type:
+                - string
+                - 'null'
+              error_code:
+                type:
+                - string
+                - 'null'
+            required:
+            - capability
+            - result
+            - evidence_ref
+            - error_code
+        actual_cost_minor:
+          type:
+          - string
+          - 'null'
+          pattern: ^\d{1,16}(\.\d{1,8})?$
+        currency:
+          type: string
+          pattern: ^[A-Z]{3}$
+      required:
+      - id
+      - state
+      - results
+      - actual_cost_minor
+      - currency
+    ProviderPage:
+      type: object
+      additionalProperties: false
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProviderView'
+        next_cursor:
+          type:
+          - string
+          - 'null'
+        as_of:
+          type: string
+          format: date-time
+      required:
+      - items
+      - next_cursor
+      - as_of
+    CredentialPage:
+      type: object
+      additionalProperties: false
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/CredentialView'
+        next_cursor:
+          type:
+          - string
+          - 'null'
+        as_of:
+          type: string
+          format: date-time
+      required:
+      - items
+      - next_cursor
+      - as_of
+    ModelPage:
+      type: object
+      additionalProperties: false
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/ModelView'
+        next_cursor:
+          type:
+          - string
+          - 'null'
+        as_of:
+          type: string
+          format: date-time
+      required:
+      - items
+      - next_cursor
+      - as_of

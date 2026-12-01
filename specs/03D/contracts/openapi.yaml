@@ -1,0 +1,1208 @@
+openapi: 3.1.0
+info:
+  title: StudyWeave 03D retrieval candidate
+  version: 0.1.0
+  description: Candidate only. 03C authority checks and 02F approval corrections required;
+    production private access blocked until 03G.
+paths:
+  /v3/retrieval/runs:
+    post:
+      operationId: createRetrievalRun
+      tags:
+      - RET-01
+      security:
+      - bearerAuth: []
+      responses:
+        '202':
+          description: Accepted / success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RunView'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Scope denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not visible
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Version conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Gate not met
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Authority unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/QueryRequest'
+  /v3/retrieval/runs/{id}:
+    get:
+      operationId: getRetrievalRun
+      tags:
+      - RET-07
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Accepted / success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RunView'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Scope denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not visible
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Version conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Gate not met
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Authority unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema: &id001
+          type: string
+          pattern: ^[0-9A-HJKMNP-TV-Z]{26}$
+  /v3/retrieval/runs/{id}/cancel:
+    post:
+      operationId: cancelRetrievalRun
+      tags:
+      - RET-07
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Accepted / success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RunView'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Scope denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not visible
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Version conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Gate not met
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Authority unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema: *id001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CancelRequest'
+  /internal/v3/retrieval/runs/{id}/routes:
+    post:
+      operationId: submitRetrievalRoute
+      tags:
+      - RET-02
+      - RET-03
+      security:
+      - serviceAuth: []
+      responses:
+        '200':
+          description: Accepted / success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReceiptView'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Scope denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not visible
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Version conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Gate not met
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Authority unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema: *id001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RouteReceipt'
+  /internal/v3/retrieval/runs/{id}/fuse:
+    post:
+      operationId: fuseRetrievalRoutes
+      tags:
+      - RET-04
+      security:
+      - serviceAuth: []
+      responses:
+        '200':
+          description: Accepted / success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReceiptView'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Scope denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not visible
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Version conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Gate not met
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Authority unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema: *id001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FuseRequest'
+  /internal/v3/retrieval/runs/{id}/rerank:
+    post:
+      operationId: rerankRetrievalRoutes
+      tags:
+      - RET-05
+      security:
+      - serviceAuth: []
+      responses:
+        '200':
+          description: Accepted / success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReceiptView'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Scope denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not visible
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Version conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Gate not met
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Authority unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema: *id001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RerankRequest'
+  /internal/v3/retrieval/runs/{id}/evidence:
+    post:
+      operationId: assembleRetrievalEvidence
+      tags:
+      - RET-06
+      security:
+      - serviceAuth: []
+      responses:
+        '200':
+          description: Accepted / success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EvidenceView'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Scope denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not visible
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Version conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Gate not met
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Authority unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema: *id001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EvidenceRequest'
+  /v3/retrieval/policies:
+    post:
+      operationId: createRetrievalPolicy
+      tags:
+      - RET-07
+      security:
+      - bearerAuth: []
+      responses:
+        '201':
+          description: Accepted / success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PolicyView'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Scope denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not visible
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Version conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Gate not met
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Authority unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PolicyCreate'
+  /v3/retrieval/policies/{id}:
+    get:
+      operationId: getRetrievalPolicy
+      tags:
+      - RET-07
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Accepted / success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PolicyView'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Scope denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not visible
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Version conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Gate not met
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Authority unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema: *id001
+  /v3/retrieval/policies/{id}/activation-requests:
+    post:
+      operationId: requestRetrievalPolicyActivation
+      tags:
+      - RET-07
+      security:
+      - bearerAuth: []
+      responses:
+        '202':
+          description: Accepted / success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApprovalView'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Scope denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not visible
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Version conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Gate not met
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Authority unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema: *id001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ActivationRequest'
+  /v3/retrieval/evaluations:
+    post:
+      operationId: createRetrievalEvaluation
+      tags:
+      - RET-08
+      security:
+      - bearerAuth: []
+      responses:
+        '202':
+          description: Accepted / success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EvaluationView'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Scope denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not visible
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Version conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Gate not met
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Authority unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EvaluationRequest'
+  /v3/retrieval/evaluations/{id}:
+    get:
+      operationId: getRetrievalEvaluation
+      tags:
+      - RET-08
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Accepted / success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EvaluationView'
+        '400':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Scope denied
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not visible
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Version conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Gate not met
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Authority unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema: *id001
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+    serviceAuth:
+      type: mutualTLS
+  schemas:
+    Error:
+      type: object
+      properties:
+        code:
+          type: string
+          minLength: 1
+          maxLength: 80
+        message:
+          type: string
+          minLength: 1
+          maxLength: 512
+        requestId:
+          type: string
+          minLength: 1
+          maxLength: 80
+      required:
+      - code
+      - message
+      - requestId
+      additionalProperties: false
+    QueryRequest:
+      type: object
+      properties:
+        requestKey:
+          type: string
+          minLength: 1
+          maxLength: 80
+        query:
+          type: string
+          minLength: 1
+          maxLength: 1000
+        examScopeIds:
+          type: array
+          items: *id001
+          maxItems: 10
+          uniqueItems: true
+        documentIds:
+          type: array
+          items: *id001
+          maxItems: 50
+          uniqueItems: true
+        topK:
+          type: integer
+          minimum: 1
+          maximum: 20
+        mode:
+          type: string
+          enum:
+          - LOCAL_ONLY
+          - AUTO
+        scene:
+          type: string
+          enum:
+          - SEARCH
+          - COPILOT
+          - RAG
+          - SANDBOX
+      required:
+      - requestKey
+      - query
+      - topK
+      - mode
+      - scene
+      additionalProperties: false
+    HitRef:
+      type: object
+      properties:
+        chunkId: *id001
+        chunkHash: &id002
+          type: string
+          pattern: ^[0-9a-f]{64}$
+        rank:
+          type: integer
+          minimum: 1
+          maximum: 100
+        score:
+          type: number
+      required:
+      - chunkId
+      - chunkHash
+      - rank
+      - score
+      additionalProperties: false
+    RunView:
+      type: object
+      properties:
+        id: *id001
+        state:
+          type: string
+          enum:
+          - CREATED
+          - RUNNING
+          - READY
+          - EMPTY
+          - DEGRADED
+          - BLOCKED
+          - FAILED
+          - CANCELLED
+          - EXPIRED
+        queryHash: *id002
+        policyId: *id001
+        generationSetHash: *id002
+        scopeIds:
+          type: array
+          items: *id001
+          maxItems: 50
+          uniqueItems: true
+        missingRoutes:
+          type: array
+          items:
+            type: string
+            minLength: 1
+            maxLength: 40
+          maxItems: 6
+          uniqueItems: true
+        evidenceState:
+          type: string
+          enum:
+          - PENDING
+          - CANDIDATE_ONLY
+          - INSUFFICIENT
+          - BLOCKED
+        candidateRefs:
+          type: array
+          items:
+            $ref: '#/components/schemas/HitRef'
+          maxItems: 20
+          uniqueItems: true
+        expiresAt: &id003
+          type: string
+          format: date-time
+      required:
+      - id
+      - state
+      - queryHash
+      - policyId
+      - generationSetHash
+      - scopeIds
+      - missingRoutes
+      - evidenceState
+      - candidateRefs
+      - expiresAt
+      additionalProperties: false
+    RouteReceipt:
+      type: object
+      properties:
+        runId: *id001
+        route:
+          type: string
+          enum:
+          - BM25
+          - DENSE
+          - LEARNED_SPARSE
+          - LEXHASH_TEST
+          - FUSION
+          - RERANK
+        profileFingerprint: *id002
+        generationSetHash: *id002
+        inputHash: *id002
+        state:
+          type: string
+          enum:
+          - COMPLETE
+          - EMPTY
+          - TIMEOUT
+          - FAILED
+          - NOT_AVAILABLE
+          - BLOCKED
+        hits:
+          type: array
+          items:
+            $ref: '#/components/schemas/HitRef'
+          maxItems: 100
+          uniqueItems: true
+      required:
+      - runId
+      - route
+      - profileFingerprint
+      - generationSetHash
+      - inputHash
+      - state
+      - hits
+      additionalProperties: false
+    ReceiptView:
+      type: object
+      properties:
+        id: *id001
+        runId: *id001
+        state:
+          type: string
+          enum:
+          - COMPLETE
+          - EMPTY
+          - TIMEOUT
+          - FAILED
+          - NOT_AVAILABLE
+          - BLOCKED
+        receiptHash: *id002
+      required:
+      - id
+      - runId
+      - state
+      - receiptHash
+      additionalProperties: false
+    FuseRequest:
+      type: object
+      properties:
+        routeReceiptIds:
+          type: array
+          items: *id001
+          maxItems: 4
+          uniqueItems: true
+        expectedRunVersion:
+          type: integer
+          minimum: 1
+          maximum: 9007199254740991
+      required:
+      - routeReceiptIds
+      - expectedRunVersion
+      additionalProperties: false
+    RerankRequest:
+      type: object
+      properties:
+        fusionReceiptId: *id001
+        rerankerProfileRef: *id001
+        expectedRunVersion:
+          type: integer
+          minimum: 1
+          maximum: 9007199254740991
+      required:
+      - fusionReceiptId
+      - rerankerProfileRef
+      - expectedRunVersion
+      additionalProperties: false
+    EvidenceRequest:
+      type: object
+      properties:
+        receiptId: *id001
+        maxContextTokens:
+          type: integer
+          minimum: 1
+          maximum: 100000
+        expectedRunVersion:
+          type: integer
+          minimum: 1
+          maximum: 9007199254740991
+      required:
+      - receiptId
+      - maxContextTokens
+      - expectedRunVersion
+      additionalProperties: false
+    EvidenceView:
+      type: object
+      properties:
+        id: *id001
+        state:
+          type: string
+          enum:
+          - CANDIDATE_ONLY
+          - INSUFFICIENT
+          - BLOCKED
+        manifestHash: *id002
+        candidateRefs:
+          type: array
+          items:
+            $ref: '#/components/schemas/HitRef'
+          maxItems: 20
+          uniqueItems: true
+        expiresAt: *id003
+        reasonCode:
+          type: string
+          minLength: 1
+          maxLength: 80
+      required:
+      - id
+      - state
+      - manifestHash
+      - candidateRefs
+      - expiresAt
+      - reasonCode
+      additionalProperties: false
+    RoutePolicy:
+      type: object
+      properties:
+        route:
+          type: string
+          enum:
+          - BM25
+          - DENSE
+          - LEARNED_SPARSE
+          - LEXHASH_TEST
+        profileRef: *id001
+        topK:
+          type: integer
+          minimum: 1
+          maximum: 100
+        timeoutMs:
+          type: integer
+          minimum: 1
+          maximum: 30000
+        required:
+          type: boolean
+      required:
+      - route
+      - profileRef
+      - topK
+      - timeoutMs
+      - required
+      additionalProperties: false
+    PolicyCreate:
+      type: object
+      properties:
+        policyKey:
+          type: string
+          minLength: 1
+          maxLength: 80
+        revision:
+          type: integer
+          minimum: 1
+          maximum: 2147483647
+        routes:
+          type: array
+          items:
+            $ref: '#/components/schemas/RoutePolicy'
+          maxItems: 4
+          uniqueItems: true
+        rrfC:
+          type: integer
+          minimum: 1
+          maximum: 1000
+        rerankerProfileRef:
+          anyOf:
+          - *id001
+          - type: 'null'
+        rerankTopN:
+          type: integer
+          minimum: 1
+          maximum: 100
+        outputK:
+          type: integer
+          minimum: 1
+          maximum: 20
+        threshold:
+          type: number
+          minimum: 0
+          maximum: 1
+        deadlineMs:
+          type: integer
+          minimum: 1
+          maximum: 60000
+        allowDegraded:
+          type: boolean
+        sandboxOnly:
+          type: boolean
+      required:
+      - policyKey
+      - revision
+      - routes
+      - rrfC
+      - rerankerProfileRef
+      - rerankTopN
+      - outputK
+      - threshold
+      - deadlineMs
+      - allowDegraded
+      - sandboxOnly
+      additionalProperties: false
+    PolicyView:
+      type: object
+      properties:
+        id: *id001
+        policyHash: *id002
+        state:
+          type: string
+          enum:
+          - DRAFT
+          - VERIFIED
+          - BLOCKED
+        config:
+          $ref: '#/components/schemas/PolicyCreate'
+      required:
+      - id
+      - policyHash
+      - state
+      - config
+      additionalProperties: false
+    ActivationRequest:
+      type: object
+      properties:
+        namespaceId: *id001
+        expectedHeadVersion:
+          type: integer
+          minimum: 1
+          maximum: 9007199254740991
+        reason:
+          type: string
+          minLength: 1
+          maxLength: 512
+        idempotencyKey:
+          type: string
+          minLength: 1
+          maxLength: 80
+      required:
+      - namespaceId
+      - expectedHeadVersion
+      - reason
+      - idempotencyKey
+      additionalProperties: false
+    ApprovalView:
+      type: object
+      properties:
+        changeId: *id001
+        state:
+          type: string
+          enum:
+          - PENDING
+          - APPROVED
+          - REJECTED
+          - EXPIRED
+          - CANCELLED
+      required:
+      - changeId
+      - state
+      additionalProperties: false
+    EvaluationRequest:
+      type: object
+      properties:
+        corpusHash: *id002
+        qrelsHash: *id002
+        policyId: *id001
+        configHash: *id002
+        sandboxOnly:
+          type: boolean
+        experimentRef:
+          anyOf:
+          - *id001
+          - type: 'null'
+      required:
+      - corpusHash
+      - qrelsHash
+      - policyId
+      - configHash
+      - sandboxOnly
+      - experimentRef
+      additionalProperties: false
+    EvaluationView:
+      type: object
+      properties:
+        id: *id001
+        state:
+          type: string
+          enum:
+          - QUEUED
+          - RUNNING
+          - COMPLETE
+          - FAILED
+          - BLOCKED
+        sandboxOnly:
+          type: boolean
+        reportHash:
+          anyOf:
+          - *id002
+          - type: 'null'
+        reportRef:
+          anyOf:
+          - type: string
+            minLength: 1
+            maxLength: 512
+          - type: 'null'
+      required:
+      - id
+      - state
+      - sandboxOnly
+      - reportHash
+      - reportRef
+      additionalProperties: false
+    CancelRequest:
+      type: object
+      properties:
+        expectedRunVersion:
+          type: integer
+          minimum: 1
+          maximum: 9007199254740991
+        reason:
+          type: string
+          minLength: 1
+          maxLength: 256
+      required:
+      - expectedRunVersion
+      - reason
+      additionalProperties: false

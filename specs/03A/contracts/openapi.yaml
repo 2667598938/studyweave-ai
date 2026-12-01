@@ -1,0 +1,3826 @@
+openapi: 3.1.0
+info:
+  title: Yanshi 03A knowledge source governance (candidate)
+  version: 0.1.0
+servers:
+- url: /api/v1
+paths:
+  /admin/knowledge-governance/sources:
+    post:
+      operationId: kgCreateSource
+      summary: kgCreateSource
+      security:
+      - userBearer: []
+      x-required-permission: CONTENT_EDITOR
+      responses:
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SourceView'
+        '400':
+          description: Malformed request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not found or concealed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict / stale version
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Business validation failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limited
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Authority unavailable; fail closed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 16
+          maxLength: 128
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SourceCreate'
+    get:
+      operationId: kgListSources
+      summary: kgListSources
+      security:
+      - userBearer: []
+      x-required-permission: CONTENT_EDITOR
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SourceList'
+        '400':
+          description: Malformed request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not found or concealed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict / stale version
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Business validation failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limited
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Authority unavailable; fail closed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+          maxLength: 512
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+      - name: q
+        in: query
+        schema:
+          type: string
+          maxLength: 255
+      - name: state
+        in: query
+        schema: &id010
+          type: string
+          enum:
+          - ACTIVE
+          - BLOCKED
+      - name: kind
+        in: query
+        schema: &id002
+          type: string
+          enum:
+          - HTTPS
+          - GIT_FILE
+          - MANUAL_UPLOAD
+          - ORIGINAL
+  /admin/knowledge-governance/sources/{sourceId}:
+    get:
+      operationId: kgGetSource
+      summary: kgGetSource
+      security:
+      - userBearer: []
+      x-required-permission: CONTENT_EDITOR
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SourceView'
+        '400':
+          description: Malformed request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not found or concealed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict / stale version
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Business validation failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limited
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Authority unavailable; fail closed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: sourceId
+        in: path
+        required: true
+        schema: &id001
+          type: string
+          pattern: ^[0-9A-HJKMNP-TV-Z]{26}$
+  /admin/knowledge-governance/sources/{sourceId}/rights-revisions:
+    post:
+      operationId: kgSubmitRightsRevision
+      summary: kgSubmitRightsRevision
+      security:
+      - userBearer: []
+      x-required-permission: RIGHTS_EDITOR
+      responses:
+        '202':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApprovalAccepted'
+        '400':
+          description: Malformed request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not found or concealed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict / stale version
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Business validation failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limited
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Authority unavailable; fail closed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: sourceId
+        in: path
+        required: true
+        schema: *id001
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 16
+          maxLength: 128
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RightsDraft'
+    get:
+      operationId: kgGetRightsHistory
+      summary: kgGetRightsHistory
+      security:
+      - userBearer: []
+      x-required-permission: RIGHTS_REVIEWER
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RightsHistory'
+        '400':
+          description: Malformed request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not found or concealed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict / stale version
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Business validation failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limited
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Authority unavailable; fail closed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: sourceId
+        in: path
+        required: true
+        schema: *id001
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+          maxLength: 512
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+  /admin/knowledge-governance/sources/{sourceId}/effective-rights:
+    get:
+      operationId: kgGetEffectiveRights
+      summary: kgGetEffectiveRights
+      security:
+      - userBearer: []
+      x-required-permission: RIGHTS_REVIEWER
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EffectiveRights'
+        '400':
+          description: Malformed request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not found or concealed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict / stale version
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Business validation failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limited
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Authority unavailable; fail closed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: sourceId
+        in: path
+        required: true
+        schema: *id001
+  /admin/knowledge-governance/sources/{sourceId}/fetch-policies:
+    post:
+      operationId: kgSubmitFetchPolicy
+      summary: kgSubmitFetchPolicy
+      security:
+      - userBearer: []
+      x-required-permission: RIGHTS_EDITOR
+      responses:
+        '202':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApprovalAccepted'
+        '400':
+          description: Malformed request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not found or concealed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict / stale version
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Business validation failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limited
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Authority unavailable; fail closed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: sourceId
+        in: path
+        required: true
+        schema: *id001
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 16
+          maxLength: 128
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FetchPolicyDraft'
+  /admin/knowledge-governance/sources/{sourceId}/fetch-policy:
+    get:
+      operationId: kgGetFetchPolicy
+      summary: kgGetFetchPolicy
+      security:
+      - userBearer: []
+      x-required-permission: CONTENT_EDITOR
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FetchPolicyView'
+        '400':
+          description: Malformed request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not found or concealed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict / stale version
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Business validation failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limited
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Authority unavailable; fail closed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: sourceId
+        in: path
+        required: true
+        schema: *id001
+  /admin/knowledge-governance/ingest-jobs:
+    post:
+      operationId: kgCreateIngestJob
+      summary: kgCreateIngestJob
+      security:
+      - userBearer: []
+      x-required-permission: CONTENT_EDITOR
+      responses:
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Job'
+        '400':
+          description: Malformed request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not found or concealed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict / stale version
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Business validation failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limited
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Authority unavailable; fail closed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 16
+          maxLength: 128
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/IngestCreate'
+  /admin/knowledge-governance/ingest-jobs/{jobId}:
+    get:
+      operationId: kgGetIngestJob
+      summary: kgGetIngestJob
+      security:
+      - userBearer: []
+      x-required-permission: CONTENT_EDITOR
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Job'
+        '400':
+          description: Malformed request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not found or concealed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict / stale version
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Business validation failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limited
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Authority unavailable; fail closed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: jobId
+        in: path
+        required: true
+        schema: *id001
+  /admin/knowledge-governance/ingest-jobs/{jobId}/cancel:
+    post:
+      operationId: kgCancelIngestJob
+      summary: kgCancelIngestJob
+      security:
+      - userBearer: []
+      x-required-permission: CONTENT_EDITOR
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Job'
+        '400':
+          description: Malformed request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not found or concealed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict / stale version
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Business validation failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limited
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Authority unavailable; fail closed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: jobId
+        in: path
+        required: true
+        schema: *id001
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 16
+          maxLength: 128
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VersionCommand'
+  /admin/knowledge-governance/ingest-jobs/{jobId}/retry:
+    post:
+      operationId: kgRetryIngestJob
+      summary: kgRetryIngestJob
+      security:
+      - userBearer: []
+      x-required-permission: CONTENT_EDITOR
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Job'
+        '400':
+          description: Malformed request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not found or concealed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict / stale version
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Business validation failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limited
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Authority unavailable; fail closed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: jobId
+        in: path
+        required: true
+        schema: *id001
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 16
+          maxLength: 128
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VersionCommand'
+  /internal/knowledge-governance/ingest-jobs/claim:
+    post:
+      operationId: kgClaimIngestJob
+      summary: kgClaimIngestJob
+      security:
+      - workloadBearer: []
+      x-required-permission: FETCH_WORKER
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JobLease'
+        '400':
+          description: Malformed request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not found or concealed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict / stale version
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Business validation failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limited
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Authority unavailable; fail closed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ClaimJob'
+  /internal/knowledge-governance/ingest-jobs/{jobId}/commit:
+    post:
+      operationId: kgCommitSnapshot
+      summary: kgCommitSnapshot
+      security:
+      - workloadBearer: []
+      x-required-permission: FETCH_WORKER
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Snapshot'
+        '400':
+          description: Malformed request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not found or concealed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict / stale version
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Business validation failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limited
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Authority unavailable; fail closed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: jobId
+        in: path
+        required: true
+        schema: *id001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SnapshotCommit'
+  /admin/knowledge-governance/sources/{sourceId}/snapshots:
+    get:
+      operationId: kgListSnapshots
+      summary: kgListSnapshots
+      security:
+      - userBearer: []
+      x-required-permission: CONTENT_EDITOR
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Snapshots'
+        '400':
+          description: Malformed request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not found or concealed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict / stale version
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Business validation failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limited
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Authority unavailable; fail closed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: sourceId
+        in: path
+        required: true
+        schema: *id001
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+          maxLength: 512
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+  /internal/knowledge-governance/snapshots/{snapshotId}/scan:
+    post:
+      operationId: kgRecordScan
+      summary: kgRecordScan
+      security:
+      - workloadBearer: []
+      x-required-permission: SCAN_WORKER
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Snapshot'
+        '400':
+          description: Malformed request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not found or concealed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict / stale version
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Business validation failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limited
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Authority unavailable; fail closed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: snapshotId
+        in: path
+        required: true
+        schema: *id001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ScanReceipt'
+  /admin/knowledge-governance/snapshots/{snapshotId}/review:
+    post:
+      operationId: kgSubmitSnapshotReview
+      summary: kgSubmitSnapshotReview
+      security:
+      - userBearer: []
+      x-required-permission: RIGHTS_EDITOR
+      responses:
+        '202':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApprovalAccepted'
+        '400':
+          description: Malformed request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not found or concealed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict / stale version
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Business validation failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limited
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Authority unavailable; fail closed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: snapshotId
+        in: path
+        required: true
+        schema: *id001
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 16
+          maxLength: 128
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SnapshotReview'
+  /admin/knowledge-governance/manifests:
+    post:
+      operationId: kgRegisterManifest
+      summary: kgRegisterManifest
+      security:
+      - userBearer: []
+      x-required-permission: CONTENT_EDITOR
+      responses:
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Manifest'
+        '400':
+          description: Malformed request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not found or concealed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict / stale version
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Business validation failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limited
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Authority unavailable; fail closed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 16
+          maxLength: 128
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ManifestCreate'
+  /admin/knowledge-governance/manifests/{manifestId}:
+    get:
+      operationId: kgGetManifest
+      summary: kgGetManifest
+      security:
+      - userBearer: []
+      x-required-permission: CONTENT_EDITOR
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Manifest'
+        '400':
+          description: Malformed request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not found or concealed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict / stale version
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Business validation failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limited
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Authority unavailable; fail closed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: manifestId
+        in: path
+        required: true
+        schema: *id001
+  /admin/knowledge-governance/manifests/{manifestId}/check:
+    post:
+      operationId: kgCheckManifest
+      summary: kgCheckManifest
+      security:
+      - userBearer: []
+      x-required-permission: CONTENT_EDITOR
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GateResult'
+        '400':
+          description: Malformed request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not found or concealed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict / stale version
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Business validation failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limited
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Authority unavailable; fail closed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: manifestId
+        in: path
+        required: true
+        schema: *id001
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 16
+          maxLength: 128
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CheckManifest'
+  /internal/knowledge-governance/rights/check:
+    post:
+      operationId: kgCheckRightsBatch
+      summary: kgCheckRightsBatch
+      security:
+      - workloadBearer: []
+      x-required-permission: RIGHTS_GATE_CLIENT
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BatchRightsResult'
+        '400':
+          description: Malformed request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not found or concealed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict / stale version
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Business validation failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limited
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Authority unavailable; fail closed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BatchRights'
+  /admin/knowledge-governance/syllabus-releases:
+    post:
+      operationId: kgCreateSyllabusDraft
+      summary: kgCreateSyllabusDraft
+      security:
+      - userBearer: []
+      x-required-permission: CONTENT_EDITOR
+      responses:
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SyllabusView'
+        '400':
+          description: Malformed request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not found or concealed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict / stale version
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Business validation failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limited
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Authority unavailable; fail closed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 16
+          maxLength: 128
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SyllabusDraft'
+  /admin/knowledge-governance/syllabus-releases/diff:
+    post:
+      operationId: kgGetSyllabusDiff
+      summary: kgGetSyllabusDiff
+      security:
+      - userBearer: []
+      x-required-permission: CONTENT_EDITOR
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SyllabusDiff'
+        '400':
+          description: Malformed request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not found or concealed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict / stale version
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Business validation failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limited
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Authority unavailable; fail closed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 16
+          maxLength: 128
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SyllabusDiffRequest'
+  /admin/knowledge-governance/syllabus-releases/{releaseId}/publish:
+    post:
+      operationId: kgSubmitSyllabusPublish
+      summary: kgSubmitSyllabusPublish
+      security:
+      - userBearer: []
+      x-required-permission: SYLLABUS_EDITOR
+      responses:
+        '202':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApprovalAccepted'
+        '400':
+          description: Malformed request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not found or concealed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict / stale version
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Business validation failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limited
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Authority unavailable; fail closed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: releaseId
+        in: path
+        required: true
+        schema: *id001
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 16
+          maxLength: 128
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SyllabusPublish'
+  /admin/knowledge-governance/sources/{sourceId}/suspend:
+    post:
+      operationId: kgSuspendSource
+      summary: kgSuspendSource
+      security:
+      - userBearer: []
+      x-required-permission: RIGHTS_EMERGENCY
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Incident'
+        '400':
+          description: Malformed request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not found or concealed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict / stale version
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Business validation failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limited
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Authority unavailable; fail closed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: sourceId
+        in: path
+        required: true
+        schema: *id001
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 16
+          maxLength: 128
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Suspend'
+  /admin/knowledge-governance/incidents/{incidentId}:
+    get:
+      operationId: kgGetRightsIncident
+      summary: kgGetRightsIncident
+      security:
+      - userBearer: []
+      x-required-permission: RIGHTS_REVIEWER
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Incident'
+        '400':
+          description: Malformed request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not found or concealed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict / stale version
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Business validation failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limited
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Authority unavailable; fail closed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: incidentId
+        in: path
+        required: true
+        schema: *id001
+  /admin/knowledge-governance/incidents/{incidentId}/impacts:
+    get:
+      operationId: kgListImpacts
+      summary: kgListImpacts
+      security:
+      - userBearer: []
+      x-required-permission: RIGHTS_REVIEWER
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Impacts'
+        '400':
+          description: Malformed request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not found or concealed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict / stale version
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Business validation failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limited
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Authority unavailable; fail closed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: incidentId
+        in: path
+        required: true
+        schema: *id001
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+          maxLength: 512
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+  /internal/knowledge-governance/cleanup/{taskId}/ack:
+    post:
+      operationId: kgAckCleanup
+      summary: kgAckCleanup
+      security:
+      - workloadBearer: []
+      x-required-permission: RIGHTS_CLEANUP_WORKER
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Impact'
+        '400':
+          description: Malformed request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not found or concealed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict / stale version
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Business validation failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limited
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Authority unavailable; fail closed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: taskId
+        in: path
+        required: true
+        schema: *id001
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CleanupAck'
+  /admin/knowledge-governance/topic-candidates:
+    post:
+      operationId: kgCreateTopicCandidate
+      summary: kgCreateTopicCandidate
+      security:
+      - userBearer: []
+      x-required-permission: CONTENT_EDITOR
+      responses:
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TopicCandidate'
+        '400':
+          description: Malformed request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not found or concealed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict / stale version
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Business validation failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limited
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Authority unavailable; fail closed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 16
+          maxLength: 128
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TopicCandidateCreate'
+    get:
+      operationId: kgListTopicCandidates
+      summary: kgListTopicCandidates
+      security:
+      - userBearer: []
+      x-required-permission: CONTENT_EDITOR
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TopicCandidates'
+        '400':
+          description: Malformed request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not found or concealed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict / stale version
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Business validation failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limited
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Authority unavailable; fail closed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+          maxLength: 512
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+      - name: scope_hash
+        in: query
+        required: true
+        schema: &id008
+          type: string
+          pattern: ^[0-9a-f]{64}$
+  /admin/knowledge-governance/topic-candidates/{candidateId}/references:
+    post:
+      operationId: kgAddTopicReference
+      summary: kgAddTopicReference
+      security:
+      - userBearer: []
+      x-required-permission: CONTENT_EDITOR
+      responses:
+        '201':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TopicReference'
+        '400':
+          description: Malformed request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not found or concealed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict / stale version
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Business validation failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limited
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Authority unavailable; fail closed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: candidateId
+        in: path
+        required: true
+        schema: *id001
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 16
+          maxLength: 128
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TopicReferenceCreate'
+  /admin/knowledge-governance/topic-candidates/{candidateId}/match:
+    post:
+      operationId: kgMatchTopicCandidate
+      summary: kgMatchTopicCandidate
+      security:
+      - userBearer: []
+      x-required-permission: SUBJECT_REVIEWER
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TopicCandidate'
+        '400':
+          description: Malformed request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not found or concealed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict / stale version
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Business validation failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limited
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Authority unavailable; fail closed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: candidateId
+        in: path
+        required: true
+        schema: *id001
+      - name: Idempotency-Key
+        in: header
+        required: true
+        schema:
+          type: string
+          minLength: 16
+          maxLength: 128
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TopicMatch'
+  /admin/knowledge-governance/syllabus-releases/{releaseId}:
+    get:
+      operationId: kgGetSyllabusRelease
+      summary: kgGetSyllabusRelease
+      security:
+      - userBearer: []
+      x-required-permission: CONTENT_EDITOR
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SyllabusDetail'
+        '400':
+          description: Malformed request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Unauthenticated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Not found or concealed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Conflict / stale version
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Business validation failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Rate limited
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Authority unavailable; fail closed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: releaseId
+        in: path
+        required: true
+        schema: *id001
+      - name: cursor
+        in: query
+        required: false
+        schema:
+          type: string
+          maxLength: 512
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 100
+components:
+  securitySchemes:
+    userBearer:
+      type: http
+      scheme: bearer
+    workloadBearer:
+      type: http
+      scheme: bearer
+      description: mTLS-bound workload token; ingress rejects public access
+  schemas:
+    SourceCreate:
+      type: object
+      properties:
+        kind: *id002
+        title: &id003
+          type: string
+          minLength: 1
+          maxLength: 255
+        locator: &id004
+          type: string
+          minLength: 1
+          maxLength: 2048
+        repo_commit: &id005
+          type: string
+          pattern: ^([a-f0-9]{40}|[a-f0-9]{64})$
+        repo_path: &id006
+          type: string
+          minLength: 1
+          maxLength: 1024
+        creator_label: &id007
+          type: string
+          maxLength: 255
+      required:
+      - kind
+      - title
+      - locator
+      additionalProperties: false
+      allOf:
+      - if:
+          properties:
+            kind:
+              const: GIT_FILE
+          required:
+          - kind
+        then:
+          required:
+          - repo_commit
+          - repo_path
+    SourceView:
+      type: object
+      properties:
+        kind: *id002
+        title: *id003
+        locator: *id004
+        repo_commit: *id005
+        repo_path: *id006
+        creator_label: *id007
+        id: *id001
+        identity_hash: *id008
+        epoch: &id009
+          type: integer
+          minimum: 1
+          maximum: 9007199254740991
+        control_version: *id009
+        state: *id010
+        fetch_paused: &id011
+          type: boolean
+        version: *id009
+      required:
+      - kind
+      - title
+      - locator
+      - id
+      - identity_hash
+      - epoch
+      - control_version
+      - state
+      - fetch_paused
+      - version
+      additionalProperties: false
+    SourceList:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/SourceView'
+          minItems: 0
+          maxItems: 100
+        next_cursor:
+          type:
+          - string
+          - 'null'
+          maxLength: 512
+      required:
+      - items
+      - next_cursor
+      additionalProperties: false
+    Permission:
+      type: object
+      properties:
+        purpose: &id015
+          type: string
+          enum:
+          - FETCH
+          - STORE
+          - PARSE
+          - INDEX
+          - DISPLAY
+          - QUOTE
+          - DERIVE
+          - EXTERNAL_AI
+          - TRAIN
+          - EXPORT
+          - OFFLINE
+          - PUBLISH
+        decision:
+          type: string
+          enum:
+          - ALLOW
+          - DENY
+          - UNKNOWN
+        territories:
+          type: array
+          items:
+            type: string
+            minLength: 1
+            maxLength: 32
+          minItems: 0
+          maxItems: 100
+        recipient_classes:
+          type: array
+          items:
+            type: string
+            minLength: 1
+            maxLength: 64
+          minItems: 0
+          maxItems: 100
+        obligation_verified: *id011
+        rationale: &id012
+          type: string
+          minLength: 1
+          maxLength: 1000
+      required:
+      - purpose
+      - decision
+      - territories
+      - recipient_classes
+      - obligation_verified
+      - rationale
+      additionalProperties: false
+    RightsDraft:
+      type: object
+      properties:
+        expected_epoch: *id009
+        expected_control_version: *id009
+        license_code:
+          type: string
+          minLength: 1
+          maxLength: 80
+        scope_locator: *id004
+        evidence_ref:
+          type: string
+          minLength: 1
+          maxLength: 512
+        evidence_hash: *id008
+        attribution:
+          type: string
+          maxLength: 4000
+        obligation_notes:
+          type: string
+          maxLength: 4000
+        valid_from: &id013
+          type: string
+          format: date-time
+        valid_until:
+          type:
+          - string
+          - 'null'
+          format: date-time
+        permissions:
+          type: array
+          items:
+            $ref: '#/components/schemas/Permission'
+          minItems: 1
+          maxItems: 12
+        reason: *id012
+      required:
+      - expected_epoch
+      - expected_control_version
+      - license_code
+      - scope_locator
+      - evidence_ref
+      - evidence_hash
+      - attribution
+      - obligation_notes
+      - valid_from
+      - valid_until
+      - permissions
+      - reason
+      additionalProperties: false
+    ApprovalAccepted:
+      type: object
+      properties:
+        change_id: *id001
+        approval_state:
+          type: string
+          enum:
+          - PENDING
+          - APPROVED
+          - REJECTED
+          - EXPIRED
+          - CANCELLED
+        execution_state:
+          type: string
+          enum:
+          - NOT_STARTED
+          - READY
+          - RUNNING
+          - SUCCEEDED
+          - FAILED
+          - UNKNOWN
+        payload_hash: *id008
+      required:
+      - change_id
+      - approval_state
+      - execution_state
+      - payload_hash
+      additionalProperties: false
+    RightsRevision:
+      type: object
+      properties:
+        id: *id001
+        revision: *id009
+        license_code:
+          type: string
+          maxLength: 80
+        evidence_hash: *id008
+        valid_from: *id013
+        valid_until:
+          type:
+          - string
+          - 'null'
+          format: date-time
+        permissions:
+          type: array
+          items:
+            $ref: '#/components/schemas/Permission'
+          minItems: 1
+          maxItems: 12
+        change_id: *id001
+        attribution:
+          type: string
+          maxLength: 4000
+        obligation_notes:
+          type: string
+          maxLength: 4000
+      required:
+      - id
+      - revision
+      - license_code
+      - evidence_hash
+      - valid_from
+      - valid_until
+      - permissions
+      - change_id
+      - attribution
+      - obligation_notes
+      additionalProperties: false
+    RightsHistory:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/RightsRevision'
+          minItems: 0
+          maxItems: 100
+        next_cursor:
+          type:
+          - string
+          - 'null'
+      required:
+      - items
+      - next_cursor
+      additionalProperties: false
+    EffectiveRights:
+      type: object
+      properties:
+        source_id: *id001
+        epoch: *id009
+        control_version: *id009
+        state: *id010
+        revision_id:
+          type:
+          - string
+          - 'null'
+        fetch_paused: *id011
+        evaluated_at: *id013
+        permissions:
+          type: array
+          items:
+            $ref: '#/components/schemas/Permission'
+          minItems: 0
+          maxItems: 12
+      required:
+      - source_id
+      - epoch
+      - control_version
+      - state
+      - revision_id
+      - fetch_paused
+      - evaluated_at
+      - permissions
+      additionalProperties: false
+    FetchPolicyDraft:
+      type: object
+      properties:
+        expected_epoch: *id009
+        expected_control_version: *id009
+        method:
+          type: string
+          enum:
+          - HTTPS
+          - GIT_FILE
+          - MANUAL_UPLOAD
+          - ORIGINAL
+        approved_host:
+          type:
+          - string
+          - 'null'
+          maxLength: 253
+        approved_path:
+          type:
+          - string
+          - 'null'
+          maxLength: 2048
+        robots_evidence_ref:
+          type:
+          - string
+          - 'null'
+          maxLength: 512
+        access_terms_ref:
+          type: string
+          minLength: 1
+          maxLength: 512
+        max_bytes:
+          type: integer
+          minimum: 1
+          maximum: 52428800
+        min_interval_seconds:
+          type: integer
+          minimum: 1
+          maximum: 86400
+        max_concurrency:
+          type: integer
+          minimum: 1
+          maximum: 2
+        timeout_seconds:
+          type: integer
+          minimum: 1
+          maximum: 300
+        media_types:
+          type: array
+          items:
+            type: string
+            minLength: 1
+            maxLength: 120
+          minItems: 1
+          maxItems: 20
+        reason: *id012
+      required:
+      - expected_epoch
+      - expected_control_version
+      - method
+      - approved_host
+      - approved_path
+      - robots_evidence_ref
+      - access_terms_ref
+      - max_bytes
+      - min_interval_seconds
+      - max_concurrency
+      - timeout_seconds
+      - media_types
+      - reason
+      additionalProperties: false
+    FetchPolicyView:
+      type: object
+      properties:
+        id: *id001
+        source_id: *id001
+        rights_epoch: *id009
+        revision: *id009
+        policy:
+          $ref: '#/components/schemas/FetchPolicyDraft'
+        active: *id011
+      required:
+      - id
+      - source_id
+      - rights_epoch
+      - revision
+      - policy
+      - active
+      additionalProperties: false
+    IngestCreate:
+      type: object
+      properties:
+        source_id: *id001
+        policy_id: *id001
+        expected_epoch: *id009
+        reason: *id012
+      required:
+      - source_id
+      - policy_id
+      - expected_epoch
+      - reason
+      additionalProperties: false
+    VersionCommand:
+      type: object
+      properties:
+        expected_version: *id009
+        reason: *id012
+      required:
+      - expected_version
+      - reason
+      additionalProperties: false
+    Job:
+      type: object
+      properties:
+        id: *id001
+        source_id: *id001
+        policy_id: *id001
+        rights_epoch: *id009
+        state:
+          type: string
+          enum:
+          - QUEUED
+          - LEASED
+          - COMMITTED
+          - FAILED
+          - CANCELLED
+        version: *id009
+        attempt: &id014
+          type: integer
+          minimum: 0
+          maximum: 9007199254740991
+        fence: *id014
+        snapshot_id:
+          type:
+          - string
+          - 'null'
+        error_code:
+          type:
+          - string
+          - 'null'
+        lease_until:
+          type:
+          - string
+          - 'null'
+          format: date-time
+      required:
+      - id
+      - source_id
+      - policy_id
+      - rights_epoch
+      - state
+      - version
+      - attempt
+      - fence
+      - snapshot_id
+      - error_code
+      - lease_until
+      additionalProperties: false
+    ClaimJob:
+      type: object
+      properties:
+        job_id: *id001
+        expected_version: *id009
+      required:
+      - job_id
+      - expected_version
+      additionalProperties: false
+    JobLease:
+      type: object
+      properties:
+        job:
+          $ref: '#/components/schemas/Job'
+        locator: *id004
+        method:
+          type: string
+          enum:
+          - HTTPS
+          - GIT_FILE
+          - MANUAL_UPLOAD
+          - ORIGINAL
+        max_bytes: *id009
+        temp_object_key:
+          type: string
+          maxLength: 512
+        expires_at: *id013
+        upload_capability_ref:
+          type: string
+          maxLength: 512
+      required:
+      - job
+      - locator
+      - method
+      - max_bytes
+      - temp_object_key
+      - expires_at
+      - upload_capability_ref
+      additionalProperties: false
+    SnapshotCommit:
+      type: object
+      properties:
+        fence: *id009
+        object_receipt_ref:
+          type: string
+          maxLength: 512
+        sha256: *id008
+        byte_size: *id009
+        media_type:
+          type: string
+          maxLength: 120
+        remote_revision:
+          type:
+          - string
+          - 'null'
+          maxLength: 255
+      required:
+      - fence
+      - object_receipt_ref
+      - sha256
+      - byte_size
+      - media_type
+      - remote_revision
+      additionalProperties: false
+    Snapshot:
+      type: object
+      properties:
+        id: *id001
+        source_item_id: *id001
+        source_registry_id: *id001
+        capture_epoch: *id009
+        sha256: *id008
+        byte_size: *id009
+        media_type:
+          type: string
+          maxLength: 120
+        state:
+          type: string
+          enum:
+          - QUARANTINED
+          - READY
+          - BLOCKED
+        scan_status:
+          type: string
+          enum:
+          - PENDING
+          - PASS
+          - FAIL
+          - UNKNOWN
+        reviewed_epoch:
+          type:
+          - integer
+          - 'null'
+          minimum: 1
+        version: *id009
+        created_at: *id013
+      required:
+      - id
+      - source_item_id
+      - source_registry_id
+      - capture_epoch
+      - sha256
+      - byte_size
+      - media_type
+      - state
+      - scan_status
+      - reviewed_epoch
+      - version
+      - created_at
+      additionalProperties: false
+    Snapshots:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Snapshot'
+          minItems: 0
+          maxItems: 100
+        next_cursor:
+          type:
+          - string
+          - 'null'
+      required:
+      - items
+      - next_cursor
+      additionalProperties: false
+    ScanReceipt:
+      type: object
+      properties:
+        expected_version: *id009
+        sha256: *id008
+        scan_engine_version:
+          type: string
+          maxLength: 100
+        evidence_hash: *id008
+        verdict:
+          type: string
+          enum:
+          - PASS
+          - FAIL
+          - UNKNOWN
+      required:
+      - expected_version
+      - sha256
+      - scan_engine_version
+      - evidence_hash
+      - verdict
+      additionalProperties: false
+    SnapshotReview:
+      type: object
+      properties:
+        expected_version: *id009
+        expected_epoch: *id009
+        sha256: *id008
+        scan_evidence_hash: *id008
+        scope_evidence_ref:
+          type: string
+          maxLength: 512
+        reason: *id012
+      required:
+      - expected_version
+      - expected_epoch
+      - sha256
+      - scan_evidence_hash
+      - scope_evidence_ref
+      - reason
+      additionalProperties: false
+    Dependency:
+      type: object
+      properties:
+        snapshot_id: *id001
+        reviewed_epoch: *id009
+        claim_key:
+          type: string
+          minLength: 1
+          maxLength: 100
+        locator:
+          type: string
+          minLength: 1
+          maxLength: 255
+        required_purpose: *id015
+        obligation_note:
+          type: string
+          maxLength: 1000
+      required:
+      - snapshot_id
+      - reviewed_epoch
+      - claim_key
+      - locator
+      - required_purpose
+      - obligation_note
+      additionalProperties: false
+    ManifestCreate:
+      type: object
+      properties:
+        artifact_type:
+          type: string
+          enum:
+          - KNOWLEDGE_VERSION
+          - QUESTION_VERSION
+          - SCENE_VERSION
+          - VISUAL_ASSET
+          - SYLLABUS_RELEASE
+          - GRAPH_EDGE
+          - EVAL_DATASET
+          - RAG_CHUNK
+          - CACHE_ENTRY
+          - EXPORT_PACKAGE
+          - AI_DRAFT
+        artifact_ref:
+          type: string
+          minLength: 1
+          maxLength: 160
+        artifact_hash: *id008
+        dependencies:
+          type: array
+          items:
+            $ref: '#/components/schemas/Dependency'
+          minItems: 1
+          maxItems: 500
+        completeness_evidence_ref:
+          type: string
+          minLength: 1
+          maxLength: 512
+      required:
+      - artifact_type
+      - artifact_ref
+      - artifact_hash
+      - dependencies
+      - completeness_evidence_ref
+      additionalProperties: false
+    Manifest:
+      type: object
+      properties:
+        id: *id001
+        spec:
+          $ref: '#/components/schemas/ManifestCreate'
+        manifest_hash: *id008
+        coverage_state:
+          type: string
+          enum:
+          - DRAFT
+          - REVIEWED
+          - BLOCKED
+        review_id:
+          type:
+          - string
+          - 'null'
+        version: *id009
+      required:
+      - id
+      - spec
+      - manifest_hash
+      - coverage_state
+      - review_id
+      - version
+      additionalProperties: false
+    CheckManifest:
+      type: object
+      properties:
+        purpose: *id015
+        territory:
+          type: string
+          minLength: 1
+          maxLength: 32
+        recipient_class:
+          type: string
+          minLength: 1
+          maxLength: 64
+      required:
+      - purpose
+      - territory
+      - recipient_class
+      additionalProperties: false
+    GateResult:
+      type: object
+      properties:
+        allowed: *id011
+        reason_codes:
+          type: array
+          items:
+            type: string
+            maxLength: 80
+          minItems: 0
+          maxItems: 100
+        evaluated_at: *id013
+        epoch:
+          type:
+          - integer
+          - 'null'
+          minimum: 1
+      required:
+      - allowed
+      - reason_codes
+      - evaluated_at
+      - epoch
+      additionalProperties: false
+    BatchRightsItem:
+      type: object
+      properties:
+        snapshot_id: *id001
+        expected_epoch: *id009
+        purpose: *id015
+        territory:
+          type: string
+          maxLength: 32
+        recipient_class:
+          type: string
+          maxLength: 64
+      required:
+      - snapshot_id
+      - expected_epoch
+      - purpose
+      - territory
+      - recipient_class
+      additionalProperties: false
+    BatchRights:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/BatchRightsItem'
+          minItems: 1
+          maxItems: 100
+      required:
+      - items
+      additionalProperties: false
+    BatchRightsResultItem:
+      type: object
+      properties:
+        snapshot_id: *id001
+        purpose: *id015
+        result:
+          $ref: '#/components/schemas/GateResult'
+      required:
+      - snapshot_id
+      - purpose
+      - result
+      additionalProperties: false
+    BatchRightsResult:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/BatchRightsResultItem'
+          minItems: 1
+          maxItems: 100
+      required:
+      - items
+      additionalProperties: false
+    ScopeKey:
+      type: object
+      properties:
+        subject_id: *id001
+        exam_year:
+          type: integer
+          minimum: 2000
+          maximum: 2100
+        institution_code:
+          type: string
+          minLength: 1
+          maxLength: 64
+        exam_code:
+          type: string
+          minLength: 1
+          maxLength: 32
+        program_scope:
+          type: string
+          minLength: 1
+          maxLength: 128
+      required:
+      - subject_id
+      - exam_year
+      - institution_code
+      - exam_code
+      - program_scope
+      additionalProperties: false
+    SyllabusItem:
+      type: object
+      properties:
+        knowledge_id: *id001
+        scope_status:
+          type: string
+          enum:
+          - INCLUDED
+          - EXCLUDED
+          - UNCERTAIN
+        locator:
+          type: string
+          minLength: 1
+          maxLength: 255
+        scope_note:
+          type: string
+          maxLength: 1000
+      required:
+      - knowledge_id
+      - scope_status
+      - locator
+      - scope_note
+      additionalProperties: false
+    SyllabusDraft:
+      type: object
+      properties:
+        scope:
+          $ref: '#/components/schemas/ScopeKey'
+        source_snapshot_id: *id001
+        official_published_at:
+          type:
+          - string
+          - 'null'
+          format: date-time
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/SyllabusItem'
+          minItems: 1
+          maxItems: 10000
+      required:
+      - scope
+      - source_snapshot_id
+      - official_published_at
+      - items
+      additionalProperties: false
+    SyllabusView:
+      type: object
+      properties:
+        id: *id001
+        scope:
+          $ref: '#/components/schemas/ScopeKey'
+        revision: *id009
+        content_hash: *id008
+        state:
+          type: string
+          enum:
+          - DRAFT
+          - PUBLISHED
+          - SUPERSEDED
+          - BLOCKED
+      required:
+      - id
+      - scope
+      - revision
+      - content_hash
+      - state
+      additionalProperties: false
+    SyllabusDiffRequest:
+      type: object
+      properties:
+        base_release_id: *id001
+        target_release_id: *id001
+      required:
+      - base_release_id
+      - target_release_id
+      additionalProperties: false
+    SyllabusDiffItem:
+      type: object
+      properties:
+        knowledge_id: *id001
+        before:
+          type: string
+          enum:
+          - INCLUDED
+          - EXCLUDED
+          - UNCERTAIN
+        after:
+          type: string
+          enum:
+          - INCLUDED
+          - EXCLUDED
+          - UNCERTAIN
+        change_type:
+          type: string
+          enum:
+          - ADDED
+          - REMOVED
+          - STATUS_CHANGED
+          - NOTE_CHANGED
+      required:
+      - knowledge_id
+      - before
+      - after
+      - change_type
+      additionalProperties: false
+    SyllabusDiff:
+      type: object
+      properties:
+        base_release_id: *id001
+        target_release_id: *id001
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/SyllabusDiffItem'
+          minItems: 0
+          maxItems: 20000
+      required:
+      - base_release_id
+      - target_release_id
+      - items
+      additionalProperties: false
+    SyllabusPublish:
+      type: object
+      properties:
+        expected_head_version: *id009
+        content_hash: *id008
+        manifest_id: *id001
+        reason: *id012
+      required:
+      - expected_head_version
+      - content_hash
+      - manifest_id
+      - reason
+      additionalProperties: false
+    Suspend:
+      type: object
+      properties:
+        expected_control_version: *id009
+        scope:
+          type: string
+          enum:
+          - FETCH_ONLY
+          - ALL
+        reason_code:
+          type: string
+          maxLength: 80
+        reason: *id012
+        evidence_ref:
+          type:
+          - string
+          - 'null'
+          maxLength: 512
+      required:
+      - expected_control_version
+      - scope
+      - reason_code
+      - reason
+      - evidence_ref
+      additionalProperties: false
+    Incident:
+      type: object
+      properties:
+        id: *id001
+        source_id: *id001
+        scope:
+          type: string
+          enum:
+          - FETCH_ONLY
+          - ALL
+        old_epoch: *id009
+        new_epoch: *id009
+        new_control_version: *id009
+        state:
+          type: string
+          enum:
+          - OPEN
+          - INVESTIGATING
+          - CLEANUP_PENDING
+          - CLOSED
+        reason_code:
+          type: string
+          maxLength: 80
+      required:
+      - id
+      - source_id
+      - scope
+      - old_epoch
+      - new_epoch
+      - new_control_version
+      - state
+      - reason_code
+      additionalProperties: false
+    Impact:
+      type: object
+      properties:
+        task_id: *id001
+        consumer:
+          type: string
+          maxLength: 64
+        artifact_ref:
+          type: string
+          maxLength: 160
+        target_epoch: *id009
+        state:
+          type: string
+          enum:
+          - PENDING
+          - ACKED
+          - FAILED
+          - NOT_APPLICABLE
+        last_error:
+          type:
+          - string
+          - 'null'
+      required:
+      - task_id
+      - consumer
+      - artifact_ref
+      - target_epoch
+      - state
+      - last_error
+      additionalProperties: false
+    Impacts:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Impact'
+          minItems: 0
+          maxItems: 100
+        next_cursor:
+          type:
+          - string
+          - 'null'
+        discovery_complete: *id011
+      required:
+      - items
+      - next_cursor
+      - discovery_complete
+      additionalProperties: false
+    CleanupAck:
+      type: object
+      properties:
+        target_epoch: *id009
+        state:
+          type: string
+          enum:
+          - ACKED
+          - FAILED
+          - NOT_APPLICABLE
+        receipt_hash: *id008
+        reason_code:
+          type: string
+          maxLength: 80
+      required:
+      - target_epoch
+      - state
+      - receipt_hash
+      - reason_code
+      additionalProperties: false
+    Error:
+      type: object
+      properties:
+        code:
+          type: string
+          maxLength: 80
+        message:
+          type: string
+          maxLength: 1000
+        trace_id:
+          type: string
+          maxLength: 128
+        retryable: *id011
+      required:
+      - code
+      - message
+      - trace_id
+      - retryable
+      additionalProperties: false
+    TopicCandidateCreate:
+      type: object
+      properties:
+        scope:
+          $ref: '#/components/schemas/ScopeKey'
+        candidate_key:
+          type: string
+          minLength: 1
+          maxLength: 120
+        concept_label:
+          type: string
+          minLength: 1
+          maxLength: 255
+        independent_note:
+          type: string
+          maxLength: 1000
+      required:
+      - scope
+      - candidate_key
+      - concept_label
+      - independent_note
+      additionalProperties: false
+    TopicCandidate:
+      type: object
+      properties:
+        id: *id001
+        scope:
+          $ref: '#/components/schemas/ScopeKey'
+        candidate_key:
+          type: string
+          maxLength: 120
+        concept_label:
+          type: string
+          maxLength: 255
+        independent_note:
+          type: string
+          maxLength: 1000
+        state:
+          type: string
+          enum:
+          - DISCOVERED
+          - REVIEWED
+          - MATCHED
+          - REJECTED
+        canonical_knowledge_id:
+          type:
+          - string
+          - 'null'
+        version: *id009
+      required:
+      - id
+      - scope
+      - candidate_key
+      - concept_label
+      - independent_note
+      - state
+      - canonical_knowledge_id
+      - version
+      additionalProperties: false
+    TopicCandidates:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/TopicCandidate'
+          minItems: 0
+          maxItems: 100
+        next_cursor:
+          type:
+          - string
+          - 'null'
+        coverage_status:
+          type: string
+          enum:
+          - UNKNOWN
+          - REVIEWED_SCOPE
+        coverage_numerator:
+          type:
+          - integer
+          - 'null'
+          minimum: 0
+        coverage_denominator:
+          type:
+          - integer
+          - 'null'
+          minimum: 0
+      required:
+      - items
+      - next_cursor
+      - coverage_status
+      - coverage_numerator
+      - coverage_denominator
+      additionalProperties: false
+    TopicReferenceCreate:
+      type: object
+      properties:
+        source_item_id: *id001
+        locator:
+          type: string
+          minLength: 1
+          maxLength: 255
+        evidence_note:
+          type: string
+          maxLength: 1000
+      required:
+      - source_item_id
+      - locator
+      - evidence_note
+      additionalProperties: false
+    TopicReference:
+      type: object
+      properties:
+        id: *id001
+        candidate_id: *id001
+        source_item_id: *id001
+        locator:
+          type: string
+          maxLength: 255
+        evidence_note:
+          type: string
+          maxLength: 1000
+        status:
+          type: string
+          enum:
+          - UNVERIFIED
+          - VERIFIED
+          - STALE
+      required:
+      - id
+      - candidate_id
+      - source_item_id
+      - locator
+      - evidence_note
+      - status
+      additionalProperties: false
+    TopicMatch:
+      type: object
+      properties:
+        expected_version: *id009
+        canonical_knowledge_id: *id001
+        review_evidence_ref:
+          type: string
+          minLength: 1
+          maxLength: 512
+        reason: *id012
+      required:
+      - expected_version
+      - canonical_knowledge_id
+      - review_evidence_ref
+      - reason
+      additionalProperties: false
+    SyllabusDetail:
+      type: object
+      properties:
+        release:
+          $ref: '#/components/schemas/SyllabusView'
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/SyllabusItem'
+          minItems: 0
+          maxItems: 100
+        next_cursor:
+          type:
+          - string
+          - 'null'
+        rights_currently_valid: *id011
+      required:
+      - release
+      - items
+      - next_cursor
+      - rights_currently_valid
+      additionalProperties: false

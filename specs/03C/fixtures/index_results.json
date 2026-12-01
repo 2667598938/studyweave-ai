@@ -1,0 +1,789 @@
+{
+  "method": "lexical hash exact cosine, no neural model",
+  "encoder": {
+    "dim": 256,
+    "revision": "lexhash-v1",
+    "metric": "cosine",
+    "normalize": true
+  },
+  "manifests": [
+    {
+      "scope": "lesson.docx",
+      "input_blocks": 5,
+      "indexable_chunks": 4,
+      "issues": [],
+      "formal_publication": "BLOCKED",
+      "sandbox_only": true
+    },
+    {
+      "scope": "lesson.html",
+      "input_blocks": 5,
+      "indexable_chunks": 3,
+      "issues": [
+        {
+          "ordinal": 4,
+          "reason": "BLOCK_NOT_ACCEPTED"
+        }
+      ],
+      "formal_publication": "BLOCKED",
+      "sandbox_only": true
+    },
+    {
+      "scope": "lesson.md",
+      "input_blocks": 3,
+      "indexable_chunks": 2,
+      "issues": [],
+      "formal_publication": "BLOCKED",
+      "sandbox_only": true
+    },
+    {
+      "scope": "native.pdf",
+      "input_blocks": 2,
+      "indexable_chunks": 2,
+      "issues": [],
+      "formal_publication": "BLOCKED",
+      "sandbox_only": true
+    },
+    {
+      "scope": "scan.png",
+      "input_blocks": 1,
+      "indexable_chunks": 0,
+      "issues": [
+        {
+          "ordinal": 0,
+          "reason": "BLOCK_NOT_ACCEPTED"
+        }
+      ],
+      "formal_publication": "BLOCKED",
+      "sandbox_only": true
+    },
+    {
+      "scope": "scanned.pdf",
+      "input_blocks": 1,
+      "indexable_chunks": 0,
+      "issues": [
+        {
+          "ordinal": 0,
+          "reason": "BLOCK_NOT_ACCEPTED"
+        }
+      ],
+      "formal_publication": "BLOCKED",
+      "sandbox_only": true
+    },
+    {
+      "scope": "math",
+      "input_blocks": 4,
+      "indexable_chunks": 1,
+      "issues": [],
+      "formal_publication": "BLOCKED",
+      "sandbox_only": true
+    },
+    {
+      "scope": "control",
+      "input_blocks": 4,
+      "indexable_chunks": 1,
+      "issues": [],
+      "formal_publication": "BLOCKED",
+      "sandbox_only": true
+    },
+    {
+      "scope": "english",
+      "input_blocks": 2,
+      "indexable_chunks": 1,
+      "issues": [],
+      "formal_publication": "BLOCKED",
+      "sandbox_only": true
+    },
+    {
+      "scope": "politics",
+      "input_blocks": 2,
+      "indexable_chunks": 1,
+      "issues": [],
+      "formal_publication": "BLOCKED",
+      "sandbox_only": true
+    }
+  ],
+  "chunks": [
+    {
+      "id": "3f1ffd8b4df18287e4339a9008cd7488a4c602f848848b058acee8cea90bff97",
+      "scope": "lesson.docx",
+      "owner": null,
+      "revision": "fixture-v1",
+      "epoch": 1,
+      "kind": "text",
+      "text": "二叉树遍历",
+      "context": "",
+      "spans": [
+        {
+          "ordinal": 0,
+          "block_hash": "0ff6293ba618d4bdc604527e35e3e19b5c88e7b3de02c5c7d4812b604ccfaa04",
+          "begin_cp": 0,
+          "end_cp": 5,
+          "block_cp_length": 5,
+          "locator": {
+            "type": "docx",
+            "part": "word/document.xml",
+            "body_index": 0
+          }
+        }
+      ],
+      "sandbox": true,
+      "profile": "cp-v1"
+    },
+    {
+      "id": "24dc3bd5a0ca5add977315abce4a5afd0f63b9275f360b46de7f0621e2014155",
+      "scope": "lesson.docx",
+      "owner": null,
+      "revision": "fixture-v1",
+      "epoch": 1,
+      "kind": "text",
+      "text": "左子树、根、右子树。",
+      "context": "中序遍历",
+      "spans": [
+        {
+          "ordinal": 1,
+          "block_hash": "9d4afdaa8e2d5693b3395bb008153ec0b95eb76d0eedfea36ba4016741031123",
+          "begin_cp": 0,
+          "end_cp": 4,
+          "block_cp_length": 4,
+          "locator": {
+            "type": "docx",
+            "part": "word/document.xml",
+            "body_index": 1
+          }
+        },
+        {
+          "ordinal": 2,
+          "block_hash": "a46394edbab0dbd25217ad3068fa3764de7d47054dd77f9bb63fb28f01a837ae",
+          "begin_cp": 0,
+          "end_cp": 10,
+          "block_cp_length": 10,
+          "locator": {
+            "type": "docx",
+            "part": "word/document.xml",
+            "body_index": 2
+          }
+        }
+      ],
+      "sandbox": true,
+      "profile": "cp-v1"
+    },
+    {
+      "id": "f7eeafd087eae88982e9ad826817ff7ac2ca60bca14e5a695bb74ad48dda04c7",
+      "scope": "lesson.docx",
+      "owner": null,
+      "revision": "fixture-v1",
+      "epoch": 1,
+      "kind": "table",
+      "text": "GRID 2x2\n[0,0,1,1,\"类型\"]\n[0,1,1,1,\"顺序\"]\n[1,0,1,1,\"中序\"]\n[1,1,1,1,\"LNR\"]",
+      "context": "中序遍历",
+      "spans": [
+        {
+          "ordinal": 1,
+          "block_hash": "9d4afdaa8e2d5693b3395bb008153ec0b95eb76d0eedfea36ba4016741031123",
+          "begin_cp": 0,
+          "end_cp": 4,
+          "block_cp_length": 4,
+          "locator": {
+            "type": "docx",
+            "part": "word/document.xml",
+            "body_index": 1
+          }
+        },
+        {
+          "ordinal": 3,
+          "block_hash": "e5085dfe2c7cf90cc2a1d74e6046889fe59251c81bdbef645b426657797aba02",
+          "begin_cp": null,
+          "end_cp": null,
+          "block_cp_length": null,
+          "locator": {
+            "type": "docx",
+            "part": "word/document.xml",
+            "body_index": 3
+          }
+        }
+      ],
+      "sandbox": true,
+      "profile": "cp-v1"
+    },
+    {
+      "id": "4cdb75ec66524ef76bb65dc8e85fa66946ff964d2ec933db767329c506d108d5",
+      "scope": "lesson.docx",
+      "owner": null,
+      "revision": "fixture-v1",
+      "epoch": 1,
+      "kind": "text",
+      "text": "遍历完成。",
+      "context": "中序遍历",
+      "spans": [
+        {
+          "ordinal": 1,
+          "block_hash": "9d4afdaa8e2d5693b3395bb008153ec0b95eb76d0eedfea36ba4016741031123",
+          "begin_cp": 0,
+          "end_cp": 4,
+          "block_cp_length": 4,
+          "locator": {
+            "type": "docx",
+            "part": "word/document.xml",
+            "body_index": 1
+          }
+        },
+        {
+          "ordinal": 4,
+          "block_hash": "a8e2c23a8094786b1bae1e052b0dcde16cb9a3ce9b5342872087b3a3f3c2dec2",
+          "begin_cp": 0,
+          "end_cp": 5,
+          "block_cp_length": 5,
+          "locator": {
+            "type": "docx",
+            "part": "word/document.xml",
+            "body_index": 4
+          }
+        }
+      ],
+      "sandbox": true,
+      "profile": "cp-v1"
+    },
+    {
+      "id": "18d6946dafa270fa3f15ab611b026a80c1905250fb3eaea0324df86ba4c6155f",
+      "scope": "lesson.html",
+      "owner": null,
+      "revision": "fixture-v1",
+      "epoch": 1,
+      "kind": "text",
+      "text": "中序遍历",
+      "context": "树",
+      "spans": [
+        {
+          "ordinal": 0,
+          "block_hash": "88cb0b6ebe89cb73120494e279d307a416b4a69df5d521fec95755f2f517003e",
+          "begin_cp": 0,
+          "end_cp": 1,
+          "block_cp_length": 1,
+          "locator": {
+            "type": "html",
+            "element_index": 0,
+            "tag": "h1"
+          }
+        },
+        {
+          "ordinal": 1,
+          "block_hash": "9565d2121da59824006c8593e69dfcc43500c7b447d6c79609ea2d3238d780ce",
+          "begin_cp": 0,
+          "end_cp": 4,
+          "block_cp_length": 4,
+          "locator": {
+            "type": "html",
+            "element_index": 1,
+            "tag": "p"
+          }
+        }
+      ],
+      "sandbox": true,
+      "profile": "cp-v1"
+    },
+    {
+      "id": "288803e34ce01b1e978041043941ead374b04aceb1c66d6cfc051b93732ca0b9",
+      "scope": "lesson.html",
+      "owner": null,
+      "revision": "fixture-v1",
+      "epoch": 1,
+      "kind": "table",
+      "text": "GRID 2x2\n[0,0,1,1,\"类型\"]\n[0,1,1,1,\"顺序\"]\n[1,0,1,1,\"中序\"]\n[1,1,1,1,\"LNR\"]",
+      "context": "树",
+      "spans": [
+        {
+          "ordinal": 0,
+          "block_hash": "88cb0b6ebe89cb73120494e279d307a416b4a69df5d521fec95755f2f517003e",
+          "begin_cp": 0,
+          "end_cp": 1,
+          "block_cp_length": 1,
+          "locator": {
+            "type": "html",
+            "element_index": 0,
+            "tag": "h1"
+          }
+        },
+        {
+          "ordinal": 2,
+          "block_hash": "af39de3c1940e9c1ee1d82062ae452be47413378b55867aa5d198c21320ed42a",
+          "begin_cp": null,
+          "end_cp": null,
+          "block_cp_length": null,
+          "locator": {
+            "type": "html",
+            "element_index": 2,
+            "tag": "table"
+          }
+        }
+      ],
+      "sandbox": true,
+      "profile": "cp-v1"
+    },
+    {
+      "id": "f959f03462b13d17483fc12d096d19a49a1e36156bd7abd7bbb72c7b277d44b2",
+      "scope": "lesson.html",
+      "owner": null,
+      "revision": "fixture-v1",
+      "epoch": 1,
+      "kind": "code",
+      "text": "if x:\n    pass",
+      "context": "树",
+      "spans": [
+        {
+          "ordinal": 0,
+          "block_hash": "88cb0b6ebe89cb73120494e279d307a416b4a69df5d521fec95755f2f517003e",
+          "begin_cp": 0,
+          "end_cp": 1,
+          "block_cp_length": 1,
+          "locator": {
+            "type": "html",
+            "element_index": 0,
+            "tag": "h1"
+          }
+        },
+        {
+          "ordinal": 3,
+          "block_hash": "59451e364027edb67a981ec749a7c899f34bb2bde0b1a8b8c434be8d8ac601ea",
+          "begin_cp": 0,
+          "end_cp": 14,
+          "block_cp_length": 14,
+          "locator": {
+            "type": "html",
+            "element_index": 3,
+            "tag": "pre"
+          }
+        }
+      ],
+      "sandbox": true,
+      "profile": "cp-v1"
+    },
+    {
+      "id": "0826ea85b571a6d2eb9fb6c69518664bcbc603540a9a105ff8f8582dae8a3a80",
+      "scope": "lesson.md",
+      "owner": null,
+      "revision": "fixture-v1",
+      "epoch": 1,
+      "kind": "text",
+      "text": "公式：$|x|$。",
+      "context": "数学与算法",
+      "spans": [
+        {
+          "ordinal": 0,
+          "block_hash": "f41c8752aa6bf6d63260c39ca150b9dca4f143ee2a60cf397a34a4cdde5247ff",
+          "begin_cp": 0,
+          "end_cp": 5,
+          "block_cp_length": 5,
+          "locator": {
+            "type": "markdown",
+            "start_line": 0,
+            "end_line": 1
+          }
+        },
+        {
+          "ordinal": 1,
+          "block_hash": "8a327b63935fdf3ded4c9c8ae4b0cc04c5e60d6af80d98b62fd3a4d34a83ab75",
+          "begin_cp": 0,
+          "end_cp": 9,
+          "block_cp_length": 9,
+          "locator": {
+            "type": "markdown",
+            "start_line": 2,
+            "end_line": 3
+          }
+        }
+      ],
+      "sandbox": true,
+      "profile": "cp-v1"
+    },
+    {
+      "id": "4890f947fd75c68ea8c8e219a94acfeb9a9f3b6a2068fce3c90d099c29a6ca5b",
+      "scope": "lesson.md",
+      "owner": null,
+      "revision": "fixture-v1",
+      "epoch": 1,
+      "kind": "code",
+      "text": "def walk(node):\n    return node\n",
+      "context": "数学与算法",
+      "spans": [
+        {
+          "ordinal": 0,
+          "block_hash": "f41c8752aa6bf6d63260c39ca150b9dca4f143ee2a60cf397a34a4cdde5247ff",
+          "begin_cp": 0,
+          "end_cp": 5,
+          "block_cp_length": 5,
+          "locator": {
+            "type": "markdown",
+            "start_line": 0,
+            "end_line": 1
+          }
+        },
+        {
+          "ordinal": 2,
+          "block_hash": "4fa36b07c96e053a50af9df8a89eeafb40bf9df7f44f57082c01e4fa305ba6b3",
+          "begin_cp": 0,
+          "end_cp": 32,
+          "block_cp_length": 32,
+          "locator": {
+            "type": "markdown",
+            "start_line": 4,
+            "end_line": 8
+          }
+        }
+      ],
+      "sandbox": true,
+      "profile": "cp-v1"
+    },
+    {
+      "id": "e1842a1a76720d95d5f405903a7340feb0c22b6b3c196394478b8eb0de4f9f59",
+      "scope": "native.pdf",
+      "owner": null,
+      "revision": "fixture-v1",
+      "epoch": 1,
+      "kind": "text",
+      "text": "Binary tree traversal\n",
+      "context": "",
+      "spans": [
+        {
+          "ordinal": 0,
+          "block_hash": "aefe0be9e864ce373fcab377224b7d79e042f492da183327a6cddac97072ab3c",
+          "begin_cp": 0,
+          "end_cp": 22,
+          "block_cp_length": 22,
+          "locator": {
+            "type": "pdf",
+            "page": 0,
+            "bbox": [
+              72.0,
+              70.6500015258789,
+              233.04598999023438,
+              95.38200378417969
+            ],
+            "width": 595.0,
+            "height": 842.0,
+            "rotation": 0
+          }
+        }
+      ],
+      "sandbox": true,
+      "profile": "cp-v1"
+    },
+    {
+      "id": "8a32b3fec69463b8d37a2afd6a6ca44bb52caf53ef070538d1861d7661c9e8de",
+      "scope": "native.pdf",
+      "owner": null,
+      "revision": "fixture-v1",
+      "epoch": 1,
+      "kind": "text",
+      "text": "Inorder: left, root, right.\n",
+      "context": "",
+      "spans": [
+        {
+          "ordinal": 1,
+          "block_hash": "52f350f69dbf0b966aa1dd4b214ebc684f792af4f453c9b4ec4c43c7e410a681",
+          "begin_cp": 0,
+          "end_cp": 28,
+          "block_cp_length": 28,
+          "locator": {
+            "type": "pdf",
+            "page": 0,
+            "bbox": [
+              72.0,
+              118.17500305175781,
+              183.2759552001953,
+              133.28900146484375
+            ],
+            "width": 595.0,
+            "height": 842.0,
+            "rotation": 0
+          }
+        }
+      ],
+      "sandbox": true,
+      "profile": "cp-v1"
+    },
+    {
+      "id": "d5aad370be7e370b0fc41ad097dc6de00cb86dd3a8bcc121a3655f3f33037f52",
+      "scope": "math",
+      "owner": null,
+      "revision": "fixture-v1",
+      "epoch": 1,
+      "kind": "group",
+      "text": "条件：x属于实数。\n\\sqrt{x^2}=|x|\n若 x < 0，结果为 -x；若 x ≥ 0，结果为 x。",
+      "context": "平方根与实数域",
+      "spans": [
+        {
+          "ordinal": 0,
+          "block_hash": "489509181dc9ce4bec5dd1c99f4cd39facea015fba5f44ce1f700666f4c23028",
+          "begin_cp": 0,
+          "end_cp": 7,
+          "block_cp_length": 7,
+          "locator": {
+            "type": "synthetic",
+            "line": 0
+          }
+        },
+        {
+          "ordinal": 1,
+          "block_hash": "63c35e16f3b5f7521159135b7ae904c5d68414c2a5c5d8f3ac9dbb44e75e1c5b",
+          "begin_cp": 0,
+          "end_cp": 9,
+          "block_cp_length": 9,
+          "locator": {
+            "type": "synthetic",
+            "line": 1
+          }
+        },
+        {
+          "ordinal": 2,
+          "block_hash": "542924bf21086478669b7eb865d86f8f1af97ce831ca73fc18be40e431177b20",
+          "begin_cp": 0,
+          "end_cp": 14,
+          "block_cp_length": 14,
+          "locator": {
+            "type": "synthetic",
+            "line": 2
+          }
+        },
+        {
+          "ordinal": 3,
+          "block_hash": "fe4fb8d22cfed1e384cfaf2b34286485bd9f45358e85f86f56a7721044916716",
+          "begin_cp": 0,
+          "end_cp": 29,
+          "block_cp_length": 29,
+          "locator": {
+            "type": "synthetic",
+            "line": 3
+          }
+        }
+      ],
+      "sandbox": true,
+      "profile": "cp-v1"
+    },
+    {
+      "id": "ee956aa7084af2450cfe891321fe28b82838b905b08c76040b3e3f49c3a02892",
+      "scope": "control",
+      "owner": null,
+      "revision": "fixture-v1",
+      "epoch": 1,
+      "kind": "group",
+      "text": "条件：零初始状态。\nG(s)=Y(s)/U(s)\n传递函数以零初始条件定义。",
+      "context": "连续线性时不变系统",
+      "spans": [
+        {
+          "ordinal": 0,
+          "block_hash": "d3ec5620281eafe934c5548daad1d8e4d3bc8383d82ad6a0808d66fff2532735",
+          "begin_cp": 0,
+          "end_cp": 9,
+          "block_cp_length": 9,
+          "locator": {
+            "type": "synthetic",
+            "line": 0
+          }
+        },
+        {
+          "ordinal": 1,
+          "block_hash": "fd897f57a30569e21f07d317fee2c1f4d77c6f793e982a92d74062420ee7d7f9",
+          "begin_cp": 0,
+          "end_cp": 9,
+          "block_cp_length": 9,
+          "locator": {
+            "type": "synthetic",
+            "line": 1
+          }
+        },
+        {
+          "ordinal": 2,
+          "block_hash": "8a5a84a293e48b26902fdebfe942f3159515694a49b0c65ab6160347cd1939c1",
+          "begin_cp": 0,
+          "end_cp": 14,
+          "block_cp_length": 14,
+          "locator": {
+            "type": "synthetic",
+            "line": 2
+          }
+        },
+        {
+          "ordinal": 3,
+          "block_hash": "74127c1df8caab67f1587f37cd5bdd089b5fc26a910ceb31a1d26052b615a676",
+          "begin_cp": 0,
+          "end_cp": 13,
+          "block_cp_length": 13,
+          "locator": {
+            "type": "synthetic",
+            "line": 3
+          }
+        }
+      ],
+      "sandbox": true,
+      "profile": "cp-v1"
+    },
+    {
+      "id": "df4d9fb110b28f4c1f3c5f1756e684660079d522392944ddcdbe94b2f9b6fe44",
+      "scope": "english",
+      "owner": null,
+      "revision": "fixture-v1",
+      "epoch": 1,
+      "kind": "text",
+      "text": "A learner predicts the outcome. Then the learner tests the prediction independently.",
+      "context": "Reading evidence",
+      "spans": [
+        {
+          "ordinal": 0,
+          "block_hash": "23f40d904f0c4dc8d317d384fa8a93d033a51d0cec1b6f231b2cff35f0b5f458",
+          "begin_cp": 0,
+          "end_cp": 16,
+          "block_cp_length": 16,
+          "locator": {
+            "type": "synthetic",
+            "line": 0
+          }
+        },
+        {
+          "ordinal": 1,
+          "block_hash": "01631a1067503e02a61cc3422e0d33886208e5cabd256843a41f3015b910b67a",
+          "begin_cp": 0,
+          "end_cp": 84,
+          "block_cp_length": 84,
+          "locator": {
+            "type": "synthetic",
+            "line": 1
+          }
+        }
+      ],
+      "sandbox": true,
+      "profile": "cp-v1"
+    },
+    {
+      "id": "500ca61ec72c93bd63ae0f4fc8c171dbd88cdb80ad18553c945e74bde6431762",
+      "scope": "politics",
+      "owner": null,
+      "revision": "fixture-v1",
+      "epoch": 1,
+      "kind": "text",
+      "text": "本条仅用于年度字段测试，不作为政治教学事实。",
+      "context": "历史材料版本示意",
+      "spans": [
+        {
+          "ordinal": 0,
+          "block_hash": "cd161754d4caf0486e29bf32be97a99c828f8731dbb0636dc2881fd3bb47ee0c",
+          "begin_cp": 0,
+          "end_cp": 8,
+          "block_cp_length": 8,
+          "locator": {
+            "type": "synthetic",
+            "line": 0
+          }
+        },
+        {
+          "ordinal": 1,
+          "block_hash": "8d151ee41115564c7dca8007bb61e07ce85fdcf22fb683cc4b066089c4347f3f",
+          "begin_cp": 0,
+          "end_cp": 22,
+          "block_cp_length": 22,
+          "locator": {
+            "type": "synthetic",
+            "line": 1
+          }
+        }
+      ],
+      "sandbox": true,
+      "profile": "cp-v1"
+    }
+  ],
+  "queries": [
+    {
+      "query": "中序遍历",
+      "hits": [
+        {
+          "id": "18d6946dafa270fa3f15ab611b026a80c1905250fb3eaea0324df86ba4c6155f",
+          "scope": "lesson.html",
+          "score": 0.881917,
+          "text": "树\n中序遍历"
+        },
+        {
+          "id": "4cdb75ec66524ef76bb65dc8e85fa66946ff964d2ec933db767329c506d108d5",
+          "scope": "lesson.docx",
+          "score": 0.824786,
+          "text": "中序遍历\n遍历完成。"
+        },
+        {
+          "id": "24dc3bd5a0ca5add977315abce4a5afd0f63b9275f360b46de7f0621e2014155",
+          "scope": "lesson.docx",
+          "score": 0.543075,
+          "text": "中序遍历\n左子树、根、右子树。"
+        }
+      ]
+    },
+    {
+      "query": "平方根 实数",
+      "hits": [
+        {
+          "id": "d5aad370be7e370b0fc41ad097dc6de00cb86dd3a8bcc121a3655f3f33037f52",
+          "scope": "math",
+          "score": 0.325515,
+          "text": "平方根与实数域\n条件：x属于实数。\n\\sqrt{x^2}=|x|\n若 x < 0，结果为 -x；若 x ≥ 0，结果为 x。"
+        },
+        {
+          "id": "3f1ffd8b4df18287e4339a9008cd7488a4c602f848848b058acee8cea90bff97",
+          "scope": "lesson.docx",
+          "score": 0.222222,
+          "text": "二叉树遍历"
+        },
+        {
+          "id": "4cdb75ec66524ef76bb65dc8e85fa66946ff964d2ec933db767329c506d108d5",
+          "scope": "lesson.docx",
+          "score": 0.145479,
+          "text": "中序遍历\n遍历完成。"
+        }
+      ]
+    },
+    {
+      "query": "传递函数",
+      "hits": [
+        {
+          "id": "ee956aa7084af2450cfe891321fe28b82838b905b08c76040b3e3f49c3a02892",
+          "scope": "control",
+          "score": 0.286998,
+          "text": "连续线性时不变系统\n条件：零初始状态。\nG(s)=Y(s)/U(s)\n传递函数以零初始条件定义。"
+        },
+        {
+          "id": "500ca61ec72c93bd63ae0f4fc8c171dbd88cdb80ad18553c945e74bde6431762",
+          "scope": "politics",
+          "score": 0.14518,
+          "text": "历史材料版本示意\n本条仅用于年度字段测试，不作为政治教学事实。"
+        },
+        {
+          "id": "0826ea85b571a6d2eb9fb6c69518664bcbc603540a9a105ff8f8582dae8a3a80",
+          "scope": "lesson.md",
+          "score": 0.09167,
+          "text": "数学与算法\n公式：$|x|$。"
+        }
+      ]
+    },
+    {
+      "query": "Reading prediction",
+      "hits": [
+        {
+          "id": "df4d9fb110b28f4c1f3c5f1756e684660079d522392944ddcdbe94b2f9b6fe44",
+          "scope": "english",
+          "score": 0.301511,
+          "text": "Reading evidence\nA learner predicts the outcome. Then the learner tests the prediction independently."
+        },
+        {
+          "id": "0826ea85b571a6d2eb9fb6c69518664bcbc603540a9a105ff8f8582dae8a3a80",
+          "scope": "lesson.md",
+          "score": 0.0,
+          "text": "数学与算法\n公式：$|x|$。"
+        },
+        {
+          "id": "18d6946dafa270fa3f15ab611b026a80c1905250fb3eaea0324df86ba4c6155f",
+          "scope": "lesson.html",
+          "score": 0.0,
+          "text": "树\n中序遍历"
+        }
+      ]
+    }
+  ],
+  "formal_index_count": 0
+}

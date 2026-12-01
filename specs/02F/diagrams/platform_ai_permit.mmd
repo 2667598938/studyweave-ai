@@ -1,0 +1,20 @@
+sequenceDiagram
+ participant W as Platform Worker
+ participant C as Java Core
+ participant B as Platform Budget
+ participant P as Provider Adapter/Egress
+ participant V as Usage Verifier
+ W->>C: Create permit (service identity, purpose, payload hash)
+ C->>C: Verify authorization, data scope, environment, model target
+ C->>B: Lock budget + target cap; reserve cost
+ B-->>C: Hold committed
+ C-->>W: One-time permit (ISSUED)
+ W->>C: Claim permit
+ C->>C: Recheck revocation, expiry, credential/cost version
+ C-->>W: CLAIMED + claim_id + fence
+ W->>P: Single outbound request via EgressGuard
+ P-->>W: Response / usage metadata / timeout
+ W->>V: Submit evidence reference + hash
+ V->>C: Verified normalized usage
+ C->>B: Settle actual cost, release remainder or freeze overage
+ C-->>W: Settlement state

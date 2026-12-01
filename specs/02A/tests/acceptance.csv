@@ -1,0 +1,25 @@
+﻿test_id,feature,given_when,then,status
+SUP-01-T01,SUP-01,有效的三项标识和已登记端点,201，registry 仅一行，商业授权未核验；无网关请求,NOT_RUN
+SUP-01-T02,SUP-01,同标识不同幂等键并发创建,恰好一个201，另一个409，不产生第二条供应商,NOT_RUN
+SUP-01-T03,SUP-01,未登记端点或跨环境引用,422/403，数据库无新增记录，出口调用为0,NOT_RUN
+SUP-02-T01,SUP-02,授权范围明确且独立审核,202申请，审核后发布版本；未发布前学生准入仍拒绝,NOT_RUN
+SUP-02-T02,SUP-02,授权已过期或地区不匹配,新调用拒绝，即使Redis缓存仍显示旧授权,NOT_RUN
+SUP-02-T03,SUP-02,申请者自审、证据替换或版本冲突,403/409，原授权不变，审计无合同正文,NOT_RUN
+KEY-01-T01,KEY-01,绑定属于本环境的引用,申请通过后生成候选，无明文、无模型调用,NOT_RUN
+KEY-01-T02,KEY-01,引用属于其他供应商或环境,403，未产生凭据候选,NOT_RUN
+KEY-01-T03,KEY-01,Vault元数据服务超时,503/UNKNOWN，按申请ID查询，禁止假定引用有效,NOT_RUN
+KEY-02-T01,KEY-02,有效候选且预算足够，mock返回成功,只产生一个探测任务，状态PASS，学生YC变化0,NOT_RUN
+KEY-02-T02,KEY-02,供应商返回401,FAIL/AUTH_FAILED，不重试，不开放凭据,NOT_RUN
+KEY-02-T03,KEY-02,超时但供应商可能已处理,UNKNOWN，保留平台预占、无重复请求，待对账,NOT_RUN
+KEY-03-T01,KEY-03,经审核激活已验证候选,active指针唯一；旧凭据DRAINING；新许可仅绑定新版本,NOT_RUN
+KEY-03-T02,KEY-03,同一版本两次轮换申请并发执行,一条成功，另一条409/stale；无双active,NOT_RUN
+KEY-03-T03,KEY-03,事件重复/延迟或节点离线,幂等应用单调版本；旧节点拒绝新请求；原在途可结算,NOT_RUN
+KEY-04-T01,KEY-04,无在途且双人审核、两侧均确认,REVOKED且所有历史用量可查询,NOT_RUN
+KEY-04-T02,KEY-04,仍为active或存在未知结算,409，不触发外部撤销,NOT_RUN
+KEY-04-T03,KEY-04,上游撤销结果未知,停用仍生效，保持待核查，不显示已撤销,NOT_RUN
+MOD-01-T01,MOD-01,新模型有效,201，catalog与binding同事务提交且状态DRAFT,NOT_RUN
+MOD-01-T02,MOD-01,catalog重复或binding重复,409，事务回滚无孤儿行,NOT_RUN
+MOD-01-T03,MOD-01,调用学生 /models,不返回DRAFT；直接指定该ID同样拒绝,NOT_RUN
+MOD-02-T01,MOD-02,五种能力在mock供应商均正常,每项有独立证据；模型仍DRAFT,NOT_RUN
+MOD-02-T02,MOD-02,工具参数不符合schema或流式缺结束,对应项FAIL/UNKNOWN，不产生真实工具执行,NOT_RUN
+MOD-02-T03,MOD-02,预算不足或模型版本已变化,拒绝新探测或中止剩余项；旧记录保留但不当当前证据,NOT_RUN

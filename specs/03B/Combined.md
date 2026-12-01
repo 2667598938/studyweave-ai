@@ -1,6 +1,13 @@
-# 03B · 多格式资料解析与知识提取（从已交付HTML手册恢复）
+# R3 03B · 资料解析与知识提取
 
-以下为手册中的原文工程整合、功能规格及参考说明；原始合并文档未能直接读取，完整源包另存。
+阅读顺序：INTEGRATION.md → features/PAR-01…10 → contracts/openapi.yaml、core_additive.sql → traceability.csv、tests/acceptance.csv → reference/README.md 与 DELIVERY_QA.md。
+
+继承R2、02A–02F审查版、03A。03A负责发现、来源及考纲；03B只负责资料解析与候选证据。03C负责分块和索引。所有生产契约仍为L1；参考脚本仅在合成样本运行通过。不得将解析结果直接发布为标准知识。
+
+正式开发首个纵向切片：已授权的数字PDF快照→预检→队列→逐页解析→复核→知识候选→交接→撤回验证。再扩展Word、Markdown、网页、图像、公式和复杂表格。先实现本地路径，02F依赖解决前不调用外部AI。
+
+
+---
 
 # 跨批整合、状态、事务与阻断项
 
@@ -27,6 +34,18 @@ Handoff scope_hash = 规范化的来源逻辑身份+解析profile用途族（不
 2. API只包含解析工作流，尚缺分页稳定快照、profile配置CRUD、独立审批读接口、批量审核及专门OCR rerun接口；PAR-06/07/08的UI交互目前仅设计，复杂定位和质量标注需扩展，不能宣称接口已全部覆盖。
 3. SQL外键不能证明跨行身份一致、lease过期、版本CAS或证据区间；需MySQL事务集成测试、锁顺序审计、真实对象存储原子可见性与故障注入。
 4. 参考脚本不加固，不接不可信输入；没有实际OCR、多栏、合并表格、公式识别、模型提取或正式考纲覆盖。03B不改变03A的921概念候选与1146范围映射。
+
+
+---
+
+# 研究依据及选型边界
+
+- PyMuPDF 官方文本提取文档：https://pymupdf.readthedocs.io/en/latest/recipes-text.html 。原生PDF文本与坐标可提取，但阅读顺序不保证正确；03B采用原生优先、复杂版面单独复核。实际参考环境 PyMuPDF 1.26.7，仅在合成样本测试。
+- PaddleOCR PP-StructureV3 官方使用文档：https://www.paddleocr.ai/latest/en/version3.x/pipeline_usage/PP-StructureV3.html 。提供版面、表格、公式等候选处理能力；03B不采用其官方分数作为研时准确率，未下载权重或运行OCR。
+- python-docx、markdown-it-py、BeautifulSoup、Pillow 为本地参考依赖；版本见 reference/requirements.txt。选型以可复现输入输出为主，正式选型需对中文、数学公式、复杂表格实测。
+
+来源为官方技术资料及本地实验。七科正式知识内容不在本批自动生成或核验。
+
 
 ---
 
@@ -76,6 +95,7 @@ parse_preflights, parse_jobs。Core权威写入，Python受控提交；表结构
 ## 13 交付证据与阶段
 L1候选设计；正式代码需提供真实页面截图、API回执、SQL事务记录、错误回归及CI测试。参考解析器仅覆盖指定样板，不替代生产验收。
 
+
 ---
 
 # PAR-02 · 解析任务调度、断点与失败恢复
@@ -123,6 +143,7 @@ claim用短事务SELECT FOR UPDATE SKIP LOCKED，递增fence；lease到期旧wor
 
 ## 13 交付证据与阶段
 L1候选设计；正式代码需提供真实页面截图、API回执、SQL事务记录、错误回归及CI测试。参考解析器仅覆盖指定样板，不替代生产验收。
+
 
 ---
 
@@ -172,6 +193,7 @@ parse_units, parse_revisions, parse_blocks。Core权威写入，Python受控提�
 ## 13 交付证据与阶段
 L1候选设计；正式代码需提供真实页面截图、API回执、SQL事务记录、错误回归及CI测试。参考解析器仅覆盖指定样板，不替代生产验收。
 
+
 ---
 
 # PAR-04 · Word及结构化办公文档解析
@@ -219,6 +241,7 @@ parse_units, parse_blocks, parse_revisions。Core权威写入，Python受控提�
 
 ## 13 交付证据与阶段
 L1候选设计；正式代码需提供真实页面截图、API回执、SQL事务记录、错误回归及CI测试。参考解析器仅覆盖指定样板，不替代生产验收。
+
 
 ---
 
@@ -268,6 +291,7 @@ parse_blocks, parse_revisions。Core权威写入，Python受控提交；表结�
 ## 13 交付证据与阶段
 L1候选设计；正式代码需提供真实页面截图、API回执、SQL事务记录、错误回归及CI测试。参考解析器仅覆盖指定样板，不替代生产验收。
 
+
 ---
 
 # PAR-06 · 图片、扫描件OCR与版面恢复
@@ -315,6 +339,7 @@ OCR按文字种类和版面分层；CER=编辑距离/参考字符数，空分母
 
 ## 13 交付证据与阶段
 L1候选设计；正式代码需提供真实页面截图、API回执、SQL事务记录、错误回归及CI测试。参考解析器仅覆盖指定样板，不替代生产验收。
+
 
 ---
 
@@ -364,6 +389,7 @@ parse_blocks, parse_review_edits。Core权威写入，Python受控提交；表�
 ## 13 交付证据与阶段
 L1候选设计；正式代码需提供真实页面截图、API回执、SQL事务记录、错误回归及CI测试。参考解析器仅覆盖指定样板，不替代生产验收。
 
+
 ---
 
 # PAR-08 · 公式、定理、代码与专业符号提取
@@ -411,6 +437,7 @@ parse_blocks, parse_review_edits。Core权威写入，Python受控提交；表�
 
 ## 13 交付证据与阶段
 L1候选设计；正式代码需提供真实页面截图、API回执、SQL事务记录、错误回归及CI测试。参考解析器仅覆盖指定样板，不替代生产验收。
+
 
 ---
 
@@ -460,6 +487,7 @@ parse_candidates, parse_candidate_evidence；复用kg_topic_candidates。Core权
 ## 13 交付证据与阶段
 L1候选设计；正式代码需提供真实页面截图、API回执、SQL事务记录、错误回归及CI测试。参考解析器仅覆盖指定样板，不替代生产验收。
 
+
 ---
 
 # PAR-10 · 解析版本审核、发布交接与撤回
@@ -508,13 +536,13 @@ manifest按unit顺序规范化，SHA256固定；检查所有预期单元已终�
 ## 13 交付证据与阶段
 L1候选设计；正式代码需提供真实页面截图、API回执、SQL事务记录、错误回归及CI测试。参考解析器仅覆盖指定样板，不替代生产验收。
 
+
 ---
 
-# 03B 交付质量检查
+# 运行参考解析器（合成测试样本）
 
-- 实际生成6个合成文件并读取：PDF数字/扫描、DOCX、Markdown、HTML、PNG。参考解析器28项unittest通过，详见 tests/reference_results.txt。
-- 17个实际输出Block通过统一Block JSON Schema检查；28个Schema元校验；15个API operationId唯一、引用及已有路径静态检查通过。不是完整OpenAPI规范验证。
-- 10张增量表表名及外键目标/创建顺序静态检查通过；没有MySQL实际执行。
-- 60项业务验收场景均未运行；测试清单与参考测试不同。
-- 没有运行OCR模型、复杂表格恢复、公式识别、知识抽取模型、真实外部模型及生产系统。只完成候选工程设计和有限参考实现。
-- 03A与R2不修改；无GitHub变更。详见 INTEGRATION.md 中保留的接口和数据模型缺口。
+在隔离环境安装 requirements.txt；从本批根目录执行 `python reference/make_fixtures.py` 与 `python tests/test_reference.py`。读取合成样本：`PYTHONPATH=reference python -c "from parser import parse; print(parse('fixtures/native.pdf'))"`。
+
+仅供参考，不是经过安全加固的文件上传服务。PDF仅简单单栏、DOCX仅正文简单段表、Markdown仅基本CommonMark、HTML仅有限标签、图片只读尺寸及待OCR状态；未实现真实OCR、公式语义提取、复杂表格恢复、权限事务、远程服务或队列。PDF阅读顺序未验证，DOCX合并表格只报警并跳过，HTML外链不抓取。所有输出 NEEDS_REVIEW；没有实际知识候选自动匹配服务。不要用此脚本解析不可信生产文件。
+
+合成样本和输出固定保存在fixtures；重新生成DOCX/PDF可能改变元数据及文件hash，不能据此误判内容变化。生产应版本化解析配置与对象快照。参考Block hash只用于本地重复性；跨语言生产规范使用明确的canonical JSON规则并测试。
