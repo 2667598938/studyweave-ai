@@ -2,7 +2,7 @@
 
 > AI-native interactive learning platform — 让知识形成体系，让学习真正发生。
 
-**研发状态：R3 03F 详细工程规格 / 有限参考实现；未发布生产软件。**
+**研发状态：R3 03G 前期产品研究与R2逻辑设计 / 历史有限参考实现；未发布生产软件。**
 
 StudyWeave 以考研为首批场景，面向看网课容易走神、静态教材难以理解、使用 AI 却难以独立解题的人群。将知识体系、主动思考、交互实验、分级提示、独立测验和延迟复测串成闭环。目标不是延长用户停留时间，而是提高可独立验证的学习能力。
 
@@ -16,7 +16,7 @@ StudyWeave 以考研为首批场景，面向看网课容易走神、静态教材
 | [总体架构](docs/ARCHITECTURE.md) | Java / Python / Vue、AI与数据、所有者后台 |
 | [进度与证据](docs/PROGRESS.md) | 实际交付、计数口径、测试证据及缺口 |
 | [交互式研发总览](docs/index.html) | 逐批浏览和当前里程碑（本地打开HTML） |
-| [研发路线](docs/ROADMAP.md) | 下一批03G及后续依赖、阶段验收 |
+| [研发路线](docs/ROADMAP.md) | 03G研究与03H实验交接、阶段验收 |
 | [最新决策](docs/DECISIONS.md) | 本版优先级和旧文档冲突治理 |
 | [风险及集成门](docs/INTEGRATION_GATES.md) | 生产阻断与待完成契约 |
 | [开发者指南](CONTRIBUTING.md) | 需求粒度、开发步骤及证据要求 |
@@ -38,7 +38,7 @@ StudyWeave 以考研为首批场景，面向看网课容易走神、静态教材
 
 ## Next milestone / 下一步
 
-**03G — 公共与个人知识库**。统一私人资料版本、授权快照、删除与撤回传播，并接入03F可信证据门。与此同时优先完成二叉树教学纵向切片，防止长期只有文档而没有可操作产品。
+**03G — 公共与个人知识库研究。** 核心设计R2已整理，统一高保真原型与用户验证仍待补充；03H实验协议研究可并行。当前任务为产品和技术研究，不实施生产业务。
 
 ## Repository scope
 
@@ -59,3 +59,5 @@ StudyWeave 以考研为首批场景，面向看网课容易走神、静态教材
 - [03E](specs/03E/Combined.md) · [离线图谱手册](specs/03E/Handbook.html)
 
 - [03F](specs/03F/Combined.md) · [可信教学证据审查台](specs/03F/Handbook.html)
+
+- [03G现行研究入口](specs/03G/START_HERE.md) · [03H实验设计交接](specs/03G/research/24-03H-experiment-handoff.md)

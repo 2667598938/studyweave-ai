@@ -1,3 +1,5 @@
+> 历史03G初稿。现行研究决策以 [R1](research/16-design-baseline-R1.md)、[R2合同](research/22-contract-design-R2.md) 与 [生命周期专题](research/23-concurrency-deletion-and-delivery.md) 为准；旧用途、按类别清理及历史引用失效规则不可直接用于开发。
+
 # 权威与生命周期
 Core拥有文档身份、不可变版本、owner、ACL epoch、删除墓碑和授权快照。AI仅持有派生文本、向量及受控引用。03C PRIVATE_OWNER 分区必须绑定真实owner，公共分区独立；SANDBOX不进入正式查询。用户上传不进入平台训练或公共知识生产。03F输出引用继承所有依赖的访问限制。
 上传：Core签发单对象、限大小、短期上传票据；完成后校验实际字节、MIME、hash、恶意文件扫描，隔离解析；对象名随机，不使用原文件名作为路径。解析无网络、资源限制，文件内指令不可信。新版本独立构建，READY后CAS切换，旧版本引用默认失效。
