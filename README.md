@@ -38,7 +38,7 @@ StudyWeave 以考研为首批场景，面向看网课容易走神、静态教材
 
 ## Next milestone / 下一步
 
-**03G — 公共与个人知识库研究。** 核心设计R2已整理，统一高保真原型与用户验证仍待补充；03H实验协议研究可并行。当前任务为产品和技术研究，不实施生产业务。
+**03H — RAG评测与消融研究（已启动）。** 03G核心设计R2作为研究输入；统一高保真原型与用户验证仍待补充。03H已整理文献依据、标注指标、七科培训反例及实验设计，尚无独立评测结果。当前任务为产品和技术研究，不实施生产业务。
 
 ## Repository scope
 
@@ -61,3 +61,5 @@ StudyWeave 以考研为首批场景，面向看网课容易走神、静态教材
 - [03F](specs/03F/Combined.md) · [可信教学证据审查台](specs/03F/Handbook.html)
 
 - [03G现行研究入口](specs/03G/START_HERE.md) · [03H实验设计交接](specs/03G/research/24-03H-experiment-handoff.md)
+
+- [03H研究入口](specs/03H/START_HERE.md)
