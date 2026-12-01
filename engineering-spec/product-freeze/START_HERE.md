@@ -26,3 +26,5 @@ AUTH-07七项规则已签核；AUTH-08 DISCUSSING。当前6项子功能产品规
 AUTH-08八项规则已签核；AUTH-09 DISCUSSING。当前7项子功能产品规则签核（AUTH-02–08）、1项渠道范围签核（AUTH-01）；ACCOUNT-01尚未整体批准。
 
 AUTH-09八项规则已签核；AUTH-10 DISCUSSING。当前8项子功能产品规则签核（AUTH-02–09）、1项渠道范围签核（AUTH-01），10项未评审；ACCOUNT-01尚未整体批准，功能族口径仍0/67。
+
+AUTH-10八项规则已签核；AUTH-11 DISCUSSING。当前9项子功能产品规则签核（AUTH-02–10）、1项渠道范围签核（AUTH-01），9项未评审；ACCOUNT-01尚未整体批准，功能族口径仍0/67。
