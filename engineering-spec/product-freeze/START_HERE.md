@@ -51,3 +51,6 @@ AUTH-20十项规则已签核；账户认证20/20研究覆盖，AUTH-02–20完�
 
 ## R4 当前有效进度（覆盖前述历史进度，2026-12-01）
 Owner已明确批准A1–A6/B1–B7共13项裁决；AUTH-01 R4及AUTH-02–20产品规则20/20获准。33项发现逐条处置（18项产品口径明确、9项工程缺口、3项依赖阻断、3项后续范围）；43条核心验收全部NOT_RUN。提交 reviews/ACCOUNT-01-final-signoff.md R4-FINAL-CANDIDATE，READY_FOR_OWNER_SIGNOFF（候选准备完成，正式登记仍DISCUSSING）。ACCOUNT-01整体尚未批准，功能族0/67。用户明确批准该版本后方计1/67；未授权开发、上线或整体PRD，S7及高保真继续暂停。B5员工组织治理为优先后续专题，B6公开首页/引导及其他账户族独立评审。
+
+## 当前有效进度 · ACCOUNT-01整体批准（2026-12-01）
+用户明确批准R4-FINAL-CANDIDATE，补充意见无；独立整体签核见 reviews/ACCOUNT-01-final-signoff.md §7（提交2b72defd5d0d18b6e5f37eff623a84ec1a467f5f）。S1-ACCOUNT-01 APPROVED，正式功能族1/67；43项验收NOT_RUN及全部工程/上线阻断保留。下一项S1-ACCOUNT-02会员与权益DISCUSSING，见reviews/ACCOUNT-02.md及16项候选子功能登记，MEM-01会员定位与等级体系待评审，0/16。真实支付、商业上线、业务开发、统一PRD冻结、S7与高保真仍暂停。原67/144/59分母不变；公开首页及员工组织治理专题继续保留。
