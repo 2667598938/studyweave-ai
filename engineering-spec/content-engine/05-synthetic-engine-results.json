@@ -1,0 +1,1208 @@
+{
+  "scope": "isolated JS fixtures; no production renderer, database, actual model, official questions or SciPy execution",
+  "page_replacement": {
+    "references": [
+      1,
+      2,
+      3,
+      4,
+      1,
+      2,
+      5,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "results": {
+      "FIFO3": {
+        "capacity": 3,
+        "policy": "FIFO",
+        "faults": 9,
+        "trace": [
+          {
+            "i": 0,
+            "page": 1,
+            "hit": false,
+            "evicted": null,
+            "frames": [
+              1
+            ],
+            "replacement_order": [
+              1
+            ]
+          },
+          {
+            "i": 1,
+            "page": 2,
+            "hit": false,
+            "evicted": null,
+            "frames": [
+              1,
+              2
+            ],
+            "replacement_order": [
+              1,
+              2
+            ]
+          },
+          {
+            "i": 2,
+            "page": 3,
+            "hit": false,
+            "evicted": null,
+            "frames": [
+              1,
+              2,
+              3
+            ],
+            "replacement_order": [
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "i": 3,
+            "page": 4,
+            "hit": false,
+            "evicted": 1,
+            "frames": [
+              2,
+              3,
+              4
+            ],
+            "replacement_order": [
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "i": 4,
+            "page": 1,
+            "hit": false,
+            "evicted": 2,
+            "frames": [
+              3,
+              4,
+              1
+            ],
+            "replacement_order": [
+              3,
+              4,
+              1
+            ]
+          },
+          {
+            "i": 5,
+            "page": 2,
+            "hit": false,
+            "evicted": 3,
+            "frames": [
+              4,
+              1,
+              2
+            ],
+            "replacement_order": [
+              4,
+              1,
+              2
+            ]
+          },
+          {
+            "i": 6,
+            "page": 5,
+            "hit": false,
+            "evicted": 4,
+            "frames": [
+              1,
+              2,
+              5
+            ],
+            "replacement_order": [
+              1,
+              2,
+              5
+            ]
+          },
+          {
+            "i": 7,
+            "page": 1,
+            "hit": true,
+            "evicted": null,
+            "frames": [
+              1,
+              2,
+              5
+            ],
+            "replacement_order": [
+              1,
+              2,
+              5
+            ]
+          },
+          {
+            "i": 8,
+            "page": 2,
+            "hit": true,
+            "evicted": null,
+            "frames": [
+              1,
+              2,
+              5
+            ],
+            "replacement_order": [
+              1,
+              2,
+              5
+            ]
+          },
+          {
+            "i": 9,
+            "page": 3,
+            "hit": false,
+            "evicted": 1,
+            "frames": [
+              2,
+              5,
+              3
+            ],
+            "replacement_order": [
+              2,
+              5,
+              3
+            ]
+          },
+          {
+            "i": 10,
+            "page": 4,
+            "hit": false,
+            "evicted": 2,
+            "frames": [
+              5,
+              3,
+              4
+            ],
+            "replacement_order": [
+              5,
+              3,
+              4
+            ]
+          },
+          {
+            "i": 11,
+            "page": 5,
+            "hit": true,
+            "evicted": null,
+            "frames": [
+              5,
+              3,
+              4
+            ],
+            "replacement_order": [
+              5,
+              3,
+              4
+            ]
+          }
+        ]
+      },
+      "FIFO4": {
+        "capacity": 4,
+        "policy": "FIFO",
+        "faults": 10,
+        "trace": [
+          {
+            "i": 0,
+            "page": 1,
+            "hit": false,
+            "evicted": null,
+            "frames": [
+              1
+            ],
+            "replacement_order": [
+              1
+            ]
+          },
+          {
+            "i": 1,
+            "page": 2,
+            "hit": false,
+            "evicted": null,
+            "frames": [
+              1,
+              2
+            ],
+            "replacement_order": [
+              1,
+              2
+            ]
+          },
+          {
+            "i": 2,
+            "page": 3,
+            "hit": false,
+            "evicted": null,
+            "frames": [
+              1,
+              2,
+              3
+            ],
+            "replacement_order": [
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "i": 3,
+            "page": 4,
+            "hit": false,
+            "evicted": null,
+            "frames": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "replacement_order": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "i": 4,
+            "page": 1,
+            "hit": true,
+            "evicted": null,
+            "frames": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "replacement_order": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "i": 5,
+            "page": 2,
+            "hit": true,
+            "evicted": null,
+            "frames": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "replacement_order": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "i": 6,
+            "page": 5,
+            "hit": false,
+            "evicted": 1,
+            "frames": [
+              2,
+              3,
+              4,
+              5
+            ],
+            "replacement_order": [
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          {
+            "i": 7,
+            "page": 1,
+            "hit": false,
+            "evicted": 2,
+            "frames": [
+              3,
+              4,
+              5,
+              1
+            ],
+            "replacement_order": [
+              3,
+              4,
+              5,
+              1
+            ]
+          },
+          {
+            "i": 8,
+            "page": 2,
+            "hit": false,
+            "evicted": 3,
+            "frames": [
+              4,
+              5,
+              1,
+              2
+            ],
+            "replacement_order": [
+              4,
+              5,
+              1,
+              2
+            ]
+          },
+          {
+            "i": 9,
+            "page": 3,
+            "hit": false,
+            "evicted": 4,
+            "frames": [
+              5,
+              1,
+              2,
+              3
+            ],
+            "replacement_order": [
+              5,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "i": 10,
+            "page": 4,
+            "hit": false,
+            "evicted": 5,
+            "frames": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "replacement_order": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "i": 11,
+            "page": 5,
+            "hit": false,
+            "evicted": 1,
+            "frames": [
+              2,
+              3,
+              4,
+              5
+            ],
+            "replacement_order": [
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        ]
+      },
+      "LRU3": {
+        "capacity": 3,
+        "policy": "LRU",
+        "faults": 10,
+        "trace": [
+          {
+            "i": 0,
+            "page": 1,
+            "hit": false,
+            "evicted": null,
+            "frames": [
+              1
+            ],
+            "replacement_order": [
+              1
+            ]
+          },
+          {
+            "i": 1,
+            "page": 2,
+            "hit": false,
+            "evicted": null,
+            "frames": [
+              1,
+              2
+            ],
+            "replacement_order": [
+              1,
+              2
+            ]
+          },
+          {
+            "i": 2,
+            "page": 3,
+            "hit": false,
+            "evicted": null,
+            "frames": [
+              1,
+              2,
+              3
+            ],
+            "replacement_order": [
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "i": 3,
+            "page": 4,
+            "hit": false,
+            "evicted": 1,
+            "frames": [
+              2,
+              3,
+              4
+            ],
+            "replacement_order": [
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "i": 4,
+            "page": 1,
+            "hit": false,
+            "evicted": 2,
+            "frames": [
+              3,
+              4,
+              1
+            ],
+            "replacement_order": [
+              3,
+              4,
+              1
+            ]
+          },
+          {
+            "i": 5,
+            "page": 2,
+            "hit": false,
+            "evicted": 3,
+            "frames": [
+              4,
+              1,
+              2
+            ],
+            "replacement_order": [
+              4,
+              1,
+              2
+            ]
+          },
+          {
+            "i": 6,
+            "page": 5,
+            "hit": false,
+            "evicted": 4,
+            "frames": [
+              1,
+              2,
+              5
+            ],
+            "replacement_order": [
+              1,
+              2,
+              5
+            ]
+          },
+          {
+            "i": 7,
+            "page": 1,
+            "hit": true,
+            "evicted": null,
+            "frames": [
+              1,
+              2,
+              5
+            ],
+            "replacement_order": [
+              2,
+              5,
+              1
+            ]
+          },
+          {
+            "i": 8,
+            "page": 2,
+            "hit": true,
+            "evicted": null,
+            "frames": [
+              1,
+              2,
+              5
+            ],
+            "replacement_order": [
+              5,
+              1,
+              2
+            ]
+          },
+          {
+            "i": 9,
+            "page": 3,
+            "hit": false,
+            "evicted": 5,
+            "frames": [
+              1,
+              2,
+              3
+            ],
+            "replacement_order": [
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "i": 10,
+            "page": 4,
+            "hit": false,
+            "evicted": 1,
+            "frames": [
+              2,
+              3,
+              4
+            ],
+            "replacement_order": [
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "i": 11,
+            "page": 5,
+            "hit": false,
+            "evicted": 2,
+            "frames": [
+              3,
+              4,
+              5
+            ],
+            "replacement_order": [
+              3,
+              4,
+              5
+            ]
+          }
+        ]
+      },
+      "LRU4": {
+        "capacity": 4,
+        "policy": "LRU",
+        "faults": 8,
+        "trace": [
+          {
+            "i": 0,
+            "page": 1,
+            "hit": false,
+            "evicted": null,
+            "frames": [
+              1
+            ],
+            "replacement_order": [
+              1
+            ]
+          },
+          {
+            "i": 1,
+            "page": 2,
+            "hit": false,
+            "evicted": null,
+            "frames": [
+              1,
+              2
+            ],
+            "replacement_order": [
+              1,
+              2
+            ]
+          },
+          {
+            "i": 2,
+            "page": 3,
+            "hit": false,
+            "evicted": null,
+            "frames": [
+              1,
+              2,
+              3
+            ],
+            "replacement_order": [
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "i": 3,
+            "page": 4,
+            "hit": false,
+            "evicted": null,
+            "frames": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "replacement_order": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "i": 4,
+            "page": 1,
+            "hit": true,
+            "evicted": null,
+            "frames": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "replacement_order": [
+              2,
+              3,
+              4,
+              1
+            ]
+          },
+          {
+            "i": 5,
+            "page": 2,
+            "hit": true,
+            "evicted": null,
+            "frames": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "replacement_order": [
+              3,
+              4,
+              1,
+              2
+            ]
+          },
+          {
+            "i": 6,
+            "page": 5,
+            "hit": false,
+            "evicted": 3,
+            "frames": [
+              1,
+              2,
+              4,
+              5
+            ],
+            "replacement_order": [
+              4,
+              1,
+              2,
+              5
+            ]
+          },
+          {
+            "i": 7,
+            "page": 1,
+            "hit": true,
+            "evicted": null,
+            "frames": [
+              1,
+              2,
+              4,
+              5
+            ],
+            "replacement_order": [
+              4,
+              2,
+              5,
+              1
+            ]
+          },
+          {
+            "i": 8,
+            "page": 2,
+            "hit": true,
+            "evicted": null,
+            "frames": [
+              1,
+              2,
+              4,
+              5
+            ],
+            "replacement_order": [
+              4,
+              5,
+              1,
+              2
+            ]
+          },
+          {
+            "i": 9,
+            "page": 3,
+            "hit": false,
+            "evicted": 4,
+            "frames": [
+              1,
+              2,
+              5,
+              3
+            ],
+            "replacement_order": [
+              5,
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "i": 10,
+            "page": 4,
+            "hit": false,
+            "evicted": 5,
+            "frames": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "replacement_order": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          {
+            "i": 11,
+            "page": 5,
+            "hit": false,
+            "evicted": 1,
+            "frames": [
+              2,
+              3,
+              4,
+              5
+            ],
+            "replacement_order": [
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "matrix_transform": [
+    {
+      "matrix": [
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "determinant": 6,
+      "vertices": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "signedArea": 6
+    },
+    {
+      "matrix": [
+        [
+          -1,
+          0
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "determinant": -2,
+      "vertices": [
+        [
+          0,
+          0
+        ],
+        [
+          -1,
+          0
+        ],
+        [
+          -1,
+          2
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "signedArea": -2
+    },
+    {
+      "matrix": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "determinant": 0,
+      "vertices": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          2,
+          4
+        ]
+      ],
+      "signedArea": 0
+    },
+    {
+      "matrix": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "determinant": 0,
+      "vertices": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "signedArea": 0
+    }
+  ],
+  "second_order": [
+    {
+      "zeta": 0.4,
+      "wn": 2,
+      "dt": 0.005,
+      "max_abs_error": 8.043565813409259e-11,
+      "samples": [
+        {
+          "time": 0,
+          "analytic": 0,
+          "numeric": 0
+        },
+        {
+          "time": 1,
+          "analytic": 0.9270843838555524,
+          "numeric": 0.9270843838821075
+        },
+        {
+          "time": 2,
+          "analytic": 1.2188834490243468,
+          "numeric": 1.2188834490854792
+        },
+        {
+          "time": 3,
+          "analytic": 0.9637287924905071,
+          "numeric": 0.9637287924530598
+        },
+        {
+          "time": 4,
+          "analytic": 0.9642581875402411,
+          "numeric": 0.9642581875271877
+        },
+        {
+          "time": 5,
+          "analytic": 1.0156496926775533,
+          "numeric": 1.015649692693956
+        },
+        {
+          "time": 6,
+          "analytic": 1.0035702858110171,
+          "numeric": 1.003570285810385
+        },
+        {
+          "time": 7,
+          "analytic": 0.9960086228306487,
+          "numeric": 0.9960086228261847
+        },
+        {
+          "time": 8,
+          "analytic": 1.0002090308194502,
+          "numeric": 1.0002090308208096
+        },
+        {
+          "time": 9,
+          "analytic": 1.000757147873355,
+          "numeric": 1.000757147874158
+        },
+        {
+          "time": 10,
+          "analytic": 0.9997814069504594,
+          "numeric": 0.9997814069499085
+        }
+      ]
+    },
+    {
+      "zeta": 1,
+      "wn": 2,
+      "dt": 0.005,
+      "max_abs_error": 9.701719982935231e-11,
+      "samples": [
+        {
+          "time": 0,
+          "analytic": 0,
+          "numeric": 0
+        },
+        {
+          "time": 1,
+          "analytic": 0.5939941502901619,
+          "numeric": 0.593994150335841
+        },
+        {
+          "time": 2,
+          "analytic": 0.9084218055563291,
+          "numeric": 0.9084218055563803
+        },
+        {
+          "time": 3,
+          "analytic": 0.9826487347633355,
+          "numeric": 0.9826487347608458
+        },
+        {
+          "time": 4,
+          "analytic": 0.9969808363488774,
+          "numeric": 0.9969808363479774
+        },
+        {
+          "time": 5,
+          "analytic": 0.9995006007726127,
+          "numeric": 0.9995006007723841
+        },
+        {
+          "time": 6,
+          "analytic": 0.9999201252394068,
+          "numeric": 0.9999201252393565
+        },
+        {
+          "time": 7,
+          "analytic": 0.9999875270692135,
+          "numeric": 0.9999875270692035
+        },
+        {
+          "time": 8,
+          "analytic": 0.9999980869020297,
+          "numeric": 0.9999980869020282
+        },
+        {
+          "time": 9,
+          "analytic": 0.9999997106303848,
+          "numeric": 0.9999997106303841
+        },
+        {
+          "time": 10,
+          "analytic": 0.9999999567157739,
+          "numeric": 0.9999999567157737
+        }
+      ]
+    },
+    {
+      "zeta": 1.5,
+      "wn": 2,
+      "dt": 0.005,
+      "max_abs_error": 2.511800697990729e-10,
+      "samples": [
+        {
+          "time": 0,
+          "analytic": 0,
+          "numeric": 0
+        },
+        {
+          "time": 1,
+          "analytic": 0.4555043339901371,
+          "numeric": 0.4555043340084391
+        },
+        {
+          "time": 2,
+          "analytic": 0.7459383661409552,
+          "numeric": 0.7459383661404668
+        },
+        {
+          "time": 3,
+          "analytic": 0.8816479463771758,
+          "numeric": 0.8816479463766944
+        },
+        {
+          "time": 4,
+          "analytic": 0.9448679134114184,
+          "numeric": 0.9448679134111181
+        },
+        {
+          "time": 5,
+          "analytic": 0.9743177559441867,
+          "numeric": 0.9743177559440128
+        },
+        {
+          "time": 6,
+          "analytic": 0.9880364103926772,
+          "numeric": 0.9880364103925805
+        },
+        {
+          "time": 7,
+          "analytic": 0.9944269871442143,
+          "numeric": 0.9944269871441621
+        },
+        {
+          "time": 8,
+          "analytic": 0.9974039169421415,
+          "numeric": 0.9974039169421138
+        },
+        {
+          "time": 9,
+          "analytic": 0.9987906636109222,
+          "numeric": 0.9987906636109076
+        },
+        {
+          "time": 10,
+          "analytic": 0.9994366534238878,
+          "numeric": 0.9994366534238801
+        }
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "P01",
+      "pass": true
+    },
+    {
+      "id": "P02",
+      "pass": true
+    },
+    {
+      "id": "P03",
+      "pass": true
+    },
+    {
+      "id": "P04",
+      "pass": true
+    },
+    {
+      "id": "P05",
+      "pass": true
+    },
+    {
+      "id": "P06",
+      "pass": true
+    },
+    {
+      "id": "M01",
+      "pass": true
+    },
+    {
+      "id": "M02",
+      "pass": true
+    },
+    {
+      "id": "M03",
+      "pass": true
+    },
+    {
+      "id": "M04",
+      "pass": true
+    },
+    {
+      "id": "C01",
+      "pass": true
+    },
+    {
+      "id": "C02",
+      "pass": true
+    },
+    {
+      "id": "C03",
+      "pass": true
+    },
+    {
+      "id": "C04",
+      "pass": true
+    }
+  ]
+}

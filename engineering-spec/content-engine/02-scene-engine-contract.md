@@ -1,0 +1,8 @@
+# 场景选择、生成与执行合同
+继承VIS/P06及P13 UIEnvelope，保留现有scene_id和component_id身份；不另建动画平台。知识版本→learning_objective→教学活动类型→已注册组件候选→参数与适用域→可信核验→场景版本发布/私人临时交付。匹配硬门：scope及knowledge version有效、目标与组件覆盖一致、适用域满足、必要证据/验证器可用、设备兼容和考试许可；模型仅在合格候选中推荐，不自动创造未注册组件；无候选降级图文，生成需求工单。定义、证明或开放论证不强制实验。
+## 版本化契约（逻辑，非正式DDL/Schema）
+继承scene_id/version/knowledge_version/component_id/component_version/props/seed/steps/fallback；增learning_objective_ref, scope_release, engine_ref/version, props_schema_ref, result_schema_ref, allowed_actions, verifier_policy_ref, asset_refs, expected_cost_class, accessibility_fallback_ref, manifest_hash。注册=固定渲染器+固定计算handler+输入输出schema+语义校验器+操作白名单+参考fixture+资源边界+可访问替代+许可+发布资格；服务端与客户端版本配对。旧Schema的props对象只能做形状初筛；按component_id/version选择独立schema，additionalProperties=false、明确必填、数值范围、数组长度。再验证引用、树/图合法性、分母/定义域、单位、资源上界。模型不能注入JS/HTML/URL/任意表达式执行，数学表达式须解析受控AST，禁eval/未经限制的字符串求值；公式渲染关闭危险选项。
+例：math.matrix_transform 先支持2x2有限实矩阵，每元素[-10,10]为候选，允许set_matrix/reset/step；control.second_order 仅标准连续单位增益零初态模型，wn>0、zeta>=0并按批准范围/采样上限检查；zeta=0不宣称收敛，负阻尼另走明确不稳定模型。cs.page_replacement 为新增候选非历史白名单，refs有限整数序列、capacity正整数、policy FIFO/LRU，独立核验计数。英语/政治原文位置用03F Unicode code point/版本hash及证据引用；不是任意生成史料或唯一译法。数值界限只是研究候选，Owner仅可在已验证域内调整。
+## 计算与渲染分离
+SceneInstance固定scene/component/engine/version、参数hash、seed、run_id、输入代次generation。计算返回不可变result+trace，含step index、语义事件、状态/数值、单位、边界、reference check及错误；渲染只投影同一trace，不自行推断算法结果。暂停、播放速度、seek只改显示时钟；重算产生新generation，取消旧worker，晚到结果拒绝。浏览器Worker用于受限纯计算，非安全隔离执行任意用户代码；复杂计算走受控服务及独立验证。不同浮点环境不保证bitwise相等，采用已验证容差；回放按版本/seed/实际trace。失败/超时显示具体原因及审核图文，不能猜数填空。
+知识页、实验室、AI回答、练习页复用同一注册及结果身份；独立考试只可调用允许的答题组件，禁止解题工具及答案trace缓存。普通参数操作不默认另扣AI费用（待产品审定）；主动AI生成/解释按D14/D16授权计量，Owner只计量。不能每次拖动都暗扣。私有会话场景经03F义务验证、ACL和考试交付门；正式公开场景须O07人工审核。旧版本/低性能/减少动画时采用同义静态步骤或数据表，不改变证据。

@@ -18,3 +18,5 @@
 **D17顶层原则**：[Owner Control Plane](global-audit/12-owner-control-plane-principle.md)，全域规则配置化、授权发布与版本治理；后续所有规格遵循。 [24模块配置映射](global-audit/13-owner-configuration-crosswalk.csv)。
 
 当前研究：[七科教学与学习科学](learning-science/START_HERE.md)，共享引擎与独立考试范围、主动学习、证据、算法候选及效果验证。
+
+[知识内容与交互引擎](content-engine/START_HERE.md)：场景匹配、计算与渲染、内容工厂、Owner运营及合成验证。
