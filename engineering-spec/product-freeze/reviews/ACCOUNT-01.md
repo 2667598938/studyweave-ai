@@ -79,3 +79,6 @@ AUTH-20 R2十项规则已批准；AUTH-02–20完整子功能产品规则19/20�
 
 ## R4 最终产品复审与签核候选（2026-12-01）
 A1–A6/B1–B7十三项具体决策已明确批准，补充无。AUTH-01 R4及AUTH-02–20规则签核20/20。统一基线R4、33项审计逐条处置、43条验收追溯（均NOT_RUN）、员工依赖范围均已同步。详 [R4最终签核候选](ACCOUNT-01-final-signoff.md) 与 [明确裁决记录](ACCOUNT-01-signoff-readiness.md)。当前READY_FOR_OWNER_SIGNOFF仅表示产品候选准备完成；S1仍DISCUSSING，0/67，不等整体批准。工程/合规/供应商/独审/财务/组织依赖继续开放，未开发；S7与高保真暂停。下一步必须由Owner明确批准R4-FINAL-CANDIDATE方可登记整体APPROVED。
+
+## R4整体产品签核生效（2026-12-01）
+Owner明确批准R4-FINAL-CANDIDATE，补充意见无；详[独立签核记录](ACCOUNT-01-final-signoff.md#7-独立整体签核记录2026-12-01)，提交2b72defd5d0d18b6e5f37eff623a84ec1a467f5f。S1-ACCOUNT-01 APPROVED，功能族1/67；所有工程及上线阻断、33项审计处置、43条NOT_RUN维持，未授权业务开发。后续进入S1-ACCOUNT-02会员与权益（U21）。前述待签核状态均为历史。
