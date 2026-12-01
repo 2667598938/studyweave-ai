@@ -1,4 +1,4 @@
-# AUTH-18 R1 Owner独立安全登录 · 待Owner评审
+# AUTH-18 R2 Owner独立安全登录 · 十项产品规则已批准
 基线5f5b3b867a29c0dd3234975b3e2bcf88bf37e361；AUTH-17 R2签核cf0e317361671898944f373e2ff485fb61c797e9。实际核对AUTH-11/13/17、D16、S5/03-control-plane-release-contract.md、05-owner-register.csv、02F START_HERE/REVIEW_ADDENDUM/contracts/INTEGRATION、O02/O22。沿AUTH-08–17安全底线、D14–17及02F独立审核、固定handler与同步紧急阻断；低风险直接发布为本轮明确候选，未批准不得擅开。仅产品工程研究，不开发、不创建真实管理员/凭据、不执行生产命令或审批。
 ## 1. 身份、入口及信任边界
 平台所有权（法律/治理关系）不等于运行时无限权限；OWNER是获准管理主体，不能隐式覆盖全部授权门。区分普通STUDENT、TEACHER业务角色、STAFF管理主体、OWNER管理主体、EMERGENCY限用途主体、WORKLOAD服务身份及基础设施控制面。管理主体单独principal_id、person_ref（用于独审真实人员区分，最小必要受控）、认证器、会话、角色及审计；同一自然人学生账号不自动继承Owner，Owner日常学习使用独立普通账号且按学生计量。初期支持一个真实Owner，不假定已存在其他人员。禁止公共注册、13种学生登录入口、邀请码、OAuth回调、用户找回流程直接创建/升级管理账户。独立HTTPS管理origin、独立WebAuthn RP ID（使用明确管理主机而非跨学生子域共享RP）、issuer/audience/cookie/会话namespace及Owner BFF；Cookie host-only、Secure/HttpOnly、SameSite及CSRF，固定origin allowlist，不共享localStorage/Cookie/Service Worker/缓存。学生身份和管理身份不可互换，管理端不代登录用户；后端每请求验证主体/环境/对象/动作及当前权威，隐藏路径、前端路由、IP、VPN或账号名称不提供授权。访问路径候选独立管理子域，具体域名未定；管理入口可叠加独立网络访问控制/设备策略，但不能作为唯一认证，也不要求固定家庭IP，故障须有受控独立恢复通道。桌面优先、移动端支持查看和止损及合格硬件认证，未通过端到端验证的写操作不开放。
@@ -41,3 +41,19 @@ Q10 Owner与AI：复用24模块O22/O02治理，真实审计/告警/复核，AI�
 - OWASP Authorization https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html 及 Transaction Authorization https://cheatsheetseries.owasp.org/cheatsheets/Transaction_Authorization_Cheat_Sheet.html （默认拒绝、每请求授权、绑定具体交易、一次性消费）。
 - Microsoft Entra emergency access https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access （独立应急路径、抗钓鱼凭据、演练及审计；仅借鉴，研序不复制全局管理员无限权限）。
 2026-12-01核对检索结果。2/12h/15min/5min、5钥、30min、24h等为候选参数，具体域、硬件、安全设施、独立人员、恢复可用性、生产运行成本未核。所有测试NOT_RUN。
+
+## R2 Owner签核（2026-12-01）
+用户明确选择R1 Q1–Q10推荐方案。
+1. 独立管理主体、HTTPS管理域、RP及会话与环境隔离，禁止普通登录和公开注册升权，受控初始化。
+2. 强制硬件绑定不可导出WebAuthn及本地用户验证，至少两枚独立主备用密钥，候选最多5枚，禁止短信、邮箱、TOTP及同步Passkey降级替代。
+3. 候选最多2个有效会话、12小时绝对期限、15分钟空闲期限、敏感操作5分钟近期强认证，禁止保持登录，具体命令单次确认。
+4. 独立管理人员身份，RBAC结合ABAC及最小授权，候选30分钟临时权限，分离职责及即时撤岗，Owner不自动获得全量私人数据权限。
+5. 允许有界L0及L1日常运营，固定白名单、影响范围和审计，L2沿02F真实独审，禁止同人或AI伪独审，无独审则阻断高风险执行。
+6. 复用唯一02F审批，真实不同人员、近期强认证、不可变差异、预算、对象、环境及版本核验，撤权或变更重新审核，审批及执行回执分离。
+7. 预设限时限用途应急权限及独立认证路径，固定限制性动作同步止损，证实重大事故可受控全站会话阻断，保留权利及恢复路径，事后复核和恢复独审，禁止紧急扩权。
+8. 主备用密钥及独立恢复信任根，全丢失需真实控制权证据、独审及至少24小时冷静期，证据不足拒绝恢复，正式公网生产前验证恢复方案。
+9. 合法权属、双方核验、独审、冷静期及新Owner强认证后原子交接，保护最后控制者，撤岗即时撤权，个人隐私权利独立。
+10. 复用24模块及O22/O02，真实审计、告警和复核，AI授权查询及草拟，Owner明确确认后Core执行获准低风险命令，禁止AI认证、审批及扩权，必要安全免费，Owner AI计量免扣且平台预算有效。
+补充意见（用户原文）：“以后还有员工啊客服啥之类的啊。”
+签核解释：单Owner模式只是初期人员配置，不是后台产品边界。明确纳入未来员工、客服、运营、财务、内容、审核、安全及运维等独立STAFF主体及岗位工作台；Owner保留全局组织治理视角，员工按职责及对象范围使用同一控制面，不能共享Owner账号或继承所有权。员工入职、受控邀请开户、岗位变更、临时授权、离职撤销、独审资格和案件分配为后续详细产品与工程研究项；不自动批准具体组织架构、低权限人员认证降级、客服读私人数据或任意发奖。高权限强认证及独审硬门不变；员工工作用途AI计量归属、权限和平台预算后续统一裁决，不借学生钱包或冒充Owner。
+状态APPROVED_PRODUCT_RULES。具体域名、硬件/恢复信任根、真实独审人员、低风险action白名单与员工权限矩阵均待验证，全部实际验收NOT_RUN。
