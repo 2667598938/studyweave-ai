@@ -1,0 +1,93 @@
+{
+  "scope": "isolated arithmetic and structural assertions; identity examples are illustrative, not concurrency tests",
+  "duration_fixture": {
+    "segments": [
+      {
+        "a": 0,
+        "b": 30,
+        "subject": "math"
+      },
+      {
+        "a": 20,
+        "b": 45,
+        "subject": null
+      },
+      {
+        "a": 60,
+        "b": 75,
+        "subject": "cs"
+      }
+    ],
+    "window": [
+      0,
+      90
+    ],
+    "result": {
+      "total": 60,
+      "unknown": 15,
+      "disputed": 10,
+      "subjects": {
+        "math": 20,
+        "cs": 15
+      }
+    }
+  },
+  "checks": [
+    {
+      "name": "duration union 60",
+      "pass": true
+    },
+    {
+      "name": "bucket conservation",
+      "pass": true
+    },
+    {
+      "name": "overlap disputed",
+      "pass": true
+    },
+    {
+      "name": "clipped half open",
+      "pass": true
+    },
+    {
+      "name": "adjacent no overlap",
+      "pass": true
+    },
+    {
+      "name": "cancel no revive",
+      "pass": true
+    },
+    {
+      "name": "reopen explicit",
+      "pass": true
+    },
+    {
+      "name": "same attempt identity",
+      "pass": true
+    },
+    {
+      "name": "occurrence stable across revision",
+      "pass": true
+    },
+    {
+      "name": "entity names unique",
+      "pass": true
+    },
+    {
+      "name": "operation IDs unique",
+      "pass": true
+    },
+    {
+      "name": "schema refs resolve",
+      "pass": true
+    },
+    {
+      "name": "all write idempotency",
+      "pass": true
+    },
+    {
+      "name": "event types unique",
+      "pass": true
+    }
+  ]
+}

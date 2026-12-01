@@ -1,0 +1,413 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+        },
+        "event_type": {
+          "const": "task.changed.v1"
+        },
+        "aggregate_id": {
+          "type": "string",
+          "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+        },
+        "aggregate_version": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,19})$"
+        },
+        "environment": {
+          "type": "string",
+          "enum": [
+            "TEST",
+            "STAGING",
+            "PRODUCTION"
+          ]
+        },
+        "occurred_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "task_id": {
+              "type": "string",
+              "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+            },
+            "version": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]{0,19})$"
+            },
+            "state": {
+              "type": "string",
+              "enum": [
+                "TODO",
+                "IN_PROGRESS",
+                "COMPLETED",
+                "CANCELLED"
+              ]
+            }
+          },
+          "required": [
+            "task_id",
+            "version",
+            "state"
+          ]
+        }
+      },
+      "required": [
+        "event_id",
+        "event_type",
+        "aggregate_id",
+        "aggregate_version",
+        "environment",
+        "occurred_at",
+        "payload"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+        },
+        "event_type": {
+          "const": "focus.changed.v1"
+        },
+        "aggregate_id": {
+          "type": "string",
+          "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+        },
+        "aggregate_version": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,19})$"
+        },
+        "environment": {
+          "type": "string",
+          "enum": [
+            "TEST",
+            "STAGING",
+            "PRODUCTION"
+          ]
+        },
+        "occurred_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "session_id": {
+              "type": "string",
+              "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+            },
+            "version": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]{0,19})$"
+            },
+            "state": {
+              "type": "string",
+              "enum": [
+                "RUNNING",
+                "PAUSED",
+                "ENDED"
+              ]
+            }
+          },
+          "required": [
+            "session_id",
+            "version",
+            "state"
+          ]
+        }
+      },
+      "required": [
+        "event_id",
+        "event_type",
+        "aggregate_id",
+        "aggregate_version",
+        "environment",
+        "occurred_at",
+        "payload"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+        },
+        "event_type": {
+          "const": "learning.evidence.changed.v1"
+        },
+        "aggregate_id": {
+          "type": "string",
+          "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+        },
+        "aggregate_version": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,19})$"
+        },
+        "environment": {
+          "type": "string",
+          "enum": [
+            "TEST",
+            "STAGING",
+            "PRODUCTION"
+          ]
+        },
+        "occurred_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "attempt_id": {
+              "type": "string",
+              "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+            },
+            "evidence_revision_id": {
+              "type": "string",
+              "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+            },
+            "validity": {
+              "type": "string",
+              "enum": [
+                "VALID",
+                "INVALID",
+                "PENDING",
+                "DISPUTED"
+              ]
+            }
+          },
+          "required": [
+            "attempt_id",
+            "evidence_revision_id",
+            "validity"
+          ]
+        }
+      },
+      "required": [
+        "event_id",
+        "event_type",
+        "aggregate_id",
+        "aggregate_version",
+        "environment",
+        "occurred_at",
+        "payload"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+        },
+        "event_type": {
+          "const": "learning.projection.invalidated.v1"
+        },
+        "aggregate_id": {
+          "type": "string",
+          "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+        },
+        "aggregate_version": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,19})$"
+        },
+        "environment": {
+          "type": "string",
+          "enum": [
+            "TEST",
+            "STAGING",
+            "PRODUCTION"
+          ]
+        },
+        "occurred_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "projection_ref": {
+              "type": "string",
+              "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+            },
+            "generation": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]{0,19})$"
+            }
+          },
+          "required": [
+            "projection_ref",
+            "generation"
+          ]
+        }
+      },
+      "required": [
+        "event_id",
+        "event_type",
+        "aggregate_id",
+        "aggregate_version",
+        "environment",
+        "occurred_at",
+        "payload"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+        },
+        "event_type": {
+          "const": "operation.receipt.changed.v1"
+        },
+        "aggregate_id": {
+          "type": "string",
+          "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+        },
+        "aggregate_version": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,19})$"
+        },
+        "environment": {
+          "type": "string",
+          "enum": [
+            "TEST",
+            "STAGING",
+            "PRODUCTION"
+          ]
+        },
+        "occurred_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "operation_id": {
+              "type": "string",
+              "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+            },
+            "state": {
+              "type": "string",
+              "enum": [
+                "ACCEPTED",
+                "COMMITTED",
+                "REJECTED",
+                "UNKNOWN"
+              ]
+            }
+          },
+          "required": [
+            "operation_id",
+            "state"
+          ]
+        }
+      },
+      "required": [
+        "event_id",
+        "event_type",
+        "aggregate_id",
+        "aggregate_version",
+        "environment",
+        "occurred_at",
+        "payload"
+      ]
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "event_id": {
+          "type": "string",
+          "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+        },
+        "event_type": {
+          "const": "automation.occurrence.changed.v1"
+        },
+        "aggregate_id": {
+          "type": "string",
+          "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+        },
+        "aggregate_version": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,19})$"
+        },
+        "environment": {
+          "type": "string",
+          "enum": [
+            "TEST",
+            "STAGING",
+            "PRODUCTION"
+          ]
+        },
+        "occurred_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "payload": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "occurrence_id": {
+              "type": "string",
+              "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+            },
+            "subscription_id": {
+              "type": "string",
+              "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+            },
+            "state": {
+              "type": "string",
+              "enum": [
+                "PENDING",
+                "CLAIMED",
+                "RUNNING",
+                "SUCCEEDED",
+                "FAILED",
+                "SKIPPED",
+                "CANCELLED",
+                "UNKNOWN"
+              ]
+            }
+          },
+          "required": [
+            "occurrence_id",
+            "subscription_id",
+            "state"
+          ]
+        }
+      },
+      "required": [
+        "event_id",
+        "event_type",
+        "aggregate_id",
+        "aggregate_version",
+        "environment",
+        "occurred_at",
+        "payload"
+      ]
+    }
+  ]
+}
