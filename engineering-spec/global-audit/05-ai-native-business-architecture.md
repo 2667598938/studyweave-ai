@@ -1,3 +1,5 @@
+> 现行计费规则以D14（engineering-spec/global-audit/09-unified-ai-metering.md）为准；此前本地AI默认0 YC的表述已被用户修订。Owner后台AI只计量不扣费。
+
 # AI原生产品架构 · 业务职责而非聊天壳
 继承BIND/ACTIVE/02D/03F，不新增服务部署或账本。统一运行时=上下文编排、混合路由、工具/Agent、可信门、GenUI与事件；Java Core唯一权威业务写入者，Python AI提出策略、计算/生成产物，Core复核提交。业务能力可在没有云模型时使用已审核内容与确定性工具。
 |业务场景|AI参与与触发|确定性/权威执行|用户可见结果及失败|
