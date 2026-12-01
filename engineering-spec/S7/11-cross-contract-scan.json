@@ -1,0 +1,59 @@
+{
+  "baseline": "671a2c0f79106c73b3e9d1f972556928951c8414",
+  "event_sources": [
+    "baseline/r2/engineering/contracts/events.schema.json",
+    "specs/02C/contracts/events.schema.json",
+    "specs/02D/contracts/events.schema.json",
+    "specs/02E/contracts/events.schema.json",
+    "specs/02F/contracts/events.schema.json",
+    "engineering-spec/S5/09-integration-events.schema.json",
+    "engineering-spec/S5/17-learning-runtime-events.schema.json",
+    "engineering-spec/S5/26-security-privacy-events.schema.json"
+  ],
+  "event_declarations": 49,
+  "event_name_duplicates": [],
+  "envelope_shapes": [
+    "actor_ref;aggregate_id;aggregate_version;event_id;occurred_at;payload;schema_version;trace_id;type / integer",
+    "event_id;event_type;occurred_at;payload / NONE",
+    "data;occurred_at;run_id;seq;type / NONE",
+    "data;event_id;occurred_at;type / NONE",
+    "aggregate_id;aggregate_version;environment;event_id;event_type;occurred_at;payload / string"
+  ],
+  "candidate_entities": 108,
+  "repeated_candidate_names": [
+    [
+      "Core:learning_attempts",
+      [
+        [
+          "Core",
+          "learning_attempts",
+          "ALTER",
+          "engineering-spec/S5/13-learning-runtime-entity-dictionary.csv",
+          "baseline/r2/engineering/contracts/core_schema.sql",
+          "EXISTING_NAME_FOUND"
+        ],
+        [
+          "Core",
+          "learning_attempts",
+          "ALTER_S5_R3_EXTENSION",
+          "engineering-spec/S6/05-service-entity-dictionary.csv",
+          "baseline/r2/engineering/contracts/core_schema.sql",
+          "EXISTING_NAME_FOUND"
+        ]
+      ]
+    ]
+  ],
+  "entity_name_mismatches": [
+    [
+      "Core",
+      "execution_consents",
+      "EXTEND_CONTRACT",
+      "engineering-spec/S5/06-physical-entity-dictionary.csv",
+      "",
+      "EXTEND_NAME_NOT_IN_SQL"
+    ]
+  ],
+  "actions": 144,
+  "actions_with_S6_mapping": 44,
+  "actions_with_original_tool_ref": 40
+}

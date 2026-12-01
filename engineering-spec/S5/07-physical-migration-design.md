@@ -13,3 +13,5 @@ M4 先隔离测试再受控切换；切换后历史账本保持不可变。回�
 为避免发布与领取竞态，所有涉及有效配置的Core写事务先获取同环境release_heads（初期粗粒度门，性能待测），再继承02D provider→circuit→credential→binding→model control→route head→tariff/cost→cost budget→活动额度scope→wallet→run control→task budget→grant→execution/reservation/allocation→permit→hold→证据/ledger/outbox的相对顺序。平台02F预算/授权锁与独立本地资源锁的最终嵌入位置仍需逐事务核准，当前不是可执行全局锁序；任何仍先持后级再取release head的旧路径禁止同时启用。活动修订切换不应重置同一活动承诺的总限额，按共享限额identity迁移。采用版本CAS，不持事务外呼。
 ## 合同冻结门
 实际SQL迁移、数据库锁顺序、完整OpenAPI合并、历史数据回填、02F合法profile、商品政策与支付均未完成。禁止据此启动生产。08接口片段、09事件片段和10迁移矩阵仅支撑下一轮集成。
+
+S7 R1实表核查修订：原06 execution_consents不是历史表，统一扩展02C billing_consents，保留已有唯一预算与初始报价绑定、ONCE/TASK及步骤限制；新执行报价的类型化绑定需专项迁移，平台授权继续02F。详见S7/13，不建立第二授权体系。

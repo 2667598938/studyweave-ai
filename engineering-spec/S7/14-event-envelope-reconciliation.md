@@ -1,0 +1,4 @@
+# 事件封装统一（候选）
+实际扫描8份events.schema.json：49个事件声明、未发现同名事件常量；字段集合存在5种封装（08/11记录）。R2 type+schema_version+aggregate_version整数+trace；02C event_type+payload且无聚合版本；02D SSE run_id/seq/type/data；另有type/event_id/data型；S5 event_type+aggregate_version字符串+environment+payload。不是同一个通道的五个可随意互换版本。
+保留三类通道：Core业务outbox、Core用户sync、AI SSE run_events。Core outbox未来统一canonical envelope候选：event_id、event_type（含事件版本）、schema_version、producer_domain、environment、aggregate_type/id/version(十进制字符串)、occurred_at、trace_id、causation/operation ref（确有证据时）、typed payload。旧整数版本需精确转换，环境/聚合ID/版本/trace若缺失，不生成假值；从可信原始事务或已注册producer映射取得，否则标LEGACY_UNMAPPED，禁止消费为新权威副作用，保留原事件用于受控审计。类型名与schema版本一致性由注册表约束，不靠后缀猜测。对02E/02F旧data型事件，先判通道/producer语义再映射，不强制当Core事件。SSE保留run_id/seq/type/data；独立sync cursor不得与aggregate_version比较。任何桥接仅为同一业务事实投影，保留source_event_id和语义operation_id，不能触发第二次扣费、grant或发布。消费者inbox与本地投影同事务，未知事件/schema拒绝或隔离；遇缺口拉权威快照，不用事件直接恢复撤回内容。
+最终每类事件必须明确生产事务、订阅者、数据最小化、去重键、重放和版本升级。当前只完成声明清单与封装兼容策略，未生成全部标准事件schema或执行消费者测试。

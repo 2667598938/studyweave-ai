@@ -1,0 +1,14 @@
+# S7 R1 合同统一权威与已发现冲突处置
+固定基线 671a2c0f79106c73b3e9d1f972556928951c8414。01–04为18份OpenAPI中429个操作声明、12组同方法/归一相对路径重合、491个Schema声明及37组同名Schema；没有发现重复operationId。是顶层缩进扫描/JSON解析，不是完整YAML解析；服务器基址、路径级参数、alias、参数类型及security覆盖仍需语义解析。417个不同归一路径键仅为该扫描口径，不能当实际接口数。12列12组处置候选，不能直接将短S5片段覆盖旧接口。
+## 统一API方式
+保持历史客户端合法请求及稳定operation ID或显式版本适配；同一动作只能有一个权威Core handler和幂等域。不同版本语义不得静默互换。先确定服务base URL及网关路由，再比较method+normalized path，静态路径优先，路径参数名差异不形成新操作。将旧完整schema以源命名空间保留，解析YAML anchors/aliases与所有$ref后逐组件比较；完全等价才合并，不等价分别命名或引入显式版本。Error不能以S5简化trace_id替换R2 request_id/可选details；候选规范Error至少含code,message,request_id，可扩展trace_id及受控details；旧响应按原版本投影。不同服务的认证声明须统一实际session/mTLS+scope验证，不能因合并丢失安全规则。HTTP 202 accepted不是业务完成；禁止把未接入路径标可用。正式统一OpenAPI需标准解析器/lint及请求响应实例验证，当前未生成。
+## 实体扫描及具体裁决
+22份SQL扫描240个CREATE TABLE声明（Core194/AI46），同域表名未重复，REFERENCES名称均有同域声明。正则还捕获6条ALTER文本，其中02C的MODIFY allocation_ordinal位于注释，不是实际执行；另有注释中的唯一索引待完成，不能说全部迁移已执行。02B DROP CHECK provider_registry_chk_1依赖实际MySQL约束名，M0须SHOW CREATE TABLE核实。FK列类型、顺序、索引、CHECK、大小写和运行时数据尚未验证。
+S5/S6共108个候选实体记录、107个不同域+名：56条NEW未在历史SQL定义，51条EXTEND/ALTER名称存在，1条EXTEND名称不存在。learning_attempts在R3和S6各一次：保留R3评分/曝光/证据字段，加S6 assignment绑定，不生成第二表；正式字段类型、兼容投影及历史回填合并。
+发现execution_consents被标EXTEND_CONTRACT而历史真正存在billing_consents：选择扩展billing_consents，保留原ID、预算/ONCE/TASK/step_limit/consent_hash与状态；旧budget_id和initial_quote_id必填唯一，新的执行报价引用与本地/零价情况需通过expand/backfill/typed binding修订，不简单全部nullable。owner/platform仍沿02F授权；不在学生表创建假授权。S5 06实体名同步修订，S7 09保留原扫描证据。旧型报价与新执行报价二选一或明确兼容映射，禁止两个活动授权独立使用同一预算。
+## 配置与发布收敛
+现有owner_policy_versions/owner_feature_flags、route_policy_heads、model_release_controls及sw_*_heads保留各域权威事实；S5 release_heads只协调经过批准的配置发布集合，不自动替代每个资源安全水位。候选设计：对同一配置key，注册唯一写handler及head authority；全局manifest引用不可变域版本并验证相容，旧同义读入口只投影；紧急限制、ACL、墓碑和源撤回即时权威优先于manifest。不能让全局回滚复活旧域head/旧许可。需要逐域写路径和锁图证明后才能冻结。
+## 编码及单位
+旧ULID regex允许首位超过7，S5严格128bit编码；新ID严格检查，旧实际数据未盘点则不自动修复历史ID。U64字符串正则20位仍接受超过18446744073709551615；服务端数值范围与schema边界测试必须存在。金额/YC/版本禁止JS Number浮点丢精度，采购成本原DECIMAL(24,8)独立。原R2及增量事件/HTTP数字类型不可直接互转，超范围或未知必须拒绝或保留原始证据。
+## 生产锁序
+已核02C/02D局部偏序及02F同步限制补充；仍未扫描并证明所有事务全局无环，不能声称S5粗粒度release/principal锁候选已经冻结。退款、配置激活、03G membership/source/cleanup、02F平台budget、学生wallet和旧run gate要逐命令列锁资源及排序；无跨库锁或网络调用夹在事务内。真实MySQL两个连接竞争、故障及重放测试为门。

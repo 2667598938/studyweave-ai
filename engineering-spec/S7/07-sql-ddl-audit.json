@@ -1,0 +1,67 @@
+{
+  "baseline": "671a2c0f79106c73b3e9d1f972556928951c8414",
+  "method": "regex statement and reference names; not SQL grammar, FK type or execution validation",
+  "sources": [
+    "baseline/r2/engineering/contracts/core_schema.sql",
+    "baseline/r2/engineering/contracts/ai_schema.sql",
+    "specs/owner-console/02_接口与数据库/owner_additive.sql",
+    "specs/02A/contracts/core_additive.sql",
+    "specs/02B/contracts/core_additive.sql",
+    "specs/02C/contracts/core_additive.sql",
+    "specs/02D/contracts/core_additive.sql",
+    "specs/02E/contracts/core_additive.sql",
+    "specs/02F/contracts/core_additive.sql",
+    "specs/02A/contracts/ai_additive.sql",
+    "specs/02D/contracts/ai_additive.sql",
+    "specs/02E/contracts/ai_additive.sql",
+    "specs/03A/contracts/core_additive.sql",
+    "specs/03B/contracts/core_additive.sql",
+    "specs/03C/contracts/core_additive.sql",
+    "specs/03D/contracts/core_additive.sql",
+    "specs/03E/contracts/core_additive.sql",
+    "specs/03F/contracts/core_additive.sql",
+    "specs/03G/contracts/core_additive.sql",
+    "specs/03C/contracts/ai_additive.sql",
+    "specs/03D/contracts/ai_additive.sql",
+    "specs/03F/contracts/ai_additive.sql"
+  ],
+  "create_table_occurrences": 240,
+  "by_domain": {
+    "Core": 194,
+    "AI": 46
+  },
+  "duplicate_domain_table_names": [],
+  "unresolved_reference_names": [],
+  "alter_statements": [
+    [
+      "provider_registry",
+      "specs/02A/contracts/core_additive.sql",
+      "ADD CONSTRAINT fk_provider_active_cred FOREIGN KEY (id,active_credential_id) REFERENCES provider_credentials(provider_id,id),\n ADD CONSTRAINT fk_provider_active_auth FOREIGN KEY (id,active_authorization_id) REFERENCES provider_authorizations(provider_id,id)"
+    ],
+    [
+      "provider_registry",
+      "specs/02B/contracts/core_additive.sql",
+      "DROP CHECK provider_registry_chk_1, ADD CONSTRAINT ck_provider_release_state CHECK (state IN ('DRAFT','ENABLED','SUSPENDED'))"
+    ],
+    [
+      "provider_registry",
+      "specs/02B/contracts/core_additive.sql",
+      "ADD COLUMN release_epoch BIGINT UNSIGNED NOT NULL DEFAULT 1"
+    ],
+    [
+      "model_release_controls",
+      "specs/02B/contracts/core_additive.sql",
+      "ADD CONSTRAINT fk_active_release_revision FOREIGN KEY (model_id,active_revision_id) REFERENCES model_release_revisions(model_id,id)"
+    ],
+    [
+      "quota_allocations",
+      "specs/02C/contracts/core_additive.sql",
+      "ADD COLUMN allocation_ordinal INT UNSIGNED NULL"
+    ],
+    [
+      "quota_allocations",
+      "specs/02C/contracts/core_additive.sql",
+      "MODIFY allocation_ordinal INT UNSIGNED NOT NULL"
+    ]
+  ]
+}
