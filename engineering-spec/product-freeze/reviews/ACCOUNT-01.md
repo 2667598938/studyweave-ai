@@ -25,3 +25,6 @@ Java Core统一身份及session；注册provider adapter，OAuth state/防CSRF�
 
 ## AUTH-03签核与AUTH-04评审
 [AUTH-03 R2](AUTH-03.md) 六项产品规则获准（6位、5min/60s/5次、合法邮箱与风险限制、多供应商、用户免费、Owner受控中英模板）；进入[AUTH-04短信](AUTH-04.md)。短信规则另行审批，未实际接入。
+
+## AUTH-04签核与AUTH-05评审
+[AUTH-04 R2](AUTH-04.md) 七项规则明确批准，首期+86、免费短信、PNVS优先验证；进入 [AUTH-05 密码设置与修改](AUTH-05.md)，Owner协助重置为候选，用户本人设置密码，恢复细节待AUTH-09。未开发。
