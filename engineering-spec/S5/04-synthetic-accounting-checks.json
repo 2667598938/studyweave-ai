@@ -1,0 +1,126 @@
+{
+  "scope": "seven isolated arithmetic checks; no transactions or provider tests",
+  "pricing": [
+    {
+      "id": "local_normal",
+      "input": {
+        "B": "100",
+        "d": "0",
+        "max": "100",
+        "p": "STUDENT"
+      },
+      "result": {
+        "base": "100",
+        "promo": "0",
+        "cap": "0",
+        "purpose": "0",
+        "charge": "100"
+      },
+      "pass": true
+    },
+    {
+      "id": "local_free",
+      "input": {
+        "B": "100",
+        "d": "10000",
+        "max": "0",
+        "p": "STUDENT"
+      },
+      "result": {
+        "base": "100",
+        "promo": "100",
+        "cap": "0",
+        "purpose": "0",
+        "charge": "0"
+      },
+      "pass": true
+    },
+    {
+      "id": "owner",
+      "input": {
+        "B": "100",
+        "d": "0",
+        "max": "0",
+        "p": "OWNER"
+      },
+      "result": {
+        "base": "100",
+        "promo": "0",
+        "cap": "0",
+        "purpose": "100",
+        "charge": "0"
+      },
+      "pass": true
+    },
+    {
+      "id": "discount_round",
+      "input": {
+        "B": "101",
+        "d": "5000",
+        "max": "100",
+        "p": "STUDENT"
+      },
+      "result": {
+        "base": "101",
+        "promo": "50",
+        "cap": "0",
+        "purpose": "0",
+        "charge": "51"
+      },
+      "pass": true
+    },
+    {
+      "id": "cap",
+      "input": {
+        "B": "100",
+        "d": "2000",
+        "max": "60",
+        "p": "STUDENT"
+      },
+      "result": {
+        "base": "100",
+        "promo": "20",
+        "cap": "20",
+        "purpose": "0",
+        "charge": "60"
+      },
+      "pass": true
+    },
+    {
+      "id": "internal",
+      "input": {
+        "B": "100",
+        "d": "0",
+        "max": "0",
+        "p": "PLATFORM"
+      },
+      "result": {
+        "base": "100",
+        "promo": "0",
+        "cap": "0",
+        "purpose": "100",
+        "charge": "0"
+      },
+      "pass": true
+    }
+  ],
+  "expiredGrant": {
+    "before": {
+      "issued": 100,
+      "available": 0,
+      "reserved": 40,
+      "consumed": 30,
+      "expired": 30,
+      "revoked": 0
+    },
+    "after": {
+      "issued": 100,
+      "available": 0,
+      "reserved": 0,
+      "consumed": 55,
+      "expired": 45,
+      "revoked": 0
+    },
+    "pass": true
+  }
+}

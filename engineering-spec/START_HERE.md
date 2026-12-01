@@ -24,3 +24,5 @@
 [横向智能与技术可行性](horizontal-intelligence/START_HERE.md)：记忆、主动智能、多模态、部署容量及降级；下一步完整页面设计与统一工程契约。
 
 [全产品页面与交互设计](S2/full-product/START_HERE.md)：35用户/教师页面族、24 Owner模块、144历史操作组映射与新增能力；后续S5统一契约。
+
+[S5统一工程契约](S5/START_HERE.md)：50冲突分派、账务与配置发布逻辑迁移；后续物理DDL/API/事件统一。

@@ -1,3 +1,5 @@
+> S5迁移提示（2026-12-01）：D14–D17已改变旧模型专属计费前提。参见 [S5统一计费合同](../../../engineering-spec/S5/02-unified-billing-contract.md) 与 [配置发布](../../../engineering-spec/S5/03-control-plane-release-contract.md)。下文为历史增量输入；旧SQL/API未完成迁移，禁止直接启用新收费或平台外呼。原安全及账本不变量保留。
+
 # 02D 共享权威契约：调度、上下文与出站治理
 
 ## 0. 范围与基线裁决
