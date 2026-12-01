@@ -54,3 +54,5 @@ Owner已明确批准A1–A6/B1–B7共13项裁决；AUTH-01 R4及AUTH-02–20产
 
 ## 当前有效进度 · ACCOUNT-01整体批准（2026-12-01）
 用户明确批准R4-FINAL-CANDIDATE，补充意见无；独立整体签核见 reviews/ACCOUNT-01-final-signoff.md §7（提交2b72defd5d0d18b6e5f37eff623a84ec1a467f5f）。S1-ACCOUNT-01 APPROVED，正式功能族1/67；43项验收NOT_RUN及全部工程/上线阻断保留。下一项S1-ACCOUNT-02会员与权益DISCUSSING，见reviews/ACCOUNT-02.md及16项候选子功能登记，MEM-01会员定位与等级体系待评审，0/16。真实支付、商业上线、业务开发、统一PRD冻结、S7与高保真仍暂停。原67/144/59分母不变；公开首页及员工组织治理专题继续保留。
+
+MEM-01 R2已签核（含用户明确四档付费、最低档软件功能+少量本地模型Token修订），FREE不算付费层。MEM-02 DISCUSSING，43行候选权益矩阵待评审，ACCOUNT-02子功能1/16批准、1讨论、14未评审。ACCOUNT-01整体已批准，全族1/67。实际验收NOT_RUN，开发/商业上线/统一PRD/S7及高保真继续暂停。
