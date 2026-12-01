@@ -49,3 +49,6 @@ Java Core统一身份及session；注册provider adapter，OAuth state/防CSRF�
 
 ## AUTH-11签核与AUTH-12评审
 [AUTH-11 R2](AUTH-11.md) 九项产品规则获准：10有效会话、普通/持久/MFA时限、设备记忆、远程退出、Web BFF及权威撤销、通知及历史、任务连续性、Owner治理和免费安全操作。进入[AUTH-12 异常登录及风险验证](AUTH-12.md)。五级风险、可解释硬门、网络误判防护、累计限流、通信预算及策略发布为候选；真实风险信号、阈值及验收未验证。未开发。
+
+## AUTH-12签核与AUTH-13评审
+[AUTH-12 R2](AUTH-12.md) 九项风险规则获准。进入[AUTH-13 双重身份认证](AUTH-13.md)，TOTP、Passkey、普通二次验证与合格MFA区分、统一13入口、认证器更换、恢复、会话及Owner抗钓鱼上线门均为候选；AUTH-02/09/11/12已签核规则不重投。未开发。
