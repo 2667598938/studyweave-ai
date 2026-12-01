@@ -16,3 +16,6 @@
 Java Core统一身份及session；注册provider adapter，OAuth state/防CSRF、支持时PKCE及nonce、固定回调、服务端code交换并验证issuer/audience/subject；不信任客户端身份。密码Argon2id等成熟哈希，验证码短期一次性/次数限制/发送冷却，通用错误防枚举；会话HttpOnly/Secure/SameSite等适配、撤销、设备列表、安全通知。O22/O23为渠道/安全/隐私责任；O19仅布局与文案，O03账号治理；凭据只写不回显，发布/灰度/禁用有审计，AI只查询聚合或草拟策略。没有实际适配器、商户认证或发送实测。
 ## 当前仅询问渠道范围（下一轮逐项讨论）
 建议完整设计邮箱、手机号、微信、QQ、抖音；首期邮箱为可独立上线基础，短信及社交按资质/实际集成通过后启用；Google/Apple等待用户决定。询问用户是否同意五类纳入，是否再加Google/Microsoft/Apple/GitHub或其他。随后逐项确认密码/验证码、是否强制绑定手机号、注册和绑定、恢复、设备/安全、Owner控制及界面，不在本次提前替用户冻结。状态DISCUSSING。验收候选：各渠道成功/取消/失败、同账号多入口、重复身份拒绝、最后登录方式保护、provider不可用、Owner MFA、验证码限流，均NOT_RUN。
+
+## R2 决策更新（2026-12-01）
+用户明确批准13种登录渠道范围，见 [AUTH-01](AUTH-01.md) 及 [渠道清单](ACCOUNT-01-channels.csv)。覆盖先前“五类建议、其他待选”的旧段落，不等于批准接入批次及其他产品规则。[AUTH-02注册草案](AUTH-02.md) 当前待讨论；[20项子功能登记](ACCOUNT-01-subfeatures.csv)。ACCOUNT-01总体仍DISCUSSING，PLAN-01继续暂缓。
