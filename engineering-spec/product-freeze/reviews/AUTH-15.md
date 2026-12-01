@@ -1,4 +1,4 @@
-# AUTH-15 R1 邀请码与注册限制 · 待Owner评审
+# AUTH-15 R2 邀请码与注册限制 · 九项产品规则已批准
 基线 fd2a7555ef06673698d4d63f4073c360a547d5e2；AUTH-14 R2签核 033383346713bc4d7b7caa820b04f1e9f7e532ea。复核AUTH-02/14、ACCOUNT-01及登记；沿D14/15/16/17、AUTH-01/03/04/08/09/11/12/13既有规则。当前真实交易及商业上线禁用。仅研究产品与工程逻辑，不开发、不发真实邀请码、不发正式Token。
 ## 1. 产品范围与语义
 注册准入（ADMISSION）、邀请推广归因（REFERRAL）、注册运营活动（CAMPAIGN）、会员/Token兑换（REDEMPTION）为不同契约，不共用授权凭据。邀请码仅赋予尝试开户资格，不证明身份、不是登录凭据、不是密码重置、不能授予Owner/教师/管理员、会员或Token。默认公开注册及不默认赠送Token沿AUTH-02不重投。游客权限及额度沿AUTH-14，未注册仍可公开学习；无合法开户资格不承接游客数据。首期建议平台邀请码准入及渠道归因，普通用户个人邀请链接可分批开放；邀请奖励引擎仅保留D16候选，默认关闭，金额、发放条件及撤销政策未批准不实际发放。兑换码专项另审。
@@ -39,3 +39,16 @@ Q8 Owner治理：复用现有24模块，动态模式/批次/额度/活动/界面
 Q9 隐私、AI与费用：必要注册、邀请码核验及申诉免费，不扣Token；最小化归因、无通讯录/默认营销/多级分销，AI只分析草拟，Owner计量免扣（推荐）/首期关闭AI运营分析，其他安全隐私免费规则不变。
 ## 13. 公开研究依据
 OWASP OAT-019 Account Creation https://owasp.github.io/www-project-automated-threats-to-web-applications/assets/oats/EN/OAT-019_Account_Creation.html ；OWASP API Security 2023 API4/API6 https://owasp.org/projects/api-security-project ；OWASP Bot Management https://cheatsheetseries.owasp.org/cheatsheets/Bot_Management_and_Anti-Automation_Cheat_Sheet.html ；OWASP Forgot Password https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html （仅借鉴秘密随机、过期、受控使用及防泄漏原则，邀请码不是恢复凭据）。2026-12-01检索。候选有效期、次数、归因窗口与产品规则为研序建议，不是标准规定；未验证安全、合规或实际经营效果。
+
+## R2 Owner签核（2026-12-01）
+用户明确选择R1 Q1–Q9推荐方案，补充意见：无。
+1. 沿AUTH-02支持公开、邀请制、暂停三态及定时切换，已有登录、恢复及游客不受新开户限制。
+2. 支持平台单次码及有限多次码，可绑定核验资格，候选单次7天1次、多次30天20次，后台可调，禁止无限码。
+3. 完整身份验证及明确开户时原子核销，预检及点击不消耗，暂停及撤销阻止未提交开户，幂等防重复。
+4. 全局、渠道、批次、时段及并发硬限额，具体数值实测后确定，保留安全通信预算及已有用户优先。
+5. 支持平台渠道及普通用户个人邀请链接分批启用，仅单层归因，不自动授予准入，注册前明确选择可清除，候选7天归因窗口。
+6. 默认关闭奖励及自动赠Token，后续允许受控单层非现金促销Token活动，独立资格、预算及唯一账本，具体奖励规则另审。
+7. 多维限流、风险挑战及证据复核，不因VPN校园网络单独封号，不强制双绑，不承诺识别所有重复自然人。
+8. 复用已有24模块，支持模式、批次、额度、活动、界面及统计动态配置，版本预览、灰度、回滚及独审，禁止万能码及绕过安全门。
+9. 必要注册、邀请码验证及申诉免费不扣Token，最小化归因，不读取通讯录、不默认营销、不做多级分销，AI仅分析及草拟，Owner计量免扣。
+状态APPROVED_PRODUCT_RULES。有效期及次数为候选默认值；具体容量、发奖条件/金额、归因及历史数据保留、独审和上线条件仍待验证。未发行真实邀请码、未发奖励，全部实际验收NOT_RUN。
