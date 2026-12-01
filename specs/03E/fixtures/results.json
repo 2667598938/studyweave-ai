@@ -1,0 +1,363 @@
+{
+  "nodes": 921,
+  "excluded_tasks": 4,
+  "edges": 124,
+  "types": {
+    "REQ": 94,
+    "REC": 22,
+    "RELATED": 8
+  },
+  "connected_nodes": 167,
+  "isolated_nodes": 754,
+  "aliases": 12,
+  "scope_counts": {
+    "408": 389,
+    "301": 244,
+    "302": 151,
+    "201": 77,
+    "204": 76,
+    "CTRL_UNSCOPED": 108,
+    "101": 96
+  },
+  "graph_hash": "ae9b34404df307ca8aa154b4a22b40f23b71649e739a306dec286d2ee79d45df",
+  "paths": [
+    {
+      "target": "K-DS04-013",
+      "label": "遍历序列重建",
+      "scope": "408",
+      "state": "CANDIDATE_PLAN",
+      "steps": [
+        {
+          "id": "K-DS04-001",
+          "label": "树的术语",
+          "incoming": []
+        },
+        {
+          "id": "K-DS04-003",
+          "label": "二叉树性质",
+          "incoming": [
+            "E001"
+          ]
+        },
+        {
+          "id": "K-DS04-007",
+          "label": "二叉链表",
+          "incoming": [
+            "E002"
+          ]
+        },
+        {
+          "id": "K-DS04-008",
+          "label": "前序遍历",
+          "incoming": [
+            "E003"
+          ]
+        },
+        {
+          "id": "K-DS04-009",
+          "label": "中序遍历",
+          "incoming": [
+            "E004"
+          ]
+        },
+        {
+          "id": "K-DS04-013",
+          "label": "遍历序列重建",
+          "incoming": [
+            "E008",
+            "E009"
+          ]
+        }
+      ],
+      "assumption": "SANDBOX_ONLY; no verified mastery or syllabus; no edge does not prove no prerequisite",
+      "edge_ids": [
+        "E001",
+        "E002",
+        "E003",
+        "E004",
+        "E008",
+        "E009"
+      ]
+    },
+    {
+      "target": "K-DS04-011",
+      "label": "层序遍历",
+      "scope": "408",
+      "state": "CANDIDATE_PLAN",
+      "steps": [
+        {
+          "id": "K-DS03-008",
+          "label": "顺序队列",
+          "incoming": []
+        },
+        {
+          "id": "K-DS04-001",
+          "label": "树的术语",
+          "incoming": []
+        },
+        {
+          "id": "K-DS04-003",
+          "label": "二叉树性质",
+          "incoming": [
+            "E001"
+          ]
+        },
+        {
+          "id": "K-DS04-007",
+          "label": "二叉链表",
+          "incoming": [
+            "E002"
+          ]
+        },
+        {
+          "id": "K-DS04-011",
+          "label": "层序遍历",
+          "incoming": [
+            "E006",
+            "E007"
+          ]
+        }
+      ],
+      "assumption": "SANDBOX_ONLY; no verified mastery or syllabus; no edge does not prove no prerequisite",
+      "edge_ids": [
+        "E001",
+        "E002",
+        "E006",
+        "E007"
+      ]
+    },
+    {
+      "target": "K-MA02-013",
+      "label": "拉格朗日中值定理",
+      "scope": "301",
+      "state": "CANDIDATE_PLAN",
+      "steps": [
+        {
+          "id": "K-MA01-005",
+          "label": "函数极限",
+          "incoming": []
+        },
+        {
+          "id": "K-MA01-016",
+          "label": "闭区间连续函数性质",
+          "incoming": []
+        },
+        {
+          "id": "K-MA02-001",
+          "label": "导数定义",
+          "incoming": [
+            "E059"
+          ]
+        },
+        {
+          "id": "K-MA02-011",
+          "label": "费马定理",
+          "incoming": [
+            "E065"
+          ]
+        },
+        {
+          "id": "K-MA02-012",
+          "label": "罗尔定理",
+          "incoming": [
+            "E066",
+            "E067"
+          ]
+        },
+        {
+          "id": "K-MA02-013",
+          "label": "拉格朗日中值定理",
+          "incoming": [
+            "E068"
+          ]
+        }
+      ],
+      "assumption": "SANDBOX_ONLY; no verified mastery or syllabus; no edge does not prove no prerequisite",
+      "edge_ids": [
+        "E059",
+        "E065",
+        "E066",
+        "E067",
+        "E068"
+      ]
+    },
+    {
+      "target": "K-LA05-005",
+      "label": "相似对角化",
+      "scope": "302",
+      "state": "CANDIDATE_PLAN",
+      "steps": [
+        {
+          "id": "K-LA05-002",
+          "label": "特征值",
+          "incoming": []
+        },
+        {
+          "id": "K-LA05-003",
+          "label": "特征向量",
+          "incoming": []
+        },
+        {
+          "id": "K-LA05-005",
+          "label": "相似对角化",
+          "incoming": [
+            "E080",
+            "E081"
+          ]
+        }
+      ],
+      "assumption": "SANDBOX_ONLY; no verified mastery or syllabus; no edge does not prove no prerequisite",
+      "edge_ids": [
+        "E080",
+        "E081"
+      ]
+    },
+    {
+      "target": "K-EN05-004",
+      "label": "复杂句英译汉",
+      "scope": "201",
+      "state": "CANDIDATE_PLAN",
+      "steps": [
+        {
+          "id": "K-EN02-001",
+          "label": "句子成分",
+          "incoming": []
+        },
+        {
+          "id": "K-EN02-002",
+          "label": "五类基本句型",
+          "incoming": []
+        },
+        {
+          "id": "K-EN02-025",
+          "label": "主干识别",
+          "incoming": [
+            "E089",
+            "E090"
+          ]
+        },
+        {
+          "id": "K-EN05-004",
+          "label": "复杂句英译汉",
+          "incoming": [
+            "E092"
+          ]
+        }
+      ],
+      "assumption": "SANDBOX_ONLY; no verified mastery or syllabus; no edge does not prove no prerequisite",
+      "edge_ids": [
+        "E089",
+        "E090",
+        "E092"
+      ]
+    },
+    {
+      "target": "K-EN06-005",
+      "label": "图表作文",
+      "scope": "204",
+      "state": "CANDIDATE_PLAN",
+      "steps": [
+        {
+          "id": "K-EN06-005",
+          "label": "图表作文",
+          "incoming": []
+        }
+      ],
+      "assumption": "SANDBOX_ONLY; no verified mastery or syllabus; no edge does not prove no prerequisite",
+      "edge_ids": []
+    },
+    {
+      "target": "K-CT02-012",
+      "label": "闭环传递函数",
+      "scope": "CTRL_UNSCOPED",
+      "state": "CANDIDATE_PLAN",
+      "steps": [
+        {
+          "id": "K-CT01-002",
+          "label": "闭环反馈",
+          "incoming": []
+        },
+        {
+          "id": "K-CT02-004",
+          "label": "拉普拉斯变换",
+          "incoming": []
+        },
+        {
+          "id": "K-CT02-006",
+          "label": "传递函数",
+          "incoming": [
+            "E102"
+          ]
+        },
+        {
+          "id": "K-CT02-012",
+          "label": "闭环传递函数",
+          "incoming": [
+            "E101",
+            "E103"
+          ]
+        }
+      ],
+      "assumption": "SANDBOX_ONLY; no verified mastery or syllabus; no edge does not prove no prerequisite",
+      "edge_ids": [
+        "E101",
+        "E102",
+        "E103"
+      ]
+    },
+    {
+      "target": "K-PO01-021",
+      "label": "资本与剩余价值",
+      "scope": "101",
+      "state": "CANDIDATE_PLAN",
+      "steps": [
+        {
+          "id": "K-PO01-021",
+          "label": "资本与剩余价值",
+          "incoming": []
+        }
+      ],
+      "assumption": "SANDBOX_ONLY; no verified mastery or syllabus; no edge does not prove no prerequisite",
+      "edge_ids": []
+    }
+  ],
+  "ambiguous_alias": {
+    "state": "AMBIGUOUS",
+    "ids": [
+      "K-CO03-023",
+      "K-OS04-011"
+    ]
+  },
+  "limited_path": {
+    "state": "LIMIT",
+    "steps": []
+  },
+  "blocked_path": {
+    "state": "DEPENDENCY_UNAVAILABLE",
+    "steps": []
+  },
+  "candidate_expansion": {
+    "state": "CANDIDATE_ONLY",
+    "nodes": [
+      "K-DS04-008",
+      "K-DS04-009",
+      "K-DS04-010",
+      "K-DS04-011",
+      "K-DS04-012",
+      "K-DS04-013",
+      "K-DS04-014",
+      "K-DS04-015"
+    ],
+    "edges": [
+      "E008",
+      "E009",
+      "E011",
+      "E012",
+      "E013",
+      "E035",
+      "E036",
+      "E037"
+    ],
+    "truncated": false
+  }
+}

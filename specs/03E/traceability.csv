@@ -1,0 +1,9 @@
+﻿id,title,page,api,db,maturity,file
+KG-01,概念实体及同义词治理,所有者·知识实体管理 / 学生·知识搜索,GET /v3/graph/resolve；POST /owner/v3/graph/aliases,sw_graph_alias_revisions；复用 kg_topic_candidates.canonical_knowledge_id,L1,features/KG-01.md
+KG-02,有类型关系与证据建模,所有者·图谱编辑,POST /owner/v3/graph/edge-drafts；GET /owner/v3/graph/edge-revisions/{id},sw_graph_edge_revisions、sw_graph_edge_evidence；复用 knowledge_edges 和 knowledge_versions,L1,features/KG-02.md
+KG-03,依赖图校验与循环诊断,所有者·关系审核队列,POST /owner/v3/graph/validate,sw_graph_releases、sw_graph_release_members,L1,features/KG-03.md
+KG-04,图谱版本与发布撤回,所有者·图谱版本 / 学生·知识地图,POST /owner/v3/graph/releases；POST /owner/v3/graph/releases/{id}/submit；GET /v3/graph/active,sw_graph_releases、sw_graph_release_members、sw_graph_heads；复用 owner_change_requests、review_records、outbox,L1,features/KG-04.md
+KG-05,学习路径推导与解释,学生·知识地图 / 今日学习计划,POST /v3/graph/learning-path,复用 sw_graph_heads；路径结果为短期签名快照，不新增第二套学习计划,L1,features/KG-05.md
+KG-06,图谱检索扩展与GraphRAG,AI Copilot·检索证据抽屉,POST /internal/v3/graph/expand；POST /internal/v3/graph/evidence-candidates,复用03C read-snapshot、03D evidence set、sw_graph_release_members；新增 sw_graph_chunk_links,L1,features/KG-06.md
+KG-07,跨科图谱与知识可视化,学生·知识地图 / 所有者·覆盖审计,GET /v3/graph/active；POST /v3/graph/learning-path,03A scope mappings / kg_syllabus_releases；不另建学科主数据,L1,features/KG-07.md
+KG-08,图谱质量评测与后台运营,所有者·图谱质量中心,GET /owner/v3/graph/quality；POST /owner/v3/graph/validate,复用02E eval_runs及03D eval协议；不另建评测权威表,L1,features/KG-08.md

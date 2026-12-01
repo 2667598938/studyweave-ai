@@ -1,0 +1,13 @@
+Counter({'CONCEPT_CANDIDATE': 921, 'DISCOVERY_TASK': 4})
+Counter({'408': 389, '301': 244, '302': 151, 'CTRL_UNSCOPED': 108, '101': 96, '201': 77, '204': 76})
+921 124 Counter({'REQ': 94, 'REC': 22, 'RELATED': 8})
+scopes ['101', '201', '204', '301', '302', '408', 'CTRL_UNSCOPED']
+遍历序列重建 408 ['树的术语', '二叉树性质', '二叉链表', '前序遍历', '中序遍历', '遍历序列重建']
+层序遍历 408 ['顺序队列', '树的术语', '二叉树性质', '二叉链表', '层序遍历']
+拉格朗日中值定理 301 ['函数极限', '闭区间连续函数性质', '导数定义', '费马定理', '罗尔定理', '拉格朗日中值定理']
+相似对角化 302 ['特征值', '特征向量', '相似对角化']
+复杂句英译汉 201 ['句子成分', '五类基本句型', '主干识别', '复杂句英译汉']
+图表作文 204 ['图表作文']
+闭环传递函数 CTRL_UNSCOPED ['闭环反馈', '拉普拉斯变换', '传递函数', '闭环传递函数']
+资本与剩余价值 101 ['资本与剩余价值']
+{'nodes': 921, 'excluded_tasks': 4, 'edges': 124, 'types': {'REQ': 94, 'REC': 22, 'RELATED': 8}, 'connected_nodes': 167, 'isolated_nodes': 754, 'aliases': 12, 'graph_hash': 'ae9b34404df307ca8aa154b4a22b40f23b71649e739a306dec286d2ee79d45df', 'ambiguous_alias': {'state': 'AMBIGUOUS', 'ids': ['K-CO03-023', 'K-OS04-011']}, 'limited_path': {'state': 'LIMIT', 'steps': []}, 'blocked_path': {'state': 'DEPENDENCY_UNAVAILABLE', 'steps': []}, 'candidate_expansion': {'state': 'CANDIDATE_ONLY', 'nodes': ['K-DS04-008', 'K-DS04-009', 'K-DS04-010', 'K-DS04-011', 'K-DS04-012', 'K-DS04-013', 'K-DS04-014', 'K-DS04-015'], 'edges': ['E008', 'E009', 'E011', 'E012', 'E013', 'E035', 'E036', 'E037'], 'truncated': False}}

@@ -1,0 +1,861 @@
+openapi: 3.1.0
+info:
+  title: StudyWeave 03E candidate graph API
+  version: 0.1.0
+  description: Candidate contracts; Core server derives principal, scope, graph snapshot
+    and approval. Draft persistence and full read model remain blockers.
+paths:
+  /v3/graph/resolve:
+    get:
+      operationId: resolveConcept
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Success (draft or candidate as defined)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Resolve'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Version or state conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Authority unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: term
+        in: query
+        required: true
+        schema:
+          type: string
+          maxLength: 255
+      - name: scopeReleaseId
+        in: query
+        required: true
+        schema: &id001
+          type: string
+          minLength: 1
+          maxLength: 128
+  /owner/v3/graph/aliases:
+    post:
+      operationId: createAliasDraft
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Success (draft or candidate as defined)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DraftReceipt'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Version or state conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Authority unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AliasDraft'
+  /owner/v3/graph/edge-drafts:
+    post:
+      operationId: createEdgeDraft
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Success (draft or candidate as defined)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DraftReceipt'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Version or state conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Authority unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EdgeDraft'
+  /owner/v3/graph/edge-revisions/{id}:
+    get:
+      operationId: readEdgeRevision
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Success (draft or candidate as defined)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DraftReceipt'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Version or state conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Authority unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema: *id001
+  /owner/v3/graph/validate:
+    post:
+      operationId: validateGraph
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Success (draft or candidate as defined)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Validation'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Version or state conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Authority unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Validate'
+  /owner/v3/graph/releases:
+    post:
+      operationId: createGraphRelease
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Success (draft or candidate as defined)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DraftReceipt'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Version or state conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Authority unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReleaseCreate'
+  /owner/v3/graph/releases/{id}/submit:
+    post:
+      operationId: submitGraphRelease
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Success (draft or candidate as defined)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DraftReceipt'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Version or state conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Authority unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Submit'
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema: *id001
+  /v3/graph/active:
+    get:
+      operationId: readActiveGraph
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Success (draft or candidate as defined)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Snapshot'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Version or state conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Authority unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: scopeReleaseId
+        in: query
+        required: true
+        schema: *id001
+  /v3/graph/learning-path:
+    post:
+      operationId: previewLearningPath
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Success (draft or candidate as defined)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PathResponse'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Version or state conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Authority unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PathRequest'
+  /internal/v3/graph/expand:
+    post:
+      operationId: expandGraph
+      security:
+      - serviceAuth: []
+      responses:
+        '200':
+          description: Success (draft or candidate as defined)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Expansion'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Version or state conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Authority unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Expand'
+  /internal/v3/graph/evidence-candidates:
+    post:
+      operationId: graphEvidenceCandidates
+      security:
+      - serviceAuth: []
+      responses:
+        '200':
+          description: Success (draft or candidate as defined)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EvidenceCandidates'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Version or state conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Authority unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EvidenceRequest'
+  /owner/v3/graph/quality:
+    get:
+      operationId: readGraphQuality
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Success (draft or candidate as defined)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Quality'
+        '403':
+          description: Forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Version or state conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Invalid input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Authority unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - name: scopeReleaseId
+        in: query
+        required: true
+        schema: *id001
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+    serviceAuth:
+      type: mutualTLS
+  schemas:
+    Snapshot:
+      type: object
+      additionalProperties: false
+      properties:
+        snapshotId: *id001
+        releaseId: *id001
+        epoch: &id002
+          type: integer
+          minimum: 0
+        manifestHash: &id003
+          type: string
+          pattern: ^[0-9a-f]{64}$
+      required:
+      - snapshotId
+      - releaseId
+      - epoch
+      - manifestHash
+    Resolve:
+      type: object
+      additionalProperties: false
+      properties:
+        state:
+          type: string
+          enum:
+          - UNKNOWN
+          - UNIQUE
+          - AMBIGUOUS
+        ids:
+          type: array
+          items: *id001
+          maxItems: 100
+      required:
+      - state
+      - ids
+    AliasDraft:
+      type: object
+      additionalProperties: false
+      properties:
+        knowledgeVersionId: *id001
+        label:
+          type: string
+          minLength: 1
+          maxLength: 255
+        language: *id001
+        expectedVersion: *id002
+        requestKey: *id001
+      required:
+      - knowledgeVersionId
+      - label
+      - language
+      - expectedVersion
+      - requestKey
+    EdgeDraft:
+      type: object
+      additionalProperties: false
+      properties:
+        fromVersionId: *id001
+        toVersionId: *id001
+        type:
+          type: string
+          enum:
+          - REQ
+          - REC
+          - RELATED
+          - CLOSE_MATCH
+          - EXACT_MATCH
+          - BROADER
+        scopeReleaseId: *id001
+        profileHash: *id003
+        rationale:
+          type: string
+          minLength: 1
+          maxLength: 4000
+        evidenceRefs:
+          type: array
+          items: *id001
+          maxItems: 100
+        requestKey: *id001
+      required:
+      - fromVersionId
+      - toVersionId
+      - type
+      - scopeReleaseId
+      - profileHash
+      - rationale
+      - evidenceRefs
+      - requestKey
+    DraftReceipt:
+      type: object
+      additionalProperties: false
+      properties:
+        id: *id001
+        state:
+          type: string
+          enum:
+          - DRAFT
+          - VALIDATED
+          - REVIEW
+          - APPROVED
+          - REJECTED
+          - BLOCKED
+        version: *id002
+      required:
+      - id
+      - state
+      - version
+    Validate:
+      type: object
+      additionalProperties: false
+      properties:
+        scopeReleaseId: *id001
+        profileHash: *id003
+        draftIds:
+          type: array
+          items: *id001
+          maxItems: 100
+        expectedHeadVersion: *id002
+      required:
+      - scopeReleaseId
+      - profileHash
+      - draftIds
+      - expectedHeadVersion
+    Validation:
+      type: object
+      additionalProperties: false
+      properties:
+        valid:
+          type: boolean
+        manifestHash: *id003
+        issues:
+          type: array
+          items: *id001
+          maxItems: 100
+      required:
+      - valid
+      - manifestHash
+      - issues
+    ReleaseCreate:
+      type: object
+      additionalProperties: false
+      properties:
+        validationId: *id001
+        manifestHash: *id003
+        expectedHeadVersion: *id002
+        requestKey: *id001
+      required:
+      - validationId
+      - manifestHash
+      - expectedHeadVersion
+      - requestKey
+    Submit:
+      type: object
+      additionalProperties: false
+      properties:
+        expectedVersion: *id002
+        requestKey: *id001
+      required:
+      - expectedVersion
+      - requestKey
+    PathRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        targetId: *id001
+        scopeReleaseId: *id001
+        maxNodes:
+          type: integer
+          minimum: 1
+          maximum: 100
+      required:
+      - targetId
+      - scopeReleaseId
+      - maxNodes
+    PathStep:
+      type: object
+      additionalProperties: false
+      properties:
+        id: *id001
+        label:
+          type: string
+        incoming:
+          type: array
+          items: *id001
+          maxItems: 100
+        mastery:
+          type: string
+          enum:
+          - UNKNOWN
+          - EVIDENCE_VERIFIED
+      required:
+      - id
+      - label
+      - incoming
+      - mastery
+    PathResponse:
+      type: object
+      additionalProperties: false
+      properties:
+        state:
+          type: string
+          enum:
+          - CANDIDATE_PLAN
+          - READY
+          - DEPENDENCY_UNAVAILABLE
+          - UNAVAILABLE
+          - LIMIT
+          - BLOCKED
+        steps:
+          type: array
+          items:
+            $ref: '#/components/schemas/PathStep'
+          maxItems: 100
+        snapshot:
+          $ref: '#/components/schemas/Snapshot'
+      required:
+      - state
+      - steps
+    Expand:
+      type: object
+      additionalProperties: false
+      properties:
+        snapshotId: *id001
+        seedId: *id001
+        depth:
+          type: integer
+          minimum: 0
+          maximum: 3
+        maxNodes:
+          type: integer
+          minimum: 1
+          maximum: 100
+        types:
+          type: array
+          items:
+            type: string
+            enum:
+            - REQ
+            - REC
+            - RELATED
+          maxItems: 100
+      required:
+      - snapshotId
+      - seedId
+      - depth
+      - maxNodes
+      - types
+    Expansion:
+      type: object
+      additionalProperties: false
+      properties:
+        state:
+          type: string
+          enum:
+          - CANDIDATE_ONLY
+          - BLOCKED
+          - UNAVAILABLE
+        nodes:
+          type: array
+          items: *id001
+          maxItems: 100
+        edges:
+          type: array
+          items: *id001
+          maxItems: 100
+        truncated:
+          type: boolean
+      required:
+      - state
+      - nodes
+      - edges
+      - truncated
+    EvidenceRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        snapshotId: *id001
+        indexReadSnapshotId: *id001
+        knowledgeVersionIds:
+          type: array
+          items: *id001
+          maxItems: 100
+        retrievalRunId: *id001
+      required:
+      - snapshotId
+      - indexReadSnapshotId
+      - knowledgeVersionIds
+      - retrievalRunId
+    EvidenceCandidates:
+      type: object
+      additionalProperties: false
+      properties:
+        state:
+          type: string
+          enum:
+          - CANDIDATE_ONLY
+          - BLOCKED
+          - EMPTY
+        candidateRefs:
+          type: array
+          items: *id001
+          maxItems: 100
+      required:
+      - state
+      - candidateRefs
+    Quality:
+      type: object
+      additionalProperties: false
+      properties:
+        candidateNodes: *id002
+        candidateEdges: *id002
+        isolatedNodes: *id002
+        verifiedCoverage:
+          type:
+          - number
+          - 'null'
+          minimum: 0
+          maximum: 1
+      required:
+      - candidateNodes
+      - candidateEdges
+      - isolatedNodes
+      - verifiedCoverage
+    Error:
+      type: object
+      additionalProperties: false
+      properties:
+        code: *id001
+        message:
+          type: string
+      required:
+      - code
+      - message
