@@ -9,3 +9,5 @@
 R2：14个仓库固定提交文件树已核；见[08文件级审计](08-github-file-audit.md)、[09文件清单统计](09-github-tree-inventory.csv)。实际题量与授权仍未确认，旧07中的not inspected为历史状态。
 
 R3：[10学习资源审计](10-github-learning-resource-audit.md)、[11新增树清单](11-github-learning-tree-inventory.csv)；累计25个树级候选，另外工具引擎与待核线索单列。已核出2024数一相同blob，不能重复计数。仍无正式可用题量或覆盖率。
+
+湖科大计网专项：[12 官方及GitHub课件研究](12-hnust-network-course-resource-study.md)，5个新增固定树候选，累计30个。7章PPTX路径已确认，未下载核验。
