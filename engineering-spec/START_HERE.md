@@ -22,3 +22,5 @@
 [知识内容与交互引擎](content-engine/START_HERE.md)：场景匹配、计算与渲染、内容工厂、Owner运营及合成验证。
 
 [横向智能与技术可行性](horizontal-intelligence/START_HERE.md)：记忆、主动智能、多模态、部署容量及降级；下一步完整页面设计与统一工程契约。
+
+[全产品页面与交互设计](S2/full-product/START_HERE.md)：35用户/教师页面族、24 Owner模块、144历史操作组映射与新增能力；后续S5统一契约。
