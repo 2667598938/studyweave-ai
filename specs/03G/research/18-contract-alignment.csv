@@ -1,0 +1,13 @@
+id,actual_baseline,design_change,affected,phase
+C01,sw_document_uploads requires document_id,independent staging before actual document creation,KB01 API upload complete and R2 documents,contract design
+C02,no session attachment entity,temporary session scope expiry conversion new identity,03C 03D KB01,contract design
+C03,sw_document_heads current revision and epoch,split current teaching and historical read purposes,03F read-check KB02 KB03,contract design
+C04,no revision to build binding,immutable handoff chunk_set build manifest with dual CAS,03B 03C KB02,contract design
+C05,public scope not modeled in private documents,public artifact authority from 03A and rights,03A KB08,contract design
+C06,cleanup manifest only target hash,typed identity receipt inventory and restricted retention,KB05 KB07,contract design
+C07,no derived dependency class,source fragments and independent notes assessment evidence,03F learner KB05,contract design
+C08,read-check generic purpose and consent,recipient model version scope purpose expiry and independent authorization,02B 02C 02D 02F KB03,contract design
+C09,export primary key document only,explicit multiple revision policy and restricted historical export,KB06,contract design
+C10,generic Result List Ticket,typed errors and state cursor pagination plus request idempotency,KB01 KB06,contract design
+C11,reference allow requires active,document history read and preactive delete not represented,reference examples,design update only
+C12,prototype shows deleted reading,propagate simulated restriction across all affected views,UX prototype,design prototype

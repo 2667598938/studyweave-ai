@@ -1,2 +1,2 @@
-# 03G 增量契约
-已核对R2 documents(id,user_id,object_key,sha256,status,version,deleted_at) 与03C namespace/head。新增7表、12操作，均候选。documents保留身份及owner，旧object_key/hash只作兼容投影，停旧写入口；head为唯一活动版本及ACL epoch。迁移前需解决旧表非空字段与上传草稿创建顺序，不允许伪造hash；先上传会话暂存或迁移nullable字段，未决定前阻断生产。上传会话owner必须等于documents.user_id。激活须绑定03B handoff及03C build真实回执（映射表尚待冻结），不能仅凭READY。删除清单须枚举所有具体副本，不能用八类各一个回执代替。备份清理需可验证到期证据。API为形状草案，缺真实分页、签名、回执身份、幂等持久化、导出成员校验及生产事务测试。
+# 03G 历史候选增量契约
+7表、12操作、15 schema是早期候选。当前研究设计以 ../research/16-design-baseline-R1.md 为后续修订输入；冲突清单见 ../research/18-contract-alignment.csv。旧上传会话要求已有documents行，与新上传顺序冲突；独立staging为设计选择，尚未改DDL。当前契约未支持会话附件、历史读取、完整版本世代绑定、依赖清理、受限留存及细粒度外发。03A/03B/03C/03F权威仍复用，禁止把旧SQL直接当实施基线。真实集成属于后续开发。
