@@ -8,3 +8,6 @@ D难度、S稳定度（以天计，R(S)=0.9）、R可提取概率；以FSRS-6曲
 review_event_id, card/version, learner_ref, reviewed_at, rating, actual_elapsed, prior exposure, source, valid, scheduler_version, parameter_set_version；预测D/S/R、due_candidate、reason、evidence_cutoff。初始化使用已批准库参数或简单固定间隔基线，冷启动说明。重放按实际有效事件顺序，复评/撤回重新计算，保留历史。算法推荐到期日和计划实际安排日分开；排课可以因容量延期但不得重写记忆事件或自动标已复习。积压显示风险和可选调整。
 ## 验证和Owner
 固定间隔基线 vs 固定版本FSRS；用时间切分的真实回忆记录测试logloss/Brier和校准，离线预测不能证明复习负担下降；前瞻试点比较延迟保持与复习次数/时间、失访及可用时间。O15参数集/适用卡片族/目标保持率，O19版本发布，O05卡片模板，O12费率；可调目标与间隔界限需经验证白名单，用户可配置复习负担、拒绝建议。禁止把目标保持率当实际结果。真实生产参数、完整算法库和许可证均未冻结。普通自动调度的平台归属待审，显式AI分析依D14/D16；Owner只计量。
+
+## R2证据复核补充
+本轮另外成功打开固定Wiki修订 https://github.com/open-spaced-repetition/awesome-fsrs/wiki/The-Algorithm/5bf70e459e45152d40988c670fa7c4625b5e8577 （2025-07-21编辑；FSRS-6章节明确21参数、w20衰减及R(S)=.9），与09曲线及逆式一致。Anki官方手册 https://docs.ankiweb.net/deck-options.html#fsrs 已打开；FSRS-6只是固定研究基线，当前Wiki存在后续FSRS-7章节，不能混用公式。仍未完整验证状态更新、库版本与许可。
