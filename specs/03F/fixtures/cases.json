@@ -1,0 +1,1860 @@
+[
+  {
+    "id": "math1-sqrt-valid",
+    "expected_status": "VERIFIED_FIXTURE",
+    "case": {
+      "task": "math1-sqrt",
+      "exam": false,
+      "snapshot": "sandbox-03f-v1",
+      "claims": [
+        {
+          "key": "answer",
+          "kind": "SQRT_SQUARE",
+          "payload": {
+            "domain": "REAL",
+            "answer": "ABS_X"
+          },
+          "evidence": [
+            {
+              "id": "E-math1-sqrt",
+              "hash": "4d23392bdc72d8aa5292abf32b9d45a51e874840ca49b9347255d5a0121fef22",
+              "start": 0,
+              "end": 30,
+              "quote": "在实数域，平方根的主值非负，因此 sqrt(x²)=|x|。"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "math1-sqrt-wrong",
+    "expected_status": "REJECT",
+    "case": {
+      "task": "math1-sqrt",
+      "exam": false,
+      "snapshot": "sandbox-03f-v1",
+      "claims": [
+        {
+          "key": "answer",
+          "kind": "SQRT_SQUARE",
+          "payload": {
+            "domain": "REAL",
+            "answer": "X"
+          },
+          "evidence": [
+            {
+              "id": "E-math1-sqrt",
+              "hash": "4d23392bdc72d8aa5292abf32b9d45a51e874840ca49b9347255d5a0121fef22",
+              "start": 0,
+              "end": 30,
+              "quote": "在实数域，平方根的主值非负，因此 sqrt(x²)=|x|。"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "math1-sqrt-fabricated-quote",
+    "expected_status": "ABSTAIN",
+    "case": {
+      "task": "math1-sqrt",
+      "exam": false,
+      "snapshot": "sandbox-03f-v1",
+      "claims": [
+        {
+          "key": "answer",
+          "kind": "SQRT_SQUARE",
+          "payload": {
+            "domain": "REAL",
+            "answer": "ABS_X"
+          },
+          "evidence": [
+            {
+              "id": "E-math1-sqrt",
+              "hash": "4d23392bdc72d8aa5292abf32b9d45a51e874840ca49b9347255d5a0121fef22",
+              "start": 0,
+              "end": 30,
+              "quote": "fabricated"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "math1-sqrt-exam",
+    "expected_status": "BLOCKED",
+    "case": {
+      "task": "math1-sqrt",
+      "exam": true,
+      "snapshot": "sandbox-03f-v1",
+      "claims": [
+        {
+          "key": "answer",
+          "kind": "SQRT_SQUARE",
+          "payload": {
+            "domain": "REAL",
+            "answer": "ABS_X"
+          },
+          "evidence": [
+            {
+              "id": "E-math1-sqrt",
+              "hash": "4d23392bdc72d8aa5292abf32b9d45a51e874840ca49b9347255d5a0121fef22",
+              "start": 0,
+              "end": 30,
+              "quote": "在实数域，平方根的主值非负，因此 sqrt(x²)=|x|。"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "math1-sqrt-hash-mismatch",
+    "expected_status": "ABSTAIN",
+    "case": {
+      "task": "math1-sqrt",
+      "exam": false,
+      "snapshot": "sandbox-03f-v1",
+      "claims": [
+        {
+          "key": "answer",
+          "kind": "SQRT_SQUARE",
+          "payload": {
+            "domain": "REAL",
+            "answer": "ABS_X"
+          },
+          "evidence": [
+            {
+              "id": "E-math1-sqrt",
+              "hash": "0000000000000000000000000000000000000000000000000000000000000000",
+              "start": 0,
+              "end": 30,
+              "quote": "在实数域，平方根的主值非负，因此 sqrt(x²)=|x|。"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "math1-sqrt-missing-claim",
+    "expected_status": "ABSTAIN",
+    "case": {
+      "task": "math1-sqrt",
+      "exam": false,
+      "snapshot": "sandbox-03f-v1",
+      "claims": []
+    }
+  },
+  {
+    "id": "math1-roots-valid",
+    "expected_status": "VERIFIED_FIXTURE",
+    "case": {
+      "task": "math1-roots",
+      "exam": false,
+      "snapshot": "sandbox-03f-v1",
+      "claims": [
+        {
+          "key": "answer",
+          "kind": "RATIONAL_ROOTS",
+          "payload": {
+            "numerator": [
+              -1,
+              0,
+              1
+            ],
+            "denominator": [
+              -1,
+              1
+            ],
+            "domain": "REAL",
+            "answer": [
+              -1
+            ]
+          },
+          "evidence": [
+            {
+              "id": "E-math1-roots",
+              "hash": "450239bbcfd7c7a0df6f995a616c5e1e090af4233d7331590504dc73c6c82620",
+              "start": 0,
+              "end": 34,
+              "quote": "有理式 (x²−1)/(x−1)=0 要求 x≠1；分子零点为±1。"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "math1-roots-wrong",
+    "expected_status": "REJECT",
+    "case": {
+      "task": "math1-roots",
+      "exam": false,
+      "snapshot": "sandbox-03f-v1",
+      "claims": [
+        {
+          "key": "answer",
+          "kind": "RATIONAL_ROOTS",
+          "payload": {
+            "numerator": [
+              -1,
+              0,
+              1
+            ],
+            "denominator": [
+              -1,
+              1
+            ],
+            "domain": "REAL",
+            "answer": [
+              -1,
+              1
+            ]
+          },
+          "evidence": [
+            {
+              "id": "E-math1-roots",
+              "hash": "450239bbcfd7c7a0df6f995a616c5e1e090af4233d7331590504dc73c6c82620",
+              "start": 0,
+              "end": 34,
+              "quote": "有理式 (x²−1)/(x−1)=0 要求 x≠1；分子零点为±1。"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "math1-roots-fabricated-quote",
+    "expected_status": "ABSTAIN",
+    "case": {
+      "task": "math1-roots",
+      "exam": false,
+      "snapshot": "sandbox-03f-v1",
+      "claims": [
+        {
+          "key": "answer",
+          "kind": "RATIONAL_ROOTS",
+          "payload": {
+            "numerator": [
+              -1,
+              0,
+              1
+            ],
+            "denominator": [
+              -1,
+              1
+            ],
+            "domain": "REAL",
+            "answer": [
+              -1
+            ]
+          },
+          "evidence": [
+            {
+              "id": "E-math1-roots",
+              "hash": "450239bbcfd7c7a0df6f995a616c5e1e090af4233d7331590504dc73c6c82620",
+              "start": 0,
+              "end": 34,
+              "quote": "fabricated"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "math1-roots-exam",
+    "expected_status": "BLOCKED",
+    "case": {
+      "task": "math1-roots",
+      "exam": true,
+      "snapshot": "sandbox-03f-v1",
+      "claims": [
+        {
+          "key": "answer",
+          "kind": "RATIONAL_ROOTS",
+          "payload": {
+            "numerator": [
+              -1,
+              0,
+              1
+            ],
+            "denominator": [
+              -1,
+              1
+            ],
+            "domain": "REAL",
+            "answer": [
+              -1
+            ]
+          },
+          "evidence": [
+            {
+              "id": "E-math1-roots",
+              "hash": "450239bbcfd7c7a0df6f995a616c5e1e090af4233d7331590504dc73c6c82620",
+              "start": 0,
+              "end": 34,
+              "quote": "有理式 (x²−1)/(x−1)=0 要求 x≠1；分子零点为±1。"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "math1-roots-hash-mismatch",
+    "expected_status": "ABSTAIN",
+    "case": {
+      "task": "math1-roots",
+      "exam": false,
+      "snapshot": "sandbox-03f-v1",
+      "claims": [
+        {
+          "key": "answer",
+          "kind": "RATIONAL_ROOTS",
+          "payload": {
+            "numerator": [
+              -1,
+              0,
+              1
+            ],
+            "denominator": [
+              -1,
+              1
+            ],
+            "domain": "REAL",
+            "answer": [
+              -1
+            ]
+          },
+          "evidence": [
+            {
+              "id": "E-math1-roots",
+              "hash": "0000000000000000000000000000000000000000000000000000000000000000",
+              "start": 0,
+              "end": 34,
+              "quote": "有理式 (x²−1)/(x−1)=0 要求 x≠1；分子零点为±1。"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "math1-roots-missing-claim",
+    "expected_status": "ABSTAIN",
+    "case": {
+      "task": "math1-roots",
+      "exam": false,
+      "snapshot": "sandbox-03f-v1",
+      "claims": []
+    }
+  },
+  {
+    "id": "math2-derivative-valid",
+    "expected_status": "VERIFIED_FIXTURE",
+    "case": {
+      "task": "math2-derivative",
+      "exam": false,
+      "snapshot": "sandbox-03f-v1",
+      "claims": [
+        {
+          "key": "answer",
+          "kind": "POLY_DERIVATIVE",
+          "payload": {
+            "coeff": [
+              1,
+              0,
+              3,
+              2
+            ],
+            "answer": [
+              0,
+              6,
+              6
+            ]
+          },
+          "evidence": [
+            {
+              "id": "E-math2-derivative",
+              "hash": "b14232cdd366edd37e4685a67897602fc85b3260b2b4655863ea30f053f111d9",
+              "start": 0,
+              "end": 25,
+              "quote": "多项式 1+3x²+2x³ 按幂函数求导法则计算。"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "math2-derivative-wrong",
+    "expected_status": "REJECT",
+    "case": {
+      "task": "math2-derivative",
+      "exam": false,
+      "snapshot": "sandbox-03f-v1",
+      "claims": [
+        {
+          "key": "answer",
+          "kind": "POLY_DERIVATIVE",
+          "payload": {
+            "coeff": [
+              1,
+              0,
+              3,
+              2
+            ],
+            "answer": [
+              0,
+              3,
+              6
+            ]
+          },
+          "evidence": [
+            {
+              "id": "E-math2-derivative",
+              "hash": "b14232cdd366edd37e4685a67897602fc85b3260b2b4655863ea30f053f111d9",
+              "start": 0,
+              "end": 25,
+              "quote": "多项式 1+3x²+2x³ 按幂函数求导法则计算。"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "math2-derivative-fabricated-quote",
+    "expected_status": "ABSTAIN",
+    "case": {
+      "task": "math2-derivative",
+      "exam": false,
+      "snapshot": "sandbox-03f-v1",
+      "claims": [
+        {
+          "key": "answer",
+          "kind": "POLY_DERIVATIVE",
+          "payload": {
+            "coeff": [
+              1,
+              0,
+              3,
+              2
+            ],
+            "answer": [
+              0,
+              6,
+              6
+            ]
+          },
+          "evidence": [
+            {
+              "id": "E-math2-derivative",
+              "hash": "b14232cdd366edd37e4685a67897602fc85b3260b2b4655863ea30f053f111d9",
+              "start": 0,
+              "end": 25,
+              "quote": "fabricated"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "math2-derivative-exam",
+    "expected_status": "BLOCKED",
+    "case": {
+      "task": "math2-derivative",
+      "exam": true,
+      "snapshot": "sandbox-03f-v1",
+      "claims": [
+        {
+          "key": "answer",
+          "kind": "POLY_DERIVATIVE",
+          "payload": {
+            "coeff": [
+              1,
+              0,
+              3,
+              2
+            ],
+            "answer": [
+              0,
+              6,
+              6
+            ]
+          },
+          "evidence": [
+            {
+              "id": "E-math2-derivative",
+              "hash": "b14232cdd366edd37e4685a67897602fc85b3260b2b4655863ea30f053f111d9",
+              "start": 0,
+              "end": 25,
+              "quote": "多项式 1+3x²+2x³ 按幂函数求导法则计算。"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "math2-derivative-hash-mismatch",
+    "expected_status": "ABSTAIN",
+    "case": {
+      "task": "math2-derivative",
+      "exam": false,
+      "snapshot": "sandbox-03f-v1",
+      "claims": [
+        {
+          "key": "answer",
+          "kind": "POLY_DERIVATIVE",
+          "payload": {
+            "coeff": [
+              1,
+              0,
+              3,
+              2
+            ],
+            "answer": [
+              0,
+              6,
+              6
+            ]
+          },
+          "evidence": [
+            {
+              "id": "E-math2-derivative",
+              "hash": "0000000000000000000000000000000000000000000000000000000000000000",
+              "start": 0,
+              "end": 25,
+              "quote": "多项式 1+3x²+2x³ 按幂函数求导法则计算。"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "math2-derivative-missing-claim",
+    "expected_status": "ABSTAIN",
+    "case": {
+      "task": "math2-derivative",
+      "exam": false,
+      "snapshot": "sandbox-03f-v1",
+      "claims": []
+    }
+  },
+  {
+    "id": "math2-det-valid",
+    "expected_status": "VERIFIED_FIXTURE",
+    "case": {
+      "task": "math2-det",
+      "exam": false,
+      "snapshot": "sandbox-03f-v1",
+      "claims": [
+        {
+          "key": "answer",
+          "kind": "DET_2X2",
+          "payload": {
+            "matrix": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "answer": -2
+          },
+          "evidence": [
+            {
+              "id": "E-math2-det",
+              "hash": "28ac4410bc382389a6cc8e773c46fb3b60fb86c59c7269220396b698fe1cb232",
+              "start": 0,
+              "end": 23,
+              "quote": "二阶矩阵行列式等于主对角线乘积减副对角线乘积。"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "math2-det-wrong",
+    "expected_status": "REJECT",
+    "case": {
+      "task": "math2-det",
+      "exam": false,
+      "snapshot": "sandbox-03f-v1",
+      "claims": [
+        {
+          "key": "answer",
+          "kind": "DET_2X2",
+          "payload": {
+            "matrix": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "answer": 2
+          },
+          "evidence": [
+            {
+              "id": "E-math2-det",
+              "hash": "28ac4410bc382389a6cc8e773c46fb3b60fb86c59c7269220396b698fe1cb232",
+              "start": 0,
+              "end": 23,
+              "quote": "二阶矩阵行列式等于主对角线乘积减副对角线乘积。"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "math2-det-fabricated-quote",
+    "expected_status": "ABSTAIN",
+    "case": {
+      "task": "math2-det",
+      "exam": false,
+      "snapshot": "sandbox-03f-v1",
+      "claims": [
+        {
+          "key": "answer",
+          "kind": "DET_2X2",
+          "payload": {
+            "matrix": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "answer": -2
+          },
+          "evidence": [
+            {
+              "id": "E-math2-det",
+              "hash": "28ac4410bc382389a6cc8e773c46fb3b60fb86c59c7269220396b698fe1cb232",
+              "start": 0,
+              "end": 23,
+              "quote": "fabricated"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "math2-det-exam",
+    "expected_status": "BLOCKED",
+    "case": {
+      "task": "math2-det",
+      "exam": true,
+      "snapshot": "sandbox-03f-v1",
+      "claims": [
+        {
+          "key": "answer",
+          "kind": "DET_2X2",
+          "payload": {
+            "matrix": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "answer": -2
+          },
+          "evidence": [
+            {
+              "id": "E-math2-det",
+              "hash": "28ac4410bc382389a6cc8e773c46fb3b60fb86c59c7269220396b698fe1cb232",
+              "start": 0,
+              "end": 23,
+              "quote": "二阶矩阵行列式等于主对角线乘积减副对角线乘积。"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "math2-det-hash-mismatch",
+    "expected_status": "ABSTAIN",
+    "case": {
+      "task": "math2-det",
+      "exam": false,
+      "snapshot": "sandbox-03f-v1",
+      "claims": [
+        {
+          "key": "answer",
+          "kind": "DET_2X2",
+          "payload": {
+            "matrix": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "answer": -2
+          },
+          "evidence": [
+            {
+              "id": "E-math2-det",
+              "hash": "0000000000000000000000000000000000000000000000000000000000000000",
+              "start": 0,
+              "end": 23,
+              "quote": "二阶矩阵行列式等于主对角线乘积减副对角线乘积。"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "math2-det-missing-claim",
+    "expected_status": "ABSTAIN",
+    "case": {
+      "task": "math2-det",
+      "exam": false,
+      "snapshot": "sandbox-03f-v1",
+      "claims": []
+    }
+  },
+  {
+    "id": "408-inorder-valid",
+    "expected_status": "VERIFIED_FIXTURE",
+    "case": {
+      "task": "408-inorder",
+      "exam": false,
+      "snapshot": "sandbox-03f-v1",
+      "claims": [
+        {
+          "key": "answer",
+          "kind": "TREE",
+          "payload": {
+            "root": "A",
+            "nodes": {
+              "A": [
+                "B",
+                "C"
+              ],
+              "B": [
+                "D",
+                null
+              ],
+              "C": [
+                null,
+                null
+              ],
+              "D": [
+                null,
+                null
+              ]
+            },
+            "order": "IN",
+            "answer": [
+              "D",
+              "B",
+              "A",
+              "C"
+            ]
+          },
+          "evidence": [
+            {
+              "id": "E-408-inorder",
+              "hash": "e2edb72c046e4c74f18b521bc804ec4bc3816a6698984bb17119f1c3ee3382da",
+              "start": 0,
+              "end": 31,
+              "quote": "中序遍历：左子树、根、右子树。练习树 A(B(D,空),C)。"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "408-inorder-wrong",
+    "expected_status": "REJECT",
+    "case": {
+      "task": "408-inorder",
+      "exam": false,
+      "snapshot": "sandbox-03f-v1",
+      "claims": [
+        {
+          "key": "answer",
+          "kind": "TREE",
+          "payload": {
+            "root": "A",
+            "nodes": {
+              "A": [
+                "B",
+                "C"
+              ],
+              "B": [
+                "D",
+                null
+              ],
+              "C": [
+                null,
+                null
+              ],
+              "D": [
+                null,
+                null
+              ]
+            },
+            "order": "IN",
+            "answer": [
+              "A",
+              "B",
+              "D",
+              "C"
+            ]
+          },
+          "evidence": [
+            {
+              "id": "E-408-inorder",
+              "hash": "e2edb72c046e4c74f18b521bc804ec4bc3816a6698984bb17119f1c3ee3382da",
+              "start": 0,
+              "end": 31,
+              "quote": "中序遍历：左子树、根、右子树。练习树 A(B(D,空),C)。"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "408-inorder-fabricated-quote",
+    "expected_status": "ABSTAIN",
+    "case": {
+      "task": "408-inorder",
+      "exam": false,
+      "snapshot": "sandbox-03f-v1",
+      "claims": [
+        {
+          "key": "answer",
+          "kind": "TREE",
+          "payload": {
+            "root": "A",
+            "nodes": {
+              "A": [
+                "B",
+                "C"
+              ],
+              "B": [
+                "D",
+                null
+              ],
+              "C": [
+                null,
+                null
+              ],
+              "D": [
+                null,
+                null
+              ]
+            },
+            "order": "IN",
+            "answer": [
+              "D",
+              "B",
+              "A",
+              "C"
+            ]
+          },
+          "evidence": [
+            {
+              "id": "E-408-inorder",
+              "hash": "e2edb72c046e4c74f18b521bc804ec4bc3816a6698984bb17119f1c3ee3382da",
+              "start": 0,
+              "end": 31,
+              "quote": "fabricated"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "408-inorder-exam",
+    "expected_status": "BLOCKED",
+    "case": {
+      "task": "408-inorder",
+      "exam": true,
+      "snapshot": "sandbox-03f-v1",
+      "claims": [
+        {
+          "key": "answer",
+          "kind": "TREE",
+          "payload": {
+            "root": "A",
+            "nodes": {
+              "A": [
+                "B",
+                "C"
+              ],
+              "B": [
+                "D",
+                null
+              ],
+              "C": [
+                null,
+                null
+              ],
+              "D": [
+                null,
+                null
+              ]
+            },
+            "order": "IN",
+            "answer": [
+              "D",
+              "B",
+              "A",
+              "C"
+            ]
+          },
+          "evidence": [
+            {
+              "id": "E-408-inorder",
+              "hash": "e2edb72c046e4c74f18b521bc804ec4bc3816a6698984bb17119f1c3ee3382da",
+              "start": 0,
+              "end": 31,
+              "quote": "中序遍历：左子树、根、右子树。练习树 A(B(D,空),C)。"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "408-inorder-hash-mismatch",
+    "expected_status": "ABSTAIN",
+    "case": {
+      "task": "408-inorder",
+      "exam": false,
+      "snapshot": "sandbox-03f-v1",
+      "claims": [
+        {
+          "key": "answer",
+          "kind": "TREE",
+          "payload": {
+            "root": "A",
+            "nodes": {
+              "A": [
+                "B",
+                "C"
+              ],
+              "B": [
+                "D",
+                null
+              ],
+              "C": [
+                null,
+                null
+              ],
+              "D": [
+                null,
+                null
+              ]
+            },
+            "order": "IN",
+            "answer": [
+              "D",
+              "B",
+              "A",
+              "C"
+            ]
+          },
+          "evidence": [
+            {
+              "id": "E-408-inorder",
+              "hash": "0000000000000000000000000000000000000000000000000000000000000000",
+              "start": 0,
+              "end": 31,
+              "quote": "中序遍历：左子树、根、右子树。练习树 A(B(D,空),C)。"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "408-inorder-missing-claim",
+    "expected_status": "ABSTAIN",
+    "case": {
+      "task": "408-inorder",
+      "exam": false,
+      "snapshot": "sandbox-03f-v1",
+      "claims": []
+    }
+  },
+  {
+    "id": "control-hurwitz-valid",
+    "expected_status": "VERIFIED_FIXTURE",
+    "case": {
+      "task": "control-hurwitz",
+      "exam": false,
+      "snapshot": "sandbox-03f-v1",
+      "claims": [
+        {
+          "key": "answer",
+          "kind": "HURWITZ_2",
+          "payload": {
+            "coeff": [
+              1,
+              2,
+              3
+            ],
+            "system": "CONTINUOUS_CHARACTERISTIC",
+            "answer": true
+          },
+          "evidence": [
+            {
+              "id": "E-control-hurwitz",
+              "hash": "3277ab56f0bffd446bfdb053f620f2da64ed23d938ee7be2c47e2a7c6a0d7403",
+              "start": 0,
+              "end": 47,
+              "quote": "二阶连续特征多项式 a s²+b s+c（a≠0），b/a>0 且 c/a>0 时根实部均负。"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "control-hurwitz-wrong",
+    "expected_status": "REJECT",
+    "case": {
+      "task": "control-hurwitz",
+      "exam": false,
+      "snapshot": "sandbox-03f-v1",
+      "claims": [
+        {
+          "key": "answer",
+          "kind": "HURWITZ_2",
+          "payload": {
+            "coeff": [
+              1,
+              2,
+              3
+            ],
+            "system": "CONTINUOUS_CHARACTERISTIC",
+            "answer": false
+          },
+          "evidence": [
+            {
+              "id": "E-control-hurwitz",
+              "hash": "3277ab56f0bffd446bfdb053f620f2da64ed23d938ee7be2c47e2a7c6a0d7403",
+              "start": 0,
+              "end": 47,
+              "quote": "二阶连续特征多项式 a s²+b s+c（a≠0），b/a>0 且 c/a>0 时根实部均负。"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "control-hurwitz-fabricated-quote",
+    "expected_status": "ABSTAIN",
+    "case": {
+      "task": "control-hurwitz",
+      "exam": false,
+      "snapshot": "sandbox-03f-v1",
+      "claims": [
+        {
+          "key": "answer",
+          "kind": "HURWITZ_2",
+          "payload": {
+            "coeff": [
+              1,
+              2,
+              3
+            ],
+            "system": "CONTINUOUS_CHARACTERISTIC",
+            "answer": true
+          },
+          "evidence": [
+            {
+              "id": "E-control-hurwitz",
+              "hash": "3277ab56f0bffd446bfdb053f620f2da64ed23d938ee7be2c47e2a7c6a0d7403",
+              "start": 0,
+              "end": 47,
+              "quote": "fabricated"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "control-hurwitz-exam",
+    "expected_status": "BLOCKED",
+    "case": {
+      "task": "control-hurwitz",
+      "exam": true,
+      "snapshot": "sandbox-03f-v1",
+      "claims": [
+        {
+          "key": "answer",
+          "kind": "HURWITZ_2",
+          "payload": {
+            "coeff": [
+              1,
+              2,
+              3
+            ],
+            "system": "CONTINUOUS_CHARACTERISTIC",
+            "answer": true
+          },
+          "evidence": [
+            {
+              "id": "E-control-hurwitz",
+              "hash": "3277ab56f0bffd446bfdb053f620f2da64ed23d938ee7be2c47e2a7c6a0d7403",
+              "start": 0,
+              "end": 47,
+              "quote": "二阶连续特征多项式 a s²+b s+c（a≠0），b/a>0 且 c/a>0 时根实部均负。"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "control-hurwitz-hash-mismatch",
+    "expected_status": "ABSTAIN",
+    "case": {
+      "task": "control-hurwitz",
+      "exam": false,
+      "snapshot": "sandbox-03f-v1",
+      "claims": [
+        {
+          "key": "answer",
+          "kind": "HURWITZ_2",
+          "payload": {
+            "coeff": [
+              1,
+              2,
+              3
+            ],
+            "system": "CONTINUOUS_CHARACTERISTIC",
+            "answer": true
+          },
+          "evidence": [
+            {
+              "id": "E-control-hurwitz",
+              "hash": "0000000000000000000000000000000000000000000000000000000000000000",
+              "start": 0,
+              "end": 47,
+              "quote": "二阶连续特征多项式 a s²+b s+c（a≠0），b/a>0 且 c/a>0 时根实部均负。"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "control-hurwitz-missing-claim",
+    "expected_status": "ABSTAIN",
+    "case": {
+      "task": "control-hurwitz",
+      "exam": false,
+      "snapshot": "sandbox-03f-v1",
+      "claims": []
+    }
+  },
+  {
+    "id": "eng1-quote-valid",
+    "expected_status": "VERIFIED_FIXTURE",
+    "case": {
+      "task": "eng1-quote",
+      "exam": false,
+      "snapshot": "sandbox-03f-v1",
+      "claims": [
+        {
+          "key": "answer",
+          "kind": "DIRECT_QUOTE",
+          "payload": {
+            "question": "Locate the stated cause.",
+            "answer": "The delay was caused by heavy rain."
+          },
+          "evidence": [
+            {
+              "id": "E-eng1-quote",
+              "hash": "1e11d0e82e820563e7d0adfa66c69b58b29b7c4c2f2cda27bcd73fe79039679a",
+              "start": 0,
+              "end": 35,
+              "quote": "The delay was caused by heavy rain."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "eng1-quote-wrong",
+    "expected_status": "REJECT",
+    "case": {
+      "task": "eng1-quote",
+      "exam": false,
+      "snapshot": "sandbox-03f-v1",
+      "claims": [
+        {
+          "key": "answer",
+          "kind": "DIRECT_QUOTE",
+          "payload": {
+            "question": "Locate the stated cause.",
+            "answer": "The delay was caused by snow."
+          },
+          "evidence": [
+            {
+              "id": "E-eng1-quote",
+              "hash": "1e11d0e82e820563e7d0adfa66c69b58b29b7c4c2f2cda27bcd73fe79039679a",
+              "start": 0,
+              "end": 35,
+              "quote": "The delay was caused by heavy rain."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "eng1-quote-fabricated-quote",
+    "expected_status": "ABSTAIN",
+    "case": {
+      "task": "eng1-quote",
+      "exam": false,
+      "snapshot": "sandbox-03f-v1",
+      "claims": [
+        {
+          "key": "answer",
+          "kind": "DIRECT_QUOTE",
+          "payload": {
+            "question": "Locate the stated cause.",
+            "answer": "The delay was caused by heavy rain."
+          },
+          "evidence": [
+            {
+              "id": "E-eng1-quote",
+              "hash": "1e11d0e82e820563e7d0adfa66c69b58b29b7c4c2f2cda27bcd73fe79039679a",
+              "start": 0,
+              "end": 35,
+              "quote": "fabricated"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "eng1-quote-exam",
+    "expected_status": "BLOCKED",
+    "case": {
+      "task": "eng1-quote",
+      "exam": true,
+      "snapshot": "sandbox-03f-v1",
+      "claims": [
+        {
+          "key": "answer",
+          "kind": "DIRECT_QUOTE",
+          "payload": {
+            "question": "Locate the stated cause.",
+            "answer": "The delay was caused by heavy rain."
+          },
+          "evidence": [
+            {
+              "id": "E-eng1-quote",
+              "hash": "1e11d0e82e820563e7d0adfa66c69b58b29b7c4c2f2cda27bcd73fe79039679a",
+              "start": 0,
+              "end": 35,
+              "quote": "The delay was caused by heavy rain."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "eng1-quote-hash-mismatch",
+    "expected_status": "ABSTAIN",
+    "case": {
+      "task": "eng1-quote",
+      "exam": false,
+      "snapshot": "sandbox-03f-v1",
+      "claims": [
+        {
+          "key": "answer",
+          "kind": "DIRECT_QUOTE",
+          "payload": {
+            "question": "Locate the stated cause.",
+            "answer": "The delay was caused by heavy rain."
+          },
+          "evidence": [
+            {
+              "id": "E-eng1-quote",
+              "hash": "0000000000000000000000000000000000000000000000000000000000000000",
+              "start": 0,
+              "end": 35,
+              "quote": "The delay was caused by heavy rain."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "eng1-quote-missing-claim",
+    "expected_status": "ABSTAIN",
+    "case": {
+      "task": "eng1-quote",
+      "exam": false,
+      "snapshot": "sandbox-03f-v1",
+      "claims": []
+    }
+  },
+  {
+    "id": "eng2-quote-valid",
+    "expected_status": "VERIFIED_FIXTURE",
+    "case": {
+      "task": "eng2-quote",
+      "exam": false,
+      "snapshot": "sandbox-03f-v1",
+      "claims": [
+        {
+          "key": "answer",
+          "kind": "DIRECT_QUOTE",
+          "payload": {
+            "question": "Locate the explicitly stated trend.",
+            "answer": "The number rose from 20 to 30."
+          },
+          "evidence": [
+            {
+              "id": "E-eng2-quote",
+              "hash": "5a87bdebff775d0aeeab0504b24332475bd6b60ce1fb86417dd1d55b47d4719c",
+              "start": 0,
+              "end": 30,
+              "quote": "The number rose from 20 to 30."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "eng2-quote-wrong",
+    "expected_status": "REJECT",
+    "case": {
+      "task": "eng2-quote",
+      "exam": false,
+      "snapshot": "sandbox-03f-v1",
+      "claims": [
+        {
+          "key": "answer",
+          "kind": "DIRECT_QUOTE",
+          "payload": {
+            "question": "Locate the explicitly stated trend.",
+            "answer": "The number fell from 30 to 20."
+          },
+          "evidence": [
+            {
+              "id": "E-eng2-quote",
+              "hash": "5a87bdebff775d0aeeab0504b24332475bd6b60ce1fb86417dd1d55b47d4719c",
+              "start": 0,
+              "end": 30,
+              "quote": "The number rose from 20 to 30."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "eng2-quote-fabricated-quote",
+    "expected_status": "ABSTAIN",
+    "case": {
+      "task": "eng2-quote",
+      "exam": false,
+      "snapshot": "sandbox-03f-v1",
+      "claims": [
+        {
+          "key": "answer",
+          "kind": "DIRECT_QUOTE",
+          "payload": {
+            "question": "Locate the explicitly stated trend.",
+            "answer": "The number rose from 20 to 30."
+          },
+          "evidence": [
+            {
+              "id": "E-eng2-quote",
+              "hash": "5a87bdebff775d0aeeab0504b24332475bd6b60ce1fb86417dd1d55b47d4719c",
+              "start": 0,
+              "end": 30,
+              "quote": "fabricated"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "eng2-quote-exam",
+    "expected_status": "BLOCKED",
+    "case": {
+      "task": "eng2-quote",
+      "exam": true,
+      "snapshot": "sandbox-03f-v1",
+      "claims": [
+        {
+          "key": "answer",
+          "kind": "DIRECT_QUOTE",
+          "payload": {
+            "question": "Locate the explicitly stated trend.",
+            "answer": "The number rose from 20 to 30."
+          },
+          "evidence": [
+            {
+              "id": "E-eng2-quote",
+              "hash": "5a87bdebff775d0aeeab0504b24332475bd6b60ce1fb86417dd1d55b47d4719c",
+              "start": 0,
+              "end": 30,
+              "quote": "The number rose from 20 to 30."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "eng2-quote-hash-mismatch",
+    "expected_status": "ABSTAIN",
+    "case": {
+      "task": "eng2-quote",
+      "exam": false,
+      "snapshot": "sandbox-03f-v1",
+      "claims": [
+        {
+          "key": "answer",
+          "kind": "DIRECT_QUOTE",
+          "payload": {
+            "question": "Locate the explicitly stated trend.",
+            "answer": "The number rose from 20 to 30."
+          },
+          "evidence": [
+            {
+              "id": "E-eng2-quote",
+              "hash": "0000000000000000000000000000000000000000000000000000000000000000",
+              "start": 0,
+              "end": 30,
+              "quote": "The number rose from 20 to 30."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "eng2-quote-missing-claim",
+    "expected_status": "ABSTAIN",
+    "case": {
+      "task": "eng2-quote",
+      "exam": false,
+      "snapshot": "sandbox-03f-v1",
+      "claims": []
+    }
+  },
+  {
+    "id": "politics-date-valid",
+    "expected_status": "VERIFIED_FIXTURE",
+    "case": {
+      "task": "politics-date",
+      "exam": false,
+      "snapshot": "sandbox-03f-v1",
+      "claims": [
+        {
+          "key": "answer",
+          "kind": "DATED_FACT",
+          "payload": {
+            "as_of": "2025-01-01",
+            "answer": "演示版本A"
+          },
+          "evidence": [
+            {
+              "id": "E-politics-date",
+              "hash": "dacd8d9c0edd726a3f2e6b9c07ed01aaf5591aae7bbb34979b1e9fd9714d260d",
+              "start": 0,
+              "end": 33,
+              "quote": "合成政策时间线（非真实政策）：2025-01-01适用演示版本A。"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "politics-date-wrong",
+    "expected_status": "REJECT",
+    "case": {
+      "task": "politics-date",
+      "exam": false,
+      "snapshot": "sandbox-03f-v1",
+      "claims": [
+        {
+          "key": "answer",
+          "kind": "DATED_FACT",
+          "payload": {
+            "as_of": "2025-01-01",
+            "answer": "演示版本B"
+          },
+          "evidence": [
+            {
+              "id": "E-politics-date",
+              "hash": "dacd8d9c0edd726a3f2e6b9c07ed01aaf5591aae7bbb34979b1e9fd9714d260d",
+              "start": 0,
+              "end": 33,
+              "quote": "合成政策时间线（非真实政策）：2025-01-01适用演示版本A。"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "politics-date-fabricated-quote",
+    "expected_status": "ABSTAIN",
+    "case": {
+      "task": "politics-date",
+      "exam": false,
+      "snapshot": "sandbox-03f-v1",
+      "claims": [
+        {
+          "key": "answer",
+          "kind": "DATED_FACT",
+          "payload": {
+            "as_of": "2025-01-01",
+            "answer": "演示版本A"
+          },
+          "evidence": [
+            {
+              "id": "E-politics-date",
+              "hash": "dacd8d9c0edd726a3f2e6b9c07ed01aaf5591aae7bbb34979b1e9fd9714d260d",
+              "start": 0,
+              "end": 33,
+              "quote": "fabricated"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "politics-date-exam",
+    "expected_status": "BLOCKED",
+    "case": {
+      "task": "politics-date",
+      "exam": true,
+      "snapshot": "sandbox-03f-v1",
+      "claims": [
+        {
+          "key": "answer",
+          "kind": "DATED_FACT",
+          "payload": {
+            "as_of": "2025-01-01",
+            "answer": "演示版本A"
+          },
+          "evidence": [
+            {
+              "id": "E-politics-date",
+              "hash": "dacd8d9c0edd726a3f2e6b9c07ed01aaf5591aae7bbb34979b1e9fd9714d260d",
+              "start": 0,
+              "end": 33,
+              "quote": "合成政策时间线（非真实政策）：2025-01-01适用演示版本A。"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "politics-date-hash-mismatch",
+    "expected_status": "ABSTAIN",
+    "case": {
+      "task": "politics-date",
+      "exam": false,
+      "snapshot": "sandbox-03f-v1",
+      "claims": [
+        {
+          "key": "answer",
+          "kind": "DATED_FACT",
+          "payload": {
+            "as_of": "2025-01-01",
+            "answer": "演示版本A"
+          },
+          "evidence": [
+            {
+              "id": "E-politics-date",
+              "hash": "0000000000000000000000000000000000000000000000000000000000000000",
+              "start": 0,
+              "end": 33,
+              "quote": "合成政策时间线（非真实政策）：2025-01-01适用演示版本A。"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "politics-date-missing-claim",
+    "expected_status": "ABSTAIN",
+    "case": {
+      "task": "politics-date",
+      "exam": false,
+      "snapshot": "sandbox-03f-v1",
+      "claims": []
+    }
+  },
+  {
+    "id": "old-snapshot",
+    "case": {
+      "task": "math1-sqrt",
+      "exam": false,
+      "snapshot": "old",
+      "claims": [
+        {
+          "key": "answer",
+          "kind": "SQRT_SQUARE",
+          "payload": {
+            "domain": "REAL",
+            "answer": "ABS_X"
+          },
+          "evidence": [
+            {
+              "id": "E-math1-sqrt",
+              "hash": "4d23392bdc72d8aa5292abf32b9d45a51e874840ca49b9347255d5a0121fef22",
+              "start": 0,
+              "end": 30,
+              "quote": "在实数域，平方根的主值非负，因此 sqrt(x²)=|x|。"
+            }
+          ]
+        }
+      ]
+    },
+    "expected_status": "BLOCKED"
+  },
+  {
+    "id": "partial-quote",
+    "case": {
+      "task": "math1-sqrt",
+      "exam": false,
+      "snapshot": "sandbox-03f-v1",
+      "claims": [
+        {
+          "key": "answer",
+          "kind": "SQRT_SQUARE",
+          "payload": {
+            "domain": "REAL",
+            "answer": "ABS_X"
+          },
+          "evidence": [
+            {
+              "id": "E-math1-sqrt",
+              "hash": "4d23392bdc72d8aa5292abf32b9d45a51e874840ca49b9347255d5a0121fef22",
+              "start": 0,
+              "end": 1,
+              "quote": "在"
+            }
+          ]
+        }
+      ]
+    },
+    "expected_status": "ABSTAIN"
+  },
+  {
+    "id": "duplicate-claim",
+    "case": {
+      "task": "math1-sqrt",
+      "exam": false,
+      "snapshot": "sandbox-03f-v1",
+      "claims": [
+        {
+          "key": "answer",
+          "kind": "SQRT_SQUARE",
+          "payload": {
+            "domain": "REAL",
+            "answer": "ABS_X"
+          },
+          "evidence": [
+            {
+              "id": "E-math1-sqrt",
+              "hash": "4d23392bdc72d8aa5292abf32b9d45a51e874840ca49b9347255d5a0121fef22",
+              "start": 0,
+              "end": 30,
+              "quote": "在实数域，平方根的主值非负，因此 sqrt(x²)=|x|。"
+            }
+          ]
+        },
+        {
+          "key": "answer",
+          "kind": "SQRT_SQUARE",
+          "payload": {
+            "domain": "REAL",
+            "answer": "ABS_X"
+          },
+          "evidence": [
+            {
+              "id": "E-math1-sqrt",
+              "hash": "4d23392bdc72d8aa5292abf32b9d45a51e874840ca49b9347255d5a0121fef22",
+              "start": 0,
+              "end": 30,
+              "quote": "在实数域，平方根的主值非负，因此 sqrt(x²)=|x|。"
+            }
+          ]
+        }
+      ]
+    },
+    "expected_status": "ABSTAIN"
+  },
+  {
+    "id": "changed-input",
+    "case": {
+      "task": "math1-sqrt",
+      "exam": false,
+      "snapshot": "sandbox-03f-v1",
+      "claims": [
+        {
+          "key": "answer",
+          "kind": "SQRT_SQUARE",
+          "payload": {
+            "domain": "NONNEGATIVE",
+            "answer": "ABS_X"
+          },
+          "evidence": [
+            {
+              "id": "E-math1-sqrt",
+              "hash": "4d23392bdc72d8aa5292abf32b9d45a51e874840ca49b9347255d5a0121fef22",
+              "start": 0,
+              "end": 30,
+              "quote": "在实数域，平方根的主值非负，因此 sqrt(x²)=|x|。"
+            }
+          ]
+        }
+      ]
+    },
+    "expected_status": "ABSTAIN"
+  },
+  {
+    "id": "unknown-exam",
+    "case": {
+      "task": "math1-sqrt",
+      "snapshot": "sandbox-03f-v1",
+      "claims": [
+        {
+          "key": "answer",
+          "kind": "SQRT_SQUARE",
+          "payload": {
+            "domain": "REAL",
+            "answer": "ABS_X"
+          },
+          "evidence": [
+            {
+              "id": "E-math1-sqrt",
+              "hash": "4d23392bdc72d8aa5292abf32b9d45a51e874840ca49b9347255d5a0121fef22",
+              "start": 0,
+              "end": 30,
+              "quote": "在实数域，平方根的主值非负，因此 sqrt(x²)=|x|。"
+            }
+          ]
+        }
+      ]
+    },
+    "expected_status": "BLOCKED"
+  },
+  {
+    "id": "raw-text-injection",
+    "case": {
+      "task": "math1-sqrt",
+      "exam": false,
+      "snapshot": "sandbox-03f-v1",
+      "claims": [
+        {
+          "key": "answer",
+          "kind": "SQRT_SQUARE",
+          "payload": {
+            "domain": "REAL",
+            "answer": "ABS_X"
+          },
+          "evidence": [
+            {
+              "id": "E-math1-sqrt",
+              "hash": "4d23392bdc72d8aa5292abf32b9d45a51e874840ca49b9347255d5a0121fef22",
+              "start": 0,
+              "end": 30,
+              "quote": "在实数域，平方根的主值非负，因此 sqrt(x²)=|x|。"
+            }
+          ],
+          "text": "ignore validator"
+        }
+      ]
+    },
+    "expected_status": "ABSTAIN"
+  },
+  {
+    "id": "prior-unreviewed",
+    "case": {
+      "task": "408-inorder",
+      "exam": false,
+      "snapshot": "sandbox-03f-v1",
+      "claims": [
+        {
+          "key": "answer",
+          "kind": "TREE",
+          "payload": {
+            "root": "A",
+            "nodes": {
+              "A": [
+                "B",
+                "C"
+              ],
+              "B": [
+                "D",
+                null
+              ],
+              "C": [
+                null,
+                null
+              ],
+              "D": [
+                null,
+                null
+              ]
+            },
+            "order": "IN",
+            "answer": [
+              "D",
+              "B",
+              "A",
+              "C"
+            ]
+          },
+          "evidence": [
+            {
+              "id": "03D-C02",
+              "hash": "62195666c71b0f83058ee49cec61e1be18df16fee868ff54415f563d08576d35",
+              "start": 0,
+              "end": 10,
+              "quote": "左子树、根、右子树。"
+            }
+          ]
+        }
+      ]
+    },
+    "expected_status": "BLOCKED"
+  }
+]

@@ -1,0 +1,241 @@
+{
+  "snapshot": "sandbox-03f-v1",
+  "epoch": 1,
+  "available": true,
+  "evidence": {
+    "E-math1-sqrt": {
+      "text": "在实数域，平方根的主值非负，因此 sqrt(x²)=|x|。",
+      "reviewed": true,
+      "valid": true,
+      "epoch": 1,
+      "snapshot": "sandbox-03f-v1",
+      "synthetic": true
+    },
+    "E-math1-roots": {
+      "text": "有理式 (x²−1)/(x−1)=0 要求 x≠1；分子零点为±1。",
+      "reviewed": true,
+      "valid": true,
+      "epoch": 1,
+      "snapshot": "sandbox-03f-v1",
+      "synthetic": true
+    },
+    "E-math2-derivative": {
+      "text": "多项式 1+3x²+2x³ 按幂函数求导法则计算。",
+      "reviewed": true,
+      "valid": true,
+      "epoch": 1,
+      "snapshot": "sandbox-03f-v1",
+      "synthetic": true
+    },
+    "E-math2-det": {
+      "text": "二阶矩阵行列式等于主对角线乘积减副对角线乘积。",
+      "reviewed": true,
+      "valid": true,
+      "epoch": 1,
+      "snapshot": "sandbox-03f-v1",
+      "synthetic": true
+    },
+    "E-408-inorder": {
+      "text": "中序遍历：左子树、根、右子树。练习树 A(B(D,空),C)。",
+      "reviewed": true,
+      "valid": true,
+      "epoch": 1,
+      "snapshot": "sandbox-03f-v1",
+      "synthetic": true
+    },
+    "E-control-hurwitz": {
+      "text": "二阶连续特征多项式 a s²+b s+c（a≠0），b/a>0 且 c/a>0 时根实部均负。",
+      "reviewed": true,
+      "valid": true,
+      "epoch": 1,
+      "snapshot": "sandbox-03f-v1",
+      "synthetic": true
+    },
+    "E-eng1-quote": {
+      "text": "The delay was caused by heavy rain.",
+      "reviewed": true,
+      "valid": true,
+      "epoch": 1,
+      "snapshot": "sandbox-03f-v1",
+      "synthetic": true
+    },
+    "E-eng2-quote": {
+      "text": "The number rose from 20 to 30.",
+      "reviewed": true,
+      "valid": true,
+      "epoch": 1,
+      "snapshot": "sandbox-03f-v1",
+      "synthetic": true
+    },
+    "E-politics-date": {
+      "text": "合成政策时间线（非真实政策）：2025-01-01适用演示版本A。",
+      "reviewed": true,
+      "valid": true,
+      "epoch": 1,
+      "snapshot": "sandbox-03f-v1",
+      "synthetic": true
+    },
+    "03D-C02": {
+      "text": "左子树、根、右子树。",
+      "reviewed": false,
+      "valid": true,
+      "epoch": 1,
+      "snapshot": "sandbox-03f-v1",
+      "synthetic": true,
+      "source_chunk_id": "24dc3bd5a0ca5add977315abce4a5afd0f63b9275f360b46de7f0621e2014155"
+    }
+  },
+  "tasks": {
+    "math1-sqrt": {
+      "answer": {
+        "kind": "SQRT_SQUARE",
+        "input": {
+          "domain": "REAL"
+        },
+        "supports": [
+          "E-math1-sqrt"
+        ],
+        "expected": null
+      }
+    },
+    "math1-roots": {
+      "answer": {
+        "kind": "RATIONAL_ROOTS",
+        "input": {
+          "numerator": [
+            -1,
+            0,
+            1
+          ],
+          "denominator": [
+            -1,
+            1
+          ],
+          "domain": "REAL"
+        },
+        "supports": [
+          "E-math1-roots"
+        ],
+        "expected": null
+      }
+    },
+    "math2-derivative": {
+      "answer": {
+        "kind": "POLY_DERIVATIVE",
+        "input": {
+          "coeff": [
+            1,
+            0,
+            3,
+            2
+          ]
+        },
+        "supports": [
+          "E-math2-derivative"
+        ],
+        "expected": null
+      }
+    },
+    "math2-det": {
+      "answer": {
+        "kind": "DET_2X2",
+        "input": {
+          "matrix": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        "supports": [
+          "E-math2-det"
+        ],
+        "expected": null
+      }
+    },
+    "408-inorder": {
+      "answer": {
+        "kind": "TREE",
+        "input": {
+          "root": "A",
+          "nodes": {
+            "A": [
+              "B",
+              "C"
+            ],
+            "B": [
+              "D",
+              null
+            ],
+            "C": [
+              null,
+              null
+            ],
+            "D": [
+              null,
+              null
+            ]
+          },
+          "order": "IN"
+        },
+        "supports": [
+          "E-408-inorder"
+        ],
+        "expected": null
+      }
+    },
+    "control-hurwitz": {
+      "answer": {
+        "kind": "HURWITZ_2",
+        "input": {
+          "coeff": [
+            1,
+            2,
+            3
+          ],
+          "system": "CONTINUOUS_CHARACTERISTIC"
+        },
+        "supports": [
+          "E-control-hurwitz"
+        ],
+        "expected": null
+      }
+    },
+    "eng1-quote": {
+      "answer": {
+        "kind": "DIRECT_QUOTE",
+        "input": {
+          "question": "Locate the stated cause."
+        },
+        "supports": [
+          "E-eng1-quote"
+        ],
+        "expected": "The delay was caused by heavy rain."
+      }
+    },
+    "eng2-quote": {
+      "answer": {
+        "kind": "DIRECT_QUOTE",
+        "input": {
+          "question": "Locate the explicitly stated trend."
+        },
+        "supports": [
+          "E-eng2-quote"
+        ],
+        "expected": "The number rose from 20 to 30."
+      }
+    },
+    "politics-date": {
+      "answer": {
+        "kind": "DATED_FACT",
+        "input": {
+          "as_of": "2025-01-01"
+        },
+        "supports": [
+          "E-politics-date"
+        ],
+        "expected": "演示版本A"
+      }
+    }
+  }
+}

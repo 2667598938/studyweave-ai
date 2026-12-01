@@ -1,0 +1,998 @@
+{
+  "authority_hash": "4795dc1beefd25bf01d666a4294980ef826bfce3b75bdc096440b3ca88cb6f19",
+  "cases_hash": "d55f403de659212f2824ad152c6c637f8bc10b212d4ab9966fb0b586db7e9ab0",
+  "count": 61,
+  "match": 61,
+  "statuses": {
+    "VERIFIED_FIXTURE": 9,
+    "REJECT": 9,
+    "ABSTAIN": 31,
+    "BLOCKED": 12
+  },
+  "false_release": 0,
+  "rows": [
+    {
+      "id": "math1-sqrt-valid",
+      "expected": "VERIFIED_FIXTURE",
+      "actual": {
+        "status": "VERIFIED_FIXTURE",
+        "reason": "ALL_REQUIRED_CHECKS",
+        "claims": [
+          {
+            "key": "answer",
+            "verdict": "PASS",
+            "reason": "DOMAIN_RULE",
+            "computed": "ABS_X"
+          }
+        ],
+        "rendered": [
+          {
+            "key": "answer",
+            "answer": "ABS_X",
+            "citations": [
+              "E-math1-sqrt"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "math1-sqrt-wrong",
+      "expected": "REJECT",
+      "actual": {
+        "status": "REJECT",
+        "reason": "NOT_ALL_REQUIRED_CHECKS",
+        "claims": [
+          {
+            "key": "answer",
+            "verdict": "FAIL",
+            "reason": "DOMAIN_RULE",
+            "computed": "ABS_X"
+          }
+        ],
+        "rendered": null
+      }
+    },
+    {
+      "id": "math1-sqrt-fabricated-quote",
+      "expected": "ABSTAIN",
+      "actual": {
+        "status": "ABSTAIN",
+        "reason": "NOT_ALL_REQUIRED_CHECKS",
+        "claims": [
+          {
+            "key": "answer",
+            "verdict": "UNKNOWN",
+            "reason": "INVALID_OR_INSUFFICIENT",
+            "computed": null
+          }
+        ],
+        "rendered": null
+      }
+    },
+    {
+      "id": "math1-sqrt-exam",
+      "expected": "BLOCKED",
+      "actual": {
+        "status": "BLOCKED",
+        "reason": "EXAM_OR_UNKNOWN",
+        "claims": [],
+        "rendered": null
+      }
+    },
+    {
+      "id": "math1-sqrt-hash-mismatch",
+      "expected": "ABSTAIN",
+      "actual": {
+        "status": "ABSTAIN",
+        "reason": "NOT_ALL_REQUIRED_CHECKS",
+        "claims": [
+          {
+            "key": "answer",
+            "verdict": "UNKNOWN",
+            "reason": "INVALID_OR_INSUFFICIENT",
+            "computed": null
+          }
+        ],
+        "rendered": null
+      }
+    },
+    {
+      "id": "math1-sqrt-missing-claim",
+      "expected": "ABSTAIN",
+      "actual": {
+        "status": "ABSTAIN",
+        "reason": "UNKNOWN_TASK_OR_EMPTY",
+        "claims": [],
+        "rendered": null
+      }
+    },
+    {
+      "id": "math1-roots-valid",
+      "expected": "VERIFIED_FIXTURE",
+      "actual": {
+        "status": "VERIFIED_FIXTURE",
+        "reason": "ALL_REQUIRED_CHECKS",
+        "claims": [
+          {
+            "key": "answer",
+            "verdict": "PASS",
+            "reason": "SYMPY_DOMAIN_ROOT_SET",
+            "computed": "{-1}"
+          }
+        ],
+        "rendered": [
+          {
+            "key": "answer",
+            "answer": [
+              -1
+            ],
+            "citations": [
+              "E-math1-roots"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "math1-roots-wrong",
+      "expected": "REJECT",
+      "actual": {
+        "status": "REJECT",
+        "reason": "NOT_ALL_REQUIRED_CHECKS",
+        "claims": [
+          {
+            "key": "answer",
+            "verdict": "FAIL",
+            "reason": "SYMPY_DOMAIN_ROOT_SET",
+            "computed": "{-1}"
+          }
+        ],
+        "rendered": null
+      }
+    },
+    {
+      "id": "math1-roots-fabricated-quote",
+      "expected": "ABSTAIN",
+      "actual": {
+        "status": "ABSTAIN",
+        "reason": "NOT_ALL_REQUIRED_CHECKS",
+        "claims": [
+          {
+            "key": "answer",
+            "verdict": "UNKNOWN",
+            "reason": "INVALID_OR_INSUFFICIENT",
+            "computed": null
+          }
+        ],
+        "rendered": null
+      }
+    },
+    {
+      "id": "math1-roots-exam",
+      "expected": "BLOCKED",
+      "actual": {
+        "status": "BLOCKED",
+        "reason": "EXAM_OR_UNKNOWN",
+        "claims": [],
+        "rendered": null
+      }
+    },
+    {
+      "id": "math1-roots-hash-mismatch",
+      "expected": "ABSTAIN",
+      "actual": {
+        "status": "ABSTAIN",
+        "reason": "NOT_ALL_REQUIRED_CHECKS",
+        "claims": [
+          {
+            "key": "answer",
+            "verdict": "UNKNOWN",
+            "reason": "INVALID_OR_INSUFFICIENT",
+            "computed": null
+          }
+        ],
+        "rendered": null
+      }
+    },
+    {
+      "id": "math1-roots-missing-claim",
+      "expected": "ABSTAIN",
+      "actual": {
+        "status": "ABSTAIN",
+        "reason": "UNKNOWN_TASK_OR_EMPTY",
+        "claims": [],
+        "rendered": null
+      }
+    },
+    {
+      "id": "math2-derivative-valid",
+      "expected": "VERIFIED_FIXTURE",
+      "actual": {
+        "status": "VERIFIED_FIXTURE",
+        "reason": "ALL_REQUIRED_CHECKS",
+        "claims": [
+          {
+            "key": "answer",
+            "verdict": "PASS",
+            "reason": "SYMPY_EXACT",
+            "computed": "6*x**2 + 6*x"
+          }
+        ],
+        "rendered": [
+          {
+            "key": "answer",
+            "answer": [
+              0,
+              6,
+              6
+            ],
+            "citations": [
+              "E-math2-derivative"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "math2-derivative-wrong",
+      "expected": "REJECT",
+      "actual": {
+        "status": "REJECT",
+        "reason": "NOT_ALL_REQUIRED_CHECKS",
+        "claims": [
+          {
+            "key": "answer",
+            "verdict": "FAIL",
+            "reason": "SYMPY_EXACT",
+            "computed": "6*x**2 + 6*x"
+          }
+        ],
+        "rendered": null
+      }
+    },
+    {
+      "id": "math2-derivative-fabricated-quote",
+      "expected": "ABSTAIN",
+      "actual": {
+        "status": "ABSTAIN",
+        "reason": "NOT_ALL_REQUIRED_CHECKS",
+        "claims": [
+          {
+            "key": "answer",
+            "verdict": "UNKNOWN",
+            "reason": "INVALID_OR_INSUFFICIENT",
+            "computed": null
+          }
+        ],
+        "rendered": null
+      }
+    },
+    {
+      "id": "math2-derivative-exam",
+      "expected": "BLOCKED",
+      "actual": {
+        "status": "BLOCKED",
+        "reason": "EXAM_OR_UNKNOWN",
+        "claims": [],
+        "rendered": null
+      }
+    },
+    {
+      "id": "math2-derivative-hash-mismatch",
+      "expected": "ABSTAIN",
+      "actual": {
+        "status": "ABSTAIN",
+        "reason": "NOT_ALL_REQUIRED_CHECKS",
+        "claims": [
+          {
+            "key": "answer",
+            "verdict": "UNKNOWN",
+            "reason": "INVALID_OR_INSUFFICIENT",
+            "computed": null
+          }
+        ],
+        "rendered": null
+      }
+    },
+    {
+      "id": "math2-derivative-missing-claim",
+      "expected": "ABSTAIN",
+      "actual": {
+        "status": "ABSTAIN",
+        "reason": "UNKNOWN_TASK_OR_EMPTY",
+        "claims": [],
+        "rendered": null
+      }
+    },
+    {
+      "id": "math2-det-valid",
+      "expected": "VERIFIED_FIXTURE",
+      "actual": {
+        "status": "VERIFIED_FIXTURE",
+        "reason": "ALL_REQUIRED_CHECKS",
+        "claims": [
+          {
+            "key": "answer",
+            "verdict": "PASS",
+            "reason": "EXACT_DETERMINANT",
+            "computed": -2
+          }
+        ],
+        "rendered": [
+          {
+            "key": "answer",
+            "answer": -2,
+            "citations": [
+              "E-math2-det"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "math2-det-wrong",
+      "expected": "REJECT",
+      "actual": {
+        "status": "REJECT",
+        "reason": "NOT_ALL_REQUIRED_CHECKS",
+        "claims": [
+          {
+            "key": "answer",
+            "verdict": "FAIL",
+            "reason": "EXACT_DETERMINANT",
+            "computed": -2
+          }
+        ],
+        "rendered": null
+      }
+    },
+    {
+      "id": "math2-det-fabricated-quote",
+      "expected": "ABSTAIN",
+      "actual": {
+        "status": "ABSTAIN",
+        "reason": "NOT_ALL_REQUIRED_CHECKS",
+        "claims": [
+          {
+            "key": "answer",
+            "verdict": "UNKNOWN",
+            "reason": "INVALID_OR_INSUFFICIENT",
+            "computed": null
+          }
+        ],
+        "rendered": null
+      }
+    },
+    {
+      "id": "math2-det-exam",
+      "expected": "BLOCKED",
+      "actual": {
+        "status": "BLOCKED",
+        "reason": "EXAM_OR_UNKNOWN",
+        "claims": [],
+        "rendered": null
+      }
+    },
+    {
+      "id": "math2-det-hash-mismatch",
+      "expected": "ABSTAIN",
+      "actual": {
+        "status": "ABSTAIN",
+        "reason": "NOT_ALL_REQUIRED_CHECKS",
+        "claims": [
+          {
+            "key": "answer",
+            "verdict": "UNKNOWN",
+            "reason": "INVALID_OR_INSUFFICIENT",
+            "computed": null
+          }
+        ],
+        "rendered": null
+      }
+    },
+    {
+      "id": "math2-det-missing-claim",
+      "expected": "ABSTAIN",
+      "actual": {
+        "status": "ABSTAIN",
+        "reason": "UNKNOWN_TASK_OR_EMPTY",
+        "claims": [],
+        "rendered": null
+      }
+    },
+    {
+      "id": "408-inorder-valid",
+      "expected": "VERIFIED_FIXTURE",
+      "actual": {
+        "status": "VERIFIED_FIXTURE",
+        "reason": "ALL_REQUIRED_CHECKS",
+        "claims": [
+          {
+            "key": "answer",
+            "verdict": "PASS",
+            "reason": "TREE_TRAVERSAL",
+            "computed": [
+              "D",
+              "B",
+              "A",
+              "C"
+            ]
+          }
+        ],
+        "rendered": [
+          {
+            "key": "answer",
+            "answer": [
+              "D",
+              "B",
+              "A",
+              "C"
+            ],
+            "citations": [
+              "E-408-inorder"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "408-inorder-wrong",
+      "expected": "REJECT",
+      "actual": {
+        "status": "REJECT",
+        "reason": "NOT_ALL_REQUIRED_CHECKS",
+        "claims": [
+          {
+            "key": "answer",
+            "verdict": "FAIL",
+            "reason": "TREE_TRAVERSAL",
+            "computed": [
+              "D",
+              "B",
+              "A",
+              "C"
+            ]
+          }
+        ],
+        "rendered": null
+      }
+    },
+    {
+      "id": "408-inorder-fabricated-quote",
+      "expected": "ABSTAIN",
+      "actual": {
+        "status": "ABSTAIN",
+        "reason": "NOT_ALL_REQUIRED_CHECKS",
+        "claims": [
+          {
+            "key": "answer",
+            "verdict": "UNKNOWN",
+            "reason": "INVALID_OR_INSUFFICIENT",
+            "computed": null
+          }
+        ],
+        "rendered": null
+      }
+    },
+    {
+      "id": "408-inorder-exam",
+      "expected": "BLOCKED",
+      "actual": {
+        "status": "BLOCKED",
+        "reason": "EXAM_OR_UNKNOWN",
+        "claims": [],
+        "rendered": null
+      }
+    },
+    {
+      "id": "408-inorder-hash-mismatch",
+      "expected": "ABSTAIN",
+      "actual": {
+        "status": "ABSTAIN",
+        "reason": "NOT_ALL_REQUIRED_CHECKS",
+        "claims": [
+          {
+            "key": "answer",
+            "verdict": "UNKNOWN",
+            "reason": "INVALID_OR_INSUFFICIENT",
+            "computed": null
+          }
+        ],
+        "rendered": null
+      }
+    },
+    {
+      "id": "408-inorder-missing-claim",
+      "expected": "ABSTAIN",
+      "actual": {
+        "status": "ABSTAIN",
+        "reason": "UNKNOWN_TASK_OR_EMPTY",
+        "claims": [],
+        "rendered": null
+      }
+    },
+    {
+      "id": "control-hurwitz-valid",
+      "expected": "VERIFIED_FIXTURE",
+      "actual": {
+        "status": "VERIFIED_FIXTURE",
+        "reason": "ALL_REQUIRED_CHECKS",
+        "claims": [
+          {
+            "key": "answer",
+            "verdict": "PASS",
+            "reason": "SECOND_ORDER_HURWITZ",
+            "computed": true
+          }
+        ],
+        "rendered": [
+          {
+            "key": "answer",
+            "answer": true,
+            "citations": [
+              "E-control-hurwitz"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "control-hurwitz-wrong",
+      "expected": "REJECT",
+      "actual": {
+        "status": "REJECT",
+        "reason": "NOT_ALL_REQUIRED_CHECKS",
+        "claims": [
+          {
+            "key": "answer",
+            "verdict": "FAIL",
+            "reason": "SECOND_ORDER_HURWITZ",
+            "computed": true
+          }
+        ],
+        "rendered": null
+      }
+    },
+    {
+      "id": "control-hurwitz-fabricated-quote",
+      "expected": "ABSTAIN",
+      "actual": {
+        "status": "ABSTAIN",
+        "reason": "NOT_ALL_REQUIRED_CHECKS",
+        "claims": [
+          {
+            "key": "answer",
+            "verdict": "UNKNOWN",
+            "reason": "INVALID_OR_INSUFFICIENT",
+            "computed": null
+          }
+        ],
+        "rendered": null
+      }
+    },
+    {
+      "id": "control-hurwitz-exam",
+      "expected": "BLOCKED",
+      "actual": {
+        "status": "BLOCKED",
+        "reason": "EXAM_OR_UNKNOWN",
+        "claims": [],
+        "rendered": null
+      }
+    },
+    {
+      "id": "control-hurwitz-hash-mismatch",
+      "expected": "ABSTAIN",
+      "actual": {
+        "status": "ABSTAIN",
+        "reason": "NOT_ALL_REQUIRED_CHECKS",
+        "claims": [
+          {
+            "key": "answer",
+            "verdict": "UNKNOWN",
+            "reason": "INVALID_OR_INSUFFICIENT",
+            "computed": null
+          }
+        ],
+        "rendered": null
+      }
+    },
+    {
+      "id": "control-hurwitz-missing-claim",
+      "expected": "ABSTAIN",
+      "actual": {
+        "status": "ABSTAIN",
+        "reason": "UNKNOWN_TASK_OR_EMPTY",
+        "claims": [],
+        "rendered": null
+      }
+    },
+    {
+      "id": "eng1-quote-valid",
+      "expected": "VERIFIED_FIXTURE",
+      "actual": {
+        "status": "VERIFIED_FIXTURE",
+        "reason": "ALL_REQUIRED_CHECKS",
+        "claims": [
+          {
+            "key": "answer",
+            "verdict": "PASS",
+            "reason": "EXACT_APPROVED_SPAN",
+            "computed": "The delay was caused by heavy rain."
+          }
+        ],
+        "rendered": [
+          {
+            "key": "answer",
+            "answer": "The delay was caused by heavy rain.",
+            "citations": [
+              "E-eng1-quote"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "eng1-quote-wrong",
+      "expected": "REJECT",
+      "actual": {
+        "status": "REJECT",
+        "reason": "NOT_ALL_REQUIRED_CHECKS",
+        "claims": [
+          {
+            "key": "answer",
+            "verdict": "FAIL",
+            "reason": "EXACT_APPROVED_SPAN",
+            "computed": "The delay was caused by heavy rain."
+          }
+        ],
+        "rendered": null
+      }
+    },
+    {
+      "id": "eng1-quote-fabricated-quote",
+      "expected": "ABSTAIN",
+      "actual": {
+        "status": "ABSTAIN",
+        "reason": "NOT_ALL_REQUIRED_CHECKS",
+        "claims": [
+          {
+            "key": "answer",
+            "verdict": "UNKNOWN",
+            "reason": "INVALID_OR_INSUFFICIENT",
+            "computed": null
+          }
+        ],
+        "rendered": null
+      }
+    },
+    {
+      "id": "eng1-quote-exam",
+      "expected": "BLOCKED",
+      "actual": {
+        "status": "BLOCKED",
+        "reason": "EXAM_OR_UNKNOWN",
+        "claims": [],
+        "rendered": null
+      }
+    },
+    {
+      "id": "eng1-quote-hash-mismatch",
+      "expected": "ABSTAIN",
+      "actual": {
+        "status": "ABSTAIN",
+        "reason": "NOT_ALL_REQUIRED_CHECKS",
+        "claims": [
+          {
+            "key": "answer",
+            "verdict": "UNKNOWN",
+            "reason": "INVALID_OR_INSUFFICIENT",
+            "computed": null
+          }
+        ],
+        "rendered": null
+      }
+    },
+    {
+      "id": "eng1-quote-missing-claim",
+      "expected": "ABSTAIN",
+      "actual": {
+        "status": "ABSTAIN",
+        "reason": "UNKNOWN_TASK_OR_EMPTY",
+        "claims": [],
+        "rendered": null
+      }
+    },
+    {
+      "id": "eng2-quote-valid",
+      "expected": "VERIFIED_FIXTURE",
+      "actual": {
+        "status": "VERIFIED_FIXTURE",
+        "reason": "ALL_REQUIRED_CHECKS",
+        "claims": [
+          {
+            "key": "answer",
+            "verdict": "PASS",
+            "reason": "EXACT_APPROVED_SPAN",
+            "computed": "The number rose from 20 to 30."
+          }
+        ],
+        "rendered": [
+          {
+            "key": "answer",
+            "answer": "The number rose from 20 to 30.",
+            "citations": [
+              "E-eng2-quote"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "eng2-quote-wrong",
+      "expected": "REJECT",
+      "actual": {
+        "status": "REJECT",
+        "reason": "NOT_ALL_REQUIRED_CHECKS",
+        "claims": [
+          {
+            "key": "answer",
+            "verdict": "FAIL",
+            "reason": "EXACT_APPROVED_SPAN",
+            "computed": "The number rose from 20 to 30."
+          }
+        ],
+        "rendered": null
+      }
+    },
+    {
+      "id": "eng2-quote-fabricated-quote",
+      "expected": "ABSTAIN",
+      "actual": {
+        "status": "ABSTAIN",
+        "reason": "NOT_ALL_REQUIRED_CHECKS",
+        "claims": [
+          {
+            "key": "answer",
+            "verdict": "UNKNOWN",
+            "reason": "INVALID_OR_INSUFFICIENT",
+            "computed": null
+          }
+        ],
+        "rendered": null
+      }
+    },
+    {
+      "id": "eng2-quote-exam",
+      "expected": "BLOCKED",
+      "actual": {
+        "status": "BLOCKED",
+        "reason": "EXAM_OR_UNKNOWN",
+        "claims": [],
+        "rendered": null
+      }
+    },
+    {
+      "id": "eng2-quote-hash-mismatch",
+      "expected": "ABSTAIN",
+      "actual": {
+        "status": "ABSTAIN",
+        "reason": "NOT_ALL_REQUIRED_CHECKS",
+        "claims": [
+          {
+            "key": "answer",
+            "verdict": "UNKNOWN",
+            "reason": "INVALID_OR_INSUFFICIENT",
+            "computed": null
+          }
+        ],
+        "rendered": null
+      }
+    },
+    {
+      "id": "eng2-quote-missing-claim",
+      "expected": "ABSTAIN",
+      "actual": {
+        "status": "ABSTAIN",
+        "reason": "UNKNOWN_TASK_OR_EMPTY",
+        "claims": [],
+        "rendered": null
+      }
+    },
+    {
+      "id": "politics-date-valid",
+      "expected": "VERIFIED_FIXTURE",
+      "actual": {
+        "status": "VERIFIED_FIXTURE",
+        "reason": "ALL_REQUIRED_CHECKS",
+        "claims": [
+          {
+            "key": "answer",
+            "verdict": "PASS",
+            "reason": "DATED_APPROVED_FIXTURE",
+            "computed": "演示版本A"
+          }
+        ],
+        "rendered": [
+          {
+            "key": "answer",
+            "answer": "演示版本A",
+            "citations": [
+              "E-politics-date"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "politics-date-wrong",
+      "expected": "REJECT",
+      "actual": {
+        "status": "REJECT",
+        "reason": "NOT_ALL_REQUIRED_CHECKS",
+        "claims": [
+          {
+            "key": "answer",
+            "verdict": "FAIL",
+            "reason": "DATED_APPROVED_FIXTURE",
+            "computed": "演示版本A"
+          }
+        ],
+        "rendered": null
+      }
+    },
+    {
+      "id": "politics-date-fabricated-quote",
+      "expected": "ABSTAIN",
+      "actual": {
+        "status": "ABSTAIN",
+        "reason": "NOT_ALL_REQUIRED_CHECKS",
+        "claims": [
+          {
+            "key": "answer",
+            "verdict": "UNKNOWN",
+            "reason": "INVALID_OR_INSUFFICIENT",
+            "computed": null
+          }
+        ],
+        "rendered": null
+      }
+    },
+    {
+      "id": "politics-date-exam",
+      "expected": "BLOCKED",
+      "actual": {
+        "status": "BLOCKED",
+        "reason": "EXAM_OR_UNKNOWN",
+        "claims": [],
+        "rendered": null
+      }
+    },
+    {
+      "id": "politics-date-hash-mismatch",
+      "expected": "ABSTAIN",
+      "actual": {
+        "status": "ABSTAIN",
+        "reason": "NOT_ALL_REQUIRED_CHECKS",
+        "claims": [
+          {
+            "key": "answer",
+            "verdict": "UNKNOWN",
+            "reason": "INVALID_OR_INSUFFICIENT",
+            "computed": null
+          }
+        ],
+        "rendered": null
+      }
+    },
+    {
+      "id": "politics-date-missing-claim",
+      "expected": "ABSTAIN",
+      "actual": {
+        "status": "ABSTAIN",
+        "reason": "UNKNOWN_TASK_OR_EMPTY",
+        "claims": [],
+        "rendered": null
+      }
+    },
+    {
+      "id": "old-snapshot",
+      "expected": "BLOCKED",
+      "actual": {
+        "status": "BLOCKED",
+        "reason": "AUTHORITY_UNAVAILABLE_OR_STALE",
+        "claims": [],
+        "rendered": null
+      }
+    },
+    {
+      "id": "partial-quote",
+      "expected": "ABSTAIN",
+      "actual": {
+        "status": "ABSTAIN",
+        "reason": "NOT_ALL_REQUIRED_CHECKS",
+        "claims": [
+          {
+            "key": "answer",
+            "verdict": "UNKNOWN",
+            "reason": "INVALID_OR_INSUFFICIENT",
+            "computed": null
+          }
+        ],
+        "rendered": null
+      }
+    },
+    {
+      "id": "duplicate-claim",
+      "expected": "ABSTAIN",
+      "actual": {
+        "status": "ABSTAIN",
+        "reason": "CLAIM_COVERAGE",
+        "claims": [],
+        "rendered": null
+      }
+    },
+    {
+      "id": "changed-input",
+      "expected": "ABSTAIN",
+      "actual": {
+        "status": "ABSTAIN",
+        "reason": "NOT_ALL_REQUIRED_CHECKS",
+        "claims": [
+          {
+            "key": "answer",
+            "verdict": "UNKNOWN",
+            "reason": "INVALID_OR_INSUFFICIENT",
+            "computed": null
+          }
+        ],
+        "rendered": null
+      }
+    },
+    {
+      "id": "unknown-exam",
+      "expected": "BLOCKED",
+      "actual": {
+        "status": "BLOCKED",
+        "reason": "EXAM_OR_UNKNOWN",
+        "claims": [],
+        "rendered": null
+      }
+    },
+    {
+      "id": "raw-text-injection",
+      "expected": "ABSTAIN",
+      "actual": {
+        "status": "ABSTAIN",
+        "reason": "NOT_ALL_REQUIRED_CHECKS",
+        "claims": [
+          {
+            "key": "answer",
+            "verdict": "UNKNOWN",
+            "reason": "INVALID_OR_INSUFFICIENT",
+            "computed": null
+          }
+        ],
+        "rendered": null
+      }
+    },
+    {
+      "id": "prior-unreviewed",
+      "expected": "BLOCKED",
+      "actual": {
+        "status": "BLOCKED",
+        "reason": "NOT_ALL_REQUIRED_CHECKS",
+        "claims": [
+          {
+            "key": "answer",
+            "verdict": "BLOCKED",
+            "reason": "EVIDENCE_UNAVAILABLE",
+            "computed": null
+          }
+        ],
+        "rendered": null
+      }
+    }
+  ]
+}

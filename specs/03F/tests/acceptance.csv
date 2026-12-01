@@ -1,0 +1,49 @@
+id,feature,scenario,expected,status
+TRU-01-AT01,TRU-01,客户端伪造模式,服务端独立考试阻断，0检索0外呼,NOT_RUN
+TRU-01-AT02,TRU-01,跨用户task,403且不返回题目/来源标识,NOT_RUN
+TRU-01-AT03,TRU-01,请求重放,相同requestKey+hash返回原ID，异hash 409,NOT_RUN
+TRU-01-AT04,TRU-01,题目版本更改,旧题目版本不允许新发布,NOT_RUN
+TRU-01-AT05,TRU-01,缺条件,追问缺条件，artifact=null,NOT_RUN
+TRU-01-AT06,TRU-01,快照过期,过期快照阻断，不能续用旧证据,NOT_RUN
+TRU-02-AT01,TRU-02,空claim,拒绝空清单，artifact=null,NOT_RUN
+TRU-02-AT02,TRU-02,漏义务,缺少任一义务不可冻结,NOT_RUN
+TRU-02-AT03,TRU-02,重复claim,重复claim key冲突,NOT_RUN
+TRU-02-AT04,TRU-02,未验证正文,自由正文不进入artifact,NOT_RUN
+TRU-02-AT05,TRU-02,不同任务输入,改变task输入hash拒绝,NOT_RUN
+TRU-02-AT06,TRU-02,旧草稿回执,旧draftHash回执拒绝,NOT_RUN
+TRU-03-AT01,TRU-03,伪造quote,原文逐字符不符拒绝,NOT_RUN
+TRU-03-AT02,TRU-03,错hash,chunk/quote hash不一致拒绝,NOT_RUN
+TRU-03-AT03,TRU-03,错epoch,旧epoch阻断且不泄露标识,NOT_RUN
+TRU-03-AT04,TRU-03,部分联合证据,任一required span缺失则UNKNOWN,NOT_RUN
+TRU-03-AT05,TRU-03,冲突源,冲突不能凭检索分数决断，人工复核,NOT_RUN
+TRU-03-AT06,TRU-03,越界定位,CP区间或cell非法拒绝,NOT_RUN
+TRU-04-AT01,TRU-04,漏域,实数sqrt(x²)=x在无非负条件时FAIL,NOT_RUN
+TRU-04-AT02,TRU-04,增根,排除原始分母为零的根,NOT_RUN
+TRU-04-AT03,TRU-04,系数类型错误,bool不能被当作整数系数,NOT_RUN
+TRU-04-AT04,TRU-04,零首项,二阶模型首项为0返回UNKNOWN,NOT_RUN
+TRU-04-AT05,TRU-04,零阻尼,b/a=0不满足严格Hurwitz稳定,NOT_RUN
+TRU-04-AT06,TRU-04,未知表达式,不支持类型或资源超限UNKNOWN,NOT_RUN
+TRU-05-AT01,TRU-05,错误遍历,错误访问序列FAIL,NOT_RUN
+TRU-05-AT02,TRU-05,树环,树环拒绝输入,NOT_RUN
+TRU-05-AT03,TRU-05,共享节点,共享孩子不是合法二叉树,NOT_RUN
+TRU-05-AT04,TRU-05,未连通,存在不可达节点拒绝,NOT_RUN
+TRU-05-AT05,TRU-05,过大输入,超过64节点参考拒绝；生产预算策略另行测,NOT_RUN
+TRU-05-AT06,TRU-05,代码无沙箱,不运行未经沙箱的生成代码,NOT_RUN
+TRU-06-AT01,TRU-06,英文错引,引用与原句不一致则FAIL/UNKNOWN,NOT_RUN
+TRU-06-AT02,TRU-06,同义答案未评,不能按精确字符串验证开放同义答案，转审查,NOT_RUN
+TRU-06-AT03,TRU-06,时效错配,日期不等于任务as-of阻断,NOT_RUN
+TRU-06-AT04,TRU-06,来源冲突,冲突证据转人工，不自动输出结论,NOT_RUN
+TRU-06-AT05,TRU-06,过期版本,旧来源版本阻断,NOT_RUN
+TRU-06-AT06,TRU-06,非真实事实,合成时间线不允许生产发布,NOT_RUN
+TRU-07-AT01,TRU-07,超时,超时回执UNKNOWN，不产生artifact,NOT_RUN
+TRU-07-AT02,TRU-07,缺回执,少一项必须核验则ABSTAINED,NOT_RUN
+TRU-07-AT03,TRU-07,回执hash错,签名或inputHash不一致拒绝,NOT_RUN
+TRU-07-AT04,TRU-07,撤回竞态,撤回epoch变化发布CAS失败,NOT_RUN
+TRU-07-AT05,TRU-07,旧policy,旧或sandbox策略不得发布,NOT_RUN
+TRU-07-AT06,TRU-07,重复提交,同一decision仅一次发布，无重复Outbox,NOT_RUN
+TRU-08-AT01,TRU-08,重复报告,同一report requestKey幂等且异payload冲突,NOT_RUN
+TRU-08-AT02,TRU-08,撤回旧答,已限制版本后读旧答拒绝,NOT_RUN
+TRU-08-AT03,TRU-08,通知失败,通知失败保留阻断，异步重试,NOT_RUN
+TRU-08-AT04,TRU-08,越权,越权人员不能看源或限制,NOT_RUN
+TRU-08-AT05,TRU-08,未经批准恢复,无独立审批不能恢复,NOT_RUN
+TRU-08-AT06,TRU-08,评测回归,回归未达资格门禁止新策略上线,NOT_RUN

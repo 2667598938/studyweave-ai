@@ -1,0 +1,9 @@
+feature_id,title,api,file,status
+TRU-01,教学请求与义务清单,POST /v3/teaching/deliveries；GET /v3/teaching/deliveries/{id},features/TRU-01.md,L1_CANDIDATE
+TRU-02,结构化答案草稿与逐claim绑定,POST /internal/v3/teaching/deliveries/{id}/drafts,features/TRU-02.md,L1_CANDIDATE
+TRU-03,来源定位、引用准确性与充分性,GET /v3/teaching/deliveries/{id}/citations/{citationId},features/TRU-03.md,L1_CANDIDATE
+TRU-04,数学与控制专用验证器,POST /internal/v3/teaching/drafts/{id}/checks（受控调度，不允许任意代码）,features/TRU-04.md,L1_CANDIDATE
+TRU-05,408算法与计算机系统验证器,POST /internal/v3/teaching/drafts/{id}/checks,features/TRU-05.md,L1_CANDIDATE
+TRU-06,英语与政治证据及版本核验,POST /internal/v3/teaching/drafts/{id}/checks；GET citation,features/TRU-06.md,L1_CANDIDATE
+TRU-07,独立发布门与可信交互,POST /internal/v3/teaching/deliveries/{id}/decision；GET delivery；POST /v3/teaching/deliveries/{id}/cancel,features/TRU-07.md,L1_CANDIDATE
+TRU-08,教学纠错、撤回与质量运营,POST /v3/teaching/deliveries/{id}/reports；POST /owner/v3/teaching/incidents/{id}/restrict；POST /owner/v3/teaching/policies；POST /owner/v3/teaching/policies/{id}/publish,features/TRU-08.md,L1_CANDIDATE

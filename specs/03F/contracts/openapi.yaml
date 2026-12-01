@@ -1,0 +1,1408 @@
+openapi: 3.1.0
+info:
+  title: StudyWeave 03F candidate teaching verification
+  version: 0.1.0
+  description: L1 candidate, not implemented. Owner restrictions synchronous; ordinary
+    publish requires 02F independent approval. External references are controlled
+    immutable refs, not object storage URLs. Integration.md defines checks beyond
+    schema. Missing receipt or unknown cannot release.
+paths:
+  /v3/teaching/deliveries:
+    post:
+      operationId: createTeachingDelivery
+      security:
+      - student: []
+      responses:
+        '200':
+          description: Authorized response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DeliveryView'
+        '400':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DeliveryCreate'
+  /v3/teaching/deliveries/{id}:
+    get:
+      operationId: readTeachingDelivery
+      security:
+      - student: []
+      responses:
+        '200':
+          description: Authorized response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DeliveryView'
+        '400':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - in: path
+        name: id
+        required: true
+        schema: &id001
+          type: string
+          pattern: ^[0-9A-HJKMNP-TV-Z]{26}$
+  /internal/v3/teaching/deliveries/{id}/drafts:
+    post:
+      operationId: submitTeachingDraft
+      security:
+      - service: []
+      responses:
+        '200':
+          description: Authorized response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DraftAck'
+        '400':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DraftCreate'
+      parameters:
+      - in: path
+        name: id
+        required: true
+        schema: *id001
+  /v3/teaching/deliveries/{id}/citations/{citationId}:
+    get:
+      operationId: readTeachingCitation
+      security:
+      - student: []
+      responses:
+        '200':
+          description: Authorized response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CitationView'
+        '400':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      parameters:
+      - in: path
+        name: id
+        required: true
+        schema: *id001
+      - in: path
+        name: citationId
+        required: true
+        schema: *id001
+  /internal/v3/teaching/drafts/{id}/checks:
+    post:
+      operationId: scheduleTeachingCheck
+      security:
+      - service: []
+      responses:
+        '200':
+          description: Authorized response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CheckAck'
+        '400':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CheckRequest'
+      parameters:
+      - in: path
+        name: id
+        required: true
+        schema: *id001
+  /internal/v3/teaching/drafts/{id}/check-receipts:
+    post:
+      operationId: recordTeachingCheck
+      security:
+      - service: []
+      responses:
+        '200':
+          description: Authorized response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CheckAck'
+        '400':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CheckReceipt'
+      parameters:
+      - in: path
+        name: id
+        required: true
+        schema: *id001
+  /internal/v3/teaching/deliveries/{id}/decision:
+    post:
+      operationId: decideTeachingDelivery
+      security:
+      - service: []
+      responses:
+        '200':
+          description: Authorized response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DeliveryView'
+        '400':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Decision'
+      parameters:
+      - in: path
+        name: id
+        required: true
+        schema: *id001
+  /v3/teaching/deliveries/{id}/cancel:
+    post:
+      operationId: cancelTeachingDelivery
+      security:
+      - student: []
+      responses:
+        '200':
+          description: Authorized response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DeliveryView'
+        '400':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Cancel'
+      parameters:
+      - in: path
+        name: id
+        required: true
+        schema: *id001
+  /v3/teaching/deliveries/{id}/reports:
+    post:
+      operationId: reportTeachingDelivery
+      security:
+      - student: []
+      responses:
+        '200':
+          description: Authorized response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IncidentAck'
+        '400':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Report'
+      parameters:
+      - in: path
+        name: id
+        required: true
+        schema: *id001
+  /owner/v3/teaching/incidents/{id}/restrict:
+    post:
+      operationId: restrictTeachingIncident
+      security:
+      - owner: []
+      responses:
+        '200':
+          description: Authorized response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IncidentAck'
+        '400':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Restrict'
+      parameters:
+      - in: path
+        name: id
+        required: true
+        schema: *id001
+  /owner/v3/teaching/policies:
+    post:
+      operationId: createTeachingPolicy
+      security:
+      - owner: []
+      responses:
+        '200':
+          description: Authorized response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PolicyView'
+        '400':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PolicyCreate'
+  /owner/v3/teaching/policies/{id}/publish:
+    post:
+      operationId: publishTeachingPolicy
+      security:
+      - owner: []
+      responses:
+        '200':
+          description: Authorized response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PolicyView'
+        '400':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '401':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '404':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '409':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '429':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Failure (no unverified content)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Publish'
+      parameters:
+      - in: path
+        name: id
+        required: true
+        schema: *id001
+components:
+  securitySchemes:
+    student:
+      type: http
+      scheme: bearer
+    owner:
+      type: http
+      scheme: bearer
+      description: Owner scope + independent approval/MFA as required
+    service:
+      type: mutualTLS
+      description: mTLS plus workload token and scoped role, not mTLS alone
+  schemas:
+    DeliveryCreate:
+      type: object
+      additionalProperties: false
+      required:
+      - requestKey
+      - question
+      - scopeKey
+      - taskRef
+      - mode
+      properties:
+        requestKey:
+          type: string
+          minLength: 1
+          maxLength: 80
+        question:
+          type: string
+          minLength: 1
+          maxLength: 16000
+        scopeKey:
+          type: string
+          minLength: 1
+          maxLength: 100
+        taskRef:
+          oneOf:
+          - *id001
+          - type: 'null'
+        mode:
+          type: string
+          enum:
+          - LEARN
+          - REVIEW
+          - PRACTICE
+    DeliveryView:
+      type: object
+      additionalProperties: false
+      required:
+      - id
+      - state
+      - version
+      - reasonCode
+      - artifact
+      properties:
+        id: *id001
+        state:
+          type: string
+          enum:
+          - CREATED
+          - VERIFYING
+          - RELEASED
+          - REJECTED
+          - ABSTAINED
+          - BLOCKED
+          - CANCELLED
+          - EXPIRED
+          - WITHDRAWN
+        version: &id003
+          type: integer
+          minimum: 1
+        reasonCode:
+          oneOf:
+          - type: string
+            minLength: 1
+            maxLength: 80
+          - type: 'null'
+        artifact:
+          oneOf:
+          - $ref: '#/components/schemas/ReleasedArtifact'
+          - type: 'null'
+      allOf:
+      - if:
+          properties:
+            state:
+              const: RELEASED
+        then:
+          properties:
+            artifact:
+              $ref: '#/components/schemas/ReleasedArtifact'
+        else:
+          properties:
+            artifact:
+              type: 'null'
+    ReleasedArtifact:
+      type: object
+      additionalProperties: false
+      required:
+      - artifactHash
+      - answerBlocks
+      properties:
+        artifactHash: &id002
+          type: string
+          pattern: ^[a-f0-9]{64}$
+        answerBlocks:
+          type: array
+          items:
+            $ref: '#/components/schemas/AnswerBlock'
+          minItems: 1
+          maxItems: 32
+    AnswerBlock:
+      type: object
+      additionalProperties: false
+      required:
+      - claimKey
+      - displayText
+      - citationIds
+      properties:
+        claimKey:
+          type: string
+          minLength: 1
+          maxLength: 100
+        displayText:
+          type: string
+          minLength: 1
+          maxLength: 8000
+        citationIds:
+          type: array
+          items: *id001
+          maxItems: 16
+          uniqueItems: true
+    Claim:
+      type: object
+      additionalProperties: false
+      required:
+      - key
+      - type
+      - obligationKeys
+      - payloadRef
+      - payloadHash
+      - evidence
+      properties:
+        key:
+          type: string
+          minLength: 1
+          maxLength: 100
+        type:
+          type: string
+          enum:
+          - FORMULA
+          - ALGORITHM
+          - CONTROL
+          - DIRECT_QUOTE
+          - DATED_FACT
+          - PROSE_REQUIRES_REVIEW
+        obligationKeys:
+          type: array
+          items:
+            type: string
+            minLength: 1
+            maxLength: 100
+          minItems: 1
+          maxItems: 32
+        payloadRef: *id001
+        payloadHash: *id002
+        evidence:
+          type: array
+          items:
+            $ref: '#/components/schemas/CitationBinding'
+          minItems: 1
+          maxItems: 16
+    CitationBinding:
+      type: object
+      additionalProperties: false
+      required:
+      - chunkId
+      - chunkHash
+      - parseRevisionRef
+      - locatorHash
+      - quoteHash
+      - atomManifestHash
+      properties:
+        chunkId: *id001
+        chunkHash: *id002
+        parseRevisionRef: *id001
+        locatorHash: *id002
+        quoteHash: *id002
+        atomManifestHash: *id002
+    DraftCreate:
+      type: object
+      additionalProperties: false
+      required:
+      - expectedVersion
+      - agentRunId
+      - evidenceSetId
+      - snapshotRef
+      - revision
+      - draftHash
+      - obligationsHash
+      - claimManifestHash
+      - claims
+      properties:
+        expectedVersion: *id003
+        agentRunId: *id001
+        evidenceSetId: *id001
+        snapshotRef: *id001
+        revision: *id003
+        draftHash: *id002
+        obligationsHash: *id002
+        claimManifestHash: *id002
+        claims:
+          type: array
+          items:
+            $ref: '#/components/schemas/Claim'
+          minItems: 1
+          maxItems: 64
+    DraftAck:
+      type: object
+      additionalProperties: false
+      required:
+      - draftId
+      - draftHash
+      - state
+      properties:
+        draftId: *id001
+        draftHash: *id002
+        state:
+          type: string
+          enum:
+          - FROZEN
+          - CHECKING
+          - CHECKED
+          - FAILED
+          - SUPERSEDED
+    CitationView:
+      type: object
+      additionalProperties: false
+      required:
+      - id
+      - sourceTitle
+      - sourceVersionRef
+      - quote
+      - locator
+      - quoteHash
+      properties:
+        id: *id001
+        sourceTitle:
+          type: string
+          minLength: 1
+          maxLength: 512
+        sourceVersionRef: *id001
+        quote:
+          type: string
+          minLength: 1
+          maxLength: 16000
+        locator:
+          $ref: '#/components/schemas/Locator'
+        quoteHash: *id002
+    Locator:
+      oneOf:
+      - type: object
+        additionalProperties: false
+        required:
+        - kind
+        - ordinal
+        - beginCp
+        - endCp
+        properties:
+          kind:
+            type: string
+            enum:
+            - CP_SPAN
+          ordinal: &id004
+            type: integer
+            minimum: 0
+          beginCp: *id004
+          endCp: *id003
+      - type: object
+        additionalProperties: false
+        required:
+        - kind
+        - ordinal
+        - row
+        - col
+        properties:
+          kind:
+            type: string
+            enum:
+            - TABLE_CELL
+          ordinal: *id004
+          row: *id004
+          col: *id004
+    CheckRequest:
+      type: object
+      additionalProperties: false
+      required:
+      - draftHash
+      - claimKey
+      - checkKey
+      - attempt
+      - verifierFingerprint
+      - inputHash
+      - deadlineAt
+      properties:
+        draftHash: *id002
+        claimKey:
+          type: string
+          minLength: 1
+          maxLength: 100
+        checkKey:
+          type: string
+          minLength: 1
+          maxLength: 64
+        attempt: *id003
+        verifierFingerprint: *id002
+        inputHash: *id002
+        deadlineAt:
+          type: string
+          format: date-time
+    CheckReceipt:
+      type: object
+      additionalProperties: false
+      required:
+      - draftHash
+      - claimKey
+      - checkKey
+      - attempt
+      - verifierFingerprint
+      - inputHash
+      - resultHash
+      - resultRef
+      - verdict
+      properties:
+        draftHash: *id002
+        claimKey:
+          type: string
+          minLength: 1
+          maxLength: 100
+        checkKey:
+          type: string
+          minLength: 1
+          maxLength: 64
+        attempt: *id003
+        verifierFingerprint: *id002
+        inputHash: *id002
+        resultHash: *id002
+        resultRef: *id001
+        verdict:
+          type: string
+          enum:
+          - PASS
+          - FAIL
+          - UNKNOWN
+          - BLOCKED
+    CheckAck:
+      type: object
+      additionalProperties: false
+      required:
+      - jobId
+      - state
+      properties:
+        jobId: *id001
+        state:
+          type: string
+          enum:
+          - QUEUED
+          - RUNNING
+          - RECORDED
+          - FAILED
+          - EXPIRED
+    Decision:
+      type: object
+      additionalProperties: false
+      required:
+      - expectedVersion
+      - draftRef
+      - draftHash
+      - obligationsHash
+      - receiptManifestHash
+      - receiptManifestRef
+      - renderHash
+      - renderRef
+      - proposedState
+      properties:
+        expectedVersion: *id003
+        draftRef: *id001
+        draftHash: *id002
+        obligationsHash: *id002
+        receiptManifestHash: *id002
+        receiptManifestRef: *id001
+        renderHash:
+          oneOf:
+          - &id005
+            type: string
+            pattern: ^[a-f0-9]{64}$
+          - type: 'null'
+        renderRef:
+          oneOf:
+          - &id006
+            type: string
+            pattern: ^[0-9A-HJKMNP-TV-Z]{26}$
+          - type: 'null'
+        proposedState:
+          type: string
+          enum:
+          - RELEASED
+          - REJECTED
+          - ABSTAINED
+          - BLOCKED
+      allOf:
+      - if:
+          properties:
+            proposedState:
+              const: RELEASED
+        then:
+          properties:
+            renderHash: *id005
+            renderRef: *id006
+        else:
+          properties:
+            renderHash:
+              type: 'null'
+            renderRef:
+              type: 'null'
+    Cancel:
+      type: object
+      additionalProperties: false
+      required:
+      - expectedVersion
+      properties:
+        expectedVersion: *id003
+    Report:
+      type: object
+      additionalProperties: false
+      required:
+      - version
+      - reason
+      - details
+      - requestKey
+      properties:
+        version: *id003
+        reason:
+          type: string
+          enum:
+          - FACT
+          - CITATION
+          - CONDITION
+          - ALGORITHM
+          - OTHER
+        details:
+          type: string
+          minLength: 1
+          maxLength: 3000
+        requestKey:
+          type: string
+          minLength: 1
+          maxLength: 80
+    IncidentAck:
+      type: object
+      additionalProperties: false
+      required:
+      - incidentId
+      - state
+      properties:
+        incidentId: *id001
+        state:
+          type: string
+          enum:
+          - OPEN
+          - RESTRICTED
+          - REVIEWED
+    Restrict:
+      type: object
+      additionalProperties: false
+      required:
+      - expectedIncidentVersion
+      - targetRef
+      - targetVersion
+      - reason
+      - changeRef
+      properties:
+        expectedIncidentVersion: *id003
+        targetRef: *id001
+        targetVersion: *id003
+        reason:
+          type: string
+          minLength: 1
+          maxLength: 1000
+        changeRef: *id001
+    PolicyCreate:
+      type: object
+      additionalProperties: false
+      required:
+      - scopeKey
+      - policyRef
+      - policyHash
+      - qualificationRef
+      - sandboxOnly
+      properties:
+        scopeKey:
+          type: string
+          minLength: 1
+          maxLength: 100
+        policyRef: *id001
+        policyHash: *id002
+        qualificationRef:
+          oneOf:
+          - *id001
+          - type: 'null'
+        sandboxOnly:
+          type: boolean
+    Publish:
+      type: object
+      additionalProperties: false
+      required:
+      - expectedHeadVersion
+      - changeRef
+      - policyHash
+      properties:
+        expectedHeadVersion: *id003
+        changeRef: *id001
+        policyHash: *id002
+    PolicyView:
+      type: object
+      additionalProperties: false
+      required:
+      - id
+      - scopeKey
+      - revision
+      - state
+      - sandboxOnly
+      properties:
+        id: *id001
+        scopeKey:
+          type: string
+          minLength: 1
+          maxLength: 100
+        revision: *id003
+        state:
+          type: string
+          enum:
+          - DRAFT
+          - ACTIVE
+          - BLOCKED
+        sandboxOnly:
+          type: boolean
+    Error:
+      type: object
+      additionalProperties: false
+      required:
+      - code
+      - requestId
+      - message
+      properties:
+        code:
+          type: string
+          minLength: 1
+          maxLength: 80
+        requestId: *id001
+        message:
+          type: string
+          minLength: 1
+          maxLength: 500
