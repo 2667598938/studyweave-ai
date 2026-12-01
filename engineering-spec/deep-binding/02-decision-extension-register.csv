@@ -1,0 +1,10 @@
+"intent_refs","decision","capability_refs","scope","boundary"
+"task.list;task.create;task.update;task.complete;task.cancel","C24","S1-PLAN-04","独立任务查询、新增、修改、完成、取消","复用权威任务、单项明确低风险候选、批量确认；非已实现"
+"learning.duration.query;mistake.list;note.search;review.due","08","S1-PLAN-05;S1-PRACTICE-05;S1-KNOW-01","跨页面查询与摘要","读取范围及分母，原始记录可定位"
+"owner.model.status;owner.metrics.query","D14","S1-OWNER-11;S1-OWNER-01","后台模型及经营查询","仅授权数据，正常计量不扣费"
+"owner.tariff.draft;owner.tariff.publish.preview","D14","S1-OWNER-12","工具/模型费率配置及发布预览","后台决定费率；不自主审批"
+"owner.membership.quota.draft;owner.token.pack.draft;owner.product.publish.preview","D15","S1-OWNER-16","会员月度额度及独立充值商品","价格/周期版本、适用对象及影响预览"
+"owner.grant.adjust.preview;owner.ledger.query","D15","S1-OWNER-18","补发/调整方案、发放及对账查询","不直接改已发grant；唯一账本"
+"membership.entitlement.query;commerce.quote.query;commerce.checkout.ui","D15","S1-ACCOUNT-02;S1-ACCOUNT-03","权益、余额、报价与购买入口","交易当前沙盒；用户自行确认"
+"ui.navigate;ui.highlight","08","S1-AI-01;S1-AI-05","导航与定位","注册组件；无任意DOM；再验权限"
+

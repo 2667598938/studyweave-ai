@@ -1,0 +1,4 @@
+# 深度绑定研究 R1
+固定基线 8106913cd6cf15fd6ede338e6b31a2fc019c2e45；读取S1 06/08/09、global-audit 07/08/09/10及02D RTE-01/02/AGD-01。01保留全部144个动作组的原始名称和ID，逐组拟定入口、AI权限边界和逻辑intent标签；不把动作组当原子命令，也不把标签当可调用工具。已有47目录在40组至少有一个映射；其余为新候选或人工边界。新增标签129个（含UI/预览/人工交接，不是新API数）；旧目录未在01直接使用的标签：learning.duration.query, task.list, task.create, task.update, task.complete, task.cancel, math.compute, mistake.list, note.search, ui.highlight, ai.run.status，其中部分由02的决策扩展覆盖；需核语义，不以复用率作完成指标。分布：{"PREVIEW":30,"HUMAN":17,"DIRECT":3,"READ":23,"MIXED":7,"UI":2,"DRAFT_OR_PREVIEW":25,"HUMAN_REVIEW":3,"APPROVAL_PREVIEW":31,"HUMAN_EMERGENCY":3}。02额外登记C24任务及D14/D15的新业务，不把144历史表当完整分母。
+重要：原02D RTE-01第4/11/12/15段、RTE-02第11段、AGD-01第5段有旧0 YC或账本不变要求，D14/D15覆盖。实际读取这些原文，见04迁移清单；不直接实施旧契约。Owner免扣费不免预算、不扩大权限。HUMAN与HUMAN_REVIEW表示AI可帮助准备或进入受控页面，不能代答、代认证、代付款、代独立审批；E只可生成止损预览，由授权人执行。人工普通操作不收费仍为候选；必要控制不得被额度门阻断。
+当前为全域首轮绑定设计，未逐个原子命令完成schema、实际handler或端到端测试。深度绑定后续先做上下文/授权/路由的设计验证及少量合同样板，再按核心业务展开，不无限增加工具名。
