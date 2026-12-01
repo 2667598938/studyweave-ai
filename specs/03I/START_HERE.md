@@ -5,3 +5,5 @@
 补充：先阅读[05采集可行性与替代方案](05-acquisition-feasibility-and-fallback.md)，区分官方数据包、授权API、获准HTTP及人工/外链方式。04候选不是自动采集白名单；未核实的来源不可直接进入采集队列。
 
 最新来源策略：GitHub公开仓库优先发现；见[06 GitHub优先资源研究](06-github-source-first.md)及[07候选清单](07-github-candidates.csv)。官方考纲及政策仍为权威依据。14个仓库元数据、5个固定tree已核查，尚无正式可用题量或入库。
+
+R2：14个仓库固定提交文件树已核；见[08文件级审计](08-github-file-audit.md)、[09文件清单统计](09-github-tree-inventory.csv)。实际题量与授权仍未确认，旧07中的not inspected为历史状态。
