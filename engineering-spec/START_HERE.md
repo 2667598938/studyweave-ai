@@ -8,3 +8,5 @@
 现行优先：[全局语义审计与AI原生架构](global-audit/START_HERE.md)。暂停零散原型扩张，先解决业务架构、导航、教学差异与技术可行性。
 
 **D14现行计费决策**：[统一智能计量与计费](global-audit/09-unified-ai-metering.md)。本地AI不是免费；Owner后台AI只计量不扣费。历史计费文档保留追踪，冲突处以D14优先。
+
+**D15会员及Token商业模式**：[统一商品、周期发放及充值规则](global-audit/10-membership-token-commerce.md)。Owner仍只计量不扣费，实际支付暂缓。

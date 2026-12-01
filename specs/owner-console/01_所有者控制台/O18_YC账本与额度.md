@@ -1,3 +1,5 @@
+> D15现行产品补充：统一grant来源、月度发放幂等、独立购买额度及到期规则；Owner后台只计量不扣费。 详见 [会员与Token商业规则](../../../engineering-spec/global-audit/10-membership-token-commerce.md)。旧接口仍为候选，待统一迁移。
+
 # O18 · YC账本与额度
 
 - 所属空间：财务商业；原页面：A05 A06；前端路由 `/owner/o18`。
