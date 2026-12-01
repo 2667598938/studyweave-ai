@@ -1,0 +1,193 @@
+{
+  "scope": "isolated JavaScript arithmetic and exhaustive enumeration; not implementation of BKT training, full FSRS or OR-Tools",
+  "bkt": {
+    "parameters": {
+      "initial": 0.3,
+      "learn": 0.15,
+      "guess": 0.2,
+      "slip": 0.1
+    },
+    "trace": [
+      {
+        "prior": 0.3,
+        "correct": true,
+        "predict": 0.41000000000000003,
+        "posterior": 0.6585365853658537,
+        "next": 0.7097560975609757
+      },
+      {
+        "prior": 0.7097560975609757,
+        "correct": true,
+        "predict": 0.696829268292683,
+        "posterior": 0.9166958347917397,
+        "next": 0.9291914595729787
+      },
+      {
+        "prior": 0.9291914595729787,
+        "correct": false,
+        "predict": 0.8504340217010851,
+        "posterior": 0.6212585710608225,
+        "next": 0.6780697854016992
+      },
+      {
+        "prior": 0.6780697854016992,
+        "correct": true,
+        "predict": 0.6746488497811894,
+        "posterior": 0.9045636215928587,
+        "next": 0.9188790783539299
+      }
+    ]
+  },
+  "fsrs6_curve": {
+    "stability_days": 7,
+    "illustrative_decay": 0.1542,
+    "factor": 0.9803464944134797,
+    "curve": [
+      {
+        "days": 0,
+        "R": 1
+      },
+      {
+        "days": 1,
+        "R": 0.9799916249375986
+      },
+      {
+        "days": 3,
+        "R": 0.9473492909647324
+      },
+      {
+        "days": 7,
+        "R": 0.9
+      },
+      {
+        "days": 14,
+        "R": 0.8458846451494336
+      },
+      {
+        "days": 30,
+        "R": 0.7754845733916054
+      }
+    ],
+    "intervals": [
+      {
+        "r": 0.8,
+        "interval": 23.21171850361687
+      },
+      {
+        "r": 0.85,
+        "interval": 13.34498293137071
+      },
+      {
+        "r": 0.9,
+        "interval": 7
+      },
+      {
+        "r": 0.95,
+        "interval": 2.817910843929944
+      },
+      {
+        "r": 0.97,
+        "interval": 1.5593790852126541
+      }
+    ]
+  },
+  "schedule": {
+    "tasks": [
+      {
+        "id": "A",
+        "slots": [
+          0,
+          1
+        ],
+        "priority": 10
+      },
+      {
+        "id": "B",
+        "slots": [
+          0
+        ],
+        "priority": 5
+      }
+    ],
+    "greedy": [
+      {
+        "id": "A",
+        "slot": 0
+      }
+    ],
+    "feasible_assignments": [
+      {
+        "A": 1,
+        "B": 0,
+        "score": 15
+      },
+      {
+        "A": 0,
+        "B": null,
+        "score": 10
+      },
+      {
+        "A": 1,
+        "B": null,
+        "score": 10
+      },
+      {
+        "A": null,
+        "B": 0,
+        "score": 5
+      },
+      {
+        "A": null,
+        "B": null,
+        "score": 0
+      }
+    ],
+    "best": {
+      "A": 1,
+      "B": 0,
+      "score": 15
+    }
+  },
+  "checks": [
+    {
+      "id": "BKT-01",
+      "pass": true
+    },
+    {
+      "id": "BKT-02",
+      "pass": true
+    },
+    {
+      "id": "BKT-03",
+      "pass": true
+    },
+    {
+      "id": "BKT-04",
+      "pass": true
+    },
+    {
+      "id": "FS-01",
+      "pass": true
+    },
+    {
+      "id": "FS-02",
+      "pass": true
+    },
+    {
+      "id": "FS-03",
+      "pass": true
+    },
+    {
+      "id": "FS-04",
+      "pass": true
+    },
+    {
+      "id": "PLAN-01",
+      "pass": true
+    },
+    {
+      "id": "PLAN-02",
+      "pass": true
+    }
+  ]
+}
