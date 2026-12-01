@@ -1,3 +1,5 @@
+> D14/D15 已修订本地AI计费语义；正式DDL/API及其他旧引用仍待S5迁移。本文件测试均未运行。
+
 # RTE-01 · 本地优先与意图识别
 
 状态：L1候选实施规范。依赖：RTE-02, RTE-03。所有发布前置依赖必须通过，不得用Mock冒充真实服务。
@@ -12,7 +14,7 @@
 用户输入→服务器身份/教学态→命令解析→本地分类与槽位→执行/澄清/外部报价；返回来源、数据时点、覆盖范围。
 
 ## 4. UI布局及状态
-AI输入框下方显示智能/指定/仅本地；结果正文下显示“研时服务器 · 0 YC”，只在执行完成后出现；缺记录与未同步使用不同文案。移动端来源可展开。
+AI输入框下方显示智能/指定/仅本地；结果正文下显示“研序本地执行 · 实际消耗（研序Token）”，只在执行完成后出现；缺记录与未同步使用不同文案。移动端来源可展开。
 
 ## 5. 前端组件与事件
 HybridComposer(mode,selectedModel,contextRef); RouteResultCard(decision,source,coverage); emits submit,clarify,requestAnalysis；等待、澄清、拒绝、完成互斥；切换模式不修改已运行调用。
@@ -33,10 +35,10 @@ agent_runs,route_decisions,tool_runs；route_policy_versions；route_decision_de
 规则命中优先，分类器候选阈值由验证集校准；离线区间标记partial；评测macro-F1、槽位准确率、误执行、覆盖率。
 
 ## 11. 计费
-本地查询、模板、平台自有模型0 YC，仍记录服务资源成本；外部意图分类不是本地路径。
+按D14/D15，本地AI查询、模板及平台自有模型按后台费率计量并扣学生额度；Owner仅计量不扣费；外部意图分类不是本地路径。
 
 ## 12. 独立验收用例
-- RTE-01-T01: 输入“今天学了多久”网络spy计数0且账本不变。状态 NOT_RUN。
+- RTE-01-T01: 输入“今天学了多久”网络spy计数0且学生按有效费率幂等结算、Owner钱包不变。状态 NOT_RUN。
 - RTE-01-T02: “不要删除笔记”不执行。状态 NOT_RUN。
 - RTE-01-T03: 跨用户resource拒绝。状态 NOT_RUN。
 - RTE-01-T04: 离线数据标未同步。状态 NOT_RUN。
@@ -50,7 +52,7 @@ agent_runs,route_decisions,tool_runs；route_policy_versions；route_decision_de
 agent_runs,route_decisions,tool_runs；route_policy_versions；route_decision_details；跨服务只传必要字段及引用，不向Owner展示学生原文；审计保留版本和reason code。
 
 ## 15. 视觉及无障碍验收
-AI输入框下方显示智能/指定/仅本地；结果正文下显示“研时服务器 · 0 YC”，只在执行完成后出现；缺记录与未同步使用不同文案。移动端来源可展开。 键盘可操作、焦点恢复、颜色之外有文字、错误可读；须在1440×900、1280×800、390×844实际渲染检查。
+AI输入框下方显示智能/指定/仅本地；结果正文下显示“研序本地执行 · 实际消耗（研序Token）”，只在执行完成后出现；缺记录与未同步使用不同文案。移动端来源可展开。 键盘可操作、焦点恢复、颜色之外有文字、错误可读；须在1440×900、1280×800、390×844实际渲染检查。
 
 ## 16. 开发与证据
 按共享 INTEGRATION.md、API契约及DDL实现；提交时给出代码SHA、迁移日志、真实测试与截图。暂未编写生产代码或执行上述验收。

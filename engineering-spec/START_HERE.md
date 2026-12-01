@@ -10,3 +10,5 @@
 **D14现行计费决策**：[统一智能计量与计费](global-audit/09-unified-ai-metering.md)。本地AI不是免费；Owner后台AI只计量不扣费。历史计费文档保留追踪，冲突处以D14优先。
 
 **D15会员及Token商业模式**：[统一商品、周期发放及充值规则](global-audit/10-membership-token-commerce.md)。Owner仍只计量不扣费，实际支付暂缓。
+
+当前重点：[AI深度绑定专项](deep-binding/START_HERE.md)：144历史操作组候选映射、D14/D15扩展、注册/上下文/路由、旧计费修订及NLU评测方案。

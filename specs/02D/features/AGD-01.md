@@ -1,3 +1,5 @@
+> D14/D15 已修订本地AI计费语义；正式DDL/API及其他旧引用仍待S5迁移。本文件测试均未运行。
+
 # AGD-01 · Agent多步骤调度与辅助模型出站治理
 
 状态：L1候选实施规范。依赖：RTE-02,02B,02C,P12。所有发布前置依赖必须通过，不得用Mock冒充真实服务。
@@ -15,7 +17,7 @@ AI任务执行、教师与所有者助手；对每个子调用统一应用模式
 任务详情展示步骤类型、实际执行来源、预算剩余、等待审批、失败和未知状态；Owner仅脱敏轨迹，不可直接读取学生原文。
 
 ## 5. 前端组件与事件
-AgentDispatchTimeline(steps); TaskBudgetStatus; StepApprovalLink；本地步骤标0 YC，平台质量调用标平台承担。
+AgentDispatchTimeline(steps); TaskBudgetStatus; StepApprovalLink；本地步骤按D14/D15展示实际来源与计量，学生扣额度、Owner仅计量，平台质量调用标平台承担。
 
 ## 6. 后端服务
 DispatchFacade唯一外呼入口；ProviderAdapter与外部embedding/OCR/语音/rerank客户端全部经EgressGuard；Core重新验证任务模式和预算；网络策略禁止绕过。
