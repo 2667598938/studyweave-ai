@@ -19,3 +19,6 @@ Java Core统一身份及session；注册provider adapter，OAuth state/防CSRF�
 
 ## R2 决策更新（2026-12-01）
 用户明确批准13种登录渠道范围，见 [AUTH-01](AUTH-01.md) 及 [渠道清单](ACCOUNT-01-channels.csv)。覆盖先前“五类建议、其他待选”的旧段落，不等于批准接入批次及其他产品规则。[AUTH-02注册草案](AUTH-02.md) 当前待讨论；[20项子功能登记](ACCOUNT-01-subfeatures.csv)。ACCOUNT-01总体仍DISCUSSING，PLAN-01继续暂缓。
+
+## AUTH-02 签核与AUTH-03评审
+[AUTH-02 R2](AUTH-02.md) 六项产品决定已批准，进入 [AUTH-03 邮箱验证码](AUTH-03.md)。13种渠道范围不变，默认公开注册/不强制双绑/Passkey后加/默认不赠送Token；实际认证、发送及注册未实现。
