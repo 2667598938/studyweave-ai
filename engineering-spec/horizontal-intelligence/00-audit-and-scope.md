@@ -1,0 +1,2 @@
+# S4/S7 横向智能与可行性 R1
+基线 b10d12d2174c9d7ca73d24286b7971c44912c49e。实际读取P11、P14、P15、P33、docs/ARCHITECTURE、R2 03_DATABASE/04_API相关行、02D CTX-01、03G INTEGRATION及23、O14/O21、D16/D17、deep-binding 08。P11已有事实/偏好/推断、来源/TTL/删除；R2 memory_items 属AI域且缺明确expires_at/confidence和权威撤回版本字段；R2 API含consents、privacy requests、notifications，却未列记忆CRUD及自动任务管理合同。P14规定Outbox/Streams及幂等，不应另造任务运行时。CTX-01 §11准备/tokenizer 0 YC 与D14并非必然冲突：内部必要处理不单独扣费与主动请求收费必须分开，正式计费边界待审。O14/O21为只读候选，非已有运行后台。01–04补逻辑合同、触发、语音/白板及部署/容量；05记录实际合成算术，06待执行反例。未读全仓每行，未做真实部署、模型、供应商压测、用户研究、支付或业务代码。外部依据为公开官方文档索引，非性能保证。

@@ -20,3 +20,5 @@
 当前研究：[七科教学与学习科学](learning-science/START_HERE.md)，共享引擎与独立考试范围、主动学习、证据、算法候选及效果验证。
 
 [知识内容与交互引擎](content-engine/START_HERE.md)：场景匹配、计算与渲染、内容工厂、Owner运营及合成验证。
+
+[横向智能与技术可行性](horizontal-intelligence/START_HERE.md)：记忆、主动智能、多模态、部署容量及降级；下一步完整页面设计与统一工程契约。

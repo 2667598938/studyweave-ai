@@ -1,0 +1,50 @@
+{
+  "scope": "synthetic arithmetic only; not benchmark or forecast",
+  "assumptions": {
+    "q": 20,
+    "f": 0.2,
+    "p": 1.5,
+    "k": 10,
+    "W": 8,
+    "inputPerCall": 1200,
+    "outputPerCall": 500
+  },
+  "scenarios": [
+    {
+      "dailyActive": 100,
+      "aiRequestsPerDay": 2000,
+      "providerCallsPerDay": 600,
+      "inputTokensPerDay": 720000,
+      "outputTokensPerDay": 300000,
+      "scenarioPeakArrivalPerSecond": 0.23148148148148145,
+      "meanInFlightAtScenarioRate": 1.8518518518518516
+    },
+    {
+      "dailyActive": 1000,
+      "aiRequestsPerDay": 20000,
+      "providerCallsPerDay": 6000,
+      "inputTokensPerDay": 7200000,
+      "outputTokensPerDay": 3000000,
+      "scenarioPeakArrivalPerSecond": 2.314814814814815,
+      "meanInFlightAtScenarioRate": 18.51851851851852
+    },
+    {
+      "dailyActive": 10000,
+      "aiRequestsPerDay": 200000,
+      "providerCallsPerDay": 60000,
+      "inputTokensPerDay": 72000000,
+      "outputTokensPerDay": 30000000,
+      "scenarioPeakArrivalPerSecond": 23.14814814814815,
+      "meanInFlightAtScenarioRate": 185.1851851851852
+    }
+  ],
+  "arithmeticChecks": [
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "providerPrice": null,
+  "actualCost": null
+}
