@@ -20,3 +20,5 @@ AUTH-04七项规则已签核；AUTH-05 DISCUSSING。当前3项子功能产品规
 AUTH-05七项规则已签核；AUTH-06 DISCUSSING。当前4项子功能产品规则签核、1项渠道范围签核，ACCOUNT-01尚未整体批准。
 
 AUTH-06七项规则已签核；AUTH-07 DISCUSSING。当前5项子功能产品规则签核、1项渠道范围签核，ACCOUNT-01尚未整体批准。
+
+AUTH-07七项规则已签核；AUTH-08 DISCUSSING。当前6项子功能产品规则签核（AUTH-02–07）、1项渠道范围签核（AUTH-01），ACCOUNT-01尚未整体批准。
