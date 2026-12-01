@@ -1,3 +1,5 @@
+> 现行前期研究主路线见 [engineering-spec/08-research-roadmap.md](../engineering-spec/08-research-roadmap.md)。以下历史研发及实施里程碑保留追踪，不是当前研究的执行指令。
+
 # 研发路线与里程碑
 
 ## A. 当前（文档与参考验证）

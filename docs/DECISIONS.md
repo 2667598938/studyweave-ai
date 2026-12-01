@@ -12,3 +12,5 @@
 10. 当前无完整功能全集的统一验收统计，禁止以候选规格数推导软件完成百分比。
 
 11. 03F：检索相关性、引用存在、证据充分、学科正确及发布授权为独立判断；全部必要检查通过才发布固定结构答案，未验证正文不得经SSE预先暴露。合成结果不当生产资格。
+
+12. 用户确认转向全项目 Engineering Specification Repository：现行范围仅前期研究与设计，统一入口 engineering-spec/START_HERE.md。历史R1/R2/R3保留，不以最新文档日期覆盖跨域权威。GitHub资源研究作为内容专题；实际开发、真实支付、生产部署均非本阶段任务。engineering-spec/06-conflict-register.md为首轮待审冲突台账。

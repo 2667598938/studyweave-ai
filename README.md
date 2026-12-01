@@ -38,7 +38,7 @@ StudyWeave 以考研为首批场景，面向看网课容易走神、静态教材
 
 ## Next milestone / 下一步
 
-**03H — RAG评测与消融研究（已启动）。** 03G核心设计R2作为研究输入；统一高保真原型与用户验证仍待补充。03H已整理文献依据、标注指标、七科培训反例及实验设计，尚无独立评测结果。当前任务为产品和技术研究，不实施生产业务。
+**全项目工程规范重整（S0/S1）**。现行研究入口为 [Engineering Specification Repository](engineering-spec/START_HERE.md)。保留历史专题，优先全量需求、核心业务闭环、页面与Owner动作、跨域契约及设计验收；03I资源调查作为支撑，不开发正式软件。
 
 ## Repository scope
 
