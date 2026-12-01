@@ -35,3 +35,6 @@ Q8 费用：申请、核验及必要纠错免费，不扣Token（推荐）/另�
 - NIST SP 800-63C-4 https://pages.nist.gov/800-63-4/sp800-63c.html ：联邦身份关联要求已认证会话，建议用现有标识重新认证；不是业务资产迁移标准。
 - Auth0 https://auth0.com/docs/manage-users/user-accounts/user-account-linking/link-user-accounts ：手动账户关联应重新认证；https://support.auth0.com/center/s/article/Last-login-and-login-count-attributes-not-updated-after-account-linking双侧账号所有权核验建议。并不证明研序有权合并资金与隐私。
 - 仓库 S5/06、14、22、S6/01及O03，均候选工程规范，本文保留其权威、账务、隐私和历史证据边界。具体商业/隐私政策尚未批准，不能上线全量合并。
+
+## 10. 补充资产矩阵（不改变Q1–Q8待决项）
+[14类资产处理矩阵](AUTH-08-asset-disposition.csv) 将首期建议与未来可选迁移分别登记；首期不执行任何有资产账号合并。核对R2真实DDL中quota_grants守恒CHECK、grant_key唯一、orders user_id/client_key唯一、memberships order_id唯一、learning_attempts user_id/client_attempt_id唯一、mastery_states user_id/knowledge_id/model_version唯一、group_members group_id/user_id唯一。由此确认不能简单批量改user_id。S5/S6仍为候选，不承诺真实退款、资产迁移或隐私处理已获准。跨域迁移策略待决，全部验收NOT_RUN。
