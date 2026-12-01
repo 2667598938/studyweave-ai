@@ -7,3 +7,5 @@
 最新来源策略：GitHub公开仓库优先发现；见[06 GitHub优先资源研究](06-github-source-first.md)及[07候选清单](07-github-candidates.csv)。官方考纲及政策仍为权威依据。14个仓库元数据、5个固定tree已核查，尚无正式可用题量或入库。
 
 R2：14个仓库固定提交文件树已核；见[08文件级审计](08-github-file-audit.md)、[09文件清单统计](09-github-tree-inventory.csv)。实际题量与授权仍未确认，旧07中的not inspected为历史状态。
+
+R3：[10学习资源审计](10-github-learning-resource-audit.md)、[11新增树清单](11-github-learning-tree-inventory.csv)；累计25个树级候选，另外工具引擎与待核线索单列。已核出2024数一相同blob，不能重复计数。仍无正式可用题量或覆盖率。
