@@ -14,7 +14,7 @@
 "C-13","P0","ENGINEERING_GAP","AUTH-16/17","baseline/r2/engineering/03_DATABASE.md consents; AUTH-16 R2 Q1-6","旧scope/version/granted不足以表达合法依据/目的/接收方/撤回及清理","复用Core consents扩展版本/回执/permit/epoch、数据处理与删除库存","S7/ACCOUNT-05/O23","T-16A;T-17B"
 "C-14","P0","SUPERSEDED_POLICY","AUTH-03–20","engineering-spec/deep-binding/01-action-binding-crosswalk.csv S1-ACT-058/059; D14; AUTH-11 R2 Q9; AUTH-20 R2 Q5","认证动作计费例外仍标pending","必要安全及权利确定免费；独立主动AI沿D14；无模型非伪造raw Token","S7/ACCOUNT-03","T-20B"
 "C-15","P0","RESOLVED_POLICY","AUTH-14/15/20","AUTH-02 R2 Q6; AUTH-14 R2 Q9; AUTH-15 R2 Q6","游客优惠、默认注册不赠Token与学生本地AI收费可能混淆","游客试用计量扣0且无钱包；正式学生本地收费；奖励默认关闭独立活动资格","D14–16/S7","T-14B;T-15B"
-"C-16","P0","ENGINEERING_GAP","AUTH-12/19/20","AUTH-20 §7/8; AUTH-12 R2 Q6; 02F REVIEW_ADDENDUM","预算父子重复计量/安全保留重复扣减/跨期未知释放风险","同费用多预算约束非多成本；普通额度C-S、各用途独立占用并检查总cap；旧周期hold保留并核总暴露；超额真实记录","S7/财务","T-20B;T-20C"
+"C-16","P0","OPEN_OWNER_AND_S7","AUTH-12/19/20","AUTH-20 §7/8; AUTH-12 R2 Q6; 02F REVIEW_ADDENDUM","预算父子重复计量/安全保留重复扣减/跨期未知释放风险","同费用多预算约束非多成本；普通额度C-S、各用途独立占用并检查总cap；旧周期hold保留并核总暴露；超额真实记录","整体Q11/S7/财务","T-20B;T-20C"
 "C-17","P0","SUPERSEDED_POLICY","AUTH-18/19/20","S5/03-control-plane-release-contract.md §事务与发布; AUTH-18 R2 Q5","旧文档低风险直接发布待批准，已批准有界类别但未逐动作冻结","只允许已明确白名单且实际验收的L1；其余L2沿02F；不按Owner身份全开","S7/O02/O22","T-18B;T-19A"
 "C-18","P0","DEPENDENCY_BLOCKER","AUTH-18–20","AUTH-18 R2 Q6–9及补充; 02F REVIEW_ADDENDUM","单Owner无独立审核、全失恢复信任根与员工岗位尚未具证","L2与恢复执行禁用直到真实资格；日常白名单与限制性应急单独，公网前验证恢复","O02/O22/组织专题","T-18B;T-18C"
 "C-19","P0","ENGINEERING_GAP","AUTH-18/19","S5/03-control-plane-release-contract.md §冲突和优先级; 02F REVIEW_ADDENDUM","旧eval_bundle_versions外键限制非评测平台工作授权；认证通信不是AI模型","候选真实execution_profile或通信专用purpose注册，复用审批与预算语义，不伪造评测bundle/第二账本","S7/02F/O12","T-18B;T-20C"
