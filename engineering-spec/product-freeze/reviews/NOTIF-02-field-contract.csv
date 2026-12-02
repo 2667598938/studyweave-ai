@@ -1,0 +1,8 @@
+"entity_candidate","fields","constraint_index","mapping"
+"notification_preference_head","environment,user_id,version,preference_epoch,optional_global,timezone_ref","PK(environment,user_id); FK users; version/epoch monotonic","现有偏好权威映射，不另建consent"
+"notification_preference_rule","environment,user_id,purpose_code,category,channel,choice,version","UNIQUE(environment,user_id,purpose_code,category,channel)","choice INHERIT/ON/OFF；仅允许的用途与渠道"
+"notification_quiet_rule","environment,user_id,rule_id,zone_id,day_mask,start_minute,end_minute,all_day,version","PK(environment,user_id,rule_id); minute 0..1439; same endpoints require all_day or disabled","本地日为开始日；跨午夜归前一开始日"
+"notification_channel_eligibility","environment,user_id,channel,verified_endpoint_ref,qualification_ref,endpoint_generation,state","同环境FK；唯一活动渠道配置映射","引用身份/设备授权，不复制凭据/号码"
+"notification_subscription_ref","source_domain,subscription_ref,version,epoch,scope_ref","源权威引用，禁止本表独立创建订阅","复用PLAN06/SERVICE02"
+"notification_delivery_intent","environment,notification_ref,channel,occurrence_key,decision_policy_ref,preference_epoch,consent_epoch,subscription_epoch,endpoint_generation,not_before,expires_at,state","UNIQUE(environment,notification_ref,channel,occurrence_key); INDEX(environment,state,not_before,id)","映射NOTIF03候选投递，源事件不可反写；不造第二队列"
+"notification_preference_receipt","environment,actor_ref,request_key,payload_digest,old_version,new_version,result_ref","UNIQUE(environment,actor_ref,command,request_key)","映射共同幂等及outbox；同事务"

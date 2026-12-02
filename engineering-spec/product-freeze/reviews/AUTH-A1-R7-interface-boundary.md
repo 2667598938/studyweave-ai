@@ -1,0 +1,5 @@
+# AUTH-A1 R7 接口与事务边界复核（候选，不授权编码）
+基线 2598bdfee38f6cc3355f4ba801a14999492c7615。继承R3–R6、原AUTH01–20及S7。针对实际R5 JSON片段与R6命令表发现8组语义缺口，详见boundary-matrix。不是可执行OpenAPI合并或真实DDL。
+首次成功和重放分别定义：开户已提交可回非秘密ALREADY_CREATED/REAUTH_REQUIRED；verify/login/replace成功但秘密不可重发，重复请求返回409 REAUTH_REQUIRED及只读原命令回执指引。原拒绝回执重放必须保原HTTP及非秘密code；同键异载荷409，无副作用；任何重复响应不再发proof/Cookie。回执查询原actor+browser+command，不以匿名cookie替代已认证授权，原session已撤销仅在明确限用途证据下返回最小非秘密状态，缺证拒绝。url路径日志必须脱敏。
+注册INVITE_ONLY和PAUSED在A1不实现邀请码时拒绝新开户；合格已有登录独立。合成资格不能用于真实用户。bootstrap只建立匿名安全绑定，不能刷新已登录会话或消耗业务许可。Origin/CSRF、no-store、Set-Cookie按实际HTTP证据；登出提交后清除Cookie。A1不定义空轮询续期入口；后续真实获准前台业务才可能续期。失败计数与拒绝receipt一起提交，同键竞争败者回滚整个新增事务；不同合法键独立计数。dispatch创建/更新及证据命令严格局部锁序，回调不能反向取准入锁，真实MySQL隐式FK/间隙锁需双连接测试。
+R7新增8组候选处置及9条工程验收，实际NOT_RUN；不覆盖R5 OpenAPI原件，下一轮生成合并候选片段前须做逐字段/状态一致性复核。A0独立已授权，未收到实际交付；A1仍NOT_READY且未获编码授权。保留真实依赖和全局S7。
