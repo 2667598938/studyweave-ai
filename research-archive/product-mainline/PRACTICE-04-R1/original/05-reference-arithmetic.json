@@ -1,0 +1,77 @@
+{
+  "scope": "12 synthetic arithmetic checks only; no grading engine, rubric or model run; not gold labels",
+  "checks": [
+    {
+      "case": "confirmed only",
+      "actual": "18",
+      "expected": "18",
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "confirmed max",
+      "actual": "25",
+      "expected": "25",
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "pending max",
+      "actual": "30",
+      "expected": "30",
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "valid maximum",
+      "actual": "95",
+      "expected": "95",
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "non-scored remainder",
+      "actual": "40",
+      "expected": "40",
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "cross-discipline unique total",
+      "actual": "18",
+      "expected": "18",
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "revised score delta",
+      "actual": "2",
+      "expected": "2",
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "revision total",
+      "actual": "20",
+      "expected": "20",
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "exact rational equivalence",
+      "actual": "1/2",
+      "expected": "1/2",
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "percentage-point change",
+      "actual": "1/10",
+      "expected": "1/10",
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "relative growth",
+      "actual": "1/2",
+      "expected": "1/2",
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "score cap example",
+      "actual": "5",
+      "expected": "5",
+      "status": "PASS_REFERENCE_ONLY"
+    }
+  ]
+}
