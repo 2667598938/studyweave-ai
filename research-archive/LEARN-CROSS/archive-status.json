@@ -288,13 +288,33 @@
     {
       "path": "R7/README.md",
       "git_blob_sha": "a57bdd9b3966cbc5ca7eff0df783f4873add171c"
+    },
+    {
+      "path": "R1/README.md",
+      "git_blob_sha": "a9be2e62a95964d1ed830cc405b145df27d3b1e7"
+    },
+    {
+      "path": "R1/SHA256SUMS.txt",
+      "git_blob_sha": "988045460714ac23cccef5214ea17e698f0d61aa"
+    },
+    {
+      "path": "R4/SHA256SUMS.txt",
+      "git_blob_sha": "7aab52db8a6c91e698f300e9c14f6abe50890b90"
+    },
+    {
+      "path": "R7/SHA256SUMS.txt",
+      "git_blob_sha": "5687c24b83719c1dda73481cf22d8076772f545a"
+    },
+    {
+      "path": "R5/engine/q26-lru-trace.csv",
+      "git_blob_sha": "b35f376a23a68020dfbba8a2c30b80ed10f7de14"
+    },
+    {
+      "path": "R6/engine/q42-probe-trace.csv",
+      "git_blob_sha": "3aa3394c68b5b851510db8fb147e11e65b5b1174"
     }
   ],
   "failed_transfer": [
-    {
-      "path": "R1/README.md",
-      "reason": "byte mismatch/unavailable"
-    },
     {
       "path": "R2/02-scope-crosswalk.csv",
       "reason": "truncated"
@@ -302,16 +322,8 @@
     {
       "path": "R4/reference-results.json",
       "reason": "truncated"
-    },
-    {
-      "path": "R5/engine/q26-lru-trace.csv",
-      "reason": "byte mismatch/unavailable"
-    },
-    {
-      "path": "R6/engine/q42-probe-trace.csv",
-      "reason": "byte mismatch/unavailable"
     }
   ],
-  "remote_not_yet_archived": 108,
-  "notes": "Existing research only. No business code, no release, no approval; original ZIPs and media not uploaded. Original local archives remain authoritative for missing items."
+  "remote_not_yet_archived": 102,
+  "notes": "Partial archive; all seven SHA256SUMS manifests archived if listed. ZIPs and remaining original files have not been uploaded; local full backup remains required. No product approval or implementation."
 }
