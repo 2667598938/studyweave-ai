@@ -45,3 +45,6 @@
 
 ## NOTIF07签核及现行研究进度
 [产品索引](product-freeze/START_HERE.md)：NOTIF07正式批准，ACCOUNT06专题7/9；继续NOTIF08。全部实施任务仍暂停。
+
+## NOTIF08签核及现行研究进度
+[产品索引](product-freeze/START_HERE.md)：NOTIF08正式批准，ACCOUNT06专题8/9；继续NOTIF09与整体签核准备。全部实施任务仍暂停。
