@@ -1,0 +1,9 @@
+logical_object,fields,authority
+owner_support_cases,"environment,id,owner_subject,revision,category,public_state",EXTEND existing head
+case_issue,"case_ref,issue_id,target_kind,target_ref,version,decision_ref,fulfillment_ref",reuse BILL06; each issue independently tracked
+case_messages,"message_id,case_ref,author_type,author_ref,visibility,body_ref,sequence",reuse BILL06; public/internal separated
+case_events,"event_id,case_ref,version,actor_scope,action,evidence_ref",append-only; no plaintext secrets
+case_access_grants,"case_ref,management_principal_ref,scope,purpose,expires_at,epoch",reuse BILL06; not users.id
+case_domain_links,"case_ref,issue_ref,domain,typed_target_ref,version,receipt_ref",reuse BILL06; not execution authority
+case_assignment,"case_ref,principal_ref,assignment_epoch,revision,handoff_ref","logical mapping, not a second case authority"
+receipt/outbox,"actor_scope,command,request_key,payload_digest,case_ref,event_key",reuse Core authorities

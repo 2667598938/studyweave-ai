@@ -39,3 +39,6 @@
 
 ## 当前全局暂停（2026-12-02）
 [纯产品研究模式](../project-management/PRODUCT-RESEARCH-MODE.md)优先于此前双轨及A0实施条款；所有实施任务暂停，旧授权及证据保留。仅产品研究，恢复需明确Owner授权。
+
+## 产品研究现行入口
+[NOTIF05/06签核及原件](product-freeze/START_HERE.md)，[项目状态](../project-management/PROJECT-STATUS.md)，[纯产品研究模式](../project-management/PRODUCT-RESEARCH-MODE.md)。NOTIF07继续研究，实施任务全部暂停。

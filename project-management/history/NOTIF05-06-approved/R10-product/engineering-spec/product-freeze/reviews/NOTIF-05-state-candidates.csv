@@ -1,0 +1,17 @@
+from,to,trigger,guard,status
+OPEN,ASSIGNED,认领/分派,合格管理主体+case版本+assignment epoch,NOT_RUN
+ASSIGNED,ASSIGNED,重新分派,撤旧授新、原总时长不变,NOT_RUN
+ASSIGNED,WAITING_USER,要求必要资料,明确必要字段及待本人动作,NOT_RUN
+ASSIGNED,WAITING_DOMAIN,转交领域,真实领域受理或待核回执,NOT_RUN
+WAITING_USER,ASSIGNED,追加所需资料,本人授权；不等于证据核验通过,NOT_RUN
+WAITING_DOMAIN,ASSIGNED,域回执或新可执行动作,当前领域版本及真实回执,NOT_RUN
+WAITING_DOMAIN,WAITING_DOMAIN,部分回执/未知,保留未决，不重复转交,NOT_RUN
+WAITING_USER,WAITING_DOMAIN,仍有独立域待履约,逐事项事实与主状态重新计算,NOT_RUN
+WAITING_DOMAIN,WAITING_USER,所有域等待已解除仍需本人资料,不得要求系统已有资料,NOT_RUN
+ASSIGNED,RESOLVED,完成处理,全部事项有决定且真实履约完成或无义务,NOT_RUN
+WAITING_DOMAIN,RESOLVED,最后权威回执,所有义务已核，不把通知或申请当完成,NOT_RUN
+RESOLVED,CLOSED,结束交互,合法关闭规则待NOTIF07；不消灭权利,NOT_RUN
+RESOLVED,OPEN,本人复核或新证据,原case新revision,NOT_RUN
+CLOSED,OPEN,同一事项重开,原case新revision；新事项另关联,NOT_RUN
+ASSIGNED,OPEN,责任人撤岗或无法承接,撤旧授权并恢复待分派,NOT_RUN
+WAITING_USER,WAITING_USER,仍等待必要资料,不得自动拒绝或关闭,NOT_RUN
