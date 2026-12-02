@@ -125,3 +125,6 @@ PAY-13 R2九项获准，18项判定及48项验收NOT_RUN。PAY-14 DISCUSSING：�
 
 ## NOTIF05/06 当前正式签核
 [NOTIF05原件](reviews/NOTIF-05-R1-product-contract.md) · [签核](reviews/NOTIF-05-owner-signoff.md)；[NOTIF06原件](reviews/NOTIF-06-R1.md) · [签核](reviews/NOTIF-06-owner-signoff.md)。各八项批准，新增36+32验收全部NOT_RUN。ACCOUNT06 6/9，整体4/67。NOTIF07响应时效、争议与重开进入产品研究，未批准不得入库新成果或实施。历史登记原样保留，以现行签核叠加为准。全局暂停优先。
+
+## NOTIF07 当前正式签核（2026-12-02）
+[研究原件](reviews/NOTIF-07-R1.md) · [Owner签核](reviews/NOTIF-07-owner-signoff.md) · [42项验收](reviews/NOTIF-07-acceptance.csv) · [来源](reviews/NOTIF-07-source-register.csv)。Q1–Q8全部批准；全部实际验收NOT_RUN。ACCOUNT06 7/9，通知累计203条验收登记，整体4/67。下一项NOTIF08 Owner运营及AI辅助；仅产品研究，全局暂停实施。

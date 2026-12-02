@@ -42,3 +42,6 @@
 
 ## 产品研究现行入口
 [NOTIF05/06签核及原件](product-freeze/START_HERE.md)，[项目状态](../project-management/PROJECT-STATUS.md)，[纯产品研究模式](../project-management/PRODUCT-RESEARCH-MODE.md)。NOTIF07继续研究，实施任务全部暂停。
+
+## NOTIF07签核及现行研究进度
+[产品索引](product-freeze/START_HERE.md)：NOTIF07正式批准，ACCOUNT06专题7/9；继续NOTIF08。全部实施任务仍暂停。
