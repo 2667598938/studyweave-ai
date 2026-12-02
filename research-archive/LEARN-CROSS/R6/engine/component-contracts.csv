@@ -1,0 +1,7 @@
+﻿candidate_component,paper_anchor,input,output,verification_boundary,actual_evidence
+hash.quadratic,Q42,"table length=11, bounded keys, k","probe index, collision, snapshot",精确整数；探测循环或无槽时停止；不得覆盖,12帧固定GIF
+graph.topological_unique,Q41,finite simple directed graph,"zero-indegree set, selected node, result",有环/非唯一分开；3点64种图穷举对照,离线参考
+memory.address_translate,Q45,"VA,PA, page size,PTE size, base","VPN,PFN,offset,PTE address",精确整数，权限/缺页实际引擎待实现,离线参考
+memory.tlb_layout,Q17,"VA width,page size,entries,ways",VPN/index/tag bits,2幂假设，ASID另计,离线参考
+cpu.fixed_width_alu,Q43,"unsigned bit vectors,width","F,OF,CF",有符号与无符号分开；不仿真整CPU,离线参考
+memory.endian_access,Q44,"base,index,width,bytes,page size","address,word,page count",小端和有符号宽度；映射权限单独,离线参考

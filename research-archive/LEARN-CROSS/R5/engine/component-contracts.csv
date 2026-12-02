@@ -1,0 +1,7 @@
+﻿component_candidate,objective,input_domain,immutable_result,visual_mapping,verify,state
+cs.page_replacement,Q26/OS04,有限访问序列，页框>=1；可设预装页及初始顺序,"step,page,hit,victim,lru_order,fault_count",页框身份和管理顺序区别；逐事件播放,双独立实现；预装页不计缺页；重置不改旧trace,REFERENCE_ONLY
+cs.cache_address,Q43/CO03,块大小、组数、路数、地址宽度；正整数及2幂条件；显式读写和映射策略,"address,offset,index,tag,hit,miss,policy",地址位段与组槽同步；VA/PA不混,索引与页内偏移条件；跨页与跨块独立计数,PARTIAL_REFERENCE
+math.derivative,MA02,白名单函数、点、有限非零步长、定义域,"value,slope,side,domain,status",割线、切线、误差及双侧,符号差商与导数对照；不可导拒绝,REFERENCE_ONLY
+math.rref,LA04,小矩阵精确有理数；行交换/非零倍乘/倍加,矩阵序列、pivot、rank、rank_aug、解族,增广列同步；矛盾行和自由元突出,残差为0、秩与边界参数,REFERENCE_ONLY
+control.time_response,CT03,标准LTI模型、ωn>0、ζ≥0、有限t、零初态,采样轨迹、极点、适用指标、误差,稳定与无阻尼分支明确；真实峰值非画面猜测,解析与DOP853交叉；ζ=0不称收敛,REFERENCE_ONLY
+cs.suffix_extrema,Q41,非空有限整数序列；目标整数范围、溢出策略显式,后缀min/max、乘积候选、结果,倒序扫描，高亮当前元素和后缀,与O(n²)穷举对照；负值与0,REFERENCE_ONLY

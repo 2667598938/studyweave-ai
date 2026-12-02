@@ -1,0 +1,14 @@
+﻿existing_action,intent,input,receipt,gate,status
+S1-ACT-010,knowledge.search,"scope_version, query","matched knowledge ids, source version",范围未核标待核；不泄露答案,RESEARCH_ONLY_NOT_AUTHORIZED
+S1-ACT-011,teaching.explain,"knowledge_version, block_id, run_ref optional","verified citations, exposure",模型不得编造实验结果；考试锁重验,RESEARCH_ONLY_NOT_AUTHORIZED
+S1-ACT-014,experiment.configure,"scene_version, typed params, generation","run_ref, result_hash, trace_ref",注册与参数校验；旧代结果丢弃,RESEARCH_ONLY_NOT_AUTHORIZED
+S1-ACT-014,experiment.trace.control,"run_ref, step, action",view cursor only,回退不减少曝光；不改变计算,RESEARCH_ONLY_NOT_AUTHORIZED
+S1-ACT-015,experiment.prediction.prepare,"run_ref, prompt_id",prediction draft,本人提交；隐藏后续答案,RESEARCH_ONLY_NOT_AUTHORIZED
+S1-ACT-016,teaching.microcourse,"objective, source_refs, budget",verified segments or blocked,预算授权；缺依赖不交付,RESEARCH_ONLY_NOT_AUTHORIZED
+S1-ACT-018,question.search,"scope_version, year, exposure filter",qualified question refs,未发布或答案未知不计正式题；PRACTICE暂停,RESEARCH_ONLY_NOT_AUTHORIZED
+O05-ACT-02,owner.content.draft,"source_ref, knowledge_id, version",draft_ref,来源与发布资格分开,RESEARCH_ONLY_NOT_AUTHORIZED
+O05-ACT-03,owner.content.publish.preview,"draft_version, review refs",preview only,AI不能代独审,RESEARCH_ONLY_NOT_AUTHORIZED
+O06-ACT-01,owner.question.import.preview,"paper identity, digest, item refs",conflict and dedup preview,不把转载当官方；不上传原卷,RESEARCH_ONLY_NOT_AUTHORIZED
+O07-ACT-01,owner.scene.draft,"component id/version, storyboard, model",scene draft,禁止任意脚本,RESEARCH_ONLY_NOT_AUTHORIZED
+O07-ACT-02,owner.scene.validate.preview,"scene_version, fixture set",verification evidence,未运行不PASS；结果与渲染分离,RESEARCH_ONLY_NOT_AUTHORIZED
+O07-ACT-03,owner.scene.publish.preview,"scene_version, review refs",preview only,无独审、权限或发布资格拒绝,RESEARCH_ONLY_NOT_AUTHORIZED

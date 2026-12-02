@@ -1,0 +1,552 @@
+{
+  "scope": "offline reference checks only",
+  "count": 84,
+  "pass": 84,
+  "animation_frames": 12,
+  "checks": [
+    {
+      "id": "Q17 TLB tag",
+      "actual": 19,
+      "expected": 19,
+      "pass": true
+    },
+    {
+      "id": "Q45 offset preserved",
+      "actual": 3430008,
+      "expected": 3430008,
+      "pass": true
+    },
+    {
+      "id": "Q45 virtual PTE",
+      "actual": "0xb8c00120",
+      "expected": "0xb8c00120",
+      "pass": true
+    },
+    {
+      "id": "Q45 physical PTE",
+      "actual": "0x65400120",
+      "expected": "0x65400120",
+      "pass": true
+    },
+    {
+      "id": "Q45 updated PFN",
+      "actual": "0x2ea",
+      "expected": "0x2ea",
+      "pass": true
+    },
+    {
+      "id": "Q45 page table VPN",
+      "actual": "0x2e3",
+      "expected": "0x2e3",
+      "pass": true
+    },
+    {
+      "id": "Q45 self PTE VA",
+      "actual": "0xb8c00b8c",
+      "expected": "0xb8c00b8c",
+      "pass": true
+    },
+    {
+      "id": "Q45 self PFN",
+      "actual": "0x195",
+      "expected": "0x195",
+      "pass": true
+    },
+    {
+      "id": "Q42 table",
+      "actual": [
+        11,
+        null,
+        14,
+        7,
+        null,
+        20,
+        9,
+        null,
+        null,
+        3,
+        18
+      ],
+      "expected": [
+        11,
+        null,
+        14,
+        7,
+        null,
+        20,
+        9,
+        null,
+        null,
+        3,
+        18
+      ],
+      "pass": true
+    },
+    {
+      "id": "Q42 load",
+      "actual": "7/11",
+      "expected": "7/11",
+      "pass": true
+    },
+    {
+      "id": "Q42 search 14",
+      "actual": [
+        [
+          3,
+          18,
+          14
+        ],
+        2,
+        true
+      ],
+      "expected": [
+        [
+          3,
+          18,
+          14
+        ],
+        2,
+        true
+      ],
+      "pass": true
+    },
+    {
+      "id": "Q42 search 8 failure address",
+      "actual": 7,
+      "expected": 7,
+      "pass": true
+    },
+    {
+      "id": "Q41 exhaustive graph 0",
+      "actual": "MULTIPLE",
+      "expected": "MULTIPLE",
+      "pass": true
+    },
+    {
+      "id": "Q41 exhaustive graph 1",
+      "actual": "MULTIPLE",
+      "expected": "MULTIPLE",
+      "pass": true
+    },
+    {
+      "id": "Q41 exhaustive graph 2",
+      "actual": "MULTIPLE",
+      "expected": "MULTIPLE",
+      "pass": true
+    },
+    {
+      "id": "Q41 exhaustive graph 3",
+      "actual": "MULTIPLE",
+      "expected": "MULTIPLE",
+      "pass": true
+    },
+    {
+      "id": "Q41 exhaustive graph 4",
+      "actual": "MULTIPLE",
+      "expected": "MULTIPLE",
+      "pass": true
+    },
+    {
+      "id": "Q41 exhaustive graph 5",
+      "actual": "CYCLE",
+      "expected": "CYCLE",
+      "pass": true
+    },
+    {
+      "id": "Q41 exhaustive graph 6",
+      "actual": "UNIQUE",
+      "expected": "UNIQUE",
+      "pass": true
+    },
+    {
+      "id": "Q41 exhaustive graph 7",
+      "actual": "CYCLE",
+      "expected": "CYCLE",
+      "pass": true
+    },
+    {
+      "id": "Q41 exhaustive graph 8",
+      "actual": "MULTIPLE",
+      "expected": "MULTIPLE",
+      "pass": true
+    },
+    {
+      "id": "Q41 exhaustive graph 9",
+      "actual": "UNIQUE",
+      "expected": "UNIQUE",
+      "pass": true
+    },
+    {
+      "id": "Q41 exhaustive graph 10",
+      "actual": "MULTIPLE",
+      "expected": "MULTIPLE",
+      "pass": true
+    },
+    {
+      "id": "Q41 exhaustive graph 11",
+      "actual": "UNIQUE",
+      "expected": "UNIQUE",
+      "pass": true
+    },
+    {
+      "id": "Q41 exhaustive graph 12",
+      "actual": "MULTIPLE",
+      "expected": "MULTIPLE",
+      "pass": true
+    },
+    {
+      "id": "Q41 exhaustive graph 13",
+      "actual": "CYCLE",
+      "expected": "CYCLE",
+      "pass": true
+    },
+    {
+      "id": "Q41 exhaustive graph 14",
+      "actual": "UNIQUE",
+      "expected": "UNIQUE",
+      "pass": true
+    },
+    {
+      "id": "Q41 exhaustive graph 15",
+      "actual": "CYCLE",
+      "expected": "CYCLE",
+      "pass": true
+    },
+    {
+      "id": "Q41 exhaustive graph 16",
+      "actual": "MULTIPLE",
+      "expected": "MULTIPLE",
+      "pass": true
+    },
+    {
+      "id": "Q41 exhaustive graph 17",
+      "actual": "UNIQUE",
+      "expected": "UNIQUE",
+      "pass": true
+    },
+    {
+      "id": "Q41 exhaustive graph 18",
+      "actual": "CYCLE",
+      "expected": "CYCLE",
+      "pass": true
+    },
+    {
+      "id": "Q41 exhaustive graph 19",
+      "actual": "CYCLE",
+      "expected": "CYCLE",
+      "pass": true
+    },
+    {
+      "id": "Q41 exhaustive graph 20",
+      "actual": "MULTIPLE",
+      "expected": "MULTIPLE",
+      "pass": true
+    },
+    {
+      "id": "Q41 exhaustive graph 21",
+      "actual": "CYCLE",
+      "expected": "CYCLE",
+      "pass": true
+    },
+    {
+      "id": "Q41 exhaustive graph 22",
+      "actual": "CYCLE",
+      "expected": "CYCLE",
+      "pass": true
+    },
+    {
+      "id": "Q41 exhaustive graph 23",
+      "actual": "CYCLE",
+      "expected": "CYCLE",
+      "pass": true
+    },
+    {
+      "id": "Q41 exhaustive graph 24",
+      "actual": "UNIQUE",
+      "expected": "UNIQUE",
+      "pass": true
+    },
+    {
+      "id": "Q41 exhaustive graph 25",
+      "actual": "CYCLE",
+      "expected": "CYCLE",
+      "pass": true
+    },
+    {
+      "id": "Q41 exhaustive graph 26",
+      "actual": "CYCLE",
+      "expected": "CYCLE",
+      "pass": true
+    },
+    {
+      "id": "Q41 exhaustive graph 27",
+      "actual": "CYCLE",
+      "expected": "CYCLE",
+      "pass": true
+    },
+    {
+      "id": "Q41 exhaustive graph 28",
+      "actual": "UNIQUE",
+      "expected": "UNIQUE",
+      "pass": true
+    },
+    {
+      "id": "Q41 exhaustive graph 29",
+      "actual": "CYCLE",
+      "expected": "CYCLE",
+      "pass": true
+    },
+    {
+      "id": "Q41 exhaustive graph 30",
+      "actual": "CYCLE",
+      "expected": "CYCLE",
+      "pass": true
+    },
+    {
+      "id": "Q41 exhaustive graph 31",
+      "actual": "CYCLE",
+      "expected": "CYCLE",
+      "pass": true
+    },
+    {
+      "id": "Q41 exhaustive graph 32",
+      "actual": "MULTIPLE",
+      "expected": "MULTIPLE",
+      "pass": true
+    },
+    {
+      "id": "Q41 exhaustive graph 33",
+      "actual": "MULTIPLE",
+      "expected": "MULTIPLE",
+      "pass": true
+    },
+    {
+      "id": "Q41 exhaustive graph 34",
+      "actual": "UNIQUE",
+      "expected": "UNIQUE",
+      "pass": true
+    },
+    {
+      "id": "Q41 exhaustive graph 35",
+      "actual": "UNIQUE",
+      "expected": "UNIQUE",
+      "pass": true
+    },
+    {
+      "id": "Q41 exhaustive graph 36",
+      "actual": "UNIQUE",
+      "expected": "UNIQUE",
+      "pass": true
+    },
+    {
+      "id": "Q41 exhaustive graph 37",
+      "actual": "CYCLE",
+      "expected": "CYCLE",
+      "pass": true
+    },
+    {
+      "id": "Q41 exhaustive graph 38",
+      "actual": "CYCLE",
+      "expected": "CYCLE",
+      "pass": true
+    },
+    {
+      "id": "Q41 exhaustive graph 39",
+      "actual": "CYCLE",
+      "expected": "CYCLE",
+      "pass": true
+    },
+    {
+      "id": "Q41 exhaustive graph 40",
+      "actual": "CYCLE",
+      "expected": "CYCLE",
+      "pass": true
+    },
+    {
+      "id": "Q41 exhaustive graph 41",
+      "actual": "CYCLE",
+      "expected": "CYCLE",
+      "pass": true
+    },
+    {
+      "id": "Q41 exhaustive graph 42",
+      "actual": "CYCLE",
+      "expected": "CYCLE",
+      "pass": true
+    },
+    {
+      "id": "Q41 exhaustive graph 43",
+      "actual": "CYCLE",
+      "expected": "CYCLE",
+      "pass": true
+    },
+    {
+      "id": "Q41 exhaustive graph 44",
+      "actual": "CYCLE",
+      "expected": "CYCLE",
+      "pass": true
+    },
+    {
+      "id": "Q41 exhaustive graph 45",
+      "actual": "CYCLE",
+      "expected": "CYCLE",
+      "pass": true
+    },
+    {
+      "id": "Q41 exhaustive graph 46",
+      "actual": "CYCLE",
+      "expected": "CYCLE",
+      "pass": true
+    },
+    {
+      "id": "Q41 exhaustive graph 47",
+      "actual": "CYCLE",
+      "expected": "CYCLE",
+      "pass": true
+    },
+    {
+      "id": "Q41 exhaustive graph 48",
+      "actual": "MULTIPLE",
+      "expected": "MULTIPLE",
+      "pass": true
+    },
+    {
+      "id": "Q41 exhaustive graph 49",
+      "actual": "UNIQUE",
+      "expected": "UNIQUE",
+      "pass": true
+    },
+    {
+      "id": "Q41 exhaustive graph 50",
+      "actual": "CYCLE",
+      "expected": "CYCLE",
+      "pass": true
+    },
+    {
+      "id": "Q41 exhaustive graph 51",
+      "actual": "CYCLE",
+      "expected": "CYCLE",
+      "pass": true
+    },
+    {
+      "id": "Q41 exhaustive graph 52",
+      "actual": "UNIQUE",
+      "expected": "UNIQUE",
+      "pass": true
+    },
+    {
+      "id": "Q41 exhaustive graph 53",
+      "actual": "CYCLE",
+      "expected": "CYCLE",
+      "pass": true
+    },
+    {
+      "id": "Q41 exhaustive graph 54",
+      "actual": "CYCLE",
+      "expected": "CYCLE",
+      "pass": true
+    },
+    {
+      "id": "Q41 exhaustive graph 55",
+      "actual": "CYCLE",
+      "expected": "CYCLE",
+      "pass": true
+    },
+    {
+      "id": "Q41 exhaustive graph 56",
+      "actual": "CYCLE",
+      "expected": "CYCLE",
+      "pass": true
+    },
+    {
+      "id": "Q41 exhaustive graph 57",
+      "actual": "CYCLE",
+      "expected": "CYCLE",
+      "pass": true
+    },
+    {
+      "id": "Q41 exhaustive graph 58",
+      "actual": "CYCLE",
+      "expected": "CYCLE",
+      "pass": true
+    },
+    {
+      "id": "Q41 exhaustive graph 59",
+      "actual": "CYCLE",
+      "expected": "CYCLE",
+      "pass": true
+    },
+    {
+      "id": "Q41 exhaustive graph 60",
+      "actual": "CYCLE",
+      "expected": "CYCLE",
+      "pass": true
+    },
+    {
+      "id": "Q41 exhaustive graph 61",
+      "actual": "CYCLE",
+      "expected": "CYCLE",
+      "pass": true
+    },
+    {
+      "id": "Q41 exhaustive graph 62",
+      "actual": "CYCLE",
+      "expected": "CYCLE",
+      "pass": true
+    },
+    {
+      "id": "Q41 exhaustive graph 63",
+      "actual": "CYCLE",
+      "expected": "CYCLE",
+      "pass": true
+    },
+    {
+      "id": "Q44 element VA",
+      "actual": "0x13e004",
+      "expected": "0x13e004",
+      "pass": true
+    },
+    {
+      "id": "Q44 element",
+      "actual": "0xffffecdc",
+      "expected": "0xffffecdc",
+      "pass": true
+    },
+    {
+      "id": "Q44 sum",
+      "actual": "0xe",
+      "expected": "0xe",
+      "pass": true
+    },
+    {
+      "id": "Q44 VPN",
+      "actual": "0x13e",
+      "expected": "0x13e",
+      "pass": true
+    },
+    {
+      "id": "Q44 pages",
+      "actual": 2,
+      "expected": 2,
+      "pass": true
+    },
+    {
+      "id": "Q43 result",
+      "actual": "0x1fdb9753",
+      "expected": "0x1fdb9753",
+      "pass": true
+    },
+    {
+      "id": "Q43 carry",
+      "actual": 1,
+      "expected": 1,
+      "pass": true
+    },
+    {
+      "id": "Q43 signed overflow",
+      "actual": 1,
+      "expected": 1,
+      "pass": true
+    }
+  ]
+}

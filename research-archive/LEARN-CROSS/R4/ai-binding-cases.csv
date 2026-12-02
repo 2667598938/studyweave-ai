@@ -1,0 +1,19 @@
+﻿id,surface,user_intent,authority,execution_and_gate,failure_or_refusal,state
+A01,知识中心,找当前考纲涉及的知识,O09+O05,只查正式映射，显示未知,无范围则通用知识不冒充必考,DESIGN_ONLY_NOT_RUN
+A02,知识详情,解释选中公式,O05版本,合法公式及条件，引用源,旧版本或撤回拒交付,DESIGN_ONLY_NOT_RUN
+A03,主动学习,给一点提示,LEARN03,H级曝光和考试锁,独立考试不解题,DESIGN_ONLY_NOT_RUN
+A04,实验室,把阻尼改为0.5重算,O07注册组件,受控参数+run_id，参考验证,越界/旧代次/失败明确拒绝,DESIGN_ONLY_NOT_RUN
+A05,实验室,为什么这里超调,实际trace+知识,解释真实数据不改轨迹,无结果不能猜数,DESIGN_ONLY_NOT_RUN
+A06,动画,定位到第三步,场景版本,只改播放时钟，不清除曝光,场景失效阻断,DESIGN_ONLY_NOT_RUN
+A07,微课,按错因生成一节课,O05+U30,已授权素材、费用及分段验证,未核段不交付,DESIGN_ONLY_NOT_RUN
+A08,练习,找没见过的综合题,O06,须题库和曝光资格,未批准题库功能不可用,DESIGN_ONLY_NOT_RUN
+A09,白板,识别我的草稿,U29,本人确认识别候选、考试锁,不自动替换原稿,DESIGN_ONLY_NOT_RUN
+A10,计划,添加明晚学习任务,U05,时间槽位、预览及确认，权威回执,指代歧义不执行,DESIGN_ONLY_NOT_RUN
+A11,统计,近七天408学习时间,U35,本地确定性聚合，去重,数据未知不报零,DESIGN_ONLY_NOT_RUN
+A12,Owner知识工厂,检查一章知识缺口,O05/O09,候选对账和证据列表,未知分母不报100%,DESIGN_ONLY_NOT_RUN
+A13,Owner媒体工厂,批量制作导数动画草稿,O07,注册模型和审核，平台成本计量,不执行任意代码/自动发布,DESIGN_ONLY_NOT_RUN
+A14,Owner题源,导入一批原卷,O06,仅授权后预览、原件核验及审查,缺权利或来源不发布,DESIGN_ONLY_NOT_RUN
+A15,Owner审核,直接发布AI生成教材,O02/O05,独立审批强制,禁止AI自审及绕过,DESIGN_ONLY_NOT_RUN
+A16,全系统,只用本地AI,Core许可,LOCAL_ONLY禁止外部推理和回退,本地无能力明示,DESIGN_ONLY_NOT_RUN
+A17,全系统,取消一个正在生成的任务,Core运行权威,关闭新领取，查询在途回执,不声称已无费用,DESIGN_ONLY_NOT_RUN
+A18,全系统,查看别人学习记录,Core ACL,主体、租户、用途校验,拒绝越权,DESIGN_ONLY_NOT_RUN

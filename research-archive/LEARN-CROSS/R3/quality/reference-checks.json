@@ -1,0 +1,634 @@
+{
+  "status": "OFFLINE_RESEARCH_ONLY",
+  "tests": [
+    {
+      "id": "DS01",
+      "unit": "DS",
+      "actual": [
+        "OK",
+        "OK",
+        "OK",
+        "FULL",
+        "OUT:10",
+        "OK",
+        "OUT:20",
+        "OUT:30",
+        "OUT:40",
+        "EMPTY"
+      ],
+      "expected": [
+        "OK",
+        "OK",
+        "OK",
+        "FULL",
+        "OUT:10",
+        "OK",
+        "OUT:20",
+        "OUT:30",
+        "OUT:40",
+        "EMPTY"
+      ],
+      "result": "PASS",
+      "method": "manual expected event sequence + logical list oracle"
+    },
+    {
+      "id": "DS02",
+      "unit": "DS",
+      "actual": "[20, 30, 40]",
+      "expected": "[20, 30, 40]",
+      "result": "PASS",
+      "method": "manual wrap case"
+    },
+    {
+      "id": "DS03",
+      "unit": "DS",
+      "actual": true,
+      "expected": true,
+      "result": "PASS",
+      "method": "explicit hand cases"
+    },
+    {
+      "id": "DS04",
+      "unit": "DS",
+      "actual": false,
+      "expected": false,
+      "result": "PASS",
+      "method": "explicit hand cases"
+    },
+    {
+      "id": "DS05",
+      "unit": "DS",
+      "actual": false,
+      "expected": false,
+      "result": "PASS",
+      "method": "explicit hand cases"
+    },
+    {
+      "id": "DS06",
+      "unit": "DS",
+      "actual": false,
+      "expected": false,
+      "result": "PASS",
+      "method": "explicit hand cases"
+    },
+    {
+      "id": "DS07",
+      "unit": "DS",
+      "actual": true,
+      "expected": true,
+      "result": "PASS",
+      "method": "explicit hand cases"
+    },
+    {
+      "id": "CO01",
+      "unit": "CO",
+      "actual": [
+        "MISS",
+        "HIT",
+        "MISS",
+        "MISS",
+        "MISS",
+        "HIT"
+      ],
+      "expected": [
+        "MISS",
+        "HIT",
+        "MISS",
+        "MISS",
+        "MISS",
+        "HIT"
+      ],
+      "result": "PASS",
+      "method": "manual cache trace"
+    },
+    {
+      "id": "CO02",
+      "unit": "CO",
+      "actual": "22",
+      "expected": "22",
+      "result": "PASS",
+      "method": "exact AMAT"
+    },
+    {
+      "id": "CO03",
+      "unit": "CO",
+      "actual": [
+        1,
+        3,
+        3
+      ],
+      "expected": [
+        1,
+        3,
+        3
+      ],
+      "result": "PASS",
+      "method": "manual tag,index,offset"
+    },
+    {
+      "id": "OS3",
+      "unit": "OS",
+      "actual": 9,
+      "expected": 9,
+      "result": "PASS",
+      "method": "Belady canonical trace manually expected"
+    },
+    {
+      "id": "OS4",
+      "unit": "OS",
+      "actual": 10,
+      "expected": 10,
+      "result": "PASS",
+      "method": "Belady canonical trace manually expected"
+    },
+    {
+      "id": "OS01",
+      "unit": "OS",
+      "actual": 1,
+      "expected": 1,
+      "result": "PASS",
+      "method": "FIFO hit does not refresh"
+    },
+    {
+      "id": "OS02",
+      "unit": "OS",
+      "actual": 2,
+      "expected": 2,
+      "result": "PASS",
+      "method": "LRU hit refreshes"
+    },
+    {
+      "id": "OS05",
+      "unit": "OS",
+      "actual": 7,
+      "expected": 7,
+      "result": "PASS",
+      "method": "hand lookahead"
+    },
+    {
+      "id": "NET-gap",
+      "unit": "NET",
+      "actual": [
+        100,
+        108,
+        110,
+        110
+      ],
+      "expected": [
+        100,
+        108,
+        110,
+        110
+      ],
+      "result": "PASS",
+      "method": "manual interval union, no SYN/FIN/wrap"
+    },
+    {
+      "id": "NET-overlap",
+      "unit": "NET",
+      "actual": [
+        100,
+        106,
+        106
+      ],
+      "expected": [
+        100,
+        106,
+        106
+      ],
+      "result": "PASS",
+      "method": "manual interval union, no SYN/FIN/wrap"
+    },
+    {
+      "id": "MA-square--1",
+      "unit": "MA",
+      "actual": "1",
+      "expected": "1",
+      "result": "PASS",
+      "method": "exact Fraction difference quotient against identity"
+    },
+    {
+      "id": "MA-square--4/5",
+      "unit": "MA",
+      "actual": "6/5",
+      "expected": "6/5",
+      "result": "PASS",
+      "method": "exact Fraction difference quotient against identity"
+    },
+    {
+      "id": "MA-square--2/5",
+      "unit": "MA",
+      "actual": "8/5",
+      "expected": "8/5",
+      "result": "PASS",
+      "method": "exact Fraction difference quotient against identity"
+    },
+    {
+      "id": "MA-square--1/5",
+      "unit": "MA",
+      "actual": "9/5",
+      "expected": "9/5",
+      "result": "PASS",
+      "method": "exact Fraction difference quotient against identity"
+    },
+    {
+      "id": "MA-square--1/10",
+      "unit": "MA",
+      "actual": "19/10",
+      "expected": "19/10",
+      "result": "PASS",
+      "method": "exact Fraction difference quotient against identity"
+    },
+    {
+      "id": "MA-square--1/20",
+      "unit": "MA",
+      "actual": "39/20",
+      "expected": "39/20",
+      "result": "PASS",
+      "method": "exact Fraction difference quotient against identity"
+    },
+    {
+      "id": "MA-square--1/100",
+      "unit": "MA",
+      "actual": "199/100",
+      "expected": "199/100",
+      "result": "PASS",
+      "method": "exact Fraction difference quotient against identity"
+    },
+    {
+      "id": "MA-square-1/100",
+      "unit": "MA",
+      "actual": "201/100",
+      "expected": "201/100",
+      "result": "PASS",
+      "method": "exact Fraction difference quotient against identity"
+    },
+    {
+      "id": "MA-square-1/20",
+      "unit": "MA",
+      "actual": "41/20",
+      "expected": "41/20",
+      "result": "PASS",
+      "method": "exact Fraction difference quotient against identity"
+    },
+    {
+      "id": "MA-square-1/10",
+      "unit": "MA",
+      "actual": "21/10",
+      "expected": "21/10",
+      "result": "PASS",
+      "method": "exact Fraction difference quotient against identity"
+    },
+    {
+      "id": "MA-square-1/5",
+      "unit": "MA",
+      "actual": "11/5",
+      "expected": "11/5",
+      "result": "PASS",
+      "method": "exact Fraction difference quotient against identity"
+    },
+    {
+      "id": "MA-square-2/5",
+      "unit": "MA",
+      "actual": "12/5",
+      "expected": "12/5",
+      "result": "PASS",
+      "method": "exact Fraction difference quotient against identity"
+    },
+    {
+      "id": "MA-square-4/5",
+      "unit": "MA",
+      "actual": "14/5",
+      "expected": "14/5",
+      "result": "PASS",
+      "method": "exact Fraction difference quotient against identity"
+    },
+    {
+      "id": "MA-square-1",
+      "unit": "MA",
+      "actual": "3",
+      "expected": "3",
+      "result": "PASS",
+      "method": "exact Fraction difference quotient against identity"
+    },
+    {
+      "id": "MA-abs--1",
+      "unit": "MA",
+      "actual": "-1",
+      "expected": "-1",
+      "result": "PASS",
+      "method": "exact Fraction difference quotient against identity"
+    },
+    {
+      "id": "MA-abs--4/5",
+      "unit": "MA",
+      "actual": "-1",
+      "expected": "-1",
+      "result": "PASS",
+      "method": "exact Fraction difference quotient against identity"
+    },
+    {
+      "id": "MA-abs--2/5",
+      "unit": "MA",
+      "actual": "-1",
+      "expected": "-1",
+      "result": "PASS",
+      "method": "exact Fraction difference quotient against identity"
+    },
+    {
+      "id": "MA-abs--1/5",
+      "unit": "MA",
+      "actual": "-1",
+      "expected": "-1",
+      "result": "PASS",
+      "method": "exact Fraction difference quotient against identity"
+    },
+    {
+      "id": "MA-abs--1/10",
+      "unit": "MA",
+      "actual": "-1",
+      "expected": "-1",
+      "result": "PASS",
+      "method": "exact Fraction difference quotient against identity"
+    },
+    {
+      "id": "MA-abs--1/20",
+      "unit": "MA",
+      "actual": "-1",
+      "expected": "-1",
+      "result": "PASS",
+      "method": "exact Fraction difference quotient against identity"
+    },
+    {
+      "id": "MA-abs--1/100",
+      "unit": "MA",
+      "actual": "-1",
+      "expected": "-1",
+      "result": "PASS",
+      "method": "exact Fraction difference quotient against identity"
+    },
+    {
+      "id": "MA-abs-1/100",
+      "unit": "MA",
+      "actual": "1",
+      "expected": "1",
+      "result": "PASS",
+      "method": "exact Fraction difference quotient against identity"
+    },
+    {
+      "id": "MA-abs-1/20",
+      "unit": "MA",
+      "actual": "1",
+      "expected": "1",
+      "result": "PASS",
+      "method": "exact Fraction difference quotient against identity"
+    },
+    {
+      "id": "MA-abs-1/10",
+      "unit": "MA",
+      "actual": "1",
+      "expected": "1",
+      "result": "PASS",
+      "method": "exact Fraction difference quotient against identity"
+    },
+    {
+      "id": "MA-abs-1/5",
+      "unit": "MA",
+      "actual": "1",
+      "expected": "1",
+      "result": "PASS",
+      "method": "exact Fraction difference quotient against identity"
+    },
+    {
+      "id": "MA-abs-2/5",
+      "unit": "MA",
+      "actual": "1",
+      "expected": "1",
+      "result": "PASS",
+      "method": "exact Fraction difference quotient against identity"
+    },
+    {
+      "id": "MA-abs-4/5",
+      "unit": "MA",
+      "actual": "1",
+      "expected": "1",
+      "result": "PASS",
+      "method": "exact Fraction difference quotient against identity"
+    },
+    {
+      "id": "MA-abs-1",
+      "unit": "MA",
+      "actual": "1",
+      "expected": "1",
+      "result": "PASS",
+      "method": "exact Fraction difference quotient against identity"
+    },
+    {
+      "id": "LA-unique",
+      "unit": "LA",
+      "actual": [
+        2,
+        2
+      ],
+      "expected": [
+        2,
+        2
+      ],
+      "result": "PASS",
+      "method": "exact sympy rank vs manual row operations"
+    },
+    {
+      "id": "LA-infinite",
+      "unit": "LA",
+      "actual": [
+        1,
+        1
+      ],
+      "expected": [
+        1,
+        1
+      ],
+      "result": "PASS",
+      "method": "exact sympy rank vs manual row operations"
+    },
+    {
+      "id": "LA-none",
+      "unit": "LA",
+      "actual": [
+        1,
+        2
+      ],
+      "expected": [
+        1,
+        2
+      ],
+      "result": "PASS",
+      "method": "exact sympy rank vs manual row operations"
+    },
+    {
+      "id": "LA-parameter_1",
+      "unit": "LA",
+      "actual": [
+        1,
+        1
+      ],
+      "expected": [
+        1,
+        1
+      ],
+      "result": "PASS",
+      "method": "exact sympy rank vs manual row operations"
+    },
+    {
+      "id": "LA-parameter_2",
+      "unit": "LA",
+      "actual": [
+        2,
+        2
+      ],
+      "expected": [
+        2,
+        2
+      ],
+      "result": "PASS",
+      "method": "exact sympy rank vs manual row operations"
+    },
+    {
+      "id": "EN1-1",
+      "unit": "EN1",
+      "actual": "do not guarantee",
+      "expected": "do not guarantee",
+      "result": "PASS",
+      "method": "exact Unicode codepoint evidence span only"
+    },
+    {
+      "id": "EN1-2",
+      "unit": "EN1",
+      "actual": "made fewer errors",
+      "expected": "made fewer errors",
+      "result": "PASS",
+      "method": "exact Unicode codepoint evidence span only"
+    },
+    {
+      "id": "EN1-3",
+      "unit": "EN1",
+      "actual": "did not measure long-term retention",
+      "expected": "did not measure long-term retention",
+      "result": "PASS",
+      "method": "exact Unicode codepoint evidence span only"
+    },
+    {
+      "id": "EN2-01",
+      "unit": "EN2",
+      "actual": 25,
+      "expected": 25,
+      "result": "PASS",
+      "method": "percentage points"
+    },
+    {
+      "id": "EN2-02",
+      "unit": "EN2",
+      "actual": "5/8",
+      "expected": "5/8",
+      "result": "PASS",
+      "method": "relative increase fraction"
+    },
+    {
+      "id": "EN2-03",
+      "unit": "EN2",
+      "actual": [
+        100,
+        100,
+        100
+      ],
+      "expected": [
+        100,
+        100,
+        100
+      ],
+      "result": "PASS",
+      "method": "synthetic totals"
+    },
+    {
+      "id": "CTRL-0.2",
+      "unit": "CTRL",
+      "actual": true,
+      "expected": true,
+      "result": "PASS",
+      "method": "analytic branch vs independent ODE integration across 241 grid points; actual=1.48706602587e-10; expected=0; tol=1e-07"
+    },
+    {
+      "id": "CTRL-0.5",
+      "unit": "CTRL",
+      "actual": true,
+      "expected": true,
+      "result": "PASS",
+      "method": "analytic branch vs independent ODE integration across 241 grid points; actual=5.77942138591e-11; expected=0; tol=1e-07"
+    },
+    {
+      "id": "CTRL-0.9999",
+      "unit": "CTRL",
+      "actual": true,
+      "expected": true,
+      "result": "PASS",
+      "method": "analytic branch vs independent ODE integration across 241 grid points; actual=1.90879534401e-11; expected=0; tol=1e-07"
+    },
+    {
+      "id": "CTRL-1",
+      "unit": "CTRL",
+      "actual": true,
+      "expected": true,
+      "result": "PASS",
+      "method": "analytic branch vs independent ODE integration across 241 grid points; actual=1.91812121741e-11; expected=0; tol=1e-07"
+    },
+    {
+      "id": "CTRL-1.0001",
+      "unit": "CTRL",
+      "actual": true,
+      "expected": true,
+      "result": "PASS",
+      "method": "analytic branch vs independent ODE integration across 241 grid points; actual=1.92552640499e-11; expected=0; tol=1e-07"
+    },
+    {
+      "id": "CTRL-2",
+      "unit": "CTRL",
+      "actual": true,
+      "expected": true,
+      "result": "PASS",
+      "method": "analytic branch vs independent ODE integration across 241 grid points; actual=2.3486435019e-11; expected=0; tol=1e-07"
+    },
+    {
+      "id": "CTRL-peak",
+      "unit": "CTRL",
+      "actual": 1.8138,
+      "expected": 1.8138,
+      "result": "PASS",
+      "method": "hand rounded value"
+    },
+    {
+      "id": "CTRL-overshoot",
+      "unit": "CTRL",
+      "actual": true,
+      "expected": true,
+      "result": "PASS",
+      "method": "hand rounded value; actual=16.3033534822; expected=16.3034; tol=0.0001"
+    },
+    {
+      "id": "POL-01",
+      "unit": "POL",
+      "actual": [
+        "预期目标",
+        "预期目标"
+      ],
+      "expected": [
+        "预期目标",
+        "预期目标"
+      ],
+      "result": "PASS",
+      "method": "manually transcribed field consistency only; no automated source truth verification"
+    }
+  ],
+  "passed": 65,
+  "total": 65,
+  "limitations": "固定合成案例、文本锚点及本地字段检查；非真实软件、全参数测试、语言或政治独审。"
+}

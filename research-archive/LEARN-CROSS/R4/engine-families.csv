@@ -1,0 +1,12 @@
+﻿family,model,inputs,authoritative_outputs,renderer,critical_gate,status
+DS,stack/queue/tree/graph/sort,"capacity,ops,graph","event trace,state,complexity assumptions",SVG+code timeline,discrete exact/invariants,DESIGN_ONLY_NOT_RUN
+CO,bits/cache/datapath,"bitwidth,address,ISA,policy","fields,hit,cycle trace",bit grid/datapath,"signed vs unsigned,policy",DESIGN_ONLY_NOT_RUN
+OS,scheduler/paging/sync,"arrival,frames,events","Gantt,fault,resource state",timeline/page table,"tie break,ordering",DESIGN_ONLY_NOT_RUN
+NET,protocol/address/routing,"segments,prefix,topology","ACK,next hop,header fields",sequence diagram,protocol version/no real traffic,DESIGN_ONLY_NOT_RUN
+MA,calculus,function/domain/point,exact/numeric proof steps,2D/3D plot,domain/discontinuity/error,DESIGN_ONLY_NOT_RUN
+LA,linear algebra,matrix/vector,"rank,solution,transform",matrix/grid,exact rank vs tolerance,DESIGN_ONLY_NOT_RUN
+PR,probability,"distribution,seed,n",theory/samples/statistics,histogram,parameter and stochastic error,DESIGN_ONLY_NOT_RUN
+EN1,reading/syntax,"versioned text,anchor",evidence positions,annotated text,"human semantics,not forced unique translation",DESIGN_ONLY_NOT_RUN
+EN2,chart/writing,"source data,units","facts,comparisons",chart and evidence,no fabricated trend,DESIGN_ONLY_NOT_RUN
+CTRL,continuous/discrete models,"model,initial conditions,parameters",response/poles/error,linked curves/block diagram,model specific tolerance,DESIGN_ONLY_NOT_RUN
+POL,source/argument,versioned official text,date/evidence/argument,timeline/graph,no unsupported causality,DESIGN_ONLY_NOT_RUN

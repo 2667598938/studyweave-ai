@@ -1,0 +1,16 @@
+﻿id,type,resource,url,actual_status,restriction
+S01,统考政策,教育部2027招生规定,https://www.moe.gov.cn/srcsite/A15/moe_778/s3261/202609/t20260923_1451734.html,政策文本检索,不是各科大纲
+S02,大纲,高教社2027 408,https://xuanshu.hep.com.cn/front/h5Mobile/bookDetails?bookId=6aa97a0be119ac9729dd09ea,出版书目,未得全文
+S03,大纲,东北石油大学2027 819,https://dqxxgcxy.nepu.edu.cn/info/1045/5761.htm,网页正文已读,12要求段；不代表其他学校
+S04,原卷索引,武汉工程大学2024 831,https://eie.wit.edu.cn/info/1031/8939.htm,官方附件已定位,下载需验证码；未得原卷
+S05,原卷索引,河北科技大学2025 802,https://yjsxy.web.hebust.edu.cn/zlxz/zlxz_zsgz/d29ac6c320d04cef84ab3ab571535368.htm,官方搜索结果,打开失败；未得原卷
+S06,获取通知,西安石油大学2023-25,https://yjszs.xsyu.edu.cn/info/1023/1631.htm,官方公告正文,公众号获取；2026起不公开
+S07,获取通知,中国石油大学（华东）,https://yz.upc.edu.cn/2025/1104/c25697a283759/page.htm,官方通知定位,实名权限；不绕过
+S08,试题正文,暨南大学2025能源动力基础 模块三,https://yz.jnu.edu.cn/_upload/article/files/df/c8/ce6e82794d15812f482df8904eb3/428b5fc7-3510-416b-850f-f55eb0df4088.pdf#page=7,PDF文本层已读,页面截图/本地下载失败；公式、图件、代码待核；非全国统考
+S09,参考教材,OpenDSA 栈,https://opendsa.org/OpenDSA/Books/Catalog/html/StackArray.html,网页检索,通用学科非考纲
+S10,参考教材,OpenDSA 队列,https://opendsa.org/OpenDSA/StandaloneModules/20251119173111/html/Queue.html,网页检索,通用学科
+S11,参考教材,OpenDSA 稀疏矩阵,https://opendsa.org/OpenDSA/StandaloneModules/20251119173111/html/Sparse.html,网页检索,通用学科
+T01,工具,Manim场景,https://docs.manim.community/en/stable/reference/manim.scene.scene.Scene.html,文档检索,未运行Manim
+T02,工具,PixiJS ticker,https://pixijs.com/8.x/guides/components/ticker,文档检索,未运行PixiJS
+T03,工具,SciPy solve_ivp,https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.solve_ivp.html,文档检索,非正式引擎
+T04,工具,MathJax accessibility,https://docs.mathjax.org/en/stable/web/components/accessibility.html,文档检索,未渲染MathJax

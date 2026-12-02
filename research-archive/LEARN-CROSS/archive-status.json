@@ -1,0 +1,317 @@
+{
+  "date": "2026-12-02",
+  "status": "PARTIAL_REMOTE_ARCHIVE",
+  "product_approval": "UNCHANGED_18_OF_67",
+  "implementation": "PAUSED",
+  "base": "08449e5cb1e7a3bd33598e3d66a16cf44fdaaff6",
+  "local": {
+    "files": 167,
+    "sha256_verified": 160,
+    "original_zip": [
+      {
+        "round": "R1",
+        "bytes": 12740,
+        "files": 7,
+        "sha256": "c856b27146a00d69419270c212447400345d34cd43c45acdecf410949293be16"
+      },
+      {
+        "round": "R2",
+        "bytes": 51685,
+        "files": 16,
+        "sha256": "529daeb4a64570a39d1b61de0314a75234b2e9026c7f77df55074bd4c359e517"
+      },
+      {
+        "round": "R3",
+        "bytes": 2336013,
+        "files": 71,
+        "sha256": "29173238c4547610e63043158e5d9717e8585372333a8bd4d59d8a8db1e0c5d6"
+      },
+      {
+        "round": "R4",
+        "bytes": 22058,
+        "files": 12,
+        "sha256": "8449ef442013e3ea5d09315e2bc63c5e2724354343782922e0adc309b3a9b0c3"
+      },
+      {
+        "round": "R5",
+        "bytes": 148415,
+        "files": 20,
+        "sha256": "7f16ba6af44d4f794db3eb4ef0aa001d1fc41b3905359ebc5a8fc9e1fe740a5d"
+      },
+      {
+        "round": "R6",
+        "bytes": 282980,
+        "files": 16,
+        "sha256": "e16ce2a8d2a184d776008d30bee4dbbf492976e24c19ce7f25e1f19d6af4c040"
+      },
+      {
+        "round": "R7",
+        "bytes": 376372,
+        "files": 25,
+        "sha256": "0a9c5be8790103980cdb93c998f419922e5523c450e94d3ce30ec4db5e63ab77"
+      }
+    ]
+  },
+  "exact_remote_candidates": [
+    {
+      "path": "R1/LEARN-CROSS-R1.md",
+      "git_blob_sha": "28ed851a69bcebeb4bf9f6dbd76fb84969bcc7fe"
+    },
+    {
+      "path": "R1/chapter-production.csv",
+      "git_blob_sha": "efce4aba3f4e884a207eecbdd37b285adb73622c"
+    },
+    {
+      "path": "R1/reference-checks.json",
+      "git_blob_sha": "794c3fbfb87ac742e93090521bb3b183f71e73dd"
+    },
+    {
+      "path": "R1/repository-audit.json",
+      "git_blob_sha": "10f323afe46d5d59b0e0c99ca406525142703d5f"
+    },
+    {
+      "path": "R1/source-register.csv",
+      "git_blob_sha": "4ed0aa72cfaf9af01e434ab69be47ab5cf3e8f05"
+    },
+    {
+      "path": "R2/00-LEARN-CROSS-R2.md",
+      "git_blob_sha": "390af45d518b9b6fba7338f36206f54d689f42be"
+    },
+    {
+      "path": "R2/01-candidate-ledger.csv",
+      "git_blob_sha": "8e0e46cd2dc61d055c70929264a927eaae23371a"
+    },
+    {
+      "path": "R2/03-chapter-production-r2.csv",
+      "git_blob_sha": "91e15af05a4af54c1bcb16dd21502512cf5d1a65"
+    },
+    {
+      "path": "R2/04-targeted-gap-audit.csv",
+      "git_blob_sha": "2d49d3d2db904485bc782e7321c07c31f97067a3"
+    },
+    {
+      "path": "R2/05-reference-results.json",
+      "git_blob_sha": "d79b67fa0a891e13a76e6d1347c466477079f561"
+    },
+    {
+      "path": "R2/06-visual-acceptance.csv",
+      "git_blob_sha": "286fe246b4c7682935677422ba3c5a791dcd9d83"
+    },
+    {
+      "path": "R2/07-model-contracts.csv",
+      "git_blob_sha": "526e192420fc419edfcb443524d0251b9448699b"
+    },
+    {
+      "path": "R2/08-cross-family-audit.csv",
+      "git_blob_sha": "414703518ecc8b7acadf9d73044a56358bb0951a"
+    },
+    {
+      "path": "R2/09-vertical-specimens.md",
+      "git_blob_sha": "b4a6855434b6d5f2898622382200d92bce8ad072"
+    },
+    {
+      "path": "R2/10-source-register.csv",
+      "git_blob_sha": "d3e13cee265f0549006d636420d2a16febb9b03f"
+    },
+    {
+      "path": "R2/13-local-verification.json",
+      "git_blob_sha": "af079823e0808a4bdd0c719d733939904433dc7d"
+    },
+    {
+      "path": "R2/README.md",
+      "git_blob_sha": "50e85f339e397c78d6e2e155b5ac8817d7516ae3"
+    },
+    {
+      "path": "R2/SHA256SUMS.txt",
+      "git_blob_sha": "a5edbbfc08f284361d8f09fc442d35aae4d2861a"
+    },
+    {
+      "path": "R3/00-LEARN-CROSS-R3.md",
+      "git_blob_sha": "44a7b04a66b1347a394db6382d436eee1508e362"
+    },
+    {
+      "path": "R3/README.md",
+      "git_blob_sha": "16746ff92d84668a4f570e2ef973463606257661"
+    },
+    {
+      "path": "R3/quality/reference-checks.json",
+      "git_blob_sha": "c5adf3514242a95d19d796c2b5fb59fb97d66a48"
+    },
+    {
+      "path": "R3/quality/cross-family-specimen-audit.csv",
+      "git_blob_sha": "acccfbe8943a06d2976b9fc182309c699bf0f15e"
+    },
+    {
+      "path": "R3/scope/three-school-chapter-comparison.csv",
+      "git_blob_sha": "33753513b92185e90941d94c18e74bdea04ca665"
+    },
+    {
+      "path": "R3/scope/atomic-obligation-specimens.csv",
+      "git_blob_sha": "153665add862f5150e3a991871a50ea1191ab35d"
+    },
+    {
+      "path": "R3/units/index.csv",
+      "git_blob_sha": "e89ad9cd9e435cae63b2d35d42f6dc6e00c8c070"
+    },
+    {
+      "path": "R3/quality/visual-review.md",
+      "git_blob_sha": "baf59e766955483ec827f102312a3dba1b117698"
+    },
+    {
+      "path": "R3/SHA256SUMS.txt",
+      "git_blob_sha": "f387d932b8c12b2d9743cd8326359e668ed51983"
+    },
+    {
+      "path": "R4/01-核心引擎与AI补全.md",
+      "git_blob_sha": "dbe3c2043261b243a76e909364dcd24157c51b40"
+    },
+    {
+      "path": "R4/DS03-栈队列数组.md",
+      "git_blob_sha": "7d006791a47fd7a0dbd46aa729b07a883b3c5864"
+    },
+    {
+      "path": "R4/JNU2025-module3-question-crosswalk.csv",
+      "git_blob_sha": "e581e4eda6d94e57803ffc7baa357280aefc0aeb"
+    },
+    {
+      "path": "R4/NEPU819-12-requirement-crosswalk.csv",
+      "git_blob_sha": "d404c6452438b9057a688db9c165f1636a6876e6"
+    },
+    {
+      "path": "R4/ai-binding-cases.csv",
+      "git_blob_sha": "e179c9a464c4d8c5563412a47703717cb8013873"
+    },
+    {
+      "path": "R4/engine-families.csv",
+      "git_blob_sha": "049b1449f6f60d6964a21e43df8fe02b5df53d5f"
+    },
+    {
+      "path": "R4/source-register.csv",
+      "git_blob_sha": "affe5fa2691c9920dbe18b0c36d90817f001bf1a"
+    },
+    {
+      "path": "R5/README.md",
+      "git_blob_sha": "8f43a549f52b3d26c7ab5a1a24a40cf0331aef65"
+    },
+    {
+      "path": "R5/SHA256SUMS.txt",
+      "git_blob_sha": "18bc704189cfbc6853d41ccc848886f70de03fb5"
+    },
+    {
+      "path": "R5/papers/408-2025-crosswalk.csv",
+      "git_blob_sha": "17552f69bcf0f3218c9678fe02028ab13fa9afb2"
+    },
+    {
+      "path": "R5/papers/408-annual-register.csv",
+      "git_blob_sha": "0b1abcca218c11f5f17649eafd1df616f83bfa4b"
+    },
+    {
+      "path": "R5/scope/ZUA-856-2027-crosswalk.csv",
+      "git_blob_sha": "d7083ee712e550a6b043334fee4745a70bc32da5"
+    },
+    {
+      "path": "R5/scope/source-register-r5.csv",
+      "git_blob_sha": "c16210657499940a59e1b2b0d05c098d2d1f38d5"
+    },
+    {
+      "path": "R5/knowledge/MA02.md",
+      "git_blob_sha": "11d7eb2ce8ca5a494f72797de097edaa1eee354d"
+    },
+    {
+      "path": "R5/knowledge/LA04.md",
+      "git_blob_sha": "cab0e64c76621965f55b4470280369d71d40df2c"
+    },
+    {
+      "path": "R5/knowledge/CT03.md",
+      "git_blob_sha": "15d453bcb0020a0ac776d6726c9c3e22a547a4b4"
+    },
+    {
+      "path": "R5/engine/component-contracts.csv",
+      "git_blob_sha": "7d03e9fe4f85c7a112fd07b8ae5df5dcd8df3e10"
+    },
+    {
+      "path": "R5/quality/reference-results.json",
+      "git_blob_sha": "7ec2a4082fa2cbb7f7d181f901826ba8623a85d1"
+    },
+    {
+      "path": "R5/engine/AI-and-engine-study.md",
+      "git_blob_sha": "2807d42bff35b3743e0dd507f829344050579a9b"
+    },
+    {
+      "path": "R6/README.md",
+      "git_blob_sha": "60e41deb7b17dd40b1ac42ea52e8acdc3dc7ef19"
+    },
+    {
+      "path": "R6/SHA256SUMS.txt",
+      "git_blob_sha": "1a5ce84a519b871aab60c5add5764165f034ce48"
+    },
+    {
+      "path": "R6/scope/source-register.csv",
+      "git_blob_sha": "c28b9a991613baa6417b8715480e19e240c5cada"
+    },
+    {
+      "path": "R6/knowledge/CO03.md",
+      "git_blob_sha": "84e303888c383eadbdc59ef4c9f1558d7e7ad9ee"
+    },
+    {
+      "path": "R6/knowledge/OS04.md",
+      "git_blob_sha": "ffdb5283176820cb95846d010ddbf9ddd8e91bb7"
+    },
+    {
+      "path": "R6/knowledge/DS05.md",
+      "git_blob_sha": "3da655b4af05ef9c4302ebe9538db8e4bea9fa39"
+    },
+    {
+      "path": "R6/quality/results.json",
+      "git_blob_sha": "a6efaf2d257c7c662e1aa74751c5a871535a998b"
+    },
+    {
+      "path": "R6/engine/component-contracts.csv",
+      "git_blob_sha": "0bd74e35a171860682b3d429836fb34fe91069f3"
+    },
+    {
+      "path": "R6/engine/ai-contracts.csv",
+      "git_blob_sha": "198b6c71181803d4ce67ee66981f5633664e2393"
+    },
+    {
+      "path": "R6/papers/408-2024-crosswalk.csv",
+      "git_blob_sha": "5aecb198a7807945d23c745ff48cf845ff7adec0"
+    },
+    {
+      "path": "R6/knowledge/ledger.csv",
+      "git_blob_sha": "0e319f9d3a125a83eb6c281642a1cb39a3151f64"
+    },
+    {
+      "path": "R6/quality/limitations.md",
+      "git_blob_sha": "2f1454af7aa108d54a8a63352e801cbb10c8c523"
+    },
+    {
+      "path": "R7/README.md",
+      "git_blob_sha": "a57bdd9b3966cbc5ca7eff0df783f4873add171c"
+    }
+  ],
+  "failed_transfer": [
+    {
+      "path": "R1/README.md",
+      "reason": "byte mismatch/unavailable"
+    },
+    {
+      "path": "R2/02-scope-crosswalk.csv",
+      "reason": "truncated"
+    },
+    {
+      "path": "R4/reference-results.json",
+      "reason": "truncated"
+    },
+    {
+      "path": "R5/engine/q26-lru-trace.csv",
+      "reason": "byte mismatch/unavailable"
+    },
+    {
+      "path": "R6/engine/q42-probe-trace.csv",
+      "reason": "byte mismatch/unavailable"
+    }
+  ],
+  "remote_not_yet_archived": 108,
+  "notes": "Existing research only. No business code, no release, no approval; original ZIPs and media not uploaded. Original local archives remain authoritative for missing items."
+}

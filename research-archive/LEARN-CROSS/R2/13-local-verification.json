@@ -1,0 +1,19 @@
+{
+  "counts": {
+    "01-candidate-ledger.csv": 925,
+    "02-scope-crosswalk.csv": 1146,
+    "03-chapter-production-r2.csv": 67,
+    "04-targeted-gap-audit.csv": 13,
+    "06-visual-acceptance.csv": 22,
+    "07-model-contracts.csv": 15,
+    "08-cross-family-audit.csv": 24,
+    "10-source-register.csv": 11
+  },
+  "offline_reference_checks": 23,
+  "offline_pass": 23,
+  "static_svg_reference_diagrams": 2,
+  "software_acceptance": "NOT_RUN",
+  "formal_coverage": null,
+  "github_write": false,
+  "limitations": "SVG files are static analytical illustrations, not browser or interactive component tests; stable key ledger reconstructed from verified sequential IDs, labels not copied."
+}

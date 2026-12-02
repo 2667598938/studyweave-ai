@@ -1,0 +1,425 @@
+{
+  "base": "08449e5cb1e7a3bd33598e3d66a16cf44fdaaff6",
+  "scope": "离线合成计算；不是产品测试；T21–23仅证据字符串定位",
+  "checks": [
+    {
+      "id": "T01",
+      "group": "DS",
+      "case": "容量2栈：push1,2,3,pop,pop,pop",
+      "expected": [
+        [
+          "OK",
+          [
+            1
+          ]
+        ],
+        [
+          "OK",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "FULL",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          2,
+          [
+            1
+          ]
+        ],
+        [
+          1,
+          []
+        ],
+        [
+          "EMPTY",
+          []
+        ]
+      ],
+      "actual": [
+        [
+          "OK",
+          [
+            1
+          ]
+        ],
+        [
+          "OK",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          "FULL",
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          2,
+          [
+            1
+          ]
+        ],
+        [
+          1,
+          []
+        ],
+        [
+          "EMPTY",
+          []
+        ]
+      ],
+      "comparison": "exact",
+      "result": "PASS",
+      "software": "NOT_RUN"
+    },
+    {
+      "id": "T02",
+      "group": "DS",
+      "case": "稳定排序重复键",
+      "expected": [
+        "b",
+        "a",
+        "c"
+      ],
+      "actual": [
+        "b",
+        "a",
+        "c"
+      ],
+      "comparison": "exact",
+      "result": "PASS",
+      "software": "NOT_RUN"
+    },
+    {
+      "id": "T03",
+      "group": "CO",
+      "case": "直接映射4组4B冷启动：0,1,16,0,4,4",
+      "expected": [
+        false,
+        true,
+        false,
+        false,
+        false,
+        true
+      ],
+      "actual": [
+        false,
+        true,
+        false,
+        false,
+        false,
+        true
+      ],
+      "comparison": "exact",
+      "result": "PASS",
+      "software": "NOT_RUN"
+    },
+    {
+      "id": "T04",
+      "group": "CO",
+      "case": "8位补码 127+1",
+      "expected": [
+        -128,
+        true,
+        false
+      ],
+      "actual": [
+        -128,
+        true,
+        false
+      ],
+      "comparison": "exact",
+      "result": "PASS",
+      "software": "NOT_RUN"
+    },
+    {
+      "id": "T05",
+      "group": "CO",
+      "case": "8位补码 -1+1",
+      "expected": [
+        0,
+        false,
+        true
+      ],
+      "actual": [
+        0,
+        false,
+        true
+      ],
+      "comparison": "exact",
+      "result": "PASS",
+      "software": "NOT_RUN"
+    },
+    {
+      "id": "T06",
+      "group": "OS",
+      "case": "FCFS无切换开销",
+      "expected": [
+        [
+          "A",
+          0,
+          3,
+          0
+        ],
+        [
+          "B",
+          3,
+          5,
+          2
+        ],
+        [
+          "C",
+          5,
+          6,
+          1
+        ]
+      ],
+      "actual": [
+        [
+          "A",
+          0,
+          3,
+          0
+        ],
+        [
+          "B",
+          3,
+          5,
+          2
+        ],
+        [
+          "C",
+          5,
+          6,
+          1
+        ]
+      ],
+      "comparison": "exact",
+      "result": "PASS",
+      "software": "NOT_RUN"
+    },
+    {
+      "id": "T07",
+      "group": "OS",
+      "case": "FIFO两页帧",
+      "expected": 5,
+      "actual": 5,
+      "comparison": "exact",
+      "result": "PASS",
+      "software": "NOT_RUN"
+    },
+    {
+      "id": "T08",
+      "group": "OS",
+      "case": "LRU两页帧",
+      "expected": 4,
+      "actual": 4,
+      "comparison": "exact",
+      "result": "PASS",
+      "software": "NOT_RUN"
+    },
+    {
+      "id": "T09",
+      "group": "NET",
+      "case": "乱序缓存教学模型，期待序号100",
+      "expected": [
+        100,
+        108,
+        110
+      ],
+      "actual": [
+        100,
+        108,
+        110
+      ],
+      "comparison": "exact",
+      "result": "PASS",
+      "software": "NOT_RUN"
+    },
+    {
+      "id": "T10",
+      "group": "NET",
+      "case": "IPv4普通/27",
+      "expected": [
+        "192.0.2.32",
+        "192.0.2.63",
+        30
+      ],
+      "actual": [
+        "192.0.2.32",
+        "192.0.2.63",
+        30
+      ],
+      "comparison": "exact",
+      "result": "PASS",
+      "software": "NOT_RUN"
+    },
+    {
+      "id": "T11",
+      "group": "MA",
+      "case": "f=x²,x0=1,h=1/10",
+      "expected": "21/10",
+      "actual": "21/10",
+      "comparison": "exact",
+      "result": "PASS",
+      "software": "NOT_RUN"
+    },
+    {
+      "id": "T12",
+      "group": "MA",
+      "case": "f=x²,x0=1,h=-1/10",
+      "expected": "19/10",
+      "actual": "19/10",
+      "comparison": "exact",
+      "result": "PASS",
+      "software": "NOT_RUN"
+    },
+    {
+      "id": "T13",
+      "group": "MA",
+      "case": "f=|x|在0左右差商",
+      "expected": [
+        -1,
+        1
+      ],
+      "actual": [
+        -1.0,
+        1.0
+      ],
+      "comparison": "exact",
+      "result": "PASS",
+      "software": "NOT_RUN"
+    },
+    {
+      "id": "T14",
+      "group": "MA",
+      "case": "x²在[0,1]四等分右和",
+      "expected": "15/32",
+      "actual": "15/32",
+      "comparison": "exact",
+      "result": "PASS",
+      "software": "NOT_RUN"
+    },
+    {
+      "id": "T15",
+      "group": "LA",
+      "case": "方程2x+y=5,x-y=1",
+      "expected": [
+        "2",
+        "1"
+      ],
+      "actual": [
+        "2",
+        "1"
+      ],
+      "comparison": "exact",
+      "result": "PASS",
+      "software": "NOT_RUN"
+    },
+    {
+      "id": "T16",
+      "group": "LA",
+      "case": "矩阵[[1,2],[2,4]]行列式",
+      "expected": 0,
+      "actual": 0,
+      "comparison": "exact",
+      "result": "PASS",
+      "software": "NOT_RUN"
+    },
+    {
+      "id": "T17",
+      "group": "PR",
+      "case": "公平六面骰P(偶数|大于3)",
+      "expected": "2/3",
+      "actual": "2/3",
+      "comparison": "exact",
+      "result": "PASS",
+      "software": "NOT_RUN"
+    },
+    {
+      "id": "T18",
+      "group": "PR",
+      "case": "独立公平两枚硬币P(恰一正)",
+      "expected": "1/2",
+      "actual": "1/2",
+      "comparison": "exact",
+      "result": "PASS",
+      "software": "NOT_RUN"
+    },
+    {
+      "id": "T19",
+      "group": "CT",
+      "case": "二阶单位阶跃 ζ=.5 ωn=2 峰值解析与数值",
+      "expected": 1.1630335348215806,
+      "actual": 1.163033534821788,
+      "comparison": "close",
+      "result": "PASS",
+      "software": "NOT_RUN"
+    },
+    {
+      "id": "T20",
+      "group": "CT",
+      "case": "临界阻尼ζ=1 ωn=2 t=1 解析与数值",
+      "expected": 0.5939941502901619,
+      "actual": 0.5939941502902139,
+      "comparison": "close",
+      "result": "PASS",
+      "software": "NOT_RUN"
+    },
+    {
+      "id": "T21",
+      "group": "EN",
+      "case": "原创文本证据锚点（仅定位）",
+      "expected": "the result was useful",
+      "actual": "the result was useful",
+      "comparison": "exact",
+      "result": "PASS",
+      "software": "NOT_RUN",
+      "source": "Although the sample was small, the result was useful.",
+      "span": [
+        31,
+        52
+      ]
+    },
+    {
+      "id": "T22",
+      "group": "EN",
+      "case": "原创文本证据锚点（仅定位）",
+      "expected": "120 books",
+      "actual": "120 books",
+      "comparison": "exact",
+      "result": "PASS",
+      "software": "NOT_RUN",
+      "source": "In 2024, the fictional library lent 120 books.",
+      "span": [
+        36,
+        45
+      ]
+    },
+    {
+      "id": "T23",
+      "group": "PO",
+      "case": "原创文本证据锚点（仅定位）",
+      "expected": "拟于明年增设两间自习室",
+      "actual": "拟于明年增设两间自习室",
+      "comparison": "exact",
+      "result": "PASS",
+      "software": "NOT_RUN",
+      "source": "某虚构学校发布计划，拟于明年增设两间自习室。",
+      "span": [
+        10,
+        21
+      ]
+    }
+  ]
+}
