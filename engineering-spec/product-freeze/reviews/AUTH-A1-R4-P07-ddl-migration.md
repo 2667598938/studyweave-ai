@@ -1,0 +1,3 @@
+# P07 物理字段、索引及迁移合同候选
+R3 107字段附加映射见R4字段增量CSV和对象约束说明。保留users唯一业务权威、同一auth_sessions、consents/协议回执统一映射、既有outbox及audit_logs，禁止新增第二账本/身份。所有关联同环境复合FK，ULID严格128bit ASCII BIN；环境ID及稳定键binary；UTC DATETIME(6)；非空/唯一/索引及可空语义按表，DB版本实际CHECK与生成列验证；secret digest唯一，HMAC密钥版本独立。R3 stable_subject候选明文改受控密文+digest，历史索引轮换冲突检测；不能独立仅digest证明归属。旧R2未部署，不执行旧DDL再迁移；A0只空库；A1获准后由豆包生成单一可版本化迁移，空库构建、双连接测试、合成旧数据迁移映射/拒绝冲突、失败回滚或重建（MySQL DDL不假装全事务原子），历史schema原文保留；如果发现真实数据/旧客户端停止并单独审。局部锁序config→target→principal→intent/challenge/proof→quota/budget→session→receipt/outbox；新主体head在target guard下创建，所有存在性重读；收集实际DDL/SHOW CREATE/EXPLAIN/竞争证据。局部偏序不是S7全局无环证明。
+状态：CANDIDATE_PENDING_OWNER_A1；输入基线R3及G0报告；不是实际实现/验收/生产准入。

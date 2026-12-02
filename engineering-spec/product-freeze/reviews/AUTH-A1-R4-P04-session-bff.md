@@ -1,0 +1,3 @@
+# P04 会话/BFF
+同源HTTPS，__Host-sw_session不透明至少256bit随机、Secure HttpOnly SameSite=Lax Path=/，无Domain，服务端仅摘要；__Host-sw_browser为独立短期浏览器绑定，不是登录。bootstrap返回绑定浏览器的CSRF token（内存，不持久化），所有副作用严格Origin校验、CSRF及浏览器绑定，拒绝跨站、空未知origin（受控同源客户端），登录轮换cookie和CSRF，禁止会话固定、开放重定向及localStorage令牌。权威DB查session、user状态、identity generation、authz epoch、当前policy；缓存不替代，未知拒绝。普通10个有效会话24h绝对/2h空闲；保持30d/7d；已启用MFA24h/1h且A1未完成则不发会话；敏感5min不等A1可做敏感操作。idle=min(absolute,now+idleWindow)，仅合法前台活动延长，不因轮询刷新；now>=期限拒绝。上限在principal守卫同事务重查，完整认证后只返回限用途replacement意图及本人脱敏列表，明确选中当前有效会话后原子撤销/建立，已失效需重查，取消无副作用。logout当前撤销提交后清cookie；同请求绑定scope可查已撤销非秘密回执；无法确认不显示已退出。回执绝不再发Cookie或proof；丢失创建响应必须重新认证（孤儿会话按实际有效/到期，满额可选择）；后续全退/风险/解绑沿AUTH11 R4，不借旧refresh。
+状态：CANDIDATE_PENDING_OWNER_A1；输入基线R3及G0报告；不是实际实现/验收/生产准入。

@@ -1,0 +1,3 @@
+# P08 事件审计
+Core事务内写唯一outbox及权威回执；audit_logs/安全事件投影按稳定event_id+consumer dedupe，版本乱序拒绝或查当前权威；不存OTP、email原文、密码、Cookie、proof、密钥或私人全文。事件 auth.intent.created / challenge.issued / challenge.verified / challenge.rejected / dispatch.claimed / dispatch.evidence / account.created / policy.receipted / session.created / session.replaced / session.revoked；统一env、aggregate_ref、version、event_id、occurred_at、schema_version、request_id及最小reason/state。发送、核验、登录、注册、成本独立粒度，匿名失败不反推账户，指标n<20候选；30天历史展示不等保留期限；Owner/AI仅脱敏按岗，A1无Owner后台。消费者不把event当新授权，重复事件不创建账户/会话或收费。实际日志/留存/consumer crash测试NOT_RUN。
+状态：CANDIDATE_PENDING_OWNER_A1；输入基线R3及G0报告；不是实际实现/验收/生产准入。

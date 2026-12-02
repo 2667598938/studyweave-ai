@@ -1,0 +1,439 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AUTH-A1 R3 candidate body schemas; operation mapping in CSV",
+  "$defs": {
+    "issueRequest": {
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 320
+        },
+        "purpose": {
+          "type": "string",
+          "enum": [
+            "LOGIN_OR_REGISTER"
+          ]
+        },
+        "request_key": {
+          "type": "string",
+          "minLength": 16,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "email",
+        "purpose",
+        "request_key"
+      ],
+      "additionalProperties": false
+    },
+    "verifyRequest": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "pattern": "^[0-9]{6}$"
+        },
+        "request_key": {
+          "type": "string",
+          "minLength": 16,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "code",
+        "request_key"
+      ],
+      "additionalProperties": false
+    },
+    "registerRequest": {
+      "type": "object",
+      "properties": {
+        "proof_ref": {
+          "type": "string",
+          "minLength": 32,
+          "maxLength": 512
+        },
+        "terms_version": {
+          "type": "string",
+          "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+        },
+        "privacy_notice_version": {
+          "type": "string",
+          "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+        },
+        "confirm_create": {
+          "const": true
+        },
+        "request_key": {
+          "type": "string",
+          "minLength": 16,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "proof_ref",
+        "terms_version",
+        "privacy_notice_version",
+        "confirm_create",
+        "request_key"
+      ],
+      "additionalProperties": false
+    },
+    "loginRequest": {
+      "type": "object",
+      "properties": {
+        "proof_ref": {
+          "type": "string",
+          "minLength": 32,
+          "maxLength": 512
+        },
+        "keep_signed_in": {
+          "type": "boolean"
+        },
+        "request_key": {
+          "type": "string",
+          "minLength": 16,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "proof_ref",
+        "keep_signed_in",
+        "request_key"
+      ],
+      "additionalProperties": false
+    },
+    "replaceRequest": {
+      "type": "object",
+      "properties": {
+        "replacement_ref": {
+          "type": "string",
+          "minLength": 32,
+          "maxLength": 512
+        },
+        "selected_session_id": {
+          "type": "string",
+          "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+        },
+        "request_key": {
+          "type": "string",
+          "minLength": 16,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "replacement_ref",
+        "selected_session_id",
+        "request_key"
+      ],
+      "additionalProperties": false
+    },
+    "logoutRequest": {
+      "type": "object",
+      "properties": {
+        "request_key": {
+          "type": "string",
+          "minLength": 16,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "request_key"
+      ],
+      "additionalProperties": false
+    },
+    "issueResponse": {
+      "type": "object",
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+        },
+        "challenge_id": {
+          "type": "string",
+          "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "ACCEPTED"
+          ]
+        },
+        "expires_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "resend_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "request_id",
+        "challenge_id",
+        "state",
+        "expires_at",
+        "resend_at"
+      ],
+      "additionalProperties": false
+    },
+    "verifyResponse": {
+      "type": "object",
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+        },
+        "next": {
+          "type": "string",
+          "enum": [
+            "LOGIN",
+            "CONFIRM_CREATE_OR_BIND",
+            "ADDITIONAL_AUTH_REQUIRED"
+          ]
+        },
+        "proof_ref": {
+          "type": "string",
+          "minLength": 32,
+          "maxLength": 512
+        },
+        "expires_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "request_id",
+        "next",
+        "expires_at"
+      ],
+      "additionalProperties": false
+    },
+    "registerResponse": {
+      "type": "object",
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+        },
+        "account_state": {
+          "type": "string",
+          "enum": [
+            "CREATED",
+            "ALREADY_CREATED"
+          ]
+        },
+        "session_state": {
+          "type": "string",
+          "enum": [
+            "NOT_CREATED",
+            "CREATED",
+            "REAUTH_REQUIRED"
+          ]
+        },
+        "user_id": {
+          "type": "string",
+          "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+        }
+      },
+      "required": [
+        "request_id",
+        "account_state",
+        "session_state",
+        "user_id"
+      ],
+      "additionalProperties": false
+    },
+    "loginResponse": {
+      "type": "object",
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "SESSION_CREATED",
+            "REPLACEMENT_REQUIRED",
+            "ADDITIONAL_AUTH_REQUIRED"
+          ]
+        },
+        "replacement_ref": {
+          "type": "string",
+          "minLength": 32,
+          "maxLength": 512
+        },
+        "sessions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+              },
+              "last_active_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "device_category": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "last_active_at",
+              "device_category"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "request_id",
+        "state"
+      ],
+      "additionalProperties": false
+    },
+    "replaceResponse": {
+      "type": "object",
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "SESSION_CREATED"
+          ]
+        }
+      },
+      "required": [
+        "request_id",
+        "state"
+      ],
+      "additionalProperties": false
+    },
+    "sessionResponse": {
+      "type": "object",
+      "properties": {
+        "user_id": {
+          "type": "string",
+          "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+        },
+        "session_id": {
+          "type": "string",
+          "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+        },
+        "absolute_expires_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "idle_expires_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "strength": {
+          "type": "string",
+          "enum": [
+            "EMAIL_LOW",
+            "LOCAL_SECONDARY",
+            "MFA"
+          ]
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^(0|[1-9][0-9]{0,19})$",
+          "description": "服务端额外核U64最大值"
+        }
+      },
+      "required": [
+        "user_id",
+        "session_id",
+        "absolute_expires_at",
+        "idle_expires_at",
+        "strength",
+        "version"
+      ],
+      "additionalProperties": false
+    },
+    "logoutResponse": {
+      "type": "object",
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "REVOKED",
+            "ALREADY_REVOKED"
+          ]
+        }
+      },
+      "required": [
+        "request_id",
+        "state"
+      ],
+      "additionalProperties": false
+    },
+    "receiptResponse": {
+      "type": "object",
+      "properties": {
+        "request_id": {
+          "type": "string",
+          "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+        },
+        "command": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "ACCEPTED",
+            "COMMITTED",
+            "REJECTED",
+            "UNKNOWN"
+          ]
+        },
+        "result_ref": {
+          "type": "string",
+          "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+        }
+      },
+      "required": [
+        "request_id",
+        "command",
+        "state"
+      ],
+      "additionalProperties": false
+    },
+    "Error": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        },
+        "request_id": {
+          "type": "string",
+          "pattern": "^[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+        }
+      },
+      "required": [
+        "code",
+        "message",
+        "request_id"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,3 @@
+# P01 身份与凭据
+继承R3字段及AUTH01/05/10 R4。一人可有不同域主体；学生唯一user_id；一个登录邮箱/手机号、每渠道一个有效身份、一个共享可选密码。A1仅EMAIL，后续不以邮箱匹配其他provider。服务端输入邮箱边界去空白、域名IDNA/小写，local-part原样保守，不折叠点或+；无法支持语法明确拒绝，存显示地址和规范化键，二进制比较。候选对地址使用独立keyed digest索引和受控加密原规范字节；同digest须比较原规范身份，碰撞隔离；轮换在全局guard下迁移，不双重归属。唯一(env,provider,canonical key)，有效owner生成列仅ACTIVE/RESTRICTED有值；历史DETACHED仍占位，不自动跨账户释放；合法留存期限另审。AUTH05密码选择候选独立auth_credentials，同主体一份ACTIVE_PASSWORD，算法/参数/盐/credential_version/secret_digest独立；A1无密码字段/API，后续选Argon2id经安全与性能实测，旧hash不可猜密码；现无部署数据，旧DDL留历史。状态ACTIVE/RESTRICTED/DETACHED/未知隔离；账户CLOSED独立。锁target guard→principal，查现行归属，重复注册不合并，身份冲突统一拒绝/恢复。证据T-01A、C03/C08；未授权A2。
+状态：CANDIDATE_PENDING_OWNER_A1；输入基线R3及G0报告；不是实际实现/验收/生产准入。

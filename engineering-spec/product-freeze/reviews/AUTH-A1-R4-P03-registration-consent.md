@@ -1,0 +1,3 @@
+# P03 注册与回执
+未绑定初始核验仅返回REGISTER_OFFER；明确告知、同浏览器/target/identity generation/当前政策/期限绑定。提交本人confirm_create、有效证明及当前服务协议与隐私告知版本，未实现邀请时INVITE_ONLY拒新开户，PAUSED拒新建不阻已有登录。A1合成18+及资格fixture必须由服务端登记，禁止用户self-claim代替真实证据；真实核验方案未批准。原子核唯一、容量、政策head、资格、消耗proof，创建user/profile/security head/identity/必要协议及告知回执/开户回执/outbox，不赠Token，不自动开启记忆或外发。服务合同接受与隐私告知确认分开，必要合法依据不伪装可选同意；若另有强制可选授权不得隐式扩大。注册成功不等登录；独立一次性LOGIN_CONTINUATION仅绑定新user、来源、epoch、浏览器、当前policy、期限，不能改成其他用途；会话另事务，响应丢失查非秘密开户回执后重新认证，不二次开户。已绑定不能走开户或自动转绑；历史归属进入恢复。资格未知或政策变化不消费成功proof，返回受控重新核验/确认。P07补profile、policy document versions、receipt、eligibility等逻辑映射，实际物理迁移未执行。
+状态：CANDIDATE_PENDING_OWNER_A1；输入基线R3及G0报告；不是实际实现/验收/生产准入。
