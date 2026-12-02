@@ -1,0 +1,2 @@
+# 英语二 · 完形填空的词义与连接专题
+步骤：先通读主题，识别空格词性，再用局部搭配及跨句关系排除。对近义词考察语义方向，例如 reluctance 与 enthusiasm 表示相反的意愿；不单凭熟悉程度选择。改述关系重述上一句，转折表达对照，因果表达理由或结果。原创练习：The library extended its hours. ___, students could study after dinner. 选Therefore而非However；Many readers were hesitant to ask for help, but staff made the process ___ (easier / impossible). 选easier，注意but的语义反向。独立题：The device is inexpensive. ___, maintenance can be costly. 答案However；复测用Although构造单句并说明标点差别。真题训练遇缺选项或句子误录，不自动评分；只将可定位的技能反馈交给学习者。

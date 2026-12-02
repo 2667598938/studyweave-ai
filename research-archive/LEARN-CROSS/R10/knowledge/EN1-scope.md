@@ -1,0 +1,2 @@
+# 英语一 · 否定与量词作用域专题
+阅读推断先标主体、谓语、限定词。Not all A are B 表示并非全部，而非全部不；Only A can B表示能B者须为A，不必意味着所有A都能B。Few表示数量少，不等于零；may/might是可能性，不能替换为must。原创例句：Not all volunteers completed the survey, although most returned the first form. 主句限定完成情况，although从句让步；不能推出没人完成，也不能推出大多数完成调查。独立题：Only registered readers can reserve a desk. Can every registered reader reserve one? 答案：不能从原句推出；注册是必要条件。延迟复测：A report suggests that costs may fall in some regions. 选项 Costs will fall everywhere 错，扩大范围且强化确定性。评分依据为限定词与证据定位，不以单词匹配判对。
