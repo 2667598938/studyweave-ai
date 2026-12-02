@@ -1,0 +1,113 @@
+{
+  "scope": "18 synthetic arithmetic/logic checks only; not real scoring, student data, system test or algorithm validation",
+  "checks": [
+    {
+      "case": "union seconds",
+      "actual": "120",
+      "expected": "120",
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "overlap duplicate seconds",
+      "actual": "30",
+      "expected": "30",
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "cross-midnight minutes before",
+      "actual": "10",
+      "expected": "10",
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "cross-midnight minutes after",
+      "actual": "10",
+      "expected": "10",
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "weighted score rate",
+      "actual": "53/100",
+      "expected": "53/100",
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "unweighted wrong comparator",
+      "actual": "13/20",
+      "expected": "13/20",
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "pending maximum",
+      "actual": "40",
+      "expected": "40",
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "confirmed partial rate",
+      "actual": "4/5",
+      "expected": "4/5",
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "original plan ratio",
+      "actual": "3/5",
+      "expected": "3/5",
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "incorrect denominator comparator",
+      "actual": "3/4",
+      "expected": "3/4",
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "408 unique maximum",
+      "actual": "18",
+      "expected": "18",
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "duplicated maximum comparator",
+      "actual": "28",
+      "expected": "28",
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "reviewed cross-split",
+      "actual": "10",
+      "expected": "10",
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "logical question distinct count",
+      "actual": "2",
+      "expected": "2",
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "small sample rule",
+      "actual": "False",
+      "expected": "False",
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "single family rule",
+      "actual": "False",
+      "expected": "False",
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "latest revision not arrival",
+      "actual": "8",
+      "expected": "8",
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "latest unique count",
+      "actual": "1",
+      "expected": "1",
+      "status": "PASS_REFERENCE_ONLY"
+    }
+  ]
+}
