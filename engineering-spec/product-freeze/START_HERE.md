@@ -140,3 +140,6 @@ PAY-13 R2九项获准，18项判定及48项验收NOT_RUN。PAY-14 DISCUSSING：�
 
 ## PUBLIC-ONBOARDING R1正式专题签核（2026-12-02）
 [原件](reviews/PUBLIC-ONBOARDING-R1.md) · [Owner签核及自定义考试年份补充](reviews/PUBLIC-ONBOARDING-owner-signoff.md) · [32项验收](reviews/PUBLIC-ONBOARDING-acceptance.csv) · [来源](reviews/PUBLIC-ONBOARDING-source-register.csv)。U01/U03已批准专题体验，不等同完整LEARN01/PLAN01签核；中央登记两族DISCUSSING，整体仍6/67。下一项PLAN01深入研究。全部实施暂停。
+
+## PLAN01 R2正式整体产品签核（2026-12-02）
+[研究原件](reviews/PLAN-01-R2.md) · [正式签核](reviews/PLAN-01-final-signoff.md) · [48项验收](reviews/PLAN-01-R2-acceptance.csv) · [15组字段](reviews/PLAN-01-R2-product-fields.csv) · [来源](reviews/PLAN-01-R2-source-register.csv)。R1保留，R2为现行产品规则。整体7/67，下一项PLAN02；全部实施暂停。

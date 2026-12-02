@@ -57,3 +57,6 @@
 
 ## 公开首页及引导正式专题签核
 [原件及签核](product-freeze/reviews/PUBLIC-ONBOARDING-owner-signoff.md)；考试年份可自定义。关联LEARN01/PLAN01，整体仍6/67，下一项PLAN01；全部实施暂停。
+
+## PLAN01整体产品正式签核
+[签核](product-freeze/reviews/PLAN-01-final-signoff.md) · [活动登记](product-freeze/01-review-register.csv)。整体7/67，备考工作台1/6；继续PLAN02。开发全局暂停。
