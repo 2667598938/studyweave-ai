@@ -81,3 +81,6 @@
 
 ## 知识获取及LEARN02正式签核
 [签核](product-freeze/reviews/LEARN-02-final-signoff.md) · [活动登记](product-freeze/01-review-register.csv)。整体14/67；继续LEARN03主动学习会话。全部实施暂停。
+
+## LEARN03正式签核
+[签核](product-freeze/reviews/LEARN-03-final-signoff.md) · [活动登记](product-freeze/01-review-register.csv)。整体15/67；继续LEARN04动画与真实计算实验；全部实施暂停。

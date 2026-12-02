@@ -1,0 +1,16 @@
+case,expected,observed,reference_status,software_acceptance
+408独立候选后序,IGJHF,IGJHF,REFERENCE_CHECK_PASS,NOT_RUN
+408延迟候选中序,LNKPM,LNKPM,REFERENCE_CHECK_PASS,NOT_RUN
+数一x³差商h=0.1,331/100,331/100,REFERENCE_CHECK_PASS,NOT_RUN
+绝对值左右差商,"(-1, 1)","(Fraction(-1, 1), Fraction(1, 1))",REFERENCE_CHECK_PASS,NOT_RUN
+数二独立题回代,"(7, 2)","(7, 2)",REFERENCE_CHECK_PASS,NOT_RUN
+数二延迟题回代,"(8, 3)","(8, 3)",REFERENCE_CHECK_PASS,NOT_RUN
+控制候选t=τ,1.89636,1.89636,REFERENCE_CHECK_PASS,NOT_RUN
+控制固定K时τ=1响应更大,True,True,REFERENCE_CHECK_PASS,NOT_RUN
+英一主句谓语repeated/reported/required及从句边界,按文档规则,人工规则走查；未运行系统,MANUAL_RULE_WALKTHROUGH,NOT_RUN
+英二原文证据与过度推断,按文档规则,人工规则走查；未运行系统,MANUAL_RULE_WALKTHROUGH,NOT_RUN
+政治虚构材料与理论rubric,按文档规则,人工规则走查；未运行系统,MANUAL_RULE_WALKTHROUGH,NOT_RUN
+H0–H4历史编号按内容映射,按文档规则,人工规则走查；未运行系统,MANUAL_RULE_WALKTHROUGH,NOT_RUN
+独立退出回执UNKNOWN保持答案隔离,按文档规则,人工规则走查；未运行系统,MANUAL_RULE_WALKTHROUGH,NOT_RUN
+同题H3后重新开始H0不恢复未见资格,按文档规则,人工规则走查；未运行系统,MANUAL_RULE_WALKTHROUGH,NOT_RUN
+模型返回H1但实质泄露答案须阻止/按真实曝光处理,按文档规则,人工规则走查；未运行系统,MANUAL_RULE_WALKTHROUGH,NOT_RUN
