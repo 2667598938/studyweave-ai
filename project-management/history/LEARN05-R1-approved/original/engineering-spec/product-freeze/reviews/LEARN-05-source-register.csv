@@ -1,0 +1,22 @@
+id,name_or_path,url_or_blob,use,limitation
+G01,engineering-spec/S1/01-product-capability-tree.csv,9a842f22833af1a70ef1cabfabe44eadb276576a,能力边界,固定仓库原件及产品研究依据；非软件实测
+G02,engineering-spec/S1/06-core-action-register.csv,230f85a628eb17061ecefb821b8fb3bb754e752b,ACT016,固定仓库原件及产品研究依据；非软件实测
+G03,engineering-spec/S2/full-product/01-user-teacher-page-specs.md,a3a36f88b54d31f7fbd5f5b0acfe80b0573d0a33,U30/U08,固定仓库原件及产品研究依据；非软件实测
+G04,engineering-spec/S2/full-product/02-owner-page-specs.md,415883adee6a2a6d4111c438c507d05e0ef1de8d,Owner工作区,固定仓库原件及产品研究依据；非软件实测
+G05,engineering-spec/product-freeze/reviews/LEARN-01-R1.md,032cd53f0f52c38d15eac3d1161ada9cdb3fed32,四科与知识范围,固定仓库原件及产品研究依据；非软件实测
+G06,engineering-spec/product-freeze/reviews/LEARN-02-R1.md,0616f78a5e13c54e83c3959092bdb76e43d091bd,内容包,固定仓库原件及产品研究依据；非软件实测
+G07,engineering-spec/product-freeze/reviews/LEARN-03-R1.md,488d1cf765ae26b716d0b16461dae253e6c4f2e7,提示与独立证据,固定仓库原件及产品研究依据；非软件实测
+G08,engineering-spec/product-freeze/reviews/LEARN-04-R1.md,bd909f5b7705658f9fd9cf48fc78b8f4d335ccfe,实验组件,固定仓库原件及产品研究依据；非软件实测
+G09,engineering-spec/product-freeze/reviews/LEARN-04-scene-catalog.csv,39c8bda75720fc4734a058ebaf6fddd108efe23c,43场景四科核验,固定仓库原件及产品研究依据；非软件实测
+G10,engineering-spec/product-freeze/reviews/LEARN-04-final-signoff.md,53e15ef71b4ea0f9b718b7e8c3702bd05e010896,Owner补充与签核,固定仓库原件及产品研究依据；非软件实测
+G11,engineering-spec/product-freeze/reviews/ACCOUNT-02-final-signoff.md,e4c5cead156e73ec83c93ba9ac6f4dc833a5129d,权益计量,固定仓库原件及产品研究依据；非软件实测
+G12,docs/DECISIONS.md,b3aaa2a271ba2c93ea0b2477ef89b951ebddbb96,D14–17,固定仓库原件及产品研究依据；非软件实测
+G13,engineering-spec/product-freeze/reviews/AUTH-16.md,40d56c96345a923f54c7b7a1f21d3bb3ea98d126,隐私及外发,固定仓库原件及产品研究依据；非软件实测
+G14,specs/03A/catalog/README.md,58081bf10d199c3b84395342f8369a1283c75391,候选目录,固定仓库原件及产品研究依据；非软件实测
+G15,project-management/IMPLEMENTATION-QUEUE.json,37040db01b13a4882a5d1c663038bf6b0dfcd1dc,暂停,固定仓库原件及产品研究依据；非软件实测
+W01,Rey et al. 2019,https://doi.org/10.1007/S10648-018-9456-4,自定步速分段,研究任务异质；不推出统一最佳时长
+W02,Brame 2016,https://pubmed.ncbi.nlm.nih.gov/27789532/,视频认知负荷、主动学习,实践综述，非研序试验
+W03,W3C SSML 1.1,https://www.w3.org/TR/speech-synthesis11/,候选发音与口播标记,实际供应商支持、音色及中文发音需验
+W04,WCAG字幕,https://www.w3.org/WAI/WCAG22/Understanding/captions-prerecorded.html,字幕、同步媒体,未验证合规
+W05,WCAG媒体替代,https://www.w3.org/WAI/WCAG22/Understanding/media-alternative-prerecorded.html,全文及视觉替代,未验证合规
+W06,RFC9293,https://www.rfc-editor.org/rfc/rfc9293.html,ACK术语,教学简化非真实协议运行

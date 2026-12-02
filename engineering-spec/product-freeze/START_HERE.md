@@ -170,3 +170,6 @@ PAY-13 R2九项获准，18项判定及48项验收NOT_RUN。PAY-14 DISCUSSING：�
 
 ## LEARN04 R1正式签核
 [主规范](reviews/LEARN-04-R1.md) · [目录](reviews/LEARN-04-scene-catalog.csv) · [样稿](reviews/LEARN-04-ten-scene-specimens.md) · [来源](reviews/LEARN-04-source-register.csv) · [参考检查](reviews/LEARN-04-reference-checks.csv) · [交接](reviews/LEARN-04-handoff-matrix.csv) · [签核](reviews/LEARN-04-final-signoff.md)。整体16/67，下一项LEARN05及408分类深化；全部实施暂停。
+
+## LEARN05 R1及408分类深化正式签核
+[分类](reviews/408-TAXONOMY-R1.md) · [主规范](reviews/LEARN-05-R1.md) · [样稿](reviews/LEARN-05-ten-microcourse-specimens.md) · [来源](reviews/LEARN-05-source-register.csv) · [参考检查](reviews/LEARN-05-reference-checks.csv) · [交接](reviews/LEARN-05-handoff-matrix.csv) · [签核](reviews/LEARN-05-final-signoff.md)。整体17/67，下一项LEARN06及本地知识资产专题；全部实施暂停。

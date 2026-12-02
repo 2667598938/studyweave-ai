@@ -1,0 +1,21 @@
+case,expected,observed,reference_status,software_acceptance
+M01 出栈,"[9, 7, 4]","[9, 7, 4]",REFERENCE_CHECK_PASS,NOT_RUN
+M02 缓存轨迹,MHMMMH,MHMMMH,REFERENCE_CHECK_PASS,NOT_RUN
+M02 命中数,2,2,REFERENCE_CHECK_PASS,NOT_RUN
+M03 FCFS,"(Fraction(4, 1), Fraction(20, 3))","(Fraction(4, 1), Fraction(20, 3))",REFERENCE_CHECK_PASS,NOT_RUN
+M03 SJF,"(Fraction(4, 3), Fraction(4, 1))","(Fraction(4, 3), Fraction(4, 1))",REFERENCE_CHECK_PASS,NOT_RUN
+M04 ACK,"[1100, 1200, 1200]","[1100, 1200, 1200]",REFERENCE_CHECK_PASS,NOT_RUN
+M05 x²差商,"(Fraction(39, 10), Fraction(41, 10))","(Fraction(39, 10), Fraction(41, 10))",REFERENCE_CHECK_PASS,NOT_RUN
+M05 绝对值差商,"(-1, 1)","(Fraction(-1, 1), Fraction(1, 1))",REFERENCE_CHECK_PASS,NOT_RUN
+M06 正/反/奇异det,"(2, -1, 0)","(2, -1, 0)",REFERENCE_CHECK_PASS,NOT_RUN
+M09 超调,16.3034,16.3034,REFERENCE_CHECK_PASS,NOT_RUN
+M09 峰值时间,1.8138,1.8138,REFERENCE_CHECK_PASS,NOT_RUN
+M07 原创句主句谓语proposed；tentative非最终,按研究规则,人工文档走查；未运行软件,MANUAL_RULE_WALKTHROUGH,NOT_RUN
+M08 支持晚间使用增长；成绩未测非无影响,按研究规则,人工文档走查；未运行软件,MANUAL_RULE_WALKTHROUGH,NOT_RUN
+M10 拟试行不等实际效果,按研究规则,人工文档走查；未运行软件,MANUAL_RULE_WALKTHROUGH,NOT_RUN
+408原目录E01–16各组4项,按研究规则,人工文档走查；未运行软件,MANUAL_RULE_WALKTHROUGH,NOT_RUN
+旧预设4超滑块上限2；样稿给合法替代,按研究规则,人工文档走查；未运行软件,MANUAL_RULE_WALKTHROUGH,NOT_RUN
+取消UNKNOWN不重试、不伪造扣费,按研究规则,人工文档走查；未运行软件,MANUAL_RULE_WALKTHROUGH,NOT_RUN
+未核段落及依赖阻断；合格独立段可交付,按研究规则,人工文档走查；未运行软件,MANUAL_RULE_WALKTHROUGH,NOT_RUN
+语音失败不阻合格文本；口播必须核对,按研究规则,人工文档走查；未运行软件,MANUAL_RULE_WALKTHROUGH,NOT_RUN
+考试锁及撤权在呈现前重核,按研究规则,人工文档走查；未运行软件,MANUAL_RULE_WALKTHROUGH,NOT_RUN
