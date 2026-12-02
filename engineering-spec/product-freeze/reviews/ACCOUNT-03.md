@@ -1,0 +1,11 @@
+# ACCOUNT-03 · 额度及支付预案（DISCUSSING）
+日期2026-12-02。输入main e75ab63d11c8d03691f749b41cf2f070e8e76d70；ACCOUNT-02独立批准8fd2ee25f4f9e034c0636a2ab741801900f61c1f，登记09d8c287345f96884d316ef0a62453e3dede3672。S1-ACCOUNT-03 / U22、U23，原GATED属性保留；关联U21/U28、O01/O02/O12/O16/O17/O18/O19/O22/O24。不新增主模块、第二钱包、第二审批、第二支付权威；67/144/59历史分母不变。18个子功能为本轮内部研究拆分，不是新增18个正式产品族/动作授权。初始0/18批准、PAY-01 DISCUSSING、17未评审；全族2/67整体批准。
+## 1 用户目标及继承规则
+学生可独立购买指定用途研序Token；会员每月赠额与购包并存、统一账本。价格/数量/用途/服务费率由Owner配置且独立版本、真实独审，已买权益保护。MEM-02 FREE/VIP1仅获准本地AI、普通会员月额只LOCAL_MODEL，进阶起合格外部，买包不升级；MEM-07首期购包无预设到期；MEM-16整数YC及长期善后、退款预占候选；MEM-15手动/必要控制免费、额外AI计量、Owner/STAFF_WORK个人扣0。真实交易/代扣、成本、退款、渠道、资格、隐私及工程未验不开。会员产品基线不因本专题被静默改动。
+## 2 实际读取及初步差距
+基线 D15 b6cd150b76669ae40f1b36eedf17eae3ce0b5af9、D14 17fede790fbc927b619976977d8954b995accb7b、S5-B 3a6bc19e5e1fcafbb056382d1299c155b6f89e9c、02C INTEGRATION dc8646890f1a70b71c0d62ebda1eada4875e8aff、API_NOTES a738bc6f43d95b439dc649a66c7c4f39cadbeeaa、R2数据库1343d47cf91f379e5c8644d9f3aaceee876c2043、API a3c9fd564f764e40a02d4d9bce59266422859013、前端efc286ea2f49e8c6cf3652c3d6fdbf79b355c8d5、O16 fa7dabad0699c7d483d0bbe53be3f796c20221ed、O17 ed42541b391a747ad45115ce2f7be28eaf378f36、O18 8dd7cad93a29d8483af6eb96c7628bdb1c76c25a、deep-binding 8c669524486ed204eb62c6fcd945f94da491a853。
+D15原购包期限/等级/自动续费候选已被ACCOUNT-02签核覆盖，不重开；原grant_key order:<id>与订单行唯一义务存在差距；R2 orders缺明确quote/line/consent，payments缺merchant/environment隔离、币种及独立尝试证据；退款按订单聚合不能代表逐原付款本金和未决占用。quota_grants缺显式scope/商品来源版本；旧API int与02C十进制字符串不一致；旧模型/permit强制关联不能表达本地服务、零价或工作AI。原微信notify路径是接口候选而非已接通资质。S1-ACT-061仅查询/报价/沙盒订单，CONTROL_EXCEPTION_PENDING由MEM-13/15必要免费规则覆盖；生产权限仍未授权。O17/18/16动作不足需S7统一注册，不能提前新建可执行入口。
+## 3 研究路线
+详ACCOUNT-03-subfeatures.csv。PAY-01独立Token定位与钱包边界→PAY-02充值商品、数量与定价→PAY-03支付资格、渠道及商户准入→PAY-04订单报价与本人确认→PAY-05收银台及渠道交互→PAY-06支付尝试及状态→PAY-07回调验签及安全→PAY-08订单交付与到账→PAY-09多来源分配→PAY-10长期额度与服务退出→PAY-11取消退款与回收→PAY-12自动续费渠道契约→PAY-13交易风控→PAY-14资金及对账→PAY-15学生充值中心→PAY-16Owner财务及员工→PAY-17 AI辅助→PAY-18综合审计及验收；逐项确认，最终独立整体签核。ACCOUNT-04详细用量、质量结算及申诉保持后续权威研究；ACCOUNT-05隐私、ACCOUNT-06通知依赖不得假定已完工。所有后续子功能只是研究安排，不自动批准其产品规则。
+## 4 硬门
+真实价格、成本、数量、支付渠道、商户资格、税务/凭证、经营合规、消费者退款、独立审核、真实对账及长期履约证据未确认；不发布生产商品、收费、充值、代扣、退款、外呼或发额。不执行代码、SQL、OpenAPI、迁移或高保真；所有实际验收NOT_RUN。PAY-01仅定义内部额度性质及范围，非法律监管分类结论；PAY-03及PAY-10/11/14依实际运营主体、服务地区、渠道协议及现行官方规则专项核实。全67族整体批准前不恢复统一PRD/S7或高保真。
