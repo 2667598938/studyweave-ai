@@ -58,3 +58,6 @@ MEM-15九项规则获准，33项工具边界仍候选，38项验收NOT_RUN。MEM
 
 ## MEM-16签核与整体复审（2026-12-02）
 MEM-16九项规则获准，16/16子功能均APPROVED_PRODUCT_RULES。38项审计最终处置：15项产品口径明确（含新增5项裁决）、16项工程缺口、5项依赖阻断、2项延期、剩余待逐项裁决0；34 P0/4 P1风险原状，实际验收均NOT_RUN。MEM-06–16验收共352行均NOT_RUN，不等独立测试覆盖率。整体候选见ACCOUNT-02-final-signoff.md R2-FINAL-CANDIDATE及ACCOUNT-02-final-audit-disposition.csv。READY_FOR_OWNER_SIGNOFF仅候选状态，正式ACCOUNT-02仍DISCUSSING，全族1/67。须独立Owner批准后才计2/67并进入ACCOUNT-03；全部工程/商业/法律/开发/上线阻断保留。
+
+## ACCOUNT-02 独立整体批准（2026-12-02）
+Owner明确批准e75ab63d11c8d03691f749b41cf2f070e8e76d70中的R2-FINAL-CANDIDATE，无补充意见。独立签核见ACCOUNT-02-final-signoff.md §7，提交8fd2ee25f4f9e034c0636a2ab741801900f61c1f。S1-ACCOUNT-02正式APPROVED，16/16子功能，38项审计处置、352条实际验收NOT_RUN及全部阻断保留；全族2/67。进入ACCOUNT-03研究，不开发、不上线。
