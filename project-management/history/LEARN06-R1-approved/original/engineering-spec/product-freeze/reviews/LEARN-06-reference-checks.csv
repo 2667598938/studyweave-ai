@@ -1,0 +1,23 @@
+case,expected,observed,reference_status,software_acceptance
+P01出栈,"[5, 1, 8, 2]","[5, 1, 8, 2]",REFERENCE_CHECK_PASS,NOT_RUN
+P01末态,[],[],REFERENCE_CHECK_PASS,NOT_RUN
+P02命中轨迹,MHMMMH,MHMMMH,REFERENCE_CHECK_PASS,NOT_RUN
+P02末态,"[0, 0, None, None]","[0, 0, None, None]",REFERENCE_CHECK_PASS,NOT_RUN
+P03调度顺序,"['P1', 'P3', 'P2']","['P1', 'P3', 'P2']",REFERENCE_CHECK_PASS,NOT_RUN
+P03平均等待,2,2,REFERENCE_CHECK_PASS,NOT_RUN
+P03平均周转,13/3,13/3,REFERENCE_CHECK_PASS,NOT_RUN
+P04子网,"('192.0.2.128', '192.0.2.191', '192.0.2.129', '192.0.2.190', 62)","('192.0.2.128', '192.0.2.191', '192.0.2.129', '192.0.2.190', 62)",REFERENCE_CHECK_PASS,NOT_RUN
+P05正向差商,51/10,51/10,REFERENCE_CHECK_PASS,NOT_RUN
+P05负向差商,49/10,49/10,REFERENCE_CHECK_PASS,NOT_RUN
+P05绝对值差商,"(Fraction(-1, 1), Fraction(1, 1))","(Fraction(-1, 1), Fraction(1, 1))",REFERENCE_CHECK_PASS,NOT_RUN
+P06回代,"(7, 7)","(7, 7)",REFERENCE_CHECK_PASS,NOT_RUN
+P06行列式,-7,-7,REFERENCE_CHECK_PASS,NOT_RUN
+P09响应五位,1.89636,1.89636,REFERENCE_CHECK_PASS,NOT_RUN
+F01 UTF-8/JSON往返,f'(a)=\lim_{h\to0}\frac{f(a+h)-f(a)}{h},f'(a)=\lim_{h\to0}\frac{f(a+h)-f(a)}{h},REFERENCE_CHECK_PASS,NOT_RUN
+F02 UTF-8/JSON往返,\frac{(2+h)^2-4}{h}=4+h\quad(h\ne0),\frac{(2+h)^2-4}{h}=4+h\quad(h\ne0),REFERENCE_CHECK_PASS,NOT_RUN
+F03 UTF-8/JSON往返,\lim_{h\to0^-}\frac{|h|}{h}=-1,\lim_{h\to0^-}\frac{|h|}{h}=-1,REFERENCE_CHECK_PASS,NOT_RUN
+F04 UTF-8/JSON往返,\lim_{h\to0^+}\frac{|h|}{h}=1,\lim_{h\to0^+}\frac{|h|}{h}=1,REFERENCE_CHECK_PASS,NOT_RUN
+F05 UTF-8/JSON往返,"\int_0^1x^2\,\mathrm{d}x=\frac13","\int_0^1x^2\,\mathrm{d}x=\frac13",REFERENCE_CHECK_PASS,NOT_RUN
+F06 UTF-8/JSON往返,\begin{pmatrix}1&2\\3&-1\end{pmatrix},\begin{pmatrix}1&2\\3&-1\end{pmatrix},REFERENCE_CHECK_PASS,NOT_RUN
+F07 UTF-8/JSON往返,\sum_{k=1}^{n}k=\frac{n(n+1)}2,\sum_{k=1}^{n}k=\frac{n(n+1)}2,REFERENCE_CHECK_PASS,NOT_RUN
+F08 UTF-8/JSON往返,G(s)=\frac{\omega_n^2}{s^2+2\zeta\omega_ns+\omega_n^2},G(s)=\frac{\omega_n^2}{s^2+2\zeta\omega_ns+\omega_n^2},REFERENCE_CHECK_PASS,NOT_RUN

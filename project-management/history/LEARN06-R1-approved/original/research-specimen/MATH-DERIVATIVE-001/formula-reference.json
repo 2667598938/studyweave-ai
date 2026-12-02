@@ -1,0 +1,50 @@
+[
+  {
+    "label": "F01",
+    "tex": "f'(a)=\\lim_{h\\to0}\\frac{f(a+h)-f(a)}{h}",
+    "condition": "内点双侧有限极限，h非零",
+    "status": "RESEARCH_ONLY"
+  },
+  {
+    "label": "F02",
+    "tex": "\\frac{(2+h)^2-4}{h}=4+h\\quad(h\\ne0)",
+    "condition": "h非零",
+    "status": "RESEARCH_ONLY"
+  },
+  {
+    "label": "F03",
+    "tex": "\\lim_{h\\to0^-}\\frac{|h|}{h}=-1",
+    "condition": "h负向趋近",
+    "status": "RESEARCH_ONLY"
+  },
+  {
+    "label": "F04",
+    "tex": "\\lim_{h\\to0^+}\\frac{|h|}{h}=1",
+    "condition": "h正向趋近",
+    "status": "RESEARCH_ONLY"
+  },
+  {
+    "label": "F05",
+    "tex": "\\int_0^1x^2\\,\\mathrm{d}x=\\frac13",
+    "condition": "连续函数的定积分",
+    "status": "RESEARCH_ONLY"
+  },
+  {
+    "label": "F06",
+    "tex": "\\begin{pmatrix}1&2\\\\3&-1\\end{pmatrix}",
+    "condition": "二阶矩阵，行列顺序保留",
+    "status": "RESEARCH_ONLY"
+  },
+  {
+    "label": "F07",
+    "tex": "\\sum_{k=1}^{n}k=\\frac{n(n+1)}2",
+    "condition": "正整数n",
+    "status": "RESEARCH_ONLY"
+  },
+  {
+    "label": "F08",
+    "tex": "G(s)=\\frac{\\omega_n^2}{s^2+2\\zeta\\omega_ns+\\omega_n^2}",
+    "condition": "标准二阶模型",
+    "status": "RESEARCH_ONLY"
+  }
+]

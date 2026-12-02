@@ -173,3 +173,6 @@ PAY-13 R2九项获准，18项判定及48项验收NOT_RUN。PAY-14 DISCUSSING：�
 
 ## LEARN05 R1及408分类深化正式签核
 [分类](reviews/408-TAXONOMY-R1.md) · [主规范](reviews/LEARN-05-R1.md) · [样稿](reviews/LEARN-05-ten-microcourse-specimens.md) · [来源](reviews/LEARN-05-source-register.csv) · [参考检查](reviews/LEARN-05-reference-checks.csv) · [交接](reviews/LEARN-05-handoff-matrix.csv) · [签核](reviews/LEARN-05-final-signoff.md)。整体17/67，下一项LEARN06及本地知识资产专题；全部实施暂停。
+
+## LEARN06 R1及离线知识资产专题正式签核
+[离线知识资产](reviews/KNOWLEDGE-ASSET-OFFLINE-R1.md) · [质量门](reviews/KNOWLEDGE-ASSET-quality-gates.csv) · [来源](reviews/KNOWLEDGE-ASSET-source-roadmap.csv) · [主规范](reviews/LEARN-06-R1.md) · [样稿](reviews/LEARN-06-ten-practice-specimens.md) · [参考检查](reviews/LEARN-06-reference-checks.csv) · [仓库依据](reviews/LEARN-06-repository-sources.csv) · [本地样例](../../research-specimen/MATH-DERIVATIVE-001/README.md) · [签核](reviews/LEARN-06-final-signoff.md)。整体18/67，学科学习6/6；先LEARN-CROSS及目录深化，再PRACTICE01；全部实施暂停。

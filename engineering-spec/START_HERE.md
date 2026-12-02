@@ -90,3 +90,6 @@
 
 ## LEARN05及408分类正式签核
 [签核](product-freeze/reviews/LEARN-05-final-signoff.md) · [活动登记](product-freeze/01-review-register.csv)。整体17/67；继续LEARN06与本地知识资产专题；全部实施暂停。
+
+## LEARN06及离线知识资产正式签核
+[签核](product-freeze/reviews/LEARN-06-final-signoff.md) · [活动登记](product-freeze/01-review-register.csv)。整体18/67；继续七科逐章资产目录、视觉与精度标准、LEARN-CROSS，随后PRACTICE01；全部实施暂停。
