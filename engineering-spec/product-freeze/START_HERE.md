@@ -161,3 +161,6 @@ PAY-13 R2九项获准，18项判定及48项验收NOT_RUN。PAY-14 DISCUSSING：�
 
 ## PLAN-CROSS及LEARN01 R1正式签核
 [工作台整体审查](reviews/PLAN-CROSS-R1.md) · [七科知识中心](reviews/LEARN-01-R1.md) · [来源](reviews/PLAN-CROSS-LEARN01-source-register.csv) · [签核](reviews/LEARN-01-final-signoff.md)。整体13/67，下一项LEARN02；全部实施暂停。
+
+## 知识获取与LEARN02 R1正式签核
+[知识获取](reviews/KNOWLEDGE-ACQUISITION-R1.md) · [知识详情](reviews/LEARN-02-R1.md) · [七科样稿](reviews/LEARN-02-seven-subject-examples.md) · [来源](reviews/LEARN-02-source-register.csv) · [参考验证](reviews/LEARN-02-reference-checks.csv) · [交接](reviews/LEARN-02-handoff-matrix.csv) · [签核](reviews/LEARN-02-final-signoff.md)。整体14/67；下一项LEARN03；全部实施暂停。

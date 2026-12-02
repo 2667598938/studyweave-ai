@@ -78,3 +78,6 @@
 
 ## PLAN-CROSS及LEARN01正式签核
 [正式签核](product-freeze/reviews/LEARN-01-final-signoff.md) · [活动登记](product-freeze/01-review-register.csv)。整体13/67；继续LEARN02，深化知识来源与生产。全部实施暂停。
+
+## 知识获取及LEARN02正式签核
+[签核](product-freeze/reviews/LEARN-02-final-signoff.md) · [活动登记](product-freeze/01-review-register.csv)。整体14/67；继续LEARN03主动学习会话。全部实施暂停。
