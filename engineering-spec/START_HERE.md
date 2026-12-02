@@ -48,3 +48,6 @@
 
 ## NOTIF08签核及现行研究进度
 [产品索引](product-freeze/START_HERE.md)：NOTIF08正式批准，ACCOUNT06专题8/9；继续NOTIF09与整体签核准备。全部实施任务仍暂停。
+
+## 现行产品整体签核进度
+[ACCOUNT06正式签核](product-freeze/reviews/ACCOUNT-06-final-signoff.md)：专题9/9，整体5/67。[产品活动登记](product-freeze/01-review-register.csv)已同步此前ACCOUNT04/05及本轮ACCOUNT06独立签核；历史登记见归档。继续ACCOUNT03整体签核收尾；全局暂停实施优先。
