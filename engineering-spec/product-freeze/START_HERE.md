@@ -167,3 +167,6 @@ PAY-13 R2九项获准，18项判定及48项验收NOT_RUN。PAY-14 DISCUSSING：�
 
 ## LEARN03 R1正式签核
 [主规范](reviews/LEARN-03-R1.md) · [正式七科对话样稿](reviews/LEARN-03-seven-subject-dialogues.md) · [策略](reviews/LEARN-03-policy-matrix.csv) · [来源](reviews/LEARN-03-source-register.csv) · [参考检查](reviews/LEARN-03-reference-checks.csv) · [研究设计](reviews/LEARN-03-research-design.md) · [交接](reviews/LEARN-03-handoff-matrix.csv) · [签核](reviews/LEARN-03-final-signoff.md)。早期对话稿保留；整体15/67，下一项LEARN04；全部实施暂停。
+
+## LEARN04 R1正式签核
+[主规范](reviews/LEARN-04-R1.md) · [目录](reviews/LEARN-04-scene-catalog.csv) · [样稿](reviews/LEARN-04-ten-scene-specimens.md) · [来源](reviews/LEARN-04-source-register.csv) · [参考检查](reviews/LEARN-04-reference-checks.csv) · [交接](reviews/LEARN-04-handoff-matrix.csv) · [签核](reviews/LEARN-04-final-signoff.md)。整体16/67，下一项LEARN05及408分类深化；全部实施暂停。

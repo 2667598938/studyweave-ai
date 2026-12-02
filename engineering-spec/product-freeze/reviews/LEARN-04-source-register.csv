@@ -1,0 +1,22 @@
+id,name_or_path,url_or_blob,use,limitation
+G01,engineering-spec/S1/01-product-capability-tree.csv,9a842f22833af1a70ef1cabfabe44eadb276576a,能力边界,远端已读研究规范/状态，非软件验收
+G02,engineering-spec/S1/06-core-action-register.csv,230f85a628eb17061ecefb821b8fb3bb754e752b,ACT014/015,远端已读研究规范/状态，非软件验收
+G03,engineering-spec/S2/full-product/01-user-teacher-page-specs.md,a3a36f88b54d31f7fbd5f5b0acfe80b0573d0a33,U09/U34,远端已读研究规范/状态，非软件验收
+G04,engineering-spec/S2/full-product/02-owner-page-specs.md,415883adee6a2a6d4111c438c507d05e0ef1de8d,O07,远端已读研究规范/状态，非软件验收
+G05,baseline/r2/baseline/Yanshi_V5_Final_R1/05_交互实验室与组件工厂/VIS_交互动画与场景DSL.md,474ac3d3088678624a6874e7266411f3ecb13b76,历史组件族和渲染规范,远端已读研究规范/状态，非软件验收
+G06,engineering-spec/product-freeze/reviews/LEARN-03-R1.md,488d1cf765ae26b716d0b16461dae253e6c4f2e7,预测揭示、独立锁及提示,远端已读研究规范/状态，非软件验收
+G07,engineering-spec/product-freeze/reviews/LEARN-03-final-signoff.md,bbae415880d98213ef43549106aa494c3e77d8d3,已签产品规则,远端已读研究规范/状态，非软件验收
+G08,engineering-spec/product-freeze/reviews/LEARN-02-R1.md,0616f78a5e13c54e83c3959092bdb76e43d091bd,内容版本及教学资产,远端已读研究规范/状态，非软件验收
+G09,engineering-spec/learning-science/02-adaptive-teaching-and-evidence.md,c2a675fad812038a63c304a378862b57d1e38a07,辅助与独立证据,远端已读研究规范/状态，非软件验收
+G10,baseline/r2/engineering/07_KNOWLEDGE_AND_ALGORITHMS.md,90e9567d5749806989b67160ad18b17ebff53582,历史样板,远端已读研究规范/状态，非软件验收
+G11,project-management/IMPLEMENTATION-QUEUE.json,37040db01b13a4882a5d1c663038bf6b0dfcd1dc,暂停状态,远端已读研究规范/状态，非软件验收
+W01,IES实践指南,https://ies.ed.gov/ncee/wwc/PracticeGuide/1,图文结合、例题与独立练习,非研序实际效果
+W02,Tversky等2002,https://www.sciencedirect.com/science/article/abs/pii/S1071581902910177,动画与静态图比较、适当表达,公开摘要及检索内容；未实测研序
+W03,PhET研究入口,https://phet.colorado.edu/en/research,交互仿真设计研究,物理领域经验非考研效果
+W04,OpenDSA文档,https://opendsa.readthedocs.io/en/latest/GettingStarted.html,算法可视化及JSAV候选,仅技术参考，版本/许可另核
+W05,Computation Structures,https://computationstructures.org/,数字逻辑到计算机结构,课程非408考纲
+W06,OSTEP homework,https://pages.cs.wisc.edu/~remzi/OSTEP/Homework/homework.html,调度等教学模拟,未运行外部模拟器
+W07,RFC9293,https://www.rfc-editor.org/rfc/rfc9293.html,TCP序号及确认语义,样稿仅简化模型
+W08,SymPy矩阵文档,https://docs.sympy.org/latest/modules/matrices/matrices.html,矩阵、秩、消元及浮点边界,未运行库；符号零判定有限制
+W09,Python-Control,https://python-control.readthedocs.io/en/latest/response.html,时域/频域、根轨迹候选工具,未运行库；参数及步长须验
+W10,Universal Dependencies,https://universaldependencies.org/introduction.html,句法依存标注体系,解析与人工学科审核独立

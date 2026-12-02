@@ -1,0 +1,22 @@
+case,expected,observed,reference_status,software_acceptance
+栈LIFO,"[7, 9, 4]","[7, 9, 4]",REFERENCE_CHECK_PASS,NOT_RUN
+空栈拒绝,"(1, [])","(1, [])",REFERENCE_CHECK_PASS,NOT_RUN
+Cache命中轨迹,MHMMMH,MHMMMH,REFERENCE_CHECK_PASS,NOT_RUN
+Cache命中数,2,2,REFERENCE_CHECK_PASS,NOT_RUN
+FCFS平均等待与周转,"(Fraction(4, 1), Fraction(20, 3))","(Fraction(4, 1), Fraction(20, 3))",REFERENCE_CHECK_PASS,NOT_RUN
+SJF平均等待与周转,"(Fraction(4, 3), Fraction(4, 1))","(Fraction(4, 3), Fraction(4, 1))",REFERENCE_CHECK_PASS,NOT_RUN
+TCP简化累计确认,"[1000, 1200, 1200]","[1000, 1200, 1200]",REFERENCE_CHECK_PASS,NOT_RUN
+绝对值差商双侧,"(Fraction(-1, 1), Fraction(1, 1))","(Fraction(-1, 1), Fraction(1, 1))",REFERENCE_CHECK_PASS,NOT_RUN
+x²差商双侧,"(Fraction(39, 10), Fraction(41, 10))","(Fraction(39, 10), Fraction(41, 10))",REFERENCE_CHECK_PASS,NOT_RUN
+矩阵正常/奇异/反向det,"(2, 0, -1)","(2, 0, -1)",REFERENCE_CHECK_PASS,NOT_RUN
+矩阵变换四角,"[(0, 0), (2, 0), (3, 1), (1, 1)]","[(0, 0), (2, 0), (3, 1), (1, 1)]",REFERENCE_CHECK_PASS,NOT_RUN
+二阶超调百分比四位,16.3034,16.3034,REFERENCE_CHECK_PASS,NOT_RUN
+二阶峰值时刻四位,1.8138,1.8138,REFERENCE_CHECK_PASS,NOT_RUN
+二阶峰值交叉计算,1.163034,1.163034,REFERENCE_CHECK_PASS,NOT_RUN
+英一主句谓语及从句边界,按场景规则,人工规则走查；未运行软件,MANUAL_RULE_WALKTHROUGH,NOT_RUN
+英二证据支持与未测区别,按场景规则,人工规则走查；未运行软件,MANUAL_RULE_WALKTHROUGH,NOT_RUN
+政治拟试行不等实际效果,按场景规则,人工规则走查；未运行软件,MANUAL_RULE_WALKTHROUGH,NOT_RUN
+新参数不接收旧运行结果,按场景规则,人工规则走查；未运行软件,MANUAL_RULE_WALKTHROUGH,NOT_RUN
+回放不重置曝光,按场景规则,人工规则走查；未运行软件,MANUAL_RULE_WALKTHROUGH,NOT_RUN
+考试锁优先于实验入口,按场景规则,人工规则走查；未运行软件,MANUAL_RULE_WALKTHROUGH,NOT_RUN
+无资格时静态回退不得冒充运行,按场景规则,人工规则走查；未运行软件,MANUAL_RULE_WALKTHROUGH,NOT_RUN
