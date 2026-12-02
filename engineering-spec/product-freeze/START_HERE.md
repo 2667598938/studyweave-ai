@@ -84,3 +84,6 @@ MEM-13 R2九项规则获准；MEM-14 DISCUSSING，Owner控制面、员工岗位�
 MEM-14 R2九项规则获准；MEM-15 DISCUSSING，AI本地工具与收费例外、STAFF_WORK工作预算、授权/计量/优惠与结算、异常救济待确认，33项候选工具费用边界、38项验收NOT_RUN。ACCOUNT-02子功能14/16批准、1讨论、1未评审；全族1/67，原67/144/59分母不变。真实员工工作AI、模型外呼、收费、发放、商业发布、业务开发、S7及高保真继续暂停。
 
 MEM-15 R2九项规则获准；MEM-16 DISCUSSING，五层对账及异常恢复、38项审计发现（5项Owner裁决待确认）、45项综合验收NOT_RUN。既有MEM-06–15验收307行全部NOT_RUN。ACCOUNT-02子功能15/16批准、1讨论；整体仍DISCUSSING，全族1/67，原67/144/59分母不变。MEM-16签核后须独立ACCOUNT-02整体签核候选及Owner批准，再进入ACCOUNT-03；真实交易、收费、活动、发放、外呼、业务开发、统一PRD/S7及高保真继续暂停。
+
+## ACCOUNT-02 整体候选（2026-12-02）
+MEM-16 R2九项规则获准；16/16子功能批准。38项最终审计处置（15产品明确、16工程、5依赖、2延期、0待逐项裁决），352条MEM-06–16验收登记全部NOT_RUN。见reviews/ACCOUNT-02-final-signoff.md R2-FINAL-CANDIDATE与reviews/ACCOUNT-02-final-audit-disposition.csv。READY_FOR_OWNER_SIGNOFF仅候选，正式ACCOUNT-02仍DISCUSSING，全族1/67；独立整体签核后才计2/67并进入ACCOUNT-03。原67/144/59分母不变。真实交易、收费、代扣、发放、退款、外呼、活动发布、员工授权、业务开发、统一PRD/S7、高保真及上线继续暂停。
