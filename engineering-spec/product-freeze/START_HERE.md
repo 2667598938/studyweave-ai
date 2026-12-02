@@ -87,3 +87,6 @@ MEM-15 R2九项规则获准；MEM-16 DISCUSSING，五层对账及异常恢复、
 
 ## ACCOUNT-02 整体候选（2026-12-02）
 MEM-16 R2九项规则获准；16/16子功能批准。38项最终审计处置（15产品明确、16工程、5依赖、2延期、0待逐项裁决），352条MEM-06–16验收登记全部NOT_RUN。见reviews/ACCOUNT-02-final-signoff.md R2-FINAL-CANDIDATE与reviews/ACCOUNT-02-final-audit-disposition.csv。READY_FOR_OWNER_SIGNOFF仅候选，正式ACCOUNT-02仍DISCUSSING，全族1/67；独立整体签核后才计2/67并进入ACCOUNT-03。原67/144/59分母不变。真实交易、收费、代扣、发放、退款、外呼、活动发布、员工授权、业务开发、统一PRD/S7、高保真及上线继续暂停。
+
+## 当前有效进度 · ACCOUNT-02整体批准（2026-12-02）
+Owner明确批准R2-FINAL-CANDIDATE e75ab63d11c8d03691f749b41cf2f070e8e76d70，补充无；独立签核见reviews/ACCOUNT-02-final-signoff.md §7（提交8fd2ee25f4f9e034c0636a2ab741801900f61c1f）。ACCOUNT-02 APPROVED，16/16子功能；38项审计处置、352条验收NOT_RUN及全部阻断保留。全族2/67。进入ACCOUNT-03额度及支付预案（GATED, DISCUSSING），18项候选研究子功能，PAY-01独立Token定位与钱包边界待签核，24项实际验收NOT_RUN；0/18批准、1讨论、17未评审。原67/144/59分母不变。真实支付、发放、代扣、退款、商业发布、业务开发、统一PRD/S7、高保真及上线继续暂停。
