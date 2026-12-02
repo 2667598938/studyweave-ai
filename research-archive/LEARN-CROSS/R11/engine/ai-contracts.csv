@@ -1,0 +1,11 @@
+﻿action,intent,input,gate,state
+S1-ACT-010,knowledge.search,scope_version/query,范围待核不计覆盖；租户隔离,RESEARCH_ONLY_NOT_AUTHORIZED
+S1-ACT-011,teaching.explain,knowledge_version/block/run_ref,实验只引用实际计算；独立测验拒绝,RESEARCH_ONLY_NOT_AUTHORIZED
+S1-ACT-013,learning.exit.preview,attempt_id/version,仅预览退出；人类确认,RESEARCH_ONLY_NOT_AUTHORIZED
+S1-ACT-014,experiment.configure,scene_version/params/generation,整数边界、旧代结果拒绝,RESEARCH_ONLY_NOT_AUTHORIZED
+S1-ACT-015,experiment.prediction.prepare,run_ref/prompt,仅草稿；提交须本人,RESEARCH_ONLY_NOT_AUTHORIZED
+S1-ACT-016,teaching.microcourse,source_versions/budget,缺来源或预算即阻断,RESEARCH_ONLY_NOT_AUTHORIZED
+O05-ACT-01,owner.coverage.query,scope_version,无分母不显示覆盖率,RESEARCH_ONLY_NOT_AUTHORIZED
+O05-ACT-02,owner.content.draft,source_ref/version,候选草稿不自动发布,RESEARCH_ONLY_NOT_AUTHORIZED
+O06-ACT-01,owner.question.import.preview,paper_id/digest,转载与官方区分；重复题归并预览,RESEARCH_ONLY_NOT_AUTHORIZED
+O07-ACT-02,owner.scene.validate.preview,scene_version/fixture,未执行不得通过,RESEARCH_ONLY_NOT_AUTHORIZED
