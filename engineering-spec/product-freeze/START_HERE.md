@@ -137,3 +137,6 @@ PAY-13 R2九项获准，18项判定及48项验收NOT_RUN。PAY-14 DISCUSSING：�
 
 ## ACCOUNT03现行整体签核（2026-12-02）
 [原候选](reviews/ACCOUNT-03-final-signoff-candidate.md) · [正式签核](reviews/ACCOUNT-03-final-signoff.md) · [活动专题登记](reviews/ACCOUNT-03-final-topic-inventory.csv) · [审计处置](reviews/ACCOUNT-03-final-dependency-disposition.csv) · [中央活动登记](01-review-register.csv)。18/18专题，848条实际验收NOT_RUN；账户6/6、整体6/67，GATED不变。下一项U01/U03公开首页及新手引导；不恢复实施。
+
+## PUBLIC-ONBOARDING R1正式专题签核（2026-12-02）
+[原件](reviews/PUBLIC-ONBOARDING-R1.md) · [Owner签核及自定义考试年份补充](reviews/PUBLIC-ONBOARDING-owner-signoff.md) · [32项验收](reviews/PUBLIC-ONBOARDING-acceptance.csv) · [来源](reviews/PUBLIC-ONBOARDING-source-register.csv)。U01/U03已批准专题体验，不等同完整LEARN01/PLAN01签核；中央登记两族DISCUSSING，整体仍6/67。下一项PLAN01深入研究。全部实施暂停。

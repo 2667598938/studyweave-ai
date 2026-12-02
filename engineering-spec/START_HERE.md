@@ -54,3 +54,6 @@
 
 ## 账户服务整体签核完成
 [ACCOUNT03正式签核](product-freeze/reviews/ACCOUNT-03-final-signoff.md) · [产品活动登记](product-freeze/01-review-register.csv)。账户6/6，整体6/67；GATED及全部安全门保留。下一项公开入口及引导研究，U01/U03关联LEARN01/PLAN01，不增加能力族。开发全局暂停。
+
+## 公开首页及引导正式专题签核
+[原件及签核](product-freeze/reviews/PUBLIC-ONBOARDING-owner-signoff.md)；考试年份可自定义。关联LEARN01/PLAN01，整体仍6/67，下一项PLAN01；全部实施暂停。
