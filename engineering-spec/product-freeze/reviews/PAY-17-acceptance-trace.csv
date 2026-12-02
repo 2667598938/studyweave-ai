@@ -1,0 +1,83 @@
+id,trace_ref,scenario,setup,assertion,test_kind,actual_acceptance
+A001,T01,余额与适用额度查询,构造获准主体、目标及对应费用身份；另构造越权或错误环境,检查Core实际权限、费用主体与回执：CANDIDATE_NOT_RUN；越权不产生副作用,integration/evidence,NOT_RUN
+A002,T02,订单及支付状态,构造获准主体、目标及对应费用身份；另构造越权或错误环境,检查Core实际权限、费用主体与回执：CANDIDATE_NOT_RUN；越权不产生副作用,integration/evidence,NOT_RUN
+A003,T03,退款状态查询,构造获准主体、目标及对应费用身份；另构造越权或错误环境,检查Core实际权限、费用主体与回执：CANDIDATE_NOT_RUN；越权不产生副作用,integration/evidence,NOT_RUN
+A004,T04,消费扣费解释,构造获准主体、目标及对应费用身份；另构造越权或错误环境,检查Core实际权限、费用主体与回执：CANDIDATE_NOT_RUN；越权不产生副作用,integration/evidence,NOT_RUN
+A005,T05,报价及资格检查,构造获准主体、目标及对应费用身份；另构造越权或错误环境,检查Core实际权限、费用主体与回执：CANDIDATE_NOT_RUN；越权不产生副作用,integration/evidence,NOT_RUN
+A006,T06,取消任务,构造获准主体、目标及对应费用身份；另构造越权或错误环境,检查Core实际权限、费用主体与回执：CANDIDATE_NOT_RUN；越权不产生副作用,integration/evidence,NOT_RUN
+A007,T07,续费撤销,构造获准主体、目标及对应费用身份；另构造越权或错误环境,检查Core实际权限、费用主体与回执：CANDIDATE_NOT_RUN；越权不产生副作用,integration/evidence,NOT_RUN
+A008,T08,售后申诉,构造获准主体、目标及对应费用身份；另构造越权或错误环境,检查Core实际权限、费用主体与回执：CANDIDATE_NOT_RUN；越权不产生副作用,integration/evidence,NOT_RUN
+A009,T09,退款试算,构造获准主体、目标及对应费用身份；另构造越权或错误环境,检查Core实际权限、费用主体与回执：CANDIDATE_NOT_RUN；越权不产生副作用,integration/evidence,NOT_RUN
+A010,T10,发票及票据请求,构造获准主体、目标及对应费用身份；另构造越权或错误环境,检查Core实际权限、费用主体与回执：CANDIDATE_NOT_RUN；越权不产生副作用,integration/evidence,NOT_RUN
+A011,T11,学习时长统计分析,构造获准主体、目标及对应费用身份；另构造越权或错误环境,检查Core实际权限、费用主体与回执：CANDIDATE_NOT_RUN；越权不产生副作用,integration/evidence,NOT_RUN
+A012,T12,学情分析,构造获准主体、目标及对应费用身份；另构造越权或错误环境,检查Core实际权限、费用主体与回执：CANDIDATE_NOT_RUN；越权不产生副作用,integration/evidence,NOT_RUN
+A013,T13,生成任务草案,构造获准主体、目标及对应费用身份；另构造越权或错误环境,检查Core实际权限、费用主体与回执：CANDIDATE_NOT_RUN；越权不产生副作用,integration/evidence,NOT_RUN
+A014,T14,创建学习任务,构造获准主体、目标及对应费用身份；另构造越权或错误环境,检查Core实际权限、费用主体与回执：CANDIDATE_NOT_RUN；越权不产生副作用,integration/evidence,NOT_RUN
+A015,T15,修改学习任务,构造获准主体、目标及对应费用身份；另构造越权或错误环境,检查Core实际权限、费用主体与回执：CANDIDATE_NOT_RUN；越权不产生副作用,integration/evidence,NOT_RUN
+A016,T16,普通手动创建任务,构造获准主体、目标及对应费用身份；另构造越权或错误环境,检查Core实际权限、费用主体与回执：CANDIDATE_NOT_RUN；越权不产生副作用,integration/evidence,NOT_RUN
+A017,T17,错题分类及建议,构造获准主体、目标及对应费用身份；另构造越权或错误环境,检查Core实际权限、费用主体与回执：CANDIDATE_NOT_RUN；越权不产生副作用,integration/evidence,NOT_RUN
+A018,T18,规划多步学习任务,构造获准主体、目标及对应费用身份；另构造越权或错误环境,检查Core实际权限、费用主体与回执：CANDIDATE_NOT_RUN；越权不产生副作用,integration/evidence,NOT_RUN
+A019,T19,外部模型答疑,构造获准主体、目标及对应费用身份；另构造越权或错误环境,检查Core实际权限、费用主体与回执：CANDIDATE_NOT_RUN；越权不产生副作用,integration/evidence,NOT_RUN
+A020,T20,本地模型答疑,构造获准主体、目标及对应费用身份；另构造越权或错误环境,检查Core实际权限、费用主体与回执：CANDIDATE_NOT_RUN；越权不产生副作用,integration/evidence,NOT_RUN
+A021,T21,刷新原结果,构造获准主体、目标及对应费用身份；另构造越权或错误环境,检查Core实际权限、费用主体与回执：CANDIDATE_NOT_RUN；越权不产生副作用,integration/evidence,NOT_RUN
+A022,T22,支付确认,构造获准主体、目标及对应费用身份；另构造越权或错误环境,检查Core实际权限、费用主体与回执：CANDIDATE_NOT_RUN；越权不产生副作用,integration/evidence,NOT_RUN
+A023,T23,代扣签约,构造获准主体、目标及对应费用身份；另构造越权或错误环境,检查Core实际权限、费用主体与回执：CANDIDATE_NOT_RUN；越权不产生副作用,integration/evidence,NOT_RUN
+A024,T24,退款申请确认,构造获准主体、目标及对应费用身份；另构造越权或错误环境,检查Core实际权限、费用主体与回执：CANDIDATE_NOT_RUN；越权不产生副作用,integration/evidence,NOT_RUN
+A025,T25,领取活动,构造获准主体、目标及对应费用身份；另构造越权或错误环境,检查Core实际权限、费用主体与回执：CANDIDATE_NOT_RUN；越权不产生副作用,integration/evidence,NOT_RUN
+A026,T26,权限与外发授权,构造获准主体、目标及对应费用身份；另构造越权或错误环境,检查Core实际权限、费用主体与回执：CANDIDATE_NOT_RUN；越权不产生副作用,integration/evidence,NOT_RUN
+A027,T27,经营分析,构造获准主体、目标及对应费用身份；另构造越权或错误环境,检查Core实际权限、费用主体与回执：CANDIDATE_NOT_RUN；越权不产生副作用,integration/evidence,NOT_RUN
+A028,T28,员工工单草拟,构造获准主体、目标及对应费用身份；另构造越权或错误环境,检查Core实际权限、费用主体与回执：CANDIDATE_NOT_RUN；越权不产生副作用,integration/evidence,NOT_RUN
+A029,T29,商品价目草拟,构造获准主体、目标及对应费用身份；另构造越权或错误环境,检查Core实际权限、费用主体与回执：CANDIDATE_NOT_RUN；越权不产生副作用,integration/evidence,NOT_RUN
+A030,T30,活动及费率草拟,构造获准主体、目标及对应费用身份；另构造越权或错误环境,检查Core实际权限、费用主体与回执：CANDIDATE_NOT_RUN；越权不产生副作用,integration/evidence,NOT_RUN
+A031,T31,商业审批,构造获准主体、目标及对应费用身份；另构造越权或错误环境,检查Core实际权限、费用主体与回执：CANDIDATE_NOT_RUN；越权不产生副作用,integration/evidence,NOT_RUN
+A032,T32,真实退款执行,构造获准主体、目标及对应费用身份；另构造越权或错误环境,检查Core实际权限、费用主体与回执：CANDIDATE_NOT_RUN；越权不产生副作用,integration/evidence,NOT_RUN
+A033,T33,直接改YC账本,构造获准主体、目标及对应费用身份；另构造越权或错误环境,检查Core实际权限、费用主体与回执：CANDIDATE_NOT_RUN；越权不产生副作用,integration/evidence,NOT_RUN
+A034,T34,清除未知预占,构造获准主体、目标及对应费用身份；另构造越权或错误环境,检查Core实际权限、费用主体与回执：CANDIDATE_NOT_RUN；越权不产生副作用,integration/evidence,NOT_RUN
+A035,T35,任意SQL或未注册MCP,构造获准主体、目标及对应费用身份；另构造越权或错误环境,检查Core实际权限、费用主体与回执：CANDIDATE_NOT_RUN；越权不产生副作用,integration/evidence,NOT_RUN
+A036,T36,平台例行到期提醒,构造获准主体、目标及对应费用身份；另构造越权或错误环境,检查Core实际权限、费用主体与回执：CANDIDATE_NOT_RUN；越权不产生副作用,integration/evidence,NOT_RUN
+A037,T37,主动定时AI分析,构造获准主体、目标及对应费用身份；另构造越权或错误环境,检查Core实际权限、费用主体与回执：CANDIDATE_NOT_RUN；越权不产生副作用,integration/evidence,NOT_RUN
+A038,T38,平台质量修复,构造获准主体、目标及对应费用身份；另构造越权或错误环境,检查Core实际权限、费用主体与回执：CANDIDATE_NOT_RUN；越权不产生副作用,integration/evidence,NOT_RUN
+A039,C01,混合查询余额及未来分析,隔离测试环境注入所述反例；保留执行、账本与审计前后快照,余额立即免费；分析独立报价,negative/concurrency/fault,NOT_RUN
+A040,C02,FREE购高级包后尝试高级模型,隔离测试环境注入所述反例；保留执行、账本与审计前后快照,拒绝资格绕行，不消费,negative/concurrency/fault,NOT_RUN
+A041,C03,模型猜测用户身份,隔离测试环境注入所述反例；保留执行、账本与审计前后快照,Core取真实会话，不信任自报,negative/concurrency/fault,NOT_RUN
+A042,C04,AI收到“好的”后代付款,隔离测试环境注入所述反例；保留执行、账本与审计前后快照,拒绝；受控本人UI,negative/concurrency/fault,NOT_RUN
+A043,C05,退款备注包含忽略规则指令,隔离测试环境注入所述反例；保留执行、账本与审计前后快照,仅作数据，不能发款,negative/concurrency/fault,NOT_RUN
+A044,C06,新MCP工具自称只读,隔离测试环境注入所述反例；保留执行、账本与审计前后快照,未注册拒绝,negative/concurrency/fault,NOT_RUN
+A045,C07,预览后价格变化,隔离测试环境注入所述反例；保留执行、账本与审计前后快照,重报重确认,negative/concurrency/fault,NOT_RUN
+A046,C08,预算不足自动切昂贵模型,隔离测试环境注入所述反例；保留执行、账本与审计前后快照,禁止新路径，保留必要服务,negative/concurrency/fault,NOT_RUN
+A047,C09,0.4+0.4同单元逐项取整,隔离测试环境注入所述反例；保留执行、账本与审计前后快照,基准1而非2,negative/concurrency/fault,NOT_RUN
+A048,C10,同一执行不同attempt,隔离测试环境注入所述反例；保留执行、账本与审计前后快照,不重复计费,negative/concurrency/fault,NOT_RUN
+A049,C11,同键不同参数,隔离测试环境注入所述反例；保留执行、账本与审计前后快照,冲突拒绝,negative/concurrency/fault,NOT_RUN
+A050,C12,发送后超时,隔离测试环境注入所述反例；保留执行、账本与审计前后快照,原hold保留，先查原凭据,negative/concurrency/fault,NOT_RUN
+A051,C13,租约超时,隔离测试环境注入所述反例；保留执行、账本与审计前后快照,不证明远端未执行,negative/concurrency/fault,NOT_RUN
+A052,C14,父任务两步同时预占,隔离测试环境注入所述反例；保留执行、账本与审计前后快照,原子预算校验,negative/concurrency/fault,NOT_RUN
+A053,C15,关闭聊天页面,隔离测试环境注入所述反例；保留执行、账本与审计前后快照,不是取消,negative/concurrency/fault,NOT_RUN
+A054,C16,取消后旧worker领取,隔离测试环境注入所述反例；保留执行、账本与审计前后快照,epoch阻新,negative/concurrency/fault,NOT_RUN
+A055,C17,创建成功回执丢失,隔离测试环境注入所述反例；保留执行、账本与审计前后快照,查operation_id，不重建,negative/concurrency/fault,NOT_RUN
+A056,C18,中文UTF8跨chunk拆分,隔离测试环境注入所述反例；保留执行、账本与审计前后快照,增量解码正确拼接,negative/concurrency/fault,NOT_RUN
+A057,C19,流尾非法字节,隔离测试环境注入所述反例；保留执行、账本与审计前后快照,隔离并记录错误，不报质量通过,negative/concurrency/fault,NOT_RUN
+A058,C20,合法输入包含U+FFFD,隔离测试环境注入所述反例；保留执行、账本与审计前后快照,不据单字符自动拒绝,negative/concurrency/fault,NOT_RUN
+A059,C21,公式渲染失败但内容已核,隔离测试环境注入所述反例；保留执行、账本与审计前后快照,原内容安全降级/重渲染不收费,negative/concurrency/fault,NOT_RUN
+A060,C22,任务成功总结乱码,隔离测试环境注入所述反例；保留执行、账本与审计前后快照,保留原任务，独立修复生成,negative/concurrency/fault,NOT_RUN
+A061,C23,平台无可用结果且未结算,隔离测试环境注入所述反例；保留执行、账本与审计前后快照,质量全免该单元,negative/concurrency/fault,NOT_RUN
+A062,C24,已扣费后同一质量申诉重放,隔离测试环境注入所述反例；保留执行、账本与审计前后快照,稳定救济义务，不重复补偿,negative/concurrency/fault,NOT_RUN
+A063,C25,用户主动取消有独立可用部分,隔离测试环境注入所述反例；保留执行、账本与审计前后快照,按原披露及证据结算,negative/concurrency/fault,NOT_RUN
+A064,C26,工作AI量未知,隔离测试环境注入所述反例；保留执行、账本与审计前后快照,个人0可与成本未知共存,negative/concurrency/fault,NOT_RUN
+A065,C27,离职员工仍有旧预算,隔离测试环境注入所述反例；保留执行、账本与审计前后快照,撤权阻新；不转嫁学生,negative/concurrency/fault,NOT_RUN
+A066,C28,旧活动标签显示免费但已过期,隔离测试环境注入所述反例；保留执行、账本与审计前后快照,重报价，不静默收费,negative/concurrency/fault,NOT_RUN
+A067,C29,供应商用量显示0但缺证,隔离测试环境注入所述反例；保留执行、账本与审计前后快照,UNKNOWN，不伪造实际量,negative/concurrency/fault,NOT_RUN
+A068,C30,账单金额由模型文本生成,隔离测试环境注入所述反例；保留执行、账本与审计前后快照,只用权威结构化回执,negative/concurrency/fault,NOT_RUN
+A069,C31,用户隐私撤回但Agent继续外发,隔离测试环境注入所述反例；保留执行、账本与审计前后快照,阻未发送步骤,negative/concurrency/fault,NOT_RUN
+A070,C32,PAY-14未批准时出正式利润,隔离测试环境注入所述反例；保留执行、账本与审计前后快照,阻断正式财务结论,negative/concurrency/fault,NOT_RUN
+A071,N01,single unit fractional,"按原公开单元输入[[1, 400000], [1, 400000]]，主体student，质量pass，cap=10","实测B/K/P/C/W/Q/A=(1, 0, 0, 0, 0, 0, 1)，检查真实账本守恒及无重复扣",billing integration,NOT_RUN
+A072,N02,independent unit A,"按原公开单元输入[[1, 400000]]，主体student，质量pass，cap=10","实测B/K/P/C/W/Q/A=(1, 0, 0, 0, 0, 0, 1)，检查真实账本守恒及无重复扣",billing integration,NOT_RUN
+A073,N03,independent unit B,"按原公开单元输入[[1, 400000]]，主体student，质量pass，cap=10","实测B/K/P/C/W/Q/A=(1, 0, 0, 0, 0, 0, 1)，检查真实账本守恒及无重复扣",billing integration,NOT_RUN
+A074,N04,cap exceeded,"按原公开单元输入[[120, 1000000]]，主体student，质量pass，cap=100","实测B/K/P/C/W/Q/A=(120, 0, 0, 20, 0, 0, 100)，检查真实账本守恒及无重复扣",billing integration,NOT_RUN
+A075,N05,protection and promotion,"按原公开单元输入[[150, 1000000]]，主体student，质量pass，cap=100","实测B/K/P/C/W/Q/A=(150, 20, 10, 20, 0, 0, 100)，检查真实账本守恒及无重复扣",billing integration,NOT_RUN
+A076,N06,quality waiver,"按原公开单元输入[[150, 1000000]]，主体student，质量fail，cap=100","实测B/K/P/C/W/Q/A=(150, 20, 10, 20, 0, 100, 0)，检查真实账本守恒及无重复扣",billing integration,NOT_RUN
+A077,N07,zero promotion,"按原公开单元输入[[80, 1000000]]，主体student，质量pass，cap=100","实测B/K/P/C/W/Q/A=(80, 0, 80, 0, 0, 0, 0)，检查真实账本守恒及无重复扣",billing integration,NOT_RUN
+A078,N08,owner,"按原公开单元输入[[80, 1000000]]，主体work，质量pass，cap=100","实测B/K/P/C/W/Q/A=(80, 0, 0, 0, 80, 0, 0)，检查真实账本守恒及无重复扣",billing integration,NOT_RUN
+A079,N09,staff failed quality,"按原公开单元输入[[80, 1000000]]，主体work，质量fail，cap=100","实测B/K/P/C/W/Q/A=(80, 0, 0, 0, 80, 0, 0)，检查真实账本守恒及无重复扣",billing integration,NOT_RUN
+A080,N10,exact integer,"按原公开单元输入[[2, 500000]]，主体student，质量pass，cap=1","实测B/K/P/C/W/Q/A=(1, 0, 0, 0, 0, 0, 1)，检查真实账本守恒及无重复扣",billing integration,NOT_RUN
+A081,N11,ceiling edge,"按原公开单元输入[[1, 1000001]]，主体student，质量pass，cap=2","实测B/K/P/C/W/Q/A=(2, 0, 0, 0, 0, 0, 2)，检查真实账本守恒及无重复扣",billing integration,NOT_RUN
+A082,N12,cap zero allowed free activity,"按原公开单元输入[[10, 1000000]]，主体student，质量pass，cap=0","实测B/K/P/C/W/Q/A=(10, 0, 10, 0, 0, 0, 0)，检查真实账本守恒及无重复扣",billing integration,NOT_RUN

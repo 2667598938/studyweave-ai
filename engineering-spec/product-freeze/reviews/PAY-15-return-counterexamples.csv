@@ -1,0 +1,13 @@
+﻿id,input,expected,evidence_class,actual_acceptance
+C01,总可用300、任务可用80、报价120,显示缺40适用额度；不称总余额不足,SYNTHETIC_DESIGN_CASE,NOT_RUN
+C02,硬门拒绝且余额足,说明资格；禁用购买绕门,SYNTHETIC_DESIGN_CASE,NOT_RUN
+C03,购买后费率变化,重新报价及本人授权,SYNTHETIC_DESIGN_CASE,NOT_RUN
+C04,已付款未交付,查原订单；禁止再次支付,SYNTHETIC_DESIGN_CASE,NOT_RUN
+C05,交付完成但任务权限撤销,阻新执行；保留资产及帮助,SYNTHETIC_DESIGN_CASE,NOT_RUN
+C06,支付回调ok但Core未知,显示核实中；不称已付,SYNTHETIC_DESIGN_CASE,NOT_RUN
+C07,另一设备返回且账号不同,禁止读取原交易和恢复草稿,SYNTHETIC_DESIGN_CASE,NOT_RUN
+C08,返回链接含外部URL,拒绝外跳，安全导航,SYNTHETIC_DESIGN_CASE,NOT_RUN
+C09,原任务执行已在途,查询原执行；不再创建,SYNTHETIC_DESIGN_CASE,NOT_RUN
+C10,原报价失效且购买完成,刷新权威报价；不自动扣费,SYNTHETIC_DESIGN_CASE,NOT_RUN
+C11,退款处理中又重复点击,查原案件/尝试；不再退款,SYNTHETIC_DESIGN_CASE,NOT_RUN
+C12,渠道退款成功银行未核,渠道成功与银行未知分开,SYNTHETIC_DESIGN_CASE,NOT_RUN

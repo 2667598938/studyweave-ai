@@ -1,0 +1,329 @@
+{
+  "scope": "standard-library UTF-8 and synthetic arithmetic/representation only; no product code or concurrency tests; OS16 conditional illustration, not classifier validation",
+  "checks": [
+    {
+      "id": "OS01",
+      "scenario": "合法UTF8所有单切分位置",
+      "input": {
+        "text": "中文∫😀\\frac{1}{2}�",
+        "byte_length": 27
+      },
+      "actual": 28,
+      "expected": 28,
+      "result": "PASS_OFFLINE_ONLY"
+    },
+    {
+      "id": "OS02",
+      "scenario": "非法UTF8拒绝",
+      "input": "ff",
+      "actual": true,
+      "expected": true,
+      "result": "PASS_OFFLINE_ONLY"
+    },
+    {
+      "id": "OS03",
+      "scenario": "截断emoji拒绝",
+      "input": "f09f98",
+      "actual": true,
+      "expected": true,
+      "result": "PASS_OFFLINE_ONLY"
+    },
+    {
+      "id": "OS04",
+      "scenario": "UTF8编码代理项拒绝",
+      "input": "eda080",
+      "actual": true,
+      "expected": true,
+      "result": "PASS_OFFLINE_ONLY"
+    },
+    {
+      "id": "OS05",
+      "scenario": "合法替换字符保留",
+      "input": "efbfbd",
+      "actual": "�",
+      "expected": "�",
+      "result": "PASS_OFFLINE_ONLY"
+    },
+    {
+      "id": "OS06",
+      "scenario": "正常结算",
+      "input": [
+        150,
+        20,
+        10,
+        100,
+        false,
+        false
+      ],
+      "actual": [
+        20,
+        10,
+        20,
+        0,
+        0,
+        100
+      ],
+      "expected": [
+        20,
+        10,
+        20,
+        0,
+        0,
+        100
+      ],
+      "result": "PASS_OFFLINE_ONLY"
+    },
+    {
+      "id": "OS07",
+      "scenario": "质量全免",
+      "input": [
+        150,
+        20,
+        10,
+        100,
+        false,
+        true
+      ],
+      "actual": [
+        20,
+        10,
+        20,
+        0,
+        100,
+        0
+      ],
+      "expected": [
+        20,
+        10,
+        20,
+        0,
+        100,
+        0
+      ],
+      "result": "PASS_OFFLINE_ONLY"
+    },
+    {
+      "id": "OS08",
+      "scenario": "活动全免",
+      "input": [
+        100,
+        0,
+        100,
+        100,
+        false,
+        true
+      ],
+      "actual": [
+        0,
+        100,
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected": [
+        0,
+        100,
+        0,
+        0,
+        0,
+        0
+      ],
+      "result": "PASS_OFFLINE_ONLY"
+    },
+    {
+      "id": "OS09",
+      "scenario": "工作全免",
+      "input": [
+        100,
+        0,
+        0,
+        100,
+        true,
+        true
+      ],
+      "actual": [
+        0,
+        0,
+        0,
+        100,
+        0,
+        0
+      ],
+      "expected": [
+        0,
+        0,
+        0,
+        100,
+        0,
+        0
+      ],
+      "result": "PASS_OFFLINE_ONLY"
+    },
+    {
+      "id": "OS10",
+      "scenario": "基准零",
+      "input": [
+        0,
+        0,
+        0,
+        100,
+        false,
+        true
+      ],
+      "actual": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "expected": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "result": "PASS_OFFLINE_ONLY"
+    },
+    {
+      "id": "OS11",
+      "scenario": "授权上限零",
+      "input": [
+        100,
+        0,
+        0,
+        0,
+        false,
+        true
+      ],
+      "actual": [
+        0,
+        0,
+        100,
+        0,
+        0,
+        0
+      ],
+      "expected": [
+        0,
+        0,
+        100,
+        0,
+        0,
+        0
+      ],
+      "result": "PASS_OFFLINE_ONLY"
+    },
+    {
+      "id": "OS12",
+      "scenario": "结算后同损失剩余待救济",
+      "input": {
+        "verified_loss": 100,
+        "completed": 60,
+        "held": 20
+      },
+      "actual": 20,
+      "expected": 20,
+      "result": "PASS_OFFLINE_ONLY"
+    },
+    {
+      "id": "OS13",
+      "scenario": "同损失重复申请无新余量",
+      "input": {
+        "verified_loss": 100,
+        "completed": 100,
+        "held": 0
+      },
+      "actual": 0,
+      "expected": 0,
+      "result": "PASS_OFFLINE_ONLY"
+    },
+    {
+      "id": "OS14",
+      "scenario": "未决救济预占防双发",
+      "input": {
+        "verified_loss": 100,
+        "completed": 0,
+        "held": 100
+      },
+      "actual": 0,
+      "expected": 0,
+      "result": "PASS_OFFLINE_ONLY"
+    },
+    {
+      "id": "OS15",
+      "scenario": "独立可用部分且已披露",
+      "input": {
+        "units": [
+          20,
+          80
+        ],
+        "qualifying": [
+          true,
+          false
+        ]
+      },
+      "actual": 20,
+      "expected": 20,
+      "result": "PASS_OFFLINE_ONLY"
+    },
+    {
+      "id": "OS16",
+      "scenario": "整包不可用不按步骤比例",
+      "input": {
+        "package_fee": 100,
+        "completed_steps": 2,
+        "total_steps": 3,
+        "platform_unusable": true
+      },
+      "actual": 0,
+      "expected": 0,
+      "result": "PASS_OFFLINE_ONLY"
+    },
+    {
+      "id": "OS17",
+      "scenario": "已扣和补偿独立统计",
+      "input": {
+        "original_charge": 100,
+        "remedy": 60
+      },
+      "actual": [
+        100,
+        60,
+        40
+      ],
+      "expected": [
+        100,
+        60,
+        40
+      ],
+      "result": "PASS_OFFLINE_ONLY"
+    },
+    {
+      "id": "OS18",
+      "scenario": "同成本事实重复导入去重",
+      "input": [
+        [
+          "c1",
+          80
+        ],
+        [
+          "c1",
+          80
+        ],
+        [
+          "c2",
+          30
+        ]
+      ],
+      "actual": 110,
+      "expected": 110,
+      "result": "PASS_OFFLINE_ONLY"
+    }
+  ],
+  "actual_acceptance": "NOT_RUN"
+}

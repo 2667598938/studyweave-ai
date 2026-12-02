@@ -1,0 +1,13 @@
+id,scenario,qty_micro_rate_pairs,subject,quality,cap,B,K,P,C,W,Q,A,check
+N01,single unit fractional,"[[1, 400000], [1, 400000]]",student,pass,10,1,0,0,0,0,0,1,SYNTHETIC_ARITHMETIC_MATCH
+N02,independent unit A,"[[1, 400000]]",student,pass,10,1,0,0,0,0,0,1,SYNTHETIC_ARITHMETIC_MATCH
+N03,independent unit B,"[[1, 400000]]",student,pass,10,1,0,0,0,0,0,1,SYNTHETIC_ARITHMETIC_MATCH
+N04,cap exceeded,"[[120, 1000000]]",student,pass,100,120,0,0,20,0,0,100,SYNTHETIC_ARITHMETIC_MATCH
+N05,protection and promotion,"[[150, 1000000]]",student,pass,100,150,20,10,20,0,0,100,SYNTHETIC_ARITHMETIC_MATCH
+N06,quality waiver,"[[150, 1000000]]",student,fail,100,150,20,10,20,0,100,0,SYNTHETIC_ARITHMETIC_MATCH
+N07,zero promotion,"[[80, 1000000]]",student,pass,100,80,0,80,0,0,0,0,SYNTHETIC_ARITHMETIC_MATCH
+N08,owner,"[[80, 1000000]]",work,pass,100,80,0,0,0,80,0,0,SYNTHETIC_ARITHMETIC_MATCH
+N09,staff failed quality,"[[80, 1000000]]",work,fail,100,80,0,0,0,80,0,0,SYNTHETIC_ARITHMETIC_MATCH
+N10,exact integer,"[[2, 500000]]",student,pass,1,1,0,0,0,0,0,1,SYNTHETIC_ARITHMETIC_MATCH
+N11,ceiling edge,"[[1, 1000001]]",student,pass,2,2,0,0,0,0,0,2,SYNTHETIC_ARITHMETIC_MATCH
+N12,cap zero allowed free activity,"[[10, 1000000]]",student,pass,0,10,0,10,0,0,0,0,SYNTHETIC_ARITHMETIC_MATCH

@@ -1,0 +1,81 @@
+{
+  "method": "Python整数、字典去重、空值表示及6种理想串行顺序枚举；不执行产品、SQL、网络、并发线程。第18项只检查表示语义。",
+  "passed": 20,
+  "serialized_orders": [
+    {
+      "order": [
+        "A",
+        "B",
+        "CANCEL"
+      ],
+      "granted": [
+        "A"
+      ],
+      "held": 70,
+      "settled": 20,
+      "closed": true
+    },
+    {
+      "order": [
+        "A",
+        "CANCEL",
+        "B"
+      ],
+      "granted": [
+        "A"
+      ],
+      "held": 70,
+      "settled": 20,
+      "closed": true
+    },
+    {
+      "order": [
+        "B",
+        "A",
+        "CANCEL"
+      ],
+      "granted": [
+        "B"
+      ],
+      "held": 70,
+      "settled": 20,
+      "closed": true
+    },
+    {
+      "order": [
+        "B",
+        "CANCEL",
+        "A"
+      ],
+      "granted": [
+        "B"
+      ],
+      "held": 70,
+      "settled": 20,
+      "closed": true
+    },
+    {
+      "order": [
+        "CANCEL",
+        "A",
+        "B"
+      ],
+      "granted": [],
+      "held": 30,
+      "settled": 20,
+      "closed": true
+    },
+    {
+      "order": [
+        "CANCEL",
+        "B",
+        "A"
+      ],
+      "granted": [],
+      "held": 30,
+      "settled": 20,
+      "closed": true
+    }
+  ],
+  "runtime_acceptance": "NOT_RUN"
+}
