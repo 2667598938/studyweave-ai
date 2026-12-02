@@ -1,0 +1,11 @@
+﻿relation,direction,symmetric,inference,constraint,allowed_endpoints
+BROADER,窄→广,否,只推导路径,层级无环,概念→概念
+PREREQUISITE,先修→后续,否,只推导候选学习路径,先修无环,概念→概念
+RELATED,对称,是,否,允许普通关联环,合法节点
+EXPLAINS,解释→目标,否,否,允许普通关联环,笔记/资料→概念
+EXAMPLE_OF,例子→原理,否,否,允许普通关联环,题/实验→概念
+CONTRASTS,对称,是,否,允许普通关联环,概念→概念
+DERIVED_FROM,派生→来源,否,仅血缘追踪,派生无环,派生资产→源
+CITES,引用→源,否,否,允许普通关联环,笔记/卡片→来源锚点
+APPLIES,应用→原理,否,否,允许普通关联环,任务/题→概念
+CORRECTS,纠正→错误,否,否,允许普通关联环,笔记/卡片→错题

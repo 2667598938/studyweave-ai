@@ -1,0 +1,113 @@
+{
+  "scope": "18 synthetic graph/set/boolean/arithmetic reference assertions; no application, graph engine, AI, permission service or SRS execution",
+  "checks": [
+    {
+      "case": "symmetric edge dedup",
+      "actual": 1,
+      "expected": 1,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "directed edge distinct",
+      "actual": 2,
+      "expected": 2,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "prerequisite cycle rejection",
+      "actual": true,
+      "expected": true,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "acyclic addition",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "ordinary related cycle allowed",
+      "actual": 3,
+      "expected": 3,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "408 unique node count",
+      "actual": 3,
+      "expected": 3,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "distinct card directions",
+      "actual": 2,
+      "expected": 2,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "concept groups not inflated",
+      "actual": 1,
+      "expected": 1,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "review event dedup",
+      "actual": 1,
+      "expected": 1,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "budget remaining",
+      "actual": 1,
+      "expected": 1,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "default interval cumulative",
+      "actual": 25,
+      "expected": 25,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "self rating not independent",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "version mismatch grant",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "scope subset",
+      "actual": true,
+      "expected": true,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "scope expansion denied",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "scan failure blocks even grant",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "late publish revoked grant",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "graph node budget truncation",
+      "actual": 100,
+      "expected": 100,
+      "status": "PASS_REFERENCE_ONLY"
+    }
+  ]
+}
