@@ -1,0 +1,25 @@
+id,scenario,synthetic_input,expected,observed_reference,reference_status,software_acceptance
+R01,净学习与休息,FOCUS25 BREAK5 FOCUS20 PAUSE5分钟,"(45, 10, 55)","(45, 10, 55)",REFERENCE_CHECK_PASS,NOT_RUN
+R02,迟到回调目标边界,目标25；可核区间37；超出目标不自动续计,25,25,REFERENCE_CHECK_PASS,NOT_RUN
+R03,权威边界与客户端回拨,服务器09:00–09:30；客户端显示回拨10分,1800,1800,REFERENCE_CHECK_PASS,NOT_RUN
+R04,同一片段去重,S1=0–30，S1重复一次，S2=35–55,50,50,REFERENCE_CHECK_PASS,NOT_RUN
+R05,控制权版本,旧端epoch1，接管后epoch2，旧端请求,False,False,REFERENCE_CHECK_PASS,NOT_RUN
+R06,失联尾段分层,确认20分钟，重连于60分钟,"(20, 40)","(20, 40)",REFERENCE_CHECK_PASS,NOT_RUN
+R07,正式考试截止不受普通暂停,开始09:00，时限150分钟，普通暂停10分钟,'11:30','11:30',REFERENCE_CHECK_PASS,NOT_RUN
+R08,模考普通时间交叠,同一绝对区间0–150，两源重复（仅并集参考，正式准入仍需独立核）,150,150,REFERENCE_CHECK_PASS,NOT_RUN
+R09,跨午夜,东京23:50至00:20，分日,"(600, 1200, 1800)","(600, 1200, 1800)",REFERENCE_CHECK_PASS,NOT_RUN
+R10,DST回拨,纽约2026-11-01 01:30 fold0→fold1,3600,3600,REFERENCE_CHECK_PASS,NOT_RUN
+R11,DST跳时,纽约2026-03-08 01:30→03:30,3600,3600,REFERENCE_CHECK_PASS,NOT_RUN
+R12,补记重叠,在线0–60，自报30–90；本人明确只确认非重叠,"(30, 30, 90)","(30, 30, 90)",REFERENCE_CHECK_PASS,NOT_RUN
+R13,未定位自报不加已核,在线60，已定位非重叠自报30，未定位90,"(60, 90, 90)","(60, 90, 90)",REFERENCE_CHECK_PASS,NOT_RUN
+R14,记录修订,R原60，新有效45；同一记录ID,'45','45',REFERENCE_CHECK_PASS,NOT_RUN
+R15,超预算真实保留,预算120，已核150,"(150, 0)","(150, 0)",REFERENCE_CHECK_PASS,NOT_RUN
+R16,秒级汇总,20、20、20秒；合计后换算,60,60,REFERENCE_CHECK_PASS,NOT_RUN
+R17,DST日长,纽约2026-03-08与2026-11-01当地午夜到次日午夜,"(23, 25)","(23, 25)",REFERENCE_CHECK_PASS,NOT_RUN
+R18,单归属守恒,数学0–40，408 40–60，任务引用不再累计,"(40, 20, 60)","(40, 20, 60)",REFERENCE_CHECK_PASS,NOT_RUN
+R19,后台页面被冻结,无实际连续性证据,恢复后查询原状态，未核尾段不自动纳入已核,按产品规则人工走查；未执行系统,MANUAL_RULE_WALKTHROUGH,NOT_RUN
+R20,考试交卷未知,U11到期，U06仅显示0,原考试权威未确认前不宣称交卷或解除隔离,按产品规则人工走查；未执行系统,MANUAL_RULE_WALKTHROUGH,NOT_RUN
+R21,旧账户离线数据,注销或换账号后重连,不得自动恢复旧授权或归新账户,按产品规则人工走查；未执行系统,MANUAL_RULE_WALKTHROUGH,NOT_RUN
+R22,手工扩大在线时长,在线30改为60,真实可核30；新增部分自报/待核，不自动达标,按产品规则人工走查；未执行系统,MANUAL_RULE_WALKTHROUGH,NOT_RUN
+R23,用户要求删除原记录,记录关联旧报表与备份,沿PRIV执行真实清理；保留义务独立核验,按产品规则人工走查；未执行系统,MANUAL_RULE_WALKTHROUGH,NOT_RUN
+R24,AI执行不明,停止指令含糊或会话未知,查询或选择；不自动改计时，普通结束入口保留,按产品规则人工走查；未执行系统,MANUAL_RULE_WALKTHROUGH,NOT_RUN

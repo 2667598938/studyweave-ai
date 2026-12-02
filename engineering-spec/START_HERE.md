@@ -69,3 +69,6 @@
 
 ## PLAN04整体产品正式签核
 [签核](product-freeze/reviews/PLAN-04-final-signoff.md) · [活动登记](product-freeze/01-review-register.csv)。整体10/67，备考工作台4/6；继续PLAN05。开发全局暂停。
+
+## PLAN05整体产品正式签核
+[签核](product-freeze/reviews/PLAN-05-final-signoff.md) · [活动登记](product-freeze/01-review-register.csv)。整体11/67，备考工作台5/6；继续PLAN06功能与交互研究。开发全局暂停。

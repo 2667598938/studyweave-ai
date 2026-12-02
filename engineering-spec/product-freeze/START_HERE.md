@@ -152,3 +152,6 @@ PAY-13 R2九项获准，18项判定及48项验收NOT_RUN。PAY-14 DISCUSSING：�
 
 ## PLAN04 R1正式整体产品签核（2026-12-02）
 [研究原件](reviews/PLAN-04-R1.md) · [正式签核](reviews/PLAN-04-final-signoff.md) · [72项验收](reviews/PLAN-04-acceptance.csv) · [22项冲突](reviews/PLAN-04-cross-conflicts.csv) · [19项参考案例](reviews/PLAN-04-reference-checks.csv) · [12类完成条件](reviews/PLAN-04-completion-policy.csv) · [26项转移](reviews/PLAN-04-transitions.csv) · [仓库来源](reviews/PLAN-04-source-register.csv) · [外部参考](reviews/PLAN-04-external-evidence.csv)。整体10/67，下一项PLAN05；全部实施暂停。
+
+## PLAN05 R1正式整体产品签核（2026-12-02）
+[原件](reviews/PLAN-05-R1.md) · [签核](reviews/PLAN-05-final-signoff.md) · [验收](reviews/PLAN-05-acceptance.csv) · [冲突](reviews/PLAN-05-cross-conflicts.csv) · [参考验证](reviews/PLAN-05-reference-checks.csv) · [模式](reviews/PLAN-05-modes.csv) · [转移](reviews/PLAN-05-transitions.csv) · [仓库来源](reviews/PLAN-05-source-register.csv) · [外部证据](reviews/PLAN-05-external-evidence.csv)。整体11/67；下一项PLAN06，全部实施暂停。
