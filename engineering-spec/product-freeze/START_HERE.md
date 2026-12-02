@@ -134,3 +134,6 @@ PAY-13 R2九项获准，18项判定及48项验收NOT_RUN。PAY-14 DISCUSSING：�
 
 ## ACCOUNT06现行正式整体签核（2026-12-02）
 [NOTIF09原件](reviews/NOTIF-09-R1.md) · [专题签核](reviews/NOTIF-09-owner-signoff.md) · [整体签核](reviews/ACCOUNT-06-final-signoff.md) · [活动专题登记](reviews/ACCOUNT-06-active-subfeatures.csv) · [中央活动登记](01-review-register.csv)。9/9专题，287条实际验收NOT_RUN，整体5/67；ACCOUNT03仍待整体签核。保留历史原件、真实资格和全部安全门禁；开发暂停。
+
+## ACCOUNT03现行整体签核（2026-12-02）
+[原候选](reviews/ACCOUNT-03-final-signoff-candidate.md) · [正式签核](reviews/ACCOUNT-03-final-signoff.md) · [活动专题登记](reviews/ACCOUNT-03-final-topic-inventory.csv) · [审计处置](reviews/ACCOUNT-03-final-dependency-disposition.csv) · [中央活动登记](01-review-register.csv)。18/18专题，848条实际验收NOT_RUN；账户6/6、整体6/67，GATED不变。下一项U01/U03公开首页及新手引导；不恢复实施。

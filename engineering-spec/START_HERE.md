@@ -51,3 +51,6 @@
 
 ## 现行产品整体签核进度
 [ACCOUNT06正式签核](product-freeze/reviews/ACCOUNT-06-final-signoff.md)：专题9/9，整体5/67。[产品活动登记](product-freeze/01-review-register.csv)已同步此前ACCOUNT04/05及本轮ACCOUNT06独立签核；历史登记见归档。继续ACCOUNT03整体签核收尾；全局暂停实施优先。
+
+## 账户服务整体签核完成
+[ACCOUNT03正式签核](product-freeze/reviews/ACCOUNT-03-final-signoff.md) · [产品活动登记](product-freeze/01-review-register.csv)。账户6/6，整体6/67；GATED及全部安全门保留。下一项公开入口及引导研究，U01/U03关联LEARN01/PLAN01，不增加能力族。开发全局暂停。
