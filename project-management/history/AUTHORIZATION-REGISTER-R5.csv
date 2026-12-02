@@ -1,0 +1,7 @@
+scope,type,status,evidence,limits
+AUTH-A0,implementation,APPROVED,engineering-spec/product-freeze/reviews/AUTH-A0-owner-authorization.md,isolated_foundation_only_no_remote_code_push
+AUTH-A1,implementation,NOT_AUTHORIZED,engineering-spec/product-freeze/reviews/AUTH-A1-R4-index.md,contract_research_only
+ACCOUNT-05,product_family,PENDING,engineering-spec/product-freeze/reviews/ACCOUNT-05-signoff-candidate.md,no_automatic_family_approval
+ACCOUNT-03,product_family,PENDING,engineering-spec/product-freeze/reviews/PAY-14-owner-signoff.md,no_automatic_family_approval
+non_sensitive_research_docs,archive,APPROVED_RECURRING,engineering-spec/product-freeze/reviews/DELIVERY-WORKFLOW-R5-archive-policy.md,verify_exact_paths_and_blobs_before_handoff_no_private_report_secrets_code_or_history_overwrite
+production,release,NOT_AUTHORIZED,engineering-spec/S7/15-release-blocker-register.csv,all_applicable_gates_remain

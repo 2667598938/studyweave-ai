@@ -1,0 +1,6 @@
+"slice","scope","approved_source","dependency","status"
+"A2-1","密码设置修改移除","AUTH05","A1验收+近期认证+哈希策略+合同冻结+Owner","CANDIDATE"
+"A2-2","可信渠道自助恢复","AUTH09/05","A2-1+恢复意图+真实可信渠道或合成fixture","CANDIDATE"
+"A2-3","近期认证及设备管理","AUTH11/12","A1 session authority+已支持认证因素","CANDIDATE"
+"A2-4","邮箱正常新增换绑","AUTH10/07/08","A2-3+旧新证明+身份守卫","CANDIDATE"
+"A2-5","高风险人工恢复及恢复码","AUTH09/12/18","真实独审/风险/冷静期/现行MFA与恢复资格","BLOCKED_DEPENDENCIES"
