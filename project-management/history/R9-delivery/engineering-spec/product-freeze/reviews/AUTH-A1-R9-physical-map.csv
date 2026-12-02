@@ -1,0 +1,13 @@
+logical,physical_candidate,disposition,evidence_gate
+users.id,users.id,保留物理PK；环境复合唯一候选,需实际DDL
+users.email/password_hash,旧列,禁止授权；迁移待审,BLOCKED
+user_profiles,无历史同名证据,独立候选或既有profile映射；env/user复合主键,待S7核定
+policy_document_versions,无历史同名证据,不可变文档版本；O19发布头仅引用,待S7核定
+account_policy_receipts,无历史同名证据,协议接受/告知与可选授权独立,待S7核定
+auth_budget_reservations,无历史同名证据,认证采购预占映射统一平台预算；不使用学生YC,待预算合同
+auth_budget_reservations.bucket_refs,auth_budget_reservation_buckets候选,"PK(env,reservation_id,bucket_digest,window_start)；同环境FK完整桶键；units及unit_kind冻结",待真实DDL/预算映射
+outbox.event_id,outbox.event_key,event_key UNIQUE；id仍PK；event_type保留100长度,历史SQL已核，运行库未核
+outbox.aggregate_version,outbox.aggregate_version,BIGINT UNSIGNED；外部精确字符串,需真实范围测试
+outbox.environment/aggregate_type,旧表缺字段,增量字段与可信回填；未知隔离,待迁移
+auth_receipts,旧幂等权威候选映射,匿名原actor/browser链、命令域及非秘密结果；UNKNOWN无伪造,待统一物理权威
+replacement_proof_members,R6关系行,同环境且同owner约束、唯一集合成员、锁下重算,待真实DDL

@@ -1,0 +1,9 @@
+entity_candidate,field_group,invariant
+step_up_intents,"environment,id,user_id,session_id",复合FK同环境同owner
+step_up_intents,"identity_generation,authz_epoch,policy_ref,required_strength",当前权威重验
+step_up_intents,"purpose,target_kind,target_ref,target_version,action_digest",服务端固定；参数变化拒绝
+step_up_intents,"state,expires_at,version",CAS，UTC半开区间
+step_up_proofs,"environment,id,intent_ref,user_id,session_id",唯一成功intent；同owner
+step_up_proofs,"proof_digest,factor_evidence_ref,actual_strength,verified_at",不可伪造或重复签发；不存明文
+step_up_proofs,"state,expires_at,consumed_at,version",消费与业务写同事务
+auth_receipts,"command,actor_scope,request_key,payload_digest",复用A1，秘密不重发

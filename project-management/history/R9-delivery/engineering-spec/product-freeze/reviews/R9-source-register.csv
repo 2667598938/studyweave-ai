@@ -1,0 +1,19 @@
+source,observed_blob_or_commit,path_or_url,use
+repo,d8dd03b5e69b848743f01923ca5deabeeeca6d7d,https://github.com/2667598938/studyweave-ai/commit/d8dd03b5e69b848743f01923ca5deabeeeca6d7d,固定父基线
+NOTIF03,00320a24c4a4fedaef86b8180016f0c1b525e53b,engineering-spec/product-freeze/reviews/NOTIF-03.md,八决策及28验收
+NOTIF02,475aa57fe4c963484d2d9602bc677a0b31a7acbe,engineering-spec/product-freeze/reviews/NOTIF-02-owner-signoff.md,已批准
+scope,eb20ab715c3776d7c2401be41eebafac1fd27138,engineering-spec/product-freeze/reviews/ACCOUNT-06-subfeatures-R1.csv,NOTIF04边界
+R8 JSON,c9314a0464bc06befd53eb5a18409659a98b0fe1,engineering-spec/product-freeze/reviews/AUTH-A1-R8-openapi-merged-candidate.json,9操作/16 schema
+R8 fields,d7edbaa8415e714319f7033ed92bc4d6973f7d0a,engineering-spec/product-freeze/reviews/AUTH-A1-R8-field-consolidation.csv,MAP未决
+R6 locks,25443993ec8eccb80aafd9b6058f2875e198f7d8,engineering-spec/product-freeze/reviews/AUTH-A1-R6-command-lock-contract.csv,局部锁序
+R6 constraints,,engineering-spec/product-freeze/reviews/AUTH-A1-R6-constraint-matrix.csv,读取内容，未记录blob
+S7 envelope,9ea634857945c2ef59ed421aa9adb4df7b953a10,engineering-spec/S7/14-event-envelope-reconciliation.md,事件
+S7 merge,d450cf6fef56761d917bb2193f7658b8cadd01ca,engineering-spec/S7/13-contract-merge-authority.md,阻断
+O04,212723200677cd1392f78510d6aad6eff6bdc223,specs/owner-console/01_所有者控制台/O04_客服与申诉.md,客服
+R2 SQL,687ca265346686f236d31178a50ef6cffc52dbb2,baseline/r2/engineering/contracts/core_schema.sql,历史结构非运行库
+Owner SQL,73cf9d401df8aedb8a5999c7de715f32989347fc,specs/owner-console/02_接口与数据库/owner_additive.sql,历史assignee FK
+A2 R1,a188326873ad522af769a949fc86f55368fcccaa,engineering-spec/product-freeze/reviews/AUTH-A2-R1-engineering-scope.md,五切片
+NIST,,https://pages.nist.gov/800-63-4/sp800-63b/authenticators/,邮箱非合格带外认证器，外部参照
+OWASP,,https://cheatsheetseries.owasp.org/cheatsheets/Transaction_Authorization_Cheat_Sheet.html,每次操作独立授权
+MySQL,,https://dev.mysql.com/doc/refman/8.4/en/innodb-deadlocks-handling.html,一致锁序仍需死锁处理
+MySQL FK,,https://dev.mysql.com/doc/refman/8.4/en/innodb-locks-set.html,隐式FK锁

@@ -1,7 +1,7 @@
 {
   "format_version": 1,
-  "revision": "R8",
-  "source_parent": "dd994be8acb4fa4d03d2c77d0daaaa65850f61ae",
+  "revision": "R9",
+  "source_parent": "d8dd03b5e69b848743f01923ca5deabeeeca6d7d",
   "authority": "Owner implementation grants + frozen contracts + accepted dependency evidence; queue does not create authority",
   "selection_rule": "Only READY tasks or the current locally claimed READY task may be implemented. Must independently check every listed gate and exact contract blob at fetched main. No scope expansion; unknown fails closed.",
   "tasks": [
@@ -86,7 +86,7 @@
         "state": "NOT_AUTHORIZED"
       },
       "contract": {
-        "state": "CANDIDATE_R8",
+        "state": "CANDIDATE_R9_NOT_FROZEN",
         "refs": [
           {
             "path": "engineering-spec/product-freeze/reviews/AUTH-A1-R8-openapi-merged-candidate.json",
@@ -103,6 +103,30 @@
           {
             "path": "engineering-spec/product-freeze/reviews/AUTH-A1-R8-static-checks.csv",
             "git_blob_sha": "10afb6db09c750aaf7731f10bde19a59d15b88c7"
+          },
+          {
+            "path": "engineering-spec/product-freeze/reviews/AUTH-A1-R9-contract-convergence.md",
+            "git_blob_sha": "7889c5ee3f6d82619684c394cf35211f3ee871a1"
+          },
+          {
+            "path": "engineering-spec/product-freeze/reviews/AUTH-A1-R9-physical-map.csv",
+            "git_blob_sha": "c4e18ea5e4301bfe65d03dfef51837410594cc05"
+          },
+          {
+            "path": "engineering-spec/product-freeze/reviews/AUTH-A1-R9-error-candidates.csv",
+            "git_blob_sha": "4ad1385883767b4ae17975ff98d01f6a43cf0590"
+          },
+          {
+            "path": "engineering-spec/product-freeze/reviews/AUTH-A1-R9-event-candidates.csv",
+            "git_blob_sha": "5c191ea9dad1244fa2a320ac8c450e15659e7922"
+          },
+          {
+            "path": "engineering-spec/product-freeze/reviews/AUTH-A1-R9-acceptance.csv",
+            "git_blob_sha": "f4661cafa7c08dfb37c9b8dc5cf263be1677b004"
+          },
+          {
+            "path": "engineering-spec/product-freeze/reviews/AUTH-R9-lock-candidates.csv",
+            "git_blob_sha": "4ba5b7eaa333d5e9695d540f2866dc5a5fb3a39c"
           }
         ]
       },
@@ -130,7 +154,7 @@
         "state": "NOT_AUTHORIZED"
       },
       "contract": {
-        "state": "RESEARCH_ONLY",
+        "state": "RESEARCH_R2_ONLY",
         "refs": [
           {
             "path": "engineering-spec/product-freeze/reviews/AUTH-A2-R1-engineering-scope.md",
@@ -139,6 +163,22 @@
           {
             "path": "engineering-spec/product-freeze/reviews/AUTH-A2-R1-slice-register.csv",
             "git_blob_sha": "083d75ee99cef878be7ebcddf897cfaf3bc1390f"
+          },
+          {
+            "path": "engineering-spec/product-freeze/reviews/AUTH-A2-R2-stepup-contract.md",
+            "git_blob_sha": "57597116a26580f42ee853dd4d1178dc5728eee8"
+          },
+          {
+            "path": "engineering-spec/product-freeze/reviews/AUTH-A2-R2-stepup-fields.csv",
+            "git_blob_sha": "cda3d3568af3f80a6ab1042ba0d8a4cdccf54162"
+          },
+          {
+            "path": "engineering-spec/product-freeze/reviews/AUTH-A2-R2-stepup-acceptance.csv",
+            "git_blob_sha": "b20ae0e8e5eae6e06145ab239d13e6a1562ea75f"
+          },
+          {
+            "path": "engineering-spec/product-freeze/reviews/AUTH-R9-lock-candidates.csv",
+            "git_blob_sha": "4ba5b7eaa333d5e9695d540f2866dc5a5fb3a39c"
           }
         ]
       },

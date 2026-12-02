@@ -1,3 +1,3 @@
-# StudyWeave 当前项目状态（R8 · 2026-12-02）
-父基线 dd994be8acb4fa4d03d2c77d0daaaa65850f61ae；本轮研究与管理文档，不改业务代码。整体产品规则4/67（ACCOUNT01、02、04、05）；ACCOUNT03 18/18专题批准，整体待签；ACCOUNT05 11/11且整体已批准；ACCOUNT06 NOTIF01–02批准2/9，NOTIF03待批准，其余待研究。隐私532条登记+12旅程NOT_RUN；通知累计63条登记（15+20+28）NOT_RUN。原中央登记历史不改写，以独立签核叠加口径为准。
-A0唯一已授权可领取，实际交付未见；A1 R8合并候选9操作/16 Schema/182字段映射，未获实施授权；A2 R1五个切片储备，优先近期认证最小依赖后密码；A3/A4计划。仅A0实施；A1/A2等候选不可编码。所有生产门禁保留。最新开发入口 [豆包入口](../handoff/DOUBAO-START-HERE.md) · [领取规则](../handoff/NEXT-TASKS.md) · [实施队列](IMPLEMENTATION-QUEUE.json) · [任务表](TASK-REGISTER.csv) · [授权表](AUTHORIZATION-REGISTER.csv) · [本轮研究](rounds/20261202-R8.md)。旧状态原件保存在history/PROJECT-STATUS-R5.md。
+# StudyWeave 当前项目状态（R9 · 2026-12-02）
+父基线 d8dd03b5e69b848743f01923ca5deabeeeca6d7d。整体产品规则4/67（ACCOUNT01、02、04、05）；ACCOUNT03 18/18专题批准，整体待签；ACCOUNT05 11/11整体批准；ACCOUNT06 NOTIF01–04批准4/9，整体未签。隐私532条登记+12旅程NOT_RUN；通知93条（63+30）NOT_RUN；A1 R9 22条和A2 R2 28条新增验收均NOT_RUN。9项本地结构检查不是软件验收。
+AUTH-A0唯一READY，实际交付未见；A1 R9候选未冻结、未授权；A2-3 R2候选，其他A2/A3/A4保持原状态。双主线同步：产品研究继续NOTIF05–09及后续67族；工程合同A1收敛、A2因素依赖，A0证据到达后独立审查。见[双主线](RESEARCH-TRACKS.md)、[队列](IMPLEMENTATION-QUEUE.json)、[授权](AUTHORIZATION-REGISTER.csv)、[豆包入口](../handoff/DOUBAO-START-HERE.md)、[R9签核](../engineering-spec/product-freeze/reviews/R9-owner-signoff.md)。原研究候选未改写，R8管理原件已归档。所有生产门禁保留。

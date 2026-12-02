@@ -1,0 +1,9 @@
+logical_entity,fields,disposition,rule
+owner_support_cases,"environment,id,user_id,category,version,subject,state",EXTEND,同环境本人；历史表已存在；状态沿NOTIF05
+owner_support_cases,assignee_id,REMAP_BLOCKED,旧FK users(id)不允许直接授予Owner员工权限
+support_submission_receipts,"environment,actor_scope,request_key,payload_digest,case_ref,state",CANDIDATE_MAP,统一幂等权威；不新造通用回执
+support_feedback_details,"environment,case_ref,body_ref,context_ref,source_kind,source_version",EXTEND_OR_MAP,正文权限隔离；上下文显式确认
+support_domain_links,"environment,case_ref,domain,typed_target_ref,relation,version",CANDIDATE_MAP,原域保持权威；链接无执行权
+support_public_updates,"environment,case_ref,sequence,public_text_ref,created_at",CANDIDATE_MAP,只读公开投影；内部备注另域
+help_article_versions,"environment,article_id,revision,locale,body_ref,content_sha256",CANDIDATE_MAP,不可变版本；优先复用内容工厂
+help_article_publication,"environment,article_id,active_revision,policy_ref,version",CANDIDATE_MAP,复用O19发布头；撤回即时生效

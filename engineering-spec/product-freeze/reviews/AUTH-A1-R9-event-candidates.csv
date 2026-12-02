@@ -1,0 +1,7 @@
+event_type_candidate,producer_transaction,payload_allowlist,consumer_candidate,restriction
+auth.account.created.v1,register,"user_id,identity_ref,policy_receipt_ref",account projection,no grant/YC/AI
+auth.session.created.v1,login/replace,"user_id,session_id,authz_epoch",security history,no session secret
+auth.session.revoked.v1,logout/replace,"user_id,session_id,authz_epoch",security history/revocation projection,recheck current authority
+auth.challenge.accepted.v1,issue,"intent_ref,challenge_ref,dispatch_ref",internal auth dispatcher,dispatch permit separate; no OTP
+auth.dispatch.evidence.v1,dispatch.evidence,"dispatch_ref,evidence_ref,send_state",auth cost reconciliation,no address/OTP; source verification
+auth.verification.rejected.v1,verify,"intent_ref,reason_class",restricted security projection,no email/existence; no external send

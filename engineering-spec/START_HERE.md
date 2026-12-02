@@ -33,3 +33,6 @@
 
 ## 当前优先级变更
 [逐功能产品评审与签核](product-freeze/START_HERE.md)：用户要求先逐项确定产品功能、流程、实现与缺口并征求意见。暂停S7继续合并，先完成产品功能定稿。已有S0–S7研究保留；未批准内容不视为产品冻结。
+
+## R9 双主线现行管理入口
+[产品与工程双主线](../project-management/RESEARCH-TRACKS.md) · [R9原始研究](../project-management/rounds/20261202-R9.md) · [当前项目状态](../project-management/PROJECT-STATUS.md) · [豆包入口](../handoff/DOUBAO-START-HERE.md) · [实施队列](../project-management/IMPLEMENTATION-QUEUE.json)。历史条目不覆盖，签核与现行管理表优先；仅AUTH-A0隔离工程获实施授权。

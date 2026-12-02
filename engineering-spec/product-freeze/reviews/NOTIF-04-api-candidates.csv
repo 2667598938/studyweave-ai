@@ -1,0 +1,7 @@
+method,path_candidate,authority,result
+GET,/help/articles,公开已发布过滤,200空列表可用；503不可用不伪造
+GET,/help/articles/{id},当前发布与语言适用,404隐藏/不存在一致
+POST,/feedback,本人会话/CSRF/幂等；领域分类,201受理非解决；409冲突；503未知
+GET,/feedback,本人及环境,cursor绑定主体筛选；不泄内部备注
+GET,/feedback/{id},本人及对象权限,404非本人一致
+GET,/owner/o04,角色+环境+范围,仅真实脱敏投影；无真实源显示未接入

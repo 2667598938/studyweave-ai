@@ -1,0 +1,15 @@
+command,local_lock_order,scope
+bootstrap,C,local candidate only; FK and global S7 NOT_RUN
+issue,C>T>I>B>R,local candidate only; FK and global S7 NOT_RUN
+verify,C>T>P>I>B>R,local candidate only; FK and global S7 NOT_RUN
+register,C>T>P>I>R,local candidate only; FK and global S7 NOT_RUN
+login,C>T>P>I>S>R,local candidate only; FK and global S7 NOT_RUN
+replace,C>T>P>I>S>R,local candidate only; FK and global S7 NOT_RUN
+session,P>S,local candidate only; FK and global S7 NOT_RUN
+logout,P>S>R,local candidate only; FK and global S7 NOT_RUN
+receipt,R,local candidate only; FK and global S7 NOT_RUN
+dispatch.claim,C>T>I>B>D>R,local candidate only; FK and global S7 NOT_RUN
+dispatch.evidence,B>D>R,local candidate only; FK and global S7 NOT_RUN
+stepup.issue,C>T>P>I>B>S>R,local candidate only; FK and global S7 NOT_RUN
+stepup.verify,C>T>P>I>B>S>R,local candidate only; FK and global S7 NOT_RUN
+stepup.consume,C>T>P>I>S>R,local candidate only; FK and global S7 NOT_RUN

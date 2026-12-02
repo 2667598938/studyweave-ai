@@ -1,0 +1,10 @@
+check,status,scope
+local_order,PASS,14 candidate command orders; not implicit/global locks
+NOTIF-04-acceptance.csv,PASS,IDs/count/status only
+AUTH-A1-R9-acceptance.csv,PASS,IDs/count/status only
+AUTH-A2-R2-stepup-acceptance.csv,PASS,IDs/count/status only
+error_matrix,PASS,candidate code uniqueness and nine operation coverage
+queue_ref_hash,PASS,local Git blob integrity
+queue_no_state_write,PASS,patch does not change implementation states/grants; actual application pending
+source_baseline,PASS,fixed parent
+event_names,PASS,candidate names within R9 only; global collision not checked

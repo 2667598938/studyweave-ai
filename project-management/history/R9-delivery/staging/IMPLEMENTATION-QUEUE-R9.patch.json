@@ -1,0 +1,137 @@
+[
+  {
+    "op": "test",
+    "path": "/revision",
+    "value": "R8"
+  },
+  {
+    "op": "test",
+    "path": "/tasks/0/id",
+    "value": "AUTH-A0"
+  },
+  {
+    "op": "test",
+    "path": "/tasks/0/state",
+    "value": "READY"
+  },
+  {
+    "op": "test",
+    "path": "/tasks/2/id",
+    "value": "AUTH-A1"
+  },
+  {
+    "op": "test",
+    "path": "/tasks/2/state",
+    "value": "BLOCKED"
+  },
+  {
+    "op": "test",
+    "path": "/tasks/3/id",
+    "value": "AUTH-A2-3-STEPUP"
+  },
+  {
+    "op": "test",
+    "path": "/tasks/3/state",
+    "value": "CANDIDATE"
+  },
+  {
+    "op": "replace",
+    "path": "/revision",
+    "value": "R9"
+  },
+  {
+    "op": "replace",
+    "path": "/source_parent",
+    "value": "d8dd03b5e69b848743f01923ca5deabeeeca6d7d"
+  },
+  {
+    "op": "replace",
+    "path": "/tasks/2/contract/state",
+    "value": "CANDIDATE_R9_NOT_FROZEN"
+  },
+  {
+    "op": "replace",
+    "path": "/tasks/3/contract/state",
+    "value": "RESEARCH_R2_ONLY"
+  },
+  {
+    "op": "add",
+    "path": "/tasks/2/contract/refs/-",
+    "value": {
+      "path": "engineering-spec/product-freeze/reviews/AUTH-A1-R9-contract-convergence.md",
+      "git_blob_sha": "7889c5ee3f6d82619684c394cf35211f3ee871a1"
+    }
+  },
+  {
+    "op": "add",
+    "path": "/tasks/2/contract/refs/-",
+    "value": {
+      "path": "engineering-spec/product-freeze/reviews/AUTH-A1-R9-physical-map.csv",
+      "git_blob_sha": "c4e18ea5e4301bfe65d03dfef51837410594cc05"
+    }
+  },
+  {
+    "op": "add",
+    "path": "/tasks/2/contract/refs/-",
+    "value": {
+      "path": "engineering-spec/product-freeze/reviews/AUTH-A1-R9-error-candidates.csv",
+      "git_blob_sha": "4ad1385883767b4ae17975ff98d01f6a43cf0590"
+    }
+  },
+  {
+    "op": "add",
+    "path": "/tasks/2/contract/refs/-",
+    "value": {
+      "path": "engineering-spec/product-freeze/reviews/AUTH-A1-R9-event-candidates.csv",
+      "git_blob_sha": "5c191ea9dad1244fa2a320ac8c450e15659e7922"
+    }
+  },
+  {
+    "op": "add",
+    "path": "/tasks/2/contract/refs/-",
+    "value": {
+      "path": "engineering-spec/product-freeze/reviews/AUTH-A1-R9-acceptance.csv",
+      "git_blob_sha": "f4661cafa7c08dfb37c9b8dc5cf263be1677b004"
+    }
+  },
+  {
+    "op": "add",
+    "path": "/tasks/2/contract/refs/-",
+    "value": {
+      "path": "engineering-spec/product-freeze/reviews/AUTH-R9-lock-candidates.csv",
+      "git_blob_sha": "4ba5b7eaa333d5e9695d540f2866dc5a5fb3a39c"
+    }
+  },
+  {
+    "op": "add",
+    "path": "/tasks/3/contract/refs/-",
+    "value": {
+      "path": "engineering-spec/product-freeze/reviews/AUTH-A2-R2-stepup-contract.md",
+      "git_blob_sha": "57597116a26580f42ee853dd4d1178dc5728eee8"
+    }
+  },
+  {
+    "op": "add",
+    "path": "/tasks/3/contract/refs/-",
+    "value": {
+      "path": "engineering-spec/product-freeze/reviews/AUTH-A2-R2-stepup-fields.csv",
+      "git_blob_sha": "cda3d3568af3f80a6ab1042ba0d8a4cdccf54162"
+    }
+  },
+  {
+    "op": "add",
+    "path": "/tasks/3/contract/refs/-",
+    "value": {
+      "path": "engineering-spec/product-freeze/reviews/AUTH-A2-R2-stepup-acceptance.csv",
+      "git_blob_sha": "b20ae0e8e5eae6e06145ab239d13e6a1562ea75f"
+    }
+  },
+  {
+    "op": "add",
+    "path": "/tasks/3/contract/refs/-",
+    "value": {
+      "path": "engineering-spec/product-freeze/reviews/AUTH-R9-lock-candidates.csv",
+      "git_blob_sha": "4ba5b7eaa333d5e9695d540f2866dc5a5fb3a39c"
+    }
+  }
+]
