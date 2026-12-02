@@ -1,0 +1,2 @@
+# 依据和门禁
+内部已读取：main固定基线08449e5；engineering-spec/S1/01-product-capability-tree.csv（S1-KNOW-06）；engineering-spec/deep-binding/01-action-binding-crosswalk.csv（S1-ACT-044/045）；engineering-spec/product-freeze/reviews/PRIV-09-owner-signoff.md；specs/03G/MIGRATION_DECISIONS.md；本地五个KNOW原始ZIP及合同，原件保持不变。用户批准的PRIV、PLAN、PRACTICE和KNOW01–05为优先边界。未采用新公开法律或技术标准的实质断言，不进行新外部选型。时间、容量、界面尺寸及视觉方案为候选参数；真实加密、缓存撤销、设备可信时间、文件安全、跨端冲突、存储性能、无障碍、计费、考试及法律资格全未运行。22参考检查不替代产品验收。历史五轮验收行数74+86+85+80+73=398，仍NOT_RUN；本轮新增见06，均NOT_RUN。22项一致性审查为文档处置，不是关闭工程门。所有10项实施PAUSED、READY=0；不改变main，不推未批准研究。

@@ -1,0 +1,137 @@
+{
+  "scope": "22 synthetic set/boolean/arithmetic reference checks only; no sync client/server, storage, security scanner, AI or actual graph rendering executed",
+  "checks": [
+    {
+      "case": "minimum permit expiry",
+      "actual": 8,
+      "expected": 8,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "expiry boundary",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "local quota remaining",
+      "actual": 112,
+      "expected": 112,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "over quota remaining",
+      "actual": 0,
+      "expected": 0,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "scope subset",
+      "actual": true,
+      "expected": true,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "unapproved version",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "old generation",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "duplicate intent IDs",
+      "actual": 2,
+      "expected": 2,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "same id different content",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "nonoverlapping blocks",
+      "actual": 0,
+      "expected": 0,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "overlapping blocks",
+      "actual": 1,
+      "expected": 1,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "parent dependency absent",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "union seconds",
+      "actual": 100,
+      "expected": 100,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "duplicate seconds excluded",
+      "actual": 30,
+      "expected": 30,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "repeat review same occurrence",
+      "actual": 1,
+      "expected": 1,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "late answer excluded",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "offline self rating no independent lock",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "delete blocks stale operation",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "unknown cleanup not complete",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "graph visible unique IDs",
+      "actual": 2,
+      "expected": 2,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "scope removal resets selection",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "graph display budget",
+      "actual": 100,
+      "expected": 100,
+      "status": "PASS_REFERENCE_ONLY"
+    }
+  ]
+}
