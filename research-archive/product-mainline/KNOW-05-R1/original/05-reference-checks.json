@@ -1,0 +1,105 @@
+{
+  "scope": "16 synthetic set/boolean/arithmetic reference assertions only; no application, storage, deletion, scanner, export or AI run",
+  "checks": [
+    {
+      "case": "frozen batch excludes later additions",
+      "actual": 2,
+      "expected": 2,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "recycle occupancy retained",
+      "actual": 120,
+      "expected": 120,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "restore no extra occupancy",
+      "actual": 120,
+      "expected": 120,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "overdue at boundary",
+      "actual": true,
+      "expected": true,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "unknown prevents cleared",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "restricted retention not cleared",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "all target states verified",
+      "actual": true,
+      "expected": true,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "late worker epoch rejected",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "restore cannot revive tombstone",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "new scope no implicit grant",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "recovery preserves independent notes",
+      "actual": [
+        "n1"
+      ],
+      "expected": [
+        "n1"
+      ],
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "partial coverage distinct",
+      "actual": 1,
+      "expected": 1,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "download expiry boundary",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "temporary expiry seconds",
+      "actual": 86400,
+      "expected": 86400,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "graph unique object IDs",
+      "actual": 2,
+      "expected": 2,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "archive path traversal rejected",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    }
+  ]
+}
