@@ -1,0 +1,15 @@
+id,scenario,synthetic_input,expected,observed_reference,reference_status,software_acceptance
+C01,周容量守恒,5×210+2×330，缓冲5×30+2×60,1710可用-270缓冲=1440已排,"(1710, 270, 1440)",REFERENCE_CHECK_PASS,NOT_RUN
+C02,跨层不重复计时,"周计划同一任务ID T1=90、T2=60；月/日视图引用T1,T2",唯一任务150分钟,150,REFERENCE_CHECK_PASS,NOT_RUN
+C03,重叠可用与占用,09:00–11:00与10:00–12:00；10:30–11:00与10:45–11:15固定占用,180-45=135分钟,135,REFERENCE_CHECK_PASS,NOT_RUN
+C04,碎片时间不可安排整段任务,45+45两段；90分钟不可拆模考,总90但最长45，不可排,"(90, 45)",REFERENCE_CHECK_PASS,NOT_RUN
+C05,可拆任务最短片段,两段45分钟，90分钟任务允许2×45；另任务要求每段60,45分钟最短可排；60分钟最短不可排,"(True, False)",REFERENCE_CHECK_PASS,NOT_RUN
+C06,两工作日全部失去,D1 D2均未完成且容量归零；未来5日原计划不变,积压360；保留缓冲则全360未排；若本人释放210且有可行窗口仍至少150未排,"(360, 210, 150)",REFERENCE_CHECK_PASS,NOT_RUN
+C07,分科硬下限冲突,日净容量120；数一至少90、408至少60均为硬条件,需求150，缺30，不完整可行,30,REFERENCE_CHECK_PASS,NOT_RUN
+C08,已做工作不是耗时比例,原计划90；实际学习45，剩余完成量未知,剩余时长UNKNOWN而非45,None,MANUAL_RULE_WALKTHROUGH,NOT_RUN
+C09,先修循环,A依赖B，B依赖A,环内2项待核不排,2,REFERENCE_CHECK_PASS,NOT_RUN
+C10,跨日归属,当地23:30–次日00:30,当日30+次日30,"(30, 30)",REFERENCE_CHECK_PASS,NOT_RUN
+C11,重复当地时刻,纽约2026-11-01 01:00两种偏移,实际间隔60分钟，需区分偏移,60.0,REFERENCE_CHECK_PASS,NOT_RUN
+C12,零容量/未知容量,用户明确0与未填None,明确0可判当前正时长任务不排；None不可证明无解,"(0, None)",MANUAL_RULE_WALKTHROUGH,NOT_RUN
+C13,截止早于可用窗口,任务60，截止18:00，唯一可用19:00–21:00,截止前容量0，完整不可行,0,REFERENCE_CHECK_PASS,NOT_RUN
+C14,按日而非按时刻,仅给净预算120，无窗口,仅按日分配，不能确认具体开始时刻,"(120, None)",MANUAL_RULE_WALKTHROUGH,NOT_RUN
