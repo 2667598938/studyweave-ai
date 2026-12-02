@@ -1,0 +1,20 @@
+id,scenario,synthetic_input,expected,observed_reference,reference_status,software_acceptance
+R01,多视图同一任务,"今日T1=30、复习T1=30、周历T1=30,T2=45",75,75,REFERENCE_CHECK_PASS,NOT_RUN
+R02,重复发生项独立,D1、D2两个背词发生项，仅D2已完成,"(1, 1)","(1, 1)",REFERENCE_CHECK_PASS,NOT_RUN
+R03,部分完成不按时长,10题目标、6个有效提交(3正确、2错误、1待评)、已用45/预计90分钟,"(6, 4, 3, 1, None)","(6, 4, 3, 1, None)",REFERENCE_CHECK_PASS,NOT_RUN
+R04,提交型与分数型任务,有效提交=True，评分=None，分数目标120,"(True, False)","(True, False)",REFERENCE_CHECK_PASS,NOT_RUN
+R05,延期保留原期限,原期限D1、现排D3，as_of D2仍OPEN,"(True, False)","(True, False)",REFERENCE_CHECK_PASS,NOT_RUN
+R06,源复习due与排程,due D1，scheduled D3，D2查看,"(1, True)","(1, True)",REFERENCE_CHECK_PASS,NOT_RUN
+R07,周积压容量,原1440，损失360；剩余原任务1080，缓冲210,"(360, 0, 150)","(360, 0, 150)",REFERENCE_CHECK_PASS,NOT_RUN
+R08,短窗口新增,剩余预算120，已安排75，缓冲15，候选不可拆60,"(30, False)","(30, False)",REFERENCE_CHECK_PASS,NOT_RUN
+R09,重复提交去重,"e1,e1,e2,e2,e3",3,3,REFERENCE_CHECK_PASS,NOT_RUN
+R10,批量预览冻结范围,"原选T1,T2；后来加入T3","('T1', 'T2')","('T1', 'T2')",REFERENCE_CHECK_PASS,NOT_RUN
+R11,冻结分母与新增任务,"日初6项，完成A,B；另新增并完成G；C延期,D跳过,E部分,F未知","(2, 6, 1, 3, 1, 3)","(2, 6, 1, 3, 1, 3)",REFERENCE_CHECK_PASS,NOT_RUN
+R12,跨午夜任务同一发生项,T1 23:30–次日00:30；两个显示片段,"(1, 60, 30, 30)","(1, 60, 30, 30)",REFERENCE_CHECK_PASS,NOT_RUN
+R13,重叠历史片段不重复占容量,09:00–09:40与09:20–10:00；按并集分钟,60,60,REFERENCE_CHECK_PASS,NOT_RUN
+R14,双击开始,相同请求/任务两次、首次回执未知,查原回执且返回同一当前会话；不新增会话,按产品规则人工走查；未执行系统,MANUAL_RULE_WALKTHROUGH,NOT_RUN
+R15,切换独立考试,U11考试进行中，U04点击普通暂停及AI,源考试锁、截止不变；相关答案不可读,按产品规则人工走查；未执行系统,MANUAL_RULE_WALKTHROUGH,NOT_RUN
+R16,跨设备晚到草稿,A已交卷，B持有旧草稿,原答不覆盖；B显示冲突及原回执,按产品规则人工走查；未执行系统,MANUAL_RULE_WALKTHROUGH,NOT_RUN
+R17,撤题后旧任务,此前提交型任务曾完成；评分证据撤回,原完成保留，当前证据失效明确，依条件复核,按产品规则人工走查；未执行系统,MANUAL_RULE_WALKTHROUGH,NOT_RUN
+R18,缺少可用时间,本人未填今日容量，任务估时未知,UNKNOWN，允许手动未排，不推断全天可用或无解,按产品规则人工走查；未执行系统,MANUAL_RULE_WALKTHROUGH,NOT_RUN
+R19,结果未知的批量调整,部分请求成功、部分超时,查原回执；已成功不盲重试；共享约束变化重预览,按产品规则人工走查；未执行系统,MANUAL_RULE_WALKTHROUGH,NOT_RUN
