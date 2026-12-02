@@ -1,0 +1,77 @@
+{
+  "scope": "synthetic arithmetic only; not storage engine or actual upload validation",
+  "checks": [
+    {
+      "case": "reservation fits",
+      "actual": true,
+      "expected": true,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "reservation over",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "remaining",
+      "actual": 100,
+      "expected": 100,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "replacement history retained",
+      "actual": 800,
+      "expected": 800,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "same logical version count",
+      "actual": 2,
+      "expected": 2,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "downgrade remaining",
+      "actual": 0,
+      "expected": 0,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "temporary remaining",
+      "actual": 120,
+      "expected": 120,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "expiry max seconds",
+      "actual": 86400,
+      "expected": 86400,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "mib bytes",
+      "actual": 52428800,
+      "expected": 52428800,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "gib bytes",
+      "actual": 1073741824,
+      "expected": 1073741824,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "actual larger than reserved",
+      "actual": true,
+      "expected": true,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "promotion does not extend expiry",
+      "actual": 3600,
+      "expected": 3600,
+      "status": "PASS_REFERENCE_ONLY"
+    }
+  ]
+}

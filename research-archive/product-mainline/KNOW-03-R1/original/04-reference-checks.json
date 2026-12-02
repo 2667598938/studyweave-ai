@@ -1,0 +1,95 @@
+{
+  "scope": "14 synthetic set/boolean/coordinate/digest checks; no PDF parser, malware scanner, real policy engine, AI or application executed",
+  "checks": [
+    {
+      "case": "scope subset allowed",
+      "actual": true,
+      "expected": true,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "new version not inherited",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "unselected adjacent page",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "explicit crosspage scope",
+      "actual": true,
+      "expected": true,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "expired session not live",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "bounded session lifetime",
+      "actual": 8,
+      "expected": 8,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "physical pages distinct despite duplicate printed label",
+      "actual": 2,
+      "expected": 2,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "90 degree normalized rotation example",
+      "actual": [
+        0.75,
+        0.2
+      ],
+      "expected": [
+        0.75,
+        0.2
+      ],
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "same text different byte digest",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "unscanned even if granted",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "withdrawn grant denies publish",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "compare requires both permits",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "exam lock blocks answer use",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "actual used list must be within grant",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    }
+  ]
+}

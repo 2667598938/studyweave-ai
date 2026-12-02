@@ -1,0 +1,33 @@
+﻿object,from,to,condition,actual_status
+FILE,QUARANTINED,SAFE_READABLE,scan and safe rendition qualified,NOT_RUN
+FILE,QUARANTINED,BLOCKED,malware or unknown,NOT_RUN
+FILE,SAFE_READABLE,BLOCKED,new threat or revoked,NOT_RUN
+FILE,BLOCKED,SAFE_READABLE,independent rescan and current qualification,NOT_RUN
+AI_GRANT,OFF,SELECTION,explicit version and region,NOT_RUN
+AI_GRANT,OFF,SESSION,explicit session and expiry,NOT_RUN
+AI_GRANT,OFF,LOCAL_PERSISTENT,explicit local index permit,NOT_RUN
+AI_GRANT,SELECTION,REVOKED,withdrawal or use ends,NOT_RUN
+AI_GRANT,SESSION,EXPIRED,deadline or session revoked,NOT_RUN
+AI_GRANT,LOCAL_PERSISTENT,REVOKED,owner withdrawal,NOT_RUN
+AI_GRANT,REVOKED,OFF,new intent required,NOT_RUN
+INDEX,DISABLED,BUILDING,safe file and explicit index grant,NOT_RUN
+INDEX,BUILDING,READY,manifest and epoch verified,NOT_RUN
+INDEX,BUILDING,FAILED,resource or parse failure,NOT_RUN
+INDEX,READY,BLOCKED,withdrawal or risk,NOT_RUN
+INDEX,BUILDING,BLOCKED,withdrawal before activation,NOT_RUN
+READ,CLOSED,OPEN,current read eligibility,NOT_RUN
+READ,OPEN,BLOCKED,risk or exam scope,NOT_RUN
+SELECTION,DRAFT,AUTHORIZED,explicit scope,NOT_RUN
+SELECTION,AUTHORIZED,BLOCKED,expired or scope expansion,NOT_RUN
+AI_RUN,PREVIEW,RUNNING,grant budget lock checked,NOT_RUN
+AI_RUN,RUNNING,VERIFYING,actual output,NOT_RUN
+AI_RUN,VERIFYING,PUBLISHED,evidence and authority recheck,NOT_RUN
+AI_RUN,VERIFYING,PARTIAL,qualified subset only,NOT_RUN
+AI_RUN,RUNNING,BLOCKED,late authority or exam lock,NOT_RUN
+AI_RUN,VERIFYING,BLOCKED,unknown or conflicting authority,NOT_RUN
+CITATION,LOCATED,STALE,parse version mismatch,NOT_RUN
+CITATION,LOCATED,BLOCKED,permission or safety lost,NOT_RUN
+NOTE,DRAFT,CONFIRMED,human and version receipt,NOT_RUN
+COMPARE,PREVIEW,READY,both versions authorized,NOT_RUN
+COMPARE,PREVIEW,BLOCKED,one source unknown,NOT_RUN
+COMPARE,READY,STALE,authority changes,NOT_RUN

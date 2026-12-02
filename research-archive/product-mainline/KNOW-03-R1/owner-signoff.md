@@ -1,0 +1,2 @@
+# KNOW-03 R1 正式产品签核（2026-12-02）
+Owner明确同意全部Q1–Q9、整体批准，补充意见无；明确批准KNOW-02及KNOW-03研究原件、补充安全规则及签核入库。原件ZIP SHA256 5fd394ff511aa34233432aff033d7fbfd19119a80efff9d60a6936b8b3489c29。原件不改。批准十学科PDF工作台、选区/跨页及真实锚点、AI默认不授权、分级许可与撤回、强制病毒扫描与安全隔离、专业伴读及引用、高亮笔记草稿与版本比较、本地优先与计量、Owner治理与实施门禁。KNOW-02签核及补充安全规则在original/00-KNOW-02-owner-signoff.md。85项实际验收NOT_RUN。产品规则27/67，KNOW 3/6；KNOW-04待审。LEARN-CROSS暂停，10项实施PAUSED、READY=0；不开发、不发布、不修改main。
