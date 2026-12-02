@@ -75,3 +75,6 @@
 
 ## PLAN06整体产品正式签核
 [签核](product-freeze/reviews/PLAN-06-final-signoff.md) · [活动登记](product-freeze/01-review-register.csv)。整体12/67，备考工作台6/6；下一步六族一致性审查及可视化深化，随后LEARN01。开发全局暂停。
+
+## PLAN-CROSS及LEARN01正式签核
+[正式签核](product-freeze/reviews/LEARN-01-final-signoff.md) · [活动登记](product-freeze/01-review-register.csv)。整体13/67；继续LEARN02，深化知识来源与生产。全部实施暂停。
