@@ -36,3 +36,6 @@
 
 ## R9 双主线现行管理入口
 [产品与工程双主线](../project-management/RESEARCH-TRACKS.md) · [R9原始研究](../project-management/rounds/20261202-R9.md) · [当前项目状态](../project-management/PROJECT-STATUS.md) · [豆包入口](../handoff/DOUBAO-START-HERE.md) · [实施队列](../project-management/IMPLEMENTATION-QUEUE.json)。历史条目不覆盖，签核与现行管理表优先；仅AUTH-A0隔离工程获实施授权。
+
+## 当前全局暂停（2026-12-02）
+[纯产品研究模式](../project-management/PRODUCT-RESEARCH-MODE.md)优先于此前双轨及A0实施条款；所有实施任务暂停，旧授权及证据保留。仅产品研究，恢复需明确Owner授权。

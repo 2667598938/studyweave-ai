@@ -1,14 +1,14 @@
 {
   "format_version": 1,
-  "revision": "R9",
-  "source_parent": "d8dd03b5e69b848743f01923ca5deabeeeca6d7d",
+  "revision": "R10-PRODUCT-ONLY",
+  "source_parent": "444d66891a86476c4d830c3d7258f0021225bea1",
   "authority": "Owner implementation grants + frozen contracts + accepted dependency evidence; queue does not create authority",
-  "selection_rule": "Only READY tasks or the current locally claimed READY task may be implemented. Must independently check every listed gate and exact contract blob at fetched main. No scope expansion; unknown fails closed.",
+  "selection_rule": "GLOBAL STOP: no implementation, no new claims, no continuation of previously claimed tasks, no engineering implementation preparation, no code edits or new test runs. Preserve local worktree and existing evidence. Only safe cessation and read-only status/evidence preservation allowed. Explicit new Owner resume authorization and all original gates required before implementation.",
   "tasks": [
     {
       "id": "AUTH-A0",
       "priority": 10,
-      "state": "READY",
+      "state": "PAUSED",
       "scope": "isolated foundation only; already authorized; actual progress not observed",
       "owner_authorization": {
         "state": "APPROVED",
@@ -53,12 +53,13 @@
         "state": "AWAITING_DELIVERY",
         "acceptance": "12 real checks NOT_RUN as of last observed evidence"
       },
-      "next_on_delivery": "AUTH-A0-REVIEW"
+      "next_on_delivery": "AUTH-A0-REVIEW",
+      "state_before_pause": "READY"
     },
     {
       "id": "AUTH-A0-REVIEW",
       "priority": 20,
-      "state": "WAITING_EVIDENCE",
+      "state": "PAUSED",
       "scope": "ChatGPT read-only code/actual evidence audit",
       "executor": "ChatGPT",
       "requires": [
@@ -75,12 +76,13 @@
             "git_blob_sha": "6ef3454dac6d5f1bce86608a8efadd6312c46017"
           }
         ]
-      }
+      },
+      "state_before_pause": "WAITING_EVIDENCE"
     },
     {
       "id": "AUTH-A1",
       "priority": 30,
-      "state": "BLOCKED",
+      "state": "PAUSED",
       "scope": "email OTP/register/login/BFF only after gate",
       "owner_authorization": {
         "state": "NOT_AUTHORIZED"
@@ -143,12 +145,13 @@
           "id": "Owner_A1_implementation_grant",
           "state": "PENDING"
         }
-      ]
+      ],
+      "state_before_pause": "BLOCKED"
     },
     {
       "id": "AUTH-A2-3-STEPUP",
       "priority": 40,
-      "state": "CANDIDATE",
+      "state": "PAUSED",
       "scope": "research only; no implementation grant",
       "owner_authorization": {
         "state": "NOT_AUTHORIZED"
@@ -187,12 +190,13 @@
           "id": "AUTH-A1",
           "state": "PENDING"
         }
-      ]
+      ],
+      "state_before_pause": "CANDIDATE"
     },
     {
       "id": "AUTH-A2-1-PASSWORD",
       "priority": 50,
-      "state": "CANDIDATE",
+      "state": "PAUSED",
       "scope": "research only; no implementation grant",
       "owner_authorization": {
         "state": "NOT_AUTHORIZED"
@@ -215,12 +219,13 @@
           "id": "AUTH-A2-3-STEPUP",
           "state": "PENDING"
         }
-      ]
+      ],
+      "state_before_pause": "CANDIDATE"
     },
     {
       "id": "AUTH-A2-2-RECOVERY",
       "priority": 60,
-      "state": "CANDIDATE",
+      "state": "PAUSED",
       "scope": "research only; no implementation grant",
       "owner_authorization": {
         "state": "NOT_AUTHORIZED"
@@ -243,12 +248,13 @@
           "id": "AUTH-A2-1-PASSWORD",
           "state": "PENDING"
         }
-      ]
+      ],
+      "state_before_pause": "CANDIDATE"
     },
     {
       "id": "AUTH-A2-4-REBIND",
       "priority": 70,
-      "state": "CANDIDATE",
+      "state": "PAUSED",
       "scope": "research only; no implementation grant",
       "owner_authorization": {
         "state": "NOT_AUTHORIZED"
@@ -271,12 +277,13 @@
           "id": "AUTH-A2-3-STEPUP",
           "state": "PENDING"
         }
-      ]
+      ],
+      "state_before_pause": "CANDIDATE"
     },
     {
       "id": "AUTH-A2-5-HIGH-RISK",
       "priority": 80,
-      "state": "CANDIDATE",
+      "state": "PAUSED",
       "scope": "research only; no implementation grant",
       "owner_authorization": {
         "state": "NOT_AUTHORIZED"
@@ -299,12 +306,13 @@
           "id": "independent_review_and_recovery_qualification",
           "state": "PENDING"
         }
-      ]
+      ],
+      "state_before_pause": "CANDIDATE"
     },
     {
       "id": "AUTH-A3",
       "priority": 90,
-      "state": "CANDIDATE",
+      "state": "PAUSED",
       "scope": "research only; no implementation grant",
       "owner_authorization": {
         "state": "NOT_AUTHORIZED"
@@ -318,12 +326,13 @@
           "id": "future_contract_and_owner_grant",
           "state": "PENDING"
         }
-      ]
+      ],
+      "state_before_pause": "CANDIDATE"
     },
     {
       "id": "AUTH-A4",
       "priority": 100,
-      "state": "CANDIDATE",
+      "state": "PAUSED",
       "scope": "research only; no implementation grant",
       "owner_authorization": {
         "state": "NOT_AUTHORIZED"
@@ -337,7 +346,8 @@
           "id": "future_contract_and_owner_grant",
           "state": "PENDING"
         }
-      ]
+      ],
+      "state_before_pause": "CANDIDATE"
     }
   ],
   "restrictions": [
@@ -345,6 +355,10 @@
     "no production deployment/data/migration",
     "no real mail/payment/external AI",
     "no self-approval of dependency acceptance",
-    "no bypass of any applicable S7 gate"
-  ]
+    "no bypass of any applicable S7 gate",
+    "Owner global pause supersedes all prior implementation grants and local claims; no automatic resumption"
+  ],
+  "execution_mode": "PAUSED_PRODUCT_RESEARCH_ONLY",
+  "implementation_enabled": false,
+  "pause_authority": "project-management/PRODUCT-RESEARCH-MODE.md"
 }

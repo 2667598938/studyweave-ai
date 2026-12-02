@@ -1,0 +1,350 @@
+{
+  "format_version": 1,
+  "revision": "R9",
+  "source_parent": "d8dd03b5e69b848743f01923ca5deabeeeca6d7d",
+  "authority": "Owner implementation grants + frozen contracts + accepted dependency evidence; queue does not create authority",
+  "selection_rule": "Only READY tasks or the current locally claimed READY task may be implemented. Must independently check every listed gate and exact contract blob at fetched main. No scope expansion; unknown fails closed.",
+  "tasks": [
+    {
+      "id": "AUTH-A0",
+      "priority": 10,
+      "state": "READY",
+      "scope": "isolated foundation only; already authorized; actual progress not observed",
+      "owner_authorization": {
+        "state": "APPROVED",
+        "ref": {
+          "path": "engineering-spec/product-freeze/reviews/AUTH-A0-owner-authorization.md",
+          "git_blob_sha": "73fa3f5da69d46f9743e61a3bc673ab68f1c50e3"
+        }
+      },
+      "contract": {
+        "state": "READY_FOR_A0",
+        "refs": [
+          {
+            "path": "engineering-spec/product-freeze/reviews/AUTH-A0-implementation-handoff-R4.md",
+            "git_blob_sha": "26758d58850b2c961fb065ba83be20ce87d808e4"
+          },
+          {
+            "path": "engineering-spec/product-freeze/reviews/AUTH-A0-owner-authorization.md",
+            "git_blob_sha": "73fa3f5da69d46f9743e61a3bc673ab68f1c50e3"
+          },
+          {
+            "path": "engineering-spec/product-freeze/reviews/AUTH-A0-acceptance-R4.csv",
+            "git_blob_sha": "6ef3454dac6d5f1bce86608a8efadd6312c46017"
+          },
+          {
+            "path": "engineering-spec/product-freeze/reviews/AUTH-G0-review-R4.md",
+            "git_blob_sha": "436252c696701159fe49690648c548f05684b065"
+          },
+          {
+            "path": "engineering-spec/product-freeze/reviews/AUTH-G0-conflict-crosswalk-R4.csv",
+            "git_blob_sha": "89903dda249fca8c59038e39a5b3df73e5aa8dd6"
+          }
+        ]
+      },
+      "dependencies": [
+        {
+          "id": "isolated_environment",
+          "state": "CHECK_AT_START",
+          "note": "actual isolation is a mandatory preflight before any execution"
+        }
+      ],
+      "review": {
+        "state": "AWAITING_DELIVERY",
+        "acceptance": "12 real checks NOT_RUN as of last observed evidence"
+      },
+      "next_on_delivery": "AUTH-A0-REVIEW"
+    },
+    {
+      "id": "AUTH-A0-REVIEW",
+      "priority": 20,
+      "state": "WAITING_EVIDENCE",
+      "scope": "ChatGPT read-only code/actual evidence audit",
+      "executor": "ChatGPT",
+      "requires": [
+        "actual code/diff and A0 test evidence"
+      ],
+      "owner_authorization": {
+        "state": "READ_ONLY"
+      },
+      "contract": {
+        "state": "ACCEPTANCE_REFERENCE",
+        "refs": [
+          {
+            "path": "engineering-spec/product-freeze/reviews/AUTH-A0-acceptance-R4.csv",
+            "git_blob_sha": "6ef3454dac6d5f1bce86608a8efadd6312c46017"
+          }
+        ]
+      }
+    },
+    {
+      "id": "AUTH-A1",
+      "priority": 30,
+      "state": "BLOCKED",
+      "scope": "email OTP/register/login/BFF only after gate",
+      "owner_authorization": {
+        "state": "NOT_AUTHORIZED"
+      },
+      "contract": {
+        "state": "CANDIDATE_R9_NOT_FROZEN",
+        "refs": [
+          {
+            "path": "engineering-spec/product-freeze/reviews/AUTH-A1-R8-openapi-merged-candidate.json",
+            "git_blob_sha": "c9314a0464bc06befd53eb5a18409659a98b0fe1"
+          },
+          {
+            "path": "engineering-spec/product-freeze/reviews/AUTH-A1-R8-field-consolidation.csv",
+            "git_blob_sha": "d7edbaa8415e714319f7033ed92bc4d6973f7d0a"
+          },
+          {
+            "path": "engineering-spec/product-freeze/reviews/AUTH-A1-R8-merge-notes.md",
+            "git_blob_sha": "3461b3d0c4be9576482998ab4e1efb9dfae1989b"
+          },
+          {
+            "path": "engineering-spec/product-freeze/reviews/AUTH-A1-R8-static-checks.csv",
+            "git_blob_sha": "10afb6db09c750aaf7731f10bde19a59d15b88c7"
+          },
+          {
+            "path": "engineering-spec/product-freeze/reviews/AUTH-A1-R9-contract-convergence.md",
+            "git_blob_sha": "7889c5ee3f6d82619684c394cf35211f3ee871a1"
+          },
+          {
+            "path": "engineering-spec/product-freeze/reviews/AUTH-A1-R9-physical-map.csv",
+            "git_blob_sha": "c4e18ea5e4301bfe65d03dfef51837410594cc05"
+          },
+          {
+            "path": "engineering-spec/product-freeze/reviews/AUTH-A1-R9-error-candidates.csv",
+            "git_blob_sha": "4ad1385883767b4ae17975ff98d01f6a43cf0590"
+          },
+          {
+            "path": "engineering-spec/product-freeze/reviews/AUTH-A1-R9-event-candidates.csv",
+            "git_blob_sha": "5c191ea9dad1244fa2a320ac8c450e15659e7922"
+          },
+          {
+            "path": "engineering-spec/product-freeze/reviews/AUTH-A1-R9-acceptance.csv",
+            "git_blob_sha": "f4661cafa7c08dfb37c9b8dc5cf263be1677b004"
+          },
+          {
+            "path": "engineering-spec/product-freeze/reviews/AUTH-R9-lock-candidates.csv",
+            "git_blob_sha": "4ba5b7eaa333d5e9695d540f2866dc5a5fb3a39c"
+          }
+        ]
+      },
+      "dependencies": [
+        {
+          "id": "AUTH-A0-REVIEW",
+          "state": "NOT_ACCEPTED"
+        },
+        {
+          "id": "A1_contract_freeze",
+          "state": "PENDING"
+        },
+        {
+          "id": "Owner_A1_implementation_grant",
+          "state": "PENDING"
+        }
+      ]
+    },
+    {
+      "id": "AUTH-A2-3-STEPUP",
+      "priority": 40,
+      "state": "CANDIDATE",
+      "scope": "research only; no implementation grant",
+      "owner_authorization": {
+        "state": "NOT_AUTHORIZED"
+      },
+      "contract": {
+        "state": "RESEARCH_R2_ONLY",
+        "refs": [
+          {
+            "path": "engineering-spec/product-freeze/reviews/AUTH-A2-R1-engineering-scope.md",
+            "git_blob_sha": "a188326873ad522af769a949fc86f55368fcccaa"
+          },
+          {
+            "path": "engineering-spec/product-freeze/reviews/AUTH-A2-R1-slice-register.csv",
+            "git_blob_sha": "083d75ee99cef878be7ebcddf897cfaf3bc1390f"
+          },
+          {
+            "path": "engineering-spec/product-freeze/reviews/AUTH-A2-R2-stepup-contract.md",
+            "git_blob_sha": "57597116a26580f42ee853dd4d1178dc5728eee8"
+          },
+          {
+            "path": "engineering-spec/product-freeze/reviews/AUTH-A2-R2-stepup-fields.csv",
+            "git_blob_sha": "cda3d3568af3f80a6ab1042ba0d8a4cdccf54162"
+          },
+          {
+            "path": "engineering-spec/product-freeze/reviews/AUTH-A2-R2-stepup-acceptance.csv",
+            "git_blob_sha": "b20ae0e8e5eae6e06145ab239d13e6a1562ea75f"
+          },
+          {
+            "path": "engineering-spec/product-freeze/reviews/AUTH-R9-lock-candidates.csv",
+            "git_blob_sha": "4ba5b7eaa333d5e9695d540f2866dc5a5fb3a39c"
+          }
+        ]
+      },
+      "dependencies": [
+        {
+          "id": "AUTH-A1",
+          "state": "PENDING"
+        }
+      ]
+    },
+    {
+      "id": "AUTH-A2-1-PASSWORD",
+      "priority": 50,
+      "state": "CANDIDATE",
+      "scope": "research only; no implementation grant",
+      "owner_authorization": {
+        "state": "NOT_AUTHORIZED"
+      },
+      "contract": {
+        "state": "RESEARCH_ONLY",
+        "refs": [
+          {
+            "path": "engineering-spec/product-freeze/reviews/AUTH-A2-R1-engineering-scope.md",
+            "git_blob_sha": "a188326873ad522af769a949fc86f55368fcccaa"
+          },
+          {
+            "path": "engineering-spec/product-freeze/reviews/AUTH-A2-R1-slice-register.csv",
+            "git_blob_sha": "083d75ee99cef878be7ebcddf897cfaf3bc1390f"
+          }
+        ]
+      },
+      "dependencies": [
+        {
+          "id": "AUTH-A2-3-STEPUP",
+          "state": "PENDING"
+        }
+      ]
+    },
+    {
+      "id": "AUTH-A2-2-RECOVERY",
+      "priority": 60,
+      "state": "CANDIDATE",
+      "scope": "research only; no implementation grant",
+      "owner_authorization": {
+        "state": "NOT_AUTHORIZED"
+      },
+      "contract": {
+        "state": "RESEARCH_ONLY",
+        "refs": [
+          {
+            "path": "engineering-spec/product-freeze/reviews/AUTH-A2-R1-engineering-scope.md",
+            "git_blob_sha": "a188326873ad522af769a949fc86f55368fcccaa"
+          },
+          {
+            "path": "engineering-spec/product-freeze/reviews/AUTH-A2-R1-slice-register.csv",
+            "git_blob_sha": "083d75ee99cef878be7ebcddf897cfaf3bc1390f"
+          }
+        ]
+      },
+      "dependencies": [
+        {
+          "id": "AUTH-A2-1-PASSWORD",
+          "state": "PENDING"
+        }
+      ]
+    },
+    {
+      "id": "AUTH-A2-4-REBIND",
+      "priority": 70,
+      "state": "CANDIDATE",
+      "scope": "research only; no implementation grant",
+      "owner_authorization": {
+        "state": "NOT_AUTHORIZED"
+      },
+      "contract": {
+        "state": "RESEARCH_ONLY",
+        "refs": [
+          {
+            "path": "engineering-spec/product-freeze/reviews/AUTH-A2-R1-engineering-scope.md",
+            "git_blob_sha": "a188326873ad522af769a949fc86f55368fcccaa"
+          },
+          {
+            "path": "engineering-spec/product-freeze/reviews/AUTH-A2-R1-slice-register.csv",
+            "git_blob_sha": "083d75ee99cef878be7ebcddf897cfaf3bc1390f"
+          }
+        ]
+      },
+      "dependencies": [
+        {
+          "id": "AUTH-A2-3-STEPUP",
+          "state": "PENDING"
+        }
+      ]
+    },
+    {
+      "id": "AUTH-A2-5-HIGH-RISK",
+      "priority": 80,
+      "state": "CANDIDATE",
+      "scope": "research only; no implementation grant",
+      "owner_authorization": {
+        "state": "NOT_AUTHORIZED"
+      },
+      "contract": {
+        "state": "RESEARCH_ONLY",
+        "refs": [
+          {
+            "path": "engineering-spec/product-freeze/reviews/AUTH-A2-R1-engineering-scope.md",
+            "git_blob_sha": "a188326873ad522af769a949fc86f55368fcccaa"
+          },
+          {
+            "path": "engineering-spec/product-freeze/reviews/AUTH-A2-R1-slice-register.csv",
+            "git_blob_sha": "083d75ee99cef878be7ebcddf897cfaf3bc1390f"
+          }
+        ]
+      },
+      "dependencies": [
+        {
+          "id": "independent_review_and_recovery_qualification",
+          "state": "PENDING"
+        }
+      ]
+    },
+    {
+      "id": "AUTH-A3",
+      "priority": 90,
+      "state": "CANDIDATE",
+      "scope": "research only; no implementation grant",
+      "owner_authorization": {
+        "state": "NOT_AUTHORIZED"
+      },
+      "contract": {
+        "state": "RESEARCH_ONLY",
+        "refs": []
+      },
+      "dependencies": [
+        {
+          "id": "future_contract_and_owner_grant",
+          "state": "PENDING"
+        }
+      ]
+    },
+    {
+      "id": "AUTH-A4",
+      "priority": 100,
+      "state": "CANDIDATE",
+      "scope": "research only; no implementation grant",
+      "owner_authorization": {
+        "state": "NOT_AUTHORIZED"
+      },
+      "contract": {
+        "state": "RESEARCH_ONLY",
+        "refs": []
+      },
+      "dependencies": [
+        {
+          "id": "future_contract_and_owner_grant",
+          "state": "PENDING"
+        }
+      ]
+    }
+  ],
+  "restrictions": [
+    "no unauthorized GitHub code push or merge",
+    "no production deployment/data/migration",
+    "no real mail/payment/external AI",
+    "no self-approval of dependency acceptance",
+    "no bypass of any applicable S7 gate"
+  ]
+}

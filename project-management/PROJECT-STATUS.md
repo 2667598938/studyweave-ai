@@ -1,3 +1,3 @@
-# StudyWeave 当前项目状态（R9 · 2026-12-02）
+# StudyWeave 当前状态（R10-PRODUCT-ONLY · 2026-12-02）
 父基线 d8dd03b5e69b848743f01923ca5deabeeeca6d7d。整体产品规则4/67（ACCOUNT01、02、04、05）；ACCOUNT03 18/18专题批准，整体待签；ACCOUNT05 11/11整体批准；ACCOUNT06 NOTIF01–04批准4/9，整体未签。隐私532条登记+12旅程NOT_RUN；通知93条（63+30）NOT_RUN；A1 R9 22条和A2 R2 28条新增验收均NOT_RUN。9项本地结构检查不是软件验收。
-AUTH-A0唯一READY，实际交付未见；A1 R9候选未冻结、未授权；A2-3 R2候选，其他A2/A3/A4保持原状态。双主线同步：产品研究继续NOTIF05–09及后续67族；工程合同A1收敛、A2因素依赖，A0证据到达后独立审查。见[双主线](RESEARCH-TRACKS.md)、[队列](IMPLEMENTATION-QUEUE.json)、[授权](AUTHORIZATION-REGISTER.csv)、[豆包入口](../handoff/DOUBAO-START-HERE.md)、[R9签核](../engineering-spec/product-freeze/reviews/R9-owner-signoff.md)。原研究候选未改写，R8管理原件已归档。所有生产门禁保留。
+Owner已批准NOTIF05/06八项规则各一组，原件归档待后续核验，不以未入库冒充入库。现行全局暂停：全部任务PAUSED，READY=0，历史A0授权和证据保留，实际交付仍未见。仅产品研究，下一项NOTIF07。见[Owner签核](PRODUCT-RESEARCH-MODE.md)、[队列](IMPLEMENTATION-QUEUE.json)、[研究主线](RESEARCH-TRACKS.md)。

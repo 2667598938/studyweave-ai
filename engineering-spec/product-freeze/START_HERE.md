@@ -119,3 +119,6 @@ PAY-13 R2九项获准，18项判定及48项验收NOT_RUN。PAY-14 DISCUSSING：�
 
 ## R9 当前签核叠加（2026-12-02）
 [NOTIF03签核](reviews/NOTIF-03-owner-signoff.md)与[NOTIF04签核](reviews/NOTIF-04-owner-signoff.md)均Q1–Q8批准。ACCOUNT06 4/9专题批准，整体未签；能力族4/67不变。通知累计93条验收NOT_RUN；继续NOTIF05–09，再按67族推进其余功能。AUTH-A1 R9、A2 R2仅研究候选，A0唯一READY。见[双主线](../../project-management/RESEARCH-TRACKS.md)及[项目状态](../../project-management/PROJECT-STATUS.md)。
+
+## 纯产品研究模式（2026-12-02）
+[Owner签核](../../project-management/PRODUCT-RESEARCH-MODE.md)：暂停所有实施及工程深化，继续产品功能研究。NOTIF05/06已获产品批准，原件待本次后续入库核验。旧实施授权不能继续执行。
