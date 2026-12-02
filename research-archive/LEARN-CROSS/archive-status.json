@@ -1,6 +1,6 @@
 {
   "date": "2026-12-02",
-  "status": "PARTIAL_REMOTE_ARCHIVE",
+  "status": "COMPLETE_ORIGINAL_ZIP_ARCHIVE",
   "product_approval": "UNCHANGED_18_OF_67",
   "implementation": "PAUSED",
   "base": "08449e5cb1e7a3bd33598e3d66a16cf44fdaaff6",
@@ -324,6 +324,73 @@
       "reason": "truncated"
     }
   ],
-  "remote_not_yet_archived": 102,
-  "notes": "Partial archive; all seven SHA256SUMS manifests archived if listed. ZIPs and remaining original files have not been uploaded; local full backup remains required. No product approval or implementation."
+  "remote_not_yet_archived": 0,
+  "notes": "All seven unchanged original ZIPs are archived; 167 internal files are recoverable from these byte-identical ZIPs. 65 files also have individually browsable copies; 102 are available inside ZIPs only. Original product approval and implementation gates unchanged; no new research approval. Historical failed_transfer entries refer only to the earlier individual text transfer, not missing archive data.",
+  "original_zip_archive": {
+    "status": "ALL_SEVEN_EXACT_GIT_BLOB_MATCH",
+    "original_zip_count": 7,
+    "contained_original_files": 167,
+    "local_manifest_sha256_verified": 160,
+    "manifest_files": 7,
+    "entries": [
+      {
+        "round": "R1",
+        "path": "original-zips/StudyWeave-LEARN-CROSS-R1.zip",
+        "bytes": 12740,
+        "files": 7,
+        "git_blob_sha": "467114305c413047a93c4c0dc0b0c44d9bba7b76",
+        "sha256": "c856b27146a00d69419270c212447400345d34cd43c45acdecf410949293be16"
+      },
+      {
+        "round": "R2",
+        "path": "original-zips/StudyWeave-LEARN-CROSS-R2.zip",
+        "bytes": 51685,
+        "files": 16,
+        "git_blob_sha": "557e9c7f19ed15a260ff570d164169551e35c768",
+        "sha256": "529daeb4a64570a39d1b61de0314a75234b2e9026c7f77df55074bd4c359e517"
+      },
+      {
+        "round": "R3",
+        "path": "original-zips/StudyWeave-LEARN-CROSS-R3.zip",
+        "bytes": 2336013,
+        "files": 71,
+        "git_blob_sha": "236584153148e0047d725be2d981a4ab7c7af6a1",
+        "sha256": "29173238c4547610e63043158e5d9717e8585372333a8bd4d59d8a8db1e0c5d6"
+      },
+      {
+        "round": "R4",
+        "path": "original-zips/StudyWeave-LEARN-CROSS-R4.zip",
+        "bytes": 22058,
+        "files": 12,
+        "git_blob_sha": "5929d5b0cda664d917e3e427dec42cec92623183",
+        "sha256": "8449ef442013e3ea5d09315e2bc63c5e2724354343782922e0adc309b3a9b0c3"
+      },
+      {
+        "round": "R5",
+        "path": "original-zips/StudyWeave-LEARN-CROSS-R5.zip",
+        "bytes": 148415,
+        "files": 20,
+        "git_blob_sha": "e41eda1511b8af09448ac09ca515be57c44f292d",
+        "sha256": "7f16ba6af44d4f794db3eb4ef0aa001d1fc41b3905359ebc5a8fc9e1fe740a5d"
+      },
+      {
+        "round": "R6",
+        "path": "original-zips/StudyWeave-LEARN-CROSS-R6.zip",
+        "bytes": 282980,
+        "files": 16,
+        "git_blob_sha": "3d14925fed8f923c04bdb5b907c88b0ab34c03ea",
+        "sha256": "e16ce2a8d2a184d776008d30bee4dbbf492976e24c19ce7f25e1f19d6af4c040"
+      },
+      {
+        "round": "R7",
+        "path": "original-zips/StudyWeave-LEARN-CROSS-R7.zip",
+        "bytes": 376372,
+        "files": 25,
+        "git_blob_sha": "1efd801ed8eec3edafd45d35fe94c650d338c53f",
+        "sha256": "0a9c5be8790103980cdb93c998f419922e5523c450e94d3ce30ec4db5e63ab77"
+      }
+    ]
+  },
+  "individual_unpacked_files": 65,
+  "individual_unpacked_files_not_present": 102
 }
