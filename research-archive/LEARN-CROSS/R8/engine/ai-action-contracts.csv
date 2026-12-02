@@ -1,0 +1,15 @@
+﻿existing_group,intent,required_context,gate,boundary,status
+S1-ACT-010,knowledge.search,"scope_version,query",仅发布且当前有效片段；待核范围独立标记,READ,RESEARCH_ONLY
+S1-ACT-011,teaching.explain,"block_version,selection,exposure",本地证据优先；考场禁用；外发另授权,MIXED,RESEARCH_ONLY
+S1-ACT-012,learning.session.prepare,"goal,mode,version",草稿；明确提示等级,MIXED,RESEARCH_ONLY
+S1-ACT-013,practice.start,"session_id,version",学生自主开始；锁重验,HUMAN,RESEARCH_ONLY
+S1-ACT-014,experiment.configure,"scene_version,typed_input,generation",固定模型，结果摘要，旧代拒绝,UI,RESEARCH_ONLY
+S1-ACT-015,experiment.prediction.prepare,"run_ref,question",仅预测草稿；提交前隐藏答案,HUMAN,RESEARCH_ONLY
+S1-ACT-016,teaching.microcourse,"goal,budget,source_refs",缺证据停止；费用预算先验,MIXED,RESEARCH_ONLY
+S1-ACT-017,learning.task.prepare,"scope_version,objective",仅草稿，确认后写入,PREVIEW,RESEARCH_ONLY
+O05-ACT-01,owner.coverage.query,scope_version,无正式分母不展示正式覆盖率,READ,RESEARCH_ONLY
+O05-ACT-02,owner.content.draft,"source_ref,unit_version",草稿与发布分离,DRAFT,RESEARCH_ONLY
+O05-ACT-03,owner.content.publish.preview,"draft_version,review_refs",AI不可独立审批,PREVIEW,RESEARCH_ONLY
+O06-ACT-01,owner.question.import.preview,"paper_ref,digest",来源冲突阻断，发布资格独立,PREVIEW,RESEARCH_ONLY
+O07-ACT-02,owner.scene.validate.preview,"scene_version,fixtures",未运行NOT_RUN；区分计算和渲染,PREVIEW,RESEARCH_ONLY
+O07-ACT-03,owner.scene.publish.preview,"version,review_refs",不可跨越审批与回滚门,PREVIEW,RESEARCH_ONLY
