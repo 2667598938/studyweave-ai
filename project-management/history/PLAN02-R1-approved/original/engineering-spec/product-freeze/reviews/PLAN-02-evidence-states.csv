@@ -1,0 +1,14 @@
+dimension,state,meaning,diagnostic_use
+session,NOT_STARTED/SKIPPED,未开始或本人跳过,不计成绩
+session,ACTIVE/PAUSED,当前作答或暂停,无最终报告
+session,SUBMITTED/ABANDONED,已提交或放弃,仅可信提交可进入评分
+response,CORRECT/PARTIAL/INCORRECT,实际已评答题,保留原分与版本
+response,DONT_KNOW/SKIPPED/NOT_REACHED,主动不会/跳过/未到达,不与答错混同
+response,PENDING/UNKNOWN/INVALIDATED,待评/未知/无效,不填零
+exposure,INDEPENDENT_ELIGIBLE,平台可核独立且未曝光,只限适用证据
+exposure,ASSISTED/EXPOSED/UNVERIFIED,辅助或曝光或无法核实,不得充当未曝光独立证据
+diagnosis,UNMEASURED/INSUFFICIENT,未测/证据不足,保留未知
+diagnosis,POSSIBLE_GAP,疑似薄弱,先修探针确认
+diagnosis,INDEPENDENT_SUPPORT/RETEST_SUPPORT,独立/复测支持,仅在已核条件及阈值成立
+diagnosis,CONFLICT/REVIEW_PENDING,证据冲突/待复核,不强制下结论
+report,PENDING/PARTIAL/READY/UNKNOWN/INVALIDATED,评分与报告可用状态,独立于会话状态

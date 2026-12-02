@@ -143,3 +143,6 @@ PAY-13 R2九项获准，18项判定及48项验收NOT_RUN。PAY-14 DISCUSSING：�
 
 ## PLAN01 R2正式整体产品签核（2026-12-02）
 [研究原件](reviews/PLAN-01-R2.md) · [正式签核](reviews/PLAN-01-final-signoff.md) · [48项验收](reviews/PLAN-01-R2-acceptance.csv) · [15组字段](reviews/PLAN-01-R2-product-fields.csv) · [来源](reviews/PLAN-01-R2-source-register.csv)。R1保留，R2为现行产品规则。整体7/67，下一项PLAN02；全部实施暂停。
+
+## PLAN02 R1正式整体产品签核（2026-12-02）
+[研究原件](reviews/PLAN-02-R1.md) · [正式签核](reviews/PLAN-02-final-signoff.md) · [48项验收](reviews/PLAN-02-acceptance.csv) · [证据状态](reviews/PLAN-02-evidence-states.csv) · [七科蓝图](reviews/PLAN-02-subject-blueprints.csv) · [来源](reviews/PLAN-02-source-register.csv)。整体8/67，下一项PLAN03；全部实施暂停。
