@@ -1,0 +1,13 @@
+state,event,next,authority,required_guard
+PREVIEW,本人确认开始,ACTIVE,Core,题目资格及锁原子创建
+PREVIEW,取消,ABANDONED,Core,无作答锁
+ACTIVE,保存草稿,ACTIVE,Core,有效租约及版本及截止
+ACTIVE,设备切换,ACTIVE,Core,本人确认并轮换租约
+ACTIVE,手动交卷,SUBMITTED,Core,冻结提交摘要及幂等
+ACTIVE,达到截止,EXPIRED,Core,冻结截止前已持久化草稿
+ACTIVE,本人提前终止,ABANDONED,Core,记录终止和曝光
+ACTIVE,严重题面事故,INVALIDATED,Core,保留作答和审计
+ACTIVE,不限时无活动过期,ABANDONED,Core,候选24h及事先告知
+SUBMITTED,重复提交,SUBMITTED,Core,同键同载荷原回执
+EXPIRED,迟到草稿,EXPIRED,Core,不纳入正式提交
+INVALIDATED,重新测验,INVALIDATED,Core,新会话独立创建

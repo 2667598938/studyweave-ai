@@ -1,0 +1,17 @@
+﻿from,to,event,guard,effect,status
+PREVIEW,READY,蓝图验证通过,资格、规则、题卷满足,展示摘要不展示未曝光题面,NOT_RUN
+PREVIEW,BLOCKED,资格不满足,缺卷/未知评分/约束不可行,显示缺口不自动替换,NOT_RUN
+BLOCKED,PREVIEW,本人重选,重新确认筛选,原预览失效,NOT_RUN
+READY,ACTIVE,本人确认开始,原子锁及快照冻结,一次开始回执,NOT_RUN
+READY,PREVIEW,版本或权限变化,原预览失效,重新验证,NOT_RUN
+READY,READY,启动回执未知,查询原操作,不得重复开考,NOT_RUN
+ACTIVE,ACTIVE,刷新/重连,权威未终态且租约有效,恢复同一题序及截止,NOT_RUN
+ACTIVE,ACTIVE,换设备,本人确认及租约轮换,旧租约拒写,NOT_RUN
+ACTIVE,ACTIVE,断网,截止继续,本地未同步标记,NOT_RUN
+ACTIVE,SUBMITTED,本人交卷,锁及快照合法、未截止,唯一原始提交,NOT_RUN
+ACTIVE,EXPIRED,到期,截止前持久化水位,唯一自动提交,NOT_RUN
+ACTIVE,ABANDONED,本人终止,明确确认,终止证据保留,NOT_RUN
+ACTIVE,INVALIDATED,重大质量事故,有权操作及理由,保留作答、禁止假分,NOT_RUN
+SUBMITTED,SUBMITTED,重复提交,同键同载荷,返回原回执,NOT_RUN
+EXPIRED,EXPIRED,迟到草稿,已终态,只供本人查看,NOT_RUN
+SUBMITTED,SUBMITTED,评分复评,PRACTICE04权威,原提交不变,NOT_RUN
