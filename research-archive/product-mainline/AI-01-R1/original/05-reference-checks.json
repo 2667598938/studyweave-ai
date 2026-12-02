@@ -1,0 +1,105 @@
+{
+  "scope": "16 synthetic set/boolean/hash/arithmetic reference assertions only; no business service, model, real permission, billing, exam lock or UI executed",
+  "checks": [
+    {
+      "case": "authorized intersection",
+      "actual": [
+        "note:v2"
+      ],
+      "expected": [
+        "note:v2"
+      ],
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "new version not inherited",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "scan failure denies even with grant",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "expiry boundary",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "active exam related request denied",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "unknown exam blocks potentially related",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "distinct event seq",
+      "actual": 3,
+      "expected": 3,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "event gap detected",
+      "actual": true,
+      "expected": true,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "same operation ID duplicate",
+      "actual": 1,
+      "expected": 1,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "changed payload invalidates consent",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "overlap duration seconds",
+      "actual": 90,
+      "expected": 90,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "owner personal debit",
+      "actual": 0,
+      "expected": 0,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "local student candidate rate example",
+      "actual": 6,
+      "expected": 6,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "budget cap example",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "408 unique questions",
+      "actual": 2,
+      "expected": 2,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "confirmed count ignores pending",
+      "actual": 2,
+      "expected": 2,
+      "status": "PASS_REFERENCE_ONLY"
+    }
+  ]
+}

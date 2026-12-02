@@ -1,0 +1,135 @@
+{
+  "scope": "20 synthetic arithmetic/set/boolean checks; not real router, policy engine, model, price, wallet or service tests",
+  "checks": [
+    {
+      "case": "weights sum",
+      "actual": 10000,
+      "expected": 10000,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "negative weight rejected",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "score A",
+      "actual": 7700,
+      "expected": 7700,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "score B",
+      "actual": 7900,
+      "expected": 7900,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "stable tie",
+      "actual": [
+        "a",
+        "b"
+      ],
+      "expected": [
+        "a",
+        "b"
+      ],
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "hard filter before ranking",
+      "actual": [
+        "A"
+      ],
+      "expected": [
+        "A"
+      ],
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "missing metric excluded",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "scope subset",
+      "actual": true,
+      "expected": true,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "expanded scope denied",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "new receiver denied",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "new price version invalid",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "expired quote",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "zero price still limited",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "root budget fit",
+      "actual": true,
+      "expected": true,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "root budget exceeded",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "local only external denied",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "owner wallet debit",
+      "actual": 0,
+      "expected": 0,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "repeat event dedup",
+      "actual": 2,
+      "expected": 2,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "same payload unchanged",
+      "actual": true,
+      "expected": true,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "changed payload invalid",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    }
+  ]
+}

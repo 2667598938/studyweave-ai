@@ -1,0 +1,4 @@
+# 来源及门禁
+实际核对仓库固定main：engineering-spec/S1/01-product-capability-tree.csv；engineering-spec/deep-binding/01-action-binding-crosswalk.csv；engineering-spec/product-freeze/reviews/PRIV-03-owner-signoff.md、PRIV-04-owner-signoff.md、BILL-04/05/06-owner-signoff.md；specs/02D/features/CTX-01.md、STR-01.md、RTE-01.md、RES-01.md。RTE-01明确D14/D15：学生主动本地AI计量扣费，Owner只计量；CTX准备及本地tokenizer为0 YC；STR重放免费。不是一切本地免费。后续依赖02B/02C/02D/02F/03F/03G/03H及S7，实际动作仍CANDIDATE_NOT_AUTHORIZED。
+外部公开参考（2026-12-03实际检索）：OWASP LLM prompt injection prevention https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html 及 excessive agency https://genai.owasp.org/llm2026/llm032026-excessive-agency/；W3C WCAG 2.2 https://www.w3.org/TR/wcag/ 。用于最小权限、独立批准、可访问状态的设计依据，不代表已合规/已安全。禁止把安全扫描视为提示注入充分防护。
+限制：未选型模型、实际测评、真实计费、运行时、工具或UI。所有软件验收NOT_RUN。PRACTICE-03既有来源日期/URL需另行核验，不依赖其外部日期作为本轮前提。图谱R2已签核但无真实引擎。当前不开展LEARN-CROSS。下一阶段AI-02，不提前实现。

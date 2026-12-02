@@ -1,0 +1,5 @@
+﻿mode_or_policy,local_path,inference,external,failure
+AUTO,确定性本地优先,按能力进入获准推理,需独立许可及报价,不得静默外发
+SELECTED,确定性本地仍可满足,固定本人选中模型,指定不可用提示,不静默改选
+LOCAL_ONLY,仅平台控制域,允许合格自有模型,全部第三方处理禁止,不足则明示
+FALLBACK_POLICY,不是执行模式,列明替代模型及接收方,默认关闭/显式范围预算期限,超范围重新许可与报价
