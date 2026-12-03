@@ -23,3 +23,6 @@
 |16-acceptance.csv|619cdc04cbb6abeb0d553ac727acd38cc65ecf88|
 |17-animation-gallery.html|a8cb774fe21e23c8a8c890d3d46d87a012ba3d7b|
 |SHA256SUMS.txt|6bdec893a9c79d122fe38e3ef9b5d315b6907dd3|
+
+## 实际远端回读回执
+固定提交 d10540d78e895c5b12db29370c77fef7e8026396，树 c4884335710997f301cab597e5c57cca9c7dc1fb。20/20原件对象逐文件读取Base64，与本地原始字节的无损传输文本逐字符比较一致，Git Blob SHA 20/20一致；本地ZIP CRC、18/18摘要及19份目录原件已独立核验，故远端原始内容一致。本轮未单独完成远端SHA256全量重算（单次工具调用上限），采用直接原始字节等价核验，不将其冒充独立SHA256重算。提交差异22新增/1索引修改；签核与索引已回读，main 08449e5cb1e7a3bd33598e3d66a16cf44fdaaff6 不变。归档验收通过，R5剩余纯产品研究恢复。OWNER-02 Q7暂缓、OWNER-CROSS 0/24、LEARN-CROSS及S7门保持；10 PAUSED/0 READY，不开发业务代码，不恢复实施。新增研究单独征求入库授权。
