@@ -1,4 +1,11 @@
 # 主线签核叠加（独立研究分支）
+2026-12-03：正式产品规则66/67；ACCOUNT、PLAN、LEARN、PRACTICE、KNOW、AI各6/6，SERVICE 7/7，Owner 23/24（01、03至24）。OWNER-CROSS R1整改方向9/9批准但整体审查不关闭，24项问题风险保留，48项实际验收NOT_RUN。原签核及追加归档授权见 [签核](OWNER-CROSS-R1/owner-signoff.md) 与 [追加授权](OWNER-CROSS-R1/archive-authorization.md)。OWNER-19 R2继续深化、未获入库授权；OWNER-02 Q7暂缓；LEARN-CROSS整改闸门保持，10项实施PAUSED、READY=0；main仍18/67。保留全部发布闸门。
+
+## 本轮活动与下一步
+原ZIP、9份内部文件、原签核、追加授权及本地验证证据归档；仅在实际远端推送及逐文件回读核验通过后深入单Owner运营权限与OWNER-02 Q7候选方案，同步深化R2全盘控制交互及实际操作合同；新增研究单独授权，不开发业务代码、不修改main、不恢复实施。见 [ZIP清单](ORIGINAL-ZIP-SHA256SUMS.txt)。
+
+## 上轮状态及历史（原样保留）
+# 主线签核叠加（独立研究分支）
 2026-12-03：正式产品规则66/67；ACCOUNT、PLAN、LEARN、PRACTICE、KNOW、AI各6/6，SERVICE 7/7，Owner 23/24（01、03至24）。OWNER-24九项及整体批准，见 [签核](OWNER-24-R1/owner-signoff.md) 与 [合同](OWNER-24-R1/original/01-product-contract.md)；92项实际验收NOT_RUN。OWNER-19 R2继续深化全域控制覆盖矩阵及整体一致性，未获本轮入库授权；OWNER-02 Q7暂缓；LEARN-CROSS整改闸门保持，10项实施PAUSED、READY=0；main仍18/67。保留全部发布闸门。
 
 ## 本轮活动与下一步

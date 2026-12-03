@@ -1,0 +1,25 @@
+﻿id,priority,finding_type,modules,source_sections,observed_gap_or_risk,candidate_resolution,closure_evidence,status,software_test
+OC-01,P0,CONFIRMED_OPEN_GATE,O02;O19;O22,O02 Q7,Q7未批准，但全局工作台、跨域模板及通知均依赖其明确边界,不得默认批准；已签NOTIF及各域专属界面独立保留；编制Q7独立重审方案,OWNER-02单独决策,OPEN_CANDIDATE,NOT_RUN
+OC-02,P0,CONFIRMED_OPEN_GATE,O02;O19;O22,O02 Q2/Q4/Q6; O19 Q5; O22 Q3,单Owner日常控制需求与生产发布独审并存；D生产白名单尚未冻结,草稿自由；明确已审低风险日常操作与A高危；不得代审，预授权另审,专项白名单及真实执行器验收,OPEN_CANDIDATE,NOT_RUN
+OC-03,P1,REPRESENTATION_DIVERGENCE,O20,O20 Q1/Q2; STATUS.md; 01-review-register.csv,历史登记仍UNREVIEWED而研究叠加为66/67；O20正文61/67为历史快照,读取固定版本加签核叠加，主分支18/67与研究66/67分开；不得改旧原件,索引迁移及证据来源验收，暂不写main,OPEN_CANDIDATE,NOT_RUN
+OC-04,P0,HISTORICAL_TECH_CONFLICT,O20;O21,S7-B02; O21 Q1,S7要求隔离MySQL与PostgreSQL候选不一致,保留两者原文，明确待工程基线决策，不将数据库候选当冻结,独立技术选型及实际迁移验收,OPEN_CANDIDATE,NOT_RUN
+OC-05,P0,CANDIDATE_SEMANTIC_CONFLICT,O19;O22,O19 Q2; R2 typed L1-L4,R1允许个人偏好优先于可选运营默认，R2早期层级可能被解释为全局覆盖个人,分字段：硬门/必要强制布局优先；个人合格偏好优先于可选默认；相同范围显式优先级与冲突拒绝,R2层级合同独立签核,OPEN_CANDIDATE,NOT_RUN
+OC-06,P0,COVERAGE_GAP,O19;O20,O19 Q1/Q2; R2 registration §2,35页面、143组件、437属性只是候选；没有真实运行时分母,发现集与需求集并集为分母；未知不报告覆盖率；新增未登记阻发布,运行时/真实交互验收,OPEN_CANDIDATE,NOT_RUN
+OC-07,P0,HANDOFF_RISK,O19;O24,O19 Q4; O24 Q4/Q6,灰度比例可变化与固定实验分组混淆会破坏因果口径,灰度发布与实验分配分别登记；实验分组不因灰度变化重分；退出、曝光与失访分列,真实分配、SRM及版本竞争验证,OPEN_CANDIDATE,NOT_RUN
+OC-08,P0,HANDOFF_RISK,O12;O16;O18;O24,O12 Q4/Q5; O16 Q7; O18 Q2/Q3; O24 Q2/Q3,活动配置、合法报价、权益义务和账本可能重复生成或超预算,O24活动版本，O12报价，O16合同，O18稳定义务；Core原子预算与持有；费用未知不作0,并发领取/发额/重复回执验收,OPEN_CANDIDATE,NOT_RUN
+OC-09,P0,HANDOFF_RISK,O11;O12;O13;O21;O22,O11 Q5/Q6; O12 Q6; O13 Q5; O22 Q4,健康恢复、资格恢复、撤权、发送边界各自不同,SEND_STARTED先后决定新发送；UNKNOWN查原回执；健康不自动恢复资格；E不扩权,并发发送、撤权、对账及恢复,OPEN_CANDIDATE,NOT_RUN
+OC-10,P0,HANDOFF_RISK,O17;O18;O04,O17 Q3/Q4; O18 Q4/Q5; O04 Q3,退款本金、退款hold、执行hold、工单完结可能不一致,原付款本金+原lot、互斥预占；真实出款保留；工单等待实际义务，不盲目重退,真实故障及重复回调验收,OPEN_CANDIDATE,NOT_RUN
+OC-11,P0,HANDOFF_RISK,O03;O10;O22;O23,O03 Q4/Q5; O10 Q2/Q4; O22 Q4; O23 Q5,用户退出/教师撤权/数据删除/管理冻结有不同范围,区别对象、目的、epoch；用户自助及时阻新；合法历史和救济保留,跨设备、缓存和备份撤权测试,OPEN_CANDIDATE,NOT_RUN
+OC-12,P0,HANDOFF_RISK,O05;O06;O07;O08;O09;O15,O05 Q2/Q7; O06 Q6/Q7; O07 Q8; O09 Q5; O15 Q7,内容来源撤回、题库评分事故、动画语义和模型评测的影响链复杂,逐精确revision与义务查影响；域撤回及复评回执，O08协调，不批量覆盖历史成绩,真实发布、撤回、考试及复评,OPEN_CANDIDATE,NOT_RUN
+OC-13,P0,CONFIRMED_EVIDENCE_GAP,O05;O06;O07;O09;O15,O05 Q2; O06 Q2; O09 Q5; S7-B09,六门统考正式全文和控制完整院校范围等证据仍未核齐；LEARN-CROSS未闭合,未知正式分母不显示百分比；保留缺口与独立验证；不据Owner签核解除教学闸门,LEARN-CROSS后续另行批准,OPEN_CANDIDATE,NOT_RUN
+OC-14,P0,HANDOFF_RISK,O14;O23;O21;O22,O14 Q7; O23 Q5; O21 Q6; O22 Q4,索引、缓存、备份、外部副本恢复可能使删除数据复活,墓碑/epoch先阻访问；逐清理义务；恢复隔离重放撤权及删除；未知不宣告完成,真实恢复及外部回执,OPEN_CANDIDATE,NOT_RUN
+OC-15,P1,HANDOFF_RISK,O01;O08;O21;O22;O23,O01 Q6; O08 Q1; O21 Q5; O22 Q5; O23 Q9,同一根事件可能产生不同事故、案件及义务；简单合并会漏救济,公共关联ID，不合并领域义务；聚合按粒度分开，真实影响按证据去重,事故关联、指标及独立处理验证,OPEN_CANDIDATE,NOT_RUN
+OC-16,P1,HANDOFF_RISK,O01;O15;O20;O21;O24,O01 Q2/Q3; O15 Q5; O20 Q2; O21 Q2; O24 Q5,不同粒度、观察期、未成熟或缺失分母可能被仪表统一求和,统一指标元数据合同，统计版本、粒度、水位和不适用分别；禁止一个综合完成率,可复算、权限及数据覆盖,OPEN_CANDIDATE,NOT_RUN
+OC-17,P0,HANDOFF_RISK,O11;O13;O14;O22;O23,O11 Q2; O13 Q3; O14 Q1/Q3; O22 Q3; O23 Q6,外部OCR/embedding/重排/遥测可能绕过本地优先,按处理链逐接收方/用途许可；不以品牌或路由模式代同意；实际发送清单,网络出口、模型和隐私测试,OPEN_CANDIDATE,NOT_RUN
+OC-18,P0,HANDOFF_RISK,O02;O13;O19;O22,O02 Q2/Q3; O13 Q3; O19 Q8; O22 Q8,Owner AI草拟、真正执行、用户确认、独审混同,统一动作目录；R/D只在已核范围，A人工确认审批；AI不能E或代审；工作AI真实用量个人扣0,动作逐组冻结及权限测试,OPEN_CANDIDATE,NOT_RUN
+OC-19,P0,CONFIRMED_OPEN_GATE,O20;O19,IMPLEMENTATION-QUEUE; S7-B01–B10,10任务PAUSED、READY=0，所有S7门未闭合,仅研究；真实代码、测试、CI、部署均不启动；新增明确恢复授权后另审,新授权与全部原门,OPEN_CANDIDATE,NOT_RUN
+OC-20,P1,HANDOFF_RISK,O19;O05;O06;O07;O10;O12;O16,O19 Q1/Q2/Q7; O07 Q2; O16 Q7,全盘控制不应把数学求解、评分、权益或真实状态当样式属性,E0事实只读，E1/2/3合法编辑，E4业务域链接；必要路径受保护,R2局部属性及业务不变量验收,OPEN_CANDIDATE,NOT_RUN
+OC-21,P1,HANDOFF_RISK,O02;O04;O09;O21;O24,O02 Q7 deferred; O04 Q7; O09 Q7; O21 Q4; O24 Q1,业务必要通知、用户订阅、营销和内部事故提醒不能共用默认授权,继承已批NOTIF；各类用途独立、送达非履约；Q7新增跨域模板暂缓,Q7重审与通知真实验收,OPEN_CANDIDATE,NOT_RUN
+OC-22,P0,HANDOFF_RISK,O15;O14;O05;O24,O15 Q2/Q3/Q5; O14 Q1; O24 Q4/Q5,评测盲题、公共知识及真实用户增长实验混用污染测试和隐私,按题族独立split，盲测隔离；线上实验不自动成为训练/评测许可,独立样本、来源、评测和实验审查,OPEN_CANDIDATE,NOT_RUN
+OC-23,P1,HANDOFF_RISK,O19;O13;O06;O18,O19 Q6; O13 Q5; O06 Q6; O18 Q4,配置刷新可能重挂载计时、作答、Agent或支付操作,稳定业务ID，配置与业务会话版本分离；旧报价、在途、试卷固定版本保留,跨端恢复及重复提交验收,OPEN_CANDIDATE,NOT_RUN
+OC-24,P0,HANDOFF_RISK,O22;O23;O01;O04,O22 Q2/Q6; O23 Q7; O01 Q9; O04 Q4,Owner搜索/统计/导出或AI摘要可能泄漏对象存在或私材,先授权后检索与计数，按目的字段隔离；差分/小样本抑制；导出另审,跨租户、差分、撤权与日志测试,OPEN_CANDIDATE,NOT_RUN
