@@ -1,0 +1,161 @@
+{
+  "scope": "26 executed pure synthetic reference checks; not actual app, verification engine, model, privacy, billing, rendering, concurrency or security tests",
+  "checks": [
+    {
+      "case": "all necessary PASS",
+      "actual": true,
+      "expected": true,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "missing obligation",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "unknown blocks",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "empty obligations rejected",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "failed check blocks",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "blocked check",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "AND group incomplete",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "OR alternative sufficient",
+      "actual": true,
+      "expected": true,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "all task obligations",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "actual source outside grant",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "stale epoch",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "original domain at 1",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "sqrt x squared at negative x",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "reference fraction",
+      "actual": "1/2",
+      "expected": "1/2",
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "source codepoint slice",
+      "actual": "中😀",
+      "expected": "中😀",
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "split UTF8",
+      "actual": "积分∫",
+      "expected": "积分∫",
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "truncated UTF8 rejected",
+      "actual": true,
+      "expected": true,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "zero numerator with denominator",
+      "actual": "0",
+      "expected": "0",
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "zero denominator represented NA",
+      "actual": null,
+      "expected": null,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "answerable success not coverage",
+      "actual": "1/2",
+      "expected": "1/2",
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "published error share",
+      "actual": "1/5",
+      "expected": "1/5",
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "zero events 100 upper 95 percent",
+      "actual": 2.95,
+      "expected": 2.95,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "root budget including unknown",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "unique loss keys",
+      "actual": 2,
+      "expected": 2,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "dedup 408 logical questions",
+      "actual": 2,
+      "expected": 2,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "different canonical payload",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    }
+  ]
+}
