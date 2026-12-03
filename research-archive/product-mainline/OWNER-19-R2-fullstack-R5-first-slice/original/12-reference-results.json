@@ -1,0 +1,58 @@
+{
+  "fixed_commit": "32b8c247139121c8ee08c9ffb6c8ffbe7292735e",
+  "scope": "local research reference, NOT_RUN actual software",
+  "checks": [
+    {
+      "id": "R5-C01",
+      "pass": true,
+      "detail": "exact historical group identities, 67 families; no new grants"
+    },
+    {
+      "id": "R5-C02",
+      "pass": true,
+      "detail": "all O07 original logical field identifiers"
+    },
+    {
+      "id": "R5-C03",
+      "pass": true,
+      "detail": "12 detailed existing group samples"
+    },
+    {
+      "id": "R5-C04",
+      "pass": true,
+      "detail": "20 existing O07 scene candidates mapped to component families"
+    },
+    {
+      "id": "R5-C05",
+      "pass": true,
+      "detail": "LRU independent last-access reference, 9 faults and 5 replacements"
+    },
+    {
+      "id": "R5-C06",
+      "pass": true,
+      "detail": "AVL inorder and BF independent tree traversal; final balanced"
+    },
+    {
+      "id": "R5-C07",
+      "pass": true,
+      "detail": "analytic vs RK4 maximum absolute error 6.03087024764e-12 (sampled)"
+    },
+    {
+      "id": "R5-GIF-12",
+      "pass": true,
+      "detail": "09-lru-reference.gif: 12 frames, (960, 540); file decodable, not browser runtime test"
+    },
+    {
+      "id": "R5-GIF-4",
+      "pass": true,
+      "detail": "10-avl-reference.gif: 4 frames, (960, 540); file decodable, not browser runtime test"
+    },
+    {
+      "id": "R5-GIF-10",
+      "pass": true,
+      "detail": "11-control-reference.gif: 10 frames, (960, 540); file decodable, not browser runtime test"
+    }
+  ],
+  "max_abs_sample_error": 6.0308702476419285e-12,
+  "runtime_status": "NOT_RUN"
+}

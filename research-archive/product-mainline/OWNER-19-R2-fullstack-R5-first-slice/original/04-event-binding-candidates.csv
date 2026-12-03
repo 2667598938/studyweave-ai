@@ -1,0 +1,13 @@
+﻿local_research_alias,producer,fact,candidate_fields,idempotency_identity,consumer,blocking_invariant,owner_cross,actual
+R5-EVT-01,Core compute,run input accepted,"run_id,generation",request_key + input_hash,run-state projection,late old generation cannot replace current,OC-09;OC-23,NOT_RUN; official event IDs pending authority crosswalk
+R5-EVT-02,Core compute,trace ready,"run_id,generation,trace_hash",run_id + trace digest,U34 renderer,recheck current authorization and reveal,OC-11;OC-12,NOT_RUN; official event IDs pending authority crosswalk
+R5-EVT-03,Core compute,receipt UNKNOWN,"run_id,receipt_ref",original operation,query original receipt,no new run or pretend failure,OC-09,NOT_RUN; official event IDs pending authority crosswalk
+R5-EVT-04,Learning/PRACTICE,prediction submitted,"prediction_id,submitted_receipt",prediction_id,prediction panel,not equal to mastery,OC-12;OC-22,NOT_RUN; official event IDs pending authority crosswalk
+R5-EVT-05,PRACTICE,answer revealed,"question_family_ref,exposure_ref",domain exposure identity,independent evidence gate,seek cannot remove exposure,OC-12;OC-22,NOT_RUN; official event IDs pending authority crosswalk
+R5-EVT-06,O15,verification receipt,"obligation_id,verification_run_id,result_status",verification obligation,O07 quality inspector,all necessary checks; no self-review,OC-12,NOT_RUN; official event IDs pending authority crosswalk
+R5-EVT-07,Core release,publication committed,"release_id,revision,authority_receipt",release operation,O19 dependency projection,approval and propagation separate,OC-02;OC-20,NOT_RUN; official event IDs pending authority crosswalk
+R5-EVT-08,Source/license authority,qualification withdrawn,"scene_ref,license_epoch",source withdrawal generation,cache/asset invalidation,deny new/read delivery; retain legal history,OC-11;OC-14,NOT_RUN; official event IDs pending authority crosswalk
+R5-EVT-09,Core control,cancel decision,"run_id,control_epoch",existing run control operation,O13 status,already sent may produce fee/result,OC-09;OC-23,NOT_RUN; official event IDs pending authority crosswalk
+R5-EVT-10,Core ledger,grant committed,"obligation_key,grant_id,issued_yc",original grant obligation,O18 authorized projection,no duplicate by worker or revision,OC-08;OC-10,NOT_RUN; official event IDs pending authority crosswalk
+R5-EVT-11,Core ledger,settlement receipt,"execution_id,receipt_ref",existing public charge unit,O18 usage projection,UNKNOWN not 0; no attempt-based debit,OC-09;OC-10,NOT_RUN; official event IDs pending authority crosswalk
+R5-EVT-12,Core assessment,exam lock changed,"attempt reference,authorization epoch",domain lock revision,all answer consumers,"hide prior caches, aria and export",OC-11;OC-12,NOT_RUN; official event IDs pending authority crosswalk

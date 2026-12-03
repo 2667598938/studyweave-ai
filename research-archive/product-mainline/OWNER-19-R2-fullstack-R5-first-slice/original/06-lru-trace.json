@@ -1,0 +1,326 @@
+{
+  "model": "LRU; fixed R11 reference sequence; physical slots shown separately from recency",
+  "capacity": 4,
+  "input": [
+    0,
+    1,
+    2,
+    7,
+    0,
+    5,
+    3,
+    5,
+    0,
+    2,
+    7,
+    6
+  ],
+  "trace": [
+    {
+      "step": 1,
+      "page": 0,
+      "event": "load",
+      "evicted": null,
+      "slots_before": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "slots": [
+        0,
+        null,
+        null,
+        null
+      ],
+      "recency": [
+        0
+      ],
+      "faults": 1,
+      "replacements": 0
+    },
+    {
+      "step": 2,
+      "page": 1,
+      "event": "load",
+      "evicted": null,
+      "slots_before": [
+        0,
+        null,
+        null,
+        null
+      ],
+      "slots": [
+        0,
+        1,
+        null,
+        null
+      ],
+      "recency": [
+        0,
+        1
+      ],
+      "faults": 2,
+      "replacements": 0
+    },
+    {
+      "step": 3,
+      "page": 2,
+      "event": "load",
+      "evicted": null,
+      "slots_before": [
+        0,
+        1,
+        null,
+        null
+      ],
+      "slots": [
+        0,
+        1,
+        2,
+        null
+      ],
+      "recency": [
+        0,
+        1,
+        2
+      ],
+      "faults": 3,
+      "replacements": 0
+    },
+    {
+      "step": 4,
+      "page": 7,
+      "event": "load",
+      "evicted": null,
+      "slots_before": [
+        0,
+        1,
+        2,
+        null
+      ],
+      "slots": [
+        0,
+        1,
+        2,
+        7
+      ],
+      "recency": [
+        0,
+        1,
+        2,
+        7
+      ],
+      "faults": 4,
+      "replacements": 0
+    },
+    {
+      "step": 5,
+      "page": 0,
+      "event": "hit",
+      "evicted": null,
+      "slots_before": [
+        0,
+        1,
+        2,
+        7
+      ],
+      "slots": [
+        0,
+        1,
+        2,
+        7
+      ],
+      "recency": [
+        1,
+        2,
+        7,
+        0
+      ],
+      "faults": 4,
+      "replacements": 0
+    },
+    {
+      "step": 6,
+      "page": 5,
+      "event": "replace",
+      "evicted": 1,
+      "slots_before": [
+        0,
+        1,
+        2,
+        7
+      ],
+      "slots": [
+        0,
+        5,
+        2,
+        7
+      ],
+      "recency": [
+        2,
+        7,
+        0,
+        5
+      ],
+      "faults": 5,
+      "replacements": 1
+    },
+    {
+      "step": 7,
+      "page": 3,
+      "event": "replace",
+      "evicted": 2,
+      "slots_before": [
+        0,
+        5,
+        2,
+        7
+      ],
+      "slots": [
+        0,
+        5,
+        3,
+        7
+      ],
+      "recency": [
+        7,
+        0,
+        5,
+        3
+      ],
+      "faults": 6,
+      "replacements": 2
+    },
+    {
+      "step": 8,
+      "page": 5,
+      "event": "hit",
+      "evicted": null,
+      "slots_before": [
+        0,
+        5,
+        3,
+        7
+      ],
+      "slots": [
+        0,
+        5,
+        3,
+        7
+      ],
+      "recency": [
+        7,
+        0,
+        3,
+        5
+      ],
+      "faults": 6,
+      "replacements": 2
+    },
+    {
+      "step": 9,
+      "page": 0,
+      "event": "hit",
+      "evicted": null,
+      "slots_before": [
+        0,
+        5,
+        3,
+        7
+      ],
+      "slots": [
+        0,
+        5,
+        3,
+        7
+      ],
+      "recency": [
+        7,
+        3,
+        5,
+        0
+      ],
+      "faults": 6,
+      "replacements": 2
+    },
+    {
+      "step": 10,
+      "page": 2,
+      "event": "replace",
+      "evicted": 7,
+      "slots_before": [
+        0,
+        5,
+        3,
+        7
+      ],
+      "slots": [
+        0,
+        5,
+        3,
+        2
+      ],
+      "recency": [
+        3,
+        5,
+        0,
+        2
+      ],
+      "faults": 7,
+      "replacements": 3
+    },
+    {
+      "step": 11,
+      "page": 7,
+      "event": "replace",
+      "evicted": 3,
+      "slots_before": [
+        0,
+        5,
+        3,
+        2
+      ],
+      "slots": [
+        0,
+        5,
+        7,
+        2
+      ],
+      "recency": [
+        5,
+        0,
+        2,
+        7
+      ],
+      "faults": 8,
+      "replacements": 4
+    },
+    {
+      "step": 12,
+      "page": 6,
+      "event": "replace",
+      "evicted": 5,
+      "slots_before": [
+        0,
+        5,
+        7,
+        2
+      ],
+      "slots": [
+        0,
+        6,
+        7,
+        2
+      ],
+      "recency": [
+        0,
+        2,
+        7,
+        6
+      ],
+      "faults": 9,
+      "replacements": 5
+    }
+  ]
+}

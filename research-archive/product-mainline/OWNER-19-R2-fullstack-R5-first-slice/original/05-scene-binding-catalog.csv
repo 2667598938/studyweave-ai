@@ -1,0 +1,21 @@
+﻿original_scene_id,discipline,scene,kind,component_family_candidate,visual_channels,must_assert,actual
+O07-X01,DS,并查集,A,C01,union/find逐步父指针,连通性保持,SCOPE_PENDING / NOT_RUN
+O07-X02,DS,开放定址哈希,A,C01,探查路径、墓碑,满表终止,SCOPE_PENDING / NOT_RUN
+O07-X03,CO,组相联Cache与LRU,A,C03,组槽和LRU序位双视图,组内替换；位宽验证,SCOPE_PENDING / NOT_RUN
+O07-X04,CO,浮点表示及舍入,A,C02,位字段、舍入选择,溢出及ties-to-even,SCOPE_PENDING / NOT_RUN
+O07-X05,OS,TLB与页表,A,C03,TLB、页表、页框三层,TLB miss与缺页区分,SCOPE_PENDING / NOT_RUN
+O07-X06,OS,有界缓冲区PV,A,C04,资源槽、信号量、进程,资源守恒,SCOPE_PENDING / NOT_RUN
+O07-X07,CN,滑动窗口与累计ACK,A,C05,字节区间、ACK和发送窗,半开区间及显式协议,SCOPE_PENDING / NOT_RUN
+O07-X08,CN,CRC,A,C02,异或除法步骤,零余数不保证无错误,SCOPE_PENDING / NOT_RUN
+O07-X09,CTRL,Routh首列及根,B,C09,表格、根位置双显示,零行/零首元拒绝简化模型,SCOPE_PENDING / NOT_RUN
+O07-X10,CTRL,状态反馈极点配置,B,C09,矩阵、极点、响应,维数及反馈符号,SCOPE_PENDING / NOT_RUN
+O07-X11,M1,条件概率与全概率,B,C08,概率树及精确分数,零概率拒算,SCOPE_PENDING / NOT_RUN
+O07-X12,M1,二重积分换序,B,C06,区域与切片,重叠/定义域/可积条件,SCOPE_PENDING / NOT_RUN
+O07-X13,M2,矩阵秩与解空间,B,C07,阶梯形、自由变量,无解/唯一/多解,SCOPE_PENDING / NOT_RUN
+O07-X14,M2,分段函数连续可导,B,C06,单侧极限与差商,断点不可连线,SCOPE_PENDING / NOT_RUN
+O07-X15,E1,指代及限定词,C,C10,文本锚点、作用域,歧义独审,SCOPE_PENDING / NOT_RUN
+O07-X16,E1,论证与让步,C,C10,主张/反驳/让步,不等作者最终立场,SCOPE_PENDING / NOT_RUN
+O07-X17,E2,图表口径与比较句,C,C10,图表单位、证据锚点,百分比与百分点区分,SCOPE_PENDING / NOT_RUN
+O07-X18,E2,阅读限定语辨析,C,C10,支持/反驳/未知,未测不等不存在,SCOPE_PENDING / NOT_RUN
+O07-X19,POL,概念条件与反例,C,C11,条件和反例矩阵,观点与事实分离,SCOPE_PENDING / NOT_RUN
+O07-X20,POL,政策阶段时间线,C,C11,发布/实施/观察/评估,不把计划作已实施,SCOPE_PENDING / NOT_RUN

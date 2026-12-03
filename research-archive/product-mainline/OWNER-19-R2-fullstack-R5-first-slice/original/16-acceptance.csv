@@ -1,0 +1,21 @@
+﻿id,track,stimulus,expected,software_status
+R5-A01,T1,旧epoch请求trace,拒绝交付，审计拒绝原因,NOT_RUN
+R5-A02,T1,揭示前请求display_values,不下发隐藏答案或ARIA文本,NOT_RUN
+R5-A03,T1,跨主体请求prediction,拒绝；Owner默认仅脱敏,NOT_RUN
+R5-A04,T1,旧scene revision未具资格,不能新运行；合法旧证据独立,NOT_RUN
+R5-A05,T1,无真实水位统计,UNKNOWN非0,NOT_RUN
+R5-A06,T2,重复receipt事件,去重传输且原义务只一次,NOT_RUN
+R5-A07,T2,新generation先完成旧generation后到,仅当前generation更新画布,NOT_RUN
+R5-A08,T2,外发SEND_STARTED后超时,UNKNOWN；查原请求不另发,NOT_RUN
+R5-A09,T2,确认后权限撤销,阻新领取和交付,NOT_RUN
+R5-A10,T2,取消且在途费用未决,保留独立费用和业务事实,NOT_RUN
+R5-A11,T2,发布审核人等于作者,拒绝实际发布,NOT_RUN
+R5-A12,T2,重复奖励不同模板rev,稳定业务义务去重,NOT_RUN
+R5-A13,T3,LRU步6访问5,淘汰1；物理槽与LRU序位区分,NOT_RUN
+R5-A14,T3,"AVL 30,20,10",右旋，根20，平衡因子均0,NOT_RUN
+R5-A15,T3,二阶临界阻尼样例,模型单位及解析/数值结果满足独立容差,NOT_RUN
+R5-A16,T3,减少动态偏好,静态逐步表不丢关键事件,NOT_RUN
+R5-A17,T3,回看已揭示状态,曝光不回滚,NOT_RUN
+R5-A18,T3,未知账本回执,禁止到账庆祝,NOT_RUN
+R5-A19,T3,窄屏和200%缩放,核心按钮、焦点和状态可读,NOT_RUN
+R5-A20,T3,动效/更换主题中考试计时,不重置考试和业务状态,NOT_RUN
