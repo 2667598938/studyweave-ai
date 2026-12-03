@@ -1,0 +1,137 @@
+{
+  "scope": "22 executed synthetic arithmetic/set/boolean/hash checks; no actual media parser, scanner, model, ASR/TTS, animation runtime, exam, billing or application executed",
+  "checks": [
+    {
+      "case": "image MiB bytes",
+      "actual": 10485760,
+      "expected": 10485760,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "pixel limit",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "file count",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "audio duration",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "source subset",
+      "actual": true,
+      "expected": true,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "new version not allowed",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "unscanned even if granted",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "expiry boundary",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "corrected digest differs",
+      "actual": true,
+      "expected": true,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "fraction original domain at one",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "matrix compatibility",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "percentage points",
+      "actual": 10,
+      "expected": 10,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "relative growth",
+      "actual": "1/2",
+      "expected": "1/2",
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "actual used scope",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "unique 408 objects",
+      "actual": 2,
+      "expected": 2,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "stale generation",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "registered components only",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "actual trace requires run",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "playback original fee units",
+      "actual": 0,
+      "expected": 0,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "remaining root budget",
+      "actual": 500,
+      "expected": 500,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "exam locked related",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "unknown scan not safe",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    }
+  ]
+}
