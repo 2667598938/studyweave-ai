@@ -1,0 +1,18 @@
+# 自由动画增补研究归档（部分，待二进制传输）
+父提交 1bd51a835ddfe94c2d3f9e32a46df21eabfcf08c。本地原ZIP 90924字节，15份内部原件（含清单），14/14 SHA256一致、CRC通过、目录逐字节一致。13份文本对象已按本地Git Blob SHA无损创建。远端逐文件读回待执行。原清单照原件保存，不伪造为完整归档。
+|原件|预期Git Blob SHA|
+|---|---|
+|00-README.md|18e14dc51e636f06542a492eacc5467c52cc3798|
+|01-animation-authoring-contract.md|1eb7022b3fed5acd0cd3e00527675548ac456e06|
+|02-track-integration.md|7039504cde6aa4b50dc6ffe6bc1b8b207a70aa87|
+|03-source-register.md|fec632ac0056d0d7c4adf6c498cc2677ddf46963|
+|04-animation-studio-prototype.html|ea8eeb4646f9b703305496cf3f679a7624a7630d|
+|05-action-contract.csv|8cffc511b03c9362b8f545ba5013a26635f64a19|
+|06-field-samples.csv|2d11ff8cd4ea8661eeb8d75fc69263fab318dee5|
+|07-event-candidates.csv|16f3526fc27629fea63e0dc4222f4fc7008f6292|
+|08-binary-search-trace.json|8af5551d3cc4d3a47e17fe9b9932fa577c308439|
+|09-integral-trace.json|0811c060dc5eb1961a6d2f36efbc13a2055dfe66|
+|12-acceptance.csv|7548e2247356fed1752d8a79659a4ff043a4664a|
+|13-prototype-reference-checks.json|e62d1f65bd96ee2bb97857929058b8d41a09ff47|
+|SHA256SUMS.txt|bf55eaa041b45d871bada966ce10238c1c477ff6|
+待传输3份原始二进制对象：原ZIP 79ec1d8659f37fc60f0179445b8897c53f673e8c；10-binary-search-reference.gif a2b22555568b57e442c723e1b3cc42ea8b70e786；11-integral-reference.gif 0d3daa7c0f5fb7d9a996ef684f9af8eb13e051ef。容器无GitHub网络，连接器需要原始Base64，当前无可读传输文本入口；保留原件及本地无损传输备份，不重制、不改摘要。未完成16/16远端核验前不视为归档通过，不开展新的研究原件生产。

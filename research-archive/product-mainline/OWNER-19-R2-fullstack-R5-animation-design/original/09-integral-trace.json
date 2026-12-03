@@ -1,0 +1,82 @@
+{
+  "kind": "SYNTHETIC",
+  "f": "x^2",
+  "interval": [
+    0,
+    2
+  ],
+  "method": "midpoint",
+  "rows": [
+    {
+      "n": 2,
+      "dx": "1",
+      "midpoints": [
+        "1/2",
+        "3/2"
+      ],
+      "approx": "5/2",
+      "exact": "8/3",
+      "error": "1/6",
+      "independent_closed_form_match": true
+    },
+    {
+      "n": 4,
+      "dx": "1/2",
+      "midpoints": [
+        "1/4",
+        "3/4",
+        "5/4",
+        "7/4"
+      ],
+      "approx": "21/8",
+      "exact": "8/3",
+      "error": "1/24",
+      "independent_closed_form_match": true
+    },
+    {
+      "n": 8,
+      "dx": "1/4",
+      "midpoints": [
+        "1/8",
+        "3/8",
+        "5/8",
+        "7/8",
+        "9/8",
+        "11/8",
+        "13/8",
+        "15/8"
+      ],
+      "approx": "85/32",
+      "exact": "8/3",
+      "error": "1/96",
+      "independent_closed_form_match": true
+    },
+    {
+      "n": 16,
+      "dx": "1/8",
+      "midpoints": [
+        "1/16",
+        "3/16",
+        "5/16",
+        "7/16",
+        "9/16",
+        "11/16",
+        "13/16",
+        "15/16",
+        "17/16",
+        "19/16",
+        "21/16",
+        "23/16",
+        "25/16",
+        "27/16",
+        "29/16",
+        "31/16"
+      ],
+      "approx": "341/128",
+      "exact": "8/3",
+      "error": "1/384",
+      "independent_closed_form_match": true
+    }
+  ],
+  "reference": "integral x\u00b2=8/3; midpoint closed form"
+}

@@ -1,0 +1,83 @@
+{
+  "scope": "isolated synthetic HTML research prototype, not production software acceptance",
+  "browser": "local Chromium headless",
+  "results": [
+    {
+      "check": "sample_four_layers",
+      "pass": true
+    },
+    {
+      "check": "sample_three_frames",
+      "pass": true
+    },
+    {
+      "check": "blank_canvas",
+      "pass": true
+    },
+    {
+      "check": "create_rectangle",
+      "pass": true
+    },
+    {
+      "check": "create_circle",
+      "pass": true
+    },
+    {
+      "check": "insert_keyframe",
+      "pass": true
+    },
+    {
+      "check": "render_position",
+      "pass": true
+    },
+    {
+      "check": "interpolation",
+      "pass": true
+    },
+    {
+      "check": "drag_writes_keyframe",
+      "pass": true
+    },
+    {
+      "check": "json_export",
+      "pass": true
+    },
+    {
+      "check": "delete_frame",
+      "pass": true
+    },
+    {
+      "check": "delete_layer",
+      "pass": true
+    },
+    {
+      "check": "play_pause",
+      "pass": true
+    },
+    {
+      "check": "rewind",
+      "pass": true
+    },
+    {
+      "check": "desktop_no_overflow",
+      "pass": true
+    },
+    {
+      "check": "mobile_no_overflow",
+      "pass": true
+    },
+    {
+      "check": "no_page_error",
+      "pass": true
+    },
+    {
+      "check": "no_network_requests",
+      "pass": true
+    }
+  ],
+  "passed": 18,
+  "total": 18,
+  "page_errors": [],
+  "external_requests": [],
+  "production_status": "NOT_RUN"
+}

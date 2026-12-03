@@ -1,0 +1,17 @@
+﻿group,original_boundary,original_intent,candidate_inputs,identity_candidate,authoritative_output_candidate,negative_guard,status
+O05-ACT-01,READ,owner.coverage.query,"scope_release,obligation,as_of",read projection/watermark,授权覆盖清单及未知分母,只读；不能凭已登记数量算完整率,NOT_RUN_NO_NEW_AUTHORITY
+O05-ACT-02,DRAFT_OR_PREVIEW,owner.content.draft,"source_id,rights_epoch,knowledge_id,base_revision",draft_id/base_revision CAS,来源及知识草稿修订,无来源许可不能晋升公开,NOT_RUN_NO_NEW_AUTHORITY
+O05-ACT-03,APPROVAL_PREVIEW,owner.content.publish.preview,"manifest_hash,expected_head,review_ref,rights_epoch",release_id + frozen payload,申请预览；Core实际激活回执独立,作者不可自审；草稿不生效,NOT_RUN_NO_NEW_AUTHORITY
+O05-ACT-04,APPROVAL_PREVIEW,owner.content.withdraw.preview,"knowledge_revision,scope,reason,evidence_ref",restriction operation + impact obligation,撤回申请和影响预览,不删除独立作答；未知查原回执,NOT_RUN_NO_NEW_AUTHORITY
+O05-ACT-05,APPROVAL_PREVIEW,owner.index.rebuild.preview,"scope,active_head,source_epoch,index_generation",registered rebuild operation,O14准备/切换回执,旧索引不得绕过撤回,NOT_RUN_NO_NEW_AUTHORITY
+O06-ACT-01,DRAFT_OR_PREVIEW,owner.question.import.preview,"source_id,raw_sha256,rights_epoch,batch_item",batch item + payload hash,合法题源/去重候选,不冒充真题；私人题不得晋升,NOT_RUN_NO_NEW_AUTHORITY
+O06-ACT-02,DRAFT_OR_PREVIEW,owner.exam.blueprint.draft,"question_revision,rubric_revision,scope,base_revision",draft_id + CAS,组卷蓝图及评分草稿,不更改已固定卷及原始评分,NOT_RUN_NO_NEW_AUTHORITY
+O06-ACT-03,APPROVAL_PREVIEW,owner.question.publish.preview,"frozen_manifest,quality_review,rights_epoch",release_id + expected_head,批准/激活/传播各自回执,禁止答案泄露或AI代审,NOT_RUN_NO_NEW_AUTHORITY
+O06-ACT-04,APPROVAL_PREVIEW,owner.question.withdraw.preview,"target_revision,defect_ref,impact_scope",restriction and regrade obligation separate,限制及复评申请预览,原成绩保留；逐义务复评,NOT_RUN_NO_NEW_AUTHORITY
+O08-ACT-01,DRAFT_OR_PREVIEW,owner.incident.draft,"report_ref,defect_targets,scope_revision,evidence",incident_id + evidence version,事故草稿和影响水位,未证不自动确认损害,NOT_RUN_NO_NEW_AUTHORITY
+O08-ACT-02,APPROVAL_PREVIEW,owner.content.restrict.preview,"incident_id,target_revision,scope,reason",registered restriction operation,限制申请和真实回执分开,P0不自动获得E权限,NOT_RUN_NO_NEW_AUTHORITY
+O08-ACT-03,DRAFT_OR_PREVIEW,owner.incident.remediation.draft,"incident_id,impact_obligation,revision,plan",remediation draft / independent obligation,修订/通知/复测草稿,不发送、不改分、不自动补偿,NOT_RUN_NO_NEW_AUTHORITY
+O08-ACT-04,APPROVAL_PREVIEW,owner.incident.restore.preview,"incident_id,new_revision,verification,open_obligations",restoration application + expected head,恢复与关闭预览,关键未知未决不得关闭,NOT_RUN_NO_NEW_AUTHORITY
+O19-ACT-01,DRAFT_OR_PREVIEW,owner.release.draft,"definition_key,base_revision,props,scope",draft revision + CAS,配置草稿,视觉不得覆盖账本/考试事实,NOT_RUN_NO_NEW_AUTHORITY
+O19-ACT-02,APPROVAL_PREVIEW,owner.release.publish.preview,"manifest_hash,expected_heads,epoch,review",release id + frozen payload,准备/激活/传播回执,回滚不复活撤权；独审,NOT_RUN_NO_NEW_AUTHORITY
+O19-ACT-03,HUMAN_EMERGENCY,owner.feature.freeze.preview,"registered restrictive capability,target,scope,reason",existing human-authorized operation,人类紧急限制预览,AI不能执行E；未注册拒绝,NOT_RUN_NO_NEW_AUTHORITY

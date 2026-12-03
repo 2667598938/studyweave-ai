@@ -1,3 +1,7 @@
+# R5自由动画增补签核与部分归档（2026-12-04）
+Q1–Q5批准候选规则，累计28/144动作组详细候选；48字段样本、8事件候选、2真实可复算合成轨迹及GIF、18项本地交互参考检查，16项实际软件验收NOT_RUN。原件对象13/16准备入库，ZIP及2份GIF二进制传输待完成，实际远端核验后方可继续新增研究。见[签核](OWNER-19-R2-fullstack-R5-animation-design/owner-signoff.md)、[归档核验](OWNER-19-R2-fullstack-R5-animation-design/archive-verification.md)。OWNER-02 Q7暂缓，OWNER-CROSS 0/24，LEARN-CROSS及S7门保持，10 PAUSED/0 READY；不开发、不修改main。
+
+## 历史状态（原样保留）
 # 全栈低代码 R5 首批签核（2026-12-04）
 Q1–Q6候选规则获准；144组动作身份对账，12组精确合同样板，115动画领域字段，20场景候选，3份GIF及真实参考轨迹；20项实际软件验收NOT_RUN，10项离线参考检查非软件通过。新增动画自由设计边界与编辑器深化需求待研究，参见[签核](OWNER-19-R2-fullstack-R5-first-slice/owner-signoff.md)、[归档核验](OWNER-19-R2-fullstack-R5-first-slice/archive-verification.md)。原件远端核验通过后继续R5，新增成果另行授权。OWNER-02 Q7暂缓、OWNER-CROSS 0/24、LEARN-CROSS与S7保持；10 PAUSED/0 READY，不开发、不修改main。
 
