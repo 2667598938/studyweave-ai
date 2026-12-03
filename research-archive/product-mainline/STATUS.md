@@ -1,4 +1,11 @@
 # 主线签核叠加（独立研究分支）
+2026-12-03：正式产品规则59/67，ACCOUNT、PLAN、LEARN、PRACTICE、KNOW、AI各6/6，SERVICE 7/7，Owner 16/24（01、03、04、05、06、07、08、09、10、11、12、13、14、15、16、17）。OWNER-17九项及整体批准，见 [正式签核](OWNER-17-R1/owner-signoff.md) 与 [产品合同](OWNER-17-R1/original/01-product-contract.md)；97项实际软件验收NOT_RUN，不代表实际支付、退款、财务或生产资格。OWNER-02 Q7暂缓（8/9部分签核，不计完成）；main仍18/67；LEARN-CROSS DEFERRED_REMEDIATION；10项实施PAUSED、READY=0；全部安全、隐私、实施和发布闸门保持。
+
+## 本轮活动与下一步
+归档OWNER-17原ZIP、13份内部文件、签核及内附验证证据。仅在实际推送成功及远端逐文件回读核验通过后继续OWNER-18 YC账本与额度纯产品研究。新增研究单独征求授权；不开发业务代码、不修改main、不恢复实施。见 [ZIP清单](ORIGINAL-ZIP-SHA256SUMS.txt)。
+
+## 上轮状态及历史（原样保留）
+# 主线签核叠加（独立研究分支）
 2026-12-03：正式产品规则58/67，ACCOUNT、PLAN、LEARN、PRACTICE、KNOW、AI各6/6，SERVICE 7/7，Owner 15/24（01、03、04、05、06、07、08、09、10、11、12、13、14、15、16）。OWNER-16九项及整体批准，见 [正式签核](OWNER-16-R1/owner-signoff.md) 与 [产品合同](OWNER-16-R1/original/01-product-contract.md)；93项实际软件验收NOT_RUN，不代表实际商品可售或交易资格。OWNER-02 Q7暂缓（8/9部分签核，不计完成）；main仍18/67；LEARN-CROSS DEFERRED_REMEDIATION；10项实施PAUSED、READY=0；全部安全、隐私、实施和发布闸门保持。
 
 ## 本轮活动与下一步

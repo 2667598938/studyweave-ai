@@ -1,0 +1,164 @@
+{
+  "kind": "LIMITED_OFFLINE_REFERENCE_NOT_RUNTIME_PROOF",
+  "checks": [
+    {
+      "name": "18元包剩余50万退款",
+      "actual": 1200,
+      "expected": 1200,
+      "pass": true
+    },
+    {
+      "name": "三次累计尾差",
+      "actual": [
+        33,
+        33,
+        34
+      ],
+      "expected": [
+        33,
+        33,
+        34
+      ],
+      "pass": true
+    },
+    {
+      "name": "全部退款守恒",
+      "actual": 100,
+      "expected": 100,
+      "pass": true
+    },
+    {
+      "name": "不足1分不自动回收",
+      "actual": 0,
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "name": "原本金1000已退300未决400新400超限",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "原本金边界",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "赠额半量比例上界",
+      "actual": 50000,
+      "expected": 50000,
+      "pass": true
+    },
+    {
+      "name": "赠额可证未用量上界",
+      "actual": 12000,
+      "expected": 12000,
+      "pass": true
+    },
+    {
+      "name": "会员3000分真实剩余2/3",
+      "actual": 2000,
+      "expected": 2000,
+      "pass": true
+    },
+    {
+      "name": "渠道余额守恒",
+      "actual": 2300,
+      "expected": 2300,
+      "pass": true
+    },
+    {
+      "name": "内部转账不新增收入",
+      "actual": 1200,
+      "expected": 1200,
+      "pass": true
+    },
+    {
+      "name": "跨日资金在途",
+      "actual": 500,
+      "expected": 500,
+      "pass": true
+    },
+    {
+      "name": "原lot守恒",
+      "actual": 200,
+      "expected": 200,
+      "pass": true
+    },
+    {
+      "name": "退款预占后可用及退款hold",
+      "actual": [
+        75,
+        55
+      ],
+      "expected": [
+        75,
+        55
+      ],
+      "pass": true
+    },
+    {
+      "name": "退款回收后原lot守恒",
+      "actual": 200,
+      "expected": 200,
+      "pass": true
+    },
+    {
+      "name": "释放过期hold转expired",
+      "actual": 30,
+      "expected": 30,
+      "pass": true
+    },
+    {
+      "name": "相等合计不能抵消行差异",
+      "actual": [
+        20,
+        -20
+      ],
+      "expected": [
+        20,
+        -20
+      ],
+      "pass": true
+    },
+    {
+      "name": "重复付款事实与唯一义务",
+      "actual": [
+        2,
+        1
+      ],
+      "expected": [
+        2,
+        1
+      ],
+      "pass": true
+    },
+    {
+      "name": "验收唯一ID",
+      "actual": 97,
+      "expected": 97,
+      "pass": true
+    },
+    {
+      "name": "验收全部NOT_RUN",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "来源摘要结构",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "状态转换去重",
+      "actual": 54,
+      "expected": 54,
+      "pass": true
+    }
+  ],
+  "actual_software_acceptance": "NOT_RUN"
+}
