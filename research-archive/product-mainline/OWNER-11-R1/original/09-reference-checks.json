@@ -1,0 +1,101 @@
+{
+  "scope": "离线布尔/整数及合同参考判据，不调用模型、不验证生产权限、没有真实软件验收",
+  "checks": [
+    {
+      "name": "all synthetic gates true",
+      "actual": true,
+      "expected": true,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "name": "one missing gate 1",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "name": "one missing gate 2",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "name": "one missing gate 3",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "name": "one missing gate 4",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "name": "one missing gate 5",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "name": "one missing gate 6",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "name": "one missing gate 7",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "name": "one missing gate 8",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "name": "unknown not zero",
+      "actual": "RECONCILE",
+      "expected": "RECONCILE",
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "name": "confirmed unstarted",
+      "actual": "RELEASE_CANDIDATE",
+      "expected": "RELEASE_CANDIDATE",
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "name": "rotation old permit invalid",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "name": "two revocation receipts required",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "name": "two receipts confirmed",
+      "actual": true,
+      "expected": true,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "name": "budget holds constrain new work",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "name": "owner work no personal debit",
+      "actual": 0,
+      "expected": 0,
+      "status": "PASS_REFERENCE_ONLY"
+    }
+  ]
+}
