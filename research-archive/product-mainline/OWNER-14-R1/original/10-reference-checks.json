@@ -1,0 +1,148 @@
+{
+  "scope": "有限合成逻辑与算术/结构检查；不是生产软件、并发、ANN或教学测试",
+  "synthetic_rank_scores": {
+    "A": 0.03252247488101534,
+    "B": 0.032266458495966696,
+    "D": 0.03200204813108039
+  },
+  "checks": [
+    {
+      "name": "hard partition exact top2",
+      "actual": [
+        "A",
+        "B"
+      ],
+      "expected": [
+        "A",
+        "B"
+      ],
+      "pass": true
+    },
+    {
+      "name": "forbidden omitted",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "RRF stable order",
+      "actual": [
+        "A",
+        "B",
+        "D"
+      ],
+      "expected": [
+        "A",
+        "B",
+        "D"
+      ],
+      "pass": true
+    },
+    {
+      "name": "semantic recall@2",
+      "actual": 1.0,
+      "expected": 1.0,
+      "pass": true
+    },
+    {
+      "name": "ANN recall@2 synthetic",
+      "actual": 0.5,
+      "expected": 0.5,
+      "pass": true
+    },
+    {
+      "name": "same point count unequal IDs",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "same dimension unequal profile",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "zero denominator",
+      "actual": null,
+      "expected": null,
+      "pass": true
+    },
+    {
+      "name": "default extraction/use",
+      "actual": [
+        false,
+        false
+      ],
+      "expected": [
+        false,
+        false
+      ],
+      "pass": true
+    },
+    {
+      "name": "only extraction allowed",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "rollback with tombstone",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "stale epoch write",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "same scope actual subset",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "ungranted actual source",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "missing cleanup evidence",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "name": "independent original retained",
+      "actual": [
+        "own"
+      ],
+      "expected": [
+        "own"
+      ],
+      "pass": true
+    },
+    {
+      "name": "all planned tests not run",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "name": "unique IDs",
+      "actual": 77,
+      "expected": 77,
+      "pass": true
+    },
+    {
+      "name": "source SHA lengths",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    }
+  ]
+}
