@@ -1,0 +1,22 @@
+{
+  "scope": "文档结构、有限合成算例；非软件测试",
+  "checks": {
+    "seven_tracks_ten_disciplines": "PASS",
+    "four_408_disciplines": "PASS",
+    "decision_coverage": "PASS",
+    "acceptance_unique_not_run": "PASS",
+    "transition_unique": "PASS",
+    "field_unique": "PASS",
+    "source_unique": "PASS",
+    "synthetic_blueprint_feasible_four_solutions": "PASS",
+    "synthetic_blueprint_infeasible_four_DS_distinct_families": "PASS",
+    "choose_two_of_three_five_points_effective_max": "PASS",
+    "stable_option_identity_after_reorder": "PASS",
+    "confirmed_pending_invalid_distinct": "PASS",
+    "cross_subject_dedup": "PASS",
+    "domain_exclusion_x1": "PASS",
+    "revision_replace_not_accumulate": "PASS"
+  },
+  "actual_acceptance": "NOT_RUN",
+  "limits": "未执行真实组卷器、OCR、考试锁、评分器、沙箱、权限、并发、通知、真实学科验证或生产发布"
+}
