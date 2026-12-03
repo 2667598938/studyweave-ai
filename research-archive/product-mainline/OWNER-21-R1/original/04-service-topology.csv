@@ -1,0 +1,15 @@
+candidate_service,signals,domain_authority,failure_boundary,actual_deployment
+Web/BFF,可达、首屏、错误、会话,O19/O22,降级展示,UNKNOWN
+Core/API,事务、权限、延迟、事件,对应业务域,拒新危险操作,UNKNOWN
+PostgreSQL候选,连接、锁、复制、存储、恢复,O20/S7,待核物理技术路线,UNKNOWN
+Redis,缓存、容量、驱逐,O13,不得作为账本,UNKNOWN
+Worker,队列、租约、积压,O13,不重试未知,UNKNOWN
+对象存储,对象可读、权限、容量,O23,不暴露私人附件,UNKNOWN
+RAG/检索,索引新鲜度、查询失败,O14/O05,不恢复撤回知识,UNKNOWN
+AI运行,运行、发送、结算、交付,O11/O12/O13/O18,不越权回退,UNKNOWN
+供应商,健康、限流、费用未知,O11/O12,探测不等商业资格,UNKNOWN
+通知,合法送达、积压,ACCOUNT06/O02,通道资格核验,UNKNOWN
+支付,接口故障、回调积压,O17/O18,不改资金事实,UNKNOWN
+身份,登录、恢复、风险,O03/O22,不降低认证,UNKNOWN
+教学与实验,渲染、计算、真实验证,O05/O07/O08,不以技术健康替代正确性,UNKNOWN
+监控自身,丢采、时钟、存储、规则执行,O21/O23,无观测不显示绿色,UNKNOWN
