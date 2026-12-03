@@ -1,3 +1,6 @@
+# P10-01 练测六族来源与378原验收追踪已核验
+[12项源锁](preparation/P10-01-PRACTICE-SOURCE-LOCK.csv) 251e16181acfcdffdf4779b3261b951590648039；[378原验收](preparation/P10-01-PRACTICE-ACCEPTANCE-TRACE.csv) be3b6c2f27deb9c4f97c153ed048f5d62928f76b；[权威边界](preparation/P10-01-PRACTICE-INPUT-BOUNDARY.md) b728003a0192ca24a33bd97a6c2af80a58df5f82。6族签核、6原合同、378唯一ID及原行，列宽异常0，全部NOT_RUN；纠正P01原合同定位。P10-02题库及套卷蓝图合同。原门及A0限定许可保持。
+
 # P9-05 学科学习工程候选交接已归档（P9准备切片5/5，正式合同与实际验收未冻结）
 [最终交接及开放门](preparation/P9-05-LEARN-HANDOFF-AND-OPEN-GATES.md) f926df9ef63c8b9c780daef0523f052392a74d55；[53项综合源锁](preparation/P9-SOURCE-LOCK.csv) 923dc68250a511b12ae8d0c39130ca2de83678e3。P9-01至04共10份成果重新核验blob 10/10匹配；162条原记录映射、12质量门候选、LRU参考12/12步；实际软件验收NOT_RUN，不能认定正式考纲/知识/真题/动画/实验/AI全部具资格。P9候选准备完成，剩余冻结及真实验证保留S7与LEARN-CROSS；P10-01待领取，本次未启动。A0限定预检、A1 BLOCKED，Muse未启动，原授权不变。
 
