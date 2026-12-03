@@ -1,3 +1,7 @@
+# R5 自由动画增补归档闭合（2026-12-04）
+16/16原件Git Blob SHA匹配，14/14内部成员及原ZIP独立SHA-256匹配，三份补档二进制原始Base64一致。固定核验提交 ba56151c6bfe1c4670e504da9e225a361874242a；见[归档回执](OWNER-19-R2-fullstack-R5-animation-design/archive-verification.md)。R5首批ZIP漏登总索引已修复。累计28/144精确动作候选，软件验收仍NOT_RUN；可恢复三轨纯研究。OWNER-02 Q7、OWNER-CROSS 0/24、LEARN-CROSS及S7门保持，10 PAUSED/0 READY，不开发、不修改main，新研究单独授权。
+
+## 历史状态（原样保留）
 # R5自由动画增补签核与部分归档（2026-12-04）
 Q1–Q5批准候选规则，累计28/144动作组详细候选；48字段样本、8事件候选、2真实可复算合成轨迹及GIF、18项本地交互参考检查，16项实际软件验收NOT_RUN。原件对象13/16准备入库，ZIP及2份GIF二进制传输待完成，实际远端核验后方可继续新增研究。见[签核](OWNER-19-R2-fullstack-R5-animation-design/owner-signoff.md)、[归档核验](OWNER-19-R2-fullstack-R5-animation-design/archive-verification.md)。OWNER-02 Q7暂缓，OWNER-CROSS 0/24，LEARN-CROSS及S7门保持，10 PAUSED/0 READY；不开发、不修改main。
 
