@@ -1,0 +1,201 @@
+{
+  "scope": "合成固定整数/集合判据及理想串行模型；未测试生产事务、网络或权限",
+  "checks": [
+    {
+      "name": "hard_filter_and_rank",
+      "actual": [
+        [
+          "B",
+          84000000
+        ],
+        [
+          "A",
+          77000000
+        ]
+      ],
+      "expected": [
+        [
+          "B",
+          84000000
+        ],
+        [
+          "A",
+          77000000
+        ]
+      ],
+      "status": "PASS",
+      "scope": "synthetic reference only"
+    },
+    {
+      "name": "excluded_candidate_does_not_change_score",
+      "actual": [
+        [
+          "B",
+          84000000
+        ],
+        [
+          "A",
+          77000000
+        ]
+      ],
+      "expected": [
+        [
+          "B",
+          84000000
+        ],
+        [
+          "A",
+          77000000
+        ]
+      ],
+      "status": "PASS",
+      "scope": "synthetic reference only"
+    },
+    {
+      "name": "stable_tie",
+      "actual": "A",
+      "expected": "A",
+      "status": "PASS",
+      "scope": "synthetic reference only"
+    },
+    {
+      "name": "weights_valid",
+      "actual": 10000,
+      "expected": 10000,
+      "status": "PASS",
+      "scope": "synthetic reference only"
+    },
+    {
+      "name": "local_only_rejects_external",
+      "actual": [
+        "LOCAL_TOOL",
+        "LOCAL_MODEL"
+      ],
+      "expected": [
+        "LOCAL_TOOL",
+        "LOCAL_MODEL"
+      ],
+      "status": "PASS",
+      "scope": "synthetic reference only"
+    },
+    {
+      "name": "round_once",
+      "actual": 1,
+      "expected": 1,
+      "status": "PASS",
+      "scope": "synthetic reference only"
+    },
+    {
+      "name": "integer_reference",
+      "actual": "4/5",
+      "expected": "4/5",
+      "status": "PASS",
+      "scope": "synthetic reference only"
+    },
+    {
+      "name": "work_waiver",
+      "actual": 100,
+      "expected": 100,
+      "status": "PASS",
+      "scope": "synthetic reference only"
+    },
+    {
+      "name": "activity_waiver_not_entitlement",
+      "actual": false,
+      "expected": false,
+      "status": "PASS",
+      "scope": "synthetic reference only"
+    },
+    {
+      "name": "root_remaining",
+      "actual": 10,
+      "expected": 10,
+      "status": "PASS",
+      "scope": "synthetic reference only"
+    },
+    {
+      "name": "root_after_settle",
+      "actual": 25,
+      "expected": 25,
+      "status": "PASS",
+      "scope": "synthetic reference only"
+    },
+    {
+      "name": "serial_budget_reference_11",
+      "actual": 1,
+      "expected": 1,
+      "status": "PASS",
+      "scope": "synthetic reference only"
+    },
+    {
+      "name": "serial_budget_reference_12",
+      "actual": 1,
+      "expected": 1,
+      "status": "PASS",
+      "scope": "synthetic reference only"
+    },
+    {
+      "name": "actual_cost_not_double_count",
+      "actual": 80,
+      "expected": 80,
+      "status": "PASS",
+      "scope": "synthetic reference only"
+    },
+    {
+      "name": "cap_insufficient",
+      "actual": false,
+      "expected": false,
+      "status": "PASS",
+      "scope": "synthetic reference only"
+    },
+    {
+      "name": "budget_open_target_frozen",
+      "actual": false,
+      "expected": false,
+      "status": "PASS",
+      "scope": "synthetic reference only"
+    },
+    {
+      "name": "original_cost_preserved",
+      "actual": true,
+      "expected": true,
+      "status": "PASS",
+      "scope": "synthetic reference only"
+    },
+    {
+      "name": "currency_minor_conversion",
+      "actual": "0.01",
+      "expected": "0.01",
+      "status": "PASS",
+      "scope": "synthetic reference only"
+    },
+    {
+      "name": "unknown_not_zero",
+      "actual": true,
+      "expected": true,
+      "status": "PASS",
+      "scope": "synthetic reference only"
+    },
+    {
+      "name": "half_open_adjacent",
+      "actual": false,
+      "expected": false,
+      "status": "PASS",
+      "scope": "synthetic reference only"
+    },
+    {
+      "name": "half_open_overlap",
+      "actual": true,
+      "expected": true,
+      "status": "PASS",
+      "scope": "synthetic reference only"
+    },
+    {
+      "name": "send_stop_before_decision",
+      "actual": false,
+      "expected": false,
+      "status": "PASS",
+      "scope": "synthetic reference only"
+    }
+  ]
+}
