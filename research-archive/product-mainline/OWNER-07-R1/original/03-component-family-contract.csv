@@ -1,0 +1,13 @@
+family,purpose,kind,input,result,validation,accessible_alternative,status
+C01,数组/序列/栈/树/图,A,整数/比较器/图/操作序列,事件、边、父指针、状态,排序稳定性、树无环、图算法条件,逐步表、邻接表,CANDIDATE_MAPPING_NOT_REGISTERED
+C02,位向量与逻辑/流水线,A,位宽、编码、时序、ISA简化,位模式、信号、周期,溢出、舍入、冒险、状态守恒,位表、时序表,CANDIDATE_MAPPING_NOT_REGISTERED
+C03,缓存/TLB/分页,A,容量、组路、地址/页序列,槽位、访问、命中、淘汰,LRU序位不等槽位，地址拆分,逐步表,CANDIDATE_MAPPING_NOT_REGISTERED
+C04,调度/资源队列,A,进程、事件、资源、策略,区段、状态、等待,单CPU约束、资源守恒、同分策略,事件列表,CANDIDATE_MAPPING_NOT_REGISTERED
+C05,协议与网络拓扑,A/C,报文事件、拓扑、明确协议,序号、窗口、路径、标注,字节区间、回绕、协议版本,文本轨迹/邻接表,CANDIDATE_MAPPING_NOT_REGISTERED
+C06,函数曲线与积分区域,B,受限AST、定义域、网格,采样、解析条件、积分值,断点、奇点、非收敛,公式及分段数表,CANDIDATE_MAPPING_NOT_REGISTERED
+C07,矩阵与空间几何,A/B,矩阵、向量、域,秩、变换、解集,奇异、病态、方向与面积,矩阵步骤表,CANDIDATE_MAPPING_NOT_REGISTERED
+C08,概率树与分布,B,事件/分布、seed、样本数,理论分数、频率、样本,归一、零条件、随机误差,概率表,CANDIDATE_MAPPING_NOT_REGISTERED
+C09,控制时频域/状态空间,B,模型、单位、初值、采样,响应、极点、状态、指标,模型域、稳定判定、边界和误差,数表/解析式,CANDIDATE_MAPPING_NOT_REGISTERED
+C10,句法、词义与语篇关系,C,授权原文、版本、锚点、关系,证据高亮、作用域、候选关系,原文位置、歧义、人审,编号原文,CANDIDATE_MAPPING_NOT_REGISTERED
+C11,政治概念与事件时间轴,C,来源、日期精度、事实/观点,事件、概念、依据,时效、事实与推论、因果限制,来源表,CANDIDATE_MAPPING_NOT_REGISTERED
+C12,固定分镜、静态图、音视频,D,许可素材、脚本、镜头、字幕,预制帧与来源、关键点,不冒充交互计算，音画一致,文字/字幕/静态图,CANDIDATE_MAPPING_NOT_REGISTERED

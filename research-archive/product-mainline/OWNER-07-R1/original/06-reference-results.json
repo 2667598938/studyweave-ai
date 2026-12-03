@@ -1,0 +1,504 @@
+{
+  "scope": "离线原创合成样例；非业务软件、非学科人审",
+  "results": [
+    {
+      "discipline": "DS",
+      "case": "稳定插入排序",
+      "input": [
+        [
+          3,
+          "a"
+        ],
+        [
+          1,
+          "b"
+        ],
+        [
+          3,
+          "c"
+        ],
+        [
+          2,
+          "d"
+        ],
+        [
+          1,
+          "e"
+        ]
+      ],
+      "result": {
+        "final": [
+          [
+            1,
+            "b"
+          ],
+          [
+            1,
+            "e"
+          ],
+          [
+            2,
+            "d"
+          ],
+          [
+            3,
+            "a"
+          ],
+          [
+            3,
+            "c"
+          ]
+        ],
+        "trace": [
+          [
+            [
+              1,
+              "b"
+            ],
+            [
+              3,
+              "a"
+            ],
+            [
+              3,
+              "c"
+            ],
+            [
+              2,
+              "d"
+            ],
+            [
+              1,
+              "e"
+            ]
+          ],
+          [
+            [
+              1,
+              "b"
+            ],
+            [
+              3,
+              "a"
+            ],
+            [
+              3,
+              "c"
+            ],
+            [
+              2,
+              "d"
+            ],
+            [
+              1,
+              "e"
+            ]
+          ],
+          [
+            [
+              1,
+              "b"
+            ],
+            [
+              2,
+              "d"
+            ],
+            [
+              3,
+              "a"
+            ],
+            [
+              3,
+              "c"
+            ],
+            [
+              1,
+              "e"
+            ]
+          ],
+          [
+            [
+              1,
+              "b"
+            ],
+            [
+              1,
+              "e"
+            ],
+            [
+              2,
+              "d"
+            ],
+            [
+              3,
+              "a"
+            ],
+            [
+              3,
+              "c"
+            ]
+          ]
+        ]
+      },
+      "reference_check": "与Python稳定排序结果一致，重复键相对顺序保留",
+      "limitation": "有限样例，不证明全部算法输入"
+    },
+    {
+      "discipline": "CO",
+      "case": "8位补码溢出",
+      "input": [
+        [
+          100,
+          60
+        ],
+        [
+          -100,
+          -60
+        ],
+        [
+          -4,
+          3
+        ],
+        [
+          127,
+          1
+        ],
+        [
+          -128,
+          -1
+        ]
+      ],
+      "result": [
+        [
+          100,
+          60,
+          160,
+          -96,
+          true
+        ],
+        [
+          -100,
+          -60,
+          96,
+          96,
+          true
+        ],
+        [
+          -4,
+          3,
+          255,
+          -1,
+          false
+        ],
+        [
+          127,
+          1,
+          128,
+          -128,
+          true
+        ],
+        [
+          -128,
+          -1,
+          127,
+          127,
+          true
+        ]
+      ],
+      "reference_check": "精确整数范围与同号输入/异号结果规则一致",
+      "limitation": "固定8位，未检验真实硬件"
+    },
+    {
+      "discipline": "OS",
+      "case": "LRU页面置换",
+      "input": {
+        "capacity": 3,
+        "refs": [
+          2,
+          1,
+          3,
+          2,
+          4,
+          1,
+          2,
+          3
+        ]
+      },
+      "result": {
+        "trace": [
+          {
+            "page": 2,
+            "hit": false,
+            "lru_order": [
+              2
+            ]
+          },
+          {
+            "page": 1,
+            "hit": false,
+            "lru_order": [
+              2,
+              1
+            ]
+          },
+          {
+            "page": 3,
+            "hit": false,
+            "lru_order": [
+              2,
+              1,
+              3
+            ]
+          },
+          {
+            "page": 2,
+            "hit": true,
+            "lru_order": [
+              1,
+              3,
+              2
+            ]
+          },
+          {
+            "page": 4,
+            "hit": false,
+            "lru_order": [
+              3,
+              2,
+              4
+            ]
+          },
+          {
+            "page": 1,
+            "hit": false,
+            "lru_order": [
+              2,
+              4,
+              1
+            ]
+          },
+          {
+            "page": 2,
+            "hit": true,
+            "lru_order": [
+              4,
+              1,
+              2
+            ]
+          },
+          {
+            "page": 3,
+            "hit": false,
+            "lru_order": [
+              1,
+              2,
+              3
+            ]
+          }
+        ],
+        "misses": 6
+      },
+      "reference_check": "有序队列与最后访问时刻字典独立对照",
+      "limitation": "顺序是LRU次序非槽位；无真实OS验证"
+    },
+    {
+      "discipline": "CN",
+      "case": "简化TCP累计ACK",
+      "input": {
+        "next": 100,
+        "segments_half_open": [
+          [
+            104,
+            108
+          ],
+          [
+            100,
+            104
+          ],
+          [
+            102,
+            106
+          ],
+          [
+            112,
+            114
+          ],
+          [
+            108,
+            112
+          ]
+        ]
+      },
+      "result": [
+        100,
+        108,
+        108,
+        108,
+        114
+      ],
+      "reference_check": "区间归并与逐字节集合交叉",
+      "limitation": "已建连接、无限乱序缓冲、即时ACK、无回绕，非完整协议"
+    },
+    {
+      "discipline": "CTRL",
+      "case": "临界阻尼二阶单位阶跃",
+      "input": {
+        "wn_rad_s": 2.0,
+        "zeta": 1,
+        "dt_s": 0.002,
+        "zero_initial": true
+      },
+      "result": {
+        "sample": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.5,
+            0.2642411176594803,
+            0.26424111765711533
+          ],
+          [
+            1.0,
+            0.5939941502913221,
+            0.5939941502901619
+          ],
+          [
+            1.5,
+            0.8008517265288645,
+            0.8008517265285442
+          ],
+          [
+            2.0,
+            0.9084218055563293,
+            0.9084218055563291
+          ]
+        ],
+        "max_abs_error": 2.467581694531873e-12,
+        "reference_tolerance": 1e-08
+      },
+      "reference_check": "解析式对RK4逐1001点比较",
+      "limitation": "仅此模型、此步长与区间，不代表通用求解器或稳定判据"
+    },
+    {
+      "discipline": "M1",
+      "case": "条件概率",
+      "input": {
+        "two_fair_dice": true,
+        "A": "两骰同点",
+        "B": "和为偶数"
+      },
+      "result": {
+        "B_count": 18,
+        "AB_count": 6,
+        "P_A_given_B": "1/3"
+      },
+      "reference_check": "枚举36等可能结果与解析概率一致",
+      "limitation": "仅合成有限样本空间；正式考纲映射待核"
+    },
+    {
+      "discipline": "M2",
+      "case": "矩阵变换面积及方向",
+      "input": [
+        [
+          -2,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "result": {
+        "vertices": [
+          [
+            0,
+            0
+          ],
+          [
+            -2,
+            1
+          ],
+          [
+            -1,
+            2
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "det": -3,
+        "oriented_area": "-3",
+        "area": "3"
+      },
+      "reference_check": "行列式与鞋带公式一致",
+      "limitation": "只核二维单位正方形；秩与奇异情况另验"
+    },
+    {
+      "discipline": "E1",
+      "case": "让步与主句",
+      "input": "Although the sample was small, the team reported a preliminary result.",
+      "result": {
+        "unicode_code_point_spans": [
+          {
+            "start": 0,
+            "end_exclusive": 29,
+            "text": "Although the sample was small"
+          },
+          {
+            "start": 31,
+            "end_exclusive": 69,
+            "text": "the team reported a preliminary result"
+          }
+        ]
+      },
+      "reference_check": "仅原文锚点精确回读及唯一位置核验",
+      "limitation": "语法关系与译文待独立学科审核"
+    },
+    {
+      "discipline": "E2",
+      "case": "限定语及证据",
+      "input": "The survey counted visits, but it did not measure learning gains.",
+      "result": {
+        "unicode_code_point_spans": [
+          {
+            "start": 11,
+            "end_exclusive": 25,
+            "text": "counted visits"
+          },
+          {
+            "start": 34,
+            "end_exclusive": 64,
+            "text": "did not measure learning gains"
+          }
+        ]
+      },
+      "reference_check": "仅原文锚点精确回读及唯一位置核验",
+      "limitation": "语义结论及选项评分待独立学科审核"
+    },
+    {
+      "discipline": "POL",
+      "case": "计划与结果",
+      "input": "学校拟试行延时开放，并计划期末评估；材料未报告实施结果。",
+      "result": {
+        "unicode_code_point_spans": [
+          {
+            "start": 2,
+            "end_exclusive": 5,
+            "text": "拟试行"
+          },
+          {
+            "start": 20,
+            "end_exclusive": 27,
+            "text": "未报告实施结果"
+          }
+        ]
+      },
+      "reference_check": "仅原文锚点精确回读及唯一位置核验",
+      "limitation": "虚构材料；理论映射和论证待独立学科审核"
+    }
+  ]
+}

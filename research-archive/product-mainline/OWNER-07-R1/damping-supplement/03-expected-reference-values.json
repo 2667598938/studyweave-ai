@@ -1,0 +1,64 @@
+{
+  "status": "SPEC_EXPECTATION_ONLY_NOT_RUN",
+  "model": "continuous normalized second order unit step, zero initial conditions",
+  "wn_rad_s": 2,
+  "candidate_atol": 1e-08,
+  "zeta_0": {
+    "samples": [
+      {
+        "t_exact": "0",
+        "y_exact": 0
+      },
+      {
+        "t_exact": "pi/4",
+        "y_exact": 1
+      },
+      {
+        "t_exact": "pi/2",
+        "y_exact": 2
+      },
+      {
+        "t_exact": "pi",
+        "y_exact": 0
+      },
+      {
+        "t_exact": "3*pi/2",
+        "y_exact": 2
+      }
+    ],
+    "limit_status": "NO_LIMIT",
+    "limit_value": null,
+    "equilibrium_reference": 1,
+    "first_peak_time_exact": "pi/2",
+    "period_exact": "pi",
+    "settling_time_2pct_status": "NO_FINITE_VALUE"
+  },
+  "zeta_1": {
+    "samples": [
+      {
+        "t_s": 0,
+        "y_expected": 0.0
+      },
+      {
+        "t_s": 0.5,
+        "y_expected": 0.26424111765711533
+      },
+      {
+        "t_s": 1,
+        "y_expected": 0.5939941502901619
+      },
+      {
+        "t_s": 2,
+        "y_expected": 0.9084218055563291
+      },
+      {
+        "t_s": 10,
+        "y_expected": 0.9999999567157739
+      }
+    ],
+    "limit_status": "FINITE_LIMIT",
+    "limit_value": 1,
+    "overshoot_pct": 0,
+    "first_peak_time_status": "NO_FINITE_PEAK"
+  }
+}

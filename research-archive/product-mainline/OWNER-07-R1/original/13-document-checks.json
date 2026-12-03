@@ -1,0 +1,31 @@
+{
+  "scope": "实际文档结构检查及有限合成样例断言；非软件测试",
+  "checks": {
+    "seven_exam_tracks": "PASS",
+    "ten_disciplines": "PASS",
+    "two_extensions_per_discipline": "PASS",
+    "unique_component_family_ids": "PASS",
+    "unique_transitions": "PASS",
+    "unique_field_identity": "PASS",
+    "unique_acceptance_ids": "PASS",
+    "all_actual_not_run": "PASS",
+    "all_decisions_covered": "PASS",
+    "ten_reference_disciplines": "PASS",
+    "seven_quantitative_three_anchor_only": "PASS",
+    "source_unique": "PASS",
+    "handoff_unique": "PASS",
+    "reference_reproduction_matches_json": "PASS"
+  },
+  "counts": {
+    "extensions": 20,
+    "component_families": 12,
+    "transitions": 50,
+    "fields": 115,
+    "reference_cases": 10,
+    "acceptance": 115,
+    "handoffs": 20,
+    "sources": 21
+  },
+  "actual_software_acceptance": "NOT_RUN",
+  "limits": "未运行真实浏览器、渲染器、组件、Core、AI、沙箱、性能、真实权限、版权/法规复核、学科独立审核或生产系统。"
+}
