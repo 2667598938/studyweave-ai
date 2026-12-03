@@ -1,0 +1,150 @@
+﻿case_id,track,reference,scenario,expected,actual
+FS2-001,A,field:short_text,提交违反类型/约束的合成字段,按约束拒绝：max=4096 code points；trim策略显式；无HTML/脚本，文本注入不成为命令,NOT_RUN
+FS2-002,A,field:short_text,读取缺失或旧版本字段,可选/必填分离；保留原事实与版本,NOT_RUN
+FS2-003,A,field:long_text,提交违反类型/约束的合成字段,按约束拒绝：max=4096初始候选；独立保留；禁止无用途私人正文,NOT_RUN
+FS2-004,A,field:long_text,读取缺失或旧版本字段,缺失≠空；保留原事实与版本,NOT_RUN
+FS2-005,A,field:integer,提交违反类型/约束的合成字段,按约束拒绝：min/max；精确整数；YC及资金仅权威只读,NOT_RUN
+FS2-006,A,field:integer,读取缺失或旧版本字段,null单列；保留原事实与版本,NOT_RUN
+FS2-007,A,field:decimal,提交违反类型/约束的合成字段,按约束拒绝：scale 0..6候选；量纲；不可浮点冒充结算,NOT_RUN
+FS2-008,A,field:decimal,读取缺失或旧版本字段,舍入显式；保留原事实与版本,NOT_RUN
+FS2-009,A,field:boolean,提交违反类型/约束的合成字段,按约束拒绝：无隐式转换；同意不得默认true,NOT_RUN
+FS2-010,A,field:boolean,读取缺失或旧版本字段,null非false；保留原事实与版本,NOT_RUN
+FS2-011,A,field:enum,提交违反类型/约束的合成字段,按约束拒绝：≤50；退役不复用ID；显示名不改变旧事实,NOT_RUN
+FS2-012,A,field:enum,读取缺失或旧版本字段,未知拒绝新增；保留原事实与版本,NOT_RUN
+FS2-013,A,field:multi_enum,提交违反类型/约束的合成字段,按约束拒绝：≤20；去重；不任意扩展权限,NOT_RUN
+FS2-014,A,field:multi_enum,读取缺失或旧版本字段,空集合合法；保留原事实与版本,NOT_RUN
+FS2-015,A,field:date,提交违反类型/约束的合成字段,按约束拒绝：YYYY-MM-DD；无伪造时刻；日期精度保真,NOT_RUN
+FS2-016,A,field:date,读取缺失或旧版本字段,未知单列；保留原事实与版本,NOT_RUN
+FS2-017,A,field:instant,提交违反类型/约束的合成字段,按约束拒绝：IANA展示；半开区间；服务器权威,NOT_RUN
+FS2-018,A,field:instant,读取缺失或旧版本字段,未知不得造时间；保留原事实与版本,NOT_RUN
+FS2-019,A,field:duration,提交违反类型/约束的合成字段,按约束拒绝：单位显式，非负；学习时长仅权威,NOT_RUN
+FS2-020,A,field:duration,读取缺失或旧版本字段,缺失≠0；保留原事实与版本,NOT_RUN
+FS2-021,A,field:asset_ref,提交违反类型/约束的合成字段,按约束拒绝：mime/大小/用途/扫描；禁止任意URL/脚本,NOT_RUN
+FS2-022,A,field:asset_ref,读取缺失或旧版本字段,失效不可显示；保留原事实与版本,NOT_RUN
+FS2-023,A,field:record_ref,提交违反类型/约束的合成字段,按约束拒绝：目标类型/作用域/数量；引用不继承读权,NOT_RUN
+FS2-024,A,field:record_ref,读取缺失或旧版本字段,目标撤回单列；保留原事实与版本,NOT_RUN
+FS2-025,A,field:computed_view,提交违反类型/约束的合成字段,按约束拒绝：只读类型及水位；不能作为权威写入,NOT_RUN
+FS2-026,A,field:computed_view,读取缺失或旧版本字段,未知不填0；保留原事实与版本,NOT_RUN
+FS2-027,A,field:system_field,提交违反类型/约束的合成字段,按约束拒绝：由服务端产生；不可覆写,NOT_RUN
+FS2-028,A,field:system_field,读取缺失或旧版本字段,不可客户端设置；保留原事实与版本,NOT_RUN
+FS2-029,A,query:EQ,输入缺失、旧授权或不满足查询限制,缺失UNKNOWN；文本不作隐式数值比较,NOT_RUN
+FS2-030,A,query:RANGE,输入缺失、旧授权或不满足查询限制,缺失UNKNOWN；不跨时区推断,NOT_RUN
+FS2-031,A,query:AND_OR,输入缺失、旧授权或不满足查询限制,Kleene语义；必要谓词必须TRUE；否定未知仍未知,NOT_RUN
+FS2-032,A,query:IN,输入缺失、旧授权或不满足查询限制,空集合false；缺失UNKNOWN；最多20候选,NOT_RUN
+FS2-033,A,query:JOIN,输入缺失、旧授权或不满足查询限制,缺少目标证据UNKNOWN；先授权，禁止跨域私有联接,NOT_RUN
+FS2-034,A,query:COUNT,输入缺失、旧授权或不满足查询限制,完整覆盖才真实0；不计重复版本,NOT_RUN
+FS2-035,A,query:COUNT_DISTINCT,输入缺失、旧授权或不满足查询限制,分母未知拒绝总体率；按授权总体,NOT_RUN
+FS2-036,A,query:SUM,输入缺失、旧授权或不满足查询限制,部分覆盖标识；禁止跨币种/重复扇出,NOT_RUN
+FS2-037,A,query:RATE,输入缺失、旧授权或不满足查询限制,0/未知拒算；成熟观察窗,NOT_RUN
+FS2-038,A,query:SORT_PAGE,输入缺失、旧授权或不满足查询限制,过期游标拒绝；游标绑定epoch,NOT_RUN
+FS2-039,A,query:EXPORT,输入缺失、旧授权或不满足查询限制,独立授权；下载不继承查询权,NOT_RUN
+FS2-040,A,query:CACHE,输入缺失、旧授权或不满足查询限制,撤权失效；env+主体+用途+epoch,NOT_RUN
+FS2-041,B,node:Trigger,输入不满足注册端口或必要资格,拒绝非法输入；客户端不得伪造事实,NOT_RUN
+FS2-042,B,node:Trigger,合格输入与超时/失败分别预演,仅从权威结果取得 规范trigger；客户端不得伪造事实,NOT_RUN
+FS2-043,B,node:ReadProjection,输入不满足注册端口或必要资格,拒绝非法输入；只读、先授权,NOT_RUN
+FS2-044,B,node:ReadProjection,合格输入与超时/失败分别预演,仅从权威结果取得 evidence+watermark；只读、先授权,NOT_RUN
+FS2-045,B,node:EvaluateRule,输入不满足注册端口或必要资格,拒绝非法输入；UNKNOWN分支,NOT_RUN
+FS2-046,B,node:EvaluateRule,合格输入与超时/失败分别预演,仅从权威结果取得 四态决定；UNKNOWN分支,NOT_RUN
+FS2-047,B,node:Branch,输入不满足注册端口或必要资格,拒绝非法输入；无任意表达式,NOT_RUN
+FS2-048,B,node:Branch,合格输入与超时/失败分别预演,仅从权威结果取得 唯一分支；无任意表达式,NOT_RUN
+FS2-049,B,node:Confirm,输入不满足注册端口或必要资格,拒绝非法输入；期限/对象/会话绑定,NOT_RUN
+FS2-050,B,node:Confirm,合格输入与超时/失败分别预演,仅从权威结果取得 确认票据；期限/对象/会话绑定,NOT_RUN
+FS2-051,B,node:Approval,输入不满足注册端口或必要资格,拒绝非法输入；本人/AI不可代审,NOT_RUN
+FS2-052,B,node:Approval,合格输入与超时/失败分别预演,仅从权威结果取得 独立签核；本人/AI不可代审,NOT_RUN
+FS2-053,B,node:Reserve,输入不满足注册端口或必要资格,拒绝非法输入；原子上界,NOT_RUN
+FS2-054,B,node:Reserve,合格输入与超时/失败分别预演,仅从权威结果取得 hold receipt；原子上界,NOT_RUN
+FS2-055,B,node:Submit,输入不满足注册端口或必要资格,拒绝非法输入；不能直接写账本,NOT_RUN
+FS2-056,B,node:Submit,合格输入与超时/失败分别预演,仅从权威结果取得 operation receipt；不能直接写账本,NOT_RUN
+FS2-057,B,node:Wait,输入不满足注册端口或必要资格,拒绝非法输入；累计预算/重验,NOT_RUN
+FS2-058,B,node:Wait,合格输入与超时/失败分别预演,仅从权威结果取得 resume reason；累计预算/重验,NOT_RUN
+FS2-059,B,node:QueryReceipt,输入不满足注册端口或必要资格,拒绝非法输入；不另发请求,NOT_RUN
+FS2-060,B,node:QueryReceipt,合格输入与超时/失败分别预演,仅从权威结果取得 COMMITTED/REJECTED/UNKNOWN；不另发请求,NOT_RUN
+FS2-061,B,node:Notify,输入不满足注册端口或必要资格,拒绝非法输入；Q7不扩权,NOT_RUN
+FS2-062,B,node:Notify,合格输入与超时/失败分别预演,仅从权威结果取得 delivery status；Q7不扩权,NOT_RUN
+FS2-063,B,node:Compensate,输入不满足注册端口或必要资格,拒绝非法输入；非逆向SQL,NOT_RUN
+FS2-064,B,node:Compensate,合格输入与超时/失败分别预演,仅从权威结果取得 new receipt；非逆向SQL,NOT_RUN
+FS2-065,B,node:Present,输入不满足注册端口或必要资格,拒绝非法输入；不伪造成功,NOT_RUN
+FS2-066,B,node:Present,合格输入与超时/失败分别预演,仅从权威结果取得 UI state；不伪造成功,NOT_RUN
+FS2-067,B,node:Stop,输入不满足注册端口或必要资格,拒绝非法输入；保留合法在途,NOT_RUN
+FS2-068,B,node:Stop,合格输入与超时/失败分别预演,仅从权威结果取得 terminal reason；保留合法在途,NOT_RUN
+FS2-069,C,material:Stack,编辑合法属性并在窄屏/减少动态预览,axis enum; gap token; align enum; wrap bool；slot为已注册子节点,NOT_RUN
+FS2-070,C,material:Stack,缺资源/权限或违反保护约束,非法子节点/深度超限拒绝,NOT_RUN
+FS2-071,C,material:Grid,编辑合法属性并在窄屏/减少动态预览,columns int 1..12候选; breakpoint map; gap token；窄屏重排保持阅读顺序,NOT_RUN
+FS2-072,C,material:Grid,缺资源/权限或违反保护约束,列溢出或必要路径被遮挡拒绝,NOT_RUN
+FS2-073,C,material:Tabs,编辑合法属性并在窄屏/减少动态预览,stable tab ID; label; default ID；键盘方向键及焦点；不藏必要告知,NOT_RUN
+FS2-074,C,material:Tabs,缺资源/权限或违反保护约束,默认ID不存在或权限撤销回合法tab,NOT_RUN
+FS2-075,C,material:Accordion,编辑合法属性并在窄屏/减少动态预览,title text; expanded bool；展开状态为个人偏好；不可隐藏必要说明,NOT_RUN
+FS2-076,C,material:Accordion,缺资源/权限或违反保护约束,无合法标题或键盘入口拒绝,NOT_RUN
+FS2-077,C,material:Text,编辑合法属性并在窄屏/减少动态预览,text plain; style token; align enum；对比度与语义标题,NOT_RUN
+FS2-078,C,material:Text,缺资源/权限或违反保护约束,伪装权威金额/资格拒绝,NOT_RUN
+FS2-079,C,material:RichText,编辑合法属性并在窄屏/减少动态预览,safe markup AST; typography token；注册链接；净化标签,NOT_RUN
+FS2-080,C,material:RichText,缺资源/权限或违反保护约束,脚本或外链事件拒绝,NOT_RUN
+FS2-081,C,material:Image,编辑合法属性并在窄屏/减少动态预览,asset revision; alt; fit enum；装饰图空alt须标记；资源许可,NOT_RUN
+FS2-082,C,material:Image,缺资源/权限或违反保护约束,撤回资产使用合格占位,NOT_RUN
+FS2-083,C,material:Video,编辑合法属性并在窄屏/减少动态预览,asset revision; poster; controls bool；字幕/暂停；不自动音频,NOT_RUN
+FS2-084,C,material:Video,缺资源/权限或违反保护约束,加载失败显示文本替代,NOT_RUN
+FS2-085,C,material:Audio,编辑合法属性并在窄屏/减少动态预览,asset revision; controls；用户主动播放、可停止,NOT_RUN
+FS2-086,C,material:Audio,缺资源/权限或违反保护约束,无授权资产阻播放,NOT_RUN
+FS2-087,C,material:Carousel,编辑合法属性并在窄屏/减少动态预览,asset list; interval duration; paused；手动控制、减少动态停播,NOT_RUN
+FS2-088,C,material:Carousel,缺资源/权限或违反保护约束,活动页切换不重置义务,NOT_RUN
+FS2-089,C,material:Banner,编辑合法属性并在窄屏/减少动态预览,text; asset; variant token；可关闭；必要通知另行,NOT_RUN
+FS2-090,C,material:Banner,缺资源/权限或违反保护约束,无实际活动权威不得展示优惠,NOT_RUN
+FS2-091,C,material:Modal,编辑合法属性并在窄屏/减少动态预览,title; body slot; placement enum; close bool；焦点陷阱、Esc关闭、恢复焦点,NOT_RUN
+FS2-092,C,material:Modal,缺资源/权限或违反保护约束,考试锁或频控未知拒非必要弹窗,NOT_RUN
+FS2-093,C,material:Drawer,编辑合法属性并在窄屏/减少动态预览,size token; side enum; title；键盘与焦点恢复,NOT_RUN
+FS2-094,C,material:Drawer,缺资源/权限或违反保护约束,窄屏改全屏且保留关闭,NOT_RUN
+FS2-095,C,material:Toast,编辑合法属性并在窄屏/减少动态预览,message template; variant; duration；aria live；重要错误不只瞬时显示,NOT_RUN
+FS2-096,C,material:Toast,缺资源/权限或违反保护约束,没有真实回执禁止成功toast,NOT_RUN
+FS2-097,C,material:Countdown,编辑合法属性并在窄屏/减少动态预览,deadline_ref; format enum；权威时间；不可承诺虚假截止,NOT_RUN
+FS2-098,C,material:Countdown,缺资源/权限或违反保护约束,未知截止显示未核而非00:00,NOT_RUN
+FS2-099,C,material:Badge,编辑合法属性并在窄屏/减少动态预览,label token; variant; status_ref；状态事实来自授权投影,NOT_RUN
+FS2-100,C,material:Badge,缺资源/权限或违反保护约束,不得伪造会员/身份,NOT_RUN
+FS2-101,C,material:Progress,编辑合法属性并在窄屏/减少动态预览,metric_ref; unit; bounds；进度口径与水位,NOT_RUN
+FS2-102,C,material:Progress,缺资源/权限或违反保护约束,分母未知不显示百分比,NOT_RUN
+FS2-103,C,material:Button,编辑合法属性并在窄屏/减少动态预览,label; variant; action_ref；注册动作、确认及禁用原因,NOT_RUN
+FS2-104,C,material:Button,缺资源/权限或违反保护约束,重复点击复用业务义务,NOT_RUN
+FS2-105,C,material:Link,编辑合法属性并在窄屏/减少动态预览,route_ref; label；固定路由，合法外链注册,NOT_RUN
+FS2-106,C,material:Link,缺资源/权限或违反保护约束,未知或撤回目标不可跳转,NOT_RUN
+FS2-107,C,material:CampaignCard,编辑合法属性并在窄屏/减少动态预览,campaign_ref; style token；实时资格与期限提示,NOT_RUN
+FS2-108,C,material:CampaignCard,缺资源/权限或违反保护约束,过期不允许新增领取,NOT_RUN
+FS2-109,C,material:RewardPreview,编辑合法属性并在窄屏/减少动态预览,benefit_ref; format；实际权益、用途、期限,NOT_RUN
+FS2-110,C,material:RewardPreview,缺资源/权限或违反保护约束,报价未知不造金额,NOT_RUN
+FS2-111,C,material:Form,编辑合法属性并在窄屏/减少动态预览,schema_ref; submit_action；逐字段用途及校验,NOT_RUN
+FS2-112,C,material:Form,缺资源/权限或违反保护约束,非法字段或过期schema拒绝,NOT_RUN
+FS2-113,C,material:Input,编辑合法属性并在窄屏/减少动态预览,field_ref; label; help；类型化输入；错误关联,NOT_RUN
+FS2-114,C,material:Input,缺资源/权限或违反保护约束,恶意输入仅数据,NOT_RUN
+FS2-115,C,material:Select,编辑合法属性并在窄屏/减少动态预览,field_ref; options_ref；稳定选项ID；键盘操作,NOT_RUN
+FS2-116,C,material:Select,缺资源/权限或违反保护约束,过期选项拒绝提交,NOT_RUN
+FS2-117,C,material:Checkbox,编辑合法属性并在窄屏/减少动态预览,field_ref; label；同意默认false；明确目的,NOT_RUN
+FS2-118,C,material:Checkbox,缺资源/权限或违反保护约束,不得默认同意外发,NOT_RUN
+FS2-119,C,material:Chart,编辑合法属性并在窄屏/减少动态预览,metric_ref; chart_type; labels；可读表格替代；口径/单位,NOT_RUN
+FS2-120,C,material:Chart,缺资源/权限或违反保护约束,未知分母或未授权聚合拒绝,NOT_RUN
+FS2-121,C,material:Table,编辑合法属性并在窄屏/减少动态预览,projection_ref; columns; sort；授权后分页及键盘访问,NOT_RUN
+FS2-122,C,material:Table,缺资源/权限或违反保护约束,越权列或游标失效拒绝,NOT_RUN
+FS2-123,C,material:LearningEntry,编辑合法属性并在窄屏/减少动态预览,route_ref; style；核心学习路径不可删除,NOT_RUN
+FS2-124,C,material:LearningEntry,缺资源/权限或违反保护约束,必要入口不可由营销覆盖,NOT_RUN
+FS2-125,C,material:AIEntry,编辑合法属性并在窄屏/减少动态预览,action_ref; style；费用、考试及隐私硬门,NOT_RUN
+FS2-126,C,material:AIEntry,缺资源/权限或违反保护约束,未知报价不得开始,NOT_RUN
+FS2-127,C,material:Animation,编辑合法属性并在窄屏/减少动态预览,asset_ref; loop finite; duration; static_ref；减少动态使用静态替代；可停止,NOT_RUN
+FS2-128,C,material:Animation,缺资源/权限或违反保护约束,脚本或越界解码拒绝,NOT_RUN
+FS2-129,C,material:ThemeScope,编辑合法属性并在窄屏/减少动态预览,token_set_ref; scope；用户合法偏好与强制边界,NOT_RUN
+FS2-130,C,material:ThemeScope,缺资源/权限或违反保护约束,冲突或不可访问主题拒绝,NOT_RUN
+FS2-131,C,material:SafeStatus,编辑合法属性并在窄屏/减少动态预览,status_ref; template；UNKNOWN/拒绝/无权限分离,NOT_RUN
+FS2-132,C,material:SafeStatus,缺资源/权限或违反保护约束,未知不显示0或成功,NOT_RUN
+FS2-133,C,studio:页面设计,执行主要操作且模拟阻断,拖拽、复制、撤销、预览；必要节点被删、slot不兼容；保持草稿与实际回执分离,NOT_RUN
+FS2-134,C,studio:数据设计,执行主要操作且模拟阻断,添加字段、差异、迁移预检；改必填未回填、越权字段；保持草稿与实际回执分离,NOT_RUN
+FS2-135,C,studio:规则设计,执行主要操作且模拟阻断,添加谓词、分支、模拟；UNKNOWN硬门、量纲冲突；保持草稿与实际回执分离,NOT_RUN
+FS2-136,C,studio:流程设计,执行主要操作且模拟阻断,连线、校验、查询回执；环/无上界/未知回执；保持草稿与实际回执分离,NOT_RUN
+FS2-137,C,studio:活动设计,执行主要操作且模拟阻断,绑定页面和流程、预览；预算不足、过期、撤权；保持草稿与实际回执分离,NOT_RUN
+FS2-138,C,studio:联合测试台,执行主要操作且模拟阻断,运行合成预演、定位差异；模拟不能变真实测试；保持草稿与实际回执分离,NOT_RUN
+FS2-139,C,studio:发布台,执行主要操作且模拟阻断,提交独审、读回执；缺独审/兼容/实际证据阻断；保持草稿与实际回执分离,NOT_RUN
+FS2-140,A,迁移,可选字段新增/必填收紧/不兼容类型,前者读旧值；后两者无合法迁移不激活,NOT_RUN
+FS2-141,A,查询授权,跨租户/撤权/关联扇出,不泄漏计数；拒无权；同粒度去重,NOT_RUN
+FS2-142,B,规则,NOT UNKNOWN；OR TRUE绕过必要硬门,未知保持未知；独立硬门仍阻断,NOT_RUN
+FS2-143,B,幂等,相同领取义务两个消息、两个attempt,同义务只提交一次；异参冲突,NOT_RUN
+FS2-144,B,定时,活动过期、Worker滞后,权威时间门拒新；不补发可选提醒,NOT_RUN
+FS2-145,B,外呼,SEND_STARTED后撤权及超时,不盲重试；保留hold及原回执核对,NOT_RUN
+FS2-146,B,预算,并发两次申请超过上限,仅合格原子预占；未知hold保留,NOT_RUN
+FS2-147,C,界面,切换皮肤、旧端刷新、付款在途,不得重置付款/考试/学习/Agent义务,NOT_RUN
+FS2-148,C,联合发布,一项依赖未知、旧head冲突,不激活；展示缺口/冲突,NOT_RUN
+FS2-149,C,回退,回到已撤回资产或失效资格版本,拒绝；合法基础体验或阻新,NOT_RUN

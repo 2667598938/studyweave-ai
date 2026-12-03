@@ -1,0 +1,13 @@
+﻿operator,input,null_or_unknown,security,status
+EQ,同类型精确等值,缺失UNKNOWN,文本不作隐式数值比较,CANDIDATE_NOT_RUN
+RANGE,同量纲半开范围,缺失UNKNOWN,不跨时区推断,CANDIDATE_NOT_RUN
+AND_OR,有限布尔树,Kleene语义；必要谓词必须TRUE,否定未知仍未知,CANDIDATE_NOT_RUN
+IN,有界类型列表,空集合false；缺失UNKNOWN,最多20候选,CANDIDATE_NOT_RUN
+JOIN,注册关系,缺少目标证据UNKNOWN,先授权，禁止跨域私有联接,CANDIDATE_NOT_RUN
+COUNT,声明粒度,完整覆盖才真实0,不计重复版本,CANDIDATE_NOT_RUN
+COUNT_DISTINCT,稳定对象ID,分母未知拒绝总体率,按授权总体,CANDIDATE_NOT_RUN
+SUM,同单位/同口径,部分覆盖标识,禁止跨币种/重复扇出,CANDIDATE_NOT_RUN
+RATE,明确分子/分母,0/未知拒算,成熟观察窗,CANDIDATE_NOT_RUN
+SORT_PAGE,固定排序及稳定ID,过期游标拒绝,游标绑定epoch,CANDIDATE_NOT_RUN
+EXPORT,注册导出义务,独立授权,下载不继承查询权,CANDIDATE_NOT_RUN
+CACHE,合法查询投影,撤权失效,env+主体+用途+epoch,CANDIDATE_NOT_RUN

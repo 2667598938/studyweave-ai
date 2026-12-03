@@ -1,0 +1,159 @@
+{
+  "scope": "25 executed pure synthetic reference checks; no real crawler, parser, notification transport, concurrency, policy engine, AI, billing or application tests",
+  "checks": [
+    {
+      "case": "same semantic facts",
+      "actual": "NO_CHANGE",
+      "expected": "NO_CHANGE",
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "scope mismatch",
+      "actual": "SCOPE_MISMATCH",
+      "expected": "SCOPE_MISMATCH",
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "new first publication",
+      "actual": "FIRST_PUBLICATION",
+      "expected": "FIRST_PUBLICATION",
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "missing is unknown",
+      "actual": "UNKNOWN",
+      "expected": "UNKNOWN",
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "stage transition is diff",
+      "actual": "DIFF",
+      "expected": "DIFF",
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "quota scope change",
+      "actual": "DIFF",
+      "expected": "DIFF",
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "reversal is new event",
+      "actual": 2,
+      "expected": 2,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "same notification key",
+      "actual": 1,
+      "expected": 1,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "separate channels",
+      "actual": 2,
+      "expected": 2,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "overlap user projection",
+      "actual": 1,
+      "expected": 1,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "one active overlap",
+      "actual": true,
+      "expected": true,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "all inactive overlap",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "old epoch denied",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "global OFF",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "channel denied",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "valid match",
+      "actual": true,
+      "expected": true,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "scope mismatch denied",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "quiet at midnight",
+      "actual": true,
+      "expected": true,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "quiet end boundary",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "quiet start boundary",
+      "actual": true,
+      "expected": true,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "expired on wake",
+      "actual": true,
+      "expected": true,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "plan version compare and swap",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "scope overlap",
+      "actual": [
+        "DS"
+      ],
+      "expected": [
+        "DS"
+      ],
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "408 distinct learning domain",
+      "actual": 4,
+      "expected": 4,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "zero denominator missing",
+      "actual": null,
+      "expected": null,
+      "status": "PASS_REFERENCE_ONLY"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+metric_id,metric,role,authority,grain,time_basis,unit,calculation,inclusion_boundary,missing_and_limits,workbench
+K01,7日独立学习闭环人数,PRIMARY,PRACTICE06 / PLAN,account_id,合格独立证据确认时点,人,至少一条目标关联的H0未见/延迟独立确认评分证据的去重本人,完整合格事件覆盖；辅助/已曝光/未确认排除,部分标覆盖，不宣称因果,O06/O15
+K02,成熟激活D7学习留存,PRIMARY,PLAN/PRACTICE / S6,cohort account_id,业务时区激活日及+7日,比例,成熟可观察激活者第7日合格学习人数/成熟可观察激活人数,不混注册cohort；排除未成熟；失访及撤权单列,分母0不算；覆盖未知拒绝完整留存,O24
+K03,净交易现金流入,PRIMARY,PAY/O17 / S6,"payment_id,refund_id",各自资金确认时点,原币最小单位,确认收款-确认原本金退款；独立赔偿/费用另列,同币同窗；支付/退款去重；额外款单列,部分时仅已知小计，非收入利润,O17
+K04,合格学习活跃人数,DRIVER,PLAN/PRACTICE/LEARN,account_id,合格事件确认时点,人,窗口内至少一次合格活动去重本人,排除在线/浏览/测试/教师工作,覆盖不足标partial,O05/O06
+K05,首次激活人数,DRIVER,PLAN/PRACTICE,account_id,首次合格事件确认时点,人,窗口内首次合格持久化学习事件去重本人,首次全历史核对，定义版本冻结,不把登录当激活,O24
+K06,独立验证完成率,DRIVER,PRACTICE02/04/06,eligible independent assignment/session,冻结观察窗,比例,合法完成独立验证的实例/同批应完成合格实例,实例版本及观察窗相同；取消及未知分列,无分母拒算,O06
+K07,延迟独立复测确认正确率,DRIVER,PRACTICE04/06,scoring revision eligible item,确认评分及固定复测窗,比例,确认正确独立复测项数/可评独立复测项数,最新有效修订；辅助与未确认排除,展示未评、失败和覆盖,O06/O15
+K08,有效专注时长,DIAGNOSTIC,PLAN05,canonical focus session interval,真实结算事件时间,秒,同用户有效确认区间去重后合计，跨窗裁剪,排除房间在线、自报状态、重叠双计,无同步为未知非零,O21
+K09,已发布合格知识覆盖,DRIVER,KNOW/LEARN/O05,curriculum target id+scope+version,快照时点,比例,具备获准可用合格发布知识的目标数/同版审核目标数,408子科与考试科目映射去重；未核目标不充当完整分母,未建完整目录拒算,O05
+K10,合格题库覆盖,DRIVER,PRACTICE/O06,target id+scope+version,快照时点,比例,达到已审题量/类型要求的目标数/适用目标数,来源与版权已审；不得用AI假真题补齐,未核要求/目录不报覆盖率,O06
+K11,合格动画与实验覆盖,DRIVER,LEARN04/O07,asset requirement id+version,快照时点,比例,已满足获准交互或等义资产要求的目标数/经审核适用目标数,不强制每目标动画；运行与示意独立,未真实验不得称真实运行覆盖,O07
+K12,招生源已核覆盖,DRIVER,SERVICE01/02 O09,source_id+scope+policy type,快照时点,比例,成功核验且适用的源数/已登记应核源数,不以注册数等于核验；待公布分开,源资格/覆盖未知不报完整,O09
+K13,招生源陈旧/冲突,GUARD,SERVICE01/02 O09,source or fact identity,快照时点,对象数（各状态）,按已批准状态分别计数,不同源对象和事实不裸加,不可达不推断无变化或停招,O09
+K14,确认收款,DRIVER,PAY/O17 / S6,payment_id,资金确认时间,原币最小单位,唯一真实成功付款金额合计,额外未分配单列；排除预占/失败/测试,未知金额不补零,O17
+K15,确认原本金退款,DRIVER,PAY/O17 / BILL09 M22,refund_id,资金确认时间,原币最小单位,真实成功原本金退款金额合计,不同于现金赔偿；原付款可跨期,在途未知独列,O17
+K16,付费履约率,GUARD,PAY/O17 fulfillment / S6,paid eligible order_id,固定订单cohort及观察截止,比例,确认完整履约的应履约付款订单数/同cohort应履约付款订单数,部分/超期/未决分列；非回调分母,分母0不算；不静默去除未知,O17
+K17,已成立未履约义务,GUARD,PAY/O17,obligation_id,快照时点,义务数及同类金额,按真实未完成义务分类计数/金额,金额量纲分开；单订单多义务不等订单数,显示未决与证据不全,O17
+K18,有效付费会员,DIAGNOSTIC,membership/O16,account_id + entitlement,快照时点,人,当前合法有效付费会员的去重账户,试用/免费/机构独立；过期不混,不等当期新付费,O16
+K19,执行/任务/尝试数,DIAGNOSTIC,BILL09 M01/M02/M03,execution_id / root run_id / attempt_id,各自开始时点,个,按原M01–03分别展示，不另定计算,不相加；重试不算收费次数,未知尝试独列,O13/O18
+K20,模型原始用量/服务计量,DIAGNOSTIC,BILL09 M04/M05,execution+attempt+证据维度,计量时点,Token/次/毫秒等,按原M04/M05同单位整数求和,不同单位、原始汇总与组成不混,未证用量未知,O18
+K21,AI基准等效YC,DIAGNOSTIC,BILL09 M06,execution_id,用户费用终态时点,YC,按原M06已知小计,非原始Token/现金；不适用独立,B未知不填0,O18
+K22,实际消费YC,DIAGNOSTIC,BILL09 M07,唯一已提交消费分录,账本提交时点,YC,按原M07实扣正额合计,恢复grant、未决hold不算消费,Owner工作实扣0但用量仍计,O18
+K23,优惠及免扣,DIAGNOSTIC,BILL09 M08–M12,execution_id,费用终态时点,YC（分量）,引用原M08–12互斥差额，逐列展示,活动、主体、质量等不混；非现金,未知基准不填0,O18
+K24,执行/退款预占,GUARD,BILL09 M13/M14,allocation_id,快照时点,YC,分别合计未解除执行和退款预占,存量，非消费；不同hold互斥,未知不释放不补0,O18
+K25,平台真实成本,GUARD,BILL09 M24 / O12,unique cost fact,成本发生/确认各自时间,原币最小单位,按真实成本事实、币种及成本类型去重和,供应商、本地资源、人工、费税分开,估算/已知小计/未知不冒充完整,O12
+K26,费用覆盖率/未决执行费用,GUARD,BILL09 M25/M26,registered applicable unit,同范围同窗/快照,比例/个,引用原M25/M26，分别呈现,应核分母未知不计算,部分不能显示完整成本,O12/O18
+K27,AI单位成功成本,DRIVER,O12/AI runtime / S6,unique attributable cost / success root task,同窗同定义,原币最小单位/任务,合格可归属成功任务成本/同组已核成功根任务数,全成本或仅成功成本明确命名；失败成本另列,成本或分母覆盖不足拒算完整,O12
+K28,AI任务结果分布,GUARD,AI runtime/O13,root run_id,冻结观察窗,个/比例,成功/失败/取消/未决/未知按真实结果分组,不同动作成功语义需已注册；未知不能成功,未决独列，分母标明,O13
+K29,本地完成率,DIAGNOSTIC,AI runtime/O13,root task id,同窗成功完成时点,比例,全链路不外呼的成功根任务/有可核完整路由的成功根任务,混合/外部/未知分列；只看最终路由不算本地,未知路由披露覆盖,O12/O13
+K30,额度守恒异常,GUARD,BILL/O18 / S6,grant_id,快照时点,异常grant数,已核issued != available+reserved+consumed+expired+revoked的grant数,类型、单位及快照一致；UNKNOWN单列,零异常不证明系统安全,O18
+K31,教学质量未决事故,GUARD,O08,incident_id,快照时点,个,按真实未关闭事故及严重性计数,内容错误与一般举报不同；权威状态,不以举报量定罪,O08
+K32,平台安全/隐私事故,GUARD,O21/O23,incident_id,快照时点,个,真实已登记未闭合事故及状态,跨域同incident去重；未确认事件另列,0不等安全；覆盖未知标明,O21/O23
+K33,待处理审批与工单,GUARD,O02/O04,work_item id+generation,快照时点,个,各权威域待处理对象计数、按来源联结,同源多标签去重；父子不同对象分列,已批准不等执行,O02/O04
+K34,阻断发布/实施闸门,GUARD,O19/O20,registered gate+version,快照时点,个,真实未通过/未运行/未知闸门分别计数,签核进度与开发、实际发布独立,NOT_RUN不算通过,O19/O20
+K35,客服与救济履约,GUARD,O04 / BILL09 M27,case_id / obligation share,固定cohort/观察截止,个/比例,工单状态及M27义务履约按类型分别展示,不能加现金与YC，结案不等履约,分母未知拒算,O04/O17/O18
+K36,可用服务状态,GUARD,O21,service capability + observation id,最后真实观测时点,状态,已核实际服务状态与未接入分别显示,注册/配置开启不是实际健康,未知/陈旧不填healthy,O21
+K37,协作有效完成,DIAGNOSTIC,SERVICE06/07,agreement or assignment id,权威确认时点,个/比例,各自合格学习约定完成与作业完成独立统计,不以在线、发帖/成员数替代；本人权益保留,教师与社交口径不混；抑制小样本,O10
+K38,付费/额度救济待对账,GUARD,BILL09 M20/M23/M28,original evidence + adjustment,原期及纠正期,各原量纲,引用M20/M23/M28并呈现更正关系,不净扣全部赠额；原报表保留,未知事实列明,O17/O18

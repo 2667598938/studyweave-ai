@@ -1,0 +1,3 @@
+# 来源及范围
+固定独立分支提交 f03c17aa6c60a68f556b43b15bb94a21baab9b6b；main 08449e5cb1e7a3bd33598e3d66a16cf44fdaaff6。
+本轮实际逐字节回读 R1 归档11项原件，读取本地经核验原件05-product-contract.md、06-studio-interaction.md及07-source-register.md。R1原ZIP SHA256 789073c67e98eb332fcf55542e355a2737489c79d74c0771c69ab35d2a4c7842；合同blob b026c798d2c50a22a7191a27cddddcdd694f32e9。对照上轮已归档低代码03-component-family-catalog.csv（blob af2f89f03e271202fa38c812aae00009560a56a8）、OWNER-CROSS R2 01-remediation-contract.csv（blob 40a70bd05cff1533fb85049167864a88440d0b57）及R1的08-cross-remediation-overlay.csv（blob 58abe57b215bb261311d45d3d3c3126a6351fb04）。本轮未重新回读全部67个专项合同或外部资料。所有新增细节、限制数值与物料属性为候选，未经独立验收或生产授权。

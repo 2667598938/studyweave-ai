@@ -1,0 +1,36 @@
+{
+  "checks": {
+    "all_material_families_traced": true,
+    "unique_acceptance_ids": true,
+    "all_24_original_gates_preserved": true,
+    "seven_views": true
+  },
+  "synthetic_examples": {
+    "fanout_example": {
+      "orders": [
+        {
+          "id": "a",
+          "amount": 100,
+          "tag_count": 2
+        },
+        {
+          "id": "b",
+          "amount": 200,
+          "tag_count": 3
+        }
+      ],
+      "naive_join_total": 800,
+      "correct_order_total": 300
+    },
+    "campaign_issue_cap": 5000000,
+    "budget_example": {
+      "cap": 100,
+      "settled": 40,
+      "held": 30,
+      "possible_unknown": 20,
+      "new_request": 15,
+      "eligible": false
+    }
+  },
+  "actual_software_tests": "NOT_RUN"
+}

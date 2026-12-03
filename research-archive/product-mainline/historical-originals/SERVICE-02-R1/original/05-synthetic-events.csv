@@ -1,0 +1,15 @@
+﻿id,fixture,expected,effect
+F01,同scope科目826→408，预公告,PUBLISHED_PREVIEW,不改正式head
+F02,同scope正式目录确认408,PUBLISHED,关联F01新阶段通知
+F03,重复转载F02同义事实,NO_CHANGE,抑制重复
+F04,页面页脚变动，实质相同,NO_CHANGE,不发通知
+F05,404且无停招公告,STALE,保留旧head
+F06,两个官方来源冲突,CONFLICT,待核，阻断确定性变更
+F07,2028和2027同专业,SCOPE_MISMATCH,不可作同考季变化
+F08,正式408撤回改回826,CORRECTION,新纠正事件，不压掉
+F09,新公布专业旧值不存在,FIRST_PUBLICATION,不伪造旧科目
+F10,同值但计划含推免口径改变,DIFF,必须复核
+F11,取消发生在发送前,SUPPRESSED,无新派发
+F12,发送回执未知,UNKNOWN,对账原send_id
+F13,静默结束已错过报名有效期,EXPIRED,不补发
+F14,正式目录变更但计划未确认,DRAFT,不修改正式目标

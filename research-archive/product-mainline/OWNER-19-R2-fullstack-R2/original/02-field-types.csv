@@ -1,0 +1,15 @@
+﻿type,value,candidate_constraints,missing_semantics,hard_boundary,status
+short_text,Unicode文本,max=4096 code points；trim策略显式,可选/必填分离,无HTML/脚本，文本注入不成为命令,CANDIDATE_NOT_RUN
+long_text,Unicode文本,max=4096初始候选；独立保留,缺失≠空,禁止无用途私人正文,CANDIDATE_NOT_RUN
+integer,有符号整数,min/max；精确整数,null单列,YC及资金仅权威只读,CANDIDATE_NOT_RUN
+decimal,定点十进制,scale 0..6候选；量纲,舍入显式,不可浮点冒充结算,CANDIDATE_NOT_RUN
+boolean,true/false,无隐式转换,null非false,同意不得默认true,CANDIDATE_NOT_RUN
+enum,稳定选项ID,≤50；退役不复用ID,未知拒绝新增,显示名不改变旧事实,CANDIDATE_NOT_RUN
+multi_enum,有序唯一选项ID集合,≤20；去重,空集合合法,不任意扩展权限,CANDIDATE_NOT_RUN
+date,公历日期,YYYY-MM-DD；无伪造时刻,未知单列,日期精度保真,CANDIDATE_NOT_RUN
+instant,UTC时间戳,IANA展示；半开区间,未知不得造时间,服务器权威,CANDIDATE_NOT_RUN
+duration,整数时长,单位显式，非负,缺失≠0,学习时长仅权威,CANDIDATE_NOT_RUN
+asset_ref,合法资产ID+revision,mime/大小/用途/扫描,失效不可显示,禁止任意URL/脚本,CANDIDATE_NOT_RUN
+record_ref,已注册引用,目标类型/作用域/数量,目标撤回单列,引用不继承读权,CANDIDATE_NOT_RUN
+computed_view,注册查询/计算引用,只读类型及水位,未知不填0,不能作为权威写入,CANDIDATE_NOT_RUN
+system_field,主体/环境/版本等,由服务端产生,不可客户端设置,不可覆写,CANDIDATE_NOT_RUN

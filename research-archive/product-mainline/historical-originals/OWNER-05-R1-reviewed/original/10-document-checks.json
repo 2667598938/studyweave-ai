@@ -1,0 +1,88 @@
+{
+  "counts": {
+    "subjects": 10,
+    "fields": 76,
+    "transitions": 31,
+    "handoffs": 19,
+    "acceptance": 56,
+    "sources": 16
+  },
+  "checks": [
+    {
+      "name": "seven distinct exam subjects",
+      "result": "PASS",
+      "kind": "document_or_synthetic_logic_only"
+    },
+    {
+      "name": "ten independent disciplines",
+      "result": "PASS",
+      "kind": "document_or_synthetic_logic_only"
+    },
+    {
+      "name": "four 408 child disciplines",
+      "result": "PASS",
+      "kind": "document_or_synthetic_logic_only"
+    },
+    {
+      "name": "all nine decisions traced to acceptance",
+      "result": "PASS",
+      "kind": "document_or_synthetic_logic_only"
+    },
+    {
+      "name": "unique test IDs",
+      "result": "PASS",
+      "kind": "document_or_synthetic_logic_only"
+    },
+    {
+      "name": "all software tests explicitly NOT_RUN",
+      "result": "PASS",
+      "kind": "document_or_synthetic_logic_only"
+    },
+    {
+      "name": "all candidate scopes blocked",
+      "result": "PASS",
+      "kind": "document_or_synthetic_logic_only"
+    },
+    {
+      "name": "unique state transition triples",
+      "result": "PASS",
+      "kind": "document_or_synthetic_logic_only"
+    },
+    {
+      "name": "unique handoff modules",
+      "result": "PASS",
+      "kind": "document_or_synthetic_logic_only"
+    },
+    {
+      "name": "unique source paths",
+      "result": "PASS",
+      "kind": "document_or_synthetic_logic_only"
+    },
+    {
+      "name": "synthetic missing denominator refuses rate",
+      "result": "PASS",
+      "kind": "document_or_synthetic_logic_only"
+    },
+    {
+      "name": "synthetic duplicate versions count once",
+      "result": "PASS",
+      "kind": "document_or_synthetic_logic_only"
+    },
+    {
+      "name": "synthetic unknown obligation denies eligibility",
+      "result": "PASS",
+      "kind": "document_or_synthetic_logic_only"
+    },
+    {
+      "name": "synthetic no independent review denies eligibility",
+      "result": "PASS",
+      "kind": "document_or_synthetic_logic_only"
+    },
+    {
+      "name": "synthetic revoked rights deny eligibility",
+      "result": "PASS",
+      "kind": "document_or_synthetic_logic_only"
+    }
+  ],
+  "scope": "Only document structure and synthetic policy logic. No production service, model, parser, animation rendering, or real exam verification executed."
+}

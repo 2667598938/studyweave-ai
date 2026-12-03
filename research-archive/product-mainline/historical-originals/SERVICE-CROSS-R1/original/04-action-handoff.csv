@@ -1,0 +1,13 @@
+﻿action_id,family,page,candidate_intent,candidate_boundary,guard,actual
+S1-ACT-046,01,U24,admission.compare,READ,只读已核事实；不改目标,CANDIDATE_NOT_AUTHORIZED
+S1-ACT-047,02,U24/U28,admission.watch;admission.unwatch.preview,PREVIEW,本人确认与通知权限重验,CANDIDATE_NOT_AUTHORIZED
+S1-ACT-048,02,U24/U05,plan.optimize;profile.change.preview,PREVIEW,目标/计划版本重验,CANDIDATE_NOT_AUTHORIZED
+S1-ACT-049,03,U25,retest.checklist.preview,PREVIEW,材料和日程草稿,CANDIDATE_NOT_AUTHORIZED
+S1-ACT-050,03,U25,retest.compute,READ,确定性本地公式，非录取决定,CANDIDATE_NOT_AUTHORIZED
+S1-ACT-051,04,U25,机试执行（意图以原登记为准）,GATED,本人确认、沙箱与考试锁,CANDIDATE_NOT_AUTHORIZED
+S1-ACT-052,04,U25/U29,interview.simulate,MIXED,训练问答；无答题代理,CANDIDATE_NOT_AUTHORIZED
+S1-ACT-053,05,U24/U25,transfer.eligibility.query,READ,不调用正式申请,CANDIDATE_NOT_AUTHORIZED
+S1-ACT-054,06,U26,community.membership.preview;feedback.create,PREVIEW,不得自动加入/举报,CANDIDATE_NOT_AUTHORIZED
+S1-ACT-055,06,U26,sharing.preview,PREVIEW,受众和字段独立授权,CANDIDATE_NOT_AUTHORIZED
+S1-ACT-056,07,U31,teacher.group.preview,PREVIEW,教师资格及本人确认,CANDIDATE_NOT_AUTHORIZED
+S1-ACT-057,07,U31,teacher.assignment.preview;teacher.summary.query,PREVIEW/READ,审核、授权汇总、禁止代答,CANDIDATE_NOT_AUTHORIZED

@@ -1,0 +1,33 @@
+﻿family,existing_group,typed_properties,interaction_and_accessibility,failure_or_protection,status
+Stack,布局,axis enum; gap token; align enum; wrap bool,slot为已注册子节点,非法子节点/深度超限拒绝,CANDIDATE_NOT_RUN
+Grid,布局,columns int 1..12候选; breakpoint map; gap token,窄屏重排保持阅读顺序,列溢出或必要路径被遮挡拒绝,CANDIDATE_NOT_RUN
+Tabs,布局,stable tab ID; label; default ID,键盘方向键及焦点；不藏必要告知,默认ID不存在或权限撤销回合法tab,CANDIDATE_NOT_RUN
+Accordion,布局,title text; expanded bool,展开状态为个人偏好；不可隐藏必要说明,无合法标题或键盘入口拒绝,CANDIDATE_NOT_RUN
+Text,内容,text plain; style token; align enum,对比度与语义标题,伪装权威金额/资格拒绝,CANDIDATE_NOT_RUN
+RichText,内容,safe markup AST; typography token,注册链接；净化标签,脚本或外链事件拒绝,CANDIDATE_NOT_RUN
+Image,媒体,asset revision; alt; fit enum,装饰图空alt须标记；资源许可,撤回资产使用合格占位,CANDIDATE_NOT_RUN
+Video,媒体,asset revision; poster; controls bool,字幕/暂停；不自动音频,加载失败显示文本替代,CANDIDATE_NOT_RUN
+Audio,媒体,asset revision; controls,用户主动播放、可停止,无授权资产阻播放,CANDIDATE_NOT_RUN
+Carousel,媒体,asset list; interval duration; paused,手动控制、减少动态停播,活动页切换不重置义务,CANDIDATE_NOT_RUN
+Banner,运营,text; asset; variant token,可关闭；必要通知另行,无实际活动权威不得展示优惠,CANDIDATE_NOT_RUN
+Modal,浮层,title; body slot; placement enum; close bool,焦点陷阱、Esc关闭、恢复焦点,考试锁或频控未知拒非必要弹窗,CANDIDATE_NOT_RUN
+Drawer,浮层,size token; side enum; title,键盘与焦点恢复,窄屏改全屏且保留关闭,CANDIDATE_NOT_RUN
+Toast,浮层,message template; variant; duration,aria live；重要错误不只瞬时显示,没有真实回执禁止成功toast,CANDIDATE_NOT_RUN
+Countdown,运营,deadline_ref; format enum,权威时间；不可承诺虚假截止,未知截止显示未核而非00:00,CANDIDATE_NOT_RUN
+Badge,展示,label token; variant; status_ref,状态事实来自授权投影,不得伪造会员/身份,CANDIDATE_NOT_RUN
+Progress,展示,metric_ref; unit; bounds,进度口径与水位,分母未知不显示百分比,CANDIDATE_NOT_RUN
+Button,交互,label; variant; action_ref,注册动作、确认及禁用原因,重复点击复用业务义务,CANDIDATE_NOT_RUN
+Link,交互,route_ref; label,固定路由，合法外链注册,未知或撤回目标不可跳转,CANDIDATE_NOT_RUN
+CampaignCard,运营,campaign_ref; style token,实时资格与期限提示,过期不允许新增领取,CANDIDATE_NOT_RUN
+RewardPreview,运营,benefit_ref; format,实际权益、用途、期限,报价未知不造金额,CANDIDATE_NOT_RUN
+Form,表单,schema_ref; submit_action,逐字段用途及校验,非法字段或过期schema拒绝,CANDIDATE_NOT_RUN
+Input,表单,field_ref; label; help,类型化输入；错误关联,恶意输入仅数据,CANDIDATE_NOT_RUN
+Select,表单,field_ref; options_ref,稳定选项ID；键盘操作,过期选项拒绝提交,CANDIDATE_NOT_RUN
+Checkbox,表单,field_ref; label,同意默认false；明确目的,不得默认同意外发,CANDIDATE_NOT_RUN
+Chart,数据,metric_ref; chart_type; labels,可读表格替代；口径/单位,未知分母或未授权聚合拒绝,CANDIDATE_NOT_RUN
+Table,数据,projection_ref; columns; sort,授权后分页及键盘访问,越权列或游标失效拒绝,CANDIDATE_NOT_RUN
+LearningEntry,学习,route_ref; style,核心学习路径不可删除,必要入口不可由营销覆盖,CANDIDATE_NOT_RUN
+AIEntry,AI,action_ref; style,费用、考试及隐私硬门,未知报价不得开始,CANDIDATE_NOT_RUN
+Animation,媒体,asset_ref; loop finite; duration; static_ref,减少动态使用静态替代；可停止,脚本或越界解码拒绝,CANDIDATE_NOT_RUN
+ThemeScope,主题,token_set_ref; scope,用户合法偏好与强制边界,冲突或不可访问主题拒绝,CANDIDATE_NOT_RUN
+SafeStatus,状态,status_ref; template,UNKNOWN/拒绝/无权限分离,未知不显示0或成功,CANDIDATE_NOT_RUN

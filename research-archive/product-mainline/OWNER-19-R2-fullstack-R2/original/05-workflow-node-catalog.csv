@@ -1,0 +1,15 @@
+﻿node,definition,input,output,invariant,actual
+Trigger,注册事件/本人提交/定时,event_ref,规范trigger,客户端不得伪造事实,NOT_RUN
+ReadProjection,注册query+scope,typed params,evidence+watermark,只读、先授权,NOT_RUN
+EvaluateRule,rule_revision,typed facts,四态决定,UNKNOWN分支,NOT_RUN
+Branch,判定结果,enum,唯一分支,无任意表达式,NOT_RUN
+Confirm,本人确认,payload_hash,确认票据,期限/对象/会话绑定,NOT_RUN
+Approval,O02申请,policy+diff,独立签核,本人/AI不可代审,NOT_RUN
+Reserve,域预算命令,obligation+cap,hold receipt,原子上界,NOT_RUN
+Submit,已注册权威动作,typed input+key,operation receipt,不能直接写账本,NOT_RUN
+Wait,合法截止/回执,receipt_ref,resume reason,累计预算/重验,NOT_RUN
+QueryReceipt,原请求,operation ID,COMMITTED/REJECTED/UNKNOWN,不另发请求,NOT_RUN
+Notify,已注册通知用途,receipt+template,delivery status,Q7不扩权,NOT_RUN
+Compensate,独立合法救济,original obligation,new receipt,非逆向SQL,NOT_RUN
+Present,真实可见投影,receipt+scope,UI state,不伪造成功,NOT_RUN
+Stop,明确终止理由,state,terminal reason,保留合法在途,NOT_RUN

@@ -1,0 +1,141 @@
+{
+  "scope": "document and synthetic reference checks only; no service/production tests",
+  "document_checks": {
+    "unique_metric_ids": true,
+    "unique_acceptance_ids": true,
+    "all_metrics_have_two_cases": true,
+    "all_real_acceptance_not_run": true,
+    "source_register_pinned": true,
+    "cross_domain_authority_separated": true
+  },
+  "synthetic_reference_checks": [
+    {
+      "id": "REF01",
+      "scenario": "重复支付回调按付款ID去重",
+      "observed": "1500",
+      "expected": "1500",
+      "pass": true
+    },
+    {
+      "id": "REF02",
+      "scenario": "退款跨期净交易现金流可为负",
+      "observed": "-300",
+      "expected": "-300",
+      "pass": true
+    },
+    {
+      "id": "REF03",
+      "scenario": "不同币种分开",
+      "observed": "{'CNY': 100, 'JPY': 200}",
+      "expected": "{'CNY': 100, 'JPY': 200}",
+      "pass": true
+    },
+    {
+      "id": "REF04",
+      "scenario": "重复学习证据不重复人数",
+      "observed": "2",
+      "expected": "2",
+      "pass": true
+    },
+    {
+      "id": "REF05",
+      "scenario": "已曝光和辅助不形成H0闭环",
+      "observed": "1",
+      "expected": "1",
+      "pass": true
+    },
+    {
+      "id": "REF06",
+      "scenario": "成熟cohort D7排除未成熟及单列不可观察",
+      "observed": "1/2",
+      "expected": "1/2",
+      "pass": true
+    },
+    {
+      "id": "REF07",
+      "scenario": "失访成熟人数单列",
+      "observed": "1",
+      "expected": "1",
+      "pass": true
+    },
+    {
+      "id": "REF08",
+      "scenario": "分母为零拒绝计算",
+      "observed": "None",
+      "expected": "None",
+      "pass": true
+    },
+    {
+      "id": "REF09",
+      "scenario": "重叠专注区间不重复计时",
+      "observed": "65",
+      "expected": "65",
+      "pass": true
+    },
+    {
+      "id": "REF10",
+      "scenario": "未决订单不能作完整履约",
+      "observed": "1/3",
+      "expected": "1/3",
+      "pass": true
+    },
+    {
+      "id": "REF11",
+      "scenario": "Owner工作实扣0但真实成本非零",
+      "observed": "{'charge': 0, 'cost': 230}",
+      "expected": "{'charge': 0, 'cost': 230}",
+      "pass": true
+    },
+    {
+      "id": "REF12",
+      "scenario": "额度守恒",
+      "observed": "True",
+      "expected": "True",
+      "pass": true
+    },
+    {
+      "id": "REF13",
+      "scenario": "同源工作项多标签去重",
+      "observed": "2",
+      "expected": "2",
+      "pass": true
+    },
+    {
+      "id": "REF14",
+      "scenario": "全链路含外呼不算纯本地",
+      "observed": "False",
+      "expected": "False",
+      "pass": true
+    },
+    {
+      "id": "REF15",
+      "scenario": "教学小样本阈值不能替代经营阈值",
+      "observed": "False",
+      "expected": "False",
+      "pass": true
+    },
+    {
+      "id": "REF16",
+      "scenario": "多个成员共享同一学习者不加科目人数",
+      "observed": "3",
+      "expected": "3",
+      "pass": true
+    },
+    {
+      "id": "REF17",
+      "scenario": "成本证据未知时拒绝完整单位成本",
+      "observed": "None",
+      "expected": "None",
+      "pass": true
+    },
+    {
+      "id": "REF18",
+      "scenario": "不同执行/任务/尝试粒度分开",
+      "observed": "(2, 1, 3)",
+      "expected": "(2, 1, 3)",
+      "pass": true
+    }
+  ],
+  "actual_software_acceptance": "NOT_RUN",
+  "limitations": "No live users, actual payment, cost, traffic or operational data. Synthetic arithmetic and data grouping are not an implementation test. No externally validated thresholds or real baselines."
+}

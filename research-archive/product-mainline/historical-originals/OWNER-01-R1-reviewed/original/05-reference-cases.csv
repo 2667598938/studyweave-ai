@@ -1,0 +1,19 @@
+id,scenario,observed,expected,reference_pass,scope
+REF01,重复支付回调按付款ID去重,1500,1500,True,SYNTHETIC_ONLY
+REF02,退款跨期净交易现金流可为负,-300,-300,True,SYNTHETIC_ONLY
+REF03,不同币种分开,"{'CNY': 100, 'JPY': 200}","{'CNY': 100, 'JPY': 200}",True,SYNTHETIC_ONLY
+REF04,重复学习证据不重复人数,2,2,True,SYNTHETIC_ONLY
+REF05,已曝光和辅助不形成H0闭环,1,1,True,SYNTHETIC_ONLY
+REF06,成熟cohort D7排除未成熟及单列不可观察,1/2,1/2,True,SYNTHETIC_ONLY
+REF07,失访成熟人数单列,1,1,True,SYNTHETIC_ONLY
+REF08,分母为零拒绝计算,None,None,True,SYNTHETIC_ONLY
+REF09,重叠专注区间不重复计时,65,65,True,SYNTHETIC_ONLY
+REF10,未决订单不能作完整履约,1/3,1/3,True,SYNTHETIC_ONLY
+REF11,Owner工作实扣0但真实成本非零,"{'charge': 0, 'cost': 230}","{'charge': 0, 'cost': 230}",True,SYNTHETIC_ONLY
+REF12,额度守恒,True,True,True,SYNTHETIC_ONLY
+REF13,同源工作项多标签去重,2,2,True,SYNTHETIC_ONLY
+REF14,全链路含外呼不算纯本地,False,False,True,SYNTHETIC_ONLY
+REF15,教学小样本阈值不能替代经营阈值,False,False,True,SYNTHETIC_ONLY
+REF16,多个成员共享同一学习者不加科目人数,3,3,True,SYNTHETIC_ONLY
+REF17,成本证据未知时拒绝完整单位成本,None,None,True,SYNTHETIC_ONLY
+REF18,不同执行/任务/尝试粒度分开,"(2, 1, 3)","(2, 1, 3)",True,SYNTHETIC_ONLY
