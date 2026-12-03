@@ -1,0 +1,7 @@
+"route","legacy_operation","a1_operation","legacy_input","new_input","response_delta","reject_and_migration_rule","authority_boundary","status"
+"POST /api/v1/auth/register","register","authA1_register","email/password/terms_version","proof_ref/terms_version/privacy_notice_version/confirm_create/request_key","旧201 verification_required；新201 CREATED+NOT_CREATED及续接，200非秘密重放","不自动转换密码请求、不得绕过资格/同意；只引导新bootstrap→issue→verify→register","同一路径只注册一个A1 handler；旧客户端升级或显式合格适配前不发布","CANDIDATE_OPEN_RUNTIME"
+"POST /api/v1/auth/login","login","authA1_login","email/password","proof_ref/keep_signed_in/request_key","旧access_token/expires_in；新状态+实际BFF cookie","旧密码不得生成proof；不签发Bearer；无实际SESSION_CREATED不得发新会话Cookie","只登记A1 handler；旧token兼容需独立授权和真实迁移","CANDIDATE_OPEN_RUNTIME"
+"POST /api/v1/auth/logout","logout","authA1_logout","Bearer+Idempotency-Key","session/browser+CSRF+request_key","旧revoked:boolean；新REVOKED/ALREADY_REVOKED及真实清Cookie","旧Bearer/仅匿名browser不能授权；未知不清作远端成功；只允许权威撤销后的真实结果","单一撤销事务；旧版本适配先核原会话及授权","CANDIDATE_OPEN_RUNTIME"
+"POST /api/v1/auth/refresh","refresh","NONE","refresh cookie","无","旧access_token","A1无刷新token路径；不路由到login/session；不续期轮询","禁止注册旧handler，后续切片单独准入","CANDIDATE_OPEN_RUNTIME"
+"POST /api/v1/auth/recovery","recover","NONE","email","无","旧accepted","A1不支持恢复；不发送真实邮件或创建恢复证明","后续AUTH-A2-2","CANDIDATE_OPEN_RUNTIME"
+"POST /api/v1/auth/recovery/confirm","resetPassword","NONE","token/password","无","旧completed","A1不设密/不消费恢复token","后续AUTH-A2-2","CANDIDATE_OPEN_RUNTIME"

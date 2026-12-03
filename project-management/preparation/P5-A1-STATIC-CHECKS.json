@@ -1,0 +1,172 @@
+{
+  "source_parent": "76a378e5c5b2f06a201f9748e0b8b646e97880c9",
+  "scope": "restricted request schema predicate and historical SQL text checks only",
+  "request_checks": [
+    {
+      "schema": "registerRequest",
+      "instance": {
+        "email": "fixture@example.invalid",
+        "password": "synthetic",
+        "terms_version": "v1"
+      },
+      "scenario": "旧密码开户",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "schema": "registerRequest",
+      "instance": {
+        "proof_ref": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "terms_version": "00000000000000000000000000",
+        "privacy_notice_version": "00000000000000000000000000",
+        "confirm_create": true,
+        "request_key": "kkkkkkkkkkkkkkkk"
+      },
+      "scenario": "新合成开户",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "schema": "registerRequest",
+      "instance": {
+        "proof_ref": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "terms_version": "00000000000000000000000000",
+        "privacy_notice_version": "00000000000000000000000000",
+        "confirm_create": false,
+        "request_key": "kkkkkkkkkkkkkkkk"
+      },
+      "scenario": "未本人确认",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "schema": "registerRequest",
+      "instance": {
+        "proof_ref": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "terms_version": "00000000000000000000000000",
+        "confirm_create": true,
+        "request_key": "kkkkkkkkkkkkkkkk"
+      },
+      "scenario": "缺隐私版本",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "schema": "registerRequest",
+      "instance": {
+        "proof_ref": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "terms_version": "00000000000000000000000000",
+        "privacy_notice_version": "00000000000000000000000000",
+        "confirm_create": true,
+        "request_key": "kkkkkkkkkkkkkkkk",
+        "password": "synthetic"
+      },
+      "scenario": "混合旧凭据",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "schema": "loginRequest",
+      "instance": {
+        "email": "fixture@example.invalid",
+        "password": "synthetic"
+      },
+      "scenario": "旧密码登录",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "schema": "loginRequest",
+      "instance": {
+        "proof_ref": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "keep_signed_in": false,
+        "request_key": "kkkkkkkkkkkkkkkk"
+      },
+      "scenario": "新合成登录",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "schema": "loginRequest",
+      "instance": {
+        "proof_ref": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+        "keep_signed_in": false,
+        "request_key": "kkkkkkkkkkkkkkkk",
+        "access_token": "synthetic"
+      },
+      "scenario": "混合token",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "schema": "logoutRequest",
+      "instance": {},
+      "scenario": "旧仅header请求",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "schema": "logoutRequest",
+      "instance": {
+        "request_key": "kkkkkkkkkkkkkkkk"
+      },
+      "scenario": "新请求体；不证明鉴权",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "schema": "logoutRequest",
+      "instance": {
+        "request_key": "x"
+      },
+      "scenario": "短幂等键",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "schema": "logoutRequest",
+      "instance": {
+        "request_key": "kkkkkkkkkkkkkkkk",
+        "revoked": true
+      },
+      "scenario": "客户端伪造撤销结果",
+      "expected": false,
+      "actual": false
+    }
+  ],
+  "sql_text_checks": [
+    {
+      "name": "old sessions refresh required",
+      "pass": true
+    },
+    {
+      "name": "old sessions family required",
+      "pass": true
+    },
+    {
+      "name": "old sessions expires required",
+      "pass": true
+    },
+    {
+      "name": "outbox unique event_key",
+      "pass": true
+    },
+    {
+      "name": "idempotency user required",
+      "pass": true
+    },
+    {
+      "name": "02F AI purpose excludes AUTH",
+      "pass": true
+    },
+    {
+      "name": "02F provider FK",
+      "pass": true
+    }
+  ],
+  "source_fields": 182,
+  "entities": 20,
+  "legacy_routes": 6,
+  "route_overlaps": 3,
+  "real_http_mysql": "NOT_RUN"
+}
