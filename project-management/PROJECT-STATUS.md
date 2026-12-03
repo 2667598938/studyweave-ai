@@ -1,3 +1,6 @@
+# P9-05 学科学习工程候选交接已归档（P9准备切片5/5，正式合同与实际验收未冻结）
+[最终交接及开放门](preparation/P9-05-LEARN-HANDOFF-AND-OPEN-GATES.md) f926df9ef63c8b9c780daef0523f052392a74d55；[53项综合源锁](preparation/P9-SOURCE-LOCK.csv) 923dc68250a511b12ae8d0c39130ca2de83678e3。P9-01至04共10份成果重新核验blob 10/10匹配；162条原记录映射、12质量门候选、LRU参考12/12步；实际软件验收NOT_RUN，不能认定正式考纲/知识/真题/动画/实验/AI全部具资格。P9候选准备完成，剩余冻结及真实验证保留S7与LEARN-CROSS；P10-01待领取，本次未启动。A0限定预检、A1 BLOCKED，Muse未启动，原授权不变。
+
 # P9-04 教学AI/独立检验/证据候选已核验
 [20教学规则10动作](preparation/P9-04-TEACHING-POLICY-ACTION-TRACE.csv) a304547fa933b0f8790a04801adf95f83dbfd358；[执行合同](preparation/P9-04-TEACHING-AI-EVIDENCE-CONTRACT.md) 64c8557b37fa10afba068a4c43849e1a75f88e4f，两文件回读一致。原03F权威、H0–H3、考试锁/撤权/实际曝光/评分修订、D14计量边界已对账；全部实际NOT_RUN、R11动作未授权。P9-05核全链及交接，原门保持。
 
