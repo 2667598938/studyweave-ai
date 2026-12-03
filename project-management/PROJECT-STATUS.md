@@ -1,3 +1,6 @@
+# P6 A1事件与消费者准备
+P5远端6/6；P6六事件候选，87项结构和13项参考判据通过，真实DDL、消费者、并发及所有A1实施门仍OPEN。仅Muse A0可领取，不自动进入A1。见[事件边界](preparation/P6-A1-EVENT-BOUNDARY.md)。
+
 # P5 A1旧合同兼容与物理权威准备
 P4准入保持；P5定位6条旧认证路由/3重叠，182字段/20实体权威映射，12项请求体参考检查及7项历史SQL文本检查；真实HTTP/DDL及迁移仍OPEN。仅Muse A0可领取，不自动进入A1。见[迁移边界](preparation/P5-A1-MIGRATION-BOUNDARY.md)。
 

@@ -1,0 +1,2332 @@
+{
+  "source_parent": "e1fc1bb6af3b5c76635df4c1df37bba85fd6cefc",
+  "scope": "limited structural predicate and abstract decision, not full standard validation or runtime test",
+  "events": 6,
+  "old_event_declarations": 49,
+  "exact_type_overlaps": 0,
+  "structural_checks": [
+    {
+      "name": "auth.account.created.v1 shape",
+      "instance": {
+        "event_id": "00000000000000000000000001",
+        "event_type": "auth.account.created.v1",
+        "schema_version": 1,
+        "producer_domain": "AUTH",
+        "environment": "SYNTHETIC",
+        "aggregate_type": "USER",
+        "aggregate_id": "00000000000000000000000002",
+        "aggregate_version": "1",
+        "occurred_at": "2026-01-01T00:00:00Z",
+        "trace_id": "11111111111111111111111111111111",
+        "payload": {
+          "user_id": "00000000000000000000000002",
+          "identity_ref": "00000000000000000000000002",
+          "policy_receipt_ref": "00000000000000000000000002"
+        }
+      },
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "auth.account.created.v1 missing user_id",
+      "instance": {
+        "event_id": "00000000000000000000000001",
+        "event_type": "auth.account.created.v1",
+        "schema_version": 1,
+        "producer_domain": "AUTH",
+        "environment": "SYNTHETIC",
+        "aggregate_type": "USER",
+        "aggregate_id": "00000000000000000000000002",
+        "aggregate_version": "1",
+        "occurred_at": "2026-01-01T00:00:00Z",
+        "trace_id": "11111111111111111111111111111111",
+        "payload": {
+          "identity_ref": "00000000000000000000000002",
+          "policy_receipt_ref": "00000000000000000000000002"
+        }
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "auth.account.created.v1 missing identity_ref",
+      "instance": {
+        "event_id": "00000000000000000000000001",
+        "event_type": "auth.account.created.v1",
+        "schema_version": 1,
+        "producer_domain": "AUTH",
+        "environment": "SYNTHETIC",
+        "aggregate_type": "USER",
+        "aggregate_id": "00000000000000000000000002",
+        "aggregate_version": "1",
+        "occurred_at": "2026-01-01T00:00:00Z",
+        "trace_id": "11111111111111111111111111111111",
+        "payload": {
+          "user_id": "00000000000000000000000002",
+          "policy_receipt_ref": "00000000000000000000000002"
+        }
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "auth.account.created.v1 missing policy_receipt_ref",
+      "instance": {
+        "event_id": "00000000000000000000000001",
+        "event_type": "auth.account.created.v1",
+        "schema_version": 1,
+        "producer_domain": "AUTH",
+        "environment": "SYNTHETIC",
+        "aggregate_type": "USER",
+        "aggregate_id": "00000000000000000000000002",
+        "aggregate_version": "1",
+        "occurred_at": "2026-01-01T00:00:00Z",
+        "trace_id": "11111111111111111111111111111111",
+        "payload": {
+          "user_id": "00000000000000000000000002",
+          "identity_ref": "00000000000000000000000002"
+        }
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "auth.account.created.v1 extra otp",
+      "instance": {
+        "event_id": "00000000000000000000000001",
+        "event_type": "auth.account.created.v1",
+        "schema_version": 1,
+        "producer_domain": "AUTH",
+        "environment": "SYNTHETIC",
+        "aggregate_type": "USER",
+        "aggregate_id": "00000000000000000000000002",
+        "aggregate_version": "1",
+        "occurred_at": "2026-01-01T00:00:00Z",
+        "trace_id": "11111111111111111111111111111111",
+        "payload": {
+          "user_id": "00000000000000000000000002",
+          "identity_ref": "00000000000000000000000002",
+          "policy_receipt_ref": "00000000000000000000000002",
+          "otp": "fixture"
+        }
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "auth.account.created.v1 extra email",
+      "instance": {
+        "event_id": "00000000000000000000000001",
+        "event_type": "auth.account.created.v1",
+        "schema_version": 1,
+        "producer_domain": "AUTH",
+        "environment": "SYNTHETIC",
+        "aggregate_type": "USER",
+        "aggregate_id": "00000000000000000000000002",
+        "aggregate_version": "1",
+        "occurred_at": "2026-01-01T00:00:00Z",
+        "trace_id": "11111111111111111111111111111111",
+        "payload": {
+          "user_id": "00000000000000000000000002",
+          "identity_ref": "00000000000000000000000002",
+          "policy_receipt_ref": "00000000000000000000000002",
+          "email": "fixture"
+        }
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "auth.account.created.v1 extra cookie",
+      "instance": {
+        "event_id": "00000000000000000000000001",
+        "event_type": "auth.account.created.v1",
+        "schema_version": 1,
+        "producer_domain": "AUTH",
+        "environment": "SYNTHETIC",
+        "aggregate_type": "USER",
+        "aggregate_id": "00000000000000000000000002",
+        "aggregate_version": "1",
+        "occurred_at": "2026-01-01T00:00:00Z",
+        "trace_id": "11111111111111111111111111111111",
+        "payload": {
+          "user_id": "00000000000000000000000002",
+          "identity_ref": "00000000000000000000000002",
+          "policy_receipt_ref": "00000000000000000000000002",
+          "cookie": "fixture"
+        }
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "auth.account.created.v1 extra proof_ref",
+      "instance": {
+        "event_id": "00000000000000000000000001",
+        "event_type": "auth.account.created.v1",
+        "schema_version": 1,
+        "producer_domain": "AUTH",
+        "environment": "SYNTHETIC",
+        "aggregate_type": "USER",
+        "aggregate_id": "00000000000000000000000002",
+        "aggregate_version": "1",
+        "occurred_at": "2026-01-01T00:00:00Z",
+        "trace_id": "11111111111111111111111111111111",
+        "payload": {
+          "user_id": "00000000000000000000000002",
+          "identity_ref": "00000000000000000000000002",
+          "policy_receipt_ref": "00000000000000000000000002",
+          "proof_ref": "fixture"
+        }
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "auth.account.created.v1 extra password",
+      "instance": {
+        "event_id": "00000000000000000000000001",
+        "event_type": "auth.account.created.v1",
+        "schema_version": 1,
+        "producer_domain": "AUTH",
+        "environment": "SYNTHETIC",
+        "aggregate_type": "USER",
+        "aggregate_id": "00000000000000000000000002",
+        "aggregate_version": "1",
+        "occurred_at": "2026-01-01T00:00:00Z",
+        "trace_id": "11111111111111111111111111111111",
+        "payload": {
+          "user_id": "00000000000000000000000002",
+          "identity_ref": "00000000000000000000000002",
+          "policy_receipt_ref": "00000000000000000000000002",
+          "password": "fixture"
+        }
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "auth.account.created.v1 extra secret_digest",
+      "instance": {
+        "event_id": "00000000000000000000000001",
+        "event_type": "auth.account.created.v1",
+        "schema_version": 1,
+        "producer_domain": "AUTH",
+        "environment": "SYNTHETIC",
+        "aggregate_type": "USER",
+        "aggregate_id": "00000000000000000000000002",
+        "aggregate_version": "1",
+        "occurred_at": "2026-01-01T00:00:00Z",
+        "trace_id": "11111111111111111111111111111111",
+        "payload": {
+          "user_id": "00000000000000000000000002",
+          "identity_ref": "00000000000000000000000002",
+          "policy_receipt_ref": "00000000000000000000000002",
+          "secret_digest": "fixture"
+        }
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "auth.account.created.v1 wrong schema version",
+      "instance": {
+        "event_id": "00000000000000000000000001",
+        "event_type": "auth.account.created.v1",
+        "schema_version": 2,
+        "producer_domain": "AUTH",
+        "environment": "SYNTHETIC",
+        "aggregate_type": "USER",
+        "aggregate_id": "00000000000000000000000002",
+        "aggregate_version": "1",
+        "occurred_at": "2026-01-01T00:00:00Z",
+        "trace_id": "11111111111111111111111111111111",
+        "payload": {
+          "user_id": "00000000000000000000000002",
+          "identity_ref": "00000000000000000000000002",
+          "policy_receipt_ref": "00000000000000000000000002"
+        }
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "auth.account.created.v1 wrong aggregate",
+      "instance": {
+        "event_id": "00000000000000000000000001",
+        "event_type": "auth.account.created.v1",
+        "schema_version": 1,
+        "producer_domain": "AUTH",
+        "environment": "SYNTHETIC",
+        "aggregate_type": "OTHER",
+        "aggregate_id": "00000000000000000000000002",
+        "aggregate_version": "1",
+        "occurred_at": "2026-01-01T00:00:00Z",
+        "trace_id": "11111111111111111111111111111111",
+        "payload": {
+          "user_id": "00000000000000000000000002",
+          "identity_ref": "00000000000000000000000002",
+          "policy_receipt_ref": "00000000000000000000000002"
+        }
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "auth.session.created.v1 shape",
+      "instance": {
+        "event_id": "00000000000000000000000001",
+        "event_type": "auth.session.created.v1",
+        "schema_version": 1,
+        "producer_domain": "AUTH",
+        "environment": "SYNTHETIC",
+        "aggregate_type": "SESSION",
+        "aggregate_id": "00000000000000000000000002",
+        "aggregate_version": "1",
+        "occurred_at": "2026-01-01T00:00:00Z",
+        "trace_id": "11111111111111111111111111111111",
+        "payload": {
+          "user_id": "00000000000000000000000002",
+          "session_id": "00000000000000000000000002",
+          "authz_epoch": "0"
+        }
+      },
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "auth.session.created.v1 missing user_id",
+      "instance": {
+        "event_id": "00000000000000000000000001",
+        "event_type": "auth.session.created.v1",
+        "schema_version": 1,
+        "producer_domain": "AUTH",
+        "environment": "SYNTHETIC",
+        "aggregate_type": "SESSION",
+        "aggregate_id": "00000000000000000000000002",
+        "aggregate_version": "1",
+        "occurred_at": "2026-01-01T00:00:00Z",
+        "trace_id": "11111111111111111111111111111111",
+        "payload": {
+          "session_id": "00000000000000000000000002",
+          "authz_epoch": "0"
+        }
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "auth.session.created.v1 missing session_id",
+      "instance": {
+        "event_id": "00000000000000000000000001",
+        "event_type": "auth.session.created.v1",
+        "schema_version": 1,
+        "producer_domain": "AUTH",
+        "environment": "SYNTHETIC",
+        "aggregate_type": "SESSION",
+        "aggregate_id": "00000000000000000000000002",
+        "aggregate_version": "1",
+        "occurred_at": "2026-01-01T00:00:00Z",
+        "trace_id": "11111111111111111111111111111111",
+        "payload": {
+          "user_id": "00000000000000000000000002",
+          "authz_epoch": "0"
+        }
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "auth.session.created.v1 missing authz_epoch",
+      "instance": {
+        "event_id": "00000000000000000000000001",
+        "event_type": "auth.session.created.v1",
+        "schema_version": 1,
+        "producer_domain": "AUTH",
+        "environment": "SYNTHETIC",
+        "aggregate_type": "SESSION",
+        "aggregate_id": "00000000000000000000000002",
+        "aggregate_version": "1",
+        "occurred_at": "2026-01-01T00:00:00Z",
+        "trace_id": "11111111111111111111111111111111",
+        "payload": {
+          "user_id": "00000000000000000000000002",
+          "session_id": "00000000000000000000000002"
+        }
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "auth.session.created.v1 extra otp",
+      "instance": {
+        "event_id": "00000000000000000000000001",
+        "event_type": "auth.session.created.v1",
+        "schema_version": 1,
+        "producer_domain": "AUTH",
+        "environment": "SYNTHETIC",
+        "aggregate_type": "SESSION",
+        "aggregate_id": "00000000000000000000000002",
+        "aggregate_version": "1",
+        "occurred_at": "2026-01-01T00:00:00Z",
+        "trace_id": "11111111111111111111111111111111",
+        "payload": {
+          "user_id": "00000000000000000000000002",
+          "session_id": "00000000000000000000000002",
+          "authz_epoch": "0",
+          "otp": "fixture"
+        }
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "auth.session.created.v1 extra email",
+      "instance": {
+        "event_id": "00000000000000000000000001",
+        "event_type": "auth.session.created.v1",
+        "schema_version": 1,
+        "producer_domain": "AUTH",
+        "environment": "SYNTHETIC",
+        "aggregate_type": "SESSION",
+        "aggregate_id": "00000000000000000000000002",
+        "aggregate_version": "1",
+        "occurred_at": "2026-01-01T00:00:00Z",
+        "trace_id": "11111111111111111111111111111111",
+        "payload": {
+          "user_id": "00000000000000000000000002",
+          "session_id": "00000000000000000000000002",
+          "authz_epoch": "0",
+          "email": "fixture"
+        }
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "auth.session.created.v1 extra cookie",
+      "instance": {
+        "event_id": "00000000000000000000000001",
+        "event_type": "auth.session.created.v1",
+        "schema_version": 1,
+        "producer_domain": "AUTH",
+        "environment": "SYNTHETIC",
+        "aggregate_type": "SESSION",
+        "aggregate_id": "00000000000000000000000002",
+        "aggregate_version": "1",
+        "occurred_at": "2026-01-01T00:00:00Z",
+        "trace_id": "11111111111111111111111111111111",
+        "payload": {
+          "user_id": "00000000000000000000000002",
+          "session_id": "00000000000000000000000002",
+          "authz_epoch": "0",
+          "cookie": "fixture"
+        }
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "auth.session.created.v1 extra proof_ref",
+      "instance": {
+        "event_id": "00000000000000000000000001",
+        "event_type": "auth.session.created.v1",
+        "schema_version": 1,
+        "producer_domain": "AUTH",
+        "environment": "SYNTHETIC",
+        "aggregate_type": "SESSION",
+        "aggregate_id": "00000000000000000000000002",
+        "aggregate_version": "1",
+        "occurred_at": "2026-01-01T00:00:00Z",
+        "trace_id": "11111111111111111111111111111111",
+        "payload": {
+          "user_id": "00000000000000000000000002",
+          "session_id": "00000000000000000000000002",
+          "authz_epoch": "0",
+          "proof_ref": "fixture"
+        }
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "auth.session.created.v1 extra password",
+      "instance": {
+        "event_id": "00000000000000000000000001",
+        "event_type": "auth.session.created.v1",
+        "schema_version": 1,
+        "producer_domain": "AUTH",
+        "environment": "SYNTHETIC",
+        "aggregate_type": "SESSION",
+        "aggregate_id": "00000000000000000000000002",
+        "aggregate_version": "1",
+        "occurred_at": "2026-01-01T00:00:00Z",
+        "trace_id": "11111111111111111111111111111111",
+        "payload": {
+          "user_id": "00000000000000000000000002",
+          "session_id": "00000000000000000000000002",
+          "authz_epoch": "0",
+          "password": "fixture"
+        }
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "auth.session.created.v1 extra secret_digest",
+      "instance": {
+        "event_id": "00000000000000000000000001",
+        "event_type": "auth.session.created.v1",
+        "schema_version": 1,
+        "producer_domain": "AUTH",
+        "environment": "SYNTHETIC",
+        "aggregate_type": "SESSION",
+        "aggregate_id": "00000000000000000000000002",
+        "aggregate_version": "1",
+        "occurred_at": "2026-01-01T00:00:00Z",
+        "trace_id": "11111111111111111111111111111111",
+        "payload": {
+          "user_id": "00000000000000000000000002",
+          "session_id": "00000000000000000000000002",
+          "authz_epoch": "0",
+          "secret_digest": "fixture"
+        }
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "auth.session.created.v1 wrong schema version",
+      "instance": {
+        "event_id": "00000000000000000000000001",
+        "event_type": "auth.session.created.v1",
+        "schema_version": 2,
+        "producer_domain": "AUTH",
+        "environment": "SYNTHETIC",
+        "aggregate_type": "SESSION",
+        "aggregate_id": "00000000000000000000000002",
+        "aggregate_version": "1",
+        "occurred_at": "2026-01-01T00:00:00Z",
+        "trace_id": "11111111111111111111111111111111",
+        "payload": {
+          "user_id": "00000000000000000000000002",
+          "session_id": "00000000000000000000000002",
+          "authz_epoch": "0"
+        }
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "auth.session.created.v1 wrong aggregate",
+      "instance": {
+        "event_id": "00000000000000000000000001",
+        "event_type": "auth.session.created.v1",
+        "schema_version": 1,
+        "producer_domain": "AUTH",
+        "environment": "SYNTHETIC",
+        "aggregate_type": "OTHER",
+        "aggregate_id": "00000000000000000000000002",
+        "aggregate_version": "1",
+        "occurred_at": "2026-01-01T00:00:00Z",
+        "trace_id": "11111111111111111111111111111111",
+        "payload": {
+          "user_id": "00000000000000000000000002",
+          "session_id": "00000000000000000000000002",
+          "authz_epoch": "0"
+        }
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "auth.session.revoked.v1 shape",
+      "instance": {
+        "event_id": "00000000000000000000000001",
+        "event_type": "auth.session.revoked.v1",
+        "schema_version": 1,
+        "producer_domain": "AUTH",
+        "environment": "SYNTHETIC",
+        "aggregate_type": "SESSION",
+        "aggregate_id": "00000000000000000000000002",
+        "aggregate_version": "1",
+        "occurred_at": "2026-01-01T00:00:00Z",
+        "trace_id": "11111111111111111111111111111111",
+        "payload": {
+          "user_id": "00000000000000000000000002",
+          "session_id": "00000000000000000000000002",
+          "authz_epoch": "0"
+        }
+      },
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "auth.session.revoked.v1 missing user_id",
+      "instance": {
+        "event_id": "00000000000000000000000001",
+        "event_type": "auth.session.revoked.v1",
+        "schema_version": 1,
+        "producer_domain": "AUTH",
+        "environment": "SYNTHETIC",
+        "aggregate_type": "SESSION",
+        "aggregate_id": "00000000000000000000000002",
+        "aggregate_version": "1",
+        "occurred_at": "2026-01-01T00:00:00Z",
+        "trace_id": "11111111111111111111111111111111",
+        "payload": {
+          "session_id": "00000000000000000000000002",
+          "authz_epoch": "0"
+        }
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "auth.session.revoked.v1 missing session_id",
+      "instance": {
+        "event_id": "00000000000000000000000001",
+        "event_type": "auth.session.revoked.v1",
+        "schema_version": 1,
+        "producer_domain": "AUTH",
+        "environment": "SYNTHETIC",
+        "aggregate_type": "SESSION",
+        "aggregate_id": "00000000000000000000000002",
+        "aggregate_version": "1",
+        "occurred_at": "2026-01-01T00:00:00Z",
+        "trace_id": "11111111111111111111111111111111",
+        "payload": {
+          "user_id": "00000000000000000000000002",
+          "authz_epoch": "0"
+        }
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "auth.session.revoked.v1 missing authz_epoch",
+      "instance": {
+        "event_id": "00000000000000000000000001",
+        "event_type": "auth.session.revoked.v1",
+        "schema_version": 1,
+        "producer_domain": "AUTH",
+        "environment": "SYNTHETIC",
+        "aggregate_type": "SESSION",
+        "aggregate_id": "00000000000000000000000002",
+        "aggregate_version": "1",
+        "occurred_at": "2026-01-01T00:00:00Z",
+        "trace_id": "11111111111111111111111111111111",
+        "payload": {
+          "user_id": "00000000000000000000000002",
+          "session_id": "00000000000000000000000002"
+        }
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "auth.session.revoked.v1 extra otp",
+      "instance": {
+        "event_id": "00000000000000000000000001",
+        "event_type": "auth.session.revoked.v1",
+        "schema_version": 1,
+        "producer_domain": "AUTH",
+        "environment": "SYNTHETIC",
+        "aggregate_type": "SESSION",
+        "aggregate_id": "00000000000000000000000002",
+        "aggregate_version": "1",
+        "occurred_at": "2026-01-01T00:00:00Z",
+        "trace_id": "11111111111111111111111111111111",
+        "payload": {
+          "user_id": "00000000000000000000000002",
+          "session_id": "00000000000000000000000002",
+          "authz_epoch": "0",
+          "otp": "fixture"
+        }
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "auth.session.revoked.v1 extra email",
+      "instance": {
+        "event_id": "00000000000000000000000001",
+        "event_type": "auth.session.revoked.v1",
+        "schema_version": 1,
+        "producer_domain": "AUTH",
+        "environment": "SYNTHETIC",
+        "aggregate_type": "SESSION",
+        "aggregate_id": "00000000000000000000000002",
+        "aggregate_version": "1",
+        "occurred_at": "2026-01-01T00:00:00Z",
+        "trace_id": "11111111111111111111111111111111",
+        "payload": {
+          "user_id": "00000000000000000000000002",
+          "session_id": "00000000000000000000000002",
+          "authz_epoch": "0",
+          "email": "fixture"
+        }
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "auth.session.revoked.v1 extra cookie",
+      "instance": {
+        "event_id": "00000000000000000000000001",
+        "event_type": "auth.session.revoked.v1",
+        "schema_version": 1,
+        "producer_domain": "AUTH",
+        "environment": "SYNTHETIC",
+        "aggregate_type": "SESSION",
+        "aggregate_id": "00000000000000000000000002",
+        "aggregate_version": "1",
+        "occurred_at": "2026-01-01T00:00:00Z",
+        "trace_id": "11111111111111111111111111111111",
+        "payload": {
+          "user_id": "00000000000000000000000002",
+          "session_id": "00000000000000000000000002",
+          "authz_epoch": "0",
+          "cookie": "fixture"
+        }
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "auth.session.revoked.v1 extra proof_ref",
+      "instance": {
+        "event_id": "00000000000000000000000001",
+        "event_type": "auth.session.revoked.v1",
+        "schema_version": 1,
+        "producer_domain": "AUTH",
+        "environment": "SYNTHETIC",
+        "aggregate_type": "SESSION",
+        "aggregate_id": "00000000000000000000000002",
+        "aggregate_version": "1",
+        "occurred_at": "2026-01-01T00:00:00Z",
+        "trace_id": "11111111111111111111111111111111",
+        "payload": {
+          "user_id": "00000000000000000000000002",
+          "session_id": "00000000000000000000000002",
+          "authz_epoch": "0",
+          "proof_ref": "fixture"
+        }
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "auth.session.revoked.v1 extra password",
+      "instance": {
+        "event_id": "00000000000000000000000001",
+        "event_type": "auth.session.revoked.v1",
+        "schema_version": 1,
+        "producer_domain": "AUTH",
+        "environment": "SYNTHETIC",
+        "aggregate_type": "SESSION",
+        "aggregate_id": "00000000000000000000000002",
+        "aggregate_version": "1",
+        "occurred_at": "2026-01-01T00:00:00Z",
+        "trace_id": "11111111111111111111111111111111",
+        "payload": {
+          "user_id": "00000000000000000000000002",
+          "session_id": "00000000000000000000000002",
+          "authz_epoch": "0",
+          "password": "fixture"
+        }
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "auth.session.revoked.v1 extra secret_digest",
+      "instance": {
+        "event_id": "00000000000000000000000001",
+        "event_type": "auth.session.revoked.v1",
+        "schema_version": 1,
+        "producer_domain": "AUTH",
+        "environment": "SYNTHETIC",
+        "aggregate_type": "SESSION",
+        "aggregate_id": "00000000000000000000000002",
+        "aggregate_version": "1",
+        "occurred_at": "2026-01-01T00:00:00Z",
+        "trace_id": "11111111111111111111111111111111",
+        "payload": {
+          "user_id": "00000000000000000000000002",
+          "session_id": "00000000000000000000000002",
+          "authz_epoch": "0",
+          "secret_digest": "fixture"
+        }
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "auth.session.revoked.v1 wrong schema version",
+      "instance": {
+        "event_id": "00000000000000000000000001",
+        "event_type": "auth.session.revoked.v1",
+        "schema_version": 2,
+        "producer_domain": "AUTH",
+        "environment": "SYNTHETIC",
+        "aggregate_type": "SESSION",
+        "aggregate_id": "00000000000000000000000002",
+        "aggregate_version": "1",
+        "occurred_at": "2026-01-01T00:00:00Z",
+        "trace_id": "11111111111111111111111111111111",
+        "payload": {
+          "user_id": "00000000000000000000000002",
+          "session_id": "00000000000000000000000002",
+          "authz_epoch": "0"
+        }
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "auth.session.revoked.v1 wrong aggregate",
+      "instance": {
+        "event_id": "00000000000000000000000001",
+        "event_type": "auth.session.revoked.v1",
+        "schema_version": 1,
+        "producer_domain": "AUTH",
+        "environment": "SYNTHETIC",
+        "aggregate_type": "OTHER",
+        "aggregate_id": "00000000000000000000000002",
+        "aggregate_version": "1",
+        "occurred_at": "2026-01-01T00:00:00Z",
+        "trace_id": "11111111111111111111111111111111",
+        "payload": {
+          "user_id": "00000000000000000000000002",
+          "session_id": "00000000000000000000000002",
+          "authz_epoch": "0"
+        }
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "auth.challenge.accepted.v1 shape",
+      "instance": {
+        "event_id": "00000000000000000000000001",
+        "event_type": "auth.challenge.accepted.v1",
+        "schema_version": 1,
+        "producer_domain": "AUTH",
+        "environment": "SYNTHETIC",
+        "aggregate_type": "AUTH_INTENT",
+        "aggregate_id": "00000000000000000000000002",
+        "aggregate_version": "1",
+        "occurred_at": "2026-01-01T00:00:00Z",
+        "trace_id": "11111111111111111111111111111111",
+        "payload": {
+          "intent_ref": "00000000000000000000000002",
+          "challenge_ref": "00000000000000000000000002",
+          "dispatch_ref": "00000000000000000000000002"
+        }
+      },
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "auth.challenge.accepted.v1 missing intent_ref",
+      "instance": {
+        "event_id": "00000000000000000000000001",
+        "event_type": "auth.challenge.accepted.v1",
+        "schema_version": 1,
+        "producer_domain": "AUTH",
+        "environment": "SYNTHETIC",
+        "aggregate_type": "AUTH_INTENT",
+        "aggregate_id": "00000000000000000000000002",
+        "aggregate_version": "1",
+        "occurred_at": "2026-01-01T00:00:00Z",
+        "trace_id": "11111111111111111111111111111111",
+        "payload": {
+          "challenge_ref": "00000000000000000000000002",
+          "dispatch_ref": "00000000000000000000000002"
+        }
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "auth.challenge.accepted.v1 missing challenge_ref",
+      "instance": {
+        "event_id": "00000000000000000000000001",
+        "event_type": "auth.challenge.accepted.v1",
+        "schema_version": 1,
+        "producer_domain": "AUTH",
+        "environment": "SYNTHETIC",
+        "aggregate_type": "AUTH_INTENT",
+        "aggregate_id": "00000000000000000000000002",
+        "aggregate_version": "1",
+        "occurred_at": "2026-01-01T00:00:00Z",
+        "trace_id": "11111111111111111111111111111111",
+        "payload": {
+          "intent_ref": "00000000000000000000000002",
+          "dispatch_ref": "00000000000000000000000002"
+        }
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "auth.challenge.accepted.v1 missing dispatch_ref",
+      "instance": {
+        "event_id": "00000000000000000000000001",
+        "event_type": "auth.challenge.accepted.v1",
+        "schema_version": 1,
+        "producer_domain": "AUTH",
+        "environment": "SYNTHETIC",
+        "aggregate_type": "AUTH_INTENT",
+        "aggregate_id": "00000000000000000000000002",
+        "aggregate_version": "1",
+        "occurred_at": "2026-01-01T00:00:00Z",
+        "trace_id": "11111111111111111111111111111111",
+        "payload": {
+          "intent_ref": "00000000000000000000000002",
+          "challenge_ref": "00000000000000000000000002"
+        }
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "auth.challenge.accepted.v1 extra otp",
+      "instance": {
+        "event_id": "00000000000000000000000001",
+        "event_type": "auth.challenge.accepted.v1",
+        "schema_version": 1,
+        "producer_domain": "AUTH",
+        "environment": "SYNTHETIC",
+        "aggregate_type": "AUTH_INTENT",
+        "aggregate_id": "00000000000000000000000002",
+        "aggregate_version": "1",
+        "occurred_at": "2026-01-01T00:00:00Z",
+        "trace_id": "11111111111111111111111111111111",
+        "payload": {
+          "intent_ref": "00000000000000000000000002",
+          "challenge_ref": "00000000000000000000000002",
+          "dispatch_ref": "00000000000000000000000002",
+          "otp": "fixture"
+        }
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "auth.challenge.accepted.v1 extra email",
+      "instance": {
+        "event_id": "00000000000000000000000001",
+        "event_type": "auth.challenge.accepted.v1",
+        "schema_version": 1,
+        "producer_domain": "AUTH",
+        "environment": "SYNTHETIC",
+        "aggregate_type": "AUTH_INTENT",
+        "aggregate_id": "00000000000000000000000002",
+        "aggregate_version": "1",
+        "occurred_at": "2026-01-01T00:00:00Z",
+        "trace_id": "11111111111111111111111111111111",
+        "payload": {
+          "intent_ref": "00000000000000000000000002",
+          "challenge_ref": "00000000000000000000000002",
+          "dispatch_ref": "00000000000000000000000002",
+          "email": "fixture"
+        }
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "auth.challenge.accepted.v1 extra cookie",
+      "instance": {
+        "event_id": "00000000000000000000000001",
+        "event_type": "auth.challenge.accepted.v1",
+        "schema_version": 1,
+        "producer_domain": "AUTH",
+        "environment": "SYNTHETIC",
+        "aggregate_type": "AUTH_INTENT",
+        "aggregate_id": "00000000000000000000000002",
+        "aggregate_version": "1",
+        "occurred_at": "2026-01-01T00:00:00Z",
+        "trace_id": "11111111111111111111111111111111",
+        "payload": {
+          "intent_ref": "00000000000000000000000002",
+          "challenge_ref": "00000000000000000000000002",
+          "dispatch_ref": "00000000000000000000000002",
+          "cookie": "fixture"
+        }
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "auth.challenge.accepted.v1 extra proof_ref",
+      "instance": {
+        "event_id": "00000000000000000000000001",
+        "event_type": "auth.challenge.accepted.v1",
+        "schema_version": 1,
+        "producer_domain": "AUTH",
+        "environment": "SYNTHETIC",
+        "aggregate_type": "AUTH_INTENT",
+        "aggregate_id": "00000000000000000000000002",
+        "aggregate_version": "1",
+        "occurred_at": "2026-01-01T00:00:00Z",
+        "trace_id": "11111111111111111111111111111111",
+        "payload": {
+          "intent_ref": "00000000000000000000000002",
+          "challenge_ref": "00000000000000000000000002",
+          "dispatch_ref": "00000000000000000000000002",
+          "proof_ref": "fixture"
+        }
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "auth.challenge.accepted.v1 extra password",
+      "instance": {
+        "event_id": "00000000000000000000000001",
+        "event_type": "auth.challenge.accepted.v1",
+        "schema_version": 1,
+        "producer_domain": "AUTH",
+        "environment": "SYNTHETIC",
+        "aggregate_type": "AUTH_INTENT",
+        "aggregate_id": "00000000000000000000000002",
+        "aggregate_version": "1",
+        "occurred_at": "2026-01-01T00:00:00Z",
+        "trace_id": "11111111111111111111111111111111",
+        "payload": {
+          "intent_ref": "00000000000000000000000002",
+          "challenge_ref": "00000000000000000000000002",
+          "dispatch_ref": "00000000000000000000000002",
+          "password": "fixture"
+        }
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "auth.challenge.accepted.v1 extra secret_digest",
+      "instance": {
+        "event_id": "00000000000000000000000001",
+        "event_type": "auth.challenge.accepted.v1",
+        "schema_version": 1,
+        "producer_domain": "AUTH",
+        "environment": "SYNTHETIC",
+        "aggregate_type": "AUTH_INTENT",
+        "aggregate_id": "00000000000000000000000002",
+        "aggregate_version": "1",
+        "occurred_at": "2026-01-01T00:00:00Z",
+        "trace_id": "11111111111111111111111111111111",
+        "payload": {
+          "intent_ref": "00000000000000000000000002",
+          "challenge_ref": "00000000000000000000000002",
+          "dispatch_ref": "00000000000000000000000002",
+          "secret_digest": "fixture"
+        }
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "auth.challenge.accepted.v1 wrong schema version",
+      "instance": {
+        "event_id": "00000000000000000000000001",
+        "event_type": "auth.challenge.accepted.v1",
+        "schema_version": 2,
+        "producer_domain": "AUTH",
+        "environment": "SYNTHETIC",
+        "aggregate_type": "AUTH_INTENT",
+        "aggregate_id": "00000000000000000000000002",
+        "aggregate_version": "1",
+        "occurred_at": "2026-01-01T00:00:00Z",
+        "trace_id": "11111111111111111111111111111111",
+        "payload": {
+          "intent_ref": "00000000000000000000000002",
+          "challenge_ref": "00000000000000000000000002",
+          "dispatch_ref": "00000000000000000000000002"
+        }
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "auth.challenge.accepted.v1 wrong aggregate",
+      "instance": {
+        "event_id": "00000000000000000000000001",
+        "event_type": "auth.challenge.accepted.v1",
+        "schema_version": 1,
+        "producer_domain": "AUTH",
+        "environment": "SYNTHETIC",
+        "aggregate_type": "OTHER",
+        "aggregate_id": "00000000000000000000000002",
+        "aggregate_version": "1",
+        "occurred_at": "2026-01-01T00:00:00Z",
+        "trace_id": "11111111111111111111111111111111",
+        "payload": {
+          "intent_ref": "00000000000000000000000002",
+          "challenge_ref": "00000000000000000000000002",
+          "dispatch_ref": "00000000000000000000000002"
+        }
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "auth.dispatch.evidence.v1 shape",
+      "instance": {
+        "event_id": "00000000000000000000000001",
+        "event_type": "auth.dispatch.evidence.v1",
+        "schema_version": 1,
+        "producer_domain": "AUTH",
+        "environment": "SYNTHETIC",
+        "aggregate_type": "AUTH_DISPATCH",
+        "aggregate_id": "00000000000000000000000002",
+        "aggregate_version": "1",
+        "occurred_at": "2026-01-01T00:00:00Z",
+        "trace_id": "11111111111111111111111111111111",
+        "payload": {
+          "dispatch_ref": "00000000000000000000000002",
+          "evidence_ref": "00000000000000000000000002",
+          "send_state": "UNKNOWN"
+        }
+      },
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "auth.dispatch.evidence.v1 missing dispatch_ref",
+      "instance": {
+        "event_id": "00000000000000000000000001",
+        "event_type": "auth.dispatch.evidence.v1",
+        "schema_version": 1,
+        "producer_domain": "AUTH",
+        "environment": "SYNTHETIC",
+        "aggregate_type": "AUTH_DISPATCH",
+        "aggregate_id": "00000000000000000000000002",
+        "aggregate_version": "1",
+        "occurred_at": "2026-01-01T00:00:00Z",
+        "trace_id": "11111111111111111111111111111111",
+        "payload": {
+          "evidence_ref": "00000000000000000000000002",
+          "send_state": "UNKNOWN"
+        }
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "auth.dispatch.evidence.v1 missing evidence_ref",
+      "instance": {
+        "event_id": "00000000000000000000000001",
+        "event_type": "auth.dispatch.evidence.v1",
+        "schema_version": 1,
+        "producer_domain": "AUTH",
+        "environment": "SYNTHETIC",
+        "aggregate_type": "AUTH_DISPATCH",
+        "aggregate_id": "00000000000000000000000002",
+        "aggregate_version": "1",
+        "occurred_at": "2026-01-01T00:00:00Z",
+        "trace_id": "11111111111111111111111111111111",
+        "payload": {
+          "dispatch_ref": "00000000000000000000000002",
+          "send_state": "UNKNOWN"
+        }
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "auth.dispatch.evidence.v1 missing send_state",
+      "instance": {
+        "event_id": "00000000000000000000000001",
+        "event_type": "auth.dispatch.evidence.v1",
+        "schema_version": 1,
+        "producer_domain": "AUTH",
+        "environment": "SYNTHETIC",
+        "aggregate_type": "AUTH_DISPATCH",
+        "aggregate_id": "00000000000000000000000002",
+        "aggregate_version": "1",
+        "occurred_at": "2026-01-01T00:00:00Z",
+        "trace_id": "11111111111111111111111111111111",
+        "payload": {
+          "dispatch_ref": "00000000000000000000000002",
+          "evidence_ref": "00000000000000000000000002"
+        }
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "auth.dispatch.evidence.v1 extra otp",
+      "instance": {
+        "event_id": "00000000000000000000000001",
+        "event_type": "auth.dispatch.evidence.v1",
+        "schema_version": 1,
+        "producer_domain": "AUTH",
+        "environment": "SYNTHETIC",
+        "aggregate_type": "AUTH_DISPATCH",
+        "aggregate_id": "00000000000000000000000002",
+        "aggregate_version": "1",
+        "occurred_at": "2026-01-01T00:00:00Z",
+        "trace_id": "11111111111111111111111111111111",
+        "payload": {
+          "dispatch_ref": "00000000000000000000000002",
+          "evidence_ref": "00000000000000000000000002",
+          "send_state": "UNKNOWN",
+          "otp": "fixture"
+        }
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "auth.dispatch.evidence.v1 extra email",
+      "instance": {
+        "event_id": "00000000000000000000000001",
+        "event_type": "auth.dispatch.evidence.v1",
+        "schema_version": 1,
+        "producer_domain": "AUTH",
+        "environment": "SYNTHETIC",
+        "aggregate_type": "AUTH_DISPATCH",
+        "aggregate_id": "00000000000000000000000002",
+        "aggregate_version": "1",
+        "occurred_at": "2026-01-01T00:00:00Z",
+        "trace_id": "11111111111111111111111111111111",
+        "payload": {
+          "dispatch_ref": "00000000000000000000000002",
+          "evidence_ref": "00000000000000000000000002",
+          "send_state": "UNKNOWN",
+          "email": "fixture"
+        }
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "auth.dispatch.evidence.v1 extra cookie",
+      "instance": {
+        "event_id": "00000000000000000000000001",
+        "event_type": "auth.dispatch.evidence.v1",
+        "schema_version": 1,
+        "producer_domain": "AUTH",
+        "environment": "SYNTHETIC",
+        "aggregate_type": "AUTH_DISPATCH",
+        "aggregate_id": "00000000000000000000000002",
+        "aggregate_version": "1",
+        "occurred_at": "2026-01-01T00:00:00Z",
+        "trace_id": "11111111111111111111111111111111",
+        "payload": {
+          "dispatch_ref": "00000000000000000000000002",
+          "evidence_ref": "00000000000000000000000002",
+          "send_state": "UNKNOWN",
+          "cookie": "fixture"
+        }
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "auth.dispatch.evidence.v1 extra proof_ref",
+      "instance": {
+        "event_id": "00000000000000000000000001",
+        "event_type": "auth.dispatch.evidence.v1",
+        "schema_version": 1,
+        "producer_domain": "AUTH",
+        "environment": "SYNTHETIC",
+        "aggregate_type": "AUTH_DISPATCH",
+        "aggregate_id": "00000000000000000000000002",
+        "aggregate_version": "1",
+        "occurred_at": "2026-01-01T00:00:00Z",
+        "trace_id": "11111111111111111111111111111111",
+        "payload": {
+          "dispatch_ref": "00000000000000000000000002",
+          "evidence_ref": "00000000000000000000000002",
+          "send_state": "UNKNOWN",
+          "proof_ref": "fixture"
+        }
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "auth.dispatch.evidence.v1 extra password",
+      "instance": {
+        "event_id": "00000000000000000000000001",
+        "event_type": "auth.dispatch.evidence.v1",
+        "schema_version": 1,
+        "producer_domain": "AUTH",
+        "environment": "SYNTHETIC",
+        "aggregate_type": "AUTH_DISPATCH",
+        "aggregate_id": "00000000000000000000000002",
+        "aggregate_version": "1",
+        "occurred_at": "2026-01-01T00:00:00Z",
+        "trace_id": "11111111111111111111111111111111",
+        "payload": {
+          "dispatch_ref": "00000000000000000000000002",
+          "evidence_ref": "00000000000000000000000002",
+          "send_state": "UNKNOWN",
+          "password": "fixture"
+        }
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "auth.dispatch.evidence.v1 extra secret_digest",
+      "instance": {
+        "event_id": "00000000000000000000000001",
+        "event_type": "auth.dispatch.evidence.v1",
+        "schema_version": 1,
+        "producer_domain": "AUTH",
+        "environment": "SYNTHETIC",
+        "aggregate_type": "AUTH_DISPATCH",
+        "aggregate_id": "00000000000000000000000002",
+        "aggregate_version": "1",
+        "occurred_at": "2026-01-01T00:00:00Z",
+        "trace_id": "11111111111111111111111111111111",
+        "payload": {
+          "dispatch_ref": "00000000000000000000000002",
+          "evidence_ref": "00000000000000000000000002",
+          "send_state": "UNKNOWN",
+          "secret_digest": "fixture"
+        }
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "auth.dispatch.evidence.v1 wrong schema version",
+      "instance": {
+        "event_id": "00000000000000000000000001",
+        "event_type": "auth.dispatch.evidence.v1",
+        "schema_version": 2,
+        "producer_domain": "AUTH",
+        "environment": "SYNTHETIC",
+        "aggregate_type": "AUTH_DISPATCH",
+        "aggregate_id": "00000000000000000000000002",
+        "aggregate_version": "1",
+        "occurred_at": "2026-01-01T00:00:00Z",
+        "trace_id": "11111111111111111111111111111111",
+        "payload": {
+          "dispatch_ref": "00000000000000000000000002",
+          "evidence_ref": "00000000000000000000000002",
+          "send_state": "UNKNOWN"
+        }
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "auth.dispatch.evidence.v1 wrong aggregate",
+      "instance": {
+        "event_id": "00000000000000000000000001",
+        "event_type": "auth.dispatch.evidence.v1",
+        "schema_version": 1,
+        "producer_domain": "AUTH",
+        "environment": "SYNTHETIC",
+        "aggregate_type": "OTHER",
+        "aggregate_id": "00000000000000000000000002",
+        "aggregate_version": "1",
+        "occurred_at": "2026-01-01T00:00:00Z",
+        "trace_id": "11111111111111111111111111111111",
+        "payload": {
+          "dispatch_ref": "00000000000000000000000002",
+          "evidence_ref": "00000000000000000000000002",
+          "send_state": "UNKNOWN"
+        }
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "auth.verification.rejected.v1 shape",
+      "instance": {
+        "event_id": "00000000000000000000000001",
+        "event_type": "auth.verification.rejected.v1",
+        "schema_version": 1,
+        "producer_domain": "AUTH",
+        "environment": "SYNTHETIC",
+        "aggregate_type": "AUTH_CHALLENGE",
+        "aggregate_id": "00000000000000000000000002",
+        "aggregate_version": "1",
+        "occurred_at": "2026-01-01T00:00:00Z",
+        "trace_id": "11111111111111111111111111111111",
+        "payload": {
+          "intent_ref": "00000000000000000000000002",
+          "reason_class": "FIXTURE_ONLY"
+        }
+      },
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "auth.verification.rejected.v1 missing intent_ref",
+      "instance": {
+        "event_id": "00000000000000000000000001",
+        "event_type": "auth.verification.rejected.v1",
+        "schema_version": 1,
+        "producer_domain": "AUTH",
+        "environment": "SYNTHETIC",
+        "aggregate_type": "AUTH_CHALLENGE",
+        "aggregate_id": "00000000000000000000000002",
+        "aggregate_version": "1",
+        "occurred_at": "2026-01-01T00:00:00Z",
+        "trace_id": "11111111111111111111111111111111",
+        "payload": {
+          "reason_class": "FIXTURE_ONLY"
+        }
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "auth.verification.rejected.v1 missing reason_class",
+      "instance": {
+        "event_id": "00000000000000000000000001",
+        "event_type": "auth.verification.rejected.v1",
+        "schema_version": 1,
+        "producer_domain": "AUTH",
+        "environment": "SYNTHETIC",
+        "aggregate_type": "AUTH_CHALLENGE",
+        "aggregate_id": "00000000000000000000000002",
+        "aggregate_version": "1",
+        "occurred_at": "2026-01-01T00:00:00Z",
+        "trace_id": "11111111111111111111111111111111",
+        "payload": {
+          "intent_ref": "00000000000000000000000002"
+        }
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "auth.verification.rejected.v1 extra otp",
+      "instance": {
+        "event_id": "00000000000000000000000001",
+        "event_type": "auth.verification.rejected.v1",
+        "schema_version": 1,
+        "producer_domain": "AUTH",
+        "environment": "SYNTHETIC",
+        "aggregate_type": "AUTH_CHALLENGE",
+        "aggregate_id": "00000000000000000000000002",
+        "aggregate_version": "1",
+        "occurred_at": "2026-01-01T00:00:00Z",
+        "trace_id": "11111111111111111111111111111111",
+        "payload": {
+          "intent_ref": "00000000000000000000000002",
+          "reason_class": "FIXTURE_ONLY",
+          "otp": "fixture"
+        }
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "auth.verification.rejected.v1 extra email",
+      "instance": {
+        "event_id": "00000000000000000000000001",
+        "event_type": "auth.verification.rejected.v1",
+        "schema_version": 1,
+        "producer_domain": "AUTH",
+        "environment": "SYNTHETIC",
+        "aggregate_type": "AUTH_CHALLENGE",
+        "aggregate_id": "00000000000000000000000002",
+        "aggregate_version": "1",
+        "occurred_at": "2026-01-01T00:00:00Z",
+        "trace_id": "11111111111111111111111111111111",
+        "payload": {
+          "intent_ref": "00000000000000000000000002",
+          "reason_class": "FIXTURE_ONLY",
+          "email": "fixture"
+        }
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "auth.verification.rejected.v1 extra cookie",
+      "instance": {
+        "event_id": "00000000000000000000000001",
+        "event_type": "auth.verification.rejected.v1",
+        "schema_version": 1,
+        "producer_domain": "AUTH",
+        "environment": "SYNTHETIC",
+        "aggregate_type": "AUTH_CHALLENGE",
+        "aggregate_id": "00000000000000000000000002",
+        "aggregate_version": "1",
+        "occurred_at": "2026-01-01T00:00:00Z",
+        "trace_id": "11111111111111111111111111111111",
+        "payload": {
+          "intent_ref": "00000000000000000000000002",
+          "reason_class": "FIXTURE_ONLY",
+          "cookie": "fixture"
+        }
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "auth.verification.rejected.v1 extra proof_ref",
+      "instance": {
+        "event_id": "00000000000000000000000001",
+        "event_type": "auth.verification.rejected.v1",
+        "schema_version": 1,
+        "producer_domain": "AUTH",
+        "environment": "SYNTHETIC",
+        "aggregate_type": "AUTH_CHALLENGE",
+        "aggregate_id": "00000000000000000000000002",
+        "aggregate_version": "1",
+        "occurred_at": "2026-01-01T00:00:00Z",
+        "trace_id": "11111111111111111111111111111111",
+        "payload": {
+          "intent_ref": "00000000000000000000000002",
+          "reason_class": "FIXTURE_ONLY",
+          "proof_ref": "fixture"
+        }
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "auth.verification.rejected.v1 extra password",
+      "instance": {
+        "event_id": "00000000000000000000000001",
+        "event_type": "auth.verification.rejected.v1",
+        "schema_version": 1,
+        "producer_domain": "AUTH",
+        "environment": "SYNTHETIC",
+        "aggregate_type": "AUTH_CHALLENGE",
+        "aggregate_id": "00000000000000000000000002",
+        "aggregate_version": "1",
+        "occurred_at": "2026-01-01T00:00:00Z",
+        "trace_id": "11111111111111111111111111111111",
+        "payload": {
+          "intent_ref": "00000000000000000000000002",
+          "reason_class": "FIXTURE_ONLY",
+          "password": "fixture"
+        }
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "auth.verification.rejected.v1 extra secret_digest",
+      "instance": {
+        "event_id": "00000000000000000000000001",
+        "event_type": "auth.verification.rejected.v1",
+        "schema_version": 1,
+        "producer_domain": "AUTH",
+        "environment": "SYNTHETIC",
+        "aggregate_type": "AUTH_CHALLENGE",
+        "aggregate_id": "00000000000000000000000002",
+        "aggregate_version": "1",
+        "occurred_at": "2026-01-01T00:00:00Z",
+        "trace_id": "11111111111111111111111111111111",
+        "payload": {
+          "intent_ref": "00000000000000000000000002",
+          "reason_class": "FIXTURE_ONLY",
+          "secret_digest": "fixture"
+        }
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "auth.verification.rejected.v1 wrong schema version",
+      "instance": {
+        "event_id": "00000000000000000000000001",
+        "event_type": "auth.verification.rejected.v1",
+        "schema_version": 2,
+        "producer_domain": "AUTH",
+        "environment": "SYNTHETIC",
+        "aggregate_type": "AUTH_CHALLENGE",
+        "aggregate_id": "00000000000000000000000002",
+        "aggregate_version": "1",
+        "occurred_at": "2026-01-01T00:00:00Z",
+        "trace_id": "11111111111111111111111111111111",
+        "payload": {
+          "intent_ref": "00000000000000000000000002",
+          "reason_class": "FIXTURE_ONLY"
+        }
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "auth.verification.rejected.v1 wrong aggregate",
+      "instance": {
+        "event_id": "00000000000000000000000001",
+        "event_type": "auth.verification.rejected.v1",
+        "schema_version": 1,
+        "producer_domain": "AUTH",
+        "environment": "SYNTHETIC",
+        "aggregate_type": "OTHER",
+        "aggregate_id": "00000000000000000000000002",
+        "aggregate_version": "1",
+        "occurred_at": "2026-01-01T00:00:00Z",
+        "trace_id": "11111111111111111111111111111111",
+        "payload": {
+          "intent_ref": "00000000000000000000000002",
+          "reason_class": "FIXTURE_ONLY"
+        }
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "U64 \"0\"",
+      "instance": {
+        "event_id": "00000000000000000000000001",
+        "event_type": "auth.account.created.v1",
+        "schema_version": 1,
+        "producer_domain": "AUTH",
+        "environment": "SYNTHETIC",
+        "aggregate_type": "USER",
+        "aggregate_id": "00000000000000000000000002",
+        "aggregate_version": "0",
+        "occurred_at": "2026-01-01T00:00:00Z",
+        "trace_id": "11111111111111111111111111111111",
+        "payload": {
+          "user_id": "00000000000000000000000002",
+          "identity_ref": "00000000000000000000000002",
+          "policy_receipt_ref": "00000000000000000000000002"
+        }
+      },
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "U64 \"1\"",
+      "instance": {
+        "event_id": "00000000000000000000000001",
+        "event_type": "auth.account.created.v1",
+        "schema_version": 1,
+        "producer_domain": "AUTH",
+        "environment": "SYNTHETIC",
+        "aggregate_type": "USER",
+        "aggregate_id": "00000000000000000000000002",
+        "aggregate_version": "1",
+        "occurred_at": "2026-01-01T00:00:00Z",
+        "trace_id": "11111111111111111111111111111111",
+        "payload": {
+          "user_id": "00000000000000000000000002",
+          "identity_ref": "00000000000000000000000002",
+          "policy_receipt_ref": "00000000000000000000000002"
+        }
+      },
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "U64 \"9999999999999999999\"",
+      "instance": {
+        "event_id": "00000000000000000000000001",
+        "event_type": "auth.account.created.v1",
+        "schema_version": 1,
+        "producer_domain": "AUTH",
+        "environment": "SYNTHETIC",
+        "aggregate_type": "USER",
+        "aggregate_id": "00000000000000000000000002",
+        "aggregate_version": "9999999999999999999",
+        "occurred_at": "2026-01-01T00:00:00Z",
+        "trace_id": "11111111111111111111111111111111",
+        "payload": {
+          "user_id": "00000000000000000000000002",
+          "identity_ref": "00000000000000000000000002",
+          "policy_receipt_ref": "00000000000000000000000002"
+        }
+      },
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "U64 \"18446744073709551615\"",
+      "instance": {
+        "event_id": "00000000000000000000000001",
+        "event_type": "auth.account.created.v1",
+        "schema_version": 1,
+        "producer_domain": "AUTH",
+        "environment": "SYNTHETIC",
+        "aggregate_type": "USER",
+        "aggregate_id": "00000000000000000000000002",
+        "aggregate_version": "18446744073709551615",
+        "occurred_at": "2026-01-01T00:00:00Z",
+        "trace_id": "11111111111111111111111111111111",
+        "payload": {
+          "user_id": "00000000000000000000000002",
+          "identity_ref": "00000000000000000000000002",
+          "policy_receipt_ref": "00000000000000000000000002"
+        }
+      },
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "U64 \"18446744073709551614\"",
+      "instance": {
+        "event_id": "00000000000000000000000001",
+        "event_type": "auth.account.created.v1",
+        "schema_version": 1,
+        "producer_domain": "AUTH",
+        "environment": "SYNTHETIC",
+        "aggregate_type": "USER",
+        "aggregate_id": "00000000000000000000000002",
+        "aggregate_version": "18446744073709551614",
+        "occurred_at": "2026-01-01T00:00:00Z",
+        "trace_id": "11111111111111111111111111111111",
+        "payload": {
+          "user_id": "00000000000000000000000002",
+          "identity_ref": "00000000000000000000000002",
+          "policy_receipt_ref": "00000000000000000000000002"
+        }
+      },
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "U64 \"18446744073709551616\"",
+      "instance": {
+        "event_id": "00000000000000000000000001",
+        "event_type": "auth.account.created.v1",
+        "schema_version": 1,
+        "producer_domain": "AUTH",
+        "environment": "SYNTHETIC",
+        "aggregate_type": "USER",
+        "aggregate_id": "00000000000000000000000002",
+        "aggregate_version": "18446744073709551616",
+        "occurred_at": "2026-01-01T00:00:00Z",
+        "trace_id": "11111111111111111111111111111111",
+        "payload": {
+          "user_id": "00000000000000000000000002",
+          "identity_ref": "00000000000000000000000002",
+          "policy_receipt_ref": "00000000000000000000000002"
+        }
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "U64 \"99999999999999999999\"",
+      "instance": {
+        "event_id": "00000000000000000000000001",
+        "event_type": "auth.account.created.v1",
+        "schema_version": 1,
+        "producer_domain": "AUTH",
+        "environment": "SYNTHETIC",
+        "aggregate_type": "USER",
+        "aggregate_id": "00000000000000000000000002",
+        "aggregate_version": "99999999999999999999",
+        "occurred_at": "2026-01-01T00:00:00Z",
+        "trace_id": "11111111111111111111111111111111",
+        "payload": {
+          "user_id": "00000000000000000000000002",
+          "identity_ref": "00000000000000000000000002",
+          "policy_receipt_ref": "00000000000000000000000002"
+        }
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "U64 \"00\"",
+      "instance": {
+        "event_id": "00000000000000000000000001",
+        "event_type": "auth.account.created.v1",
+        "schema_version": 1,
+        "producer_domain": "AUTH",
+        "environment": "SYNTHETIC",
+        "aggregate_type": "USER",
+        "aggregate_id": "00000000000000000000000002",
+        "aggregate_version": "00",
+        "occurred_at": "2026-01-01T00:00:00Z",
+        "trace_id": "11111111111111111111111111111111",
+        "payload": {
+          "user_id": "00000000000000000000000002",
+          "identity_ref": "00000000000000000000000002",
+          "policy_receipt_ref": "00000000000000000000000002"
+        }
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "U64 \"-1\"",
+      "instance": {
+        "event_id": "00000000000000000000000001",
+        "event_type": "auth.account.created.v1",
+        "schema_version": 1,
+        "producer_domain": "AUTH",
+        "environment": "SYNTHETIC",
+        "aggregate_type": "USER",
+        "aggregate_id": "00000000000000000000000002",
+        "aggregate_version": "-1",
+        "occurred_at": "2026-01-01T00:00:00Z",
+        "trace_id": "11111111111111111111111111111111",
+        "payload": {
+          "user_id": "00000000000000000000000002",
+          "identity_ref": "00000000000000000000000002",
+          "policy_receipt_ref": "00000000000000000000000002"
+        }
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "U64 \"1.0\"",
+      "instance": {
+        "event_id": "00000000000000000000000001",
+        "event_type": "auth.account.created.v1",
+        "schema_version": 1,
+        "producer_domain": "AUTH",
+        "environment": "SYNTHETIC",
+        "aggregate_type": "USER",
+        "aggregate_id": "00000000000000000000000002",
+        "aggregate_version": "1.0",
+        "occurred_at": "2026-01-01T00:00:00Z",
+        "trace_id": "11111111111111111111111111111111",
+        "payload": {
+          "user_id": "00000000000000000000000002",
+          "identity_ref": "00000000000000000000000002",
+          "policy_receipt_ref": "00000000000000000000000002"
+        }
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "U64 1",
+      "instance": {
+        "event_id": "00000000000000000000000001",
+        "event_type": "auth.account.created.v1",
+        "schema_version": 1,
+        "producer_domain": "AUTH",
+        "environment": "SYNTHETIC",
+        "aggregate_type": "USER",
+        "aggregate_id": "00000000000000000000000002",
+        "aggregate_version": 1,
+        "occurred_at": "2026-01-01T00:00:00Z",
+        "trace_id": "11111111111111111111111111111111",
+        "payload": {
+          "user_id": "00000000000000000000000002",
+          "identity_ref": "00000000000000000000000002",
+          "policy_receipt_ref": "00000000000000000000000002"
+        }
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "U64 \"1e2\"",
+      "instance": {
+        "event_id": "00000000000000000000000001",
+        "event_type": "auth.account.created.v1",
+        "schema_version": 1,
+        "producer_domain": "AUTH",
+        "environment": "SYNTHETIC",
+        "aggregate_type": "USER",
+        "aggregate_id": "00000000000000000000000002",
+        "aggregate_version": "1e2",
+        "occurred_at": "2026-01-01T00:00:00Z",
+        "trace_id": "11111111111111111111111111111111",
+        "payload": {
+          "user_id": "00000000000000000000000002",
+          "identity_ref": "00000000000000000000000002",
+          "policy_receipt_ref": "00000000000000000000000002"
+        }
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "invalid event_type",
+      "instance": {
+        "event_id": "00000000000000000000000001",
+        "event_type": "auth.unknown.v1",
+        "schema_version": 1,
+        "producer_domain": "AUTH",
+        "environment": "SYNTHETIC",
+        "aggregate_type": "USER",
+        "aggregate_id": "00000000000000000000000002",
+        "aggregate_version": "1",
+        "occurred_at": "2026-01-01T00:00:00Z",
+        "trace_id": "11111111111111111111111111111111",
+        "payload": {
+          "user_id": "00000000000000000000000002",
+          "identity_ref": "00000000000000000000000002",
+          "policy_receipt_ref": "00000000000000000000000002"
+        }
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "invalid producer_domain",
+      "instance": {
+        "event_id": "00000000000000000000000001",
+        "event_type": "auth.account.created.v1",
+        "schema_version": 1,
+        "producer_domain": "OTHER",
+        "environment": "SYNTHETIC",
+        "aggregate_type": "USER",
+        "aggregate_id": "00000000000000000000000002",
+        "aggregate_version": "1",
+        "occurred_at": "2026-01-01T00:00:00Z",
+        "trace_id": "11111111111111111111111111111111",
+        "payload": {
+          "user_id": "00000000000000000000000002",
+          "identity_ref": "00000000000000000000000002",
+          "policy_receipt_ref": "00000000000000000000000002"
+        }
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "invalid event_id",
+      "instance": {
+        "event_id": "ZZZZZZZZZZZZZZZZZZZZZZZZZZ",
+        "event_type": "auth.account.created.v1",
+        "schema_version": 1,
+        "producer_domain": "AUTH",
+        "environment": "SYNTHETIC",
+        "aggregate_type": "USER",
+        "aggregate_id": "00000000000000000000000002",
+        "aggregate_version": "1",
+        "occurred_at": "2026-01-01T00:00:00Z",
+        "trace_id": "11111111111111111111111111111111",
+        "payload": {
+          "user_id": "00000000000000000000000002",
+          "identity_ref": "00000000000000000000000002",
+          "policy_receipt_ref": "00000000000000000000000002"
+        }
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "invalid environment",
+      "instance": {
+        "event_id": "00000000000000000000000001",
+        "event_type": "auth.account.created.v1",
+        "schema_version": 1,
+        "producer_domain": "AUTH",
+        "environment": "",
+        "aggregate_type": "USER",
+        "aggregate_id": "00000000000000000000000002",
+        "aggregate_version": "1",
+        "occurred_at": "2026-01-01T00:00:00Z",
+        "trace_id": "11111111111111111111111111111111",
+        "payload": {
+          "user_id": "00000000000000000000000002",
+          "identity_ref": "00000000000000000000000002",
+          "policy_receipt_ref": "00000000000000000000000002"
+        }
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    }
+  ],
+  "reference_decisions": [
+    {
+      "name": "next",
+      "event": {
+        "consumer": "c",
+        "event_id": "i",
+        "env": "SYNTHETIC",
+        "aggregate": "a",
+        "version": "2",
+        "type": "auth.session.created.v1",
+        "fingerprint": "f",
+        "authority": true,
+        "registered": true
+      },
+      "store": {
+        "env": "SYNTHETIC",
+        "version": "1",
+        "revoked": false,
+        "inbox": {},
+        "semantic": {}
+      },
+      "expected": "ATOMIC_PROJECTION_CANDIDATE",
+      "actual": "ATOMIC_PROJECTION_CANDIDATE"
+    },
+    {
+      "name": "duplicate",
+      "event": {
+        "consumer": "c",
+        "event_id": "i",
+        "env": "SYNTHETIC",
+        "aggregate": "a",
+        "version": "2",
+        "type": "auth.session.created.v1",
+        "fingerprint": "f",
+        "authority": true,
+        "registered": true
+      },
+      "store": {
+        "env": "SYNTHETIC",
+        "version": "1",
+        "revoked": false,
+        "inbox": {
+          "c|i": "f"
+        },
+        "semantic": {}
+      },
+      "expected": "DUPLICATE_NO_EFFECT",
+      "actual": "DUPLICATE_NO_EFFECT"
+    },
+    {
+      "name": "altered",
+      "event": {
+        "consumer": "c",
+        "event_id": "i",
+        "env": "SYNTHETIC",
+        "aggregate": "a",
+        "version": "2",
+        "type": "auth.session.created.v1",
+        "fingerprint": "f",
+        "authority": true,
+        "registered": true
+      },
+      "store": {
+        "env": "SYNTHETIC",
+        "version": "1",
+        "revoked": false,
+        "inbox": {
+          "c|i": "other"
+        },
+        "semantic": {}
+      },
+      "expected": "QUARANTINE_ID_CONFLICT",
+      "actual": "QUARANTINE_ID_CONFLICT"
+    },
+    {
+      "name": "semantic collision",
+      "event": {
+        "consumer": "c",
+        "event_id": "i",
+        "env": "SYNTHETIC",
+        "aggregate": "a",
+        "version": "2",
+        "type": "auth.session.created.v1",
+        "fingerprint": "f",
+        "authority": true,
+        "registered": true
+      },
+      "store": {
+        "env": "SYNTHETIC",
+        "version": "1",
+        "revoked": false,
+        "inbox": {},
+        "semantic": {
+          "SYNTHETIC|a|2|auth.session.created.v1": "other"
+        }
+      },
+      "expected": "QUARANTINE_SEMANTIC_CONFLICT",
+      "actual": "QUARANTINE_SEMANTIC_CONFLICT"
+    },
+    {
+      "name": "wrong env",
+      "event": {
+        "consumer": "c",
+        "event_id": "i",
+        "env": "OTHER",
+        "aggregate": "a",
+        "version": "2",
+        "type": "auth.session.created.v1",
+        "fingerprint": "f",
+        "authority": true,
+        "registered": true
+      },
+      "store": {
+        "env": "SYNTHETIC",
+        "version": "1",
+        "revoked": false,
+        "inbox": {},
+        "semantic": {}
+      },
+      "expected": "QUARANTINE_AUTHORITY",
+      "actual": "QUARANTINE_AUTHORITY"
+    },
+    {
+      "name": "unregistered",
+      "event": {
+        "consumer": "c",
+        "event_id": "i",
+        "env": "SYNTHETIC",
+        "aggregate": "a",
+        "version": "2",
+        "type": "auth.session.created.v1",
+        "fingerprint": "f",
+        "authority": true,
+        "registered": false
+      },
+      "store": {
+        "env": "SYNTHETIC",
+        "version": "1",
+        "revoked": false,
+        "inbox": {},
+        "semantic": {}
+      },
+      "expected": "QUARANTINE_AUTHORITY",
+      "actual": "QUARANTINE_AUTHORITY"
+    },
+    {
+      "name": "unknown authority",
+      "event": {
+        "consumer": "c",
+        "event_id": "i",
+        "env": "SYNTHETIC",
+        "aggregate": "a",
+        "version": "2",
+        "type": "auth.session.created.v1",
+        "fingerprint": "f",
+        "authority": false,
+        "registered": true
+      },
+      "store": {
+        "env": "SYNTHETIC",
+        "version": "1",
+        "revoked": false,
+        "inbox": {},
+        "semantic": {}
+      },
+      "expected": "QUARANTINE_AUTHORITY",
+      "actual": "QUARANTINE_AUTHORITY"
+    },
+    {
+      "name": "stale",
+      "event": {
+        "consumer": "c",
+        "event_id": "i",
+        "env": "SYNTHETIC",
+        "aggregate": "a",
+        "version": "1",
+        "type": "auth.session.created.v1",
+        "fingerprint": "f",
+        "authority": true,
+        "registered": true
+      },
+      "store": {
+        "env": "SYNTHETIC",
+        "version": "1",
+        "revoked": false,
+        "inbox": {},
+        "semantic": {}
+      },
+      "expected": "STALE_AUDIT_ONLY",
+      "actual": "STALE_AUDIT_ONLY"
+    },
+    {
+      "name": "gap",
+      "event": {
+        "consumer": "c",
+        "event_id": "i",
+        "env": "SYNTHETIC",
+        "aggregate": "a",
+        "version": "4",
+        "type": "auth.session.created.v1",
+        "fingerprint": "f",
+        "authority": true,
+        "registered": true
+      },
+      "store": {
+        "env": "SYNTHETIC",
+        "version": "1",
+        "revoked": false,
+        "inbox": {},
+        "semantic": {}
+      },
+      "expected": "FETCH_AUTHORITY_NO_EFFECT",
+      "actual": "FETCH_AUTHORITY_NO_EFFECT"
+    },
+    {
+      "name": "revoked",
+      "event": {
+        "consumer": "c",
+        "event_id": "i",
+        "env": "SYNTHETIC",
+        "aggregate": "a",
+        "version": "2",
+        "type": "auth.session.created.v1",
+        "fingerprint": "f",
+        "authority": true,
+        "registered": true
+      },
+      "store": {
+        "env": "SYNTHETIC",
+        "version": "1",
+        "revoked": true,
+        "inbox": {},
+        "semantic": {}
+      },
+      "expected": "NO_REVIVAL",
+      "actual": "NO_REVIVAL"
+    },
+    {
+      "name": "no permit",
+      "event": {
+        "consumer": "c",
+        "event_id": "i",
+        "env": "SYNTHETIC",
+        "aggregate": "a",
+        "version": "2",
+        "type": "auth.challenge.accepted.v1",
+        "fingerprint": "f",
+        "authority": true,
+        "registered": true,
+        "current": true,
+        "permit": false
+      },
+      "store": {
+        "env": "SYNTHETIC",
+        "version": "1",
+        "revoked": false,
+        "inbox": {},
+        "semantic": {}
+      },
+      "expected": "NO_SEND",
+      "actual": "NO_SEND"
+    },
+    {
+      "name": "superseded",
+      "event": {
+        "consumer": "c",
+        "event_id": "i",
+        "env": "SYNTHETIC",
+        "aggregate": "a",
+        "version": "2",
+        "type": "auth.challenge.accepted.v1",
+        "fingerprint": "f",
+        "authority": true,
+        "registered": true,
+        "current": false,
+        "permit": true
+      },
+      "store": {
+        "env": "SYNTHETIC",
+        "version": "1",
+        "revoked": false,
+        "inbox": {},
+        "semantic": {}
+      },
+      "expected": "NO_SEND",
+      "actual": "NO_SEND"
+    },
+    {
+      "name": "recheck only",
+      "event": {
+        "consumer": "c",
+        "event_id": "i",
+        "env": "SYNTHETIC",
+        "aggregate": "a",
+        "version": "2",
+        "type": "auth.challenge.accepted.v1",
+        "fingerprint": "f",
+        "authority": true,
+        "registered": true,
+        "current": true,
+        "permit": true
+      },
+      "store": {
+        "env": "SYNTHETIC",
+        "version": "1",
+        "revoked": false,
+        "inbox": {},
+        "semantic": {}
+      },
+      "expected": "CLAIM_RECHECK_ONLY",
+      "actual": "CLAIM_RECHECK_ONLY"
+    }
+  ],
+  "software_acceptance": "NOT_RUN"
+}
