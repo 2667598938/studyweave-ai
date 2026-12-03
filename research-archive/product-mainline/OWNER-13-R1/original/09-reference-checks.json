@@ -1,0 +1,115 @@
+{
+  "limitations": "有限合成逻辑、串行顺序及文档结构检查；非数据库并发、调度器、真实权限或网络测试。部分检查仅为表示断言。",
+  "checks": [
+    {
+      "check": "valid DAG",
+      "result": "PASS",
+      "scope": "offline synthetic invariant / structure only"
+    },
+    {
+      "check": "cycle rejected",
+      "result": "PASS",
+      "scope": "offline synthetic invariant / structure only"
+    },
+    {
+      "check": "self cycle rejected",
+      "result": "PASS",
+      "scope": "offline synthetic invariant / structure only"
+    },
+    {
+      "check": "missing dependency rejected",
+      "result": "PASS",
+      "scope": "offline synthetic invariant / structure only"
+    },
+    {
+      "check": "serial cancel,send",
+      "result": "PASS",
+      "scope": "offline synthetic invariant / structure only"
+    },
+    {
+      "check": "serial send,cancel",
+      "result": "PASS",
+      "scope": "offline synthetic invariant / structure only"
+    },
+    {
+      "check": "serial budget a,b",
+      "result": "PASS",
+      "scope": "offline synthetic invariant / structure only"
+    },
+    {
+      "check": "serial budget b,a",
+      "result": "PASS",
+      "scope": "offline synthetic invariant / structure only"
+    },
+    {
+      "check": "unknown hold blocks new reservation",
+      "result": "PASS",
+      "scope": "offline synthetic invariant / structure only"
+    },
+    {
+      "check": "leaf sum not parent double count",
+      "result": "PASS",
+      "scope": "offline synthetic invariant / structure only"
+    },
+    {
+      "check": "semantic repeat ignores attempt ID",
+      "result": "PASS",
+      "scope": "offline synthetic invariant / structure only"
+    },
+    {
+      "check": "dedup occurrence",
+      "result": "PASS",
+      "scope": "offline synthetic invariant / structure only"
+    },
+    {
+      "check": "distinct occurrences",
+      "result": "PASS",
+      "scope": "offline synthetic invariant / structure only"
+    },
+    {
+      "check": "fence rejects old state write",
+      "result": "PASS",
+      "scope": "offline synthetic invariant / structure only"
+    },
+    {
+      "check": "cancelled control no restart",
+      "result": "PASS",
+      "scope": "offline synthetic invariant / structure only"
+    },
+    {
+      "check": "unknown cost is not zero",
+      "result": "PASS",
+      "scope": "offline synthetic invariant / structure only"
+    },
+    {
+      "check": "necessary validation nonempty",
+      "result": "PASS",
+      "scope": "offline synthetic invariant / structure only"
+    },
+    {
+      "check": "necessary validation fails unknown",
+      "result": "PASS",
+      "scope": "offline synthetic invariant / structure only"
+    },
+    {
+      "check": "all acceptance NOT_RUN",
+      "result": "PASS",
+      "scope": "offline synthetic invariant / structure only"
+    },
+    {
+      "check": "acceptance IDs unique",
+      "result": "PASS",
+      "scope": "offline synthetic invariant / structure only"
+    },
+    {
+      "check": "nine decisions covered",
+      "result": "PASS",
+      "scope": "offline synthetic invariant / structure only"
+    },
+    {
+      "check": "source paths unique and SHA format",
+      "result": "PASS",
+      "scope": "offline synthetic invariant / structure only"
+    }
+  ]
+}
