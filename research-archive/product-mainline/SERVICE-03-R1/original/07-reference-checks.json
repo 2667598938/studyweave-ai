@@ -1,0 +1,173 @@
+{
+  "scope": "28 executed synthetic arithmetic/set/boolean reference checks only; no application, official rules engine, security, billing or scheduling tests",
+  "checks": [
+    {
+      "case": "500 normalization",
+      "actual": "80",
+      "expected": "80",
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "300 normalization",
+      "actual": "80",
+      "expected": "80",
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "zero max invalid",
+      "actual": null,
+      "expected": null,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "negative invalid",
+      "actual": null,
+      "expected": null,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "over max invalid",
+      "actual": null,
+      "expected": null,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "weighted 100 scale",
+      "actual": "80",
+      "expected": "80",
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "500 scale",
+      "actual": "400",
+      "expected": "400",
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "weights invalid",
+      "actual": null,
+      "expected": null,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "negative weight invalid",
+      "actual": null,
+      "expected": null,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "interview weighted",
+      "actual": "78",
+      "expected": "78",
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "nested retest",
+      "actual": "404/5",
+      "expected": "404/5",
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "nested total",
+      "actual": "2006/25",
+      "expected": "2006/25",
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "halfup integer boundary",
+      "actual": "60",
+      "expected": "60",
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "direct comparison boundary",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "halfup below",
+      "actual": "59",
+      "expected": "59",
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "halfup two places",
+      "actual": "80.13",
+      "expected": "80.13",
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "rounding order differs",
+      "actual": true,
+      "expected": true,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "failed gate overrides unknown",
+      "actual": "FAIL",
+      "expected": "FAIL",
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "unknown blocks",
+      "actual": "UNKNOWN",
+      "expected": "UNKNOWN",
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "empty obligations fail closed",
+      "actual": "UNKNOWN",
+      "expected": "UNKNOWN",
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "all pass",
+      "actual": "PASS",
+      "expected": "PASS",
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "reverse target",
+      "actual": "185/2",
+      "expected": "185/2",
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "unreachable target",
+      "actual": true,
+      "expected": true,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "negative threshold",
+      "actual": true,
+      "expected": true,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "zero weight reject",
+      "actual": true,
+      "expected": true,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "grid threshold under explicit halfup",
+      "actual": "9249/100",
+      "expected": "9249/100",
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "distinct version digest",
+      "actual": true,
+      "expected": true,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "408 four unique domains",
+      "actual": 4,
+      "expected": 4,
+      "status": "PASS_REFERENCE_ONLY"
+    }
+  ]
+}
