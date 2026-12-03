@@ -1,0 +1,259 @@
+{
+  "kind": "OFFLINE_REFERENCE_ARITHMETIC_AND_ENUMERATION_ONLY",
+  "count": 34,
+  "pass": 34,
+  "checks": [
+    {
+      "id": "AND-F-F",
+      "actual": "F",
+      "expected": "F",
+      "pass": true,
+      "scope": "Kleene reference"
+    },
+    {
+      "id": "OR-F-F",
+      "actual": "F",
+      "expected": "F",
+      "pass": true,
+      "scope": "Kleene reference"
+    },
+    {
+      "id": "AND-F-U",
+      "actual": "F",
+      "expected": "F",
+      "pass": true,
+      "scope": "Kleene reference"
+    },
+    {
+      "id": "OR-F-U",
+      "actual": "U",
+      "expected": "U",
+      "pass": true,
+      "scope": "Kleene reference"
+    },
+    {
+      "id": "AND-F-T",
+      "actual": "F",
+      "expected": "F",
+      "pass": true,
+      "scope": "Kleene reference"
+    },
+    {
+      "id": "OR-F-T",
+      "actual": "T",
+      "expected": "T",
+      "pass": true,
+      "scope": "Kleene reference"
+    },
+    {
+      "id": "AND-U-F",
+      "actual": "F",
+      "expected": "F",
+      "pass": true,
+      "scope": "Kleene reference"
+    },
+    {
+      "id": "OR-U-F",
+      "actual": "U",
+      "expected": "U",
+      "pass": true,
+      "scope": "Kleene reference"
+    },
+    {
+      "id": "AND-U-U",
+      "actual": "U",
+      "expected": "U",
+      "pass": true,
+      "scope": "Kleene reference"
+    },
+    {
+      "id": "OR-U-U",
+      "actual": "U",
+      "expected": "U",
+      "pass": true,
+      "scope": "Kleene reference"
+    },
+    {
+      "id": "AND-U-T",
+      "actual": "U",
+      "expected": "U",
+      "pass": true,
+      "scope": "Kleene reference"
+    },
+    {
+      "id": "OR-U-T",
+      "actual": "T",
+      "expected": "T",
+      "pass": true,
+      "scope": "Kleene reference"
+    },
+    {
+      "id": "AND-T-F",
+      "actual": "F",
+      "expected": "F",
+      "pass": true,
+      "scope": "Kleene reference"
+    },
+    {
+      "id": "OR-T-F",
+      "actual": "T",
+      "expected": "T",
+      "pass": true,
+      "scope": "Kleene reference"
+    },
+    {
+      "id": "AND-T-U",
+      "actual": "U",
+      "expected": "U",
+      "pass": true,
+      "scope": "Kleene reference"
+    },
+    {
+      "id": "OR-T-U",
+      "actual": "T",
+      "expected": "T",
+      "pass": true,
+      "scope": "Kleene reference"
+    },
+    {
+      "id": "AND-T-T",
+      "actual": "T",
+      "expected": "T",
+      "pass": true,
+      "scope": "Kleene reference"
+    },
+    {
+      "id": "OR-T-T",
+      "actual": "T",
+      "expected": "T",
+      "pass": true,
+      "scope": "Kleene reference"
+    },
+    {
+      "id": "NOT-F",
+      "actual": "T",
+      "expected": "T",
+      "pass": true,
+      "scope": "Kleene reference"
+    },
+    {
+      "id": "NOT-U",
+      "actual": "U",
+      "expected": "U",
+      "pass": true,
+      "scope": "Kleene reference"
+    },
+    {
+      "id": "NOT-T",
+      "actual": "F",
+      "expected": "F",
+      "pass": true,
+      "scope": "Kleene reference"
+    },
+    {
+      "id": "HARD-F",
+      "actual": false,
+      "expected": false,
+      "pass": true,
+      "scope": "hard gate reference"
+    },
+    {
+      "id": "HARD-U",
+      "actual": false,
+      "expected": false,
+      "pass": true,
+      "scope": "hard gate reference"
+    },
+    {
+      "id": "HARD-T",
+      "actual": true,
+      "expected": true,
+      "pass": true,
+      "scope": "hard gate reference"
+    },
+    {
+      "id": "GRAIN-naive",
+      "actual": 150,
+      "expected": 150,
+      "pass": true,
+      "scope": "fan-out counterexample, minutes"
+    },
+    {
+      "id": "GRAIN-correct",
+      "actual": 50,
+      "expected": 50,
+      "pass": true,
+      "scope": "preaggregation, minutes"
+    },
+    {
+      "id": "CAP-9",
+      "actual": true,
+      "expected": true,
+      "pass": true,
+      "scope": "synthetic budget inequality; no concurrency test"
+    },
+    {
+      "id": "CAP-10",
+      "actual": true,
+      "expected": true,
+      "pass": true,
+      "scope": "synthetic budget inequality; no concurrency test"
+    },
+    {
+      "id": "CAP-11",
+      "actual": false,
+      "expected": false,
+      "pass": true,
+      "scope": "synthetic budget inequality; no concurrency test"
+    },
+    {
+      "id": "DST-overlap-utc",
+      "actual": 3600,
+      "expected": 3600,
+      "pass": true,
+      "scope": "IANA sample, not schedule runtime"
+    },
+    {
+      "id": "DST-overlap-business-date",
+      "actual": 1,
+      "expected": 1,
+      "pass": true,
+      "scope": "one local business day"
+    },
+    {
+      "id": "DST-gap-roundtrip",
+      "actual": false,
+      "expected": false,
+      "pass": true,
+      "scope": "nonexistent local time"
+    },
+    {
+      "id": "OBLIGATION-identity",
+      "actual": 1,
+      "expected": 1,
+      "pass": true,
+      "scope": "key construction only, not transaction guarantee"
+    },
+    {
+      "id": "CHALLENGE-days",
+      "actual": 7,
+      "expected": 7,
+      "pass": true,
+      "scope": "distinct qualifying calendar days"
+    }
+  ],
+  "structural_validation": {
+    "cross_items": 24,
+    "cross_closed": 0,
+    "acceptance_count": 96,
+    "software_run": 0,
+    "acceptance_by_track": {
+      "J": 15,
+      "T1": 26,
+      "T2": 23,
+      "T3": 23,
+      "X": 9
+    }
+  },
+  "limitations": "No production service, real database, UI, workflow runner, security test, or business code execution. Reference results do not prove production behavior."
+}
