@@ -1,3 +1,6 @@
+# P8-02 第一批工程对账完成（候选未冻结）
+[合同对账](preparation/P8-02-PLAN-CONTRACT-CROSSWALK.md) 7e642d11c50054d0b593ef412634d17fb594047f；[303条原验收追踪](preparation/P8-02-PLAN-ACCEPTANCE-TRACE.csv) 0765728dbc4ef5ea20ec33e59c81b4b63da50fa0。两份原件均远端回读一致。3组原路由冲突、9个历史动作、18项PLAN-CROSS风险初步工程映射；303条原验收分组路由全NOT_RUN，未逐例冻结执行合同。PLAN06无独立验收CSV，正文场景待细化。P8-03下一步：50条任务/计时转移、schema及原验收细化，核对通知/报告/诊断/目标源域。P8未完成；A0原许可与A1 BLOCKED及所有门禁不变；未启动Muse，未实施业务代码。
+
 # P8-01 学习工作台输入收敛与跨聊天恢复
 [P8-01检查点](preparation/P8-PLAN-SOURCE-AND-RESUME.md) 已提交 4e0377aec4d827115f80b903569d80f72ae58f1d，原件逐字回读一致；PLAN01–06六份签核及PLAN-CROSS共7份来源锁定，18项跨域问题进入原编号追踪。P8未完成；下一P8-02原合同/验收/接口及物理权威对账。仅工程准备，不改变原实施队列、权限及门禁；自动开新聊天/15分钟调度未获平台支持。
 
