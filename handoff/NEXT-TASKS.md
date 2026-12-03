@@ -1,3 +1,6 @@
+# 现行下一任务 · P2
+P0已核验，P1完成索引与分配后须远端回读。ChatGPT继续P2核原交接材料、A0预检及证据模板；Muse未开始实施。
+
 # 现行下一任务：ChatGPT准备
 按[Owner指令](../project-management/D0-MUSE-SINGLE-TRACK-20261204.md)推进P0–P4；尚无实施可领取任务。Muse后续遵循新入口。
 

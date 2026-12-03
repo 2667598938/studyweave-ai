@@ -1,3 +1,6 @@
+# 现行状态 · Muse P1范围索引与门禁分配
+P0远端16/16已核。P1建立67族签核定位索引、34项原门禁分配，不关闭风险，不声称工程合同冻结。下一P2首切片交接材料与预检；0 READY，Muse未启动。见[证据](preparation/P1-BASELINE.md)。
+
 # 现行状态 · D0 Muse单线准备 P0
 产品66/67、Owner23/24为签核统计；队列0 READY、1 BLOCKED、9 PAUSED；无业务实现证据，A0 12项NOT_RUN。ChatGPT先完成准备，Muse后续唯一开发执行者；[授权](D0-MUSE-SINGLE-TRACK-20261204.md) · [入口](../handoff/MUSE-START-HERE.md)。
 
