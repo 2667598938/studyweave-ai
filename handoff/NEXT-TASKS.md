@@ -1,2 +1,9 @@
+# D0下一任务
+1. 只fetch origin main及origin research/archive-learn-cross-r1-r7-20261202；读取研究分支最新签核/队列，核实际HEAD、祖先、工作树、diff；保留已有成果，不reset或盲目合并。新暂停、基线不符则停。
+2. 依[队列](../project-management/IMPLEMENTATION-QUEUE.json)只选AUTH-A0，核5份原合同Blob及原交接包/G0私有报告（不得公开），核隔离及依赖锁；缺失或冲突停。
+3. 依[原合同](../engineering-spec/product-freeze/reviews/AUTH-A0-implementation-handoff-R4.md)独立本地feature/auth-a0-foundation候选分支，重名不覆盖。只做底座、空库、health/readiness、Web shell；禁业务、生产、真实外呼、代码推送/合并。
+4. [12项验收](../engineering-spec/product-freeze/reviews/AUTH-A0-acceptance-R4.csv)提交真实命令退出码、日志、截图、版本、文件diff、阻断。未运行标NOT_RUN。交ChatGPT审计，禁止自动进入A1。
+
+## 历史原文（保留）
 # 豆包稳定入口（R10-PRODUCT-ONLY）
 **全局暂停，禁止领取或继续任何实施任务。** 先fetch origin main并读取[现行模式](../project-management/PRODUCT-RESEARCH-MODE.md)、[任务池](../project-management/IMPLEMENTATION-QUEUE.json)。已有本地任务应安全停止，保留未提交代码、日志、已有测试证据和当前HEAD；不要reset、删除、继续编码、执行新测试、整改或推送。只允许只读核查和既有证据整理；报告实际停止状态。旧聊天、历史READY和本地claim均不得覆盖暂停。重新实施需要Owner明确恢复并核验原授权、合同、依赖与安全门禁。历史R9入口保存在../project-management/history/R9-before-product-only/handoff/NEXT-TASKS.md。

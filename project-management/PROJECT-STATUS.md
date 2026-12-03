@@ -1,3 +1,7 @@
+# 当前状态 · D0限定正式开发（2026-12-04）
+66/67产品族、23/24 Owner族已签核，非软件完成率。1 READY（仅AUTH-A0，待本地预检）、1 WAITING_EVIDENCE（审计）、1 BLOCKED（A1）、7 PAUSED；12项A0实际验收NOT_RUN，工作树和实现率未知。冻结扩展；OWNER-02 Q7、OWNER-CROSS 0/24、LEARN-CROSS及S7保留。见[准入](D0-DEVELOPMENT-ADMISSION.md)、[签核](D0-OWNER-RESUME-20261204.md)、[队列](IMPLEMENTATION-QUEUE.json)。远端一致性回读后生效。
+
+## 历史原文（保留）
 # StudyWeave 当前状态（纯产品研究 · 2026-12-02）
 父基线 36f084fd7fec7db0498da4c0170f265bde92bd58。整体产品规则18/67（ACCOUNT01–06、PLAN01–06、LEARN01–06），账户6/6，备考工作台6/6，学科学习6/6。LEARN06及离线知识资产专题正式批准。下一项七科逐章知识资产生产目录、动画及实验精度和视觉标准、学科学习整体审查，之后PRACTICE01题库。新增规则另行签核。全部实际验收NOT_RUN；完整正式范围、资产、模型、实验、评分和商业资格均保留门禁。
 全局暂停：10任务PAUSED，READY=0，实施开关关闭；A0历史授权和证据保留，不继续工程准备。

@@ -1,20 +1,25 @@
 {
   "format_version": 1,
-  "revision": "R10-PRODUCT-ONLY",
-  "source_parent": "444d66891a86476c4d830c3d7258f0021225bea1",
+  "revision": "D0-BOUNDED-RESUME-20261204",
+  "source_parent": "2b2a6bd5abec5990dcde2fc7441f82641d6b0513",
   "authority": "Owner implementation grants + frozen contracts + accepted dependency evidence; queue does not create authority",
-  "selection_rule": "GLOBAL STOP: no implementation, no new claims, no continuation of previously claimed tasks, no engineering implementation preparation, no code edits or new test runs. Preserve local worktree and existing evidence. Only safe cessation and read-only status/evidence preservation allowed. Explicit new Owner resume authorization and all original gates required before implementation.",
+  "selection_rule": "Allowlist AUTH-A0 only: Owner resume grant AND pinned original contracts AND local isolation/preflight evidence AND no newer Owner stop. READY means eligible for claim and preflight, not preflight passed. AUTH-A0-REVIEW read-only after actual delivery. No automatic release of any other task; stop on missing evidence or mismatch. No code push or merge.",
   "tasks": [
     {
       "id": "AUTH-A0",
       "priority": 10,
-      "state": "PAUSED",
-      "scope": "isolated foundation only; already authorized; actual progress not observed",
+      "state": "READY",
+      "scope": "original isolated foundation only; local progress unknown; mandatory preflight",
       "owner_authorization": {
         "state": "APPROVED",
         "ref": {
           "path": "engineering-spec/product-freeze/reviews/AUTH-A0-owner-authorization.md",
           "git_blob_sha": "73fa3f5da69d46f9743e61a3bc673ab68f1c50e3"
+        },
+        "resume_state": "APPROVED_BOUNDED",
+        "resume_ref": {
+          "path": "project-management/D0-OWNER-RESUME-20261204.md",
+          "git_blob_sha": "5a28c6a4b2b42ef130061906ed0c264bb7d49886"
         }
       },
       "contract": {
@@ -47,11 +52,21 @@
           "id": "isolated_environment",
           "state": "CHECK_AT_START",
           "note": "actual isolation is a mandatory preflight before any execution"
+        },
+        {
+          "id": "original_handoff_package_and_G0_report_local",
+          "state": "CHECK_AT_START",
+          "note": "Verify original handoff package and private report locally; no public upload; missing/mismatch stops A0."
+        },
+        {
+          "id": "actual_baseline_and_worktree",
+          "state": "CHECK_AT_START",
+          "note": "Verify HEAD, ancestry, diff and preserve existing work."
         }
       ],
       "review": {
         "state": "AWAITING_DELIVERY",
-        "acceptance": "12 real checks NOT_RUN as of last observed evidence"
+        "acceptance": "12 real checks NOT_RUN as of last observed evidence; no test rerun in D0"
       },
       "next_on_delivery": "AUTH-A0-REVIEW",
       "state_before_pause": "READY"
@@ -59,7 +74,7 @@
     {
       "id": "AUTH-A0-REVIEW",
       "priority": 20,
-      "state": "PAUSED",
+      "state": "WAITING_EVIDENCE",
       "scope": "ChatGPT read-only code/actual evidence audit",
       "executor": "ChatGPT",
       "requires": [
@@ -82,7 +97,7 @@
     {
       "id": "AUTH-A1",
       "priority": 30,
-      "state": "PAUSED",
+      "state": "BLOCKED",
       "scope": "email OTP/register/login/BFF only after gate",
       "owner_authorization": {
         "state": "NOT_AUTHORIZED"
@@ -356,9 +371,17 @@
     "no real mail/payment/external AI",
     "no self-approval of dependency acceptance",
     "no bypass of any applicable S7 gate",
-    "Owner global pause supersedes all prior implementation grants and local claims; no automatic resumption"
+    "original pause remains effective outside AUTH-A0; check newer Owner stop",
+    "no expansion or implementation of any other module without frozen contract, accepted dependencies and separate Owner grant"
   ],
-  "execution_mode": "PAUSED_PRODUCT_RESEARCH_ONLY",
-  "implementation_enabled": false,
-  "pause_authority": "project-management/PRODUCT-RESEARCH-MODE.md"
+  "execution_mode": "SCOPED_DUAL_TRACK",
+  "implementation_enabled": true,
+  "pause_authority": "project-management/PRODUCT-RESEARCH-MODE.md",
+  "allowed_implementation_task_ids": [
+    "AUTH-A0"
+  ],
+  "resume_authority": {
+    "path": "project-management/D0-OWNER-RESUME-20261204.md",
+    "git_blob_sha": "5a28c6a4b2b42ef130061906ed0c264bb7d49886"
+  }
 }

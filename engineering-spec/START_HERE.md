@@ -1,3 +1,7 @@
+# 当前正式工程入口 · 2026-12-04
+[D0限定准入](../project-management/D0-DEVELOPMENT-ADMISSION.md)、[Owner授权](../project-management/D0-OWNER-RESUME-20261204.md)优先。停止扩展，只A0可领取并先预检；S7等门保持，逐切片冻结。旧计划是历史参考。
+
+## 历史原文（保留）
 # 研序 Engineering Specification Repository
 基线 f71dd0d195a509ab62a4d73a2eb81cf8c5c060d4；2026-12-01。现阶段仅前期研究、产品与技术设计，不开发正式软件、不部署、不无限搜集题库。保留全部历史R1/R2/R3编号及材料。
 统一入口：00-research-charter.md；01-requirements.csv（36原需求）；02-page-register.csv（47页面族）；04-workstream-register.csv（40专项）；05-owner-register.csv（24后台模块）；06-conflict-register.md；07-core-journey-design.md；08-research-roadmap.md。03-feature-register.csv已归并02A–03G共13批115条候选功能记录，保留原追踪表及关联线索；逐功能REQ语义映射待复核。映射为候选，逐项语义复核及合同冻结尚未完成。原PRD、来源路径及历史状态保留。R1为baseline/r2/baseline/Yanshi_V5_Final_R1，R2为baseline/r2/engineering；02A等为specs内专题。

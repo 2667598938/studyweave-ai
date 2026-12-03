@@ -1,3 +1,7 @@
+# 2026-12-04 · D0正式开发收敛（当前生效）
+[Owner签核](project-management/D0-OWNER-RESUME-20261204.md)、[准入](project-management/D0-DEVELOPMENT-ADMISSION.md)、[豆包入口](handoff/DOUBAO-START-HERE.md)。仅AUTH-A0可领取并先完成本地预检；其他实施未授权；不接生产，不推业务代码。下文为历史研究说明。
+
+## 历史原文（保留）
 # 研序 · StudyWeave
 
 > AI-native interactive learning platform — 让知识形成体系，让学习真正发生。
