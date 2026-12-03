@@ -1,0 +1,35 @@
+{
+  "scope": "offline synthetic checks only; software NOT_RUN",
+  "checks": [
+    {
+      "id": "half_open",
+      "passed": true,
+      "detail": "[10,20) accepts 10 rejects 20"
+    },
+    {
+      "id": "budget",
+      "passed": true,
+      "detail": "101>100"
+    },
+    {
+      "id": "obligation_dedupe",
+      "passed": true,
+      "detail": "same key once"
+    },
+    {
+      "id": "srm_example",
+      "passed": true,
+      "detail": "chi-square 14.4, df1, synthetic"
+    },
+    {
+      "id": "itt_example",
+      "passed": true,
+      "detail": "synthetic absolute 15pp"
+    },
+    {
+      "id": "missing_bounds",
+      "passed": true,
+      "detail": "40 outcomes positive,20 unknown,100 assigned; bounds 40%-60%"
+    }
+  ]
+}
