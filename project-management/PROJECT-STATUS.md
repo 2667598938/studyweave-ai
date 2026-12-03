@@ -1,5 +1,5 @@
 # D0/P4 当前生效 · Muse正式开发首切片交接
-P0–P3回读16/16、6/6、7/7、9/9；P4待本提交回读。仅A0 READY（待本地预检），1 WAITING_EVIDENCE、1 BLOCKED、7 PAUSED；12实际验收NOT_RUN；Muse未被本会话启动。A1静态候选仍非冻结。原34门禁、LEARN-CROSS、Owner Q7等保持。见[最终交接](preparation/P4-MUSE-FINAL-HANDOFF.md)。
+P0–P3回读16/16、6/6、7/7、9/9；P4固定提交18/18已回读、源锁19/19匹配；[核验回执](preparation/P4-REMOTE-VERIFICATION.md)。仅A0 READY（待本地预检），1 WAITING_EVIDENCE、1 BLOCKED、7 PAUSED；12实际验收NOT_RUN；Muse未被本会话启动。A1静态候选仍非冻结。原34门禁、LEARN-CROSS、Owner Q7等保持。见[最终交接](preparation/P4-MUSE-FINAL-HANDOFF.md)。
 
 ## 历史记录（以下旧状态不作为现行执行授权）
 # 现行状态 · P3 A1静态合同收敛
