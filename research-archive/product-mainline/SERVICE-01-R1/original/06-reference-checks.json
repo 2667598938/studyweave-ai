@@ -1,0 +1,137 @@
+{
+  "scope": "22 executed synthetic pure scope/arithmetic/eligibility reference checks; no crawler, parser, platform, real admission dataset, AI, billing or security tests",
+  "checks": [
+    {
+      "case": "same scope exhaustive planned",
+      "actual": 60,
+      "expected": 60,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "nonexhaustive",
+      "actual": null,
+      "expected": null,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "mixed stage",
+      "actual": null,
+      "expected": null,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "unknown total",
+      "actual": null,
+      "expected": null,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "negative inferred count",
+      "actual": null,
+      "expected": null,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "explicit zero remaining",
+      "actual": 0,
+      "expected": 0,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "same cohort ratio",
+      "actual": "20/3",
+      "expected": "20/3",
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "mismatched cohort",
+      "actual": null,
+      "expected": null,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "zero denominator",
+      "actual": null,
+      "expected": null,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "unknown numerator",
+      "actual": null,
+      "expected": null,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "explicit zero numerator",
+      "actual": "0",
+      "expected": "0",
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "subjects different",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "historical same subject",
+      "actual": true,
+      "expected": true,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "self-set versus 408",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "scope year distinct",
+      "actual": 5,
+      "expected": 5,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "unknown eligibility",
+      "actual": "UNKNOWN",
+      "expected": "UNKNOWN",
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "hard exclusion",
+      "actual": "NOT_SATISFIED",
+      "expected": "NOT_SATISFIED",
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "all applicable passed",
+      "actual": "SATISFIED",
+      "expected": "SATISFIED",
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "missing rules",
+      "actual": "UNKNOWN",
+      "expected": "UNKNOWN",
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "408 exam count",
+      "actual": 4,
+      "expected": 4,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "408 learning domains",
+      "actual": 4,
+      "expected": 4,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "explicit tuition per year arithmetic",
+      "actual": 36000,
+      "expected": 36000,
+      "status": "PASS_REFERENCE_ONLY"
+    }
+  ]
+}
