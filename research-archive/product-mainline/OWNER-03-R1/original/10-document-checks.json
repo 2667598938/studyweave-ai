@@ -1,0 +1,29 @@
+{
+  "kind": "document structure and reference state checks only",
+  "checks": {
+    "9_decisions": true,
+    "9_contract_sections": true,
+    "state_keys_unique": true,
+    "field_keys_unique": true,
+    "role_keys_unique": true,
+    "route_keys_unique": true,
+    "case_keys_unique": true,
+    "all_actual_not_run": true,
+    "source_sha_format": true,
+    "no_closed_to_active": true,
+    "q7_deferred_trace": true,
+    "unknown_recovery_not_direct_ready": true
+  },
+  "passed": 12,
+  "actual_software_acceptance": "NOT_RUN",
+  "counts": {
+    "decisions": 9,
+    "states": 35,
+    "fields": 49,
+    "roles": 12,
+    "handoffs": 14,
+    "acceptance": 66,
+    "sources": 20
+  },
+  "limitations": "No live identity, user data, MFA, independent reviewer, production handler, actual legal review, concurrency or provider test."
+}

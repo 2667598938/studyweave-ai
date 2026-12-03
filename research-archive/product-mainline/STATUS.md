@@ -1,4 +1,11 @@
 # 主线签核叠加（独立研究分支）
+2026-12-03：正式产品规则45/67，ACCOUNT、PLAN、LEARN、PRACTICE、KNOW、AI各6/6，SERVICE 7/7，Owner 2/24（OWNER-01及03）。OWNER-03九项及整体批准，见 [正式签核](OWNER-03-R1/owner-signoff.md) 与 [产品合同](OWNER-03-R1/original/01-product-contract.md)；66项实际验收NOT_RUN。OWNER-02保持8/9部分签核，Q7界面与通知配置暂缓，不计整体完成。main仍18/67；LEARN-CROSS DEFERRED_REMEDIATION；10项实施PAUSED、READY=0。全部隐私、安全、实施和发布门禁保留。
+
+## 本轮活动与下一步
+保存OWNER-03原始ZIP、12份内部文件、正式签核及验证证据。仅实际推送及远端逐文件核验通过后继续OWNER-04客服与申诉纯产品研究；新增研究单独征求入库授权。不开发业务代码、不修改main、不恢复实施。见 [ZIP清单](ORIGINAL-ZIP-SHA256SUMS.txt)。
+
+## 上轮状态及历史（原样保留）
+# 主线签核叠加（独立研究分支）
 2026-12-03：正式产品规则44/67，ACCOUNT、PLAN、LEARN、PRACTICE、KNOW、AI各6/6，SERVICE 7/7，Owner 1/24。OWNER-02全局待办与审批为部分签核（8/9；Q7界面与通知配置暂缓；不计整体完成），见 [部分签核](OWNER-02-R1/owner-signoff.md)；60项真实验收NOT_RUN。OWNER-01经营总览见 [正式签核](OWNER-01-R1/owner-signoff.md) 与 [产品合同](OWNER-01-R1/original/01-product-contract.md)。38项候选指标、46项实际验收NOT_RUN。SERVICE-CROSS 七族整体审查及补充规范已获准归档，24项整改澄清、48项实际验收NOT_RUN；不代表实施闭合。main仍18/67。LEARN-CROSS DEFERRED_REMEDIATION，10项实施PAUSED、READY=0；全部隐私、安全、实施及发布门禁保留。
 
 ## 本轮活动与下一步

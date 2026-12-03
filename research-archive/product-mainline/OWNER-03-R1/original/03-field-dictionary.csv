@@ -1,0 +1,50 @@
+object,field,type,authority,visibility,guard
+account,user_id,opaque ID,Core identity,scope read,稳定，不等自然人
+account,service_state,enum,Core identity,scope read,不得推导权益
+account,account_version,revision,Core identity,scope read,CAS
+account,created_at,UTC,Core identity,scope read,时间来源
+account,masked_email,string,Core identity,masked,仅合法掩码
+account,masked_phone,string,Core identity,masked,仅合法掩码
+account,auth_channel_types,enum[],AUTH01,scope read,不返回凭据
+account,auth_channel_state,enum,AUTH01,security case,按渠道资格
+account,security_epoch,opaque revision,AUTH11,security case,不得展示令牌
+account,profile_reference,opaque ref,PLAN,minimal ref,不读私有正文
+account,business_role,enum,O10/Core,scope read,不等管理身份
+account,teacher_qualification_ref,opaque ref,O10,authorized projection,资格不等账号状态
+session,session_id,opaque ID,AUTH11,security case,独立会话
+session,credential_source_type,enum,AUTH11,security case,来源未知单列
+session,session_state,enum,AUTH11,security case,不等在线
+session,created_at,UTC,AUTH11,security case,真实回执
+session,last_activity_at,UTC/unknown,AUTH11,security case,非实时在线
+session,device_class,enum/unknown,AUTH11,security case,非物理设备ID
+session,coarse_region,string/unknown,AUTH20,security case,网络推断误差
+session,expiry_at,UTC,AUTH11,security case,实际期限
+session,active_session_count,integer/unknown,AUTH11,scope read,未知不填0
+risk,risk_decision_ref,opaque ref,AUTH12,security case,非身份概率
+risk,reason_code,enum,AUTH12,security case,脱敏理由
+risk,evidence_ref,restricted ref,AUTH12,case only,不复制原始证据
+restriction,restriction_id,opaque ID,Core identity,scope read,每限制独立
+restriction,target_scope,typed ref,Core identity,A preview,最小范围
+restriction,expires_at,UTC/unknown,Core identity,A preview,不解除其他限制
+restriction,policy_revision,revision,Core identity,A preview,旧版本可追溯
+restriction,decision_ref,opaque ref,O02,authorized,批准非执行
+restriction,execution_receipt_ref,opaque ref,Core identity,authorized,真实结果
+recovery,case_id,opaque ID,O04/AUTH09,case only,不新建工单事实
+recovery,proof_status,enum,AUTH09,case only,不返回原密钥
+recovery,cooldown_until,UTC/unknown,AUTH09,case only,期限不代证明
+recovery,recovery_authorization_state,enum,AUTH09,case only,不返回凭证
+commercial,contract_id,opaque ID,O16,scope read,单主合同
+commercial,tier,enum/unknown,O16,scope read,付款不等激活
+commercial,fulfillment_state,enum,O17,scope read,独立状态
+commercial,entitlement_end,UTC/unknown,O16,scope read,不可后台直接修改
+commercial,available_yc,integer/unknown,O18,purpose gated,非现金
+commercial,independent_package_state,enum,O18,purpose gated,会员到期不删除
+commercial,refund_case_ref,opaque ref,O17,case only,状态独立
+privacy,rights_case_ref,opaque ref,O23,case only,不访问私材
+privacy,cleanup_state,enum,O23,case only,未知不称清理
+query,environment,enum,Core,required,禁止跨环境
+query,as_of,UTC,domain projection,required,实际水位
+query,freshness,enum,domain projection,required,陈旧独立
+query,next_cursor,opaque,Core,scope read,绑定权限及筛选
+audit,actor_person_ref,restricted ref,O22,audit only,独审真实人
+audit,receipt_ref,opaque ref,Core,authorized,未知查回执
