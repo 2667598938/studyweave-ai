@@ -1,0 +1,11 @@
+{
+  "type": "document_consistency_only",
+  "checks": {
+    "contract_has_all_decisions": true,
+    "acceptance_all_not_run": true,
+    "cases_cover_all_decisions": true,
+    "state_rows_unique": true
+  },
+  "behavior_tests": "NOT_RUN",
+  "production_tests": "NOT_RUN"
+}
