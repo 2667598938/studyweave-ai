@@ -1,3 +1,6 @@
+# P8-04 档案/诊断/提醒/报告权威对账已核验（候选未冻结）
+[原合同差异与PLAN06 12场景](preparation/P8-04-PROFILE-DIAGNOSTIC-REMINDER-REPORT.md) 8f4745c1e54c7404d94f0ff1c68d140a294b1ec2；远端逐字回读一致。定位旧profile/attempt/report/notification及plan审批语义缺口；原报告例仅算术判据，实际全NOT_RUN。P8-05继续303原验收执行路由及剩余源原文和schema核对。原A0限定许可、A1 BLOCKED、全部门禁保持；Muse未启动。
+
 # P8-03 任务/计时状态转移准备已核验（候选未冻结）
 [50条转移映射](preparation/P8-03-STATE-TRANSITION-CROSSWALK.csv) 86d692d29288866f1f42010baa20362bd274992b；[状态轴及执行合同](preparation/P8-03-STATE-AXES-AND-EXECUTION.md) dac8a88f1f12d87f6a7340390fb7b0ddf6b36344。两原件回读一致。26+24条原转移、12类完成政策、6项明确冲突、15组执行候选；发现后签PLAN05允许多个暂停会话与S5单活动头占用冲突，保留单控制流且允许暂停历史的候选，实际并发未验。P8-04继续目标/诊断/计划/通知/报告权威与PLAN06场景，原303验收实际全NOT_RUN，逐例冻结未完成。A0原许可、A1 BLOCKED、全部门禁保持。
 
