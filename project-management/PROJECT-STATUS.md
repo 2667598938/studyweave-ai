@@ -1,3 +1,6 @@
+# P10-04 评分及复评/事故重评候选已核验
+[10科rubric及24状态转换](preparation/P10-04-GRADING-RUBRIC-STATE-TRACE.csv) c65dfb4c2e8456132eb1dba1c9e0cf741fb2f535；[评分修订合同](preparation/P10-04-GRADING-REVISION-CONTRACT.md) 879874cec8882e8176ba286711e8fbda08a8fe51。两文件回读一致，确认分与估分/待评、原答及评分修订、有效分母、独立复核与事故重评权威已对账。实际NOT_RUN。P10-05错题、复测及学情。原门保持。
+
 # P10-03 独立测验/模考共享锁及提交候选已核验
 [28条状态追踪](preparation/P10-03-EXAM-TRANSITION-TRACE.csv) 2fd74c9f13a56aec1f666ce4ccd47e11408566d8；[原子性及隔离合同](preparation/P10-03-EXAM-ATOMICITY-AND-ISOLATION.md) 6050ab69466b75e0882635f0e52ca1ef90c4133d，两文件逐字回读一致。原Core安全头、单活动锁、写租约、截止水位、唯一提交及全入口答案隔离已对账；真实并发/HTTP/浏览器NOT_RUN。P10-04评分复评。原A0限定许可及A1 BLOCKED等门保持。
 
