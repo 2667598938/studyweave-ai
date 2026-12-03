@@ -1,0 +1,13 @@
+﻿group,intent,required_input,receipt,gate,state
+S1-ACT-010,knowledge.search,"subject,scope_version,query",source/version refs; filter scope,未发布/权限不足/答案锁拒绝,RESEARCH_ONLY
+S1-ACT-011,teaching.explain,"block_version,selection,exposure",citation + teaching level,外发未授权或测验锁拒绝,RESEARCH_ONLY
+S1-ACT-014,experiment.configure / experiment.trace.control,"model_version,typed params,generation,run_ref","run hash, trace hash, view cursor",旧代/越界拒绝；回放不重算,RESEARCH_ONLY
+S1-ACT-015,experiment.prediction.prepare,"run_ref,prompt_version",prediction draft,本人确认；结果未解锁不得泄露,RESEARCH_ONLY
+S1-ACT-016,teaching.microcourse,"goal,source refs,budget",versioned draft,缺来源/预算/考场锁拒绝,RESEARCH_ONLY
+S1-ACT-017,learning.task.prepare,"scope_version,objective",task draft,不得自动写入正式计划,RESEARCH_ONLY
+S1-ACT-019,practice.hint,"item_version,hint level,session state",hint receipt,独立测验拒绝；PRACTICE研究未签核,RESEARCH_ONLY
+S1-ACT-021,assessment.resume.ui,"session_version,actor,answer draft",UI navigation only,禁止代答与代提交,RESEARCH_ONLY
+O05-ACT-01,owner.coverage.query,"scope_version,denominator",scope status and evidence,无正式分母显示UNKNOWN,RESEARCH_ONLY
+O06-ACT-01,owner.question.import.preview,"source ref,item IDs,source fingerprint",dedup conflict draft,转载缺陷隔离，未授权发布拒绝,RESEARCH_ONLY
+O07-ACT-02,owner.scene.validate.preview,"model/scene version,fixture ref",test receipt,NOT_RUN不能变PASS,RESEARCH_ONLY
+O07-ACT-03,owner.scene.publish.preview,"scene_version,review and permission refs",preview only,无独审、授权或版本不一致拒绝,RESEARCH_ONLY
