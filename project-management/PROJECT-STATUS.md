@@ -1,3 +1,6 @@
+# P9-02 学科资产/导入/检索/发布候选工程对账完成
+[52条原交接追踪](preparation/P9-02-LEARN-HANDOFF-TRACE.csv) c0634162fd1568b535c959965ddf2990439af0cc；[资产及检索合同](preparation/P9-02-ASSET-IMPORT-SEARCH-CONTRACT.md) e5616340e5e8eadf355579bd54b9550ce8f285df，两文件回读一致。原G0–G11质量门逐项执行候选，实际NOT_RUN；03B/03E/03F、接口/DDL/事件合并仍待全局。P9-03继续43场景、计算和渲染合同。A0原许可、A1 BLOCKED及全部发布门不变。
+
 # P9-01 学科学习输入锁及六轨资格边界已核验
 [19项源锁](preparation/P9-01-LEARN-SOURCE-LOCK.csv) 0443c97dcea69633fba294ad54a7d21fc99b1c48；[输入及边界](preparation/P9-01-LEARN-INPUT-BOUNDARY.md) 151eeb92747d985e3449902ccdfb3f2380a90d4e。原六族签核、六规范及七研究参考已定位；正式考纲缺口、47题主题映射非正式答案、7篇未审稿、固定动画及参考断言、10组未授权AI动作不得升格。P9-02继续原交接矩阵及实体/接口/事件对账。P8候选归档不等冻结；A0限定许可、全部实施及发布门保留。
 
