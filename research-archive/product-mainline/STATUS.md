@@ -1,4 +1,11 @@
 # 主线签核叠加（独立研究分支）
+2026-12-03：正式产品规则50/67，ACCOUNT、PLAN、LEARN、PRACTICE、KNOW、AI各6/6，SERVICE 7/7，Owner 7/24（01、03、04、05、06、07、08）。OWNER-08九项及整体批准，见 [正式签核](OWNER-08-R1/owner-signoff.md) 与 [产品合同](OWNER-08-R1/original/01-product-contract.md)，98项实际软件验收NOT_RUN。OWNER-02保持8/9部分签核，Q7暂缓，不计整体完成。main仍18/67；LEARN-CROSS DEFERRED_REMEDIATION；10项实施PAUSED、READY=0；全部安全、隐私、实施及发布闸门保持。
+
+## 本轮活动与下一步
+归档OWNER-08原ZIP、13份内部文件、签核及内附验证证据。仅在实际远端推送及逐文件回读核验通过后继续OWNER-09院校与考纲情报纯产品研究；新增研究单独征求入库授权。不开发业务代码，不修改main，不恢复实施。见 [ZIP清单](ORIGINAL-ZIP-SHA256SUMS.txt)。
+
+## 上轮状态及历史（原样保留）
+# 主线签核叠加（独立研究分支）
 2026-12-03：正式产品规则49/67，ACCOUNT、PLAN、LEARN、PRACTICE、KNOW、AI各6/6，SERVICE 7/7，Owner 6/24（01、03、04、05、06、07）。OWNER-07九项及整体、独立阻尼补充14项正式批准，见 [签核](OWNER-07-R1/owner-signoff.md)、[原始合同](OWNER-07-R1/original/01-product-contract.md)、[补充合同](OWNER-07-R1/damping-supplement/01-damping-acceptance-supplement.md)。129项软件实际验收NOT_RUN。OWNER-02 8/9部分签核，Q7暂缓。main仍18/67；LEARN-CROSS DEFERRED_REMEDIATION；10项实施PAUSED、READY=0。全部门禁保留。
 
 ## 本轮活动与下一步

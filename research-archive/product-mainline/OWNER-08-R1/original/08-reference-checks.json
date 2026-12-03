@@ -1,0 +1,199 @@
+{
+  "limitations": "仅离线文档结构、有限合成集合/算术/解析参考检查。REF15/16为示意布尔判据，不是状态机实现或并发测试。无真实用户数据，无独立学科审稿、引擎/权限/生产测试。",
+  "results": [
+    {
+      "id": "REF01",
+      "description": "状态ID唯一",
+      "actual": 55,
+      "expected": 55,
+      "result": "PASS",
+      "kind": "SYNTHETIC_OR_DOCUMENT"
+    },
+    {
+      "id": "REF02",
+      "description": "实际验收ID唯一",
+      "actual": 98,
+      "expected": 98,
+      "result": "PASS",
+      "kind": "SYNTHETIC_OR_DOCUMENT"
+    },
+    {
+      "id": "REF03",
+      "description": "实际验收全部NOT_RUN",
+      "actual": true,
+      "expected": true,
+      "result": "PASS",
+      "kind": "SYNTHETIC_OR_DOCUMENT"
+    },
+    {
+      "id": "REF04",
+      "description": "Q1-Q9都有验收",
+      "actual": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4",
+        "Q5",
+        "Q6",
+        "Q7",
+        "Q8",
+        "Q9"
+      ],
+      "expected": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4",
+        "Q5",
+        "Q6",
+        "Q7",
+        "Q8",
+        "Q9"
+      ],
+      "result": "PASS",
+      "kind": "SYNTHETIC_OR_DOCUMENT"
+    },
+    {
+      "id": "REF05",
+      "description": "合同九决策对应",
+      "actual": 9,
+      "expected": 9,
+      "result": "PASS",
+      "kind": "SYNTHETIC_OR_DOCUMENT"
+    },
+    {
+      "id": "REF06",
+      "description": "反向依赖带环，精确版本，不误入v2",
+      "actual": [
+        "claim@v1",
+        "delivery@1",
+        "delivery@2",
+        "delivery@3",
+        "question@v4",
+        "scene@v3",
+        "trace@t2"
+      ],
+      "expected": [
+        "claim@v1",
+        "delivery@1",
+        "delivery@2",
+        "delivery@3",
+        "question@v4",
+        "scene@v3",
+        "trace@t2"
+      ],
+      "result": "PASS",
+      "kind": "SYNTHETIC_OR_DOCUMENT"
+    },
+    {
+      "id": "REF07",
+      "description": "已核交付3，去重用户2",
+      "actual": [
+        3,
+        2
+      ],
+      "expected": [
+        3,
+        2
+      ],
+      "result": "PASS",
+      "kind": "SYNTHETIC_OR_DOCUMENT"
+    },
+    {
+      "id": "REF08",
+      "description": "左闭右开",
+      "actual": [
+        true,
+        true,
+        false
+      ],
+      "expected": [
+        true,
+        true,
+        false
+      ],
+      "result": "PASS",
+      "kind": "SYNTHETIC_OR_DOCUMENT"
+    },
+    {
+      "id": "REF09",
+      "description": "损失份额预算 60+30+20>100",
+      "actual": false,
+      "expected": false,
+      "result": "PASS",
+      "kind": "SYNTHETIC_OR_DOCUMENT"
+    },
+    {
+      "id": "REF10",
+      "description": "损失份额边界 60+30+10=100",
+      "actual": true,
+      "expected": true,
+      "result": "PASS",
+      "kind": "SYNTHETIC_OR_DOCUMENT"
+    },
+    {
+      "id": "REF11",
+      "description": "四消费者结果摘要不一致",
+      "actual": false,
+      "expected": false,
+      "result": "PASS",
+      "kind": "SYNTHETIC_OR_DOCUMENT"
+    },
+    {
+      "id": "REF12",
+      "description": "四消费者统一结果",
+      "actual": true,
+      "expected": true,
+      "result": "PASS",
+      "kind": "SYNTHETIC_OR_DOCUMENT"
+    },
+    {
+      "id": "REF13",
+      "description": "零阻尼相隔半周期参考点",
+      "actual": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "expected": [
+        0.0,
+        2.0,
+        0.0
+      ],
+      "result": "PASS",
+      "kind": "SYNTHETIC_OR_DOCUMENT"
+    },
+    {
+      "id": "REF14",
+      "description": "临界阻尼离散参考样本单调且低于1",
+      "actual": true,
+      "expected": true,
+      "result": "PASS",
+      "kind": "SYNTHETIC_OR_DOCUMENT"
+    },
+    {
+      "id": "REF15",
+      "description": "闭环有未决必要义务不得关闭",
+      "actual": false,
+      "expected": false,
+      "result": "PASS",
+      "kind": "SYNTHETIC_OR_DOCUMENT"
+    },
+    {
+      "id": "REF16",
+      "description": "迟到旧generation不得替代新结果",
+      "actual": false,
+      "expected": false,
+      "result": "PASS",
+      "kind": "SYNTHETIC_OR_DOCUMENT"
+    },
+    {
+      "id": "REF17",
+      "description": "SHA来源字段为40位hex",
+      "actual": true,
+      "expected": true,
+      "result": "PASS",
+      "kind": "SYNTHETIC_OR_DOCUMENT"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+defect,seed,possible_dependency,authority,matching_guard
+知识claim,精确claim_revision,教材/图谱/AI引用,O05,来源/条件/区间
+来源及许可,source_revision+epoch,公开资产/缓存/RAG,O05/O09/O23,独立用途
+答案与rubric,question+answer+rubric_revision,试卷/评分,O06,历史快照
+题面缺损,item_revision+manifest,考试/作答,O06,不可比不重评
+场景/组件,scene+component_revision,动画/实验/静态,O07,版本及参数域
+计算错误,engine_revision+params+trace_digest,曲线/指标/AI,O07,同结果hash
+渲染错义,renderer_revision+generation,画面/字幕/静态,O07,同结果不同消费者
+零阻尼错标,ζ=0+trace+renderer,稳态输出/AI,O07,极限不存在
+临界阻尼错标,ζ=1+trace+renderer,峰值/稳态,O07,无有限峰值
+模型错误,model+prompt+tool+retrieval_revision,交付记录,O13/O15,可核输出、最小事实
+索引陈旧,index_generation+source_revision,搜索/RAG,O14,当前发布epoch
+独立证据污染,family+exposure_event,独立测验/掌握,PRACTICE06/O06,保留曝光
+评分错误,score_record+revision,成绩/错题/学情,O06,原作答及当前有效性
+通知,recipient+obligation+purpose,用户沟通,O04,考试锁、用途
+收费损失,loss+component+slice,YC/现金/时长,O18/O17,已核损失份额
+隐私,authorization_epoch+scope,允许查询范围,O23,撤权不消除合法义务
