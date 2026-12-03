@@ -1,3 +1,6 @@
+## P9 七科学习候选交接（工程准备）
+[五切片交接与开放门](../../project-management/preparation/P9-05-LEARN-HANDOFF-AND-OPEN-GATES.md) · [53项源锁](../../project-management/preparation/P9-SOURCE-LOCK.csv)。产品签核与实施授权不变，正式范围、资源、计算、模型及软件门禁未关闭。
+
 ## D0 后续准备索引（仅候选，产品签核及门禁不变）
 [学习工作台P8候选交接及开放门](../../project-management/preparation/P8-06-PLAN-HANDOFF-AND-OPEN-GATES.md) · [源锁](../../project-management/preparation/P8-SOURCE-LOCK.csv)。不构成新批准或实施许可；正式冻结、运行证据尚未完成。
 
