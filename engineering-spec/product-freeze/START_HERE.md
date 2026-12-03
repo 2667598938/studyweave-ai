@@ -1,3 +1,7 @@
+# 现行范围 · 停止扩展，Muse单线准备
+[Owner指令](../../project-management/D0-MUSE-SINGLE-TRACK-20261204.md)优先；原已签产品决策保留，实施未启动。
+
+## 先前历史（保留，不作为现行执行授权）
 # 产品扩展冻结 · 2026-12-04
 66/67签核、Owner23/24见[状态](../../research-archive/product-mainline/STATUS.md)。按[D0](../../project-management/D0-DEVELOPMENT-ADMISSION.md)收敛工程合同，不再开启扩展性研究。旧签核不等于实施授权；OWNER-02 Q7及原门保留。
 

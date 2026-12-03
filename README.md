@@ -1,3 +1,7 @@
+# 当前研发入口 · Muse单线准备
+[Owner指令](project-management/D0-MUSE-SINGLE-TRACK-20261204.md) · [Muse入口](handoff/MUSE-START-HERE.md)。ChatGPT先完成准备，再交Muse；冻结扩展，不并行开发。
+
+## 先前历史（保留，不作为现行执行授权）
 # 2026-12-04 · D0正式开发收敛（当前生效）
 [Owner签核](project-management/D0-OWNER-RESUME-20261204.md)、[准入](project-management/D0-DEVELOPMENT-ADMISSION.md)、[豆包入口](handoff/DOUBAO-START-HERE.md)。仅AUTH-A0可领取并先完成本地预检；其他实施未授权；不接生产，不推业务代码。下文为历史研究说明。
 

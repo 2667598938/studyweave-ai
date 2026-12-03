@@ -1,3 +1,7 @@
+# 已停用：原豆包入口
+现行执行者为Muse，见[MUSE-START-HERE.md](MUSE-START-HERE.md)。禁止豆包继续实施或领取任务，保留已有工作和证据。
+
+## 先前历史（保留，不作为现行执行授权）
 # 豆包唯一现行研发入口 · D0限定恢复
 仅AUTH-A0隔离底座可领取。先读[Owner签核](../project-management/D0-OWNER-RESUME-20261204.md)、[D0准入](../project-management/D0-DEVELOPMENT-ADMISSION.md)、[队列](../project-management/IMPLEMENTATION-QUEUE.json)、[预检及下一任务](NEXT-TASKS.md)。五份固定合同匹配；原包/G0报告、本地checkout/工作树及隔离未核。失败停。A0交实际证据等待ChatGPT审计，不自启A1。
 

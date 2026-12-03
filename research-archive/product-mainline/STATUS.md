@@ -1,3 +1,7 @@
+# D0 Muse单线准备 · 2026-12-04
+停止扩展；ChatGPT先准备，Muse后续开发，不双线并行；原A0授权保留暂不领取。0 READY、1 BLOCKED、9 PAUSED；原安全与发布门禁不变。[新指令](../../project-management/D0-MUSE-SINGLE-TRACK-20261204.md)。
+
+## 先前历史（保留，不作为现行执行授权）
 # D0正式开发收敛 · 2026-12-04
 66/67、Owner23/24，R5原件完整归档；停止扩展，恢复A0原范围与只读审计。1 READY待预检/1 WAITING_EVIDENCE/1 BLOCKED/7 PAUSED；12实际验收NOT_RUN。OWNER-02 Q7、OWNER-CROSS 0/24、LEARN-CROSS、S7保留。[签核](../../project-management/D0-OWNER-RESUME-20261204.md) · [准入](../../project-management/D0-DEVELOPMENT-ADMISSION.md)。
 

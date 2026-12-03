@@ -1,3 +1,7 @@
+# 现行下一任务：ChatGPT准备
+按[Owner指令](../project-management/D0-MUSE-SINGLE-TRACK-20261204.md)推进P0–P4；尚无实施可领取任务。Muse后续遵循新入口。
+
+## 先前历史（保留，不作为现行执行授权）
 # D0下一任务
 1. 只fetch origin main及origin research/archive-learn-cross-r1-r7-20261202；读取研究分支最新签核/队列，核实际HEAD、祖先、工作树、diff；保留已有成果，不reset或盲目合并。新暂停、基线不符则停。
 2. 依[队列](../project-management/IMPLEMENTATION-QUEUE.json)只选AUTH-A0，核5份原合同Blob及原交接包/G0私有报告（不得公开），核隔离及依赖锁；缺失或冲突停。

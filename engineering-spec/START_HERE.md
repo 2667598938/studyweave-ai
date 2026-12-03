@@ -1,3 +1,7 @@
+# 现行工程准备入口 · Muse单线
+[Owner指令](../project-management/D0-MUSE-SINGLE-TRACK-20261204.md)优先于旧双轨；[Muse入口](../handoff/MUSE-START-HERE.md)。先收敛现有工程合同，不新增产品功能。
+
+## 先前历史（保留，不作为现行执行授权）
 # 当前正式工程入口 · 2026-12-04
 [D0限定准入](../project-management/D0-DEVELOPMENT-ADMISSION.md)、[Owner授权](../project-management/D0-OWNER-RESUME-20261204.md)优先。停止扩展，只A0可领取并先预检；S7等门保持，逐切片冻结。旧计划是历史参考。
 

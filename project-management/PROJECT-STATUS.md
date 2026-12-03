@@ -1,3 +1,7 @@
+# 现行状态 · D0 Muse单线准备 P0
+产品66/67、Owner23/24为签核统计；队列0 READY、1 BLOCKED、9 PAUSED；无业务实现证据，A0 12项NOT_RUN。ChatGPT先完成准备，Muse后续唯一开发执行者；[授权](D0-MUSE-SINGLE-TRACK-20261204.md) · [入口](../handoff/MUSE-START-HERE.md)。
+
+## 先前历史（保留，不作为现行执行授权）
 # 当前状态 · D0限定正式开发（2026-12-04）
 66/67产品族、23/24 Owner族已签核，非软件完成率。1 READY（仅AUTH-A0，待本地预检）、1 WAITING_EVIDENCE（审计）、1 BLOCKED（A1）、7 PAUSED；12项A0实际验收NOT_RUN，工作树和实现率未知。冻结扩展；OWNER-02 Q7、OWNER-CROSS 0/24、LEARN-CROSS及S7保留。见[准入](D0-DEVELOPMENT-ADMISSION.md)、[签核](D0-OWNER-RESUME-20261204.md)、[队列](IMPLEMENTATION-QUEUE.json)。远端一致性回读后生效。
 

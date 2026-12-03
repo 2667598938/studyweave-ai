@@ -1,3 +1,7 @@
+# 现行补充 · 单线准备
+所有实施暂不领取；原合同SHA与范围不变，待[Muse交接](MUSE-START-HERE.md)。
+
+## 先前历史（保留，不作为现行执行授权）
 # D0活动合同索引（保留旧文件名）
 唯一实施合同[AUTH-A0 R4](../engineering-spec/product-freeze/reviews/AUTH-A0-implementation-handoff-R4.md)及[队列](../project-management/IMPLEMENTATION-QUEUE.json)五份原件Blob。A1仅候选收敛。见[D0准入](../project-management/D0-DEVELOPMENT-ADMISSION.md)；旧暂停仍覆盖非白名单。
 

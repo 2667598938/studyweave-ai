@@ -1,15 +1,15 @@
 {
   "format_version": 1,
-  "revision": "D0-BOUNDED-RESUME-20261204",
-  "source_parent": "2b2a6bd5abec5990dcde2fc7441f82641d6b0513",
+  "revision": "D0-MUSE-SINGLE-PREPARATION",
+  "source_parent": "40209b626aaba626240615bc7332e22dccaf60a5",
   "authority": "Owner implementation grants + frozen contracts + accepted dependency evidence; queue does not create authority",
-  "selection_rule": "Allowlist AUTH-A0 only: Owner resume grant AND pinned original contracts AND local isolation/preflight evidence AND no newer Owner stop. READY means eligible for claim and preflight, not preflight passed. AUTH-A0-REVIEW read-only after actual delivery. No automatic release of any other task; stop on missing evidence or mismatch. No code push or merge.",
+  "selection_rule": "PREPARATION ONLY. No implementation claims or continuation. ChatGPT prepares serially; Muse is future sole developer. Preserve original scoped A0 grant and evidence; do not execute until preparation handoff and original local preflight gates. No expansion of implementation authority; A1 remains blocked. No destructive changes, code push or production.",
   "tasks": [
     {
       "id": "AUTH-A0",
       "priority": 10,
-      "state": "READY",
-      "scope": "original isolated foundation only; local progress unknown; mandatory preflight",
+      "state": "PAUSED",
+      "scope": "original isolated foundation only; hold for single-track preparation; future executor Muse",
       "owner_authorization": {
         "state": "APPROVED",
         "ref": {
@@ -65,16 +65,17 @@
         }
       ],
       "review": {
-        "state": "AWAITING_DELIVERY",
+        "state": "AWAITING_FUTURE_DELIVERY",
         "acceptance": "12 real checks NOT_RUN as of last observed evidence; no test rerun in D0"
       },
       "next_on_delivery": "AUTH-A0-REVIEW",
-      "state_before_pause": "READY"
+      "state_before_pause": "READY",
+      "executor": "Muse"
     },
     {
       "id": "AUTH-A0-REVIEW",
       "priority": 20,
-      "state": "WAITING_EVIDENCE",
+      "state": "PAUSED",
       "scope": "ChatGPT read-only code/actual evidence audit",
       "executor": "ChatGPT",
       "requires": [
@@ -372,16 +373,17 @@
     "no self-approval of dependency acceptance",
     "no bypass of any applicable S7 gate",
     "original pause remains effective outside AUTH-A0; check newer Owner stop",
-    "no expansion or implementation of any other module without frozen contract, accepted dependencies and separate Owner grant"
+    "no expansion or implementation of any other module without frozen contract, accepted dependencies and separate Owner grant",
+    "single-track preparation; Doubao retired as executor; no concurrent implementation"
   ],
-  "execution_mode": "SCOPED_DUAL_TRACK",
-  "implementation_enabled": true,
+  "execution_mode": "SINGLE_TRACK_PREPARATION",
+  "implementation_enabled": false,
   "pause_authority": "project-management/PRODUCT-RESEARCH-MODE.md",
-  "allowed_implementation_task_ids": [
-    "AUTH-A0"
-  ],
+  "allowed_implementation_task_ids": [],
   "resume_authority": {
     "path": "project-management/D0-OWNER-RESUME-20261204.md",
     "git_blob_sha": "5a28c6a4b2b42ef130061906ed0c264bb7d49886"
-  }
+  },
+  "preparation_authority": "project-management/D0-MUSE-SINGLE-TRACK-20261204.md",
+  "future_executor": "Muse"
 }
