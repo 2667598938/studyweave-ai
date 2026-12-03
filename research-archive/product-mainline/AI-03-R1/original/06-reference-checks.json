@@ -1,0 +1,167 @@
+{
+  "scope": "20 synthetic pure set/boolean/arithmetic/hash reference assertions; no real memory, RAG, model, scanner, authorization, billing, exam or UI executed",
+  "checks": [
+    {
+      "case": "actual subset",
+      "actual": true,
+      "expected": true,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "unapproved source denied",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "new version not inherited",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "exclude source",
+      "actual": [
+        "plan:v3"
+      ],
+      "expected": [
+        "plan:v3"
+      ],
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "child intersection",
+      "actual": [
+        "note:v2"
+      ],
+      "expected": [
+        "note:v2"
+      ],
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "scope expansion denied",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "expiry boundary",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "pre expiry",
+      "actual": true,
+      "expected": true,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "no automatic renewal",
+      "actual": 180,
+      "expected": 180,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "two switches distinct",
+      "actual": [
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          true
+        ],
+        [
+          true,
+          false
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "expected": [
+        [
+          false,
+          false
+        ],
+        [
+          false,
+          true
+        ],
+        [
+          true,
+          false
+        ],
+        [
+          true,
+          true
+        ]
+      ],
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "use off",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "candidate denied",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "scan fails",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "stale epoch",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "exam related",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "qualified example",
+      "actual": true,
+      "expected": true,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "available input window",
+      "actual": 2816,
+      "expected": 2816,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "necessary too long",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "unknown cleanup is incomplete",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "changed payload different digest",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    }
+  ]
+}
