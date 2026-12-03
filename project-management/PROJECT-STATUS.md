@@ -1,3 +1,6 @@
+# P10-02 题库、专项练习及套卷蓝图候选合同已核验
+[工程合同](preparation/P10-02-QUESTION-PAPER-CONTRACT.md) fac9280c8b312433b01611cbfdc364404f61d17e，远端逐字回读一致。稳定题身份/版本、独立资格、年度院校纸卷、组卷约束及选做分母、真实回执已对账。全部实际NOT_RUN。P10-03共享考试锁与提交；28条原状态转换追踪已提交2fd74c9f13a56aec1f666ce4ccd47e11408566d8，待执行合同与核验登记。A0原限定许可、A1 BLOCKED及原门保持。
+
 # P10-01 练测六族来源与378原验收追踪已核验
 [12项源锁](preparation/P10-01-PRACTICE-SOURCE-LOCK.csv) 251e16181acfcdffdf4779b3261b951590648039；[378原验收](preparation/P10-01-PRACTICE-ACCEPTANCE-TRACE.csv) be3b6c2f27deb9c4f97c153ed048f5d62928f76b；[权威边界](preparation/P10-01-PRACTICE-INPUT-BOUNDARY.md) b728003a0192ca24a33bd97a6c2af80a58df5f82。6族签核、6原合同、378唯一ID及原行，列宽异常0，全部NOT_RUN；纠正P01原合同定位。P10-02题库及套卷蓝图合同。原门及A0限定许可保持。
 
