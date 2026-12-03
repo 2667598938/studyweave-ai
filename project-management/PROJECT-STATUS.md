@@ -1,3 +1,6 @@
+# P10-03 独立测验/模考共享锁及提交候选已核验
+[28条状态追踪](preparation/P10-03-EXAM-TRANSITION-TRACE.csv) 2fd74c9f13a56aec1f666ce4ccd47e11408566d8；[原子性及隔离合同](preparation/P10-03-EXAM-ATOMICITY-AND-ISOLATION.md) 6050ab69466b75e0882635f0e52ca1ef90c4133d，两文件逐字回读一致。原Core安全头、单活动锁、写租约、截止水位、唯一提交及全入口答案隔离已对账；真实并发/HTTP/浏览器NOT_RUN。P10-04评分复评。原A0限定许可及A1 BLOCKED等门保持。
+
 # P10-02 题库、专项练习及套卷蓝图候选合同已核验
 [工程合同](preparation/P10-02-QUESTION-PAPER-CONTRACT.md) fac9280c8b312433b01611cbfdc364404f61d17e，远端逐字回读一致。稳定题身份/版本、独立资格、年度院校纸卷、组卷约束及选做分母、真实回执已对账。全部实际NOT_RUN。P10-03共享考试锁与提交；28条原状态转换追踪已提交2fd74c9f13a56aec1f666ce4ccd47e11408566d8，待执行合同与核验登记。A0原限定许可、A1 BLOCKED及原门保持。
 
