@@ -1,0 +1,339 @@
+{
+  "scope": "offline fixture; not production or official answer",
+  "count": 38,
+  "passed": 38,
+  "assertions": [
+    {
+      "name": "Q3 address",
+      "actual": 300,
+      "expected": 300,
+      "pass_": true
+    },
+    {
+      "name": "Q5 heap vs exhaustive merge",
+      "actual": 200,
+      "expected": 200,
+      "pass_": true
+    },
+    {
+      "name": "Q5 WPL",
+      "actual": 200,
+      "expected": 200,
+      "pass_": true
+    },
+    {
+      "name": "Q7 topological count",
+      "actual": 1,
+      "expected": 1,
+      "pass_": true
+    },
+    {
+      "name": "Q8 second destination settled",
+      "actual": [
+        21,
+        3,
+        14,
+        6
+      ],
+      "expected": [
+        21,
+        3,
+        14,
+        6
+      ],
+      "pass_": true
+    },
+    {
+      "name": "Q8 final Dijkstra vs Bellman-Ford",
+      "actual": {
+        "1": 0,
+        "2": 15,
+        "3": 3,
+        "4": 14,
+        "5": 6
+      },
+      "expected": {
+        "1": 0,
+        "2": 15,
+        "3": 3,
+        "4": 14,
+        "5": 6
+      },
+      "pass_": true
+    },
+    {
+      "name": "Q10 neighbors",
+      "actual": [
+        301,
+        892
+      ],
+      "expected": [
+        301,
+        892
+      ],
+      "pass_": true
+    },
+    {
+      "name": "Q13 signed order",
+      "actual": [
+        65503,
+        65533,
+        32764
+      ],
+      "expected": [
+        65503,
+        65533,
+        32764
+      ],
+      "pass_": true
+    },
+    {
+      "name": "Q13 unsigned order",
+      "actual": [
+        32764,
+        65503,
+        65533
+      ],
+      "expected": [
+        32764,
+        65503,
+        65533
+      ],
+      "pass_": true
+    },
+    {
+      "name": "Q15 RAM chips",
+      "actual": 32,
+      "expected": 32,
+      "pass_": true
+    },
+    {
+      "name": "Q16 cache bits",
+      "actual": 275,
+      "expected": 275,
+      "pass_": true
+    },
+    {
+      "name": "Q26 SSTF",
+      "actual": 41,
+      "expected": 41,
+      "pass_": true
+    },
+    {
+      "name": "Q36 second fragment",
+      "actual": [
+        796,
+        1
+      ],
+      "expected": [
+        796,
+        1
+      ],
+      "pass_": true
+    },
+    {
+      "name": "Q36 total payload",
+      "actual": 1560,
+      "expected": 1560,
+      "pass_": true
+    },
+    {
+      "name": "Q37 minima",
+      "actual": [
+        9,
+        20,
+        28,
+        20
+      ],
+      "expected": [
+        9,
+        20,
+        28,
+        20
+      ],
+      "pass_": true
+    },
+    {
+      "name": "Q44 step 1 evict",
+      "actual": null,
+      "expected": null,
+      "pass_": true
+    },
+    {
+      "name": "Q44 step 1 order",
+      "actual": [
+        10
+      ],
+      "expected": [
+        10
+      ],
+      "pass_": true
+    },
+    {
+      "name": "Q44 step 2 evict",
+      "actual": null,
+      "expected": null,
+      "pass_": true
+    },
+    {
+      "name": "Q44 step 2 order",
+      "actual": [
+        12
+      ],
+      "expected": [
+        12
+      ],
+      "pass_": true
+    },
+    {
+      "name": "Q44 step 3 evict",
+      "actual": null,
+      "expected": null,
+      "pass_": true
+    },
+    {
+      "name": "Q44 step 3 order",
+      "actual": [
+        16
+      ],
+      "expected": [
+        16
+      ],
+      "pass_": true
+    },
+    {
+      "name": "Q44 step 4 evict",
+      "actual": null,
+      "expected": null,
+      "pass_": true
+    },
+    {
+      "name": "Q44 step 4 order",
+      "actual": [
+        7
+      ],
+      "expected": [
+        7
+      ],
+      "pass_": true
+    },
+    {
+      "name": "Q44 step 5 evict",
+      "actual": null,
+      "expected": null,
+      "pass_": true
+    },
+    {
+      "name": "Q44 step 5 order",
+      "actual": [
+        10,
+        26
+      ],
+      "expected": [
+        10,
+        26
+      ],
+      "pass_": true
+    },
+    {
+      "name": "Q44 step 6 evict",
+      "actual": null,
+      "expected": null,
+      "pass_": true
+    },
+    {
+      "name": "Q44 step 6 order",
+      "actual": [
+        12,
+        4
+      ],
+      "expected": [
+        12,
+        4
+      ],
+      "pass_": true
+    },
+    {
+      "name": "Q44 step 7 evict",
+      "actual": null,
+      "expected": null,
+      "pass_": true
+    },
+    {
+      "name": "Q44 step 7 order",
+      "actual": [
+        4,
+        12
+      ],
+      "expected": [
+        4,
+        12
+      ],
+      "pass_": true
+    },
+    {
+      "name": "Q44 step 8 evict",
+      "actual": 4,
+      "expected": 4,
+      "pass_": true
+    },
+    {
+      "name": "Q44 step 8 order",
+      "actual": [
+        12,
+        20
+      ],
+      "expected": [
+        12,
+        20
+      ],
+      "pass_": true
+    },
+    {
+      "name": "Q44 evicted pages",
+      "actual": [
+        4
+      ],
+      "expected": [
+        4
+      ],
+      "pass_": true
+    },
+    {
+      "name": "M1 Q8 rho=-4/5",
+      "actual": "9/5",
+      "expected": "9/5",
+      "pass_": true
+    },
+    {
+      "name": "M1 Q8 rho=0",
+      "actual": "1",
+      "expected": "1",
+      "pass_": true
+    },
+    {
+      "name": "M1 Q8 rho=3/5",
+      "actual": "8/5",
+      "expected": "8/5",
+      "pass_": true
+    },
+    {
+      "name": "M1 Q9 poisson",
+      "actual": 0.40600584971,
+      "expected": 0.40600584971,
+      "pass_": true
+    },
+    {
+      "name": "M1 Q13 direction",
+      "actual": "1",
+      "expected": "1",
+      "pass_": true
+    },
+    {
+      "name": "M1 Q16 exclusive given union",
+      "actual": "4/5",
+      "expected": "4/5",
+      "pass_": true
+    }
+  ]
+}

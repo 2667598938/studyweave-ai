@@ -1,0 +1,451 @@
+{
+  "scope": "offline reference assertions and synthetic policy cases; NOT_RUN application tests",
+  "total": 74,
+  "passed": 74,
+  "checks": [
+    {
+      "name": "union size",
+      "actual": "6",
+      "expected": "6",
+      "pass_": true
+    },
+    {
+      "name": "intersection size",
+      "actual": "1",
+      "expected": "1",
+      "pass_": true
+    },
+    {
+      "name": "conditional A|C",
+      "actual": "1/3",
+      "expected": "1/3",
+      "pass_": true
+    },
+    {
+      "name": "conditional C|A",
+      "actual": "1/4",
+      "expected": "1/4",
+      "pass_": true
+    },
+    {
+      "name": "combinations",
+      "actual": "15",
+      "expected": "15",
+      "pass_": true
+    },
+    {
+      "name": "red-red",
+      "actual": "3/10",
+      "expected": "3/10",
+      "pass_": true
+    },
+    {
+      "name": "total probability",
+      "actual": "4/125",
+      "expected": "4/125",
+      "pass_": true
+    },
+    {
+      "name": "Bayes posterior",
+      "actual": "5/8",
+      "expected": "5/8",
+      "pass_": true
+    },
+    {
+      "name": "Bayes normalized",
+      "actual": "1",
+      "expected": "1",
+      "pass_": true
+    },
+    {
+      "name": "geometric triangle",
+      "actual": "1/8",
+      "expected": "1/8",
+      "pass_": true
+    },
+    {
+      "name": "Q42 independent list trace runs",
+      "actual": "[[37, 51, 63, 92, 94, 99], [14, 15, 23, 31, 48, 56, 60, 90, 166], [8, 17, 43, 100]]",
+      "expected": "[[37, 51, 63, 92, 94, 99], [14, 15, 23, 31, 48, 56, 60, 90, 166], [8, 17, 43, 100]]",
+      "pass_": true
+    },
+    {
+      "name": "Q42 record conservation",
+      "actual": "Counter({37: 1, 51: 1, 63: 1, 92: 1, 94: 1, 99: 1, 14: 1, 15: 1, 23: 1, 31: 1, 48: 1, 56: 1, 60: 1, 90: 1, 166: 1, 8: 1, 17: 1, 43: 1, 100: 1})",
+      "expected": "Counter({51: 1, 94: 1, 37: 1, 92: 1, 14: 1, 63: 1, 15: 1, 99: 1, 48: 1, 56: 1, 23: 1, 60: 1, 31: 1, 17: 1, 43: 1, 8: 1, 90: 1, 166: 1, 100: 1})",
+      "pass_": true
+    },
+    {
+      "name": "Q42 sorted runs",
+      "actual": "True",
+      "expected": "True",
+      "pass_": true
+    },
+    {
+      "name": "Q42 work area bounds",
+      "actual": "True",
+      "expected": "True",
+      "pass_": true
+    },
+    {
+      "name": "Q42 output count",
+      "actual": "19",
+      "expected": "19",
+      "pass_": true
+    },
+    {
+      "name": "Q4 Huffman weighted average",
+      "actual": "5/2",
+      "expected": "5/2",
+      "pass_": true
+    },
+    {
+      "name": "Q29 completion",
+      "actual": "{'P3': 43, 'P2': 75, 'P1': 115}",
+      "expected": "{'P3': 43, 'P2': 75, 'P1': 115}",
+      "pass_": true
+    },
+    {
+      "name": "Q29 average turnaround",
+      "actual": "61",
+      "expected": "61",
+      "pass_": true
+    },
+    {
+      "name": "Q25 bitmap bytes",
+      "actual": "524288",
+      "expected": "524288",
+      "pass_": true
+    },
+    {
+      "name": "root set K=0",
+      "actual": "True",
+      "expected": "True",
+      "pass_": true
+    },
+    {
+      "name": "characteristic residual K=0",
+      "actual": "True",
+      "expected": "True",
+      "pass_": true
+    },
+    {
+      "name": "root set K=0.01",
+      "actual": "True",
+      "expected": "True",
+      "pass_": true
+    },
+    {
+      "name": "characteristic residual K=0.01",
+      "actual": "True",
+      "expected": "True",
+      "pass_": true
+    },
+    {
+      "name": "root set K=0.1",
+      "actual": "True",
+      "expected": "True",
+      "pass_": true
+    },
+    {
+      "name": "characteristic residual K=0.1",
+      "actual": "True",
+      "expected": "True",
+      "pass_": true
+    },
+    {
+      "name": "root set K=0.25",
+      "actual": "True",
+      "expected": "True",
+      "pass_": true
+    },
+    {
+      "name": "characteristic residual K=0.25",
+      "actual": "True",
+      "expected": "True",
+      "pass_": true
+    },
+    {
+      "name": "root set K=0.5",
+      "actual": "True",
+      "expected": "True",
+      "pass_": true
+    },
+    {
+      "name": "characteristic residual K=0.5",
+      "actual": "True",
+      "expected": "True",
+      "pass_": true
+    },
+    {
+      "name": "root set K=0.75",
+      "actual": "True",
+      "expected": "True",
+      "pass_": true
+    },
+    {
+      "name": "characteristic residual K=0.75",
+      "actual": "True",
+      "expected": "True",
+      "pass_": true
+    },
+    {
+      "name": "root set K=0.99",
+      "actual": "True",
+      "expected": "True",
+      "pass_": true
+    },
+    {
+      "name": "characteristic residual K=0.99",
+      "actual": "True",
+      "expected": "True",
+      "pass_": true
+    },
+    {
+      "name": "root set K=1",
+      "actual": "True",
+      "expected": "True",
+      "pass_": true
+    },
+    {
+      "name": "characteristic residual K=1",
+      "actual": "True",
+      "expected": "True",
+      "pass_": true
+    },
+    {
+      "name": "root set K=1.01",
+      "actual": "True",
+      "expected": "True",
+      "pass_": true
+    },
+    {
+      "name": "characteristic residual K=1.01",
+      "actual": "True",
+      "expected": "True",
+      "pass_": true
+    },
+    {
+      "name": "root set K=1.5",
+      "actual": "True",
+      "expected": "True",
+      "pass_": true
+    },
+    {
+      "name": "characteristic residual K=1.5",
+      "actual": "True",
+      "expected": "True",
+      "pass_": true
+    },
+    {
+      "name": "root set K=2",
+      "actual": "True",
+      "expected": "True",
+      "pass_": true
+    },
+    {
+      "name": "characteristic residual K=2",
+      "actual": "True",
+      "expected": "True",
+      "pass_": true
+    },
+    {
+      "name": "root set K=3",
+      "actual": "True",
+      "expected": "True",
+      "pass_": true
+    },
+    {
+      "name": "characteristic residual K=3",
+      "actual": "True",
+      "expected": "True",
+      "pass_": true
+    },
+    {
+      "name": "root set K=4",
+      "actual": "True",
+      "expected": "True",
+      "pass_": true
+    },
+    {
+      "name": "characteristic residual K=4",
+      "actual": "True",
+      "expected": "True",
+      "pass_": true
+    },
+    {
+      "name": "root set K=5",
+      "actual": "True",
+      "expected": "True",
+      "pass_": true
+    },
+    {
+      "name": "characteristic residual K=5",
+      "actual": "True",
+      "expected": "True",
+      "pass_": true
+    },
+    {
+      "name": "root set K=6",
+      "actual": "True",
+      "expected": "True",
+      "pass_": true
+    },
+    {
+      "name": "characteristic residual K=6",
+      "actual": "True",
+      "expected": "True",
+      "pass_": true
+    },
+    {
+      "name": "root set K=8",
+      "actual": "True",
+      "expected": "True",
+      "pass_": true
+    },
+    {
+      "name": "characteristic residual K=8",
+      "actual": "True",
+      "expected": "True",
+      "pass_": true
+    },
+    {
+      "name": "root set K=10",
+      "actual": "True",
+      "expected": "True",
+      "pass_": true
+    },
+    {
+      "name": "characteristic residual K=10",
+      "actual": "True",
+      "expected": "True",
+      "pass_": true
+    },
+    {
+      "name": "root set K=16",
+      "actual": "True",
+      "expected": "True",
+      "pass_": true
+    },
+    {
+      "name": "characteristic residual K=16",
+      "actual": "True",
+      "expected": "True",
+      "pass_": true
+    },
+    {
+      "name": "root set K=25",
+      "actual": "True",
+      "expected": "True",
+      "pass_": true
+    },
+    {
+      "name": "characteristic residual K=25",
+      "actual": "True",
+      "expected": "True",
+      "pass_": true
+    },
+    {
+      "name": "cubic marginal roots",
+      "actual": "True",
+      "expected": "True",
+      "pass_": true
+    },
+    {
+      "name": "MathII Q3 sample a=-3",
+      "actual": "False",
+      "expected": "False",
+      "pass_": true
+    },
+    {
+      "name": "MathII Q3 sample a=-2.1",
+      "actual": "False",
+      "expected": "False",
+      "pass_": true
+    },
+    {
+      "name": "MathII Q3 sample a=-1.9",
+      "actual": "True",
+      "expected": "True",
+      "pass_": true
+    },
+    {
+      "name": "MathII Q3 sample a=-1",
+      "actual": "True",
+      "expected": "True",
+      "pass_": true
+    },
+    {
+      "name": "MathII Q3 sample a=-0.5",
+      "actual": "True",
+      "expected": "True",
+      "pass_": true
+    },
+    {
+      "name": "MathII Q3 sample a=0.1",
+      "actual": "False",
+      "expected": "False",
+      "pass_": true
+    },
+    {
+      "name": "MathII Q3 sample a=1",
+      "actual": "False",
+      "expected": "False",
+      "pass_": true
+    },
+    {
+      "name": "MathII Q3 sample a=3",
+      "actual": "False",
+      "expected": "False",
+      "pass_": true
+    },
+    {
+      "name": "synthetic gate ordinary local trace",
+      "actual": "1",
+      "expected": "1",
+      "pass_": true
+    },
+    {
+      "name": "synthetic gate stale version",
+      "actual": "0",
+      "expected": "0",
+      "pass_": true
+    },
+    {
+      "name": "synthetic gate exam locked",
+      "actual": "0",
+      "expected": "0",
+      "pass_": true
+    },
+    {
+      "name": "synthetic gate foreign private asset",
+      "actual": "0",
+      "expected": "0",
+      "pass_": true
+    },
+    {
+      "name": "synthetic gate external without grant",
+      "actual": "0",
+      "expected": "0",
+      "pass_": true
+    },
+    {
+      "name": "synthetic gate external grant",
+      "actual": "1",
+      "expected": "1",
+      "pass_": true
+    },
+    {
+      "name": "synthetic gate late generation",
+      "actual": "0",
+      "expected": "0",
+      "pass_": true
+    },
+    {
+      "name": "synthetic gate exam and expired",
+      "actual": "0",
+      "expected": "0",
+      "pass_": true
+    }
+  ]
+}

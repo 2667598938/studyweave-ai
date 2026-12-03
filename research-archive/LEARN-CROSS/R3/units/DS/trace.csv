@@ -1,0 +1,11 @@
+﻿step,operation,value,result,front,rear,length,physical,logical
+1,ENQ,10,OK,0,1,1,"[10, null, null, null]",[10]
+2,ENQ,20,OK,0,2,2,"[10, 20, null, null]","[10, 20]"
+3,ENQ,30,OK,0,3,3,"[10, 20, 30, null]","[10, 20, 30]"
+4,ENQ,40,FULL,0,3,3,"[10, 20, 30, null]","[10, 20, 30]"
+5,DEQ,,OUT:10,1,3,2,"[null, 20, 30, null]","[20, 30]"
+6,ENQ,40,OK,1,0,3,"[null, 20, 30, 40]","[20, 30, 40]"
+7,DEQ,,OUT:20,2,0,2,"[null, null, 30, 40]","[30, 40]"
+8,DEQ,,OUT:30,3,0,1,"[null, null, null, 40]",[40]
+9,DEQ,,OUT:40,0,0,0,"[null, null, null, null]",[]
+10,DEQ,,EMPTY,0,0,0,"[null, null, null, null]",[]

@@ -1,0 +1,18 @@
+[
+  {
+    "formula_id": "CO-F01",
+    "tex": "q=\\left\\lfloor A/B\\right\\rfloor,\\quad i=q\\bmod S,\\quad t=\\lfloor q/S\\rfloor",
+    "condition": "字节地址，直接映射，B、S正整数",
+    "source": "本地原创推导；见对应lesson.md和source-register",
+    "review": "NOT_RUN",
+    "renderer": "NOT_RUN"
+  },
+  {
+    "formula_id": "CO-F02",
+    "tex": "T_{\\mathrm{avg}}=T_h+p_m T_{\\mathrm{penalty}}",
+    "condition": "额外惩罚定义，不是未命中总时间",
+    "source": "本地原创推导；见对应lesson.md和source-register",
+    "review": "NOT_RUN",
+    "renderer": "NOT_RUN"
+  }
+]

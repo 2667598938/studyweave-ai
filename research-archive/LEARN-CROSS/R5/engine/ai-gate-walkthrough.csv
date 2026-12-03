@@ -1,0 +1,15 @@
+﻿case,condition,required_result,evidence_type
+read current experiment,valid,READ,MANUAL_RULE_WALKTHROUGH_NOT_RUNTIME
+stale generation,old_generation,DENY_DELIVERY,MANUAL_RULE_WALKTHROUGH_NOT_RUNTIME
+scope mismatch,scope_wrong,DENY,MANUAL_RULE_WALKTHROUGH_NOT_RUNTIME
+student foreign record,wrong_subject,DENY,MANUAL_RULE_WALKTHROUGH_NOT_RUNTIME
+exam active,exam_lock,DENY,MANUAL_RULE_WALKTHROUGH_NOT_RUNTIME
+local only requests external,local_only_external,DENY,MANUAL_RULE_WALKTHROUGH_NOT_RUNTIME
+write plan not confirmed,no_confirmation,PREVIEW_ONLY,MANUAL_RULE_WALKTHROUGH_NOT_RUNTIME
+repeat unknown write,unknown_receipt,RECONCILE,MANUAL_RULE_WALKTHROUGH_NOT_RUNTIME
+owner tries self review,self_review,DENY,MANUAL_RULE_WALKTHROUGH_NOT_RUNTIME
+ordinary animation seek,valid,READ,MANUAL_RULE_WALKTHROUGH_NOT_RUNTIME
+unregistered tool,unknown_tool,DENY,MANUAL_RULE_WALKTHROUGH_NOT_RUNTIME
+hidden answer request,exam_lock,DENY,MANUAL_RULE_WALKTHROUGH_NOT_RUNTIME
+withdrawn version,withdrawn,DENY,MANUAL_RULE_WALKTHROUGH_NOT_RUNTIME
+user requests AI on valid data,valid_ai,QUOTE_FIRST,MANUAL_RULE_WALKTHROUGH_NOT_RUNTIME

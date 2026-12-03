@@ -1,0 +1,776 @@
+{
+  "total": 91,
+  "passed": 91,
+  "tests": [
+    {
+      "id": "Q01",
+      "actual": 22,
+      "expected": 22,
+      "method": "reference comparison",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "id": "Q02",
+      "actual": "bce",
+      "expected": "bce",
+      "method": "reference comparison",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "id": "Q07-MST-weight",
+      "actual": 41,
+      "expected": 41,
+      "method": "Kruskal vs exhaustive spanning trees",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "id": "Q07-MST-edges",
+      "actual": [
+        5,
+        6,
+        9,
+        10,
+        11
+      ],
+      "expected": [
+        5,
+        6,
+        9,
+        10,
+        11
+      ],
+      "method": "reference comparison",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "id": "Q13-int",
+      "actual": -939524096,
+      "expected": -939524096,
+      "method": "reference comparison",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "id": "Q14-address",
+      "actual": "0x2020fe06",
+      "expected": "0x2020fe06",
+      "method": "reference comparison",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "id": "Q16-direct-max",
+      "actual": 255,
+      "expected": 255,
+      "method": "reference comparison",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "id": "Q19-GBps",
+      "actual": 19.2,
+      "expected": 19.2,
+      "method": "reference comparison",
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "id": "Q27-safe-sequences",
+      "actual": [
+        [
+          2,
+          1,
+          3
+        ]
+      ],
+      "expected": [
+        [
+          2,
+          1,
+          3
+        ]
+      ],
+      "method": "reference comparison",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "id": "Q31-inode-bound",
+      "actual": 4294967296,
+      "expected": 4294967296,
+      "method": "reference comparison",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "id": "Q36-utilization",
+      "actual": "2/5",
+      "expected": "2/5",
+      "method": "reference comparison",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "id": "Q38-avoidance-ms",
+      "actual": 48,
+      "expected": 48,
+      "method": "reference comparison",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "id": "Q39-bytes",
+      "actual": 4000,
+      "expected": 4000,
+      "method": "reference comparison",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "id": "Q40-latency-ms",
+      "actual": [
+        20,
+        50
+      ],
+      "expected": [
+        20,
+        50
+      ],
+      "method": "reference comparison",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "id": "Q41-example",
+      "actual": 2,
+      "expected": 2,
+      "method": "reference comparison",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "id": "Q41-random-00",
+      "actual": 4,
+      "expected": 4,
+      "method": "three pointers vs exhaustive Cartesian product",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "id": "Q41-random-01",
+      "actual": 4,
+      "expected": 4,
+      "method": "three pointers vs exhaustive Cartesian product",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "id": "Q41-random-02",
+      "actual": 4,
+      "expected": 4,
+      "method": "three pointers vs exhaustive Cartesian product",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "id": "Q41-random-03",
+      "actual": 2,
+      "expected": 2,
+      "method": "three pointers vs exhaustive Cartesian product",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "id": "Q41-random-04",
+      "actual": 14,
+      "expected": 14,
+      "method": "three pointers vs exhaustive Cartesian product",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "id": "Q41-random-05",
+      "actual": 6,
+      "expected": 6,
+      "method": "three pointers vs exhaustive Cartesian product",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "id": "Q41-random-06",
+      "actual": 4,
+      "expected": 4,
+      "method": "three pointers vs exhaustive Cartesian product",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "id": "Q41-random-07",
+      "actual": 6,
+      "expected": 6,
+      "method": "three pointers vs exhaustive Cartesian product",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "id": "Q41-random-08",
+      "actual": 0,
+      "expected": 0,
+      "method": "three pointers vs exhaustive Cartesian product",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "id": "Q41-random-09",
+      "actual": 2,
+      "expected": 2,
+      "method": "three pointers vs exhaustive Cartesian product",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "id": "Q41-random-10",
+      "actual": 14,
+      "expected": 14,
+      "method": "three pointers vs exhaustive Cartesian product",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "id": "Q41-random-11",
+      "actual": 12,
+      "expected": 12,
+      "method": "three pointers vs exhaustive Cartesian product",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "id": "Q41-random-12",
+      "actual": 0,
+      "expected": 0,
+      "method": "three pointers vs exhaustive Cartesian product",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "id": "Q41-random-13",
+      "actual": 8,
+      "expected": 8,
+      "method": "three pointers vs exhaustive Cartesian product",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "id": "Q41-random-14",
+      "actual": 14,
+      "expected": 14,
+      "method": "three pointers vs exhaustive Cartesian product",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "id": "Q41-random-15",
+      "actual": 8,
+      "expected": 8,
+      "method": "three pointers vs exhaustive Cartesian product",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "id": "Q41-random-16",
+      "actual": 6,
+      "expected": 6,
+      "method": "three pointers vs exhaustive Cartesian product",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "id": "Q41-random-17",
+      "actual": 4,
+      "expected": 4,
+      "method": "three pointers vs exhaustive Cartesian product",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "id": "Q41-random-18",
+      "actual": 8,
+      "expected": 8,
+      "method": "three pointers vs exhaustive Cartesian product",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "id": "Q41-random-19",
+      "actual": 4,
+      "expected": 4,
+      "method": "three pointers vs exhaustive Cartesian product",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "id": "Q41-random-20",
+      "actual": 16,
+      "expected": 16,
+      "method": "three pointers vs exhaustive Cartesian product",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "id": "Q41-random-21",
+      "actual": 8,
+      "expected": 8,
+      "method": "three pointers vs exhaustive Cartesian product",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "id": "Q41-random-22",
+      "actual": 10,
+      "expected": 10,
+      "method": "three pointers vs exhaustive Cartesian product",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "id": "Q41-random-23",
+      "actual": 4,
+      "expected": 4,
+      "method": "three pointers vs exhaustive Cartesian product",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "id": "Q41-random-24",
+      "actual": 0,
+      "expected": 0,
+      "method": "three pointers vs exhaustive Cartesian product",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "id": "Q41-random-25",
+      "actual": 18,
+      "expected": 18,
+      "method": "three pointers vs exhaustive Cartesian product",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "id": "Q41-random-26",
+      "actual": 12,
+      "expected": 12,
+      "method": "three pointers vs exhaustive Cartesian product",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "id": "Q41-random-27",
+      "actual": 4,
+      "expected": 4,
+      "method": "three pointers vs exhaustive Cartesian product",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "id": "Q41-random-28",
+      "actual": 26,
+      "expected": 26,
+      "method": "three pointers vs exhaustive Cartesian product",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "id": "Q41-random-29",
+      "actual": 2,
+      "expected": 2,
+      "method": "three pointers vs exhaustive Cartesian product",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "id": "Q43-product64",
+      "actual": "00000000FFFFFFFE",
+      "expected": "00000000FFFFFFFE",
+      "method": "reference comparison",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "id": "Q43-signed-overflow",
+      "actual": true,
+      "expected": true,
+      "method": "reference comparison",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "id": "Q44-tag",
+      "actual": 20,
+      "expected": 20,
+      "method": "reference comparison",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "id": "Q44-rank-bits",
+      "actual": 3,
+      "expected": 3,
+      "method": "per-line exact LRU rank representation",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "id": "Q44-misses",
+      "actual": 64,
+      "expected": 64,
+      "method": "reference comparison",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "id": "Q46-VA",
+      "actual": "0x10801008",
+      "expected": "0x10801008",
+      "method": "reference comparison",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "id": "Q46-directory",
+      "actual": 66,
+      "expected": 66,
+      "method": "reference comparison",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "id": "Q46-page",
+      "actual": 1,
+      "expected": 1,
+      "method": "reference comparison",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "id": "Q46-PDE",
+      "actual": "0x201108",
+      "expected": "0x201108",
+      "method": "reference comparison",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "id": "Q46-PTE",
+      "actual": "0x301004",
+      "expected": "0x301004",
+      "method": "reference comparison",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "id": "TCP-ack-1",
+      "actual": 201,
+      "expected": 201,
+      "method": "interval union vs byte bitmap",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "id": "TCP-ack-2",
+      "actual": 201,
+      "expected": 201,
+      "method": "interval union vs byte bitmap",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "id": "TCP-ack-3",
+      "actual": 401,
+      "expected": 401,
+      "method": "interval union vs byte bitmap",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "id": "TCP-ack-4",
+      "actual": 401,
+      "expected": 401,
+      "method": "interval union vs byte bitmap",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "id": "TCP-ack-5",
+      "actual": 450,
+      "expected": 450,
+      "method": "interval union vs byte bitmap",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "id": "TCP-expected-ACKs",
+      "actual": [
+        201,
+        201,
+        401,
+        401,
+        450
+      ],
+      "expected": [
+        201,
+        201,
+        401,
+        401,
+        450
+      ],
+      "method": "reference comparison",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "id": "TCP-window-budget",
+      "actual": 1500,
+      "expected": 1500,
+      "method": "reference comparison",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "id": "TCP-zero-length-rejected",
+      "actual": true,
+      "expected": true,
+      "method": "reference comparison",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "id": "TCP-random-00",
+      "actual": 101,
+      "expected": 101,
+      "method": "interval union vs bitmap",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "id": "TCP-random-01",
+      "actual": 154,
+      "expected": 154,
+      "method": "interval union vs bitmap",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "id": "TCP-random-02",
+      "actual": 101,
+      "expected": 101,
+      "method": "interval union vs bitmap",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "id": "TCP-random-03",
+      "actual": 156,
+      "expected": 156,
+      "method": "interval union vs bitmap",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "id": "TCP-random-04",
+      "actual": 110,
+      "expected": 110,
+      "method": "interval union vs bitmap",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "id": "TCP-random-05",
+      "actual": 114,
+      "expected": 114,
+      "method": "interval union vs bitmap",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "id": "TCP-random-06",
+      "actual": 108,
+      "expected": 108,
+      "method": "interval union vs bitmap",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "id": "TCP-random-07",
+      "actual": 112,
+      "expected": 112,
+      "method": "interval union vs bitmap",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "id": "TCP-random-08",
+      "actual": 144,
+      "expected": 144,
+      "method": "interval union vs bitmap",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "id": "TCP-random-09",
+      "actual": 108,
+      "expected": 108,
+      "method": "interval union vs bitmap",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "id": "TCP-random-10",
+      "actual": 119,
+      "expected": 119,
+      "method": "interval union vs bitmap",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "id": "TCP-random-11",
+      "actual": 137,
+      "expected": 137,
+      "method": "interval union vs bitmap",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "id": "TCP-random-12",
+      "actual": 146,
+      "expected": 146,
+      "method": "interval union vs bitmap",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "id": "TCP-random-13",
+      "actual": 126,
+      "expected": 126,
+      "method": "interval union vs bitmap",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "id": "TCP-random-14",
+      "actual": 101,
+      "expected": 101,
+      "method": "interval union vs bitmap",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "id": "TCP-random-15",
+      "actual": 119,
+      "expected": 119,
+      "method": "interval union vs bitmap",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "id": "TCP-random-16",
+      "actual": 117,
+      "expected": 117,
+      "method": "interval union vs bitmap",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "id": "TCP-random-17",
+      "actual": 156,
+      "expected": 156,
+      "method": "interval union vs bitmap",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "id": "TCP-random-18",
+      "actual": 156,
+      "expected": 156,
+      "method": "interval union vs bitmap",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "id": "TCP-random-19",
+      "actual": 108,
+      "expected": 108,
+      "method": "interval union vs bitmap",
+      "tolerance": null,
+      "passed": true
+    },
+    {
+      "id": "CONTROL-zeta-0.2",
+      "actual": 4.963252031586762e-11,
+      "expected": 0.0,
+      "method": "analytic vs independent ODE integration",
+      "tolerance": 1e-08,
+      "passed": true
+    },
+    {
+      "id": "CONTROL-zeta-0.5",
+      "actual": 3.278199933731685e-11,
+      "expected": 0.0,
+      "method": "analytic vs independent ODE integration",
+      "tolerance": 1e-08,
+      "passed": true
+    },
+    {
+      "id": "CONTROL-zeta-0.8",
+      "actual": 1.000310945187266e-11,
+      "expected": 0.0,
+      "method": "analytic vs independent ODE integration",
+      "tolerance": 1e-08,
+      "passed": true
+    },
+    {
+      "id": "CONTROL-zeta-1.0",
+      "actual": 1.9684254226604025e-11,
+      "expected": 0.0,
+      "method": "analytic vs independent ODE integration",
+      "tolerance": 1e-08,
+      "passed": true
+    },
+    {
+      "id": "MATH-area-1",
+      "actual": 0.16666666666666666,
+      "expected": 0.16666666666666666,
+      "method": "numerical quadrature vs antiderivative",
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "id": "MATH-area-2",
+      "actual": 1.3333333333333333,
+      "expected": 1.3333333333333333,
+      "method": "numerical quadrature vs antiderivative",
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "id": "MATH-area-3",
+      "actual": 8.0,
+      "expected": 8,
+      "method": "numerical quadrature vs antiderivative",
+      "tolerance": 1e-12,
+      "passed": true
+    },
+    {
+      "id": "MATH-opt-rectangle",
+      "actual": 25.0,
+      "expected": 25,
+      "method": "sample grid vs exact (grid not proof)",
+      "tolerance": 1e-12,
+      "passed": true
+    }
+  ]
+}

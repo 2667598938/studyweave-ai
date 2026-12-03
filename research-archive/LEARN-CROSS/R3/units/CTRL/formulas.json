@@ -1,0 +1,50 @@
+[
+  {
+    "formula_id": "CTRL-F01",
+    "tex": "G(s)=\\frac{\\omega_n^2}{s^2+2\\zeta\\omega_ns+\\omega_n^2}",
+    "condition": "标准闭环二阶连续LTI、零初值；omega_n>0",
+    "source": "本地原创推导；见对应lesson.md和source-register",
+    "review": "NOT_RUN",
+    "renderer": "NOT_RUN"
+  },
+  {
+    "formula_id": "CTRL-F02",
+    "tex": "\\omega_d=\\omega_n\\sqrt{1-\\zeta^2}",
+    "condition": "0<zeta<1",
+    "source": "本地原创推导；见对应lesson.md和source-register",
+    "review": "NOT_RUN",
+    "renderer": "NOT_RUN"
+  },
+  {
+    "formula_id": "CTRL-F03",
+    "tex": "y(t)=1-e^{-\\zeta\\omega_nt}\\left[\\cos(\\omega_dt)+\\frac{\\zeta\\omega_n}{\\omega_d}\\sin(\\omega_dt)\\right]",
+    "condition": "欠阻尼、单位阶跃",
+    "source": "本地原创推导；见对应lesson.md和source-register",
+    "review": "NOT_RUN",
+    "renderer": "NOT_RUN"
+  },
+  {
+    "formula_id": "CTRL-F04",
+    "tex": "t_p=\\frac{\\pi}{\\omega_d},\\quad M_p=e^{-\\pi\\zeta/\\sqrt{1-\\zeta^2}}",
+    "condition": "欠阻尼首峰和超调比例；非百分数",
+    "source": "本地原创推导；见对应lesson.md和source-register",
+    "review": "NOT_RUN",
+    "renderer": "NOT_RUN"
+  },
+  {
+    "formula_id": "CTRL-F05",
+    "tex": "y(t)=1-e^{-\\omega_nt}(1+\\omega_nt)",
+    "condition": "临界阻尼",
+    "source": "本地原创推导；见对应lesson.md和source-register",
+    "review": "NOT_RUN",
+    "renderer": "NOT_RUN"
+  },
+  {
+    "formula_id": "CTRL-F06",
+    "tex": "y(t)=1+\\frac{p_2e^{p_1t}-p_1e^{p_2t}}{p_1-p_2}",
+    "condition": "过阻尼，p1,p2为不同负实极点",
+    "source": "本地原创推导；见对应lesson.md和source-register",
+    "review": "NOT_RUN",
+    "renderer": "NOT_RUN"
+  }
+]

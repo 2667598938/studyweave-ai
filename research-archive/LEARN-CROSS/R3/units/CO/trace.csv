@@ -1,0 +1,7 @@
+﻿step,byte_address,block,index,tag,offset,status,old_tag,tags_after
+1,0,0,0,0,0,MISS,,"[0, null, null, null]"
+2,1,0,0,0,1,HIT,0,"[0, null, null, null]"
+3,16,4,0,1,0,MISS,0,"[1, null, null, null]"
+4,0,0,0,0,0,MISS,1,"[0, null, null, null]"
+5,4,1,1,0,0,MISS,,"[0, 0, null, null]"
+6,4,1,1,0,0,HIT,0,"[0, 0, null, null]"

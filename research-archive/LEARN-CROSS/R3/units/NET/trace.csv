@@ -1,0 +1,8 @@
+﻿scenario,step,seq_start,seq_end_exclusive,ack_before,ack_after,buffered_bytes
+gap,1,104,108,100,100,"[104, 105, 106, 107]"
+gap,2,100,104,100,108,[]
+gap,3,108,110,108,110,[]
+gap,4,104,108,110,110,[]
+overlap,1,102,106,100,100,"[102, 103, 104, 105]"
+overlap,2,100,103,100,106,[]
+overlap,3,100,103,106,106,[]

@@ -1,0 +1,9 @@
+﻿case,acl,version,exam_lock,external,grant,current_generation,expected_allow
+ordinary local trace,1,1,0,0,1,1,1
+stale version,1,0,0,0,1,1,0
+exam locked,1,1,1,0,1,1,0
+foreign private asset,0,1,0,0,1,1,0
+external without grant,1,1,0,1,0,1,0
+external grant,1,1,0,1,1,1,1
+late generation,1,1,0,0,1,0,0
+exam and expired,1,0,1,0,1,1,0

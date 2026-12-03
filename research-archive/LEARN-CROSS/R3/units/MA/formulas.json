@@ -1,0 +1,42 @@
+[
+  {
+    "formula_id": "MA-F01",
+    "tex": "f\\prime(a)=\\lim_{h\\to0}\\frac{f(a+h)-f(a)}{h}",
+    "condition": "实变量内点有限导数，h非零且定义域满足",
+    "source": "本地原创推导；见对应lesson.md和source-register",
+    "review": "NOT_RUN",
+    "renderer": "NOT_RUN"
+  },
+  {
+    "formula_id": "MA-F02",
+    "tex": "f(a+h)-f(a)=h[f\\prime(a)+o(1)]",
+    "condition": "可导时成立",
+    "source": "本地原创推导；见对应lesson.md和source-register",
+    "review": "NOT_RUN",
+    "renderer": "NOT_RUN"
+  },
+  {
+    "formula_id": "MA-F03",
+    "tex": "\\frac{(a+h)^2-a^2}{h}=2a+h",
+    "condition": "h非零",
+    "source": "本地原创推导；见对应lesson.md和source-register",
+    "review": "NOT_RUN",
+    "renderer": "NOT_RUN"
+  },
+  {
+    "formula_id": "MA-F04",
+    "tex": "y-f(a)=f\\prime(a)(x-a)",
+    "condition": "有限导数切线",
+    "source": "本地原创推导；见对应lesson.md和source-register",
+    "review": "NOT_RUN",
+    "renderer": "NOT_RUN"
+  },
+  {
+    "formula_id": "MA-F05",
+    "tex": "y-f(a)=-\\frac{x-a}{f\\prime(a)}",
+    "condition": "非零有限导数；零导数法线x=a",
+    "source": "本地原创推导；见对应lesson.md和source-register",
+    "review": "NOT_RUN",
+    "renderer": "NOT_RUN"
+  }
+]

@@ -1,0 +1,247 @@
+{
+  "method": "offline research calculations; some direct expected constants, not all independent implementations",
+  "checks": [
+    {
+      "id": "Q01-n2",
+      "actual": "1",
+      "expected": "1",
+      "pass": true
+    },
+    {
+      "id": "Q01-n3",
+      "actual": "3",
+      "expected": "3",
+      "pass": true
+    },
+    {
+      "id": "Q01-n4",
+      "actual": "3",
+      "expected": "3",
+      "pass": true
+    },
+    {
+      "id": "Q01-n17",
+      "actual": "31",
+      "expected": "31",
+      "pass": true
+    },
+    {
+      "id": "Q01-n1024",
+      "actual": "1023",
+      "expected": "1023",
+      "pass": true
+    },
+    {
+      "id": "Q04-height",
+      "actual": "6",
+      "expected": "6",
+      "pass": true
+    },
+    {
+      "id": "Q12-CPI",
+      "actual": "14/5",
+      "expected": "14/5",
+      "pass": true
+    },
+    {
+      "id": "Q12-us",
+      "actual": "28",
+      "expected": "28",
+      "pass": true
+    },
+    {
+      "id": "Q14-float",
+      "actual": "bee00000",
+      "expected": "bee00000",
+      "pass": true
+    },
+    {
+      "id": "Q15-physical",
+      "actual": "100416",
+      "expected": "100416",
+      "pass": true
+    },
+    {
+      "id": "Q16-sets",
+      "actual": "64",
+      "expected": "64",
+      "pass": true
+    },
+    {
+      "id": "Q16-tag",
+      "actual": "20",
+      "expected": "20",
+      "pass": true
+    },
+    {
+      "id": "Q16-comparators",
+      "actual": "8",
+      "expected": "8",
+      "pass": true
+    },
+    {
+      "id": "Q34-bps",
+      "actual": "800000",
+      "expected": "800000",
+      "pass": true
+    },
+    {
+      "id": "Q35-net",
+      "actual": "183.80.64.0",
+      "expected": "183.80.64.0",
+      "pass": true
+    },
+    {
+      "id": "Q07-duration",
+      "actual": "12",
+      "expected": "12",
+      "pass": true
+    },
+    {
+      "id": "Q07-max-slack",
+      "actual": "g",
+      "expected": "g",
+      "pass": true
+    },
+    {
+      "id": "Q25-trace",
+      "actual": "[[0, 0, 10], [2, 10, 15], [3, 15, 25], [2, 25, 40], [0, 40, 130], [1, 130, 190]]",
+      "expected": "[[0, 0, 10], [2, 10, 15], [3, 15, 25], [2, 25, 40], [0, 40, 130], [1, 130, 190]]",
+      "pass": true
+    },
+    {
+      "id": "Q25-switches",
+      "actual": "6",
+      "expected": "6",
+      "pass": true
+    },
+    {
+      "id": "Q26-safe-orders",
+      "actual": "[(0, 1, 2), (0, 2, 1)]",
+      "expected": "[(0, 1, 2), (0, 2, 1)]",
+      "pass": true
+    },
+    {
+      "id": "TOPK-[7, 2, 5, 1, 9]-1",
+      "actual": "[1]",
+      "expected": "[1]",
+      "pass": true
+    },
+    {
+      "id": "TOPK-[7, 2, 5, 1, 9]-2",
+      "actual": "[1, 2]",
+      "expected": "[1, 2]",
+      "pass": true
+    },
+    {
+      "id": "TOPK-[7, 2, 5, 1, 9]-3",
+      "actual": "[1, 2, 5]",
+      "expected": "[1, 2, 5]",
+      "pass": true
+    },
+    {
+      "id": "TOPK-[7, 2, 5, 1, 9]-4",
+      "actual": "[1, 2, 5, 7]",
+      "expected": "[1, 2, 5, 7]",
+      "pass": true
+    },
+    {
+      "id": "TOPK-[7, 2, 5, 1, 9]-5",
+      "actual": "[1, 2, 5, 7, 9]",
+      "expected": "[1, 2, 5, 7, 9]",
+      "pass": true
+    },
+    {
+      "id": "TOPK-[2, 2, 1, 1]-1",
+      "actual": "[1]",
+      "expected": "[1]",
+      "pass": true
+    },
+    {
+      "id": "TOPK-[2, 2, 1, 1]-2",
+      "actual": "[1, 1]",
+      "expected": "[1, 1]",
+      "pass": true
+    },
+    {
+      "id": "TOPK-[2, 2, 1, 1]-3",
+      "actual": "[1, 1, 2]",
+      "expected": "[1, 1, 2]",
+      "pass": true
+    },
+    {
+      "id": "TOPK-[2, 2, 1, 1]-4",
+      "actual": "[1, 1, 2, 2]",
+      "expected": "[1, 1, 2, 2]",
+      "pass": true
+    },
+    {
+      "id": "TOPK-[-3, 0, 2, -4]-1",
+      "actual": "[-4]",
+      "expected": "[-4]",
+      "pass": true
+    },
+    {
+      "id": "TOPK-[-3, 0, 2, -4]-2",
+      "actual": "[-4, -3]",
+      "expected": "[-4, -3]",
+      "pass": true
+    },
+    {
+      "id": "TOPK-[-3, 0, 2, -4]-3",
+      "actual": "[-4, -3, 0]",
+      "expected": "[-4, -3, 0]",
+      "pass": true
+    },
+    {
+      "id": "TOPK-[-3, 0, 2, -4]-4",
+      "actual": "[-4, -3, 0, 2]",
+      "expected": "[-4, -3, 0, 2]",
+      "pass": true
+    },
+    {
+      "id": "TOPK-[1]-1",
+      "actual": "[1]",
+      "expected": "[1]",
+      "pass": true
+    },
+    {
+      "id": "control-controllable-det",
+      "actual": "-1",
+      "expected": "-1",
+      "pass": true
+    },
+    {
+      "id": "control-observable-det",
+      "actual": "-1",
+      "expected": "-1",
+      "pass": true
+    },
+    {
+      "id": "control-poles",
+      "actual": "0",
+      "expected": "0",
+      "pass": true
+    },
+    {
+      "id": "control-poles2",
+      "actual": "0",
+      "expected": "0",
+      "pass": true
+    },
+    {
+      "id": "probability-dice",
+      "actual": "2/3",
+      "expected": "2/3",
+      "pass": true
+    },
+    {
+      "id": "positive-definite-det",
+      "actual": "3",
+      "expected": "3",
+      "pass": true
+    }
+  ],
+  "count": 40,
+  "production_acceptance": "NOT_RUN"
+}

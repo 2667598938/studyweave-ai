@@ -1,0 +1,177 @@
+[
+  {
+    "op": "put",
+    "value": 1,
+    "status": "OK",
+    "out": null,
+    "front": 0,
+    "rear": 1,
+    "slots": [
+      1,
+      null,
+      null,
+      null
+    ],
+    "logical": [
+      1
+    ]
+  },
+  {
+    "op": "put",
+    "value": 2,
+    "status": "OK",
+    "out": null,
+    "front": 0,
+    "rear": 2,
+    "slots": [
+      1,
+      2,
+      null,
+      null
+    ],
+    "logical": [
+      1,
+      2
+    ]
+  },
+  {
+    "op": "put",
+    "value": 3,
+    "status": "OK",
+    "out": null,
+    "front": 0,
+    "rear": 3,
+    "slots": [
+      1,
+      2,
+      3,
+      null
+    ],
+    "logical": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "op": "put",
+    "value": 99,
+    "status": "FULL",
+    "out": null,
+    "front": 0,
+    "rear": 3,
+    "slots": [
+      1,
+      2,
+      3,
+      null
+    ],
+    "logical": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "op": "get",
+    "value": null,
+    "status": "OK",
+    "out": 1,
+    "front": 1,
+    "rear": 3,
+    "slots": [
+      null,
+      2,
+      3,
+      null
+    ],
+    "logical": [
+      2,
+      3
+    ]
+  },
+  {
+    "op": "put",
+    "value": 4,
+    "status": "OK",
+    "out": null,
+    "front": 1,
+    "rear": 0,
+    "slots": [
+      null,
+      2,
+      3,
+      4
+    ],
+    "logical": [
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "op": "get",
+    "value": null,
+    "status": "OK",
+    "out": 2,
+    "front": 2,
+    "rear": 0,
+    "slots": [
+      null,
+      null,
+      3,
+      4
+    ],
+    "logical": [
+      3,
+      4
+    ]
+  },
+  {
+    "op": "get",
+    "value": null,
+    "status": "OK",
+    "out": 3,
+    "front": 3,
+    "rear": 0,
+    "slots": [
+      null,
+      null,
+      null,
+      4
+    ],
+    "logical": [
+      4
+    ]
+  },
+  {
+    "op": "get",
+    "value": null,
+    "status": "OK",
+    "out": 4,
+    "front": 0,
+    "rear": 0,
+    "slots": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "logical": []
+  },
+  {
+    "op": "get",
+    "value": null,
+    "status": "EMPTY",
+    "out": null,
+    "front": 0,
+    "rear": 0,
+    "slots": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "logical": []
+  }
+]
