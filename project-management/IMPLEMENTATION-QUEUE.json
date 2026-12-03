@@ -1,7 +1,7 @@
 {
   "format_version": 1,
   "revision": "D0-MUSE-A0-HANDOFF-20261204",
-  "source_parent": "2f23d5b18495a080217c0548757c1adaf1da880b",
+  "source_parent": "417a365cb0d81a43ff2232c0b0e8b5bcf7003f9e",
   "authority": "Owner implementation grants + frozen contracts + accepted dependency evidence; queue does not create authority",
   "selection_rule": "Single track. Muse alone may claim original AUTH-A0 for mandatory local preflight under preserved Owner grant and final P4 handoff; no coding until preflight passes. Before action verify latest branch and no newer Owner stop, fixed contract hashes, private handoff package and G0 report, actual worktree, isolation and dependency evidence. No other implementation claims; after A0 deliver evidence and stop for independent review. A1 remains blocked; never self-release. No code push/merge/main or production.",
   "tasks": [
@@ -208,11 +208,24 @@
           {
             "path": "project-management/preparation/P6-A1-EVENT-BOUNDARY.md",
             "git_blob_sha": "04e4b756cedb74dfe6ba3b5e20718ce4baf4abcb"
+          },
+          {
+            "path": "project-management/preparation/P7-A1-ACCEPTANCE-EXECUTION.csv",
+            "git_blob_sha": "201a2deb98d41e27d9b366f676d95db36e87a676"
+          },
+          {
+            "path": "project-management/preparation/P7-A1-EXECUTION-HANDOFF.md",
+            "git_blob_sha": "9f73f50c93859a90231046b01eb7ec2b5257ec02"
+          },
+          {
+            "path": "project-management/preparation/P7-A1-GATE-STATUS.csv",
+            "git_blob_sha": "f144c393ae481b244244b2c3846af94f26d8a47b"
           }
         ],
         "acceptance_preparation": {
           "path": "project-management/preparation/P7-A1-ACCEPTANCE-EXECUTION.csv",
-          "status": "ALL_49_RECORDS_NOT_RUN"
+          "status": "ALL_49_RECORDS_NOT_RUN",
+          "git_blob_sha": "201a2deb98d41e27d9b366f676d95db36e87a676"
         }
       },
       "dependencies": [

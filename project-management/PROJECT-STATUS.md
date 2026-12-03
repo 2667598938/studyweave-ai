@@ -1,3 +1,6 @@
+# P5–P7 远端核验完成
+P5 6/6、P6 6/6、P7 9/9文件回读一致，合计21次变更文件回读。新增[核验回执](preparation/P7-REMOTE-VERIFICATION.md)，队列固定P7三份候选文件。A0是唯一可领取任务，A1仍BLOCKED；49条原验收实际NOT_RUN，5个OPEN及1个BLOCKED门保持。无实际开发/生产权限扩大。
+
 # P7 A1现有合同执行准备（不扩大实施权限）
 P5与P6各6/6回读通过；P7汇总原R6/R7/R9共49条验收登记及22条R9细化，实际全NOT_RUN。A1相关P3-G01–G06仍OPEN/BLOCKED，合同候选非冻结；唯一可领取仍为Muse A0。见[执行交接](preparation/P7-A1-EXECUTION-HANDOFF.md)和[原门禁](preparation/P7-A1-GATE-STATUS.csv)。
 
