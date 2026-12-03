@@ -1,0 +1,9 @@
+state,meaning,display,next_action
+NOT_CONNECTED,源未接入,不显示值,配置入口
+UNKNOWN,无法确认,不填0,查询原权威
+PARTIAL,覆盖不足,仅已核子集带覆盖,追查缺失
+STALE,旧快照,显示旧值及时间,重核水位
+SUPPRESSED,隐私抑制,不暴露值及可逆总计,说明一般限制
+DENIED,无资格,不透露对象存在,重新鉴权
+NOT_APPLICABLE,不适用或合法零分母,N/A,说明定义
+VERIFIED,权威完整且核实,实际值允许0,按资格下钻

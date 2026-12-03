@@ -1,0 +1,71 @@
+{
+  "scope": "document and synthetic arithmetic only, not software or production acceptance",
+  "checks": [
+    {
+      "case": "duplicate payment and currency separation",
+      "actual": "3500",
+      "expected": "3500",
+      "status": "PASS"
+    },
+    {
+      "case": "cash flow in minor units",
+      "actual": "3000",
+      "expected": "3000",
+      "status": "PASS"
+    },
+    {
+      "case": "different currency stays separate",
+      "actual": "500",
+      "expected": "500",
+      "status": "PASS"
+    },
+    {
+      "case": "grant conservation",
+      "actual": "0",
+      "expected": "0",
+      "status": "PASS"
+    },
+    {
+      "case": "zero denominator",
+      "actual": "None",
+      "expected": "None",
+      "status": "PASS"
+    },
+    {
+      "case": "closed mature cohort",
+      "actual": "2",
+      "expected": "2",
+      "status": "PASS"
+    },
+    {
+      "case": "cost per unique success",
+      "actual": "1.80",
+      "expected": "1.80",
+      "status": "PASS"
+    },
+    {
+      "case": "baseline zero percent",
+      "actual": "None",
+      "expected": "None",
+      "status": "PASS"
+    },
+    {
+      "case": "metric IDs unique",
+      "actual": "38",
+      "expected": "38",
+      "status": "PASS"
+    },
+    {
+      "case": "handoff targets unique",
+      "actual": "23",
+      "expected": "23",
+      "status": "PASS"
+    },
+    {
+      "case": "acceptance decisions covered",
+      "actual": "Q1–Q9",
+      "expected": "Q1–Q9",
+      "status": "PASS"
+    }
+  ]
+}
