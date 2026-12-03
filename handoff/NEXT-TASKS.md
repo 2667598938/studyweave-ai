@@ -1,3 +1,7 @@
+# 现行下一任务 · Muse AUTH-A0
+先按[Muse唯一入口](MUSE-START-HERE.md)及[P4最终交接](../project-management/preparation/P4-MUSE-FINAL-HANDOFF.md)核原件、实际工作树及隔离环境。只允许A0；预检失败停止，交付后等待独立审计。禁止A1及其他实施。
+
+## 历史状态（不生效）
 # 现行下一任务 · P4
 P3 A1候选与保留门禁入库回读后完成Muse首切片最终交接。A1不能实施。当前仍未启动编码。
 

@@ -1,3 +1,7 @@
+# D0/P4 当前生效 · Muse正式开发首切片交接
+[正式交接](../../project-management/preparation/P4-MUSE-FINAL-HANDOFF.md)；产品范围冻结，不再扩展研究。原66/67签核及Owner Q7状态不变。
+
+## 历史记录（以下旧状态不作为现行执行授权）
 # 现行范围 · 停止扩展，Muse单线准备
 [Owner指令](../../project-management/D0-MUSE-SINGLE-TRACK-20261204.md)优先；原已签产品决策保留，实施未启动。
 

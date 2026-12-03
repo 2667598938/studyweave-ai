@@ -1,3 +1,7 @@
+# D0/P4 当前生效 · Muse正式开发首切片交接
+按[Owner单线指令](D0-MUSE-SINGLE-TRACK-20261204.md)和[最终交接](preparation/P4-MUSE-FINAL-HANDOFF.md)仅A0原恢复授权生效，其他暂停及安全门保持。
+
+## 历史记录（以下旧状态不作为现行执行授权）
 # 现行补充：Muse单线准备
 [新Owner指令](D0-MUSE-SINGLE-TRACK-20261204.md)取代双轨执行顺序；原A0授权保存但暂不领取。其余安全及发布闸门不变。
 

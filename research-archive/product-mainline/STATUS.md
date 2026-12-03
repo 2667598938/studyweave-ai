@@ -1,3 +1,7 @@
+# D0/P4 当前生效 · Muse正式开发首切片交接
+P0–P4首切片准备收口；恢复Muse A0原范围（先预检），其他仍受限。66/67及23/24签核不是实现率，实际验收NOT_RUN。P4待本提交回读；原34门禁、LEARN-CROSS、Q7保留。[最终交接](../../project-management/preparation/P4-MUSE-FINAL-HANDOFF.md)。
+
+## 历史记录（以下旧状态不作为现行执行授权）
 # D0 Muse单线准备 · 2026-12-04
 停止扩展；ChatGPT先准备，Muse后续开发，不双线并行；原A0授权保留暂不领取。0 READY、1 BLOCKED、9 PAUSED；原安全与发布门禁不变。[新指令](../../project-management/D0-MUSE-SINGLE-TRACK-20261204.md)。
 

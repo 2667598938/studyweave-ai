@@ -1,3 +1,7 @@
+# D0/P4 当前生效 · Muse正式开发首切片交接
+[最终交接](preparation/P4-MUSE-FINAL-HANDOFF.md)为当前限定准入。A0原合同不改；先Muse预检再编码。A1仍BLOCKED。
+
+## 历史记录（以下旧状态不作为现行执行授权）
 # 现行补充：单线准备优先
 [新Owner指令](D0-MUSE-SINGLE-TRACK-20261204.md)覆盖下文双轨及READY状态；原合同核验结论保留，实际预检未完成。
 

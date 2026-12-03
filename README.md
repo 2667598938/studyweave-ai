@@ -1,3 +1,7 @@
+# D0/P4 当前生效 · Muse正式开发首切片交接
+[Muse唯一入口](handoff/MUSE-START-HERE.md) · [最终交接](project-management/preparation/P4-MUSE-FINAL-HANDOFF.md)。ChatGPT首切片准备结束；Muse仅可领取A0并先通过本地预检。其他模块未授权；原件、风险、扩展冻结及发布门保持。
+
+## 历史记录（以下旧状态不作为现行执行授权）
 # 当前研发入口 · Muse单线准备
 [Owner指令](project-management/D0-MUSE-SINGLE-TRACK-20261204.md) · [Muse入口](handoff/MUSE-START-HERE.md)。ChatGPT先完成准备，再交Muse；冻结扩展，不并行开发。
 

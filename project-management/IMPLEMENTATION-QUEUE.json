@@ -1,15 +1,15 @@
 {
   "format_version": 1,
-  "revision": "D0-MUSE-SINGLE-PREPARATION",
-  "source_parent": "40209b626aaba626240615bc7332e22dccaf60a5",
+  "revision": "D0-MUSE-A0-HANDOFF-20261204",
+  "source_parent": "cd3e4e9e44063f27f6a48fa5b5b73bf612557846",
   "authority": "Owner implementation grants + frozen contracts + accepted dependency evidence; queue does not create authority",
-  "selection_rule": "PREPARATION ONLY. No implementation claims or continuation. ChatGPT prepares serially; Muse is future sole developer. Preserve original scoped A0 grant and evidence; do not execute until preparation handoff and original local preflight gates. No expansion of implementation authority; A1 remains blocked. No destructive changes, code push or production.",
+  "selection_rule": "Single track. Muse alone may claim original AUTH-A0 for mandatory local preflight under preserved Owner grant and final P4 handoff; no coding until preflight passes. Before action verify latest branch and no newer Owner stop, fixed contract hashes, private handoff package and G0 report, actual worktree, isolation and dependency evidence. No other implementation claims; after A0 deliver evidence and stop for independent review. A1 remains blocked; never self-release. No code push/merge/main or production.",
   "tasks": [
     {
       "id": "AUTH-A0",
       "priority": 10,
-      "state": "PAUSED",
-      "scope": "original isolated foundation only; hold for single-track preparation; future executor Muse",
+      "state": "READY",
+      "scope": "original isolated foundation only; Muse may claim for preflight; no actual local preflight or implementation observed",
       "owner_authorization": {
         "state": "APPROVED",
         "ref": {
@@ -62,11 +62,16 @@
           "id": "actual_baseline_and_worktree",
           "state": "CHECK_AT_START",
           "note": "Verify HEAD, ancestry, diff and preserve existing work."
+        },
+        {
+          "id": "P4_remote_handoff_and_source_lock",
+          "state": "CHECK_AT_START",
+          "note": "Read actual latest handoff commit, verify locked files and no newer stop."
         }
       ],
       "review": {
-        "state": "AWAITING_FUTURE_DELIVERY",
-        "acceptance": "12 real checks NOT_RUN as of last observed evidence; no test rerun in D0"
+        "state": "AWAITING_DELIVERY",
+        "acceptance": "12 actual checks NOT_RUN; no runtime evidence"
       },
       "next_on_delivery": "AUTH-A0-REVIEW",
       "state_before_pause": "READY",
@@ -75,8 +80,8 @@
     {
       "id": "AUTH-A0-REVIEW",
       "priority": 20,
-      "state": "PAUSED",
-      "scope": "ChatGPT read-only code/actual evidence audit",
+      "state": "WAITING_EVIDENCE",
+      "scope": "after Muse A0 delivery only: ChatGPT independent read-only audit; no parallel development",
       "executor": "ChatGPT",
       "requires": [
         "actual code/diff and A0 test evidence"
@@ -104,7 +109,7 @@
         "state": "NOT_AUTHORIZED"
       },
       "contract": {
-        "state": "CANDIDATE_R9_NOT_FROZEN",
+        "state": "P3_STATIC_CANDIDATE_NOT_FROZEN",
         "refs": [
           {
             "path": "engineering-spec/product-freeze/reviews/AUTH-A1-R8-openapi-merged-candidate.json",
@@ -145,6 +150,32 @@
           {
             "path": "engineering-spec/product-freeze/reviews/AUTH-R9-lock-candidates.csv",
             "git_blob_sha": "4ba5b7eaa333d5e9695d540f2866dc5a5fb3a39c"
+          }
+        ],
+        "preparation_refs": [
+          {
+            "path": "project-management/preparation/P3-A1-CONVERGENCE.md",
+            "git_blob_sha": "9fe6c95808468e0d619d5eeebed190d0a2428fae"
+          },
+          {
+            "path": "project-management/preparation/P3-A1-ERROR-TRACE.csv",
+            "git_blob_sha": "bbdfc3e229e3af35ec331594bdcd6831788fe3d8"
+          },
+          {
+            "path": "project-management/preparation/P3-A1-OPENAPI-CANDIDATE.json",
+            "git_blob_sha": "50e19e44de80a9f21e0a4a6f173bc328f0d142dc"
+          },
+          {
+            "path": "project-management/preparation/P3-A1-REMAINING-GATES.csv",
+            "git_blob_sha": "611a6da78d64b6fef43039cc316de4249aa25285"
+          },
+          {
+            "path": "project-management/preparation/P3-A1-ROUTE-COLLISIONS.csv",
+            "git_blob_sha": "065ed446dc812d4ecfc5c91546daba7ab37ae98c"
+          },
+          {
+            "path": "project-management/preparation/P3-A1-STATIC-EVIDENCE.json",
+            "git_blob_sha": "71f0f4c8f00df895da7d958a3a380ecee69a7f20"
           }
         ]
       },
@@ -374,16 +405,21 @@
     "no bypass of any applicable S7 gate",
     "original pause remains effective outside AUTH-A0; check newer Owner stop",
     "no expansion or implementation of any other module without frozen contract, accepted dependencies and separate Owner grant",
-    "single-track preparation; Doubao retired as executor; no concurrent implementation"
+    "Muse is sole implementation executor; no concurrent development or new feature research",
+    "P4 does not grant new A1 or production authority; preparation archive authority only"
   ],
-  "execution_mode": "SINGLE_TRACK_PREPARATION",
-  "implementation_enabled": false,
+  "execution_mode": "SINGLE_TRACK_MUSE_A0",
+  "implementation_enabled": true,
   "pause_authority": "project-management/PRODUCT-RESEARCH-MODE.md",
-  "allowed_implementation_task_ids": [],
+  "allowed_implementation_task_ids": [
+    "AUTH-A0"
+  ],
   "resume_authority": {
     "path": "project-management/D0-OWNER-RESUME-20261204.md",
     "git_blob_sha": "5a28c6a4b2b42ef130061906ed0c264bb7d49886"
   },
   "preparation_authority": "project-management/D0-MUSE-SINGLE-TRACK-20261204.md",
-  "future_executor": "Muse"
+  "future_executor": "Muse",
+  "active_executor": "Muse",
+  "handoff_authority": "project-management/preparation/P4-MUSE-FINAL-HANDOFF.md"
 }

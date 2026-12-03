@@ -1,3 +1,7 @@
+# D0/P4 当前生效 · Muse正式开发首切片交接
+[D0/P4最终交接](../project-management/preparation/P4-MUSE-FINAL-HANDOFF.md)优先于下文历史。仅Muse A0原范围预检及实施，保留原门禁。
+
+## 历史记录（以下旧状态不作为现行执行授权）
 # 现行工程准备入口 · Muse单线
 [Owner指令](../project-management/D0-MUSE-SINGLE-TRACK-20261204.md)优先于旧双轨；[Muse入口](../handoff/MUSE-START-HERE.md)。先收敛现有工程合同，不新增产品功能。
 

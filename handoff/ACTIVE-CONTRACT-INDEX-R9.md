@@ -1,3 +1,7 @@
+# D0/P4 当前生效 · Muse正式开发首切片交接
+仅A0原5份固定合同为实施依据，见[P4源锁](../project-management/preparation/P4-SOURCE-LOCK.csv)。A1 P3候选仅准备，未冻结、未授权。
+
+## 历史记录（以下旧状态不作为现行执行授权）
 # 现行补充 · 单线准备
 所有实施暂不领取；原合同SHA与范围不变，待[Muse交接](MUSE-START-HERE.md)。
 
