@@ -1,0 +1,62 @@
+test_id,decision,domain,scenario,expected,actual_status
+O20-R1-T001,Q1,唯一权威与证据,来源冲突,符合01-product-contract对应条款；未获准行为拒绝；缺证据显式未知；记录真实来源,NOT_RUN
+O20-R1-T002,Q1,唯一权威与证据,缺证据,符合01-product-contract对应条款；未获准行为拒绝；缺证据显式未知；记录真实来源,NOT_RUN
+O20-R1-T003,Q1,唯一权威与证据,历史与当前分离,符合01-product-contract对应条款；未获准行为拒绝；缺证据显式未知；记录真实来源,NOT_RUN
+O20-R1-T004,Q1,唯一权威与证据,伪造导入,符合01-product-contract对应条款；未获准行为拒绝；缺证据显式未知；记录真实来源,NOT_RUN
+O20-R1-T005,Q1,唯一权威与证据,跨域读取权限,符合01-product-contract对应条款；未获准行为拒绝；缺证据显式未知；记录真实来源,NOT_RUN
+O20-R1-T006,Q1,唯一权威与证据,索引来源断开,符合01-product-contract对应条款；未获准行为拒绝；缺证据显式未知；记录真实来源,NOT_RUN
+O20-R1-T007,Q2,多轨度量,61/67规则口径,符合01-product-contract对应条款；未获准行为拒绝；缺证据显式未知；记录真实来源,NOT_RUN
+O20-R1-T008,Q2,多轨度量,分母未知,符合01-product-contract对应条款；未获准行为拒绝；缺证据显式未知；记录真实来源,NOT_RUN
+O20-R1-T009,Q2,多轨度量,分母变动,符合01-product-contract对应条款；未获准行为拒绝；缺证据显式未知；记录真实来源,NOT_RUN
+O20-R1-T010,Q2,多轨度量,重复验收,符合01-product-contract对应条款；未获准行为拒绝；缺证据显式未知；记录真实来源,NOT_RUN
+O20-R1-T011,Q2,多轨度量,不适用分离,符合01-product-contract对应条款；未获准行为拒绝；缺证据显式未知；记录真实来源,NOT_RUN
+O20-R1-T012,Q2,多轨度量,实际开发未知,符合01-product-contract对应条款；未获准行为拒绝；缺证据显式未知；记录真实来源,NOT_RUN
+O20-R1-T013,Q2,多轨度量,预测标注,符合01-product-contract对应条款；未获准行为拒绝；缺证据显式未知；记录真实来源,NOT_RUN
+O20-R1-T014,Q3,任务和暂停,10项暂停,符合01-product-contract对应条款；未获准行为拒绝；缺证据显式未知；记录真实来源,NOT_RUN
+O20-R1-T015,Q3,任务和暂停,历史READY覆盖,符合01-product-contract对应条款；未获准行为拒绝；缺证据显式未知；记录真实来源,NOT_RUN
+O20-R1-T016,Q3,任务和暂停,未授权领取,符合01-product-contract对应条款；未获准行为拒绝；缺证据显式未知；记录真实来源,NOT_RUN
+O20-R1-T017,Q3,任务和暂停,A1前置缺失,符合01-product-contract对应条款；未获准行为拒绝；缺证据显式未知；记录真实来源,NOT_RUN
+O20-R1-T018,Q3,任务和暂停,依赖环,符合01-product-contract对应条款；未获准行为拒绝；缺证据显式未知；记录真实来源,NOT_RUN
+O20-R1-T019,Q3,任务和暂停,未知依赖,符合01-product-contract对应条款；未获准行为拒绝；缺证据显式未知；记录真实来源,NOT_RUN
+O20-R1-T020,Q3,任务和暂停,恢复须新授权,符合01-product-contract对应条款；未获准行为拒绝；缺证据显式未知；记录真实来源,NOT_RUN
+O20-R1-T021,Q4,交付证据,代码无测试,符合01-product-contract对应条款；未获准行为拒绝；缺证据显式未知；记录真实来源,NOT_RUN
+O20-R1-T022,Q4,交付证据,错误提交,符合01-product-contract对应条款；未获准行为拒绝；缺证据显式未知；记录真实来源,NOT_RUN
+O20-R1-T023,Q4,交付证据,同ID异内容,符合01-product-contract对应条款；未获准行为拒绝；缺证据显式未知；记录真实来源,NOT_RUN
+O20-R1-T024,Q4,交付证据,摘要不符,符合01-product-contract对应条款；未获准行为拒绝；缺证据显式未知；记录真实来源,NOT_RUN
+O20-R1-T025,Q4,交付证据,证据缺失,符合01-product-contract对应条款；未获准行为拒绝；缺证据显式未知；记录真实来源,NOT_RUN
+O20-R1-T026,Q4,交付证据,隐私脱敏,符合01-product-contract对应条款；未获准行为拒绝；缺证据显式未知；记录真实来源,NOT_RUN
+O20-R1-T027,Q4,交付证据,ZIP非软件验收,符合01-product-contract对应条款；未获准行为拒绝；缺证据显式未知；记录真实来源,NOT_RUN
+O20-R1-T028,Q5,独立验收,NOT_RUN非PASS,符合01-product-contract对应条款；未获准行为拒绝；缺证据显式未知；记录真实来源,NOT_RUN
+O20-R1-T029,Q5,独立验收,自验拒绝,符合01-product-contract对应条款；未获准行为拒绝；缺证据显式未知；记录真实来源,NOT_RUN
+O20-R1-T030,Q5,独立验收,旧基线陈旧,符合01-product-contract对应条款；未获准行为拒绝；缺证据显式未知；记录真实来源,NOT_RUN
+O20-R1-T031,Q5,独立验收,不适用证明,符合01-product-contract对应条款；未获准行为拒绝；缺证据显式未知；记录真实来源,NOT_RUN
+O20-R1-T032,Q5,独立验收,真实人工证据,符合01-product-contract对应条款；未获准行为拒绝；缺证据显式未知；记录真实来源,NOT_RUN
+O20-R1-T033,Q5,独立验收,重复运行,符合01-product-contract对应条款；未获准行为拒绝；缺证据显式未知；记录真实来源,NOT_RUN
+O20-R1-T034,Q5,独立验收,复测保留失败,符合01-product-contract对应条款；未获准行为拒绝；缺证据显式未知；记录真实来源,NOT_RUN
+O20-R1-T035,Q6,S7阻断,P0失败阻发布,符合01-product-contract对应条款；未获准行为拒绝；缺证据显式未知；记录真实来源,NOT_RUN
+O20-R1-T036,Q6,S7阻断,P1适用门,符合01-product-contract对应条款；未获准行为拒绝；缺证据显式未知；记录真实来源,NOT_RUN
+O20-R1-T037,Q6,S7阻断,未知门,符合01-product-contract对应条款；未获准行为拒绝；缺证据显式未知；记录真实来源,NOT_RUN
+O20-R1-T038,Q6,S7阻断,范围不同,符合01-product-contract对应条款；未获准行为拒绝；缺证据显式未知；记录真实来源,NOT_RUN
+O20-R1-T039,Q6,S7阻断,发布资格非发布,符合01-product-contract对应条款；未获准行为拒绝；缺证据显式未知；记录真实来源,NOT_RUN
+O20-R1-T040,Q6,S7阻断,LEARN-CROSS保持,符合01-product-contract对应条款；未获准行为拒绝；缺证据显式未知；记录真实来源,NOT_RUN
+O20-R1-T041,Q6,S7阻断,变更重验,符合01-product-contract对应条款；未获准行为拒绝；缺证据显式未知；记录真实来源,NOT_RUN
+O20-R1-T042,Q7,工作台,暂停醒目标识,符合01-product-contract对应条款；未获准行为拒绝；缺证据显式未知；记录真实来源,NOT_RUN
+O20-R1-T043,Q7,工作台,手机必要字段,符合01-product-contract对应条款；未获准行为拒绝；缺证据显式未知；记录真实来源,NOT_RUN
+O20-R1-T044,Q7,工作台,角色隔离,符合01-product-contract对应条款；未获准行为拒绝；缺证据显式未知；记录真实来源,NOT_RUN
+O20-R1-T045,Q7,工作台,详情来源,符合01-product-contract对应条款；未获准行为拒绝；缺证据显式未知；记录真实来源,NOT_RUN
+O20-R1-T046,Q7,工作台,导出脱敏,符合01-product-contract对应条款；未获准行为拒绝；缺证据显式未知；记录真实来源,NOT_RUN
+O20-R1-T047,Q7,工作台,模拟不写,符合01-product-contract对应条款；未获准行为拒绝；缺证据显式未知；记录真实来源,NOT_RUN
+O20-R1-T048,Q7,工作台,Q7暂缓,符合01-product-contract对应条款；未获准行为拒绝；缺证据显式未知；记录真实来源,NOT_RUN
+O20-R1-T049,Q8,Owner AI,不编造提交,符合01-product-contract对应条款；未获准行为拒绝；缺证据显式未知；记录真实来源,NOT_RUN
+O20-R1-T050,Q8,Owner AI,只读建议,符合01-product-contract对应条款；未获准行为拒绝；缺证据显式未知；记录真实来源,NOT_RUN
+O20-R1-T051,Q8,Owner AI,不执行测试,符合01-product-contract对应条款；未获准行为拒绝；缺证据显式未知；记录真实来源,NOT_RUN
+O20-R1-T052,Q8,Owner AI,不自动恢复,符合01-product-contract对应条款；未获准行为拒绝；缺证据显式未知；记录真实来源,NOT_RUN
+O20-R1-T053,Q8,Owner AI,外发限制,符合01-product-contract对应条款；未获准行为拒绝；缺证据显式未知；记录真实来源,NOT_RUN
+O20-R1-T054,Q8,Owner AI,个人扣0,符合01-product-contract对应条款；未获准行为拒绝；缺证据显式未知；记录真实来源,NOT_RUN
+O20-R1-T055,Q8,Owner AI,人工独审,符合01-product-contract对应条款；未获准行为拒绝；缺证据显式未知；记录真实来源,NOT_RUN
+O20-R1-T056,Q9,指标审计,水位未知,符合01-product-contract对应条款；未获准行为拒绝；缺证据显式未知；记录真实来源,NOT_RUN
+O20-R1-T057,Q9,指标审计,合成与真实分离,符合01-product-contract对应条款；未获准行为拒绝；缺证据显式未知；记录真实来源,NOT_RUN
+O20-R1-T058,Q9,指标审计,时间缺失,符合01-product-contract对应条款；未获准行为拒绝；缺证据显式未知；记录真实来源,NOT_RUN
+O20-R1-T059,Q9,指标审计,分母明确,符合01-product-contract对应条款；未获准行为拒绝；缺证据显式未知；记录真实来源,NOT_RUN
+O20-R1-T060,Q9,指标审计,审计拒绝,符合01-product-contract对应条款；未获准行为拒绝；缺证据显式未知；记录真实来源,NOT_RUN
+O20-R1-T061,Q9,指标审计,真实发布未授权,符合01-product-contract对应条款；未获准行为拒绝；缺证据显式未知；记录真实来源,NOT_RUN
