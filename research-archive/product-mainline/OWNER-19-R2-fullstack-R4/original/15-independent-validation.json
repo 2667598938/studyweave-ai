@@ -1,0 +1,176 @@
+{
+  "scope": "independent local table validation only",
+  "source_commit": "00ed33a5d1862b5e1738feb6836c165a40913c64",
+  "source_property_blob": "58c88b3ab0ff61710f501cfaf257ae0bfe3a5ee3",
+  "historical_ordered_key_fingerprint": "77c9ea5e",
+  "fingerprint_note": "FNV-1a 32 bit over ordered component ID|property ID|label; noncryptographic consistency check, not full byte equivalence",
+  "pass": 41,
+  "total": 41,
+  "checks": [
+    {
+      "check": "rectangular 01-family-registration.csv",
+      "pass": true
+    },
+    {
+      "check": "rectangular 02-field-policy.csv",
+      "pass": true
+    },
+    {
+      "check": "rectangular 03-action-contract.csv",
+      "pass": true
+    },
+    {
+      "check": "rectangular 04-event-consumer.csv",
+      "pass": true
+    },
+    {
+      "check": "rectangular 05-page-family-binding.csv",
+      "pass": true
+    },
+    {
+      "check": "rectangular 06-user-component-register.csv",
+      "pass": true
+    },
+    {
+      "check": "rectangular 07-component-property-review.csv",
+      "pass": true
+    },
+    {
+      "check": "rectangular 08-owner-workspace-design.csv",
+      "pass": true
+    },
+    {
+      "check": "rectangular 09-query-contract.csv",
+      "pass": true
+    },
+    {
+      "check": "rectangular 10-joint-scenario-register.csv",
+      "pass": true
+    },
+    {
+      "check": "rectangular 11-acceptance.csv",
+      "pass": true
+    },
+    {
+      "check": "rectangular 13-historical-property-crosswalk.csv",
+      "pass": true
+    },
+    {
+      "check": "rectangular 13-lineage-register.csv",
+      "pass": true
+    },
+    {
+      "check": "rectangular 14-family-evidence-gap.csv",
+      "pass": true
+    },
+    {
+      "check": "rectangular 14-metric-contract.csv",
+      "pass": true
+    },
+    {
+      "check": "rectangular 15-owner-cross-overlay.csv",
+      "pass": true
+    },
+    {
+      "check": "rectangular 16-source-register.csv",
+      "pass": true
+    },
+    {
+      "check": "67 unique families",
+      "pass": true
+    },
+    {
+      "check": "67 unique projections",
+      "pass": true
+    },
+    {
+      "check": "67 unique queries",
+      "pass": true
+    },
+    {
+      "check": "67 candidate actions",
+      "pass": true
+    },
+    {
+      "check": "66 events",
+      "pass": true
+    },
+    {
+      "check": "207 unique fields",
+      "pass": true
+    },
+    {
+      "check": "field projection references",
+      "pass": true
+    },
+    {
+      "check": "family references resolve",
+      "pass": true
+    },
+    {
+      "check": "page bindings references",
+      "pass": true
+    },
+    {
+      "check": "59 page IDs",
+      "pass": true
+    },
+    {
+      "check": "143 historical component IDs",
+      "pass": true
+    },
+    {
+      "check": "437 unique property rows",
+      "pass": true
+    },
+    {
+      "check": "property component refs",
+      "pass": true
+    },
+    {
+      "check": "ordered historical key fingerprint",
+      "pass": true
+    },
+    {
+      "check": "24 owner workspaces",
+      "pass": true
+    },
+    {
+      "check": "query columns and filter fields registered",
+      "pass": true
+    },
+    {
+      "check": "private/locked/opaque excluded from default projection",
+      "pass": true
+    },
+    {
+      "check": "private/locked/opaque excluded from filter candidates",
+      "pass": true
+    },
+    {
+      "check": "default aggregates disabled",
+      "pass": true
+    },
+    {
+      "check": "no unconditional egress; purpose review only for public",
+      "pass": true
+    },
+    {
+      "check": "Q7 remains deferred",
+      "pass": true
+    },
+    {
+      "check": "32 real acceptance NOT_RUN",
+      "pass": true
+    },
+    {
+      "check": "action and event actual NOT_RUN",
+      "pass": true
+    },
+    {
+      "check": "no family marked runtime verified",
+      "pass": true
+    }
+  ],
+  "implementation": "NOT_RUN"
+}

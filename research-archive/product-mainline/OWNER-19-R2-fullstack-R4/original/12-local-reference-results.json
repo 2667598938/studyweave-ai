@@ -1,0 +1,168 @@
+{
+  "scope": "LOCAL_STRUCTURAL_AND_ARITHMETIC_REFERENCE_ONLY",
+  "fixed_source_commit": "00ed33a5d1862b5e1738feb6836c165a40913c64",
+  "counts": {
+    "family_candidates": 67,
+    "field_candidates": 207,
+    "query_candidates": 67,
+    "action_bindings": 67,
+    "event_candidates": 66,
+    "page_family_bindings": 108,
+    "candidate_page_families": 59,
+    "historical_user_component_ids": 143,
+    "r4_property_review_rows": 437,
+    "owner_workspace_designs": 24,
+    "joint_scenarios": 8,
+    "actual_acceptance_specs_NOT_RUN": 32,
+    "actual_remediation_closed": 0
+  },
+  "checks": [
+    {
+      "id": "R4-C01",
+      "pass": true,
+      "detail": "67 unique historical family IDs"
+    },
+    {
+      "id": "R4-C02",
+      "pass": true,
+      "detail": "35 user+24 owner page IDs"
+    },
+    {
+      "id": "R4-C03",
+      "pass": true,
+      "detail": "one initial projection/query candidate per family"
+    },
+    {
+      "id": "R4-C04",
+      "pass": true,
+      "detail": "field IDs unique and projection registered"
+    },
+    {
+      "id": "R4-C05",
+      "pass": true,
+      "detail": "every field access class known"
+    },
+    {
+      "id": "R4-C06",
+      "pass": true,
+      "detail": "action binding not an executable action registry"
+    },
+    {
+      "id": "R4-C07",
+      "pass": true,
+      "detail": "read-only O01 no business event"
+    },
+    {
+      "id": "R4-C08",
+      "pass": true,
+      "detail": "page/family/projection/query/action references"
+    },
+    {
+      "id": "R4-C09",
+      "pass": true,
+      "detail": "143 historical user component IDs"
+    },
+    {
+      "id": "R4-C10",
+      "pass": true,
+      "detail": "437 R4 property-review rows; new row IDs are not historical property IDs"
+    },
+    {
+      "id": "R4-C11",
+      "pass": true,
+      "detail": "24 separate owner workspace designs"
+    },
+    {
+      "id": "R4-C12",
+      "pass": true,
+      "detail": "query projection refs resolve"
+    },
+    {
+      "id": "R4-C13",
+      "pass": true,
+      "detail": "default query excludes private/locked/opaque columns"
+    },
+    {
+      "id": "R4-C14",
+      "pass": true,
+      "detail": "aggregation not granted by default"
+    },
+    {
+      "id": "R4-C15",
+      "pass": true,
+      "detail": "32 acceptance specs actual NOT_RUN"
+    },
+    {
+      "id": "R4-C16",
+      "pass": true,
+      "detail": "scenario references valid"
+    },
+    {
+      "id": "R4-C17",
+      "pass": true,
+      "detail": "synthetic net learning minutes"
+    },
+    {
+      "id": "R4-C18",
+      "pass": true,
+      "detail": "synthetic computation expected ordering; no renderer tested"
+    },
+    {
+      "id": "R4-C19",
+      "pass": true,
+      "detail": "synthetic budget boundary"
+    },
+    {
+      "id": "R4-C20",
+      "pass": true,
+      "detail": "synthetic YC grant conservation"
+    },
+    {
+      "id": "R4-C21",
+      "pass": true,
+      "detail": "synthetic available balance rejection boundary"
+    },
+    {
+      "id": "R4-C22",
+      "pass": true,
+      "detail": "synthetic revoked epoch mismatch; no actual policy engine tested"
+    },
+    {
+      "id": "R4-C23",
+      "pass": true,
+      "detail": "stable reward key excludes revision by design"
+    },
+    {
+      "id": "R4-C24",
+      "pass": true,
+      "detail": "synthetic obligation key identity, no concurrent runtime tested"
+    },
+    {
+      "id": "R4-C25",
+      "pass": true,
+      "detail": "no family real deployment claim"
+    },
+    {
+      "id": "R4-C26",
+      "pass": true,
+      "detail": "no action/consumer actual execution claim"
+    },
+    {
+      "id": "R4-C27",
+      "pass": true,
+      "detail": "no property software tests claimed"
+    },
+    {
+      "id": "R4-C28",
+      "pass": true,
+      "detail": "Q7 guard visible in action binding"
+    }
+  ],
+  "limitations": [
+    "No business code, DDL, actual database, live event, browser, user data, permission runtime or production release test.",
+    "All 67 entries are first-pass candidates. 8 selected product contracts inspected directly; remaining families require original field/action/source crosswalk.",
+    "No new executable actions or events approved; old 144 action group count and 67 family/59 page counts unchanged.",
+    "437 review rows generated from 143 component control labels; not evidence of exact historical typed-property ID mapping.",
+    "Actual runtime discovery denominator UNKNOWN."
+  ]
+}

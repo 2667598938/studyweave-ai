@@ -1,0 +1,438 @@
+﻿component_id,r4_property_ref,historical_control_label,candidate_class,type_constraint,validation,domain_guard,status
+U01-C01,U01-C01-R4P01,图片,E1_ASSET,approved asset_ref+revision,许可、alt、扫描；无外链脚本,七科和合法游客/注册入口不隐藏；公开来源合法,CANDIDATE_NOT_RUN
+U01-C01,U01-C01-R4P02,播放速度,E3_INTERACTION,registered capability ref or finite visual preset,不增权限；有界动效，减少动态优先；真实操作独立,七科和合法游客/注册入口不隐藏；公开来源合法,CANDIDATE_NOT_RUN
+U01-C01,U01-C01-R4P03,标题,E1_COPY,bounded plain text or registered copy token,禁止伪造状态/金额/资格；必要披露不可删,七科和合法游客/注册入口不隐藏；公开来源合法,CANDIDATE_NOT_RUN
+U01-C01,U01-C01-R4P04,显示模式,REVIEW_REQUIRED,typed mapping unresolved,不明属性禁止发布；需具体语义审核,七科和合法游客/注册入口不隐藏；公开来源合法,CANDIDATE_NOT_RUN
+U01-C02,U01-C02-R4P01,卡片样式,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,七科和合法游客/注册入口不隐藏；公开来源合法,CANDIDATE_NOT_RUN
+U01-C02,U01-C02-R4P02,排序,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,七科和合法游客/注册入口不隐藏；公开来源合法,CANDIDATE_NOT_RUN
+U01-C02,U01-C02-R4P03,图标,E1_ASSET,approved asset_ref+revision,许可、alt、扫描；无外链脚本,七科和合法游客/注册入口不隐藏；公开来源合法,CANDIDATE_NOT_RUN
+U01-C02,U01-C02-R4P04,标签,E1_COPY,bounded plain text or registered copy token,禁止伪造状态/金额/资格；必要披露不可删,七科和合法游客/注册入口不隐藏；公开来源合法,CANDIDATE_NOT_RUN
+U01-C03,U01-C03-R4P01,Logo,E1_ASSET,approved asset_ref+revision,许可、alt、扫描；无外链脚本,七科和合法游客/注册入口不隐藏；公开来源合法,CANDIDATE_NOT_RUN
+U01-C03,U01-C03-R4P02,菜单,REVIEW_REQUIRED,typed mapping unresolved,不明属性禁止发布；需具体语义审核,七科和合法游客/注册入口不隐藏；公开来源合法,CANDIDATE_NOT_RUN
+U01-C03,U01-C03-R4P03,链接位置,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,七科和合法游客/注册入口不隐藏；公开来源合法,CANDIDATE_NOT_RUN
+U01-C04,U01-C04-R4P01,文案,E1_COPY,bounded plain text or registered copy token,禁止伪造状态/金额/资格；必要披露不可删,七科和合法游客/注册入口不隐藏；公开来源合法,CANDIDATE_NOT_RUN
+U01-C04,U01-C04-R4P02,按钮样式,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,七科和合法游客/注册入口不隐藏；公开来源合法,CANDIDATE_NOT_RUN
+U01-C04,U01-C04-R4P03,位置,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,七科和合法游客/注册入口不隐藏；公开来源合法,CANDIDATE_NOT_RUN
+U02-C01,U02-C01-R4P01,顺序,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,OTP、安全限额、可信身份及必要协议不可配置,CANDIDATE_NOT_RUN
+U02-C01,U02-C01-R4P02,图标,E1_ASSET,approved asset_ref+revision,许可、alt、扫描；无外链脚本,OTP、安全限额、可信身份及必要协议不可配置,CANDIDATE_NOT_RUN
+U02-C01,U02-C01-R4P03,分组,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,OTP、安全限额、可信身份及必要协议不可配置,CANDIDATE_NOT_RUN
+U02-C01,U02-C01-R4P04,按钮样式,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,OTP、安全限额、可信身份及必要协议不可配置,CANDIDATE_NOT_RUN
+U02-C02,U02-C02-R4P01,标签,E1_COPY,bounded plain text or registered copy token,禁止伪造状态/金额/资格；必要披露不可删,OTP、安全限额、可信身份及必要协议不可配置,CANDIDATE_NOT_RUN
+U02-C02,U02-C02-R4P02,布局,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,OTP、安全限额、可信身份及必要协议不可配置,CANDIDATE_NOT_RUN
+U02-C02,U02-C02-R4P03,提示,E1_COPY,bounded plain text or registered copy token,禁止伪造状态/金额/资格；必要披露不可删,OTP、安全限额、可信身份及必要协议不可配置,CANDIDATE_NOT_RUN
+U02-C02,U02-C02-R4P04,输入外观,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,OTP、安全限额、可信身份及必要协议不可配置,CANDIDATE_NOT_RUN
+U02-C03,U02-C03-R4P01,标签,E1_COPY,bounded plain text or registered copy token,禁止伪造状态/金额/资格；必要披露不可删,OTP、安全限额、可信身份及必要协议不可配置,CANDIDATE_NOT_RUN
+U02-C03,U02-C03-R4P02,显示切换位置,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,OTP、安全限额、可信身份及必要协议不可配置,CANDIDATE_NOT_RUN
+U02-C03,U02-C03-R4P03,帮助,E1_COPY,bounded plain text or registered copy token,禁止伪造状态/金额/资格；必要披露不可删,OTP、安全限额、可信身份及必要协议不可配置,CANDIDATE_NOT_RUN
+U02-C04,U02-C04-R4P01,步骤展示,REVIEW_REQUIRED,typed mapping unresolved,不明属性禁止发布；需具体语义审核,OTP、安全限额、可信身份及必要协议不可配置,CANDIDATE_NOT_RUN
+U02-C04,U02-C04-R4P02,文案,E1_COPY,bounded plain text or registered copy token,禁止伪造状态/金额/资格；必要披露不可删,OTP、安全限额、可信身份及必要协议不可配置,CANDIDATE_NOT_RUN
+U02-C04,U02-C04-R4P03,尺寸,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,OTP、安全限额、可信身份及必要协议不可配置,CANDIDATE_NOT_RUN
+U03-C01,U03-C01-R4P01,字段排列,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,跳过保留，招生年与初试年分离,CANDIDATE_NOT_RUN
+U03-C01,U03-C01-R4P02,分组,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,跳过保留，招生年与初试年分离,CANDIDATE_NOT_RUN
+U03-C01,U03-C01-R4P03,帮助,E1_COPY,bounded plain text or registered copy token,禁止伪造状态/金额/资格；必要披露不可删,跳过保留，招生年与初试年分离,CANDIDATE_NOT_RUN
+U03-C01,U03-C01-R4P04,密度,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,跳过保留，招生年与初试年分离,CANDIDATE_NOT_RUN
+U03-C02,U03-C02-R4P01,筛选布局,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,跳过保留，招生年与初试年分离,CANDIDATE_NOT_RUN
+U03-C02,U03-C02-R4P02,卡片,REVIEW_REQUIRED,typed mapping unresolved,不明属性禁止发布；需具体语义审核,跳过保留，招生年与初试年分离,CANDIDATE_NOT_RUN
+U03-C02,U03-C02-R4P03,空态,E1_COPY,bounded plain text or registered copy token,禁止伪造状态/金额/资格；必要披露不可删,跳过保留，招生年与初试年分离,CANDIDATE_NOT_RUN
+U03-C03,U03-C03-R4P01,题组排列,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,跳过保留，招生年与初试年分离,CANDIDATE_NOT_RUN
+U03-C03,U03-C03-R4P02,提示,E1_COPY,bounded plain text or registered copy token,禁止伪造状态/金额/资格；必要披露不可删,跳过保留，招生年与初试年分离,CANDIDATE_NOT_RUN
+U03-C03,U03-C03-R4P03,进度,E0_DISPLAY_FORMAT,registered format/token; authority value/unit/threshold immutable,显示值/口径/阈值不得改；格式必须保真,跳过保留，招生年与初试年分离,CANDIDATE_NOT_RUN
+U03-C04,U03-C04-R4P01,位置,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,跳过保留，招生年与初试年分离,CANDIDATE_NOT_RUN
+U03-C04,U03-C04-R4P02,按钮样式,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,跳过保留，招生年与初试年分离,CANDIDATE_NOT_RUN
+U03-C04,U03-C04-R4P03,文案,E1_COPY,bounded plain text or registered copy token,禁止伪造状态/金额/资格；必要披露不可删,跳过保留，招生年与初试年分离,CANDIDATE_NOT_RUN
+U04-C01,U04-C01-R4P01,列表或卡片,REVIEW_REQUIRED,typed mapping unresolved,不明属性禁止发布；需具体语义审核,真实任务/复习/手工入口保留；不造进度,CANDIDATE_NOT_RUN
+U04-C01,U04-C01-R4P02,列数,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,真实任务/复习/手工入口保留；不造进度,CANDIDATE_NOT_RUN
+U04-C01,U04-C01-R4P03,排序展示,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,真实任务/复习/手工入口保留；不造进度,CANDIDATE_NOT_RUN
+U04-C01,U04-C01-R4P04,密度,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,真实任务/复习/手工入口保留；不造进度,CANDIDATE_NOT_RUN
+U04-C02,U04-C02-R4P01,位置,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,真实任务/复习/手工入口保留；不造进度,CANDIDATE_NOT_RUN
+U04-C02,U04-C02-R4P02,样式,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,真实任务/复习/手工入口保留；不造进度,CANDIDATE_NOT_RUN
+U04-C02,U04-C02-R4P03,时长显示,E0_DISPLAY_FORMAT,registered format/token; authority value/unit/threshold immutable,显示值/口径/阈值不得改；格式必须保真,真实任务/复习/手工入口保留；不造进度,CANDIDATE_NOT_RUN
+U04-C03,U04-C03-R4P01,分组,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,真实任务/复习/手工入口保留；不造进度,CANDIDATE_NOT_RUN
+U04-C03,U04-C03-R4P02,标签,E1_COPY,bounded plain text or registered copy token,禁止伪造状态/金额/资格；必要披露不可删,真实任务/复习/手工入口保留；不造进度,CANDIDATE_NOT_RUN
+U04-C03,U04-C03-R4P03,排序展示,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,真实任务/复习/手工入口保留；不造进度,CANDIDATE_NOT_RUN
+U04-C04,U04-C04-R4P01,悬浮或内嵌,REVIEW_REQUIRED,typed mapping unresolved,不明属性禁止发布；需具体语义审核,真实任务/复习/手工入口保留；不造进度,CANDIDATE_NOT_RUN
+U04-C04,U04-C04-R4P02,位置,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,真实任务/复习/手工入口保留；不造进度,CANDIDATE_NOT_RUN
+U04-C04,U04-C04-R4P03,工具栏,E3_INTERACTION,registered capability ref or finite visual preset,不增权限；有界动效，减少动态优先；真实操作独立,真实任务/复习/手工入口保留；不造进度,CANDIDATE_NOT_RUN
+U04-C05,U04-C05-R4P01,图型,REVIEW_REQUIRED,typed mapping unresolved,不明属性禁止发布；需具体语义审核,真实任务/复习/手工入口保留；不造进度,CANDIDATE_NOT_RUN
+U04-C05,U04-C05-R4P02,图例,E0_DISPLAY_FORMAT,registered format/token; authority value/unit/threshold immutable,显示值/口径/阈值不得改；格式必须保真,真实任务/复习/手工入口保留；不造进度,CANDIDATE_NOT_RUN
+U04-C05,U04-C05-R4P03,时间窗展示,E0_DISPLAY_FORMAT,registered format/token; authority value/unit/threshold immutable,显示值/口径/阈值不得改；格式必须保真,真实任务/复习/手工入口保留；不造进度,CANDIDATE_NOT_RUN
+U05-C01,U05-C01-R4P01,日历或看板,REVIEW_REQUIRED,typed mapping unresolved,不明属性禁止发布；需具体语义审核,计划确认和版本CAS；不改历史,CANDIDATE_NOT_RUN
+U05-C01,U05-C01-R4P02,默认视图,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,计划确认和版本CAS；不改历史,CANDIDATE_NOT_RUN
+U05-C01,U05-C01-R4P03,色板,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,计划确认和版本CAS；不改历史,CANDIDATE_NOT_RUN
+U05-C02,U05-C02-R4P01,字段分组,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,计划确认和版本CAS；不改历史,CANDIDATE_NOT_RUN
+U05-C02,U05-C02-R4P02,表单排列,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,计划确认和版本CAS；不改历史,CANDIDATE_NOT_RUN
+U05-C02,U05-C02-R4P03,标签,E1_COPY,bounded plain text or registered copy token,禁止伪造状态/金额/资格；必要披露不可删,计划确认和版本CAS；不改历史,CANDIDATE_NOT_RUN
+U05-C03,U05-C03-R4P01,提示,E1_COPY,bounded plain text or registered copy token,禁止伪造状态/金额/资格；必要披露不可删,计划确认和版本CAS；不改历史,CANDIDATE_NOT_RUN
+U05-C03,U05-C03-R4P02,位置,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,计划确认和版本CAS；不改历史,CANDIDATE_NOT_RUN
+U05-C03,U05-C03-R4P03,尺寸,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,计划确认和版本CAS；不改历史,CANDIDATE_NOT_RUN
+U05-C04,U05-C04-R4P01,图型,REVIEW_REQUIRED,typed mapping unresolved,不明属性禁止发布；需具体语义审核,计划确认和版本CAS；不改历史,CANDIDATE_NOT_RUN
+U05-C04,U05-C04-R4P02,图例,E0_DISPLAY_FORMAT,registered format/token; authority value/unit/threshold immutable,显示值/口径/阈值不得改；格式必须保真,计划确认和版本CAS；不改历史,CANDIDATE_NOT_RUN
+U05-C04,U05-C04-R4P03,密度,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,计划确认和版本CAS；不改历史,CANDIDATE_NOT_RUN
+U06-C01,U06-C01-R4P01,数字样式,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,时钟及净学习时长由权威；皮肤不重置计时,CANDIDATE_NOT_RUN
+U06-C01,U06-C01-R4P02,环形或数字,REVIEW_REQUIRED,typed mapping unresolved,不明属性禁止发布；需具体语义审核,时钟及净学习时长由权威；皮肤不重置计时,CANDIDATE_NOT_RUN
+U06-C01,U06-C01-R4P03,位置,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,时钟及净学习时长由权威；皮肤不重置计时,CANDIDATE_NOT_RUN
+U06-C01,U06-C01-R4P04,字号,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,时钟及净学习时长由权威；皮肤不重置计时,CANDIDATE_NOT_RUN
+U06-C02,U06-C02-R4P01,排序,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,时钟及净学习时长由权威；皮肤不重置计时,CANDIDATE_NOT_RUN
+U06-C02,U06-C02-R4P02,标签,E1_COPY,bounded plain text or registered copy token,禁止伪造状态/金额/资格；必要披露不可删,时钟及净学习时长由权威；皮肤不重置计时,CANDIDATE_NOT_RUN
+U06-C02,U06-C02-R4P03,布局,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,时钟及净学习时长由权威；皮肤不重置计时,CANDIDATE_NOT_RUN
+U06-C03,U06-C03-R4P01,字段排列,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,时钟及净学习时长由权威；皮肤不重置计时,CANDIDATE_NOT_RUN
+U06-C03,U06-C03-R4P02,文案,E1_COPY,bounded plain text or registered copy token,禁止伪造状态/金额/资格；必要披露不可删,时钟及净学习时长由权威；皮肤不重置计时,CANDIDATE_NOT_RUN
+U06-C03,U06-C03-R4P03,图标,E1_ASSET,approved asset_ref+revision,许可、alt、扫描；无外链脚本,时钟及净学习时长由权威；皮肤不重置计时,CANDIDATE_NOT_RUN
+U06-C04,U06-C04-R4P01,分桶展示,E0_DISPLAY_FORMAT,registered format/token; authority value/unit/threshold immutable,显示值/口径/阈值不得改；格式必须保真,时钟及净学习时长由权威；皮肤不重置计时,CANDIDATE_NOT_RUN
+U06-C04,U06-C04-R4P02,图型,REVIEW_REQUIRED,typed mapping unresolved,不明属性禁止发布；需具体语义审核,时钟及净学习时长由权威；皮肤不重置计时,CANDIDATE_NOT_RUN
+U06-C04,U06-C04-R4P03,色板,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,时钟及净学习时长由权威；皮肤不重置计时,CANDIDATE_NOT_RUN
+U07-C01,U07-C01-R4P01,排序,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,七考试科目、十学科学习范围及来源,CANDIDATE_NOT_RUN
+U07-C01,U07-C01-R4P02,图标,E1_ASSET,approved asset_ref+revision,许可、alt、扫描；无外链脚本,七考试科目、十学科学习范围及来源,CANDIDATE_NOT_RUN
+U07-C01,U07-C01-R4P03,分类,REVIEW_REQUIRED,typed mapping unresolved,不明属性禁止发布；需具体语义审核,七考试科目、十学科学习范围及来源,CANDIDATE_NOT_RUN
+U07-C01,U07-C01-R4P04,卡片,REVIEW_REQUIRED,typed mapping unresolved,不明属性禁止发布；需具体语义审核,七考试科目、十学科学习范围及来源,CANDIDATE_NOT_RUN
+U07-C02,U07-C02-R4P01,展开策略,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,七考试科目、十学科学习范围及来源,CANDIDATE_NOT_RUN
+U07-C02,U07-C02-R4P02,缩进,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,七考试科目、十学科学习范围及来源,CANDIDATE_NOT_RUN
+U07-C02,U07-C02-R4P03,密度,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,七考试科目、十学科学习范围及来源,CANDIDATE_NOT_RUN
+U07-C03,U07-C03-R4P01,标题样式,E1_COPY,bounded plain text or registered copy token,禁止伪造状态/金额/资格；必要披露不可删,七考试科目、十学科学习范围及来源,CANDIDATE_NOT_RUN
+U07-C03,U07-C03-R4P02,摘要长度,REVIEW_REQUIRED,typed mapping unresolved,不明属性禁止发布；需具体语义审核,七考试科目、十学科学习范围及来源,CANDIDATE_NOT_RUN
+U07-C03,U07-C03-R4P03,标签,E1_COPY,bounded plain text or registered copy token,禁止伪造状态/金额/资格；必要披露不可删,七考试科目、十学科学习范围及来源,CANDIDATE_NOT_RUN
+U07-C04,U07-C04-R4P01,位置,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,七考试科目、十学科学习范围及来源,CANDIDATE_NOT_RUN
+U07-C04,U07-C04-R4P02,布局,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,七考试科目、十学科学习范围及来源,CANDIDATE_NOT_RUN
+U07-C04,U07-C04-R4P03,空态,E1_COPY,bounded plain text or registered copy token,禁止伪造状态/金额/资格；必要披露不可删,七考试科目、十学科学习范围及来源,CANDIDATE_NOT_RUN
+U08-C01,U08-C01-R4P01,字号,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,公式保真及引用；撤回和AI权限实时,CANDIDATE_NOT_RUN
+U08-C01,U08-C01-R4P02,行距,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,公式保真及引用；撤回和AI权限实时,CANDIDATE_NOT_RUN
+U08-C01,U08-C01-R4P03,溢出模式,REVIEW_REQUIRED,typed mapping unresolved,不明属性禁止发布；需具体语义审核,公式保真及引用；撤回和AI权限实时,CANDIDATE_NOT_RUN
+U08-C02,U08-C02-R4P01,目录位置,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,公式保真及引用；撤回和AI权限实时,CANDIDATE_NOT_RUN
+U08-C02,U08-C02-R4P02,阅读宽度,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,公式保真及引用；撤回和AI权限实时,CANDIDATE_NOT_RUN
+U08-C02,U08-C02-R4P03,段落密度,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,公式保真及引用；撤回和AI权限实时,CANDIDATE_NOT_RUN
+U08-C03,U08-C03-R4P01,卡片样式,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,公式保真及引用；撤回和AI权限实时,CANDIDATE_NOT_RUN
+U08-C03,U08-C03-R4P02,位置,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,公式保真及引用；撤回和AI权限实时,CANDIDATE_NOT_RUN
+U08-C03,U08-C03-R4P03,展开,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,公式保真及引用；撤回和AI权限实时,CANDIDATE_NOT_RUN
+U08-C04,U08-C04-R4P01,标签页,E1_COPY,bounded plain text or registered copy token,禁止伪造状态/金额/资格；必要披露不可删,公式保真及引用；撤回和AI权限实时,CANDIDATE_NOT_RUN
+U08-C04,U08-C04-R4P02,排序,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,公式保真及引用；撤回和AI权限实时,CANDIDATE_NOT_RUN
+U08-C04,U08-C04-R4P03,样式,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,公式保真及引用；撤回和AI权限实时,CANDIDATE_NOT_RUN
+U08-C05,U08-C05-R4P01,布局,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,公式保真及引用；撤回和AI权限实时,CANDIDATE_NOT_RUN
+U08-C05,U08-C05-R4P02,入口,E3_INTERACTION,registered capability ref or finite visual preset,不增权限；有界动效，减少动态优先；真实操作独立,公式保真及引用；撤回和AI权限实时,CANDIDATE_NOT_RUN
+U08-C05,U08-C05-R4P03,工具栏,E3_INTERACTION,registered capability ref or finite visual preset,不增权限；有界动效，减少动态优先；真实操作独立,公式保真及引用；撤回和AI权限实时,CANDIDATE_NOT_RUN
+U09-C01,U09-C01-R4P01,控制栏位置,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,真实计算、独立核验；时间轴不改数学,CANDIDATE_NOT_RUN
+U09-C01,U09-C01-R4P02,速度选项显示,E3_INTERACTION,registered capability ref or finite visual preset,不增权限；有界动效，减少动态优先；真实操作独立,真实计算、独立核验；时间轴不改数学,CANDIDATE_NOT_RUN
+U09-C01,U09-C01-R4P03,全屏,E3_INTERACTION,registered capability ref or finite visual preset,不增权限；有界动效，减少动态优先；真实操作独立,真实计算、独立核验；时间轴不改数学,CANDIDATE_NOT_RUN
+U09-C02,U09-C02-R4P01,控件布局,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,真实计算、独立核验；时间轴不改数学,CANDIDATE_NOT_RUN
+U09-C02,U09-C02-R4P02,单位显示,E0_DISPLAY_FORMAT,registered format/token; authority value/unit/threshold immutable,显示值/口径/阈值不得改；格式必须保真,真实计算、独立核验；时间轴不改数学,CANDIDATE_NOT_RUN
+U09-C02,U09-C02-R4P03,提示,E1_COPY,bounded plain text or registered copy token,禁止伪造状态/金额/资格；必要披露不可删,真实计算、独立核验；时间轴不改数学,CANDIDATE_NOT_RUN
+U09-C03,U09-C03-R4P01,尺寸,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,真实计算、独立核验；时间轴不改数学,CANDIDATE_NOT_RUN
+U09-C03,U09-C03-R4P02,色板,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,真实计算、独立核验；时间轴不改数学,CANDIDATE_NOT_RUN
+U09-C03,U09-C03-R4P03,图例,E0_DISPLAY_FORMAT,registered format/token; authority value/unit/threshold immutable,显示值/口径/阈值不得改；格式必须保真,真实计算、独立核验；时间轴不改数学,CANDIDATE_NOT_RUN
+U09-C04,U09-C04-R4P01,表图布局,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,真实计算、独立核验；时间轴不改数学,CANDIDATE_NOT_RUN
+U09-C04,U09-C04-R4P02,状态标签,E0_DISPLAY_FORMAT,registered format/token; authority value/unit/threshold immutable,显示值/口径/阈值不得改；格式必须保真,真实计算、独立核验；时间轴不改数学,CANDIDATE_NOT_RUN
+U10-C01,U10-C01-R4P01,阅读宽度,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,题面及答案隔离；提示曝光不可重置,CANDIDATE_NOT_RUN
+U10-C01,U10-C01-R4P02,字号,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,题面及答案隔离；提示曝光不可重置,CANDIDATE_NOT_RUN
+U10-C01,U10-C01-R4P03,题号,E0_DISPLAY_FORMAT,registered format/token; authority value/unit/threshold immutable,显示值/口径/阈值不得改；格式必须保真,题面及答案隔离；提示曝光不可重置,CANDIDATE_NOT_RUN
+U10-C02,U10-C02-R4P01,排列,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,题面及答案隔离；提示曝光不可重置,CANDIDATE_NOT_RUN
+U10-C02,U10-C02-R4P02,输入外观,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,题面及答案隔离；提示曝光不可重置,CANDIDATE_NOT_RUN
+U10-C02,U10-C02-R4P03,提示,E1_COPY,bounded plain text or registered copy token,禁止伪造状态/金额/资格；必要披露不可删,题面及答案隔离；提示曝光不可重置,CANDIDATE_NOT_RUN
+U10-C03,U10-C03-R4P01,位置,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,题面及答案隔离；提示曝光不可重置,CANDIDATE_NOT_RUN
+U10-C03,U10-C03-R4P02,折叠,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,题面及答案隔离；提示曝光不可重置,CANDIDATE_NOT_RUN
+U10-C03,U10-C03-R4P03,密度,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,题面及答案隔离；提示曝光不可重置,CANDIDATE_NOT_RUN
+U10-C04,U10-C04-R4P01,样式,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,题面及答案隔离；提示曝光不可重置,CANDIDATE_NOT_RUN
+U10-C04,U10-C04-R4P02,展开,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,题面及答案隔离；提示曝光不可重置,CANDIDATE_NOT_RUN
+U10-C04,U10-C04-R4P03,图表,REVIEW_REQUIRED,typed mapping unresolved,不明属性禁止发布；需具体语义审核,题面及答案隔离；提示曝光不可重置,CANDIDATE_NOT_RUN
+U11-C01,U11-C01-R4P01,分页或滚动,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,固定卷和服务端截止；严格锁、提交回执不受皮肤影响,CANDIDATE_NOT_RUN
+U11-C01,U11-C01-R4P02,字号,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,固定卷和服务端截止；严格锁、提交回执不受皮肤影响,CANDIDATE_NOT_RUN
+U11-C01,U11-C01-R4P03,栏宽,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,固定卷和服务端截止；严格锁、提交回执不受皮肤影响,CANDIDATE_NOT_RUN
+U11-C02,U11-C02-R4P01,位置,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,固定卷和服务端截止；严格锁、提交回执不受皮肤影响,CANDIDATE_NOT_RUN
+U11-C02,U11-C02-R4P02,样式,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,固定卷和服务端截止；严格锁、提交回执不受皮肤影响,CANDIDATE_NOT_RUN
+U11-C02,U11-C02-R4P03,警示外观,E0_DISPLAY_FORMAT,registered format/token; authority value/unit/threshold immutable,显示值/口径/阈值不得改；格式必须保真,固定卷和服务端截止；严格锁、提交回执不受皮肤影响,CANDIDATE_NOT_RUN
+U11-C03,U11-C03-R4P01,网格,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,固定卷和服务端截止；严格锁、提交回执不受皮肤影响,CANDIDATE_NOT_RUN
+U11-C03,U11-C03-R4P02,密度,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,固定卷和服务端截止；严格锁、提交回执不受皮肤影响,CANDIDATE_NOT_RUN
+U11-C03,U11-C03-R4P03,状态图例,E0_DISPLAY_FORMAT,registered format/token; authority value/unit/threshold immutable,显示值/口径/阈值不得改；格式必须保真,固定卷和服务端截止；严格锁、提交回执不受皮肤影响,CANDIDATE_NOT_RUN
+U11-C04,U11-C04-R4P01,尺寸,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,固定卷和服务端截止；严格锁、提交回执不受皮肤影响,CANDIDATE_NOT_RUN
+U11-C04,U11-C04-R4P02,文案,E1_COPY,bounded plain text or registered copy token,禁止伪造状态/金额/资格；必要披露不可删,固定卷和服务端截止；严格锁、提交回执不受皮肤影响,CANDIDATE_NOT_RUN
+U11-C04,U11-C04-R4P03,按钮位置,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,固定卷和服务端截止；严格锁、提交回执不受皮肤影响,CANDIDATE_NOT_RUN
+U12-C01,U12-C01-R4P01,卡片或表格,REVIEW_REQUIRED,typed mapping unresolved,不明属性禁止发布；需具体语义审核,原答和错因版本分离；复测证据保留,CANDIDATE_NOT_RUN
+U12-C01,U12-C01-R4P02,排序展示,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,原答和错因版本分离；复测证据保留,CANDIDATE_NOT_RUN
+U12-C01,U12-C01-R4P03,标签,E1_COPY,bounded plain text or registered copy token,禁止伪造状态/金额/资格；必要披露不可删,原答和错因版本分离；复测证据保留,CANDIDATE_NOT_RUN
+U12-C02,U12-C02-R4P01,分栏,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,原答和错因版本分离；复测证据保留,CANDIDATE_NOT_RUN
+U12-C02,U12-C02-R4P02,字号,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,原答和错因版本分离；复测证据保留,CANDIDATE_NOT_RUN
+U12-C02,U12-C02-R4P03,引用样式,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,原答和错因版本分离；复测证据保留,CANDIDATE_NOT_RUN
+U12-C03,U12-C03-R4P01,位置,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,原答和错因版本分离；复测证据保留,CANDIDATE_NOT_RUN
+U12-C03,U12-C03-R4P02,卡片样式,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,原答和错因版本分离；复测证据保留,CANDIDATE_NOT_RUN
+U12-C03,U12-C03-R4P03,提示,E1_COPY,bounded plain text or registered copy token,禁止伪造状态/金额/资格；必要披露不可删,原答和错因版本分离；复测证据保留,CANDIDATE_NOT_RUN
+U12-C04,U12-C04-R4P01,状态图例,E0_DISPLAY_FORMAT,registered format/token; authority value/unit/threshold immutable,显示值/口径/阈值不得改；格式必须保真,原答和错因版本分离；复测证据保留,CANDIDATE_NOT_RUN
+U12-C04,U12-C04-R4P02,日历布局,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,原答和错因版本分离；复测证据保留,CANDIDATE_NOT_RUN
+U12-C04,U12-C04-R4P03,密度,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,原答和错因版本分离；复测证据保留,CANDIDATE_NOT_RUN
+U13-C01,U13-C01-R4P01,层级密度,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,私有正文及版本冲突；保存必须有回执,CANDIDATE_NOT_RUN
+U13-C01,U13-C01-R4P02,图标,E1_ASSET,approved asset_ref+revision,许可、alt、扫描；无外链脚本,私有正文及版本冲突；保存必须有回执,CANDIDATE_NOT_RUN
+U13-C01,U13-C01-R4P03,宽度,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,私有正文及版本冲突；保存必须有回执,CANDIDATE_NOT_RUN
+U13-C02,U13-C02-R4P01,工具栏,E3_INTERACTION,registered capability ref or finite visual preset,不增权限；有界动效，减少动态优先；真实操作独立,私有正文及版本冲突；保存必须有回执,CANDIDATE_NOT_RUN
+U13-C02,U13-C02-R4P02,阅读宽度,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,私有正文及版本冲突；保存必须有回执,CANDIDATE_NOT_RUN
+U13-C02,U13-C02-R4P03,主题,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,私有正文及版本冲突；保存必须有回执,CANDIDATE_NOT_RUN
+U13-C03,U13-C03-R4P01,并排或统一,REVIEW_REQUIRED,typed mapping unresolved,不明属性禁止发布；需具体语义审核,私有正文及版本冲突；保存必须有回执,CANDIDATE_NOT_RUN
+U13-C03,U13-C03-R4P02,颜色,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,私有正文及版本冲突；保存必须有回执,CANDIDATE_NOT_RUN
+U13-C03,U13-C03-R4P03,位置,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,私有正文及版本冲突；保存必须有回执,CANDIDATE_NOT_RUN
+U13-C04,U13-C04-R4P01,提示外观,E1_COPY,bounded plain text or registered copy token,禁止伪造状态/金额/资格；必要披露不可删,私有正文及版本冲突；保存必须有回执,CANDIDATE_NOT_RUN
+U13-C04,U13-C04-R4P02,位置,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,私有正文及版本冲突；保存必须有回执,CANDIDATE_NOT_RUN
+U13-C04,U13-C04-R4P03,标签,E1_COPY,bounded plain text or registered copy token,禁止伪造状态/金额/资格；必要披露不可删,私有正文及版本冲突；保存必须有回执,CANDIDATE_NOT_RUN
+U14-C01,U14-C01-R4P01,表格或网格,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,扫描/撤回、临时附件、外发权限；定位可核,CANDIDATE_NOT_RUN
+U14-C01,U14-C01-R4P02,缩略图,E1_ASSET,approved asset_ref+revision,许可、alt、扫描；无外链脚本,扫描/撤回、临时附件、外发权限；定位可核,CANDIDATE_NOT_RUN
+U14-C01,U14-C01-R4P03,筛选,E3_INTERACTION,registered capability ref or finite visual preset,不增权限；有界动效，减少动态优先；真实操作独立,扫描/撤回、临时附件、外发权限；定位可核,CANDIDATE_NOT_RUN
+U14-C02,U14-C02-R4P01,布局,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,扫描/撤回、临时附件、外发权限；定位可核,CANDIDATE_NOT_RUN
+U14-C02,U14-C02-R4P02,缩放入口,E3_INTERACTION,registered capability ref or finite visual preset,不增权限；有界动效，减少动态优先；真实操作独立,扫描/撤回、临时附件、外发权限；定位可核,CANDIDATE_NOT_RUN
+U14-C02,U14-C02-R4P03,目录,REVIEW_REQUIRED,typed mapping unresolved,不明属性禁止发布；需具体语义审核,扫描/撤回、临时附件、外发权限；定位可核,CANDIDATE_NOT_RUN
+U14-C03,U14-C03-R4P01,样式,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,扫描/撤回、临时附件、外发权限；定位可核,CANDIDATE_NOT_RUN
+U14-C03,U14-C03-R4P02,位置,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,扫描/撤回、临时附件、外发权限；定位可核,CANDIDATE_NOT_RUN
+U14-C03,U14-C03-R4P03,文案,E1_COPY,bounded plain text or registered copy token,禁止伪造状态/金额/资格；必要披露不可删,扫描/撤回、临时附件、外发权限；定位可核,CANDIDATE_NOT_RUN
+U14-C04,U14-C04-R4P01,卡片,REVIEW_REQUIRED,typed mapping unresolved,不明属性禁止发布；需具体语义审核,扫描/撤回、临时附件、外发权限；定位可核,CANDIDATE_NOT_RUN
+U14-C04,U14-C04-R4P02,定位按钮,REVIEW_REQUIRED,typed mapping unresolved,不明属性禁止发布；需具体语义审核,扫描/撤回、临时附件、外发权限；定位可核,CANDIDATE_NOT_RUN
+U14-C04,U14-C04-R4P03,分栏,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,扫描/撤回、临时附件、外发权限；定位可核,CANDIDATE_NOT_RUN
+U15-C01,U15-C01-R4P01,布局算法候选,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,关系不继承授权；可访问列表与撤回同步,CANDIDATE_NOT_RUN
+U15-C01,U15-C01-R4P02,色板,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,关系不继承授权；可访问列表与撤回同步,CANDIDATE_NOT_RUN
+U15-C01,U15-C01-R4P03,节点外观,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,关系不继承授权；可访问列表与撤回同步,CANDIDATE_NOT_RUN
+U15-C02,U15-C02-R4P01,位置,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,关系不继承授权；可访问列表与撤回同步,CANDIDATE_NOT_RUN
+U15-C02,U15-C02-R4P02,标签,E1_COPY,bounded plain text or registered copy token,禁止伪造状态/金额/资格；必要披露不可删,关系不继承授权；可访问列表与撤回同步,CANDIDATE_NOT_RUN
+U15-C02,U15-C02-R4P03,折叠,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,关系不继承授权；可访问列表与撤回同步,CANDIDATE_NOT_RUN
+U15-C03,U15-C03-R4P01,抽屉宽度,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,关系不继承授权；可访问列表与撤回同步,CANDIDATE_NOT_RUN
+U15-C03,U15-C03-R4P02,字段顺序,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,关系不继承授权；可访问列表与撤回同步,CANDIDATE_NOT_RUN
+U15-C03,U15-C03-R4P03,样式,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,关系不继承授权；可访问列表与撤回同步,CANDIDATE_NOT_RUN
+U15-C04,U15-C04-R4P01,位置,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,关系不继承授权；可访问列表与撤回同步,CANDIDATE_NOT_RUN
+U15-C04,U15-C04-R4P02,提示,E1_COPY,bounded plain text or registered copy token,禁止伪造状态/金额/资格；必要披露不可删,关系不继承授权；可访问列表与撤回同步,CANDIDATE_NOT_RUN
+U15-C04,U15-C04-R4P03,密度,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,关系不继承授权；可访问列表与撤回同步,CANDIDATE_NOT_RUN
+U16-C01,U16-C01-R4P01,正反面样式,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,独立复测锁；翻面不计掌握,CANDIDATE_NOT_RUN
+U16-C01,U16-C01-R4P02,字号,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,独立复测锁；翻面不计掌握,CANDIDATE_NOT_RUN
+U16-C01,U16-C01-R4P03,翻转动效,E3_INTERACTION,registered capability ref or finite visual preset,不增权限；有界动效，减少动态优先；真实操作独立,独立复测锁；翻面不计掌握,CANDIDATE_NOT_RUN
+U16-C02,U16-C02-R4P01,展示顺序,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,独立复测锁；翻面不计掌握,CANDIDATE_NOT_RUN
+U16-C02,U16-C02-R4P02,分组,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,独立复测锁；翻面不计掌握,CANDIDATE_NOT_RUN
+U16-C02,U16-C02-R4P03,密度,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,独立复测锁；翻面不计掌握,CANDIDATE_NOT_RUN
+U16-C03,U16-C03-R4P01,位置,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,独立复测锁；翻面不计掌握,CANDIDATE_NOT_RUN
+U16-C03,U16-C03-R4P02,标签,E1_COPY,bounded plain text or registered copy token,禁止伪造状态/金额/资格；必要披露不可删,独立复测锁；翻面不计掌握,CANDIDATE_NOT_RUN
+U16-C03,U16-C03-R4P03,样式,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,独立复测锁；翻面不计掌握,CANDIDATE_NOT_RUN
+U16-C04,U16-C04-R4P01,按钮位置,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,独立复测锁；翻面不计掌握,CANDIDATE_NOT_RUN
+U16-C04,U16-C04-R4P02,提示,E1_COPY,bounded plain text or registered copy token,禁止伪造状态/金额/资格；必要披露不可删,独立复测锁；翻面不计掌握,CANDIDATE_NOT_RUN
+U16-C04,U16-C04-R4P03,外观,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,独立复测锁；翻面不计掌握,CANDIDATE_NOT_RUN
+U17-C01,U17-C01-R4P01,图型,REVIEW_REQUIRED,typed mapping unresolved,不明属性禁止发布；需具体语义审核,指标分母、覆盖、水位和真实0分离,CANDIDATE_NOT_RUN
+U17-C01,U17-C01-R4P02,布局,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,指标分母、覆盖、水位和真实0分离,CANDIDATE_NOT_RUN
+U17-C01,U17-C01-R4P03,图例,E0_DISPLAY_FORMAT,registered format/token; authority value/unit/threshold immutable,显示值/口径/阈值不得改；格式必须保真,指标分母、覆盖、水位和真实0分离,CANDIDATE_NOT_RUN
+U17-C02,U17-C02-R4P01,色板,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,指标分母、覆盖、水位和真实0分离,CANDIDATE_NOT_RUN
+U17-C02,U17-C02-R4P02,格子,REVIEW_REQUIRED,typed mapping unresolved,不明属性禁止发布；需具体语义审核,指标分母、覆盖、水位和真实0分离,CANDIDATE_NOT_RUN
+U17-C02,U17-C02-R4P03,时间窗展示,E0_DISPLAY_FORMAT,registered format/token; authority value/unit/threshold immutable,显示值/口径/阈值不得改；格式必须保真,指标分母、覆盖、水位和真实0分离,CANDIDATE_NOT_RUN
+U17-C03,U17-C03-R4P01,字段排序,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,指标分母、覆盖、水位和真实0分离,CANDIDATE_NOT_RUN
+U17-C03,U17-C03-R4P02,引用样式,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,指标分母、覆盖、水位和真实0分离,CANDIDATE_NOT_RUN
+U17-C03,U17-C03-R4P03,宽度,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,指标分母、覆盖、水位和真实0分离,CANDIDATE_NOT_RUN
+U17-C04,U17-C04-R4P01,控件布局,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,指标分母、覆盖、水位和真实0分离,CANDIDATE_NOT_RUN
+U17-C04,U17-C04-R4P02,标签,E1_COPY,bounded plain text or registered copy token,禁止伪造状态/金额/资格；必要披露不可删,指标分母、覆盖、水位和真实0分离,CANDIDATE_NOT_RUN
+U17-C04,U17-C04-R4P03,位置,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,指标分母、覆盖、水位和真实0分离,CANDIDATE_NOT_RUN
+U18-C01,U18-C01-R4P01,气泡或文档,REVIEW_REQUIRED,typed mapping unresolved,不明属性禁止发布；需具体语义审核,考试锁、上下文及费率；不把模型自述当回执,CANDIDATE_NOT_RUN
+U18-C01,U18-C01-R4P02,宽度,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,考试锁、上下文及费率；不把模型自述当回执,CANDIDATE_NOT_RUN
+U18-C01,U18-C01-R4P03,字号,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,考试锁、上下文及费率；不把模型自述当回执,CANDIDATE_NOT_RUN
+U18-C01,U18-C01-R4P04,引用布局,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,考试锁、上下文及费率；不把模型自述当回执,CANDIDATE_NOT_RUN
+U18-C02,U18-C02-R4P01,位置,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,考试锁、上下文及费率；不把模型自述当回执,CANDIDATE_NOT_RUN
+U18-C02,U18-C02-R4P02,工具栏,E3_INTERACTION,registered capability ref or finite visual preset,不增权限；有界动效，减少动态优先；真实操作独立,考试锁、上下文及费率；不把模型自述当回执,CANDIDATE_NOT_RUN
+U18-C02,U18-C02-R4P03,快捷入口,E3_INTERACTION,registered capability ref or finite visual preset,不增权限；有界动效，减少动态优先；真实操作独立,考试锁、上下文及费率；不把模型自述当回执,CANDIDATE_NOT_RUN
+U18-C03,U18-C03-R4P01,卡片,REVIEW_REQUIRED,typed mapping unresolved,不明属性禁止发布；需具体语义审核,考试锁、上下文及费率；不把模型自述当回执,CANDIDATE_NOT_RUN
+U18-C03,U18-C03-R4P02,列表,REVIEW_REQUIRED,typed mapping unresolved,不明属性禁止发布；需具体语义审核,考试锁、上下文及费率；不把模型自述当回执,CANDIDATE_NOT_RUN
+U18-C03,U18-C03-R4P03,标签,E1_COPY,bounded plain text or registered copy token,禁止伪造状态/金额/资格；必要披露不可删,考试锁、上下文及费率；不把模型自述当回执,CANDIDATE_NOT_RUN
+U18-C04,U18-C04-R4P01,位置,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,考试锁、上下文及费率；不把模型自述当回执,CANDIDATE_NOT_RUN
+U18-C04,U18-C04-R4P02,样式,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,考试锁、上下文及费率；不把模型自述当回执,CANDIDATE_NOT_RUN
+U18-C04,U18-C04-R4P03,提示,E1_COPY,bounded plain text or registered copy token,禁止伪造状态/金额/资格；必要披露不可删,考试锁、上下文及费率；不把模型自述当回执,CANDIDATE_NOT_RUN
+U18-C05,U18-C05-R4P01,排列,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,考试锁、上下文及费率；不把模型自述当回执,CANDIDATE_NOT_RUN
+U18-C05,U18-C05-R4P02,宽度,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,考试锁、上下文及费率；不把模型自述当回执,CANDIDATE_NOT_RUN
+U18-C05,U18-C05-R4P03,折叠,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,考试锁、上下文及费率；不把模型自述当回执,CANDIDATE_NOT_RUN
+U19-C01,U19-C01-R4P01,布局,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,任务确认、UNKNOWN及预算；取消不重跑,CANDIDATE_NOT_RUN
+U19-C01,U19-C01-R4P02,标签,E1_COPY,bounded plain text or registered copy token,禁止伪造状态/金额/资格；必要披露不可删,任务确认、UNKNOWN及预算；取消不重跑,CANDIDATE_NOT_RUN
+U19-C01,U19-C01-R4P03,进度呈现,E0_DISPLAY_FORMAT,registered format/token; authority value/unit/threshold immutable,显示值/口径/阈值不得改；格式必须保真,任务确认、UNKNOWN及预算；取消不重跑,CANDIDATE_NOT_RUN
+U19-C02,U19-C02-R4P01,方向,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,任务确认、UNKNOWN及预算；取消不重跑,CANDIDATE_NOT_RUN
+U19-C02,U19-C02-R4P02,节点样式,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,任务确认、UNKNOWN及预算；取消不重跑,CANDIDATE_NOT_RUN
+U19-C02,U19-C02-R4P03,缩放,E3_INTERACTION,registered capability ref or finite visual preset,不增权限；有界动效，减少动态优先；真实操作独立,任务确认、UNKNOWN及预算；取消不重跑,CANDIDATE_NOT_RUN
+U19-C03,U19-C03-R4P01,字段顺序,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,任务确认、UNKNOWN及预算；取消不重跑,CANDIDATE_NOT_RUN
+U19-C03,U19-C03-R4P02,差异样式,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,任务确认、UNKNOWN及预算；取消不重跑,CANDIDATE_NOT_RUN
+U19-C03,U19-C03-R4P03,尺寸,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,任务确认、UNKNOWN及预算；取消不重跑,CANDIDATE_NOT_RUN
+U19-C04,U19-C04-R4P01,位置,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,任务确认、UNKNOWN及预算；取消不重跑,CANDIDATE_NOT_RUN
+U19-C04,U19-C04-R4P02,外观,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,任务确认、UNKNOWN及预算；取消不重跑,CANDIDATE_NOT_RUN
+U19-C04,U19-C04-R4P03,文案,E1_COPY,bounded plain text or registered copy token,禁止伪造状态/金额/资格；必要披露不可删,任务确认、UNKNOWN及预算；取消不重跑,CANDIDATE_NOT_RUN
+U20-C01,U20-C01-R4P01,网格,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,真实模型资格及报价；不静默换收费模型,CANDIDATE_NOT_RUN
+U20-C01,U20-C01-R4P02,图标,E1_ASSET,approved asset_ref+revision,许可、alt、扫描；无外链脚本,真实模型资格及报价；不静默换收费模型,CANDIDATE_NOT_RUN
+U20-C01,U20-C01-R4P03,徽标外观,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,真实模型资格及报价；不静默换收费模型,CANDIDATE_NOT_RUN
+U20-C02,U20-C02-R4P01,布局,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,真实模型资格及报价；不静默换收费模型,CANDIDATE_NOT_RUN
+U20-C02,U20-C02-R4P02,排序展示,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,真实模型资格及报价；不静默换收费模型,CANDIDATE_NOT_RUN
+U20-C02,U20-C02-R4P03,标签,E1_COPY,bounded plain text or registered copy token,禁止伪造状态/金额/资格；必要披露不可删,真实模型资格及报价；不静默换收费模型,CANDIDATE_NOT_RUN
+U20-C03,U20-C03-R4P01,表格或分组,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,真实模型资格及报价；不静默换收费模型,CANDIDATE_NOT_RUN
+U20-C03,U20-C03-R4P02,引用,REVIEW_REQUIRED,typed mapping unresolved,不明属性禁止发布；需具体语义审核,真实模型资格及报价；不静默换收费模型,CANDIDATE_NOT_RUN
+U20-C03,U20-C03-R4P03,折叠,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,真实模型资格及报价；不静默换收费模型,CANDIDATE_NOT_RUN
+U20-C04,U20-C04-R4P01,按钮样式,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,真实模型资格及报价；不静默换收费模型,CANDIDATE_NOT_RUN
+U20-C04,U20-C04-R4P02,位置,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,真实模型资格及报价；不静默换收费模型,CANDIDATE_NOT_RUN
+U20-C04,U20-C04-R4P03,提示,E1_COPY,bounded plain text or registered copy token,禁止伪造状态/金额/资格；必要披露不可删,真实模型资格及报价；不静默换收费模型,CANDIDATE_NOT_RUN
+U21-C01,U21-C01-R4P01,排列,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,合同权益、合法价格、必要披露不被隐藏,CANDIDATE_NOT_RUN
+U21-C01,U21-C01-R4P02,颜色,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,合同权益、合法价格、必要披露不被隐藏,CANDIDATE_NOT_RUN
+U21-C01,U21-C01-R4P03,权益呈现,E0_DISPLAY_FORMAT,registered format/token; authority value/unit/threshold immutable,显示值/口径/阈值不得改；格式必须保真,合同权益、合法价格、必要披露不被隐藏,CANDIDATE_NOT_RUN
+U21-C02,U21-C02-R4P01,行列布局,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,合同权益、合法价格、必要披露不被隐藏,CANDIDATE_NOT_RUN
+U21-C02,U21-C02-R4P02,图例,E0_DISPLAY_FORMAT,registered format/token; authority value/unit/threshold immutable,显示值/口径/阈值不得改；格式必须保真,合同权益、合法价格、必要披露不被隐藏,CANDIDATE_NOT_RUN
+U21-C02,U21-C02-R4P03,折叠,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,合同权益、合法价格、必要披露不被隐藏,CANDIDATE_NOT_RUN
+U21-C03,U21-C03-R4P01,位置,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,合同权益、合法价格、必要披露不被隐藏,CANDIDATE_NOT_RUN
+U21-C03,U21-C03-R4P02,文案,E1_COPY,bounded plain text or registered copy token,禁止伪造状态/金额/资格；必要披露不可删,合同权益、合法价格、必要披露不被隐藏,CANDIDATE_NOT_RUN
+U21-C03,U21-C03-R4P03,样式,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,合同权益、合法价格、必要披露不被隐藏,CANDIDATE_NOT_RUN
+U21-C04,U21-C04-R4P01,版式,REVIEW_REQUIRED,typed mapping unresolved,不明属性禁止发布；需具体语义审核,合同权益、合法价格、必要披露不被隐藏,CANDIDATE_NOT_RUN
+U21-C04,U21-C04-R4P02,位置,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,合同权益、合法价格、必要披露不被隐藏,CANDIDATE_NOT_RUN
+U21-C04,U21-C04-R4P03,字号,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,合同权益、合法价格、必要披露不被隐藏,CANDIDATE_NOT_RUN
+U22-C01,U22-C01-R4P01,布局,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,实际订单、费用、支付许可；生产门关闭,CANDIDATE_NOT_RUN
+U22-C01,U22-C01-R4P02,数字样式,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,实际订单、费用、支付许可；生产门关闭,CANDIDATE_NOT_RUN
+U22-C01,U22-C01-R4P03,单位显示,E0_DISPLAY_FORMAT,registered format/token; authority value/unit/threshold immutable,显示值/口径/阈值不得改；格式必须保真,实际订单、费用、支付许可；生产门关闭,CANDIDATE_NOT_RUN
+U22-C02,U22-C02-R4P01,排序展示,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,实际订单、费用、支付许可；生产门关闭,CANDIDATE_NOT_RUN
+U22-C02,U22-C02-R4P02,图标,E1_ASSET,approved asset_ref+revision,许可、alt、扫描；无外链脚本,实际订单、费用、支付许可；生产门关闭,CANDIDATE_NOT_RUN
+U22-C02,U22-C02-R4P03,标签,E1_COPY,bounded plain text or registered copy token,禁止伪造状态/金额/资格；必要披露不可删,实际订单、费用、支付许可；生产门关闭,CANDIDATE_NOT_RUN
+U22-C03,U22-C03-R4P01,分组,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,实际订单、费用、支付许可；生产门关闭,CANDIDATE_NOT_RUN
+U22-C03,U22-C03-R4P02,按钮样式,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,实际订单、费用、支付许可；生产门关闭,CANDIDATE_NOT_RUN
+U22-C03,U22-C03-R4P03,位置,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,实际订单、费用、支付许可；生产门关闭,CANDIDATE_NOT_RUN
+U22-C04,U22-C04-R4P01,字段布局,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,实际订单、费用、支付许可；生产门关闭,CANDIDATE_NOT_RUN
+U22-C04,U22-C04-R4P02,字号,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,实际订单、费用、支付许可；生产门关闭,CANDIDATE_NOT_RUN
+U22-C04,U22-C04-R4P03,尺寸,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,实际订单、费用、支付许可；生产门关闭,CANDIDATE_NOT_RUN
+U23-C01,U23-C01-R4P01,列顺序,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,金额与YC分离；申诉入口保留；不造退款,CANDIDATE_NOT_RUN
+U23-C01,U23-C01-R4P02,筛选布局,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,金额与YC分离；申诉入口保留；不造退款,CANDIDATE_NOT_RUN
+U23-C01,U23-C01-R4P03,密度,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,金额与YC分离；申诉入口保留；不造退款,CANDIDATE_NOT_RUN
+U23-C02,U23-C02-R4P01,分组,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,金额与YC分离；申诉入口保留；不造退款,CANDIDATE_NOT_RUN
+U23-C02,U23-C02-R4P02,状态图例,E0_DISPLAY_FORMAT,registered format/token; authority value/unit/threshold immutable,显示值/口径/阈值不得改；格式必须保真,金额与YC分离；申诉入口保留；不造退款,CANDIDATE_NOT_RUN
+U23-C02,U23-C02-R4P03,字段布局,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,金额与YC分离；申诉入口保留；不造退款,CANDIDATE_NOT_RUN
+U23-C03,U23-C03-R4P01,标签,E1_COPY,bounded plain text or registered copy token,禁止伪造状态/金额/资格；必要披露不可删,金额与YC分离；申诉入口保留；不造退款,CANDIDATE_NOT_RUN
+U23-C03,U23-C03-R4P02,排列,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,金额与YC分离；申诉入口保留；不造退款,CANDIDATE_NOT_RUN
+U23-C03,U23-C03-R4P03,提示,E1_COPY,bounded plain text or registered copy token,禁止伪造状态/金额/资格；必要披露不可删,金额与YC分离；申诉入口保留；不造退款,CANDIDATE_NOT_RUN
+U23-C04,U23-C04-R4P01,时间线样式,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,金额与YC分离；申诉入口保留；不造退款,CANDIDATE_NOT_RUN
+U23-C04,U23-C04-R4P02,位置,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,金额与YC分离；申诉入口保留；不造退款,CANDIDATE_NOT_RUN
+U23-C04,U23-C04-R4P03,文案,E1_COPY,bounded plain text or registered copy token,禁止伪造状态/金额/资格；必要披露不可删,金额与YC分离；申诉入口保留；不造退款,CANDIDATE_NOT_RUN
+U24-C01,U24-C01-R4P01,筛选布局,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,年度/院校来源；不披露不造值,CANDIDATE_NOT_RUN
+U24-C01,U24-C01-R4P02,标签,E1_COPY,bounded plain text or registered copy token,禁止伪造状态/金额/资格；必要披露不可删,年度/院校来源；不披露不造值,CANDIDATE_NOT_RUN
+U24-C01,U24-C01-R4P03,密度,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,年度/院校来源；不披露不造值,CANDIDATE_NOT_RUN
+U24-C02,U24-C02-R4P01,列顺序,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,年度/院校来源；不披露不造值,CANDIDATE_NOT_RUN
+U24-C02,U24-C02-R4P02,折叠,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,年度/院校来源；不披露不造值,CANDIDATE_NOT_RUN
+U24-C02,U24-C02-R4P03,样式,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,年度/院校来源；不披露不造值,CANDIDATE_NOT_RUN
+U24-C03,U24-C03-R4P01,卡片,REVIEW_REQUIRED,typed mapping unresolved,不明属性禁止发布；需具体语义审核,年度/院校来源；不披露不造值,CANDIDATE_NOT_RUN
+U24-C03,U24-C03-R4P02,来源位置,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,年度/院校来源；不披露不造值,CANDIDATE_NOT_RUN
+U24-C03,U24-C03-R4P03,日期样式,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,年度/院校来源；不披露不造值,CANDIDATE_NOT_RUN
+U24-C04,U24-C04-R4P01,位置,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,年度/院校来源；不披露不造值,CANDIDATE_NOT_RUN
+U24-C04,U24-C04-R4P02,按钮,REVIEW_REQUIRED,typed mapping unresolved,不明属性禁止发布；需具体语义审核,年度/院校来源；不披露不造值,CANDIDATE_NOT_RUN
+U24-C04,U24-C04-R4P03,提示,E1_COPY,bounded plain text or registered copy token,禁止伪造状态/金额/资格；必要披露不可删,年度/院校来源；不披露不造值,CANDIDATE_NOT_RUN
+U25-C01,U25-C01-R4P01,字段布局,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,规则版本及量纲；材料回执与模拟成绩分离,CANDIDATE_NOT_RUN
+U25-C01,U25-C01-R4P02,单位样式,E0_DISPLAY_FORMAT,registered format/token; authority value/unit/threshold immutable,显示值/口径/阈值不得改；格式必须保真,规则版本及量纲；材料回执与模拟成绩分离,CANDIDATE_NOT_RUN
+U25-C01,U25-C01-R4P03,说明,E1_COPY,bounded plain text or registered copy token,禁止伪造状态/金额/资格；必要披露不可删,规则版本及量纲；材料回执与模拟成绩分离,CANDIDATE_NOT_RUN
+U25-C02,U25-C02-R4P01,卡片或列表,REVIEW_REQUIRED,typed mapping unresolved,不明属性禁止发布；需具体语义审核,规则版本及量纲；材料回执与模拟成绩分离,CANDIDATE_NOT_RUN
+U25-C02,U25-C02-R4P02,状态样式,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,规则版本及量纲；材料回执与模拟成绩分离,CANDIDATE_NOT_RUN
+U25-C02,U25-C02-R4P03,分组,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,规则版本及量纲；材料回执与模拟成绩分离,CANDIDATE_NOT_RUN
+U25-C03,U25-C03-R4P01,视图,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,规则版本及量纲；材料回执与模拟成绩分离,CANDIDATE_NOT_RUN
+U25-C03,U25-C03-R4P02,色板,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,规则版本及量纲；材料回执与模拟成绩分离,CANDIDATE_NOT_RUN
+U25-C03,U25-C03-R4P03,密度,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,规则版本及量纲；材料回执与模拟成绩分离,CANDIDATE_NOT_RUN
+U25-C04,U25-C04-R4P01,位置,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,规则版本及量纲；材料回执与模拟成绩分离,CANDIDATE_NOT_RUN
+U25-C04,U25-C04-R4P02,按钮,REVIEW_REQUIRED,typed mapping unresolved,不明属性禁止发布；需具体语义审核,规则版本及量纲；材料回执与模拟成绩分离,CANDIDATE_NOT_RUN
+U25-C04,U25-C04-R4P03,提示,E1_COPY,bounded plain text or registered copy token,禁止伪造状态/金额/资格；必要披露不可删,规则版本及量纲；材料回执与模拟成绩分离,CANDIDATE_NOT_RUN
+U26-C01,U26-C01-R4P01,布局,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,明确共享、在线状态与撤回；禁止默认分享,CANDIDATE_NOT_RUN
+U26-C01,U26-C01-R4P02,卡片,REVIEW_REQUIRED,typed mapping unresolved,不明属性禁止发布；需具体语义审核,明确共享、在线状态与撤回；禁止默认分享,CANDIDATE_NOT_RUN
+U26-C01,U26-C01-R4P03,筛选,E3_INTERACTION,registered capability ref or finite visual preset,不增权限；有界动效，减少动态优先；真实操作独立,明确共享、在线状态与撤回；禁止默认分享,CANDIDATE_NOT_RUN
+U26-C02,U26-C02-R4P01,排序展示,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,明确共享、在线状态与撤回；禁止默认分享,CANDIDATE_NOT_RUN
+U26-C02,U26-C02-R4P02,标签,E1_COPY,bounded plain text or registered copy token,禁止伪造状态/金额/资格；必要披露不可删,明确共享、在线状态与撤回；禁止默认分享,CANDIDATE_NOT_RUN
+U26-C02,U26-C02-R4P03,密度,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,明确共享、在线状态与撤回；禁止默认分享,CANDIDATE_NOT_RUN
+U26-C03,U26-C03-R4P01,字段排列,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,明确共享、在线状态与撤回；禁止默认分享,CANDIDATE_NOT_RUN
+U26-C03,U26-C03-R4P02,说明,E1_COPY,bounded plain text or registered copy token,禁止伪造状态/金额/资格；必要披露不可删,明确共享、在线状态与撤回；禁止默认分享,CANDIDATE_NOT_RUN
+U26-C03,U26-C03-R4P03,尺寸,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,明确共享、在线状态与撤回；禁止默认分享,CANDIDATE_NOT_RUN
+U26-C04,U26-C04-R4P01,位置,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,明确共享、在线状态与撤回；禁止默认分享,CANDIDATE_NOT_RUN
+U26-C04,U26-C04-R4P02,样式,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,明确共享、在线状态与撤回；禁止默认分享,CANDIDATE_NOT_RUN
+U26-C04,U26-C04-R4P03,文案,E1_COPY,bounded plain text or registered copy token,禁止伪造状态/金额/资格；必要披露不可删,明确共享、在线状态与撤回；禁止默认分享,CANDIDATE_NOT_RUN
+U27-C01,U27-C01-R4P01,分组,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,最后身份、数据权利、撤回与删除不隐藏,CANDIDATE_NOT_RUN
+U27-C01,U27-C01-R4P02,排序,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,最后身份、数据权利、撤回与删除不隐藏,CANDIDATE_NOT_RUN
+U27-C01,U27-C01-R4P03,图标,E1_ASSET,approved asset_ref+revision,许可、alt、扫描；无外链脚本,最后身份、数据权利、撤回与删除不隐藏,CANDIDATE_NOT_RUN
+U27-C02,U27-C02-R4P01,卡片,REVIEW_REQUIRED,typed mapping unresolved,不明属性禁止发布；需具体语义审核,最后身份、数据权利、撤回与删除不隐藏,CANDIDATE_NOT_RUN
+U27-C02,U27-C02-R4P02,状态标签,E0_DISPLAY_FORMAT,registered format/token; authority value/unit/threshold immutable,显示值/口径/阈值不得改；格式必须保真,最后身份、数据权利、撤回与删除不隐藏,CANDIDATE_NOT_RUN
+U27-C02,U27-C02-R4P03,密度,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,最后身份、数据权利、撤回与删除不隐藏,CANDIDATE_NOT_RUN
+U27-C03,U27-C03-R4P01,字段排列,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,最后身份、数据权利、撤回与删除不隐藏,CANDIDATE_NOT_RUN
+U27-C03,U27-C03-R4P02,说明,E1_COPY,bounded plain text or registered copy token,禁止伪造状态/金额/资格；必要披露不可删,最后身份、数据权利、撤回与删除不隐藏,CANDIDATE_NOT_RUN
+U27-C03,U27-C03-R4P03,开关外观,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,最后身份、数据权利、撤回与删除不隐藏,CANDIDATE_NOT_RUN
+U27-C04,U27-C04-R4P01,入口位置,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,最后身份、数据权利、撤回与删除不隐藏,CANDIDATE_NOT_RUN
+U27-C04,U27-C04-R4P02,确认样式,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,最后身份、数据权利、撤回与删除不隐藏,CANDIDATE_NOT_RUN
+U27-C04,U27-C04-R4P03,提示,E1_COPY,bounded plain text or registered copy token,禁止伪造状态/金额/资格；必要披露不可删,最后身份、数据权利、撤回与删除不隐藏,CANDIDATE_NOT_RUN
+U28-C01,U28-C01-R4P01,分组,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,必要通知与可选营销分离；Q7不扩权,CANDIDATE_NOT_RUN
+U28-C01,U28-C01-R4P02,密度,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,必要通知与可选营销分离；Q7不扩权,CANDIDATE_NOT_RUN
+U28-C01,U28-C01-R4P03,时间展示,E0_DISPLAY_FORMAT,registered format/token; authority value/unit/threshold immutable,显示值/口径/阈值不得改；格式必须保真,必要通知与可选营销分离；Q7不扩权,CANDIDATE_NOT_RUN
+U28-C02,U28-C02-R4P01,布局,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,必要通知与可选营销分离；Q7不扩权,CANDIDATE_NOT_RUN
+U28-C02,U28-C02-R4P02,标签,E1_COPY,bounded plain text or registered copy token,禁止伪造状态/金额/资格；必要披露不可删,必要通知与可选营销分离；Q7不扩权,CANDIDATE_NOT_RUN
+U28-C02,U28-C02-R4P03,开关外观,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,必要通知与可选营销分离；Q7不扩权,CANDIDATE_NOT_RUN
+U28-C03,U28-C03-R4P01,分类,REVIEW_REQUIRED,typed mapping unresolved,不明属性禁止发布；需具体语义审核,必要通知与可选营销分离；Q7不扩权,CANDIDATE_NOT_RUN
+U28-C03,U28-C03-R4P02,卡片,REVIEW_REQUIRED,typed mapping unresolved,不明属性禁止发布；需具体语义审核,必要通知与可选营销分离；Q7不扩权,CANDIDATE_NOT_RUN
+U28-C03,U28-C03-R4P03,搜索,REVIEW_REQUIRED,typed mapping unresolved,不明属性禁止发布；需具体语义审核,必要通知与可选营销分离；Q7不扩权,CANDIDATE_NOT_RUN
+U28-C04,U28-C04-R4P01,字段排列,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,必要通知与可选营销分离；Q7不扩权,CANDIDATE_NOT_RUN
+U28-C04,U28-C04-R4P02,提示,E1_COPY,bounded plain text or registered copy token,禁止伪造状态/金额/资格；必要披露不可删,必要通知与可选营销分离；Q7不扩权,CANDIDATE_NOT_RUN
+U28-C04,U28-C04-R4P03,状态图例,E0_DISPLAY_FORMAT,registered format/token; authority value/unit/threshold immutable,显示值/口径/阈值不得改；格式必须保真,必要通知与可选营销分离；Q7不扩权,CANDIDATE_NOT_RUN
+U29-C01,U29-C01-R4P01,输入工具栏,E3_INTERACTION,registered capability ref or finite visual preset,不增权限；有界动效，减少动态优先；真实操作独立,媒体授权与识别确认；考场禁解题,CANDIDATE_NOT_RUN
+U29-C01,U29-C01-R4P02,布局,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,媒体授权与识别确认；考场禁解题,CANDIDATE_NOT_RUN
+U29-C01,U29-C01-R4P03,字号,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,媒体授权与识别确认；考场禁解题,CANDIDATE_NOT_RUN
+U29-C02,U29-C02-R4P01,尺寸,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,媒体授权与识别确认；考场禁解题,CANDIDATE_NOT_RUN
+U29-C02,U29-C02-R4P02,播放控制,E3_INTERACTION,registered capability ref or finite visual preset,不增权限；有界动效，减少动态优先；真实操作独立,媒体授权与识别确认；考场禁解题,CANDIDATE_NOT_RUN
+U29-C02,U29-C02-R4P03,缩放,E3_INTERACTION,registered capability ref or finite visual preset,不增权限；有界动效，减少动态优先；真实操作独立,媒体授权与识别确认；考场禁解题,CANDIDATE_NOT_RUN
+U29-C03,U29-C03-R4P01,置信标识样式,E0_DISPLAY_FORMAT,registered format/token; authority value/unit/threshold immutable,显示值/口径/阈值不得改；格式必须保真,媒体授权与识别确认；考场禁解题,CANDIDATE_NOT_RUN
+U29-C03,U29-C03-R4P02,位置,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,媒体授权与识别确认；考场禁解题,CANDIDATE_NOT_RUN
+U29-C03,U29-C03-R4P03,展开,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,媒体授权与识别确认；考场禁解题,CANDIDATE_NOT_RUN
+U29-C04,U29-C04-R4P01,分组,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,媒体授权与识别确认；考场禁解题,CANDIDATE_NOT_RUN
+U29-C04,U29-C04-R4P02,图标,E1_ASSET,approved asset_ref+revision,许可、alt、扫描；无外链脚本,媒体授权与识别确认；考场禁解题,CANDIDATE_NOT_RUN
+U29-C04,U29-C04-R4P03,入口,E3_INTERACTION,registered capability ref or finite visual preset,不增权限；有界动效，减少动态优先；真实操作独立,媒体授权与识别确认；考场禁解题,CANDIDATE_NOT_RUN
+U30-C01,U30-C01-R4P01,控制栏,E3_INTERACTION,registered capability ref or finite visual preset,不增权限；有界动效，减少动态优先；真实操作独立,微课审核、任务预算、原回执；播放器非掌握,CANDIDATE_NOT_RUN
+U30-C01,U30-C01-R4P02,字幕样式,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,微课审核、任务预算、原回执；播放器非掌握,CANDIDATE_NOT_RUN
+U30-C01,U30-C01-R4P03,布局,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,微课审核、任务预算、原回执；播放器非掌握,CANDIDATE_NOT_RUN
+U30-C02,U30-C02-R4P01,标签,E1_COPY,bounded plain text or registered copy token,禁止伪造状态/金额/资格；必要披露不可删,微课审核、任务预算、原回执；播放器非掌握,CANDIDATE_NOT_RUN
+U30-C02,U30-C02-R4P02,密度,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,微课审核、任务预算、原回执；播放器非掌握,CANDIDATE_NOT_RUN
+U30-C02,U30-C02-R4P03,位置,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,微课审核、任务预算、原回执；播放器非掌握,CANDIDATE_NOT_RUN
+U30-C03,U30-C03-R4P01,卡片布局,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,微课审核、任务预算、原回执；播放器非掌握,CANDIDATE_NOT_RUN
+U30-C03,U30-C03-R4P02,排序展示,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,微课审核、任务预算、原回执；播放器非掌握,CANDIDATE_NOT_RUN
+U30-C03,U30-C03-R4P03,图标,E1_ASSET,approved asset_ref+revision,许可、alt、扫描；无外链脚本,微课审核、任务预算、原回执；播放器非掌握,CANDIDATE_NOT_RUN
+U30-C04,U30-C04-R4P01,入口,E3_INTERACTION,registered capability ref or finite visual preset,不增权限；有界动效，减少动态优先；真实操作独立,微课审核、任务预算、原回执；播放器非掌握,CANDIDATE_NOT_RUN
+U30-C04,U30-C04-R4P02,提示,E1_COPY,bounded plain text or registered copy token,禁止伪造状态/金额/资格；必要披露不可删,微课审核、任务预算、原回执；播放器非掌握,CANDIDATE_NOT_RUN
+U30-C04,U30-C04-R4P03,样式,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,微课审核、任务预算、原回执；播放器非掌握,CANDIDATE_NOT_RUN
+U31-C01,U31-C01-R4P01,分组,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,教师资质与成员scope；无默认私人数据,CANDIDATE_NOT_RUN
+U31-C01,U31-C01-R4P02,布局,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,教师资质与成员scope；无默认私人数据,CANDIDATE_NOT_RUN
+U31-C01,U31-C01-R4P03,图标,E1_ASSET,approved asset_ref+revision,许可、alt、扫描；无外链脚本,教师资质与成员scope；无默认私人数据,CANDIDATE_NOT_RUN
+U31-C02,U31-C02-R4P01,列顺序,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,教师资质与成员scope；无默认私人数据,CANDIDATE_NOT_RUN
+U31-C02,U31-C02-R4P02,聚合图型,REVIEW_REQUIRED,typed mapping unresolved,不明属性禁止发布；需具体语义审核,教师资质与成员scope；无默认私人数据,CANDIDATE_NOT_RUN
+U31-C02,U31-C02-R4P03,密度,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,教师资质与成员scope；无默认私人数据,CANDIDATE_NOT_RUN
+U31-C03,U31-C03-R4P01,字段布局,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,教师资质与成员scope；无默认私人数据,CANDIDATE_NOT_RUN
+U31-C03,U31-C03-R4P02,提示,E1_COPY,bounded plain text or registered copy token,禁止伪造状态/金额/资格；必要披露不可删,教师资质与成员scope；无默认私人数据,CANDIDATE_NOT_RUN
+U31-C03,U31-C03-R4P03,尺寸,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,教师资质与成员scope；无默认私人数据,CANDIDATE_NOT_RUN
+U31-C04,U31-C04-R4P01,标签,E1_COPY,bounded plain text or registered copy token,禁止伪造状态/金额/资格；必要披露不可删,教师资质与成员scope；无默认私人数据,CANDIDATE_NOT_RUN
+U31-C04,U31-C04-R4P02,位置,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,教师资质与成员scope；无默认私人数据,CANDIDATE_NOT_RUN
+U31-C04,U31-C04-R4P03,样式,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,教师资质与成员scope；无默认私人数据,CANDIDATE_NOT_RUN
+U32-C01,U32-C01-R4P01,步骤条,REVIEW_REQUIRED,typed mapping unresolved,不明属性禁止发布；需具体语义审核,思考→实验→独立检验；锁及阶段真实,CANDIDATE_NOT_RUN
+U32-C01,U32-C01-R4P02,标签,E1_COPY,bounded plain text or registered copy token,禁止伪造状态/金额/资格；必要披露不可删,思考→实验→独立检验；锁及阶段真实,CANDIDATE_NOT_RUN
+U32-C01,U32-C01-R4P03,布局,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,思考→实验→独立检验；锁及阶段真实,CANDIDATE_NOT_RUN
+U32-C02,U32-C02-R4P01,宽度,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,思考→实验→独立检验；锁及阶段真实,CANDIDATE_NOT_RUN
+U32-C02,U32-C02-R4P02,工具栏,E3_INTERACTION,registered capability ref or finite visual preset,不增权限；有界动效，减少动态优先；真实操作独立,思考→实验→独立检验；锁及阶段真实,CANDIDATE_NOT_RUN
+U32-C02,U32-C02-R4P03,提示,E1_COPY,bounded plain text or registered copy token,禁止伪造状态/金额/资格；必要披露不可删,思考→实验→独立检验；锁及阶段真实,CANDIDATE_NOT_RUN
+U32-C03,U32-C03-R4P01,位置,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,思考→实验→独立检验；锁及阶段真实,CANDIDATE_NOT_RUN
+U32-C03,U32-C03-R4P02,样式,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,思考→实验→独立检验；锁及阶段真实,CANDIDATE_NOT_RUN
+U32-C03,U32-C03-R4P03,图标,E1_ASSET,approved asset_ref+revision,许可、alt、扫描；无外链脚本,思考→实验→独立检验；锁及阶段真实,CANDIDATE_NOT_RUN
+U32-C04,U32-C04-R4P01,提示外观,E1_COPY,bounded plain text or registered copy token,禁止伪造状态/金额/资格；必要披露不可删,思考→实验→独立检验；锁及阶段真实,CANDIDATE_NOT_RUN
+U32-C04,U32-C04-R4P02,布局,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,思考→实验→独立检验；锁及阶段真实,CANDIDATE_NOT_RUN
+U32-C04,U32-C04-R4P03,字号,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,思考→实验→独立检验；锁及阶段真实,CANDIDATE_NOT_RUN
+U33-C01,U33-C01-R4P01,密度,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,真实证据与复评；撤回不泄露,CANDIDATE_NOT_RUN
+U33-C01,U33-C01-R4P02,排列,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,真实证据与复评；撤回不泄露,CANDIDATE_NOT_RUN
+U33-C01,U33-C01-R4P03,定位样式,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,真实证据与复评；撤回不泄露,CANDIDATE_NOT_RUN
+U33-C02,U33-C02-R4P01,表格,REVIEW_REQUIRED,typed mapping unresolved,不明属性禁止发布；需具体语义审核,真实证据与复评；撤回不泄露,CANDIDATE_NOT_RUN
+U33-C02,U33-C02-R4P02,图例,E0_DISPLAY_FORMAT,registered format/token; authority value/unit/threshold immutable,显示值/口径/阈值不得改；格式必须保真,真实证据与复评；撤回不泄露,CANDIDATE_NOT_RUN
+U33-C02,U33-C02-R4P03,折叠,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,真实证据与复评；撤回不泄露,CANDIDATE_NOT_RUN
+U33-C03,U33-C03-R4P01,字段排列,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,真实证据与复评；撤回不泄露,CANDIDATE_NOT_RUN
+U33-C03,U33-C03-R4P02,提示,E1_COPY,bounded plain text or registered copy token,禁止伪造状态/金额/资格；必要披露不可删,真实证据与复评；撤回不泄露,CANDIDATE_NOT_RUN
+U33-C03,U33-C03-R4P03,样式,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,真实证据与复评；撤回不泄露,CANDIDATE_NOT_RUN
+U33-C04,U33-C04-R4P01,布局,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,真实证据与复评；撤回不泄露,CANDIDATE_NOT_RUN
+U33-C04,U33-C04-R4P02,状态标签,E0_DISPLAY_FORMAT,registered format/token; authority value/unit/threshold immutable,显示值/口径/阈值不得改；格式必须保真,真实证据与复评；撤回不泄露,CANDIDATE_NOT_RUN
+U33-C04,U33-C04-R4P03,日期格式,E0_DISPLAY_FORMAT,registered format/token; authority value/unit/threshold immutable,显示值/口径/阈值不得改；格式必须保真,真实证据与复评；撤回不泄露,CANDIDATE_NOT_RUN
+U34-C01,U34-C01-R4P01,排列,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,参数域、求解器、轨迹独立；视觉仅投影,CANDIDATE_NOT_RUN
+U34-C01,U34-C01-R4P02,单位样式,E0_DISPLAY_FORMAT,registered format/token; authority value/unit/threshold immutable,显示值/口径/阈值不得改；格式必须保真,参数域、求解器、轨迹独立；视觉仅投影,CANDIDATE_NOT_RUN
+U34-C01,U34-C01-R4P03,控件外观,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,参数域、求解器、轨迹独立；视觉仅投影,CANDIDATE_NOT_RUN
+U34-C02,U34-C02-R4P01,按钮位置,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,参数域、求解器、轨迹独立；视觉仅投影,CANDIDATE_NOT_RUN
+U34-C02,U34-C02-R4P02,状态提示,E1_COPY,bounded plain text or registered copy token,禁止伪造状态/金额/资格；必要披露不可删,参数域、求解器、轨迹独立；视觉仅投影,CANDIDATE_NOT_RUN
+U34-C02,U34-C02-R4P03,样式,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,参数域、求解器、轨迹独立；视觉仅投影,CANDIDATE_NOT_RUN
+U34-C03,U34-C03-R4P01,图型,REVIEW_REQUIRED,typed mapping unresolved,不明属性禁止发布；需具体语义审核,参数域、求解器、轨迹独立；视觉仅投影,CANDIDATE_NOT_RUN
+U34-C03,U34-C03-R4P02,图例,E0_DISPLAY_FORMAT,registered format/token; authority value/unit/threshold immutable,显示值/口径/阈值不得改；格式必须保真,参数域、求解器、轨迹独立；视觉仅投影,CANDIDATE_NOT_RUN
+U34-C03,U34-C03-R4P03,色板,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,参数域、求解器、轨迹独立；视觉仅投影,CANDIDATE_NOT_RUN
+U34-C04,U34-C04-R4P01,分组,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,参数域、求解器、轨迹独立；视觉仅投影,CANDIDATE_NOT_RUN
+U34-C04,U34-C04-R4P02,引用位置,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,参数域、求解器、轨迹独立；视觉仅投影,CANDIDATE_NOT_RUN
+U34-C04,U34-C04-R4P03,折叠,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,参数域、求解器、轨迹独立；视觉仅投影,CANDIDATE_NOT_RUN
+U35-C01,U35-C01-R4P01,布局,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,学情证据成熟度、分母与建议确认,CANDIDATE_NOT_RUN
+U35-C01,U35-C01-R4P02,图型,REVIEW_REQUIRED,typed mapping unresolved,不明属性禁止发布；需具体语义审核,学情证据成熟度、分母与建议确认,CANDIDATE_NOT_RUN
+U35-C01,U35-C01-R4P03,色板,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,学情证据成熟度、分母与建议确认,CANDIDATE_NOT_RUN
+U35-C02,U35-C02-R4P01,分组,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,学情证据成熟度、分母与建议确认,CANDIDATE_NOT_RUN
+U35-C02,U35-C02-R4P02,标签,E1_COPY,bounded plain text or registered copy token,禁止伪造状态/金额/资格；必要披露不可删,学情证据成熟度、分母与建议确认,CANDIDATE_NOT_RUN
+U35-C02,U35-C02-R4P03,排序展示,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,学情证据成熟度、分母与建议确认,CANDIDATE_NOT_RUN
+U35-C03,U35-C03-R4P01,抽屉宽度,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,学情证据成熟度、分母与建议确认,CANDIDATE_NOT_RUN
+U35-C03,U35-C03-R4P02,字段排序,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,学情证据成熟度、分母与建议确认,CANDIDATE_NOT_RUN
+U35-C03,U35-C03-R4P03,引用样式,E1_TOKEN,approved design token; responsive range candidate,对比、200%缩放、焦点及可读性,学情证据成熟度、分母与建议确认,CANDIDATE_NOT_RUN
+U35-C04,U35-C04-R4P01,位置,E2_LAYOUT,registered enum/order of stable component IDs,必需路径及阅读顺序；不改权威排序/题序,学情证据成熟度、分母与建议确认,CANDIDATE_NOT_RUN
+U35-C04,U35-C04-R4P02,按钮,REVIEW_REQUIRED,typed mapping unresolved,不明属性禁止发布；需具体语义审核,学情证据成熟度、分母与建议确认,CANDIDATE_NOT_RUN
+U35-C04,U35-C04-R4P03,提示,E1_COPY,bounded plain text or registered copy token,禁止伪造状态/金额/资格；必要披露不可删,学情证据成熟度、分母与建议确认,CANDIDATE_NOT_RUN

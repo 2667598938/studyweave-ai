@@ -1,3 +1,7 @@
+# 全栈低代码 R4 签核（2026-12-04）
+R4 Q1–Q10批准候选合同；授权独立研究分支归档。67族首轮候选、207字段、67动作绑定、66事件候选、59页面、143组件、437属性；32项实际软件验收NOT_RUN，41项本地结构核验通过。实际运行时分母UNKNOWN。Owner补充具体动画研究；仅远端逐文件核验后开始R5三轨。OWNER-02 Q7暂缓、OWNER-CROSS 0/24、LEARN-CROSS及S7保留；10 PAUSED/0 READY，不开发、不修改main，新增研究单独授权。见[签核](OWNER-19-R2-fullstack-R4/owner-signoff.md)、[核验记录](OWNER-19-R2-fullstack-R4/archive-verification.md)。
+
+## 历史状态（原样保留）
 # 全栈低代码 R3 签核（2026-12-04）
 历史归档门已由Owner明确验收，46项隔离保留，不阻纯产品研究。R3 Q1–Q10批准候选合同，授权独立研究分支归档；96项实际软件验收NOT_RUN，34项合成参考核查，OWNER-CROSS仍0/24。参见 [签核](OWNER-19-R2-fullstack-R3/owner-signoff.md)、[核验记录](OWNER-19-R2-fullstack-R3/archive-verification.md)。远端逐文件核验后继续R4三轨研究。OWNER-02 Q7暂缓、LEARN-CROSS及S7门保持；10 PAUSED/0 READY；不开发、不修改main；新研究另行授权。
 

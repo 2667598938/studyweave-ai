@@ -1,0 +1,13 @@
+﻿metric_ref,title,family_refs,formula,grain,unit,window_version,exclusion,unknown_handling
+M01,净学习时长,PLAN-05,合法不重叠净学习秒数,focus segment,秒,本人合法时区半开日窗,休息、暂停、待核不混入；自报分列,未覆盖显示PARTIAL
+M02,计划任务完成率,PLAN-04,已完成合法任务/同版本窗口内适用任务,task_id,比例,明确plan rev和观察窗口,取消、延期、跳过按合同分类,分母0/未知拒算
+M03,独立作答正确率,PRACTICE-02;PRACTICE-04,合格已评分独立题目正确数/合格已评分独立题目数,attempt/item,比例,题目及rubric版本、水位,提示曝光、待评及作废分列,分母0/未知拒算；部分不冒充整卷
+M04,知识资产范围覆盖,LEARN-01;OWNER-05,已合格资产适用映射/真实正式范围分母,scope/concept revision,比例,考科、院校、年度、正式来源,目录候选不等正文；四学科父级去重,真实分母未核不出百分比
+M05,实验合格交付率,LEARN-04;OWNER-07,真实验证通过运行/成熟且适用的运行,run_id,比例,scene+solver rev，成熟窗,动画结束非验证通过,未核/取消分列
+M06,用户实际扣YC,ACCOUNT-04;OWNER-18,稳定execution已确认实扣YC之和,execution_id,整数YC,同env、同水位、合法范围,不叠父子run、attempt、lot；未知基准另列,已知小计+UNKNOWN数量
+M07,钱包守恒,OWNER-18,issued与当前互斥lot分配A+He+Hr+C+X+V逐grant相等,grant_id,整数YC,同水位和env,不叠历史父lot；冻结不是回收,任一缺证不可判定
+M08,资金退款率,OWNER-17,真实合格已退本金/同口径原付款本金,payment+remedy share,比例（同币种）,原付款集合及成熟窗,YC恢复非现金退款；不跨币种相加,分母缺失/0拒算
+M09,活动履约率,OWNER-24,有真实已兑现回执的成熟义务/适用成熟领取义务,stable obligation key,比例,"campaign及benefit, maturity, env",报名、点击、曝光非到账,UNKNOWN和欠发独立
+M10,实验主要结果,OWNER-24,按冻结estimand和分析集估计,随机化单位,注册单位,experiment generation、观察期及分配,灰度不是随机化；缺失、SRM、停止规则分列,未成熟/小样本不推断
+M11,删除义务完成率,OWNER-23,经核真实完成的适用副本义务/应清理义务,deletion obligation,比例,对象、用途及清理水位,不以权利请求已接收替代清理,分母/副本未知不可称全部删除
+M12,发布传播状态,OWNER-19;OWNER-21,实际确认构建/适用已发现构建,build+scope,比例,manifest revision+observed_at,Core head与客户端传播分开,真实运行时分母未知拒报100%

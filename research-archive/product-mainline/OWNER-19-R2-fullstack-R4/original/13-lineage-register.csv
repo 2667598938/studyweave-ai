@@ -1,0 +1,17 @@
+﻿edge_ref,source,target,stable_join_identity,families,authorization_and_semantics,invalidation
+L01,Goal revision,Plan preview,goal_ref+revision,PLAN-01;PLAN-03,本人明确确认；未知日期保留,旧计划保留；影响预览，不静默重排
+L02,Focus segment,Net study time metric,focus_id+segment_id+revision,PLAN-05;PRACTICE-06,本人合法时间片；按时间窗及水位,时间修订触发重算；不得推断掌握
+L03,Paper/item revision,Exam snapshot,paper+rule+scoring+item revisions,PRACTICE-03,锁定合法卷面；答案不随页面投影,撤卷按事故规则；不得静默换题
+L04,Original submission,Grade revision,attempt_id+submission_receipt+rubric_revision,PRACTICE-04,本人提交后；评分用途独立,原答不改；评分修订通知学情
+L05,Grade/review evidence,Learning evidence projection,grade_revision+evidence_watermark,PRACTICE-06,仅已判定合格独立证据,待评不计0；复评重算
+L06,Scene/solver/params,Trace result,scene_revision+solver_rev+run_id+param_hash,LEARN-04;OWNER-07,合法场景及参数域；独立求解,新run不覆盖旧run；视觉播放不写轨迹
+L07,Private document,Index generation,doc_revision+grant_epoch+index_generation,KNOW-02;OWNER-14,读取与索引分别许可,撤权先阻读；墓碑与清理回执
+L08,Index generation,AI context selection,source_revision+purpose+epoch+run_id,AI-03;OWNER-23,当前许可、必要字段、考试门,撤回阻新送达；旧缓存失效
+L09,AI operation,Fee/usage evidence,execution_id+operation_id+usage_revision,AI-04;OWNER-18,真实执行与归一版本,UNKNOWN不造0；迟到证据修订独立
+L10,Product contract,YC monthly grant,contract_id+period_index+BASE,ACCOUNT-02;OWNER-16;OWNER-18,合法合同及原义务,月额策略版本不重复发；不重置账期
+L11,Payment/refund receipt,Refund hold/recovery lot,original_payment+remedy_component+verified_share,OWNER-17;OWNER-18,真实资金及合法回收权威,现金/YC分开，未知不直接释放
+L12,Campaign eligibility,YC grant obligation,env+campaign+beneficiary+benefit+occurrence,OWNER-24;OWNER-18,实际资格、预算、稳定义务,版本升级不重发；通知不做资金权威
+L13,Grant receipt,Notification obligation,domain_receipt+registered_purpose+recipient,OWNER-24;ACCOUNT-06,合法通知用途及渠道许可,通知失败仅补通知；Q7不扩权
+L14,Experiment assignment,Exposure and metric outcome,experiment_id+generation+unit_id,OWNER-24;OWNER-01,固定分配、授权曝光与观察窗,退出和缺失单列；灰度非因果
+L15,Manifest revision,Active configuration projection,manifest_id+revision+build+scope,OWNER-19;OWNER-22,审批绑定差异、Core唯一head,撤权优先于缓存；传播失败分列
+L16,Privacy deletion obligation,Backup restoration eligibility,object_ref+epoch+tombstone_watermark,OWNER-23;OWNER-21,实际墓碑重放与全部适用义务,未知不得恢复对外服务
