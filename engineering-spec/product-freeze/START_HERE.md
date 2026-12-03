@@ -1,3 +1,6 @@
+## P10 练测六族候选交接（工程准备）
+[六切片交接及开放门](../../project-management/preparation/P10-06-PRACTICE-HANDOFF-AND-OPEN-GATES.md) · [49项源锁](../../project-management/preparation/P10-SOURCE-LOCK.csv)。378原验收实际全NOT_RUN，产品签核及原门保持。
+
 ## P9 七科学习候选交接（工程准备）
 [五切片交接与开放门](../../project-management/preparation/P9-05-LEARN-HANDOFF-AND-OPEN-GATES.md) · [53项源锁](../../project-management/preparation/P9-SOURCE-LOCK.csv)。产品签核与实施授权不变，正式范围、资源、计算、模型及软件门禁未关闭。
 
