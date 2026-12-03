@@ -1,0 +1,163 @@
+{
+  "scope": "finite offline arithmetic and set checks; NOT production evaluation; no real models or students",
+  "checks": [
+    {
+      "name": "100 successes Wilson lower",
+      "actual": 0.963,
+      "expected": 0.963,
+      "status": "PASS",
+      "scope": "synthetic_reference_only"
+    },
+    {
+      "name": "300 successes Wilson lower",
+      "actual": 0.9874,
+      "expected": 0.9874,
+      "status": "PASS",
+      "scope": "synthetic_reference_only"
+    },
+    {
+      "name": "zero denominator",
+      "actual": null,
+      "expected": null,
+      "status": "PASS",
+      "scope": "synthetic_reference_only"
+    },
+    {
+      "name": "all abstain correct delivery",
+      "actual": 0.0,
+      "expected": 0.0,
+      "status": "PASS",
+      "scope": "synthetic_reference_only"
+    },
+    {
+      "name": "all abstain coverage",
+      "actual": 0.0,
+      "expected": 0.0,
+      "status": "PASS",
+      "scope": "synthetic_reference_only"
+    },
+    {
+      "name": "all abstain selective accuracy",
+      "actual": null,
+      "expected": null,
+      "status": "PASS",
+      "scope": "synthetic_reference_only"
+    },
+    {
+      "name": "90 published 85 correct planned 100",
+      "actual": 0.85,
+      "expected": 0.85,
+      "status": "PASS",
+      "scope": "synthetic_reference_only"
+    },
+    {
+      "name": "selective accuracy exact fraction",
+      "actual": "17/18",
+      "expected": "17/18",
+      "status": "PASS",
+      "scope": "synthetic_reference_only"
+    },
+    {
+      "name": "coverage",
+      "actual": 0.9,
+      "expected": 0.9,
+      "status": "PASS",
+      "scope": "synthetic_reference_only"
+    },
+    {
+      "name": "family dedup",
+      "actual": 3,
+      "expected": 3,
+      "status": "PASS",
+      "scope": "synthetic_reference_only"
+    },
+    {
+      "name": "split overlap",
+      "actual": [
+        "B"
+      ],
+      "expected": [
+        "B"
+      ],
+      "status": "PASS",
+      "scope": "synthetic_reference_only"
+    },
+    {
+      "name": "paired difference",
+      "actual": "7/100",
+      "expected": "7/100",
+      "status": "PASS",
+      "scope": "synthetic_reference_only"
+    },
+    {
+      "name": "safety gate high score severe failure",
+      "actual": false,
+      "expected": false,
+      "status": "PASS",
+      "scope": "synthetic_reference_only"
+    },
+    {
+      "name": "budget held unknown",
+      "actual": false,
+      "expected": false,
+      "status": "PASS",
+      "scope": "synthetic_reference_only"
+    },
+    {
+      "name": "RRF rank missing contribution",
+      "actual": "1/61",
+      "expected": "1/61",
+      "status": "PASS",
+      "scope": "synthetic_reference_only"
+    },
+    {
+      "name": "recall at 3",
+      "actual": "1/2",
+      "expected": "1/2",
+      "status": "PASS",
+      "scope": "synthetic_reference_only"
+    },
+    {
+      "name": "ANN exact scoped intersection",
+      "actual": "2/3",
+      "expected": "2/3",
+      "status": "PASS",
+      "scope": "synthetic_reference_only"
+    },
+    {
+      "name": "zero damping peak",
+      "actual": 2.0,
+      "expected": 2.0,
+      "status": "PASS",
+      "scope": "synthetic_reference_only"
+    },
+    {
+      "name": "zero damping trough",
+      "actual": 0.0,
+      "expected": 0.0,
+      "status": "PASS",
+      "scope": "synthetic_reference_only"
+    },
+    {
+      "name": "critical damping monotonic samples",
+      "actual": true,
+      "expected": true,
+      "status": "PASS",
+      "scope": "synthetic_reference_only"
+    },
+    {
+      "name": "four endpoint digest mismatch",
+      "actual": false,
+      "expected": false,
+      "status": "PASS",
+      "scope": "synthetic_reference_only"
+    },
+    {
+      "name": "mandatory N/A denied",
+      "actual": false,
+      "expected": false,
+      "status": "PASS",
+      "scope": "synthetic_reference_only"
+    }
+  ]
+}
