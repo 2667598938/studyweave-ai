@@ -1,0 +1,438 @@
+prior_id,route,component,label,candidate_key,prior_profile,candidate_domain,review_state,remaining_evidence,actual
+U01-C01-P01,U01,校园轮播,图片,图片,asset_ref,registered approved asset IDs; MIME and license checked,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U01-C01-P02,U01,校园轮播,播放速度,播放速度,enum,0.5x|1x|1.5x|2x,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U01-C01-P03,U01,校园轮播,标题,标题,localized_text,plain text 1..160 Unicode chars; approved text key,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,仅可编辑已审核外观文字；事实、收费、隐私及安全告知须权威模板，不能用自定义文字覆盖,NOT_RUN
+U01-C01-P04,U01,校园轮播,显示模式,显示模式,view_ref,registered compatible view IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U01-C02-P01,U01,七科入口,卡片样式,卡片样式,style_ref,registered accessible style variants,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U01-C02-P02,U01,七科入口,排序,排序,sort_ref,registered display sort IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U01-C02-P03,U01,七科入口,图标,图标,icon_ref,registered icon IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U01-C02-P04,U01,七科入口,标签,标签,localized_text,plain text 1..160 Unicode chars; approved text key,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,仅可编辑已审核外观文字；事实、收费、隐私及安全告知须权威模板，不能用自定义文字覆盖,NOT_RUN
+U01-C03-P01,U01,品牌导航,Logo,Logo,asset_ref,registered approved asset IDs; MIME and license checked,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U01-C03-P02,U01,品牌导航,菜单,菜单,action_placement_refs,ordered registered action IDs permitted by authority,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U01-C03-P03,U01,品牌导航,链接位置,链接位置,placement_ref,registered slots for this component and device,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U01-C04-P01,U01,注册引导,文案,文案,localized_text,plain text 1..160 Unicode chars; approved text key,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,仅可编辑已审核外观文字；事实、收费、隐私及安全告知须权威模板，不能用自定义文字覆盖,NOT_RUN
+U01-C04-P02,U01,注册引导,按钮样式,按钮样式,style_ref,registered accessible style variants,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U01-C04-P03,U01,注册引导,位置,位置,placement_ref,registered slots for this component and device,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U02-C01-P01,U02,登录方式组,顺序,顺序,ordered_refs,unique permutation of allowed display IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U02-C01-P02,U02,登录方式组,图标,图标,icon_ref,registered icon IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U02-C01-P03,U02,登录方式组,分组,分组,group_ref,registered presentation grouping IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U02-C01-P04,U02,登录方式组,按钮样式,按钮样式,style_ref,registered accessible style variants,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U02-C02-P01,U02,验证码表单,标签,标签,localized_text,plain text 1..160 Unicode chars; approved text key,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,仅可编辑已审核外观文字；事实、收费、隐私及安全告知须权威模板，不能用自定义文字覆盖,NOT_RUN
+U02-C02-P02,U02,验证码表单,布局,布局,template_ref,registered compatible template IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U02-C02-P03,U02,验证码表单,提示,提示,localized_text,plain text 1..160 Unicode chars; approved text key,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,仅可编辑已审核外观文字；事实、收费、隐私及安全告知须权威模板，不能用自定义文字覆盖,NOT_RUN
+U02-C02-P04,U02,验证码表单,输入外观,输入外观,style_ref,registered accessible style variants,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U02-C03-P01,U02,密码表单,标签,标签,localized_text,plain text 1..160 Unicode chars; approved text key,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,仅可编辑已审核外观文字；事实、收费、隐私及安全告知须权威模板，不能用自定义文字覆盖,NOT_RUN
+U02-C03-P02,U02,密码表单,显示切换位置,显示切换位置,placement_ref,registered slots for this component and device,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U02-C03-P03,U02,密码表单,帮助,帮助,localized_text,plain text 1..160 Unicode chars; approved text key,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,仅可编辑已审核外观文字；事实、收费、隐私及安全告知须权威模板，不能用自定义文字覆盖,NOT_RUN
+U02-C04-P01,U02,恢复弹窗,步骤展示,步骤展示,step_view_ref,registered display templates,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U02-C04-P02,U02,恢复弹窗,文案,文案,localized_text,plain text 1..160 Unicode chars; approved text key,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,仅可编辑已审核外观文字；事实、收费、隐私及安全告知须权威模板，不能用自定义文字覆盖,NOT_RUN
+U02-C04-P03,U02,恢复弹窗,尺寸,尺寸,enum,sm|md|lg|full,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U03-C01-P01,U03,目标表单,字段排列,字段排列,ordered_refs,unique permutation of allowed display IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U03-C01-P02,U03,目标表单,分组,分组,group_ref,registered presentation grouping IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U03-C01-P03,U03,目标表单,帮助,帮助,localized_text,plain text 1..160 Unicode chars; approved text key,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,仅可编辑已审核外观文字；事实、收费、隐私及安全告知须权威模板，不能用自定义文字覆盖,NOT_RUN
+U03-C01-P04,U03,目标表单,密度,密度,enum,compact|normal|comfortable,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U03-C02-P01,U03,院校选择器,筛选布局,筛选布局,template_ref,registered compatible template IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U03-C02-P02,U03,院校选择器,卡片,school_selector.card_variant,unresolved_semantic_ref,compact|standard|detail,CANDIDATE_SEMANTIC_SPLIT_NOT_FROZEN,E0:院校ID、学院专业、年份、资格和来源；卡片点击仍仅选择院校；无档可跳过,NOT_RUN
+U03-C02-P03,U03,院校选择器,空态,空态,empty_template_ref,registered empty template IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U03-C03-P01,U03,诊断卡,题组排列,题组排列,ordered_refs,unique permutation of allowed display IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U03-C03-P02,U03,诊断卡,提示,提示,localized_text,plain text 1..160 Unicode chars; approved text key,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,仅可编辑已审核外观文字；事实、收费、隐私及安全告知须权威模板，不能用自定义文字覆盖,NOT_RUN
+U03-C03-P03,U03,诊断卡,进度,进度,read_only_fact_with_style,authoritative value only; separately editable style,CANDIDATE_FACT_STYLE_SPLIT_REQUIRED,真实事实字段E0；单独登记style子属性，不以样式改变值、单位、状态或来源,NOT_RUN
+U03-C04-P01,U03,跳过引导,位置,位置,placement_ref,registered slots for this component and device,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U03-C04-P02,U03,跳过引导,按钮样式,按钮样式,style_ref,registered accessible style variants,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U03-C04-P03,U03,跳过引导,文案,文案,localized_text,plain text 1..160 Unicode chars; approved text key,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,仅可编辑已审核外观文字；事实、收费、隐私及安全告知须权威模板，不能用自定义文字覆盖,NOT_RUN
+U04-C01-P01,U04,今日任务,列表或卡片,列表或卡片,enum,list|card,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U04-C01-P02,U04,今日任务,列数,列数,integer,1..4,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U04-C01-P03,U04,今日任务,排序展示,排序展示,sort_ref,registered display sort IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U04-C01-P04,U04,今日任务,密度,密度,enum,compact|normal|comfortable,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U04-C02-P01,U04,专注快捷卡,位置,位置,placement_ref,registered slots for this component and device,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U04-C02-P02,U04,专注快捷卡,样式,样式,style_ref,registered accessible style variants,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U04-C02-P03,U04,专注快捷卡,时长显示,时长显示,read_only_fact_with_style,authoritative value only; separately editable style,CANDIDATE_FACT_STYLE_SPLIT_REQUIRED,真实事实字段E0；单独登记style子属性，不以样式改变值、单位、状态或来源,NOT_RUN
+U04-C03-P01,U04,复习队列,分组,分组,group_ref,registered presentation grouping IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U04-C03-P02,U04,复习队列,标签,标签,localized_text,plain text 1..160 Unicode chars; approved text key,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,仅可编辑已审核外观文字；事实、收费、隐私及安全告知须权威模板，不能用自定义文字覆盖,NOT_RUN
+U04-C03-P03,U04,复习队列,排序展示,排序展示,sort_ref,registered display sort IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U04-C04-P01,U04,AI入口,悬浮或内嵌,悬浮或内嵌,enum,floating|inline,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U04-C04-P02,U04,AI入口,位置,位置,placement_ref,registered slots for this component and device,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U04-C04-P03,U04,AI入口,工具栏,工具栏,action_placement_refs,ordered registered action IDs permitted by authority,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U04-C05-P01,U04,学习趋势,图型,图型,enum,line|bar|table,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U04-C05-P02,U04,学习趋势,图例,图例,read_only_fact_with_style,authoritative value only; separately editable style,CANDIDATE_FACT_STYLE_SPLIT_REQUIRED,真实事实字段E0；单独登记style子属性，不以样式改变值、单位、状态或来源,NOT_RUN
+U04-C05-P03,U04,学习趋势,时间窗展示,时间窗展示,read_only_fact_with_style,authoritative value only; separately editable style,CANDIDATE_FACT_STYLE_SPLIT_REQUIRED,真实事实字段E0；单独登记style子属性，不以样式改变值、单位、状态或来源,NOT_RUN
+U05-C01-P01,U05,年/月/周/日视图,日历或看板,日历或看板,enum,calendar|kanban,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U05-C01-P02,U05,年/月/周/日视图,默认视图,默认视图,view_ref,registered compatible view IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U05-C01-P03,U05,年/月/周/日视图,色板,色板,semantic_token_ref,registered palette or theme tokens,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U05-C02-P01,U05,任务编辑器,字段分组,字段分组,group_ref,registered presentation grouping IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U05-C02-P02,U05,任务编辑器,表单排列,表单排列,template_ref,registered compatible template IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U05-C02-P03,U05,任务编辑器,标签,标签,localized_text,plain text 1..160 Unicode chars; approved text key,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,仅可编辑已审核外观文字；事实、收费、隐私及安全告知须权威模板，不能用自定义文字覆盖,NOT_RUN
+U05-C03-P01,U05,延期弹窗,提示,提示,localized_text,plain text 1..160 Unicode chars; approved text key,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,仅可编辑已审核外观文字；事实、收费、隐私及安全告知须权威模板，不能用自定义文字覆盖,NOT_RUN
+U05-C03-P02,U05,延期弹窗,位置,位置,placement_ref,registered slots for this component and device,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U05-C03-P03,U05,延期弹窗,尺寸,尺寸,enum,sm|md|lg|full,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U05-C04-P01,U05,计划进度图,图型,图型,enum,line|bar|table,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U05-C04-P02,U05,计划进度图,图例,图例,read_only_fact_with_style,authoritative value only; separately editable style,CANDIDATE_FACT_STYLE_SPLIT_REQUIRED,真实事实字段E0；单独登记style子属性，不以样式改变值、单位、状态或来源,NOT_RUN
+U05-C04-P03,U05,计划进度图,密度,密度,enum,compact|normal|comfortable,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U06-C01-P01,U06,计时器,数字样式,数字样式,enum,tabular|proportional,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U06-C01-P02,U06,计时器,环形或数字,环形或数字,enum,ring|numeric,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U06-C01-P03,U06,计时器,位置,位置,placement_ref,registered slots for this component and device,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U06-C01-P04,U06,计时器,字号,字号,token_enum,xs|sm|md|lg|xl,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U06-C02-P01,U06,模式切换,排序,排序,sort_ref,registered display sort IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U06-C02-P02,U06,模式切换,标签,标签,localized_text,plain text 1..160 Unicode chars; approved text key,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,仅可编辑已审核外观文字；事实、收费、隐私及安全告知须权威模板，不能用自定义文字覆盖,NOT_RUN
+U06-C02-P03,U06,模式切换,布局,布局,template_ref,registered compatible template IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U06-C03-P01,U06,结束记录,字段排列,字段排列,ordered_refs,unique permutation of allowed display IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U06-C03-P02,U06,结束记录,文案,文案,localized_text,plain text 1..160 Unicode chars; approved text key,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,仅可编辑已审核外观文字；事实、收费、隐私及安全告知须权威模板，不能用自定义文字覆盖,NOT_RUN
+U06-C03-P03,U06,结束记录,图标,图标,icon_ref,registered icon IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U06-C04-P01,U06,历史专注图,分桶展示,focus_history.display_bucket,unresolved_semantic_ref,day|week|month,CANDIDATE_SEMANTIC_SPLIT_NOT_FROZEN,E0:实际专注事件、统计口径、时区及成熟度；仅使用已注册聚合视图；不重算原时长或填补缺失,NOT_RUN
+U06-C04-P02,U06,历史专注图,图型,图型,enum,line|bar|table,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U06-C04-P03,U06,历史专注图,色板,色板,semantic_token_ref,registered palette or theme tokens,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U07-C01-P01,U07,科目导航,排序,排序,sort_ref,registered display sort IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U07-C01-P02,U07,科目导航,图标,图标,icon_ref,registered icon IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U07-C01-P03,U07,科目导航,分类,分类,group_ref,registered presentation grouping IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U07-C01-P04,U07,科目导航,卡片,subject_nav.card_variant,unresolved_semantic_ref,compact|standard|illustrated,CANDIDATE_SEMANTIC_SPLIT_NOT_FROZEN,E0:七考试轨、408四科、考纲资格；七科入口均可达；未开放如实标记,NOT_RUN
+U07-C02-P01,U07,章节树,展开策略,展开策略,enum,collapsed|expanded|remember_user,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U07-C02-P02,U07,章节树,缩进,缩进,spacing_token,none|xs|sm|md|lg,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U07-C02-P03,U07,章节树,密度,密度,enum,compact|normal|comfortable,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U07-C03-P01,U07,知识卡,标题样式,标题样式,style_ref,registered accessible style variants,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U07-C03-P02,U07,知识卡,摘要长度,摘要长度,integer,40..240,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U07-C03-P03,U07,知识卡,标签,标签,localized_text,plain text 1..160 Unicode chars; approved text key,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,仅可编辑已审核外观文字；事实、收费、隐私及安全告知须权威模板，不能用自定义文字覆盖,NOT_RUN
+U07-C04-P01,U07,搜索筛选,位置,位置,placement_ref,registered slots for this component and device,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U07-C04-P02,U07,搜索筛选,布局,布局,template_ref,registered compatible template IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U07-C04-P03,U07,搜索筛选,空态,空态,empty_template_ref,registered empty template IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U08-C01-P01,U08,公式阅读器,字号,字号,token_enum,xs|sm|md|lg|xl,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U08-C01-P02,U08,公式阅读器,行距,行距,enum,1.25|1.5|1.75|2,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U08-C01-P03,U08,公式阅读器,溢出模式,溢出模式,enum,wrap|scroll,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U08-C02-P01,U08,知识正文,目录位置,目录位置,placement_ref,registered slots for this component and device,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U08-C02-P02,U08,知识正文,阅读宽度,阅读宽度,integer_percent,25..100,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U08-C02-P03,U08,知识正文,段落密度,段落密度,enum,compact|normal|comfortable,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U08-C03-P01,U08,引用证据,卡片样式,卡片样式,style_ref,registered accessible style variants,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U08-C03-P02,U08,引用证据,位置,位置,placement_ref,registered slots for this component and device,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U08-C03-P03,U08,引用证据,展开,展开,boolean,true|false,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U08-C04-P01,U08,分层讲解,标签页,explanation.tab_layout,unresolved_semantic_ref,top_tabs|side_tabs|accordion,CANDIDATE_SEMANTIC_SPLIT_NOT_FROZEN,E0:讲解层级ID、正文、公式、引用、撤回状态；所有合法讲解层级可达；不更改知识内容,NOT_RUN
+U08-C04-P02,U08,分层讲解,排序,排序,sort_ref,registered display sort IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U08-C04-P03,U08,分层讲解,样式,样式,style_ref,registered accessible style variants,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U08-C05-P01,U08,AI伴学,布局,布局,template_ref,registered compatible template IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U08-C05-P02,U08,AI伴学,入口,入口,action_placement_refs,ordered registered action IDs permitted by authority,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U08-C05-P03,U08,AI伴学,工具栏,工具栏,action_placement_refs,ordered registered action IDs permitted by authority,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U09-C01-P01,U09,动画播放器,控制栏位置,控制栏位置,placement_ref,registered slots for this component and device,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U09-C01-P02,U09,动画播放器,速度选项显示,速度选项显示,action_placement_refs,ordered registered action IDs permitted by authority,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U09-C01-P03,U09,动画播放器,全屏,全屏,boolean,true|false,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U09-C02-P01,U09,变量面板,控件布局,控件布局,template_ref,registered compatible template IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U09-C02-P02,U09,变量面板,单位显示,单位显示,read_only_fact_with_style,authoritative value only; separately editable style,CANDIDATE_FACT_STYLE_SPLIT_REQUIRED,真实事实字段E0；单独登记style子属性，不以样式改变值、单位、状态或来源,NOT_RUN
+U09-C02-P03,U09,变量面板,提示,提示,localized_text,plain text 1..160 Unicode chars; approved text key,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,仅可编辑已审核外观文字；事实、收费、隐私及安全告知须权威模板，不能用自定义文字覆盖,NOT_RUN
+U09-C03-P01,U09,实验画布,尺寸,尺寸,enum,sm|md|lg|full,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U09-C03-P02,U09,实验画布,色板,色板,semantic_token_ref,registered palette or theme tokens,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U09-C03-P03,U09,实验画布,图例,图例,read_only_fact_with_style,authoritative value only; separately editable style,CANDIDATE_FACT_STYLE_SPLIT_REQUIRED,真实事实字段E0；单独登记style子属性，不以样式改变值、单位、状态或来源,NOT_RUN
+U09-C04-P01,U09,验证结果,表图布局,表图布局,template_ref,registered compatible template IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U09-C04-P02,U09,验证结果,状态标签,状态标签,read_only_fact_with_style,authoritative value only; separately editable style,CANDIDATE_FACT_STYLE_SPLIT_REQUIRED,真实事实字段E0；单独登记style子属性，不以样式改变值、单位、状态或来源,NOT_RUN
+U10-C01-P01,U10,题目卡,阅读宽度,阅读宽度,integer_percent,25..100,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U10-C01-P02,U10,题目卡,字号,字号,token_enum,xs|sm|md|lg|xl,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U10-C01-P03,U10,题目卡,题号,题号,read_only_fact_with_style,authoritative value only; separately editable style,CANDIDATE_FACT_STYLE_SPLIT_REQUIRED,真实事实字段E0；单独登记style子属性，不以样式改变值、单位、状态或来源,NOT_RUN
+U10-C02-P01,U10,答案输入,排列,排列,ordered_refs,unique permutation of allowed display IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U10-C02-P02,U10,答案输入,输入外观,输入外观,style_ref,registered accessible style variants,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U10-C02-P03,U10,答案输入,提示,提示,localized_text,plain text 1..160 Unicode chars; approved text key,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,仅可编辑已审核外观文字；事实、收费、隐私及安全告知须权威模板，不能用自定义文字覆盖,NOT_RUN
+U10-C03-P01,U10,练习导航,位置,位置,placement_ref,registered slots for this component and device,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U10-C03-P02,U10,练习导航,折叠,折叠,boolean,true|false,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U10-C03-P03,U10,练习导航,密度,密度,enum,compact|normal|comfortable,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U10-C04-P01,U10,评分证据,样式,样式,style_ref,registered accessible style variants,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U10-C04-P02,U10,评分证据,展开,展开,boolean,true|false,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U10-C04-P03,U10,评分证据,图表,score_evidence.chart_view,unresolved_semantic_ref,criteria_table|criteria_bar,CANDIDATE_SEMANTIC_SPLIT_NOT_FROZEN,E0:原始评分、分项满分、证据、未评分状态；仅已证同量纲分项可绘图；未知不填0,NOT_RUN
+U11-C01-P01,U11,卷面,分页或滚动,分页或滚动,enum,paged|scroll,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U11-C01-P02,U11,卷面,字号,字号,token_enum,xs|sm|md|lg|xl,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U11-C01-P03,U11,卷面,栏宽,栏宽,integer_percent,25..100,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U11-C02-P01,U11,倒计时,位置,位置,placement_ref,registered slots for this component and device,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U11-C02-P02,U11,倒计时,样式,样式,style_ref,registered accessible style variants,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U11-C02-P03,U11,倒计时,警示外观,警示外观,style_ref,registered accessible style variants,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U11-C03-P01,U11,答题卡,网格,网格,template_ref,registered compatible template IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U11-C03-P02,U11,答题卡,密度,密度,enum,compact|normal|comfortable,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U11-C03-P03,U11,答题卡,状态图例,状态图例,read_only_fact_with_style,authoritative value only; separately editable style,CANDIDATE_FACT_STYLE_SPLIT_REQUIRED,真实事实字段E0；单独登记style子属性，不以样式改变值、单位、状态或来源,NOT_RUN
+U11-C04-P01,U11,交卷确认,尺寸,尺寸,enum,sm|md|lg|full,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U11-C04-P02,U11,交卷确认,文案,文案,localized_text,plain text 1..160 Unicode chars; approved text key,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,仅可编辑已审核外观文字；事实、收费、隐私及安全告知须权威模板，不能用自定义文字覆盖,NOT_RUN
+U11-C04-P03,U11,交卷确认,按钮位置,按钮位置,placement_ref,registered slots for this component and device,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U12-C01-P01,U12,错题列表,卡片或表格,卡片或表格,enum,card|table,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U12-C01-P02,U12,错题列表,排序展示,排序展示,sort_ref,registered display sort IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U12-C01-P03,U12,错题列表,标签,标签,localized_text,plain text 1..160 Unicode chars; approved text key,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,仅可编辑已审核外观文字；事实、收费、隐私及安全告知须权威模板，不能用自定义文字覆盖,NOT_RUN
+U12-C02-P01,U12,解析区,分栏,分栏,template_ref,registered compatible template IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U12-C02-P02,U12,解析区,字号,字号,token_enum,xs|sm|md|lg|xl,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U12-C02-P03,U12,解析区,引用样式,引用样式,style_ref,registered accessible style variants,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U12-C03-P01,U12,变式入口,位置,位置,placement_ref,registered slots for this component and device,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U12-C03-P02,U12,变式入口,卡片样式,卡片样式,style_ref,registered accessible style variants,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U12-C03-P03,U12,变式入口,提示,提示,localized_text,plain text 1..160 Unicode chars; approved text key,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,仅可编辑已审核外观文字；事实、收费、隐私及安全告知须权威模板，不能用自定义文字覆盖,NOT_RUN
+U12-C04-P01,U12,复测卡,状态图例,状态图例,read_only_fact_with_style,authoritative value only; separately editable style,CANDIDATE_FACT_STYLE_SPLIT_REQUIRED,真实事实字段E0；单独登记style子属性，不以样式改变值、单位、状态或来源,NOT_RUN
+U12-C04-P02,U12,复测卡,日历布局,日历布局,template_ref,registered compatible template IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U12-C04-P03,U12,复测卡,密度,密度,enum,compact|normal|comfortable,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U13-C01-P01,U13,笔记树,层级密度,层级密度,enum,compact|normal|comfortable,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U13-C01-P02,U13,笔记树,图标,图标,icon_ref,registered icon IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U13-C01-P03,U13,笔记树,宽度,宽度,integer_percent,25..100,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U13-C02-P01,U13,编辑器,工具栏,工具栏,action_placement_refs,ordered registered action IDs permitted by authority,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U13-C02-P02,U13,编辑器,阅读宽度,阅读宽度,integer_percent,25..100,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U13-C02-P03,U13,编辑器,主题,主题,semantic_token_ref,registered palette or theme tokens,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U13-C03-P01,U13,版本对比,并排或统一,并排或统一,enum,side_by_side|unified,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U13-C03-P02,U13,版本对比,颜色,颜色,semantic_token_ref,registered palette or theme tokens,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U13-C03-P03,U13,版本对比,位置,位置,placement_ref,registered slots for this component and device,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U13-C04-P01,U13,保存状态,提示外观,提示外观,style_ref,registered accessible style variants,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U13-C04-P02,U13,保存状态,位置,位置,placement_ref,registered slots for this component and device,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U13-C04-P03,U13,保存状态,标签,标签,localized_text,plain text 1..160 Unicode chars; approved text key,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,仅可编辑已审核外观文字；事实、收费、隐私及安全告知须权威模板，不能用自定义文字覆盖,NOT_RUN
+U14-C01-P01,U14,文件列表,表格或网格,表格或网格,enum,table|grid,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U14-C01-P02,U14,文件列表,缩略图,缩略图,asset_ref,registered approved asset IDs; MIME and license checked,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U14-C01-P03,U14,文件列表,筛选,筛选,filter_ui_ref,registered authorized filter definitions,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U14-C02-P01,U14,PDF阅读器,布局,布局,template_ref,registered compatible template IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U14-C02-P02,U14,PDF阅读器,缩放入口,缩放入口,action_placement_refs,ordered registered action IDs permitted by authority,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U14-C02-P03,U14,PDF阅读器,目录,pdf_reader.toc_layout,unresolved_semantic_ref,side_panel|drawer|inline,CANDIDATE_SEMANTIC_SPLIT_NOT_FROZEN,E0:原文目录、页码、坐标和文档版本；无目录显示真实空态；跳转定位真实,NOT_RUN
+U14-C03-P01,U14,上传进度,样式,样式,style_ref,registered accessible style variants,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U14-C03-P02,U14,上传进度,位置,位置,placement_ref,registered slots for this component and device,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U14-C03-P03,U14,上传进度,文案,文案,localized_text,plain text 1..160 Unicode chars; approved text key,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,仅可编辑已审核外观文字；事实、收费、隐私及安全告知须权威模板，不能用自定义文字覆盖,NOT_RUN
+U14-C04-P01,U14,伴读引用,卡片,pdf_citation.card_variant,unresolved_semantic_ref,compact|source_detail,CANDIDATE_SEMANTIC_SPLIT_NOT_FROZEN,E0:原文件ID、版本、页码、引文及访问资格；点击重验权限；不得合成无源引用,NOT_RUN
+U14-C04-P02,U14,伴读引用,定位按钮,定位按钮,action_placement_refs,ordered registered action IDs permitted by authority,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U14-C04-P03,U14,伴读引用,分栏,分栏,template_ref,registered compatible template IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U15-C01-P01,U15,图谱画布,布局算法候选,graph_canvas.layout_variant,unresolved_semantic_ref,hierarchical|radial|force_directed,CANDIDATE_SEMANTIC_SPLIT_NOT_FROZEN,E0:节点ID、边方向、权重、来源、ACL；算法仅改变坐标；候选渲染性能另验,NOT_RUN
+U15-C01-P02,U15,图谱画布,色板,色板,semantic_token_ref,registered palette or theme tokens,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U15-C01-P03,U15,图谱画布,节点外观,节点外观,style_ref,registered accessible style variants,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U15-C02-P01,U15,关系图例,位置,位置,placement_ref,registered slots for this component and device,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U15-C02-P02,U15,关系图例,标签,标签,localized_text,plain text 1..160 Unicode chars; approved text key,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,仅可编辑已审核外观文字；事实、收费、隐私及安全告知须权威模板，不能用自定义文字覆盖,NOT_RUN
+U15-C02-P03,U15,关系图例,折叠,折叠,boolean,true|false,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U15-C03-P01,U15,节点详情,抽屉宽度,抽屉宽度,integer_percent,25..100,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U15-C03-P02,U15,节点详情,字段顺序,字段顺序,ordered_refs,unique permutation of allowed display IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U15-C03-P03,U15,节点详情,样式,样式,style_ref,registered accessible style variants,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U15-C04-P01,U15,搜索,位置,位置,placement_ref,registered slots for this component and device,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U15-C04-P02,U15,搜索,提示,提示,localized_text,plain text 1..160 Unicode chars; approved text key,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,仅可编辑已审核外观文字；事实、收费、隐私及安全告知须权威模板，不能用自定义文字覆盖,NOT_RUN
+U15-C04-P03,U15,搜索,密度,密度,enum,compact|normal|comfortable,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U16-C01-P01,U16,卡片,正反面样式,正反面样式,style_ref,registered accessible style variants,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U16-C01-P02,U16,卡片,字号,字号,token_enum,xs|sm|md|lg|xl,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U16-C01-P03,U16,卡片,翻转动效,翻转动效,enum,none|fade|flip,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U16-C02-P01,U16,复习队列,展示顺序,展示顺序,ordered_refs,unique permutation of allowed display IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U16-C02-P02,U16,复习队列,分组,分组,group_ref,registered presentation grouping IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U16-C02-P03,U16,复习队列,密度,密度,enum,compact|normal|comfortable,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U16-C03-P01,U16,复测反馈,位置,位置,placement_ref,registered slots for this component and device,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U16-C03-P02,U16,复测反馈,标签,标签,localized_text,plain text 1..160 Unicode chars; approved text key,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,仅可编辑已审核外观文字；事实、收费、隐私及安全告知须权威模板，不能用自定义文字覆盖,NOT_RUN
+U16-C03-P03,U16,复测反馈,样式,样式,style_ref,registered accessible style variants,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U16-C04-P01,U16,恢复入口,按钮位置,按钮位置,placement_ref,registered slots for this component and device,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U16-C04-P02,U16,恢复入口,提示,提示,localized_text,plain text 1..160 Unicode chars; approved text key,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,仅可编辑已审核外观文字；事实、收费、隐私及安全告知须权威模板，不能用自定义文字覆盖,NOT_RUN
+U16-C04-P03,U16,恢复入口,外观,外观,style_ref,registered accessible style variants,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U17-C01-P01,U17,统计卡,图型,图型,enum,line|bar|table,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U17-C01-P02,U17,统计卡,布局,布局,template_ref,registered compatible template IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U17-C01-P03,U17,统计卡,图例,图例,read_only_fact_with_style,authoritative value only; separately editable style,CANDIDATE_FACT_STYLE_SPLIT_REQUIRED,真实事实字段E0；单独登记style子属性，不以样式改变值、单位、状态或来源,NOT_RUN
+U17-C02-P01,U17,学习热力图,色板,色板,semantic_token_ref,registered palette or theme tokens,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U17-C02-P02,U17,学习热力图,格子,study_heatmap.cell_size,unresolved_semantic_ref,small|medium|large,CANDIDATE_SEMANTIC_SPLIT_NOT_FROZEN,E0:日期、统计分桶、真实学习量及未知状态；保持键盘可达和文字替代；不更改颜色所代表事实,NOT_RUN
+U17-C02-P03,U17,学习热力图,时间窗展示,时间窗展示,read_only_fact_with_style,authoritative value only; separately editable style,CANDIDATE_FACT_STYLE_SPLIT_REQUIRED,真实事实字段E0；单独登记style子属性，不以样式改变值、单位、状态或来源,NOT_RUN
+U17-C03-P01,U17,证据抽屉,字段排序,字段排序,ordered_refs,unique permutation of allowed display IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U17-C03-P02,U17,证据抽屉,引用样式,引用样式,style_ref,registered accessible style variants,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U17-C03-P03,U17,证据抽屉,宽度,宽度,integer_percent,25..100,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U17-C04-P01,U17,趋势筛选,控件布局,控件布局,template_ref,registered compatible template IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U17-C04-P02,U17,趋势筛选,标签,标签,localized_text,plain text 1..160 Unicode chars; approved text key,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,仅可编辑已审核外观文字；事实、收费、隐私及安全告知须权威模板，不能用自定义文字覆盖,NOT_RUN
+U17-C04-P03,U17,趋势筛选,位置,位置,placement_ref,registered slots for this component and device,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U18-C01-P01,U18,消息区,气泡或文档,气泡或文档,enum,bubble|document,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U18-C01-P02,U18,消息区,宽度,宽度,integer_percent,25..100,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U18-C01-P03,U18,消息区,字号,字号,token_enum,xs|sm|md|lg|xl,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U18-C01-P04,U18,消息区,引用布局,引用布局,template_ref,registered compatible template IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U18-C02-P01,U18,输入框,位置,位置,placement_ref,registered slots for this component and device,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U18-C02-P02,U18,输入框,工具栏,工具栏,action_placement_refs,ordered registered action IDs permitted by authority,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U18-C02-P03,U18,输入框,快捷入口,快捷入口,action_placement_refs,ordered registered action IDs permitted by authority,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U18-C03-P01,U18,模型选择,卡片,model_picker.card_variant,unresolved_semantic_ref,compact|standard|detail,CANDIDATE_SEMANTIC_SPLIT_NOT_FROZEN,E0:模型ID、资格、价格、能力、当前版本；不能将未准入模型显示成可调用,NOT_RUN
+U18-C03-P02,U18,模型选择,列表,model_picker.list_layout,unresolved_semantic_ref,list|grid|grouped_list,CANDIDATE_SEMANTIC_SPLIT_NOT_FROZEN,E0:模型目录及合法可用集合、排序权威；与卡片互斥布局时按模板选择；不扩大模型集合,NOT_RUN
+U18-C03-P03,U18,模型选择,标签,标签,localized_text,plain text 1..160 Unicode chars; approved text key,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,仅可编辑已审核外观文字；事实、收费、隐私及安全告知须权威模板，不能用自定义文字覆盖,NOT_RUN
+U18-C04-P01,U18,用量确认,位置,位置,placement_ref,registered slots for this component and device,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U18-C04-P02,U18,用量确认,样式,样式,style_ref,registered accessible style variants,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U18-C04-P03,U18,用量确认,提示,提示,localized_text,plain text 1..160 Unicode chars; approved text key,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,仅可编辑已审核外观文字；事实、收费、隐私及安全告知须权威模板，不能用自定义文字覆盖,NOT_RUN
+U18-C05-P01,U18,上下文抽屉,排列,排列,ordered_refs,unique permutation of allowed display IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U18-C05-P02,U18,上下文抽屉,宽度,宽度,integer_percent,25..100,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U18-C05-P03,U18,上下文抽屉,折叠,折叠,boolean,true|false,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U19-C01-P01,U19,任务卡,布局,布局,template_ref,registered compatible template IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U19-C01-P02,U19,任务卡,标签,标签,localized_text,plain text 1..160 Unicode chars; approved text key,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,仅可编辑已审核外观文字；事实、收费、隐私及安全告知须权威模板，不能用自定义文字覆盖,NOT_RUN
+U19-C01-P03,U19,任务卡,进度呈现,进度呈现,read_only_fact_with_style,authoritative value only; separately editable style,CANDIDATE_FACT_STYLE_SPLIT_REQUIRED,真实事实字段E0；单独登记style子属性，不以样式改变值、单位、状态或来源,NOT_RUN
+U19-C02-P01,U19,流程图,方向,方向,enum,horizontal|vertical,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U19-C02-P02,U19,流程图,节点样式,节点样式,style_ref,registered accessible style variants,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U19-C02-P03,U19,流程图,缩放,缩放,integer_percent,100..200,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U19-C03-P01,U19,审批抽屉,字段顺序,字段顺序,ordered_refs,unique permutation of allowed display IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U19-C03-P02,U19,审批抽屉,差异样式,差异样式,style_ref,registered accessible style variants,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U19-C03-P03,U19,审批抽屉,尺寸,尺寸,enum,sm|md|lg|full,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U19-C04-P01,U19,取消入口,位置,位置,placement_ref,registered slots for this component and device,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U19-C04-P02,U19,取消入口,外观,外观,style_ref,registered accessible style variants,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U19-C04-P03,U19,取消入口,文案,文案,localized_text,plain text 1..160 Unicode chars; approved text key,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,仅可编辑已审核外观文字；事实、收费、隐私及安全告知须权威模板，不能用自定义文字覆盖,NOT_RUN
+U20-C01-P01,U20,模型卡,网格,网格,template_ref,registered compatible template IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U20-C01-P02,U20,模型卡,图标,图标,icon_ref,registered icon IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U20-C01-P03,U20,模型卡,徽标外观,徽标外观,style_ref,registered accessible style variants,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U20-C02-P01,U20,筛选,布局,布局,template_ref,registered compatible template IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U20-C02-P02,U20,筛选,排序展示,排序展示,sort_ref,registered display sort IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U20-C02-P03,U20,筛选,标签,标签,localized_text,plain text 1..160 Unicode chars; approved text key,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,仅可编辑已审核外观文字；事实、收费、隐私及安全告知须权威模板，不能用自定义文字覆盖,NOT_RUN
+U20-C03-P01,U20,能力详情,表格或分组,表格或分组,enum,table|grouped,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U20-C03-P02,U20,能力详情,引用,引用,read_only_fact_with_style,authoritative value only; separately editable style,CANDIDATE_FACT_STYLE_SPLIT_REQUIRED,真实事实字段E0；单独登记style子属性，不以样式改变值、单位、状态或来源,NOT_RUN
+U20-C03-P03,U20,能力详情,折叠,折叠,boolean,true|false,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U20-C04-P01,U20,模型选择,按钮样式,按钮样式,style_ref,registered accessible style variants,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U20-C04-P02,U20,模型选择,位置,位置,placement_ref,registered slots for this component and device,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U20-C04-P03,U20,模型选择,提示,提示,localized_text,plain text 1..160 Unicode chars; approved text key,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,仅可编辑已审核外观文字；事实、收费、隐私及安全告知须权威模板，不能用自定义文字覆盖,NOT_RUN
+U21-C01-P01,U21,会员卡,排列,排列,ordered_refs,unique permutation of allowed display IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U21-C01-P02,U21,会员卡,颜色,颜色,semantic_token_ref,registered palette or theme tokens,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U21-C01-P03,U21,会员卡,权益呈现,权益呈现,read_only_fact_with_style,authoritative value only; separately editable style,CANDIDATE_FACT_STYLE_SPLIT_REQUIRED,真实事实字段E0；单独登记style子属性，不以样式改变值、单位、状态或来源,NOT_RUN
+U21-C02-P01,U21,权益对比,行列布局,行列布局,template_ref,registered compatible template IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U21-C02-P02,U21,权益对比,图例,图例,read_only_fact_with_style,authoritative value only; separately editable style,CANDIDATE_FACT_STYLE_SPLIT_REQUIRED,真实事实字段E0；单独登记style子属性，不以样式改变值、单位、状态或来源,NOT_RUN
+U21-C02-P03,U21,权益对比,折叠,折叠,boolean,true|false,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U21-C03-P01,U21,购买入口,位置,位置,placement_ref,registered slots for this component and device,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U21-C03-P02,U21,购买入口,文案,文案,localized_text,plain text 1..160 Unicode chars; approved text key,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,仅可编辑已审核外观文字；事实、收费、隐私及安全告知须权威模板，不能用自定义文字覆盖,NOT_RUN
+U21-C03-P03,U21,购买入口,样式,样式,style_ref,registered accessible style variants,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U21-C04-P01,U21,续期说明,版式,版式,template_ref,registered compatible template IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U21-C04-P02,U21,续期说明,位置,位置,placement_ref,registered slots for this component and device,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U21-C04-P03,U21,续期说明,字号,字号,token_enum,xs|sm|md|lg|xl,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U22-C01-P01,U22,额度余额,布局,布局,template_ref,registered compatible template IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U22-C01-P02,U22,额度余额,数字样式,数字样式,enum,tabular|proportional,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U22-C01-P03,U22,额度余额,单位显示,单位显示,read_only_fact_with_style,authoritative value only; separately editable style,CANDIDATE_FACT_STYLE_SPLIT_REQUIRED,真实事实字段E0；单独登记style子属性，不以样式改变值、单位、状态或来源,NOT_RUN
+U22-C02-P01,U22,商品卡,排序展示,排序展示,sort_ref,registered display sort IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U22-C02-P02,U22,商品卡,图标,图标,icon_ref,registered icon IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U22-C02-P03,U22,商品卡,标签,标签,localized_text,plain text 1..160 Unicode chars; approved text key,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,仅可编辑已审核外观文字；事实、收费、隐私及安全告知须权威模板，不能用自定义文字覆盖,NOT_RUN
+U22-C03-P01,U22,支付方式,分组,分组,group_ref,registered presentation grouping IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U22-C03-P02,U22,支付方式,按钮样式,按钮样式,style_ref,registered accessible style variants,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U22-C03-P03,U22,支付方式,位置,位置,placement_ref,registered slots for this component and device,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U22-C04-P01,U22,确认弹窗,字段布局,字段布局,template_ref,registered compatible template IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U22-C04-P02,U22,确认弹窗,字号,字号,token_enum,xs|sm|md|lg|xl,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U22-C04-P03,U22,确认弹窗,尺寸,尺寸,enum,sm|md|lg|full,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U23-C01-P01,U23,账单列表,列顺序,列顺序,ordered_refs,unique permutation of allowed display IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U23-C01-P02,U23,账单列表,筛选布局,筛选布局,template_ref,registered compatible template IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U23-C01-P03,U23,账单列表,密度,密度,enum,compact|normal|comfortable,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U23-C02-P01,U23,账单详情,分组,分组,group_ref,registered presentation grouping IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U23-C02-P02,U23,账单详情,状态图例,状态图例,read_only_fact_with_style,authoritative value only; separately editable style,CANDIDATE_FACT_STYLE_SPLIT_REQUIRED,真实事实字段E0；单独登记style子属性，不以样式改变值、单位、状态或来源,NOT_RUN
+U23-C02-P03,U23,账单详情,字段布局,字段布局,template_ref,registered compatible template IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U23-C03-P01,U23,申诉表单,标签,标签,localized_text,plain text 1..160 Unicode chars; approved text key,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,仅可编辑已审核外观文字；事实、收费、隐私及安全告知须权威模板，不能用自定义文字覆盖,NOT_RUN
+U23-C03-P02,U23,申诉表单,排列,排列,ordered_refs,unique permutation of allowed display IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U23-C03-P03,U23,申诉表单,提示,提示,localized_text,plain text 1..160 Unicode chars; approved text key,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,仅可编辑已审核外观文字；事实、收费、隐私及安全告知须权威模板，不能用自定义文字覆盖,NOT_RUN
+U23-C04-P01,U23,退款状态,时间线样式,时间线样式,style_ref,registered accessible style variants,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U23-C04-P02,U23,退款状态,位置,位置,placement_ref,registered slots for this component and device,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U23-C04-P03,U23,退款状态,文案,文案,localized_text,plain text 1..160 Unicode chars; approved text key,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,仅可编辑已审核外观文字；事实、收费、隐私及安全告知须权威模板，不能用自定义文字覆盖,NOT_RUN
+U24-C01-P01,U24,院校搜索,筛选布局,筛选布局,template_ref,registered compatible template IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U24-C01-P02,U24,院校搜索,标签,标签,localized_text,plain text 1..160 Unicode chars; approved text key,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,仅可编辑已审核外观文字；事实、收费、隐私及安全告知须权威模板，不能用自定义文字覆盖,NOT_RUN
+U24-C01-P03,U24,院校搜索,密度,密度,enum,compact|normal|comfortable,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U24-C02-P01,U24,比较表,列顺序,列顺序,ordered_refs,unique permutation of allowed display IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U24-C02-P02,U24,比较表,折叠,折叠,boolean,true|false,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U24-C02-P03,U24,比较表,样式,样式,style_ref,registered accessible style variants,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U24-C03-P01,U24,招生信息,卡片,admission_info.card_variant,unresolved_semantic_ref,compact|source_detail,CANDIDATE_SEMANTIC_SPLIT_NOT_FROZEN,E0:院校原始公告、年份、来源、时效及冲突；来源及未知提示必须保留；不许改录取承诺,NOT_RUN
+U24-C03-P02,U24,招生信息,来源位置,来源位置,placement_ref,registered slots for this component and device,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U24-C03-P03,U24,招生信息,日期样式,日期样式,enum,iso_date|localized_date,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U24-C04-P01,U24,订阅入口,位置,位置,placement_ref,registered slots for this component and device,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U24-C04-P02,U24,订阅入口,按钮,按钮,action_placement_refs,ordered registered action IDs permitted by authority,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U24-C04-P03,U24,订阅入口,提示,提示,localized_text,plain text 1..160 Unicode chars; approved text key,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,仅可编辑已审核外观文字；事实、收费、隐私及安全告知须权威模板，不能用自定义文字覆盖,NOT_RUN
+U25-C01-P01,U25,规则计算器,字段布局,字段布局,template_ref,registered compatible template IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U25-C01-P02,U25,规则计算器,单位样式,单位样式,style_ref,registered accessible style variants,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U25-C01-P03,U25,规则计算器,说明,说明,localized_text,plain text 1..160 Unicode chars; approved text key,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,仅可编辑已审核外观文字；事实、收费、隐私及安全告知须权威模板，不能用自定义文字覆盖,NOT_RUN
+U25-C02-P01,U25,材料清单,卡片或列表,卡片或列表,enum,list|card,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U25-C02-P02,U25,材料清单,状态样式,状态样式,style_ref,registered accessible style variants,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U25-C02-P03,U25,材料清单,分组,分组,group_ref,registered presentation grouping IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U25-C03-P01,U25,复试日历,视图,视图,view_ref,registered compatible view IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U25-C03-P02,U25,复试日历,色板,色板,semantic_token_ref,registered palette or theme tokens,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U25-C03-P03,U25,复试日历,密度,密度,enum,compact|normal|comfortable,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U25-C04-P01,U25,机试入口,位置,位置,placement_ref,registered slots for this component and device,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U25-C04-P02,U25,机试入口,按钮,按钮,action_placement_refs,ordered registered action IDs permitted by authority,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U25-C04-P03,U25,机试入口,提示,提示,localized_text,plain text 1..160 Unicode chars; approved text key,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,仅可编辑已审核外观文字；事实、收费、隐私及安全告知须权威模板，不能用自定义文字覆盖,NOT_RUN
+U26-C01-P01,U26,帖子流,布局,布局,template_ref,registered compatible template IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U26-C01-P02,U26,帖子流,卡片,community_feed.card_variant,unresolved_semantic_ref,compact|standard,CANDIDATE_SEMANTIC_SPLIT_NOT_FROZEN,E0:帖子ID、作者授权、分享范围、举报状态；撤回即时阻新；不得隐藏必要举报入口,NOT_RUN
+U26-C01-P03,U26,帖子流,筛选,筛选,filter_ui_ref,registered authorized filter definitions,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U26-C02-P01,U26,房间列表,排序展示,排序展示,sort_ref,registered display sort IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U26-C02-P02,U26,房间列表,标签,标签,localized_text,plain text 1..160 Unicode chars; approved text key,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,仅可编辑已审核外观文字；事实、收费、隐私及安全告知须权威模板，不能用自定义文字覆盖,NOT_RUN
+U26-C02-P03,U26,房间列表,密度,密度,enum,compact|normal|comfortable,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U26-C03-P01,U26,分享弹窗,字段排列,字段排列,ordered_refs,unique permutation of allowed display IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U26-C03-P02,U26,分享弹窗,说明,说明,localized_text,plain text 1..160 Unicode chars; approved text key,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,仅可编辑已审核外观文字；事实、收费、隐私及安全告知须权威模板，不能用自定义文字覆盖,NOT_RUN
+U26-C03-P03,U26,分享弹窗,尺寸,尺寸,enum,sm|md|lg|full,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U26-C04-P01,U26,举报入口,位置,位置,placement_ref,registered slots for this component and device,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U26-C04-P02,U26,举报入口,样式,样式,style_ref,registered accessible style variants,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U26-C04-P03,U26,举报入口,文案,文案,localized_text,plain text 1..160 Unicode chars; approved text key,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,仅可编辑已审核外观文字；事实、收费、隐私及安全告知须权威模板，不能用自定义文字覆盖,NOT_RUN
+U27-C01-P01,U27,设置导航,分组,分组,group_ref,registered presentation grouping IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U27-C01-P02,U27,设置导航,排序,排序,sort_ref,registered display sort IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U27-C01-P03,U27,设置导航,图标,图标,icon_ref,registered icon IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U27-C02-P01,U27,登录方式,卡片,login_methods.card_variant,unresolved_semantic_ref,compact|standard|detail,CANDIDATE_SEMANTIC_SPLIT_NOT_FROZEN,E0:真实绑定状态、渠道资格、最后方式保护；换绑解绑仍需原认证合同；必要安全入口保留,NOT_RUN
+U27-C02-P02,U27,登录方式,状态标签,状态标签,read_only_fact_with_style,authoritative value only; separately editable style,CANDIDATE_FACT_STYLE_SPLIT_REQUIRED,真实事实字段E0；单独登记style子属性，不以样式改变值、单位、状态或来源,NOT_RUN
+U27-C02-P03,U27,登录方式,密度,密度,enum,compact|normal|comfortable,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U27-C03-P01,U27,隐私控制,字段排列,字段排列,ordered_refs,unique permutation of allowed display IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U27-C03-P02,U27,隐私控制,说明,说明,localized_text,plain text 1..160 Unicode chars; approved text key,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,仅可编辑已审核外观文字；事实、收费、隐私及安全告知须权威模板，不能用自定义文字覆盖,NOT_RUN
+U27-C03-P03,U27,隐私控制,开关外观,开关外观,style_ref,registered accessible style variants,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U27-C04-P01,U27,删除导出,入口位置,入口位置,placement_ref,registered slots for this component and device,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U27-C04-P02,U27,删除导出,确认样式,确认样式,style_ref,registered accessible style variants,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U27-C04-P03,U27,删除导出,提示,提示,localized_text,plain text 1..160 Unicode chars; approved text key,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,仅可编辑已审核外观文字；事实、收费、隐私及安全告知须权威模板，不能用自定义文字覆盖,NOT_RUN
+U28-C01-P01,U28,通知流,分组,分组,group_ref,registered presentation grouping IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U28-C01-P02,U28,通知流,密度,密度,enum,compact|normal|comfortable,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U28-C01-P03,U28,通知流,时间展示,时间展示,read_only_fact_with_style,authoritative value only; separately editable style,CANDIDATE_FACT_STYLE_SPLIT_REQUIRED,真实事实字段E0；单独登记style子属性，不以样式改变值、单位、状态或来源,NOT_RUN
+U28-C02-P01,U28,偏好表单,布局,布局,template_ref,registered compatible template IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U28-C02-P02,U28,偏好表单,标签,标签,localized_text,plain text 1..160 Unicode chars; approved text key,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,仅可编辑已审核外观文字；事实、收费、隐私及安全告知须权威模板，不能用自定义文字覆盖,NOT_RUN
+U28-C02-P03,U28,偏好表单,开关外观,开关外观,style_ref,registered accessible style variants,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U28-C03-P01,U28,帮助中心,分类,分类,group_ref,registered presentation grouping IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U28-C03-P02,U28,帮助中心,卡片,help_center.card_variant,unresolved_semantic_ref,compact|standard|topic_grid,CANDIDATE_SEMANTIC_SPLIT_NOT_FROZEN,E0:合法帮助文档版本、工单状态、必要服务入口；不将帮助链接改为任意外部地址；不新增通知授权,NOT_RUN
+U28-C03-P03,U28,帮助中心,搜索,搜索,filter_ui_ref,registered authorized filter definitions,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U28-C04-P01,U28,反馈工单,字段排列,字段排列,ordered_refs,unique permutation of allowed display IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U28-C04-P02,U28,反馈工单,提示,提示,localized_text,plain text 1..160 Unicode chars; approved text key,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,仅可编辑已审核外观文字；事实、收费、隐私及安全告知须权威模板，不能用自定义文字覆盖,NOT_RUN
+U28-C04-P03,U28,反馈工单,状态图例,状态图例,read_only_fact_with_style,authoritative value only; separately editable style,CANDIDATE_FACT_STYLE_SPLIT_REQUIRED,真实事实字段E0；单独登记style子属性，不以样式改变值、单位、状态或来源,NOT_RUN
+U29-C01-P01,U29,作答区,输入工具栏,输入工具栏,action_placement_refs,ordered registered action IDs permitted by authority,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U29-C01-P02,U29,作答区,布局,布局,template_ref,registered compatible template IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U29-C01-P03,U29,作答区,字号,字号,token_enum,xs|sm|md|lg|xl,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U29-C02-P01,U29,媒体预览,尺寸,尺寸,enum,sm|md|lg|full,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U29-C02-P02,U29,媒体预览,播放控制,播放控制,action_placement_refs,ordered registered action IDs permitted by authority,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U29-C02-P03,U29,媒体预览,缩放,缩放,integer_percent,100..200,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U29-C03-P01,U29,识别反馈,置信标识样式,置信标识样式,style_ref,registered accessible style variants,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U29-C03-P02,U29,识别反馈,位置,位置,placement_ref,registered slots for this component and device,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U29-C03-P03,U29,识别反馈,展开,展开,boolean,true|false,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U29-C04-P01,U29,学科工具,分组,分组,group_ref,registered presentation grouping IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U29-C04-P02,U29,学科工具,图标,图标,icon_ref,registered icon IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U29-C04-P03,U29,学科工具,入口,入口,action_placement_refs,ordered registered action IDs permitted by authority,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U30-C01-P01,U30,微课播放器,控制栏,控制栏,action_placement_refs,ordered registered action IDs permitted by authority,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U30-C01-P02,U30,微课播放器,字幕样式,字幕样式,style_ref,registered accessible style variants,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U30-C01-P03,U30,微课播放器,布局,布局,template_ref,registered compatible template IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U30-C02-P01,U30,章节时间线,标签,标签,localized_text,plain text 1..160 Unicode chars; approved text key,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,仅可编辑已审核外观文字；事实、收费、隐私及安全告知须权威模板，不能用自定义文字覆盖,NOT_RUN
+U30-C02-P02,U30,章节时间线,密度,密度,enum,compact|normal|comfortable,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U30-C02-P03,U30,章节时间线,位置,位置,placement_ref,registered slots for this component and device,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U30-C03-P01,U30,任务卡,卡片布局,卡片布局,template_ref,registered compatible template IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U30-C03-P02,U30,任务卡,排序展示,排序展示,sort_ref,registered display sort IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U30-C03-P03,U30,任务卡,图标,图标,icon_ref,registered icon IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U30-C04-P01,U30,课后练习,入口,入口,action_placement_refs,ordered registered action IDs permitted by authority,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U30-C04-P02,U30,课后练习,提示,提示,localized_text,plain text 1..160 Unicode chars; approved text key,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,仅可编辑已审核外观文字；事实、收费、隐私及安全告知须权威模板，不能用自定义文字覆盖,NOT_RUN
+U30-C04-P03,U30,课后练习,样式,样式,style_ref,registered accessible style variants,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U31-C01-P01,U31,班组导航,分组,分组,group_ref,registered presentation grouping IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U31-C01-P02,U31,班组导航,布局,布局,template_ref,registered compatible template IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U31-C01-P03,U31,班组导航,图标,图标,icon_ref,registered icon IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U31-C02-P01,U31,学生授权汇总,列顺序,列顺序,ordered_refs,unique permutation of allowed display IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U31-C02-P02,U31,学生授权汇总,聚合图型,聚合图型,enum,line|bar|table,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U31-C02-P03,U31,学生授权汇总,密度,密度,enum,compact|normal|comfortable,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U31-C03-P01,U31,作业发布草稿,字段布局,字段布局,template_ref,registered compatible template IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U31-C03-P02,U31,作业发布草稿,提示,提示,localized_text,plain text 1..160 Unicode chars; approved text key,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,仅可编辑已审核外观文字；事实、收费、隐私及安全告知须权威模板，不能用自定义文字覆盖,NOT_RUN
+U31-C03-P03,U31,作业发布草稿,尺寸,尺寸,enum,sm|md|lg|full,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U31-C04-P01,U31,教师资格状态,标签,标签,localized_text,plain text 1..160 Unicode chars; approved text key,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,仅可编辑已审核外观文字；事实、收费、隐私及安全告知须权威模板，不能用自定义文字覆盖,NOT_RUN
+U31-C04-P02,U31,教师资格状态,位置,位置,placement_ref,registered slots for this component and device,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U31-C04-P03,U31,教师资格状态,样式,样式,style_ref,registered accessible style variants,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U32-C01-P01,U32,学习阶段,步骤条,步骤条,step_view_ref,registered display templates,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U32-C01-P02,U32,学习阶段,标签,标签,localized_text,plain text 1..160 Unicode chars; approved text key,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,仅可编辑已审核外观文字；事实、收费、隐私及安全告知须权威模板，不能用自定义文字覆盖,NOT_RUN
+U32-C01-P03,U32,学习阶段,布局,布局,template_ref,registered compatible template IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U32-C02-P01,U32,思考输入,宽度,宽度,integer_percent,25..100,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U32-C02-P02,U32,思考输入,工具栏,工具栏,action_placement_refs,ordered registered action IDs permitted by authority,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U32-C02-P03,U32,思考输入,提示,提示,localized_text,plain text 1..160 Unicode chars; approved text key,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,仅可编辑已审核外观文字；事实、收费、隐私及安全告知须权威模板，不能用自定义文字覆盖,NOT_RUN
+U32-C03-P01,U32,实验入口,位置,位置,placement_ref,registered slots for this component and device,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U32-C03-P02,U32,实验入口,样式,样式,style_ref,registered accessible style variants,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U32-C03-P03,U32,实验入口,图标,图标,icon_ref,registered icon IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U32-C04-P01,U32,无AI验证,提示外观,提示外观,style_ref,registered accessible style variants,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U32-C04-P02,U32,无AI验证,布局,布局,template_ref,registered compatible template IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U32-C04-P03,U32,无AI验证,字号,字号,token_enum,xs|sm|md|lg|xl,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U33-C01-P01,U33,引用列表,密度,密度,enum,compact|normal|comfortable,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U33-C01-P02,U33,引用列表,排列,排列,ordered_refs,unique permutation of allowed display IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U33-C01-P03,U33,引用列表,定位样式,定位样式,style_ref,registered accessible style variants,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U33-C02-P01,U33,评分证据,表格,review_evidence.table_layout,unresolved_semantic_ref,table|stacked_rows,CANDIDATE_SEMANTIC_SPLIT_NOT_FROZEN,E0:分项证据、真实评分、争议及独立复评回执；字段最小完整集合固定；不能隐藏不利证据,NOT_RUN
+U33-C02-P02,U33,评分证据,图例,图例,read_only_fact_with_style,authoritative value only; separately editable style,CANDIDATE_FACT_STYLE_SPLIT_REQUIRED,真实事实字段E0；单独登记style子属性，不以样式改变值、单位、状态或来源,NOT_RUN
+U33-C02-P03,U33,评分证据,折叠,折叠,boolean,true|false,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U33-C03-P01,U33,报告表单,字段排列,字段排列,ordered_refs,unique permutation of allowed display IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U33-C03-P02,U33,报告表单,提示,提示,localized_text,plain text 1..160 Unicode chars; approved text key,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,仅可编辑已审核外观文字；事实、收费、隐私及安全告知须权威模板，不能用自定义文字覆盖,NOT_RUN
+U33-C03-P03,U33,报告表单,样式,样式,style_ref,registered accessible style variants,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U33-C04-P01,U33,复评时间线,布局,布局,template_ref,registered compatible template IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U33-C04-P02,U33,复评时间线,状态标签,状态标签,read_only_fact_with_style,authoritative value only; separately editable style,CANDIDATE_FACT_STYLE_SPLIT_REQUIRED,真实事实字段E0；单独登记style子属性，不以样式改变值、单位、状态或来源,NOT_RUN
+U33-C04-P03,U33,复评时间线,日期格式,日期格式,enum,iso_date|localized_date,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U34-C01-P01,U34,计算参数,排列,排列,ordered_refs,unique permutation of allowed display IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U34-C01-P02,U34,计算参数,单位样式,单位样式,style_ref,registered accessible style variants,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U34-C01-P03,U34,计算参数,控件外观,控件外观,style_ref,registered accessible style variants,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U34-C02-P01,U34,运行控制,按钮位置,按钮位置,placement_ref,registered slots for this component and device,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U34-C02-P02,U34,运行控制,状态提示,状态提示,read_only_fact_with_style,authoritative value only; separately editable style,CANDIDATE_FACT_STYLE_SPLIT_REQUIRED,真实事实字段E0；单独登记style子属性，不以样式改变值、单位、状态或来源,NOT_RUN
+U34-C02-P03,U34,运行控制,样式,样式,style_ref,registered accessible style variants,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U34-C03-P01,U34,结果图,图型,图型,enum,line|bar|table,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U34-C03-P02,U34,结果图,图例,图例,read_only_fact_with_style,authoritative value only; separately editable style,CANDIDATE_FACT_STYLE_SPLIT_REQUIRED,真实事实字段E0；单独登记style子属性，不以样式改变值、单位、状态或来源,NOT_RUN
+U34-C03-P03,U34,结果图,色板,色板,semantic_token_ref,registered palette or theme tokens,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U34-C04-P01,U34,验证证据,分组,分组,group_ref,registered presentation grouping IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U34-C04-P02,U34,验证证据,引用位置,引用位置,placement_ref,registered slots for this component and device,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U34-C04-P03,U34,验证证据,折叠,折叠,boolean,true|false,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U35-C01-P01,U35,诊断概览,布局,布局,template_ref,registered compatible template IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U35-C01-P02,U35,诊断概览,图型,图型,enum,line|bar|table,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U35-C01-P03,U35,诊断概览,色板,色板,semantic_token_ref,registered palette or theme tokens,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U35-C02-P01,U35,薄弱知识,分组,分组,group_ref,registered presentation grouping IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U35-C02-P02,U35,薄弱知识,标签,标签,localized_text,plain text 1..160 Unicode chars; approved text key,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,仅可编辑已审核外观文字；事实、收费、隐私及安全告知须权威模板，不能用自定义文字覆盖,NOT_RUN
+U35-C02-P03,U35,薄弱知识,排序展示,排序展示,sort_ref,registered display sort IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U35-C03-P01,U35,证据详情,抽屉宽度,抽屉宽度,integer_percent,25..100,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,真实组件schema/注册默认、局部值域及动作须逐项验证,NOT_RUN
+U35-C03-P02,U35,证据详情,字段排序,字段排序,ordered_refs,unique permutation of allowed display IDs,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U35-C03-P03,U35,证据详情,引用样式,引用样式,style_ref,registered accessible style variants,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U35-C04-P01,U35,建议入口,位置,位置,placement_ref,registered slots for this component and device,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U35-C04-P02,U35,建议入口,按钮,按钮,action_placement_refs,ordered registered action IDs permitted by authority,CANDIDATE_LOCAL_REGISTRY_REQUIRED,仅允许组件局部、经核注册ID；未知ID或不兼容引用拒绝；实际允许清单待取得,NOT_RUN
+U35-C04-P03,U35,建议入口,提示,提示,localized_text,plain text 1..160 Unicode chars; approved text key,CANDIDATE_REVIEWED_NEEDS_RUNTIME_REGISTRY,仅可编辑已审核外观文字；事实、收费、隐私及安全告知须权威模板，不能用自定义文字覆盖,NOT_RUN
