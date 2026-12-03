@@ -1,0 +1,893 @@
+{
+  "source_parent": "4af7204cecb6d2373ddedae80ce27e235a632807",
+  "scope": "subset structural/synthetic checks in preparation, not standard external OpenAPI validator, SQL or runtime tests",
+  "counts": {
+    "operations": 9,
+    "schemas": 16,
+    "error_rows": 63,
+    "error_status_groups": 54,
+    "refs": 70,
+    "field_rows": 182,
+    "physical_mappings": 12,
+    "event_candidates": 6,
+    "local_lock_commands": 11,
+    "legacy_overlaps": 3,
+    "checks": 141,
+    "passed": 141
+  },
+  "local_declared_locks": {
+    "edges": [
+      "C>T",
+      "T>I",
+      "I>B",
+      "B>R",
+      "T>P",
+      "P>I",
+      "I>R",
+      "I>S",
+      "S>R",
+      "P>S",
+      "B>D",
+      "D>R"
+    ],
+    "topological_order": [
+      "C",
+      "T",
+      "P",
+      "I",
+      "B",
+      "S",
+      "D",
+      "R"
+    ],
+    "global_and_db": "NOT_RUN"
+  },
+  "checks": [
+    {
+      "name": "register created",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "register created without continuation",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "register created with reauth state",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "register replay",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "register replay must not resend secret",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "register replay not_created denied",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "HTTP 201 created",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "HTTP 201 rejects replay",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "HTTP 200 replay",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "HTTP 200 rejects created",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "UNKNOWN no result",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "UNKNOWN rejects original_http_status",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "UNKNOWN rejects result_code",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "UNKNOWN rejects result_ref",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "committed receipt",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "committed missing original HTTP",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "committed missing result code",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "bootstrap 400 permits INVALID_REQUEST",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "bootstrap 400 rejects unregistered code",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "bootstrap 401 permits AUTHENTICATION_REQUIRED",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "bootstrap 401 rejects unregistered code",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "bootstrap 403 permits NOT_PERMITTED",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "bootstrap 403 rejects unregistered code",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "bootstrap 409 permits REQUEST_CONFLICT",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "bootstrap 409 rejects unregistered code",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "bootstrap 429 permits RATE_LIMITED",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "bootstrap 429 rejects unregistered code",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "bootstrap 503 permits AUTHORITY_UNAVAILABLE",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "bootstrap 503 rejects unregistered code",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "issue 400 permits INVALID_REQUEST",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "issue 400 rejects unregistered code",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "issue 401 permits AUTHENTICATION_REQUIRED",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "issue 401 rejects unregistered code",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "issue 403 permits NOT_PERMITTED",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "issue 403 rejects unregistered code",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "issue 409 permits REQUEST_CONFLICT",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "issue 409 permits VERSION_CONFLICT",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "issue 409 rejects unregistered code",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "issue 429 permits RATE_LIMITED",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "issue 429 rejects unregistered code",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "issue 503 permits AUTHORITY_UNAVAILABLE",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "issue 503 rejects unregistered code",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "verify 400 permits INVALID_REQUEST",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "verify 400 rejects unregistered code",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "verify 401 permits AUTHENTICATION_REQUIRED",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "verify 401 permits VERIFICATION_FAILED",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "verify 401 rejects unregistered code",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "verify 403 permits NOT_PERMITTED",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "verify 403 rejects unregistered code",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "verify 409 permits REAUTH_REQUIRED",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "verify 409 permits REQUEST_CONFLICT",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "verify 409 rejects unregistered code",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "verify 429 permits RATE_LIMITED",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "verify 429 rejects unregistered code",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "verify 503 permits AUTHORITY_UNAVAILABLE",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "verify 503 rejects unregistered code",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "register 400 permits INVALID_REQUEST",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "register 400 rejects unregistered code",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "register 401 permits AUTHENTICATION_REQUIRED",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "register 401 rejects unregistered code",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "register 403 permits NOT_PERMITTED",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "register 403 rejects unregistered code",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "register 409 permits REAUTH_REQUIRED",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "register 409 permits REQUEST_CONFLICT",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "register 409 permits VERSION_CONFLICT",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "register 409 rejects unregistered code",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "register 429 permits RATE_LIMITED",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "register 429 rejects unregistered code",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "register 503 permits AUTHORITY_UNAVAILABLE",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "register 503 rejects unregistered code",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "login 400 permits INVALID_REQUEST",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "login 400 rejects unregistered code",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "login 401 permits AUTHENTICATION_REQUIRED",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "login 401 rejects unregistered code",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "login 403 permits NOT_PERMITTED",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "login 403 rejects unregistered code",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "login 409 permits REAUTH_REQUIRED",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "login 409 permits REQUEST_CONFLICT",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "login 409 rejects unregistered code",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "login 429 permits RATE_LIMITED",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "login 429 rejects unregistered code",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "login 503 permits AUTHORITY_UNAVAILABLE",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "login 503 rejects unregistered code",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "replace 400 permits INVALID_REQUEST",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "replace 400 rejects unregistered code",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "replace 401 permits AUTHENTICATION_REQUIRED",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "replace 401 rejects unregistered code",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "replace 403 permits NOT_PERMITTED",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "replace 403 rejects unregistered code",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "replace 409 permits REAUTH_REQUIRED",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "replace 409 permits REQUEST_CONFLICT",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "replace 409 permits VERSION_CONFLICT",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "replace 409 rejects unregistered code",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "replace 429 permits RATE_LIMITED",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "replace 429 rejects unregistered code",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "replace 503 permits AUTHORITY_UNAVAILABLE",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "replace 503 rejects unregistered code",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "session 400 permits INVALID_REQUEST",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "session 400 rejects unregistered code",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "session 401 permits AUTHENTICATION_REQUIRED",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "session 401 rejects unregistered code",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "session 403 permits NOT_PERMITTED",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "session 403 rejects unregistered code",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "session 409 permits REQUEST_CONFLICT",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "session 409 rejects unregistered code",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "session 429 permits RATE_LIMITED",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "session 429 rejects unregistered code",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "session 503 permits AUTHORITY_UNAVAILABLE",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "session 503 rejects unregistered code",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "logout 400 permits INVALID_REQUEST",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "logout 400 rejects unregistered code",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "logout 401 permits AUTHENTICATION_REQUIRED",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "logout 401 rejects unregistered code",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "logout 403 permits NOT_PERMITTED",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "logout 403 rejects unregistered code",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "logout 409 permits REQUEST_CONFLICT",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "logout 409 permits VERSION_CONFLICT",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "logout 409 rejects unregistered code",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "logout 429 permits RATE_LIMITED",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "logout 429 rejects unregistered code",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "logout 503 permits AUTHORITY_UNAVAILABLE",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "logout 503 rejects unregistered code",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "receipt 400 permits INVALID_REQUEST",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "receipt 400 rejects unregistered code",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "receipt 401 permits AUTHENTICATION_REQUIRED",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "receipt 401 rejects unregistered code",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "receipt 403 permits NOT_PERMITTED",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "receipt 403 rejects unregistered code",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "receipt 409 permits REQUEST_CONFLICT",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "receipt 409 rejects unregistered code",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "receipt 429 permits RATE_LIMITED",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "receipt 429 rejects unregistered code",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "receipt 503 permits AUTHORITY_UNAVAILABLE",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "receipt 503 rejects unregistered code",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "name": "all local refs resolve",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "nine distinct operation IDs",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "paths methods and security identical R8",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "all response headers unchanged",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "all response statuses unchanged",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "A1 local declared lock graph acyclic",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "name": "no local order combines S/D",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    }
+  ]
+}

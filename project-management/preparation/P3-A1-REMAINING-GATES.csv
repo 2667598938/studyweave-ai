@@ -1,0 +1,7 @@
+"id","source","issue","release_condition","status"
+"P3-G01","engineering-spec/S7/01-api-operation-inventory.csv","3 old /api/v1 auth routes collide","choose safe single authority with explicit compatibility/version projection, not 2 handlers; real HTTP tests","OPEN"
+"P3-G02","engineering-spec/product-freeze/reviews/AUTH-A1-R9-physical-map.csv","12 physical mappings and 182 field rows not a runnable DDL","actual A0 version and empty schema; map existing authority, FK/uniques/checks, additive migration; no destructive migration","OPEN"
+"P3-G03","engineering-spec/product-freeze/reviews/AUTH-R9-lock-candidates.csv","local declared lock graph only","FK implicit locks, actual two-connection races, global related graph, UNKNOWN lookup","OPEN"
+"P3-G04","engineering-spec/product-freeze/reviews/AUTH-A1-R9-event-candidates.csv","6 event declarations not actual consumer contracts","pin envelope/source transaction/typed payload/inbox projection/consumer replay; no external side effect","OPEN"
+"P3-G05","engineering-spec/product-freeze/reviews/AUTH-A1-R9-acceptance.csv","22 real R9 tests NOT_RUN","standard OpenAPI lint and actual HTTP, DDL, security and concurrency evidence","OPEN"
+"P3-G06","project-management/IMPLEMENTATION-QUEUE.json","A0 acceptance and A1 implementation grant missing","A0 independently accepted, applicable contract freeze and explicit grant; preparation authority not code permission","BLOCKED"
