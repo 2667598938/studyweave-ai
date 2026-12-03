@@ -1,0 +1,105 @@
+{
+  "kind": "离线合成算术和小规模参考输入校验；非应用、沙箱、真实评分或生产测试",
+  "count": 13,
+  "checks": [
+    {
+      "id": "R03",
+      "actual": false,
+      "expected": false,
+      "status": "PASS"
+    },
+    {
+      "id": "R04",
+      "actual": 90,
+      "expected": 90,
+      "status": "PASS"
+    },
+    {
+      "id": "R05",
+      "actual": 100,
+      "expected": 100,
+      "status": "PASS"
+    },
+    {
+      "id": "R06",
+      "actual": 100,
+      "expected": 100,
+      "status": "PASS"
+    },
+    {
+      "id": "R07",
+      "actual": 83,
+      "expected": 83,
+      "status": "PASS"
+    },
+    {
+      "id": "R09",
+      "actual": 70,
+      "expected": 70,
+      "status": "PASS"
+    },
+    {
+      "id": "R10",
+      "actual": {
+        "confirmed": 70,
+        "pending": 30
+      },
+      "expected": {
+        "confirmed": 70,
+        "pending": 30
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "R12",
+      "actual": 69,
+      "expected": 69,
+      "status": "PASS"
+    },
+    {
+      "id": "R13",
+      "actual": [
+        6,
+        2,
+        0
+      ],
+      "expected": [
+        6,
+        2,
+        0
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "R14",
+      "actual": 3000000000,
+      "expected": 3000000000,
+      "status": "PASS"
+    },
+    {
+      "id": "R15",
+      "actual": [
+        true,
+        true
+      ],
+      "expected": [
+        true,
+        true
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "R16",
+      "actual": false,
+      "expected": false,
+      "status": "PASS"
+    },
+    {
+      "id": "R17",
+      "actual": false,
+      "expected": false,
+      "status": "PASS"
+    }
+  ],
+  "production_status": "NOT_RUN"
+}
