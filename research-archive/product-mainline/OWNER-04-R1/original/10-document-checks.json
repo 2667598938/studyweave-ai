@@ -1,0 +1,17 @@
+{
+  "scope": "文档结构及合成布尔逻辑；实际软件未测试",
+  "checks": {
+    "six_state_names": true,
+    "case_ids_unique": true,
+    "all_acceptance_not_run": true,
+    "nine_decision_coverage": true,
+    "all_sources_have_blob": true,
+    "domain_handoff_unique": true,
+    "partial_unknown_not_resolved": true,
+    "all_fulfilled_resolved": true,
+    "approval_not_fulfillment": true,
+    "no_auto_close_unknown_delivery": true,
+    "no_close_unresolved": true,
+    "no_close_pending_review": true
+  }
+}

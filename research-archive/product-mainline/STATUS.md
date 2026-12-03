@@ -1,4 +1,11 @@
 # 主线签核叠加（独立研究分支）
+2026-12-03：正式产品规则46/67，ACCOUNT、PLAN、LEARN、PRACTICE、KNOW、AI各6/6，SERVICE 7/7，Owner 3/24（OWNER-01、03、04）。OWNER-04九项及整体批准，见 [正式签核](OWNER-04-R1/owner-signoff.md) 与 [产品合同](OWNER-04-R1/original/01-product-contract.md)；53项实际验收NOT_RUN。OWNER-02保持8/9部分签核，Q7暂缓，不计整体完成。main仍18/67；LEARN-CROSS DEFERRED_REMEDIATION；10项实施PAUSED、READY=0；全部安全、隐私、实施和发布门禁保留。
+
+## 本轮活动与下一步
+获准归档OWNER-04原始ZIP、12份内部文件、签核及验证证据。仅在独立分支实际推送成功及逐文件回读核验通过后继续OWNER-05七科知识CMS深入纯产品研究。新增研究单独征求入库授权；不开发业务代码，不修改main，不恢复实施。见 [ZIP清单](ORIGINAL-ZIP-SHA256SUMS.txt)。
+
+## 上轮状态及历史（原样保留）
+# 主线签核叠加（独立研究分支）
 2026-12-03：正式产品规则45/67，ACCOUNT、PLAN、LEARN、PRACTICE、KNOW、AI各6/6，SERVICE 7/7，Owner 2/24（OWNER-01及03）。OWNER-03九项及整体批准，见 [正式签核](OWNER-03-R1/owner-signoff.md) 与 [产品合同](OWNER-03-R1/original/01-product-contract.md)；66项实际验收NOT_RUN。OWNER-02保持8/9部分签核，Q7界面与通知配置暂缓，不计整体完成。main仍18/67；LEARN-CROSS DEFERRED_REMEDIATION；10项实施PAUSED、READY=0。全部隐私、安全、实施和发布门禁保留。
 
 ## 本轮活动与下一步
