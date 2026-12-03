@@ -2,3 +2,6 @@
 当前仅 AUTH-A0 原隔离基础工程可领取；先通过本地预检。正式交接：[P4](../project-management/preparation/P4-MUSE-FINAL-HANDOFF.md) · [源锁](../project-management/preparation/P4-SOURCE-LOCK.csv) · [当前任务池](../project-management/IMPLEMENTATION-QUEUE.json) · [预检](../project-management/preparation/P2-MUSE-PREFLIGHT.md) · [原件回执](../project-management/preparation/P2-A0-INPUT-RECEIPT.md)。
 固定授权分支 research/archive-learn-cross-r1-r7-20261202；读取最新分支头，核对本次交接与任何更新Owner停令。原件ZIP私下提供，禁止公开上传。保留本地工作，不重置/盲合并，不接生产、真实邮件/支付/AI。禁止擅自远端代码推送、修改main、进入A1。A0完成后交实际12项证据，等待独立审计。
 本会话尚未实际启动Muse或验证其工作环境。原准备状态保留在Git历史。
+
+## P5–P7 后续认证准备（只读参考，不是A0新增门或A1实施授权）
+[旧合同兼容与权威](../project-management/preparation/P5-A1-MIGRATION-BOUNDARY.md) · [事件消费者](../project-management/preparation/P6-A1-EVENT-BOUNDARY.md) · [A1验收交接](../project-management/preparation/P7-A1-EXECUTION-HANDOFF.md)。A0实际独立验收、A1合同冻结及原授权前不得进入A1。

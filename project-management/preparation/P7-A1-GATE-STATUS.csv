@@ -1,0 +1,7 @@
+"gate","original_issue","preparation_evidence","remaining_actual_evidence","status"
+"P3-G01","3 old /api/v1 auth routes collide","P5路由6项对照、三重叠、P3九操作/16 schema","实际客户端兼容、唯一handler、标准校验及真实HTTP","OPEN"
+"P3-G02","12 physical mappings and 182 field rows not a runnable DDL","P5 20实体/182字段权威边界、P6 outbox候选","A0实际空库和版本；实际DDL/约束、历史兼容和预算权威","OPEN"
+"P3-G03","local declared lock graph only","原R6/R9锁序、P7真实双连接用例","全局相关锁图、FK隐式锁、死锁/回滚、UNKNOWN实际验证","OPEN"
+"P3-G04","6 event declarations not actual consumer contracts","P6六事件/消费合同和参考检查","真实生产事务、消费者/enum注册、inbox、乱序/撤销、物理证据","OPEN"
+"P3-G05","22 real R9 tests NOT_RUN","P7 49条原验收映射；22条R9执行细化","真实HTTP、DDL、并发/安全测试；静态结果不计实际PASS","OPEN"
+"P3-G06","A0 acceptance and A1 implementation grant missing","原A0授权和P4交接已归档","A0独立验收、A1合同冻结和原实施授权要求","BLOCKED"

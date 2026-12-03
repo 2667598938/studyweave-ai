@@ -1,7 +1,7 @@
 {
   "format_version": 1,
   "revision": "D0-MUSE-A0-HANDOFF-20261204",
-  "source_parent": "cd3e4e9e44063f27f6a48fa5b5b73bf612557846",
+  "source_parent": "2f23d5b18495a080217c0548757c1adaf1da880b",
   "authority": "Owner implementation grants + frozen contracts + accepted dependency evidence; queue does not create authority",
   "selection_rule": "Single track. Muse alone may claim original AUTH-A0 for mandatory local preflight under preserved Owner grant and final P4 handoff; no coding until preflight passes. Before action verify latest branch and no newer Owner stop, fixed contract hashes, private handoff package and G0 report, actual worktree, isolation and dependency evidence. No other implementation claims; after A0 deliver evidence and stop for independent review. A1 remains blocked; never self-release. No code push/merge/main or production.",
   "tasks": [
@@ -109,7 +109,7 @@
         "state": "NOT_AUTHORIZED"
       },
       "contract": {
-        "state": "P3_STATIC_CANDIDATE_NOT_FROZEN",
+        "state": "P3_P5_P6_P7_PREPARATION_CANDIDATE_NOT_FROZEN",
         "refs": [
           {
             "path": "engineering-spec/product-freeze/reviews/AUTH-A1-R8-openapi-merged-candidate.json",
@@ -176,8 +176,44 @@
           {
             "path": "project-management/preparation/P3-A1-STATIC-EVIDENCE.json",
             "git_blob_sha": "71f0f4c8f00df895da7d958a3a380ecee69a7f20"
+          },
+          {
+            "path": "project-management/preparation/P5-A1-LEGACY-ROUTE-MATRIX.csv",
+            "git_blob_sha": "f93ad6991817b6ecd68951423a76ae255fa73114"
+          },
+          {
+            "path": "project-management/preparation/P5-A1-ENTITY-AUTHORITY.csv",
+            "git_blob_sha": "9af225b35526dc4c1c2472ec528c270f8e3bb45e"
+          },
+          {
+            "path": "project-management/preparation/P5-A1-MIGRATION-BOUNDARY.md",
+            "git_blob_sha": "ffe9d381c5aefbcf50d99ce3638bca9f3dbe6aaf"
+          },
+          {
+            "path": "project-management/preparation/P5-A1-STATIC-CHECKS.json",
+            "git_blob_sha": "eff4ca9327a3a28a9f0b6a3433d392b2a59eb4e8"
+          },
+          {
+            "path": "project-management/preparation/P6-A1-EVENT-SCHEMA-CANDIDATE.json",
+            "git_blob_sha": "4c401c1b4ff10506c7a9809f77c97986e80b29d9"
+          },
+          {
+            "path": "project-management/preparation/P6-A1-CONSUMER-CONTRACT.csv",
+            "git_blob_sha": "93a3f2746007ed93198b8d0f57c0e810ed7f3d27"
+          },
+          {
+            "path": "project-management/preparation/P6-A1-REFERENCE-CHECKS.json",
+            "git_blob_sha": "f883791e3ed13fa75b39d72b0b084c23bfa8d87d"
+          },
+          {
+            "path": "project-management/preparation/P6-A1-EVENT-BOUNDARY.md",
+            "git_blob_sha": "04e4b756cedb74dfe6ba3b5e20718ce4baf4abcb"
           }
-        ]
+        ],
+        "acceptance_preparation": {
+          "path": "project-management/preparation/P7-A1-ACCEPTANCE-EXECUTION.csv",
+          "status": "ALL_49_RECORDS_NOT_RUN"
+        }
       },
       "dependencies": [
         {

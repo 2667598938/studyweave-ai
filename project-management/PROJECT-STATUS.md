@@ -1,3 +1,6 @@
+# P7 A1现有合同执行准备（不扩大实施权限）
+P5与P6各6/6回读通过；P7汇总原R6/R7/R9共49条验收登记及22条R9细化，实际全NOT_RUN。A1相关P3-G01–G06仍OPEN/BLOCKED，合同候选非冻结；唯一可领取仍为Muse A0。见[执行交接](preparation/P7-A1-EXECUTION-HANDOFF.md)和[原门禁](preparation/P7-A1-GATE-STATUS.csv)。
+
 # P6 A1事件与消费者准备
 P5远端6/6；P6六事件候选，87项结构和13项参考判据通过，真实DDL、消费者、并发及所有A1实施门仍OPEN。仅Muse A0可领取，不自动进入A1。见[事件边界](preparation/P6-A1-EVENT-BOUNDARY.md)。
 

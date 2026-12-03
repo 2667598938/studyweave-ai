@@ -1,3 +1,6 @@
+# 现行下一实际任务仍为Muse AUTH-A0
+P5–P7是后续A1原合同准备，不改变原A0预检及12项验收，不自动解锁A1。见[Muse入口](MUSE-START-HERE.md)及[A1执行准备](../project-management/preparation/P7-A1-EXECUTION-HANDOFF.md)。
+
 # 现行下一任务 · Muse AUTH-A0
 先按[Muse唯一入口](MUSE-START-HERE.md)及[P4最终交接](../project-management/preparation/P4-MUSE-FINAL-HANDOFF.md)核原件、实际工作树及隔离环境。只允许A0；预检失败停止，交付后等待独立审计。禁止A1及其他实施。
 
