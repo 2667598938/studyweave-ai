@@ -1,3 +1,6 @@
+# P9-04 教学AI/独立检验/证据候选已核验
+[20教学规则10动作](preparation/P9-04-TEACHING-POLICY-ACTION-TRACE.csv) a304547fa933b0f8790a04801adf95f83dbfd358；[执行合同](preparation/P9-04-TEACHING-AI-EVIDENCE-CONTRACT.md) 64c8557b37fa10afba068a4c43849e1a75f88e4f，两文件回读一致。原03F权威、H0–H3、考试锁/撤权/实际曝光/评分修订、D14计量边界已对账；全部实际NOT_RUN、R11动作未授权。P9-05核全链及交接，原门保持。
+
 # P9-03 实验/动画/模型精度候选交接完成
 [43场景](preparation/P9-03-SCENE-EXECUTION-MATRIX.csv) 0c07eccd83f5b86d8b86a8fed65cf40b1a129640；[15模型22视觉门](preparation/P9-03-MODEL-VISUAL-TRACE.csv) 34969fc58bb69a966837a81ed29f90099b71b91c；[LRU独立参考复算](preparation/P9-03-LRU-REFERENCE-RECHECK.json) 7145e570a54c39beb12cf1f992cfcd8a1eda37e2；[执行合同](preparation/P9-03-EXPERIMENT-EXECUTION-CONTRACT.md) c2cfbc468325b89e03c0be99770f52a63d908675。4原件回读一致；参考12/12步、9缺页、5置换，非软件测试；43/15/22实际NOT_RUN。P9-04继续AI教学和独立验证。原门保持。
 
