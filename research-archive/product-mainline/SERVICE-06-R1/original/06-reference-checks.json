@@ -1,0 +1,279 @@
+{
+  "scope": "合成纯逻辑参考模型；非生产服务、非独立安全测试；并发/真实授权/网络/缓存/人员均未验",
+  "checks": [
+    {
+      "id": "T01",
+      "scenario": "合格卡片",
+      "inputs": {},
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "T02",
+      "scenario": "私人PDF",
+      "inputs": {
+        "kind": "PRIVATE_DOC"
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "id": "T03",
+      "scenario": "来源未知",
+      "inputs": {
+        "rights": null
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "id": "T04",
+      "scenario": "非接收方",
+      "inputs": {
+        "recipient": false
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "id": "T05",
+      "scenario": "旧成员世代",
+      "inputs": {
+        "member": false
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "id": "T06",
+      "scenario": "旧许可",
+      "inputs": {
+        "epoch": false
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "id": "T07",
+      "scenario": "撤回",
+      "inputs": {
+        "active": false
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "id": "T08",
+      "scenario": "源删除",
+      "inputs": {
+        "source": false
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "id": "T09",
+      "scenario": "屏蔽",
+      "inputs": {
+        "blocked": true
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "id": "T10",
+      "scenario": "严格考试",
+      "inputs": {
+        "exam": true
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "id": "T11",
+      "scenario": "考试未知",
+      "inputs": {
+        "exam": null
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "id": "T12",
+      "scenario": "边界到期",
+      "inputs": {
+        "expiry": "2026-12-03 04:00:00+00:00"
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "id": "T13",
+      "scenario": "过期一秒",
+      "inputs": {
+        "expiry": "2026-12-03 03:59:59+00:00"
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "id": "T14",
+      "scenario": "尚未到期一秒",
+      "inputs": {
+        "expiry": "2026-12-03 04:00:01+00:00"
+      },
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "T15",
+      "scenario": "下载未准",
+      "inputs": {
+        "action": "DOWNLOAD"
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "id": "T16",
+      "scenario": "公开已审引用",
+      "inputs": {
+        "kind": "PUBLIC_REF"
+      },
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "T17",
+      "scenario": "双方同意",
+      "inputs": {},
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "T18",
+      "scenario": "对方关闭",
+      "inputs": {
+        "discovery2": false
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "id": "T19",
+      "scenario": "年龄资格未知",
+      "inputs": {
+        "eligible2": null
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "id": "T20",
+      "scenario": "屏蔽",
+      "inputs": {
+        "blocked": true
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "id": "T21",
+      "scenario": "剩余1席",
+      "inputs": {},
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "T22",
+      "scenario": "满员",
+      "inputs": {
+        "member_count": 10
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "id": "T23",
+      "scenario": "邀请过期",
+      "inputs": {
+        "invite": false
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "id": "T24",
+      "scenario": "资格未知",
+      "inputs": {
+        "eligible": null
+      },
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "id": "T25",
+      "scenario": "同意披露",
+      "inputs": {},
+      "expected": "VISIBLE",
+      "actual": "VISIBLE",
+      "pass": true
+    },
+    {
+      "id": "T26",
+      "scenario": "未同意",
+      "inputs": {
+        "opt_in": false
+      },
+      "expected": "ABSENT",
+      "actual": "ABSENT",
+      "pass": true
+    },
+    {
+      "id": "T27",
+      "scenario": "已退出",
+      "inputs": {
+        "in_room": false
+      },
+      "expected": "ABSENT",
+      "actual": "ABSENT",
+      "pass": true
+    },
+    {
+      "id": "T28",
+      "scenario": "心跳到期",
+      "inputs": {
+        "expiry": "2026-12-03 04:00:00+00:00"
+      },
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN",
+      "pass": true
+    }
+  ],
+  "passed": 28,
+  "actual_service": "NOT_RUN"
+}
