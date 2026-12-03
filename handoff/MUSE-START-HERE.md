@@ -11,3 +11,6 @@
 
 ## P9 七科学习工程候选（只读，不是实施授权）
 [五切片交接与开放门](../project-management/preparation/P9-05-LEARN-HANDOFF-AND-OPEN-GATES.md) · [53项源锁](../project-management/preparation/P9-SOURCE-LOCK.csv)。真实教学资产与软件验收未完成，LEARN-CROSS、S7等门保持。不得领取LEARN实施任务；原A0预检不扩大。
+
+## P10 练测六族工程候选（只读，不是实施授权）
+[六切片交接与开放门](../project-management/preparation/P10-06-PRACTICE-HANDOFF-AND-OPEN-GATES.md) · [49项综合源锁](../project-management/preparation/P10-SOURCE-LOCK.csv) · [378验收路由](../project-management/preparation/P10-06-ACCEPTANCE-EXECUTION-ROUTING.csv)。真实试卷、独立考试、评分及软件验收门未关闭，不得领取PRACTICE实施任务；原A0预检不扩大。
