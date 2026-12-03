@@ -1,0 +1,41 @@
+{
+  "scope": "offline synthetic reference predicates only; not actual software or legal validation",
+  "checks": [
+    {
+      "name": "subset_good",
+      "actual": true,
+      "expected": true,
+      "match": true
+    },
+    {
+      "name": "subset_bad",
+      "actual": false,
+      "expected": false,
+      "match": true
+    },
+    {
+      "name": "unknown_not_complete",
+      "actual": false,
+      "expected": false,
+      "match": true
+    },
+    {
+      "name": "confirmed_complete",
+      "actual": true,
+      "expected": true,
+      "match": true
+    },
+    {
+      "name": "zero_denominator_unknown",
+      "actual": null,
+      "expected": null,
+      "match": true
+    },
+    {
+      "name": "withdraw_before_send",
+      "actual": true,
+      "expected": true,
+      "match": true
+    }
+  ]
+}

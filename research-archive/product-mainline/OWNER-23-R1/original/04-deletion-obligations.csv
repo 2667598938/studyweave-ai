@@ -1,0 +1,15 @@
+id,target,authority,obligation,evidence,initial_state
+DEL01,source,Core/domain,源对象访问栅栏,权威版本及epoch,NOT_RUN
+DEL02,original,KNOW/object store,原件/历史版本清理,对象级实际回执,NOT_RUN
+DEL03,parsed,KNOW,解析文本与预览,源版本与派生清单,NOT_RUN
+DEL04,index,O14,向量与倒排删除,namespace、墓碑、回读,NOT_RUN
+DEL05,memory,AI/O14,记忆与会话摘要,处理依据及血缘,NOT_RUN
+DEL06,cache,各域,缓存及客户端旧响应拒绝,失效版本、权限重验,NOT_RUN
+DEL07,share,O10,共享引用撤销,受众及回执,NOT_RUN
+DEL08,job,O13,新领取/发送阻断,真实在途及费用,NOT_RUN
+DEL09,external,接收方/O11,合法外部清理请求,接收方确认或UNKNOWN,NOT_RUN
+DEL10,export,RightsCase/ExportJob,过期导出及链接阻新,文件及下载状态,NOT_RUN
+DEL11,backup,O21/domain,隔离、到期、恢复墓碑,恢复实测；独立保留依据,NOT_RUN
+DEL12,finance,O17/O18,合法保留及最小化,依据、范围、期限、复核,NOT_RUN
+DEL13,audit,O22,最小审计证据,独立审计保留策略,NOT_RUN
+DEL14,client_copy,用户设备,告知已下载边界,不承诺远程追回,NOT_RUN
