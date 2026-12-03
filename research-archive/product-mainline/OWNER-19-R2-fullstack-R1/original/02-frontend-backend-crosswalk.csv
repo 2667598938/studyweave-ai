@@ -1,0 +1,13 @@
+﻿fe_id,fe_module,be_ids,binding,fallback,boundary,existing_contract,actual
+LC01,动态页面,BE-LC-01;BE-LC-08;BE-LC-12,路由解析→清单→合格渲染,404/基础体验,用户可访问的新专题实例不新增核心业务域,route namespace /experience/{slug}；稳定page_id、revision、locale、layout、publish window、audience、fallback；slug仅ASCII小写数字连字符，3–64字符候选；冲突拒绝；预留系统路由；归档保留历史引用,NOT_RUN
+LC02,物料与组合,BE-LC-01;BE-LC-08;BE-LC-12,组件definition+slot+typed props+capability引用,未知组件阻发布,组合不复制业务ID或权限,组件definition/revision、slot规则、props schema、事件和动作、支持build、风险/资源；自定义组合保存为模板且引用版本；实例ID独立；候选深度≤8、每页≤200节点、单容器≤30子项；递归环拒绝,NOT_RUN
+LC03,弹窗与浮层,BE-LC-04;BE-LC-06;BE-LC-07;BE-LC-08,合法事件→受众规则→曝光回执,关闭/互斥/考试锁,曝光不执行写入,placement、触发事件、目标、延时0–30秒候选、关闭及稍后、频率键campaign+subject+window、互斥组、优先级；每次最多1个营销modal、默认24h每活动1次/全局2次候选；以真实可见曝光计数；关闭不再同会话自动出现,NOT_RUN
+LC04,交互编排,BE-LC-01;BE-LC-04;BE-LC-05;BE-LC-06;BE-LC-08;BE-LC-11,事件图→服务端工作流引用,UNKNOWN查原义务,客户端分支仅显示，不授权真实写,事件→类型化条件→已注册动作→回执→分支；仅有限DAG，候选≤20节点、深度≤6、并发≤2；无任意循环、任意脚本/SQL/网络；事件ID去重，异参冲突；不可逆动作须相应确认,NOT_RUN
+LC05,动画工作室,BE-LC-01;BE-LC-08;BE-LC-12,动画素材/renderer版本；真实回执触发庆祝,减弱动态/静态,不以动画结尾当完成；教学计算归O07,声明式keyframe或审核后Lottie/SVG/视频；属性仅opacity/transform等已注册枚举；单段0–2000ms候选、循环≤3次候选；静态替代、暂停、减少动态、无自动音频；教学计算归O07,NOT_RUN
+LC06,主题及设计令牌,BE-LC-01;BE-LC-12,主题token及字段级优先序,合格基础主题,不改事实与必需入口,全站/页面/区域/组件语义token层级；字色、背景、字体、间距、圆角、密度、尺寸已注册；必要可达性最高；个人合法偏好优先于可选默认；强制范围需单独批准,NOT_RUN
+LC07,活动搭建器,BE-LC-04;BE-LC-05;BE-LC-07;BE-LC-10;BE-LC-11;BE-LC-12,活动版本→真实资格/报价/领取,已过期/预算不足/未知,O24活动与O18实际权益分离,O24活动版本、时间半开UTC、受众、规则、资源/成本、领取和履约引用；UI不能写YC/价格；原承诺保留；专题页、浮层、横幅、倒计时同活动清单；展示必须绑定有效报价或真实资格,NOT_RUN
+LC08,表单与数据绑定,BE-LC-02;BE-LC-03;BE-LC-08;BE-LC-11,字段schema、注册query、submit能力,字段错误/撤权/未知,表单不能创建核心表,注册field类型text/enum/boolean/date/number，服务端schema+用途+保留期限；允许只读受权投影、有限分页及参数；绑定字段粒度，提交独立确认和回执；自由问卷仅收最小字段,NOT_RUN
+LC09,素材与模板库,BE-LC-02;BE-LC-11;BE-LC-12,资产许可与用途、固定依赖,撤回后替代,模板复制不继承用户数据,asset_id/revision/hash/license/purpose/size/mime/scanning/status；已审本地对象引用；预览与生产分离；组合模板固定依赖、允许参数、过期及撤回；不加载任意URL,NOT_RUN
+LC10,AI搭建,BE-LC-01;BE-LC-09;BE-LC-11;BE-LC-12,结构化草稿→检查器→本人确认,缺能力明确阻断,工作AI计量个人扣0,自然语言→已注册组件、数据、事件、动作的结构化草稿；解释不可实现部分；schema及独立安全检查；可视差异、本人确认；工作AI真实用量/个人扣0；外发另审,NOT_RUN
+LC11,受众、时间及频控,BE-LC-03;BE-LC-04;BE-LC-06;BE-LC-07;BE-LC-11,资格→稳定分组→频控→真实曝光,未识别/撤权/不合格,灰度≠随机实验,当前资格→合法受众→稳定分桶→优先级/互斥→触发/频控→客户端能力→曝光；策略可解释；未识别访客只公开体验，不造指纹；时区IANA、UTC权威；灰度和实验分配分轴,NOT_RUN
+LC12,版本发布及回滚,BE-LC-01;BE-LC-08;BE-LC-11;BE-LC-12,联合manifest和权威CAS回执,合格回退或阻新,在途义务独立保留,immutable manifest包含页面、主题、资源、事件、规则、业务引用、客户端能力、依赖、证据、预期head；草稿CAS；独审或合法预授权；Core激活单一指针；渐进传播与回执分轴；自动回退仅预批准且当前合格的纯展示版本,NOT_RUN

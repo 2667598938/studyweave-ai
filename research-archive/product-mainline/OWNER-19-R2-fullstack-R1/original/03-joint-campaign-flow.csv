@@ -1,0 +1,10 @@
+﻿id,stage,authority,input_contract,output,boundary
+J01,进入活动页,O19/Core,"page_id,manifest,actor",合格体验/基础体验,只读
+J02,报名资格查询,O24/Core,"campaign,actor,scope",eligible/ineligible/unknown,未知不放行
+J03,确认报名,O24/Core,"campaign,actor,request_key,expected_revision",报名权威receipt,同键同参原回执
+J04,学习事实到达,PLAN/LEARN,"source_event_id,goal,day,version",合格事实或待核,不信客户端时长
+J05,冻结规则判定,O24,"campaign,benefit,rule,day_window,source_evidence",qualified/not/unknown,只出决定
+J06,名额与预算预占,O24/O12/Core,"obligation_key,resource_bound,amount",HELD/REJECTED/UNKNOWN,最后名额只允许一笔
+J07,提交赠额,O18/Core,"stable_obligation,scope,amount,hold",COMMITTED/REJECTED/UNKNOWN,同一义务不双发
+J08,真实回执与展示,O18/O19,"receipt,projection_watermark",实际到账/待核/失败,庆祝只在确认到账；非自动收费
+J09,到期/撤权/恢复,Core/O24/O18,"epoch,time,original_obligation",阻新及既有善后,不复活已取消或过期资格

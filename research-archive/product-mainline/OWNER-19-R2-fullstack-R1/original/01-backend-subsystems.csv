@@ -1,0 +1,13 @@
+﻿id,module,authority,candidate_contract,positive_case,deny_case,software_status
+BE-LC-01,能力注册与发现,Core/O19/O13/O20,能力定义ID、不可变revision、所属域、typed input/output、handler/build、授权用途、风险、幂等/回执、资源上界、生命周期、兼容性、负责人和证据；登记≠可用；筛选当前已批准环境及scope,选择报名能力，显示真实注册schema、责任域与实际资格,伪造handler、未知schema、未验能力不得进入发布或运行,NOT_RUN
+BE-LC-02,动态运营数据对象,O24/O23/Core,命名空间experience_data；逻辑schema版本、记录ID、所属主体、purpose/retention/epoch、类型/约束/唯一键、访问策略；候选通用存储不任意DDL；新增字段先差异及迁移，必填变更先回填验证；禁止核心表动态化,新增活动问卷对象；旧版本记录可合法读取与迁移,将手机号/OTP、账本字段、角色或成绩作为任意运营字段写入拒绝；删除及备份义务保留,NOT_RUN
+BE-LC-03,查询与数据绑定,Core/O23/O22/O01,注册query_id/version；typed参数、来源投影、字段用途、对象范围、合法关联、分页/排序、聚合粒度、水位、失效与资源上界；先授权再匹配计数，服务端派生主体，缓存按env/epoch；无任意SQL,报名列表只显示获准最小字段，真实空/未知分开,跨租户、未授权筛选或聚合差分、客户端指定他人ID拒绝或抑制,NOT_RUN
+BE-LC-04,类型化规则,Core/O24/O12/O16/O18,受限表达式AST；类型、量纲、定点整数、明确时区/半开窗口、TRUE/FALSE/UNKNOWN/NOT_APPLICABLE；必要谓词UNKNOWN不通过；不可用NOT把未知变真；规则版本冻结；规则只出决定与证据，实际执行由域,连续7天有效学习，依据合格事实、冻结日历及实际完整度判定,缺第3天证据不得当0/满足；禁止将UI计时或客户端积分当事实,NOT_RUN
+BE-LC-05,业务工作流,Core/O13/各域,稳定workflow/revision/run/step/operation/obligation；有限DAG，typed节点及显式依赖，分支、等待、本人确认、审批、回执查询、独立补偿；先验环、资源、义务冲突；继承O13限制而非开新无限运行时,报名→核资格→预占预算→提交奖励义务→查真实回执,循环、伪造COMMITTED、UNKNOWN盲重试、自动补偿未授权均拒绝,NOT_RUN
+BE-LC-06,事件与跨域联动,Core/各事件生产域/O13,事件目录绑定稳定事件ID、producer、对象/版本、发生和接收时刻、schema、用途、因果引用、env、授权范围；Outbox/Inbox候选；幂等消费者和义务键；乱序/重放/丢失按源水位对账；合并S7-B03五封装另审,合格学习事件晚到，重算未决资格但不重复发额,重复事件、多消费者、乱序撤权、伪造客户端事件均不得创造奖励,NOT_RUN
+BE-LC-07,定时与自动化,Core/O13/O24/O19,schedule_id/revision、IANA时区及精度、UTC实例、稳定occurrence key、窗口、missed policy、资源与授权有效期；默认过期不补发；定时器不是资格权威；禁任意cron代码/无限重试,活动到期按权威时间停止新增领取，即使Worker延迟,重复时钟、夏令时、时钟偏差、撤权后过期任务不得重放,NOT_RUN
+BE-LC-08,API与前后端协议,Core/O19/O20,页面动作只引用注册capability/version，不下发任意URL/HTTP方法；typed请求、请求键、expected revision、授权派生、确认票据、受控响应投影；请求接受/业务提交/费用/交付独立；不冻结HTTP或DDL,按钮显示ACCEPTED后持续查原义务，COMMITTED且已交付才庆祝,HTTP 200/202、动画结束、乐观状态不得显示已到账；S7-B01/B05不关闭,NOT_RUN
+BE-LC-09,AI与业务能力,O13/O19/O22/O23,AI可搜索获准目录及生成结构化草稿、解释缺能力、合成预览；不发明能力、审批、真数据写入或外呼；本地确定性动作与真实模型分离，工作AI实际用量及成本、个人扣0；权限取完整合法链,自然语言生成专题+报名+条件草稿，未知能力列缺口,提示注入改价、外发私材、虚构回执、自动发布拒绝,NOT_RUN
+BE-LC-10,权益计费预算,O24/O12/O16/O17/O18/Core,活动版本、资格、报价、合同、grant/lot、预算预占、实际计量和现金分离；稳定奖励义务键不含attempt或配置revision；YC整数及scope、FEFO、He/Hr守恒，工作AI真实成本；既有义务不受配置变更追缴,活动重复领取复用原义务，免费只改变获准费率，真实成本仍核,最后一个名额并发、未知预占、退款竞争、到期转收费均不得突破权威,NOT_RUN
+BE-LC-11,权限事务幂等补偿,Core/O02/O22/O23/O18,每次敏感领取/提交/发送重验actor/env/scope/purpose/epoch/expected version；同键同参回原结果异参冲突；SEND_STARTED先后与撤权线性化；跨域只以真实权威回执推进，不宣称分布式原子；补偿独立合法义务,已提交后撤权保留事实，禁止新增；UNKNOWN核原请求,同人代审、人工改状态、超权限服务身份、无证据释放hold拒绝；S7-B04保留,NOT_RUN
+BE-LC-12,联合发布与回退,Core/O19/O02/O20/O21,不可变manifest绑定页面、物料、规则、数据schema、query、workflow、event、schedule、业务引用、build、expected heads、审批及证据；prepare不可用，Core CAS activate；传播、运行、履约分轴；旧端合法基础体验；回退重验现时资格,前后端同一合格清单生效，失败保留旧合格清单或阻新,半发布免费页面、旧端未知能力、回滚账本/撤权、过期模板自动恢复拒绝,NOT_RUN
