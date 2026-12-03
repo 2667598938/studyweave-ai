@@ -1,3 +1,6 @@
+# P8-05 原验收执行路由已核验（候选未冻结）
+[303条执行候选](preparation/P8-05-ACCEPTANCE-EXECUTION-ROUTING.csv) 09d69acd0564ee6715cf658900e41e6a21d842db；[远端回读核验](preparation/P8-05-REMOTE-VERIFICATION.md) 6abd54cce0f6cfbb58b42299d900dd0ddf77ac5a。303唯一ID/15列/原文/原blob及预期全部对账，原CSV列宽异常0；292运行候选、11治理或参考候选，实际303条均NOT_RUN。P8-06继续交接候选索引与开放阻断，随后启动学科学习原输入核验；不关闭S7门、A1 BLOCKED、A0原许可保持。
+
 # P8-04 档案/诊断/提醒/报告权威对账已核验（候选未冻结）
 [原合同差异与PLAN06 12场景](preparation/P8-04-PROFILE-DIAGNOSTIC-REMINDER-REPORT.md) 8f4745c1e54c7404d94f0ff1c68d140a294b1ec2；远端逐字回读一致。定位旧profile/attempt/report/notification及plan审批语义缺口；原报告例仅算术判据，实际全NOT_RUN。P8-05继续303原验收执行路由及剩余源原文和schema核对。原A0限定许可、A1 BLOCKED、全部门禁保持；Muse未启动。
 
