@@ -1,3 +1,6 @@
+# P9-03 实验/动画/模型精度候选交接完成
+[43场景](preparation/P9-03-SCENE-EXECUTION-MATRIX.csv) 0c07eccd83f5b86d8b86a8fed65cf40b1a129640；[15模型22视觉门](preparation/P9-03-MODEL-VISUAL-TRACE.csv) 34969fc58bb69a966837a81ed29f90099b71b91c；[LRU独立参考复算](preparation/P9-03-LRU-REFERENCE-RECHECK.json) 7145e570a54c39beb12cf1f992cfcd8a1eda37e2；[执行合同](preparation/P9-03-EXPERIMENT-EXECUTION-CONTRACT.md) c2cfbc468325b89e03c0be99770f52a63d908675。4原件回读一致；参考12/12步、9缺页、5置换，非软件测试；43/15/22实际NOT_RUN。P9-04继续AI教学和独立验证。原门保持。
+
 # P9-02 学科资产/导入/检索/发布候选工程对账完成
 [52条原交接追踪](preparation/P9-02-LEARN-HANDOFF-TRACE.csv) c0634162fd1568b535c959965ddf2990439af0cc；[资产及检索合同](preparation/P9-02-ASSET-IMPORT-SEARCH-CONTRACT.md) e5616340e5e8eadf355579bd54b9550ce8f285df，两文件回读一致。原G0–G11质量门逐项执行候选，实际NOT_RUN；03B/03E/03F、接口/DDL/事件合并仍待全局。P9-03继续43场景、计算和渲染合同。A0原许可、A1 BLOCKED及全部发布门不变。
 
