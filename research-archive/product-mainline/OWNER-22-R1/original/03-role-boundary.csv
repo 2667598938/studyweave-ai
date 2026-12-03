@@ -1,0 +1,12 @@
+role,candidate_scope,prohibited,actual_status
+学生,本人授权学习/账户,无他人资料、管理动作,NOT_VERIFIED
+访客/游客,合法公开/受限试用,无正式账户资产、私有数据,NOT_VERIFIED
+教师,已核班组及获准共享投影,不得默认获取个人笔记/成绩,NOT_VERIFIED
+客服,已分派工单必要投影,无代登录、直接退款或改账,NOT_VERIFIED
+运营,已批准运营草稿/聚合,无直接提权、任意名单,NOT_VERIFIED
+Owner,注册工作区R/D；A按独审,非万能角色，E仅已有固定限制,NOT_VERIFIED
+安全审核,案件内安全审查,禁止审批自己的申请,NOT_VERIFIED
+独立审计,受限证据与核验,不能写业务事实,NOT_VERIFIED
+运维,脱敏监控及已注册申请,不读私密正文或执行任意命令,NOT_VERIFIED
+服务身份,固定handler/scope/环境,不作真人独审，不转授权,NOT_VERIFIED
+合成角色,隔离预览fixture,无真实账号、交易、通知或外呼,NOT_VERIFIED

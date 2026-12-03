@@ -1,0 +1,41 @@
+{
+  "checks": [
+    {
+      "case": "all",
+      "expected": true,
+      "actual": true,
+      "scope": "offline_boolean_reference_only"
+    },
+    {
+      "case": "deny wins",
+      "expected": false,
+      "actual": false,
+      "scope": "offline_boolean_reference_only"
+    },
+    {
+      "case": "revoked",
+      "expected": false,
+      "actual": false,
+      "scope": "offline_boolean_reference_only"
+    },
+    {
+      "case": "wrong scope",
+      "expected": false,
+      "actual": false,
+      "scope": "offline_boolean_reference_only"
+    },
+    {
+      "case": "unknown",
+      "expected": false,
+      "actual": false,
+      "scope": "offline_boolean_reference_only"
+    },
+    {
+      "case": "no grant",
+      "expected": false,
+      "actual": false,
+      "scope": "offline_boolean_reference_only"
+    }
+  ],
+  "software_acceptance": "NOT_RUN"
+}

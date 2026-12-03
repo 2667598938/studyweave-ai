@@ -1,0 +1,17 @@
+metric,definition,qualification,status
+有效授权,当前有效唯一grant,已登记权威覆盖,CANDIDATE
+过期授权,当前时间超有效窗未撤销,过期与可用独立,CANDIDATE
+职责冲突,同人或冲突角色的有效链,人员映射未知单列,CANDIDATE
+拒绝率,拒绝决定/已判定决定,未知单列，不代表安全,CANDIDATE
+撤权传播延迟,真实撤权提交到各观测点确认,未确认右删失,CANDIDATE
+权限复核覆盖,实际复核有效授权/适用授权,固定时间口径,CANDIDATE
+高危独审覆盖,合格独审的A请求/适用A请求,批准不等执行,CANDIDATE
+审计覆盖,具合法审计回执的业务义务/可核业务义务,未知业务覆盖不报总体,CANDIDATE
+链完整性,验证通过分区/已验证分区,未验证另列,CANDIDATE
+未决事件年龄,当前时刻减首次UNKNOWN,不填0,CANDIDATE
+导出权限拒绝,按原因计数,权限内统计,CANDIDATE
+安全事故确认时延,检测至确认,疑似与确认分离,CANDIDATE
+敏感证据访问,唯一获准读取次数,失败及拒绝单列,CANDIDATE
+无主授权,主体不再有效的grant,未知人员映射另列,CANDIDATE
+票据重放拦截,真实拒绝重复消费计数,不推断攻击人数,CANDIDATE
+审计事件滞后,事件时间至入库确认,时钟偏差另列,CANDIDATE
