@@ -1,0 +1,151 @@
+property_name,type_profile,candidate_value_domain,default,guard
+Logo,asset_ref,registered approved asset IDs; MIME and license checked,registered_default,替代文本及失效回退；禁止任意URL
+主题,semantic_token_ref,registered palette or theme tokens,registered_default,对比度与状态语义不变
+位置,placement_ref,registered slots for this component and device,registered_default,必须保留必要可达路径；不可通过位置扩权
+入口,action_placement_refs,ordered registered action IDs permitted by authority,registered_default,E3仅入口选择；不授予业务动作或隐藏必要动作
+入口位置,placement_ref,registered slots for this component and device,registered_default,必须保留必要可达路径；不可通过位置扩权
+全屏,boolean,true|false,false,必要动作及信息在等效入口可达
+分栏,template_ref,registered compatible template IDs,registered_default,必要路径及数据绑定等价；模板无任意代码
+分桶展示,unresolved_semantic_ref,BLOCKED until component-specific variant/semantic IDs frozen,registered_default,名称含义不充分；禁止直接编辑；拆分后单审
+分类,group_ref,registered presentation grouping IDs,registered_default,不重分类真实资格或数据
+分组,group_ref,registered presentation grouping IDs,registered_default,不重分类真实资格或数据
+分页或滚动,enum,paged|scroll,paged,分页鉴权且无重复或越权
+列数,integer,1..4,1,窄屏回退单列
+列表,unresolved_semantic_ref,BLOCKED until component-specific variant/semantic IDs frozen,registered_default,名称含义不充分；禁止直接编辑；拆分后单审
+列表或卡片,enum,list|card,list,数据事实和筛选范围不变
+列顺序,ordered_refs,unique permutation of allowed display IDs,registered_default,考试正式题序/任务权威顺序不可由展示配置更改
+单位显示,read_only_fact_with_style,authoritative value only; separately editable style,authority_value,E0事实与E1/E2外观拆分，不准覆写事实
+单位样式,style_ref,registered accessible style variants,registered_default,真实状态/安全说明/置信值保持
+卡片,unresolved_semantic_ref,BLOCKED until component-specific variant/semantic IDs frozen,registered_default,名称含义不充分；禁止直接编辑；拆分后单审
+卡片布局,template_ref,registered compatible template IDs,registered_default,必要路径及数据绑定等价；模板无任意代码
+卡片或列表,enum,list|card,list,数据事实和筛选范围不变
+卡片或表格,enum,card|table,card,必要字段不隐藏
+卡片样式,style_ref,registered accessible style variants,registered_default,真实状态/安全说明/置信值保持
+图例,read_only_fact_with_style,authoritative value only; separately editable style,authority_value,E0事实与E1/E2外观拆分，不准覆写事实
+图型,enum,line|bar|table,table,仅与已登记指标维度匹配；禁止更换分母
+图标,icon_ref,registered icon IDs,registered_default,保留可读标签
+图片,asset_ref,registered approved asset IDs; MIME and license checked,registered_default,替代文本及失效回退；禁止任意URL
+图表,unresolved_semantic_ref,BLOCKED until component-specific variant/semantic IDs frozen,registered_default,名称含义不充分；禁止直接编辑；拆分后单审
+外观,style_ref,registered accessible style variants,registered_default,真实状态/安全说明/置信值保持
+字号,token_enum,xs|sm|md|lg|xl,md,文字缩放与可访问性下限
+字幕样式,style_ref,registered accessible style variants,registered_default,真实状态/安全说明/置信值保持
+字段分组,group_ref,registered presentation grouping IDs,registered_default,不重分类真实资格或数据
+字段布局,template_ref,registered compatible template IDs,registered_default,必要路径及数据绑定等价；模板无任意代码
+字段排列,ordered_refs,unique permutation of allowed display IDs,registered_default,考试正式题序/任务权威顺序不可由展示配置更改
+字段排序,ordered_refs,unique permutation of allowed display IDs,registered_default,考试正式题序/任务权威顺序不可由展示配置更改
+字段顺序,ordered_refs,unique permutation of allowed display IDs,registered_default,考试正式题序/任务权威顺序不可由展示配置更改
+定位按钮,action_placement_refs,ordered registered action IDs permitted by authority,registered_default,E3仅入口选择；不授予业务动作或隐藏必要动作
+定位样式,style_ref,registered accessible style variants,registered_default,真实状态/安全说明/置信值保持
+宽度,integer_percent,25..100,100,受视口最小宽度和文字可读性限制
+密度,enum,compact|normal|comfortable,normal,不裁掉必要信息
+尺寸,enum,sm|md|lg|full,md,不得使目标不可操作
+层级密度,enum,compact|normal|comfortable,normal,不裁掉必要信息
+展开,boolean,true|false,false,必要动作及信息在等效入口可达
+展开策略,enum,collapsed|expanded|remember_user,collapsed,必需风险信息不折叠隐藏
+展示顺序,ordered_refs,unique permutation of allowed display IDs,registered_default,考试正式题序/任务权威顺序不可由展示配置更改
+工具栏,action_placement_refs,ordered registered action IDs permitted by authority,registered_default,E3仅入口选择；不授予业务动作或隐藏必要动作
+差异样式,style_ref,registered accessible style variants,registered_default,真实状态/安全说明/置信值保持
+布局,template_ref,registered compatible template IDs,registered_default,必要路径及数据绑定等价；模板无任意代码
+布局算法候选,unresolved_semantic_ref,BLOCKED until component-specific variant/semantic IDs frozen,registered_default,名称含义不充分；禁止直接编辑；拆分后单审
+帮助,localized_text,plain text 1..160 Unicode chars; approved text key,registered_default,不得改写真实价格、错误原因、法定告知及资格；必要文案由域提供
+并排或统一,enum,side_by_side|unified,unified,差异证据不可省略
+开关外观,style_ref,registered accessible style variants,registered_default,真实状态/安全说明/置信值保持
+引用,read_only_fact_with_style,authoritative value only; separately editable style,authority_value,E0事实与E1/E2外观拆分，不准覆写事实
+引用位置,placement_ref,registered slots for this component and device,registered_default,必须保留必要可达路径；不可通过位置扩权
+引用布局,template_ref,registered compatible template IDs,registered_default,必要路径及数据绑定等价；模板无任意代码
+引用样式,style_ref,registered accessible style variants,registered_default,真实状态/安全说明/置信值保持
+徽标外观,style_ref,registered accessible style variants,registered_default,真实状态/安全说明/置信值保持
+快捷入口,action_placement_refs,ordered registered action IDs permitted by authority,registered_default,E3仅入口选择；不授予业务动作或隐藏必要动作
+悬浮或内嵌,enum,floating|inline,inline,保留键盘焦点及入口
+折叠,boolean,true|false,false,必要动作及信息在等效入口可达
+抽屉宽度,integer_percent,25..100,100,受视口最小宽度和文字可读性限制
+按钮,action_placement_refs,ordered registered action IDs permitted by authority,registered_default,E3仅入口选择；不授予业务动作或隐藏必要动作
+按钮位置,placement_ref,registered slots for this component and device,registered_default,必须保留必要可达路径；不可通过位置扩权
+按钮样式,style_ref,registered accessible style variants,registered_default,真实状态/安全说明/置信值保持
+排列,ordered_refs,unique permutation of allowed display IDs,registered_default,考试正式题序/任务权威顺序不可由展示配置更改
+排序,sort_ref,registered display sort IDs,registered_default,不改真实任务优先级或正式题序
+排序展示,sort_ref,registered display sort IDs,registered_default,不改真实任务优先级或正式题序
+控件外观,style_ref,registered accessible style variants,registered_default,真实状态/安全说明/置信值保持
+控件布局,template_ref,registered compatible template IDs,registered_default,必要路径及数据绑定等价；模板无任意代码
+控制栏,action_placement_refs,ordered registered action IDs permitted by authority,registered_default,E3仅入口选择；不授予业务动作或隐藏必要动作
+控制栏位置,placement_ref,registered slots for this component and device,registered_default,必须保留必要可达路径；不可通过位置扩权
+提示,localized_text,plain text 1..160 Unicode chars; approved text key,registered_default,不得改写真实价格、错误原因、法定告知及资格；必要文案由域提供
+提示外观,style_ref,registered accessible style variants,registered_default,真实状态/安全说明/置信值保持
+搜索,filter_ui_ref,registered authorized filter definitions,registered_default,只改交互；查询仍鉴权且不能新增字段
+摘要长度,integer,40..240,120,摘要不截掉必要证据/告知；非实际答案裁剪
+播放控制,action_placement_refs,ordered registered action IDs permitted by authority,registered_default,E3仅入口选择；不授予业务动作或隐藏必要动作
+播放速度,enum,0.5x|1x|1.5x|2x,1x,仅媒体播放，不改变考试计时；减动态优先
+数字样式,enum,tabular|proportional,tabular,不修改金额精度及原单位
+文案,localized_text,plain text 1..160 Unicode chars; approved text key,registered_default,不得改写真实价格、错误原因、法定告知及资格；必要文案由域提供
+方向,enum,horizontal|vertical,vertical,窄屏安全回退
+日历布局,template_ref,registered compatible template IDs,registered_default,必要路径及数据绑定等价；模板无任意代码
+日历或看板,enum,calendar|kanban,calendar,不改变任务期限
+日期样式,enum,iso_date|localized_date,iso_date,不改变时区、日期精度或事件事实
+日期格式,enum,iso_date|localized_date,iso_date,不改变时区、日期精度或事件事实
+时长显示,read_only_fact_with_style,authoritative value only; separately editable style,authority_value,E0事实与E1/E2外观拆分，不准覆写事实
+时间展示,read_only_fact_with_style,authoritative value only; separately editable style,authority_value,E0事实与E1/E2外观拆分，不准覆写事实
+时间窗展示,read_only_fact_with_style,authoritative value only; separately editable style,authority_value,E0事实与E1/E2外观拆分，不准覆写事实
+时间线样式,style_ref,registered accessible style variants,registered_default,真实状态/安全说明/置信值保持
+显示切换位置,placement_ref,registered slots for this component and device,registered_default,必须保留必要可达路径；不可通过位置扩权
+显示模式,view_ref,registered compatible view IDs,registered_default,无新业务资格
+权益呈现,read_only_fact_with_style,authoritative value only; separately editable style,authority_value,E0事实与E1/E2外观拆分，不准覆写事实
+来源位置,placement_ref,registered slots for this component and device,registered_default,必须保留必要可达路径；不可通过位置扩权
+标签,localized_text,plain text 1..160 Unicode chars; approved text key,registered_default,不得改写真实价格、错误原因、法定告知及资格；必要文案由域提供
+标签页,unresolved_semantic_ref,BLOCKED until component-specific variant/semantic IDs frozen,registered_default,名称含义不充分；禁止直接编辑；拆分后单审
+标题,localized_text,plain text 1..160 Unicode chars; approved text key,registered_default,不得改写真实价格、错误原因、法定告知及资格；必要文案由域提供
+标题样式,style_ref,registered accessible style variants,registered_default,真实状态/安全说明/置信值保持
+栏宽,integer_percent,25..100,100,受视口最小宽度和文字可读性限制
+样式,style_ref,registered accessible style variants,registered_default,真实状态/安全说明/置信值保持
+格子,unresolved_semantic_ref,BLOCKED until component-specific variant/semantic IDs frozen,registered_default,名称含义不充分；禁止直接编辑；拆分后单审
+正反面样式,style_ref,registered accessible style variants,registered_default,真实状态/安全说明/置信值保持
+步骤展示,step_view_ref,registered display templates,registered_default,不能跳过身份验证/确认/考试必要步骤
+步骤条,step_view_ref,registered display templates,registered_default,不能跳过身份验证/确认/考试必要步骤
+段落密度,enum,compact|normal|comfortable,normal,不裁掉必要信息
+气泡或文档,enum,bubble|document,bubble,不改变AI答案及引用事实
+溢出模式,enum,wrap|scroll,wrap,禁止截断必要信息
+版式,template_ref,registered compatible template IDs,registered_default,必要路径及数据绑定等价；模板无任意代码
+状态图例,read_only_fact_with_style,authoritative value only; separately editable style,authority_value,E0事实与E1/E2外观拆分，不准覆写事实
+状态提示,read_only_fact_with_style,authoritative value only; separately editable style,authority_value,E0事实与E1/E2外观拆分，不准覆写事实
+状态标签,read_only_fact_with_style,authoritative value only; separately editable style,authority_value,E0事实与E1/E2外观拆分，不准覆写事实
+状态样式,style_ref,registered accessible style variants,registered_default,真实状态/安全说明/置信值保持
+环形或数字,enum,ring|numeric,numeric,保留真实分母及未知状态
+目录,unresolved_semantic_ref,BLOCKED until component-specific variant/semantic IDs frozen,registered_default,名称含义不充分；禁止直接编辑；拆分后单审
+目录位置,placement_ref,registered slots for this component and device,registered_default,必须保留必要可达路径；不可通过位置扩权
+确认样式,style_ref,registered accessible style variants,registered_default,真实状态/安全说明/置信值保持
+空态,empty_template_ref,registered empty template IDs,registered_default,不得把无权/未知/错误显示成真实无数据
+筛选,filter_ui_ref,registered authorized filter definitions,registered_default,只改交互；查询仍鉴权且不能新增字段
+筛选布局,template_ref,registered compatible template IDs,registered_default,必要路径及数据绑定等价；模板无任意代码
+缩放,integer_percent,100..200,100,不改实验真实数值，用户缩放优先
+缩放入口,action_placement_refs,ordered registered action IDs permitted by authority,registered_default,E3仅入口选择；不授予业务动作或隐藏必要动作
+缩略图,asset_ref,registered approved asset IDs; MIME and license checked,registered_default,替代文本及失效回退；禁止任意URL
+缩进,spacing_token,none|xs|sm|md|lg,sm,不改变数学/代码语义
+网格,template_ref,registered compatible template IDs,registered_default,必要路径及数据绑定等价；模板无任意代码
+置信标识样式,style_ref,registered accessible style variants,registered_default,真实状态/安全说明/置信值保持
+翻转动效,enum,none|fade|flip,none,reduce-motion优先
+聚合图型,enum,line|bar|table,table,仅与已登记指标维度匹配；禁止更换分母
+色板,semantic_token_ref,registered palette or theme tokens,registered_default,对比度与状态语义不变
+节点外观,style_ref,registered accessible style variants,registered_default,真实状态/安全说明/置信值保持
+节点样式,style_ref,registered accessible style variants,registered_default,真实状态/安全说明/置信值保持
+菜单,action_placement_refs,ordered registered action IDs permitted by authority,registered_default,E3仅入口选择；不授予业务动作或隐藏必要动作
+行列布局,template_ref,registered compatible template IDs,registered_default,必要路径及数据绑定等价；模板无任意代码
+行距,enum,1.25|1.5|1.75|2,1.5,允许用户覆盖可访问性
+表单排列,template_ref,registered compatible template IDs,registered_default,必要路径及数据绑定等价；模板无任意代码
+表图布局,template_ref,registered compatible template IDs,registered_default,必要路径及数据绑定等价；模板无任意代码
+表格,unresolved_semantic_ref,BLOCKED until component-specific variant/semantic IDs frozen,registered_default,名称含义不充分；禁止直接编辑；拆分后单审
+表格或分组,enum,table|grouped,table,分组只影响展示
+表格或网格,enum,table|grid,table,必要字段不隐藏
+视图,view_ref,registered compatible view IDs,registered_default,无新业务资格
+警示外观,style_ref,registered accessible style variants,registered_default,真实状态/安全说明/置信值保持
+说明,localized_text,plain text 1..160 Unicode chars; approved text key,registered_default,不得改写真实价格、错误原因、法定告知及资格；必要文案由域提供
+输入外观,style_ref,registered accessible style variants,registered_default,真实状态/安全说明/置信值保持
+输入工具栏,action_placement_refs,ordered registered action IDs permitted by authority,registered_default,E3仅入口选择；不授予业务动作或隐藏必要动作
+进度,read_only_fact_with_style,authoritative value only; separately editable style,authority_value,E0事实与E1/E2外观拆分，不准覆写事实
+进度呈现,read_only_fact_with_style,authoritative value only; separately editable style,authority_value,E0事实与E1/E2外观拆分，不准覆写事实
+速度选项显示,action_placement_refs,ordered registered action IDs permitted by authority,registered_default,E3仅入口选择；不授予业务动作或隐藏必要动作
+链接位置,placement_ref,registered slots for this component and device,registered_default,必须保留必要可达路径；不可通过位置扩权
+阅读宽度,integer_percent,25..100,100,受视口最小宽度和文字可读性限制
+顺序,ordered_refs,unique permutation of allowed display IDs,registered_default,考试正式题序/任务权威顺序不可由展示配置更改
+题号,read_only_fact_with_style,authoritative value only; separately editable style,authority_value,E0事实与E1/E2外观拆分，不准覆写事实
+题组排列,ordered_refs,unique permutation of allowed display IDs,registered_default,考试正式题序/任务权威顺序不可由展示配置更改
+颜色,semantic_token_ref,registered palette or theme tokens,registered_default,对比度与状态语义不变
+默认视图,view_ref,registered compatible view IDs,registered_default,无新业务资格

@@ -1,0 +1,10 @@
+group,scope,properties,edit_level,constraint
+layout,page/section,"template_id,columns,gap,placement,order,span,alignment,breakpoint",E2,"registered component tree, no cycles, required paths"
+visual,all,"font token,color token,spacing,radius,border,shadow,icon,density",E1,"typed tokens, accessible contrast"
+assets,content,"asset_ref,alt_text,caption,crop,fit",E1,approved resource and fallback
+interaction,registered action,"action_id,placement,order,approved flow branch",E3,"authority revalidation, no arbitrary code"
+domain,protected,"required field,eligibility,price,scoring,consent,exam lock",E4,"only domain authority, not editor override"
+state,all,"loading,error,empty,offline,maintenance,denied,unknown,stale",E1/E2,no fake success; necessary information retained
+responsive,all,"desktop/tablet/mobile template,collapse,overflow",E2,real renderer and keyboard checks
+accessibility,all,"accessible label,focus order,reduce motion,contrast,zoom",E1/E2,semantic controls and focus invariant
+preferences,all,"personal theme,layout choices,optional visibility",E1/E2,lower priority than safety and necessary paths
