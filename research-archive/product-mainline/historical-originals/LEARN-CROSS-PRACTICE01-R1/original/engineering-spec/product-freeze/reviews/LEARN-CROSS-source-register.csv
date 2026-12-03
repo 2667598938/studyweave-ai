@@ -1,0 +1,19 @@
+﻿id,title_or_path,url_or_blob,use_and_limitation
+G01,specs/03A/catalog/topics.csv,890c937d7ae715c7f0343bc864916c31c3ddf537,"925 entries, 67 groups"
+G02,specs/03A/catalog/scope_candidates.csv,c85f72744498fdf006f4fab67f8636d37e40994d,1146 candidate links
+G03,specs/03A/catalog/README.md,58081bf10d199c3b84395342f8369a1283c75391,historical scope limitations
+G04,engineering-spec/S1/01-product-capability-tree.csv,9a842f22833af1a70ef1cabfabe44eadb276576a,LEARN/PRACTICE boundary
+G05,engineering-spec/S1/06-core-action-register.csv,230f85a628eb17061ecefb821b8fb3bb754e752b,ACT017/018/019
+G06,engineering-spec/product-freeze/reviews/KNOWLEDGE-ASSET-OFFLINE-R1.md,1785672f688fbf98fae50fab4f88c3d05a64d48b,approved offline policy
+G07,engineering-spec/product-freeze/reviews/KNOWLEDGE-ASSET-source-roadmap.csv,5ea34a02fd011ee83597c950d4e4de5e6459aae1,S01-S27/T01-T08 dependency
+G08,engineering-spec/product-freeze/reviews/LEARN-06-final-signoff.md,43515151ed27f1f58585faf5de7a1c77afcef817,Owner instruction
+G09,engineering-spec/product-freeze/01-review-register.csv,84d0da44b44ac503e9067cf2b3af049467a2def5,18 approved
+G10,project-management/IMPLEMENTATION-QUEUE.json,37040db01b13a4882a5d1c663038bf6b0dfcd1dc,global pause
+W01,教育部2027招生管理规定,https://www.moe.gov.cn/srcsite/A15/moe_778/s3261/202609/t20260923_1451734.html,exam subjects and confidentiality; not full syllabus
+W02,高教社2027 408考纲,https://xuanshu.hep.com.cn/front/h5Mobile/bookDetails?bookId=6aa97a0be119ac9729dd09ea,publication listing; full text not acquired
+W03,中国教育考试网考试大纲,https://www.neea.edu.cn/html1/category/1509/6235-1.htm,"public index, not all 2027 syllabi"
+W04,WCAG 2.2,https://www.w3.org/TR/wcag/,visual/accessibility candidates; not compliance validation
+W05,W3C non-text contrast,https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast,applicable component contrast
+W06,W3C animation from interactions,https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions,AAA reduced motion goal
+W07,Manim configuration,https://docs.manim.community/en/stable/guides/configuration.html,resolution/frame-rate candidates; not run
+W08,SciPy solve_ivp,https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.solve_ivp.html,local error tolerance not global guarantee; not run

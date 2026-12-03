@@ -1,0 +1,11 @@
+﻿workspace,goal,original_prompt,reference_answer,verification,answer_component,status
+408/数据结构,循环队列,"容量数组5，牺牲一格，front=3,rear=1，rear为下一入队位",当前元素数(1-3+5)%5=3；再入1个后rear=2，满；必须说明约定,精确模运算,队列环图,PUBLIC_RESEARCH_NOT_BLIND
+408/组成原理,8位补码,127+1，按8位截断,位串10000000，有符号溢出；无符号128，无进位,位宽及有符号语义,加法位轨迹,PUBLIC_RESEARCH_NOT_BLIND
+408/操作系统,页面置换,经典12次访问序列，FIFO 3/4帧,9/10缺页；局部反例，不推所有FIFO负载,逐事件参考表,帧轨迹,PUBLIC_RESEARCH_NOT_BLIND
+408/网络,时延,1000字节，1Mbps，传播2ms，无其他开销,发送8ms，总10ms；单位及模型,精确有理数,时延分解,PUBLIC_RESEARCH_NOT_BLIND
+数学一,概率,P(A)=1/3，P(B|A)=1/2，P(B|非A)=1/4,P(B)=1/3，P(A|B)=1/2,精确分数,概率树,PUBLIC_RESEARCH_NOT_BLIND
+数学二,积分,求从0到2的x-1定积分及与x轴围成的面积,有向积分0，面积1；分段,精确分数,正负区域,PUBLIC_RESEARCH_NOT_BLIND
+英语一,句法,"Although the method was simple, the researchers tested it carefully.",tested为主句谓语；译文开放，不能唯一化,位置可核/翻译待评,句法锚点,PUBLIC_RESEARCH_NOT_BLIND
+英语二,阅读,The trial ended in May. The report listed attendance but did not record test scores.,可断言记录出席；不能断言成绩增减,证据定位；不等于独立真题,文本选区,PUBLIC_RESEARCH_NOT_BLIND
+控制工程,一阶系统,G(s)=2/(4s+1)，零初值、单位阶跃、t=4s,稳态2，响应2(1-e^-1)≈1.26424；时间常数4s,解析及单位,响应曲线,PUBLIC_RESEARCH_NOT_BLIND
+政治,材料辨析,某地宣布拟试点，尚未公布结果（原创虚构）,仅能确定计划，不能据此认定效果；理论联系按已审依据,开放rubric待评,论点证据表,PUBLIC_RESEARCH_NOT_BLIND

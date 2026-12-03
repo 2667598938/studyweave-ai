@@ -1,0 +1,27 @@
+﻿chapter_ref,gap_candidate,required_review_or_production,why_not_confirmed,status
+DS06,字符串独立小节候选,朴素匹配、失配回退、模式串为空约定及KMP next/前缀函数对照,历史两项KMP/模式匹配可能覆盖部分，需查正文与考纲,REVIEW_REQUIRED
+DS04,树的边界与重建,遍历组合是否唯一、重复标签、空树、满/完全/平衡树辨析,历史概念存在，需细拆评价目标,REVIEW_REQUIRED
+DS07,排序性质,比较排序下界、原地性、稳定性的反例、数据分布和外存I/O口径,候选细拆，范围另核,REVIEW_REQUIRED
+CO02,浮点边界,特殊值、非规格化、舍入、补码极值与有符号/无符号比较,历史有IEEE754及舍入，需细拆,REVIEW_REQUIRED
+CO03,地址与写策略,写不命中组合、跨块访问、地址单位、Cache/TLB关联,已有宽泛节点，需拆目标,REVIEW_REQUIRED
+CO05,流水线假设,转发、分支冲刷、停顿、结构冲突、CPI按实际周期,已有节点，需例题与轨迹,REVIEW_REQUIRED
+OS02,调度准则,SRTF、优先级抢占、RR同刻到达与时间片规则,需核实际范围与是否已有别名,REVIEW_REQUIRED
+OS04,分页计算,有效/脏/访问位、页大小、页表空间、缺页开销、Belady反例,历史概念存在，需细拆,REVIEW_REQUIRED
+NET03,可靠链路,CRC位序、窗口序号回绕、发送/传播延迟模型,已有主题，需细拆,REVIEW_REQUIRED
+NET05,TCP边界,SYN/FIN序号、重复/乱序、累计确认与窗口、重传与拥塞不同,依RFC版本和考纲核定,REVIEW_REQUIRED
+MA01,极限方法,无穷小比较、等价替换适用性、单侧/振荡/无界反例,已有主题，需条件,REVIEW_REQUIRED
+MA02,中值定理应用,定理条件、导函数零点、证明不等式与根存在唯一性,需细拆学习目标,REVIEW_REQUIRED
+MA03,积分方法,对称性、周期性、变量替换区间、反常积分比较与奇点,已有主题，需细拆,REVIEW_REQUIRED
+MA04,可微判据,偏导连续的充分条件、方向导数与可微关系,与MA07共享，范围分别核,REVIEW_REQUIRED
+MA06,微分方程类型,Bernoulli、可降阶高阶等候选；初值与奇解,未见明确标签，先核考纲,REVIEW_REQUIRED
+MA09,级数判别细化,积分判别、Leibniz条件、比值根值临界值、端点、逐项运算条件,部分已有，正式范围待核,REVIEW_REQUIRED
+LA03,向量方法,等价向量组、基与维数、正交投影边界,已有主题，需评价目标,REVIEW_REQUIRED
+LA05,特征结构,代数/几何重数、不可对角化反例,已有相似对角化，需条件,REVIEW_REQUIRED
+PR02,常见分布,超几何候选、分布函数跳跃、离散连续混合范围,未见明确标签，核正式范围,REVIEW_REQUIRED
+PR05,统计方法,估计量与估计值、抽样分布条件、检验类型及题型深度,已有宽泛节点；不自动认定均考,REVIEW_REQUIRED
+EN01,完整词汇实体,正式词表每词、词性义项、词形、词组、例句、音标、发音与版本,现仅导入任务，无词表正文,REVIEW_REQUIRED
+EN03,篇章资源库,按英一/二年份及题型登记合法全文、题组、句段定位和选项证据,现有目录不是篇章库,REVIEW_REQUIRED
+EN04,完形/写作分区,分别组织完形材料题组、应用文任务、评分rubric和多种合格示例,现为合并章节；正式题型另核,REVIEW_REQUIRED
+CT01-09,院校范围矩阵,院校、院系、代码、考试年、参考书和独立扩展模块,通用108映射不代表某校完整,REVIEW_REQUIRED
+PO01-05,教材逐条命题,正式教材章节、概念、原理、论证依据、年度版本差异,宽泛概念不足以成为完整课程,REVIEW_REQUIRED
+PO06,年度事件资产,年度窗口、国内国际事件、文件版本、发布日期和考纲适用性,三个任务不是事件资产,REVIEW_REQUIRED
