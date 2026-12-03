@@ -1,0 +1,255 @@
+{
+  "scope": "limited offline arithmetic / set / fixture checks; NOT runtime, concurrency or production proof",
+  "checks": [
+    {
+      "name": "FEFO scope and no expiry last",
+      "actual": [
+        [
+          "b",
+          3000
+        ],
+        [
+          "c",
+          4000
+        ],
+        [
+          "d",
+          1000
+        ]
+      ],
+      "expected": [
+        [
+          "b",
+          3000
+        ],
+        [
+          "c",
+          4000
+        ],
+        [
+          "d",
+          1000
+        ]
+      ],
+      "status": "PASS",
+      "scope": "SYNTHETIC_REFERENCE_ONLY"
+    },
+    {
+      "name": "FEFO atomic insufficient",
+      "actual": null,
+      "expected": null,
+      "status": "PASS",
+      "scope": "SYNTHETIC_REFERENCE_ONLY"
+    },
+    {
+      "name": "FEFO stable tie",
+      "actual": [
+        [
+          "a",
+          10
+        ],
+        [
+          "b",
+          2
+        ]
+      ],
+      "expected": [
+        [
+          "a",
+          10
+        ],
+        [
+          "b",
+          2
+        ]
+      ],
+      "status": "PASS",
+      "scope": "SYNTHETIC_REFERENCE_ONLY"
+    },
+    {
+      "name": "frozen ordinal",
+      "actual": [
+        3000,
+        2000,
+        0
+      ],
+      "expected": [
+        3000,
+        2000,
+        0
+      ],
+      "status": "PASS",
+      "scope": "SYNTHETIC_REFERENCE_ONLY"
+    },
+    {
+      "name": "release distribution",
+      "actual": [
+        0,
+        2000,
+        1000
+      ],
+      "expected": [
+        0,
+        2000,
+        1000
+      ],
+      "status": "PASS",
+      "scope": "SYNTHETIC_REFERENCE_ONLY"
+    },
+    {
+      "name": "settlement conservation",
+      "actual": 8000,
+      "expected": 8000,
+      "status": "PASS",
+      "scope": "SYNTHETIC_REFERENCE_ONLY"
+    },
+    {
+      "name": "lot conservation",
+      "actual": 1000,
+      "expected": 1000,
+      "status": "PASS",
+      "scope": "SYNTHETIC_REFERENCE_ONLY"
+    },
+    {
+      "name": "split leaf sum",
+      "actual": 1000,
+      "expected": 1000,
+      "status": "PASS",
+      "scope": "SYNTHETIC_REFERENCE_ONLY"
+    },
+    {
+      "name": "carry bound",
+      "actual": 50,
+      "expected": 50,
+      "status": "PASS",
+      "scope": "SYNTHETIC_REFERENCE_ONLY"
+    },
+    {
+      "name": "target increment with arrears",
+      "actual": 100000,
+      "expected": 100000,
+      "status": "PASS",
+      "scope": "SYNTHETIC_REFERENCE_ONLY"
+    },
+    {
+      "name": "repeated increment",
+      "actual": 0,
+      "expected": 0,
+      "status": "PASS",
+      "scope": "SYNTHETIC_REFERENCE_ONLY"
+    },
+    {
+      "name": "negative target no clawback",
+      "actual": 0,
+      "expected": 0,
+      "status": "PASS",
+      "scope": "SYNTHETIC_REFERENCE_ONLY"
+    },
+    {
+      "name": "upgrade half-period",
+      "actual": 100000,
+      "expected": 100000,
+      "status": "PASS",
+      "scope": "SYNTHETIC_REFERENCE_ONLY"
+    },
+    {
+      "name": "once rounding",
+      "actual": 1,
+      "expected": 1,
+      "status": "PASS",
+      "scope": "SYNTHETIC_REFERENCE_ONLY"
+    },
+    {
+      "name": "seven parts",
+      "actual": 15000,
+      "expected": 15000,
+      "status": "PASS",
+      "scope": "SYNTHETIC_REFERENCE_ONLY"
+    },
+    {
+      "name": "owner waiver",
+      "actual": 100,
+      "expected": 100,
+      "status": "PASS",
+      "scope": "SYNTHETIC_REFERENCE_ONLY"
+    },
+    {
+      "name": "root budget reject",
+      "actual": false,
+      "expected": false,
+      "status": "PASS",
+      "scope": "SYNTHETIC_REFERENCE_ONLY"
+    },
+    {
+      "name": "restorative total",
+      "actual": 100,
+      "expected": 100,
+      "status": "PASS",
+      "scope": "SYNTHETIC_REFERENCE_ONLY"
+    },
+    {
+      "name": "loss share exhaustion",
+      "actual": false,
+      "expected": false,
+      "status": "PASS",
+      "scope": "SYNTHETIC_REFERENCE_ONLY"
+    },
+    {
+      "name": "zero net gap still two errors",
+      "actual": 2,
+      "expected": 2,
+      "status": "PASS",
+      "scope": "SYNTHETIC_REFERENCE_ONLY"
+    },
+    {
+      "name": "refund pending cap",
+      "actual": false,
+      "expected": false,
+      "status": "PASS",
+      "scope": "SYNTHETIC_REFERENCE_ONLY"
+    },
+    {
+      "name": "expiry half-open",
+      "actual": false,
+      "expected": false,
+      "status": "PASS",
+      "scope": "SYNTHETIC_REFERENCE_ONLY"
+    },
+    {
+      "name": "February 2027",
+      "actual": 28,
+      "expected": 28,
+      "status": "PASS",
+      "scope": "SYNTHETIC_REFERENCE_ONLY"
+    },
+    {
+      "name": "February 2028",
+      "actual": 29,
+      "expected": 29,
+      "status": "PASS",
+      "scope": "SYNTHETIC_REFERENCE_ONLY"
+    },
+    {
+      "name": "March anchor direct",
+      "actual": 31,
+      "expected": 31,
+      "status": "PASS",
+      "scope": "SYNTHETIC_REFERENCE_ONLY"
+    },
+    {
+      "name": "zero known with unknown baseline",
+      "actual": {
+        "baseline": null,
+        "charged": 0,
+        "F": null
+      },
+      "expected": {
+        "baseline": null,
+        "charged": 0,
+        "F": null
+      },
+      "status": "PASS",
+      "scope": "SYNTHETIC_REFERENCE_ONLY"
+    }
+  ]
+}
