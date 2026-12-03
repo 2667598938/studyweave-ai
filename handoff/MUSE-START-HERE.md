@@ -5,3 +5,6 @@
 
 ## P5–P7 后续认证准备（只读参考，不是A0新增门或A1实施授权）
 [旧合同兼容与权威](../project-management/preparation/P5-A1-MIGRATION-BOUNDARY.md) · [事件消费者](../project-management/preparation/P6-A1-EVENT-BOUNDARY.md) · [A1验收交接](../project-management/preparation/P7-A1-EXECUTION-HANDOFF.md)。A0实际独立验收、A1合同冻结及原授权前不得进入A1。
+
+## P8 学习工作台候选资料（只读，不是新增实施授权）
+[六族候选交接及开放门](../project-management/preparation/P8-06-PLAN-HANDOFF-AND-OPEN-GATES.md) · [15项源锁](../project-management/preparation/P8-SOURCE-LOCK.csv) · [实际准备状态](../project-management/PROJECT-STATUS.md)。所有实际验收NOT_RUN；不得领取PLAN实施任务，原A0预检范围不扩大。
