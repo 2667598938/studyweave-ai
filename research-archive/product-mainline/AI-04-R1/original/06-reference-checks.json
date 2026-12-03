@@ -1,0 +1,157 @@
+{
+  "scope": "24 executed synthetic graph/set/boolean/arithmetic/hash checks; no app, scheduler, concurrency, model, billing, security or database test",
+  "checks": [
+    {
+      "case": "DAG valid",
+      "actual": true,
+      "expected": true,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "cycle rejected",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "missing predecessor",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "duplicate stable keys",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "child scoped intersection",
+      "actual": [
+        "note:v2"
+      ],
+      "expected": [
+        "note:v2"
+      ],
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "unselected target denied",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "version mismatch",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "expiry boundary",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "root fits",
+      "actual": true,
+      "expected": true,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "root exceeds",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "sequential allocation reference",
+      "actual": 1,
+      "expected": 1,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "unknown included in held",
+      "actual": 20,
+      "expected": 20,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "owner debit when work identity",
+      "actual": 0,
+      "expected": 0,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "same payload digest",
+      "actual": true,
+      "expected": true,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "changed payload digest",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "idempotent duplicate operation count",
+      "actual": 2,
+      "expected": 2,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "reconcile existing receipt",
+      "actual": "COMMITTED",
+      "expected": "COMMITTED",
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "unknown not proven safe",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "cancelled partial",
+      "actual": true,
+      "expected": true,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "retry only unfinished step",
+      "actual": [
+        "notify"
+      ],
+      "expected": [
+        "notify"
+      ],
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "zero price not unlimited",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "occurrence duplicate count",
+      "actual": 1,
+      "expected": 1,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "exam-related access denied",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "old event cannot reopen cancelled subscription",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    }
+  ]
+}
