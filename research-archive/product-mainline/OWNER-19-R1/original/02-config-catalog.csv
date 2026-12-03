@@ -1,0 +1,29 @@
+config_key,class,authority,editable_candidate,validation,non_configurable
+U01.brand,C1,O19,品牌资源引用及已审文案,资源版本/文字长度/语义标签,不改变身份或学校合作事实
+U01.campus,C1,O19/O05,校园视觉位显隐、顺序、轮播候选,获准资源、替代文本、暂停、减少动态,不自动播放音频、不遮CTA
+U01.cta,C1,O19,体验和登录入口文案、已注册目标,动作ID白名单,必要登录恢复与体验可达
+U01.subjects,C1,O19/O05,七科展示顺序,七项固定全集,不伪造内容覆盖或新科目
+U01.status,C1,O19/各域,开放状态展示样式,权威资格状态映射,不能手工标记已上线
+U03.hints,C1,O19/O09,快捷年份、字段帮助、可选提示,已登记字段,自填、未定、跳过保留
+U04.cards,C1,O19,非核心卡片顺序显隐,注册组件ID,真实今日任务、专注及复习入口可达
+U04.quick_actions,C1,O19,快捷入口排序,注册动作、合法主体,不授予动作权限
+U07.subject_order,C1,O19/O05,七科排序与标签样式,注册七科,不隐藏入口或改变考纲
+shell.nav,C1,O19,非核心导航顺序,稳定路由ID,合法必要入口始终可达
+shell.theme,C1,O19,颜色、字体密度、间距语义令牌,类型范围、对比、缩放,无任意CSS
+shell.user_preference,C1,本人/O19,非核心个人布局,本人范围、稳定ID,不跨主体、不覆盖权威
+shell.banner,C1,O19,公告及公开文案,获准资源及placement,不伪造费用、资格或通知
+shell.notice,C1,O19,维护公告,真实受影响范围、开始结束,未知不显示假恢复时间
+feature.flag,C5,Core/O19,已注册功能选择或限制,版本、作用域、资格,禁止直接授予未验能力
+release.audience,C2,Core/O19,合法受众谓词,有限白名单、未知拒绝,不下发名单或敏感属性
+release.rollout,C2,Core/O19,灰度比例,整数基点0..10000,资格硬门先判
+release.experiment,C2,O24,稳定分组引用,实验世代、互斥组、合法目的,不新增追踪许可
+release.schedule,C5,Core/O19,发布窗口,UTC半开区间,到点重验授权与依赖
+release.fallback,C5,Core/O19,合法兼容回退引用,注册版本、当前资格,不复活撤回对象
+campaign.banner,C2,O24/O19,活动展示引用,同campaign revision,不改活动资格或费用
+campaign.price_hint,C3,O12/O24,真实报价徽标,合法报价、范围、有效期,不自动切收费
+membership.cards,C3,O16/O19,已核权益展示,商品合同版本,不直接修改合同或发额
+model.badges,C4,O11/O15/O19,模型能力卡展示,当前真实资格和scope,探测不等发布
+content.entry,C4,O05/O06/O07,教学资源入口引用,当前发布/撤回及考试门,不发布未验证答案
+privacy.entry,C5,O23/O22,必要隐私路径展示,固定动作与当前许可,不隐藏撤权或强制外发
+notice.preferences,C2,NOTIF/O02,仅引用既有合法通知偏好,现有签核范围,O02 Q7新增策略暂缓
+emergency.restrict,C5,Core/O22,现有O19 ACT03限制预览,注册E、MFA、incident、scope,不能恢复/扩大任意E

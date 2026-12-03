@@ -1,0 +1,111 @@
+entity,field,type_candidate,guard,status
+definition,key,stable ID,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+definition,authority_domain,enum,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+definition,schema_version,version,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+definition,editable_props,typed schema,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+definition,allowed_scope,typed scope,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+definition,allowed_env,enum set,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+definition,handler_ref,registered ID,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+definition,build_requirement,version evidence,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+definition,risk_policy,version ref,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+definition,dependencies,typed refs,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+definition,fallback_ref,version ref,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+definition,immutable_guards,ref set,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+definition,expiry_semantics,enum,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+definition,status,enum,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+revision,revision_id,stable ID,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+revision,definition_key,ref,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+revision,base_head,version,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+revision,payload,typed value,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+revision,payload_hash,digest,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+revision,scope,typed scope,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+revision,environment,enum,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+revision,effective_at,UTC,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+revision,expires_at,UTC nullable,未知/不适用分别记录，不以0代替,CANDIDATE_NOT_IMPLEMENTED
+revision,author,actor ref,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+revision,validation_ref,evidence ref,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+revision,created_at,UTC,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+manifest,release_id,stable ID,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+manifest,manifest_revision,version,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+manifest,members,immutable ref list,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+manifest,dependency_digest,digest,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+manifest,expected_heads,version map,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+manifest,approval_ref,ref,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+manifest,audience_ref,ref,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+manifest,audience_generation,version,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+manifest,rollout_basis_points,integer 0..10000,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+manifest,compatibility_ref,evidence ref,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+manifest,activation_window,UTC interval,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+manifest,fallback_ref,ref,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+manifest,rollback_of,ref nullable,未知/不适用分别记录，不以0代替,CANDIDATE_NOT_IMPLEMENTED
+manifest,environment,enum,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+manifest,manifest_hash,digest,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+preview,preview_id,stable ID,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+preview,draft_hash,digest,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+preview,renderer_build,version,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+preview,schema_version,version,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+preview,fixture_id,synthetic ref,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+preview,fixture_version,version,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+preview,device_width,integer,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+preview,simulated_role,enum,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+preview,simulated_entitlement,enum,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+preview,simulated_fault,enum,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+preview,reduced_motion,boolean,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+preview,theme,enum,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+preview,as_of,UTC,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+preview,observed_head,version,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+preview,revocation_watermark,version,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+preview,result,enum,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+preview,difference_ref,evidence ref,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+audience,rule_id,stable ID,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+audience,rule_version,version,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+audience,predicate,typed finite tree,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+audience,namespace,stable ID,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+audience,generation,version,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+audience,key_version,secret ref only,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+audience,bucket,integer 0..9999,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+audience,eligibility_state,enum,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+audience,assignment_state,enum,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+audience,exposure_state,enum,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+audience,purpose,registered enum,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+audience,mutual_exclusion_group,ref,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+audience,priority,integer,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+audience,watermark,version,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+execution,change_id,stable ID,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+execution,request_hash,digest,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+execution,old_policy_ref,version,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+execution,reviewer_ref,actor ref,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+execution,approval_expires_at,UTC,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+execution,job_id,stable ID,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+execution,prepare_receipts,ref list,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+execution,state,enum,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+execution,actual_activation_at,UTC nullable,未知/不适用分别记录，不以0代替,CANDIDATE_NOT_IMPLEMENTED
+execution,active_head,version,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+execution,authority_receipt,ref nullable,未知/不适用分别记录，不以0代替,CANDIDATE_NOT_IMPLEMENTED
+execution,failure_reason,typed enum,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+execution,incident_ref,ref nullable,未知/不适用分别记录，不以0代替,CANDIDATE_NOT_IMPLEMENTED
+execution,revocation_epoch,version,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+propagation,observation_id,stable ID,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+propagation,release_ref,ref,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+propagation,scope_ref,ref,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+propagation,environment,enum,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+propagation,observed_version,version,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+propagation,client_schema,version,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+propagation,observed_at,UTC,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+propagation,state,enum,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+propagation,fallback_reason,enum nullable,未知/不适用分别记录，不以0代替,CANDIDATE_NOT_IMPLEMENTED
+propagation,known_denominator,integer nullable,未知/不适用分别记录，不以0代替,CANDIDATE_NOT_IMPLEMENTED
+propagation,watermark,version,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+audit,audit_id,stable ID,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+audit,actor_ref,authorized pseudonymous ref,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+audit,action_id,registered ID,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+audit,target_ref,ref,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+audit,environment,enum,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+audit,old_version,version,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+audit,new_version,version,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+audit,reason_code,enum,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+audit,evidence_digest,digest,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+audit,receipt_ref,ref,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+audit,event_at,UTC,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+audit,purpose,enum,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED
+audit,retention_policy,version ref,最小授权、按权威域/版本校验；未知显式分型,CANDIDATE_NOT_IMPLEMENTED

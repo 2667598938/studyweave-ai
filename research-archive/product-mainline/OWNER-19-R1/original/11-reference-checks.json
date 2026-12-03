@@ -1,0 +1,190 @@
+{
+  "scope": "有限合成算式及结构检查；不代表真实分流、权限、发布事务、缓存、可访问性或工程验收",
+  "checks": [
+    {
+      "check": "bucket bounds",
+      "actual": true,
+      "expected": true,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "check": "stable subject",
+      "actual": 8652,
+      "expected": 8652,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "check": "0 basis points",
+      "actual": 0,
+      "expected": 0,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "check": "10000 basis points",
+      "actual": 1000,
+      "expected": 1000,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "check": "monotonic increase",
+      "actual": true,
+      "expected": true,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "check": "decrease deterministic subset",
+      "actual": true,
+      "expected": true,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "check": "hard gate first",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "check": "unknown audience denied",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "check": "negative ratio",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "check": "fractional ratio",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "check": "ratio upper bound",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "check": "exact bucket boundary",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "check": "one below threshold",
+      "actual": true,
+      "expected": true,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "check": "window start included",
+      "actual": true,
+      "expected": true,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "check": "window end excluded",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "check": "prepare incomplete",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "check": "CAS conflict",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "check": "expired approval",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "check": "rollback epoch mismatch",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "check": "environment mismatch",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "check": "all synthetic conditions",
+      "actual": true,
+      "expected": true,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "check": "missing mandatory route",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "check": "reordered necessary entries",
+      "actual": true,
+      "expected": true,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "check": "unique configuration keys",
+      "actual": 28,
+      "expected": 28,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "check": "unique field keys",
+      "actual": 110,
+      "expected": 110,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "check": "acceptance decision coverage",
+      "actual": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4",
+        "Q5",
+        "Q6",
+        "Q7",
+        "Q8",
+        "Q9"
+      ],
+      "expected": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4",
+        "Q5",
+        "Q6",
+        "Q7",
+        "Q8",
+        "Q9"
+      ],
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "check": "unique source paths",
+      "actual": 19,
+      "expected": 19,
+      "status": "PASS_REFERENCE_ONLY"
+    }
+  ],
+  "pass_count": 27,
+  "all_actual_acceptance": "NOT_RUN",
+  "synthetic_bucket_sample": 1000
+}

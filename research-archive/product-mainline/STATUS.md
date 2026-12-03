@@ -1,4 +1,11 @@
 # 主线签核叠加（独立研究分支）
+2026-12-03：正式产品规则61/67；ACCOUNT、PLAN、LEARN、PRACTICE、KNOW、AI各6/6，SERVICE 7/7，Owner 18/24（01、03至19）。OWNER-19九项及整体批准，见 [签核](OWNER-19-R1/owner-signoff.md) 与 [合同](OWNER-19-R1/original/01-product-contract.md)；89项实际验收NOT_RUN。学生端全盘界面控制补充需求另行评审，不能借此批准OWNER-02 Q7；LEARN-CROSS整改闸门保持，10项实施PAUSED、READY=0；main未改，全部发布闸门保持。
+
+## 本轮活动与下一步
+仅在远端逐文件回读核验完成后进入OWNER-20研发进度与验收研究；新增全盘界面研究及OWNER-20成果另行授权；不开发业务代码、不恢复实施。见 [ZIP清单](ORIGINAL-ZIP-SHA256SUMS.txt)。
+
+## 上轮状态及历史（原样保留）
+# 主线签核叠加（独立研究分支）
 2026-12-03：正式产品规则60/67，ACCOUNT、PLAN、LEARN、PRACTICE、KNOW、AI各6/6，SERVICE 7/7，Owner 17/24（01、03、04、05、06、07、08、09、10、11、12、13、14、15、16、17、18）。OWNER-18九项及整体批准，见 [正式签核](OWNER-18-R1/owner-signoff.md) 与 [产品合同](OWNER-18-R1/original/01-product-contract.md)；107项实际软件验收NOT_RUN，不代表真实发行、扣费、退款或生产资格。OWNER-02 Q7暂缓（8/9部分签核，不计完成）；main仍18/67；LEARN-CROSS DEFERRED_REMEDIATION；10项实施PAUSED、READY=0；全部安全、隐私、实施和发布闸门保持。
 
 ## 本轮活动与下一步
