@@ -8,3 +8,6 @@
 
 ## P8 学习工作台候选资料（只读，不是新增实施授权）
 [六族候选交接及开放门](../project-management/preparation/P8-06-PLAN-HANDOFF-AND-OPEN-GATES.md) · [15项源锁](../project-management/preparation/P8-SOURCE-LOCK.csv) · [实际准备状态](../project-management/PROJECT-STATUS.md)。所有实际验收NOT_RUN；不得领取PLAN实施任务，原A0预检范围不扩大。
+
+## P9 七科学习工程候选（只读，不是实施授权）
+[五切片交接与开放门](../project-management/preparation/P9-05-LEARN-HANDOFF-AND-OPEN-GATES.md) · [53项源锁](../project-management/preparation/P9-SOURCE-LOCK.csv)。真实教学资产与软件验收未完成，LEARN-CROSS、S7等门保持。不得领取LEARN实施任务；原A0预检不扩大。
