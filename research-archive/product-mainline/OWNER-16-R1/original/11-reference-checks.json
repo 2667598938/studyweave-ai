@@ -1,0 +1,125 @@
+{
+  "scope": "有限合成检查，不执行真实支付、模型、数据库、权限、成本、外部合规或软件验收",
+  "checks": [
+    {
+      "check": "12 unique candidate SKUs",
+      "status": "PASS",
+      "scope": "synthetic arithmetic/structure only"
+    },
+    {
+      "check": "VIP1 seasonal and annual",
+      "status": "PASS",
+      "scope": "synthetic arithmetic/structure only"
+    },
+    {
+      "check": "VIP2 annual",
+      "status": "PASS",
+      "scope": "synthetic arithmetic/structure only"
+    },
+    {
+      "check": "VIP3 seasonal",
+      "status": "PASS",
+      "scope": "synthetic arithmetic/structure only"
+    },
+    {
+      "check": "VIP4 annual",
+      "status": "PASS",
+      "scope": "synthetic arithmetic/structure only"
+    },
+    {
+      "check": "future annual obligation not first issue",
+      "status": "PASS",
+      "scope": "synthetic arithmetic/structure only"
+    },
+    {
+      "check": "calendar month Jan31",
+      "status": "PASS",
+      "scope": "synthetic arithmetic/structure only"
+    },
+    {
+      "check": "leap day",
+      "status": "PASS",
+      "scope": "synthetic arithmetic/structure only"
+    },
+    {
+      "check": "target delta independent balance",
+      "status": "PASS",
+      "scope": "synthetic arithmetic/structure only"
+    },
+    {
+      "check": "repeat target delta",
+      "status": "PASS",
+      "scope": "synthetic arithmetic/structure only"
+    },
+    {
+      "check": "increment target delta",
+      "status": "PASS",
+      "scope": "synthetic arithmetic/structure only"
+    },
+    {
+      "check": "protected old obligation",
+      "status": "PASS",
+      "scope": "synthetic arithmetic/structure only"
+    },
+    {
+      "check": "half period upgrade minor",
+      "status": "PASS",
+      "scope": "synthetic arithmetic/structure only"
+    },
+    {
+      "check": "half period grant",
+      "status": "PASS",
+      "scope": "synthetic arithmetic/structure only"
+    },
+    {
+      "check": "ceil integer YC",
+      "status": "PASS",
+      "scope": "synthetic arithmetic/structure only"
+    },
+    {
+      "check": "quarter upgrade price",
+      "status": "PASS",
+      "scope": "synthetic arithmetic/structure only"
+    },
+    {
+      "check": "carry single lot conservation",
+      "status": "PASS",
+      "scope": "synthetic arithmetic/structure only"
+    },
+    {
+      "check": "curve endpoints and interior synthetic",
+      "status": "PASS",
+      "scope": "synthetic arithmetic/structure only"
+    },
+    {
+      "check": "cost upper bound",
+      "status": "PASS",
+      "scope": "synthetic arithmetic/structure only"
+    },
+    {
+      "check": "stress flagship negative contribution",
+      "status": "PASS",
+      "scope": "synthetic arithmetic/structure only"
+    },
+    {
+      "check": "unknown cost separate",
+      "status": "PASS",
+      "scope": "synthetic arithmetic/structure only"
+    },
+    {
+      "check": "acceptance unique and all NOT_RUN",
+      "status": "PASS",
+      "scope": "synthetic arithmetic/structure only"
+    },
+    {
+      "check": "source git sha syntax",
+      "status": "PASS",
+      "scope": "synthetic arithmetic/structure only"
+    },
+    {
+      "check": "decision coverage",
+      "status": "PASS",
+      "scope": "synthetic arithmetic/structure only"
+    }
+  ]
+}
