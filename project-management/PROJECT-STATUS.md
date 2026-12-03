@@ -1,3 +1,6 @@
+# P10-05 错题/复测/学情候选已核验
+[74条原记录](preparation/P10-05-MISTAKE-REVIEW-EVIDENCE-TRACE.csv) 9f32f93c0f8ec71b6c3adb2694ae65624291bd96；[工程合同](preparation/P10-05-MISTAKE-REVIEW-EVIDENCE-CONTRACT.md) 1b923abba198bdabe744f59f4e1ab7df5dd2561f，两文件回读一致。26状态、10变式、20指标、18跨族问题；发现P05参考作答时点与后签P06 A10确认时点的due冲突，候选按后签A10、历史不改、正式冻结待核。实际NOT_RUN。P10-06逐例执行路由及交接。全部门保持。
+
 # P10-04 评分及复评/事故重评候选已核验
 [10科rubric及24状态转换](preparation/P10-04-GRADING-RUBRIC-STATE-TRACE.csv) c65dfb4c2e8456132eb1dba1c9e0cf741fb2f535；[评分修订合同](preparation/P10-04-GRADING-REVISION-CONTRACT.md) 879874cec8882e8176ba286711e8fbda08a8fe51。两文件回读一致，确认分与估分/待评、原答及评分修订、有效分母、独立复核与事故重评权威已对账。实际NOT_RUN。P10-05错题、复测及学情。原门保持。
 
