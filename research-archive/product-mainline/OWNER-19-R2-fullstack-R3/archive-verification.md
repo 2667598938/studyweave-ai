@@ -18,3 +18,6 @@
 |original/11-campaign-binding-specimen.md|5d5ad4d779c3315800283f7e332dcd9d8d336175|6286582c87a77d59a6c734dd5c4d9b0bda508aff9fc6b4bca0307ad91279b3a4|
 |original/SHA256SUMS.txt|fc9534a7880407d946dfa7ebc37b117dfa4ecec3|dd4b715bd339d21c3541d8ba2b0c3ead93758b7665bb6cf0bec03b67fb5afde8|
 |StudyWeave-three-tracks-R3-research.zip|6f6b89279aaf451c990693f7b6661d28e228d1d9|cdac4308b8ac3cea93662974ed02f15b7576576ed12f7a3193eba86c9c39b626|
+
+## 远端实际回读回执
+固定提交 `735c338993ed7e45f3d4457377a3759c7ea0aee3`，树 `240e3e7f6f4469411a86b057f277f215b3b2c2c7`。完整树未截断；18/18变更路径模式100644与预期Git Blob SHA一致，未改原有历史原件。对14份原件对象（12份正文、原始SHA清单、原始ZIP）逐文件请求Base64原始字节并独立计算SHA256，14/14与本表本地预期匹配，SHA256 abc标准向量自检通过；原ZIP33688字节无损保存。main仍08449e5cb1e7a3bd33598e3d66a16cf44fdaaff6。R3归档通过，允许继续纯产品R4研究，不恢复实施。真实软件验收96项NOT_RUN，OWNER-CROSS 0/24；OWNER-02 Q7暂缓，LEARN-CROSS及S7门保留；10 PAUSED/0 READY。新增研究另行征求授权。
