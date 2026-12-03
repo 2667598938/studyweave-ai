@@ -16,3 +16,6 @@
 |13-prototype-reference-checks.json|e62d1f65bd96ee2bb97857929058b8d41a09ff47|
 |SHA256SUMS.txt|bf55eaa041b45d871bada966ce10238c1c477ff6|
 待传输3份原始二进制对象：原ZIP 79ec1d8659f37fc60f0179445b8897c53f673e8c；10-binary-search-reference.gif a2b22555568b57e442c723e1b3cc42ea8b70e786；11-integral-reference.gif 0d3daa7c0f5fb7d9a996ef684f9af8eb13e051ef。容器无GitHub网络，连接器需要原始Base64，当前无可读传输文本入口；保留原件及本地无损传输备份，不重制、不改摘要。未完成16/16远端核验前不视为归档通过，不开展新的研究原件生产。
+
+## 实际远端部分回读
+固定提交 37acebc234a079ed14be9a33c6d2e1aad10c33a3，树 2118ae057476b27ac6d5973827de3eda3402ea04。13份文本原件逐文件读取Base64响应，返回Git Blob SHA与本地独立计算预期13/13一致；本次未独立全量重算远端SHA256。main仍08449e5cb1e7a3bd33598e3d66a16cf44fdaaff6。原ZIP与两份GIF共3份二进制仍待无损传输。不得据此宣称完整归档验收通过或恢复新研究。用户已签核，无需重复确认授权；仅存在技术传输阻断。
