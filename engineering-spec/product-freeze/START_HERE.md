@@ -1,3 +1,6 @@
+## D0 后续准备索引（仅候选，产品签核及门禁不变）
+[学习工作台P8候选交接及开放门](../../project-management/preparation/P8-06-PLAN-HANDOFF-AND-OPEN-GATES.md) · [源锁](../../project-management/preparation/P8-SOURCE-LOCK.csv)。不构成新批准或实施许可；正式冻结、运行证据尚未完成。
+
 # D0/P4 当前生效 · Muse正式开发首切片交接
 [正式交接](../../project-management/preparation/P4-MUSE-FINAL-HANDOFF.md)；产品范围冻结，不再扩展研究。原66/67签核及Owner Q7状态不变。
 
