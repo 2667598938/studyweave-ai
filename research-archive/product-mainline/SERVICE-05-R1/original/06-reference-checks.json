@@ -1,0 +1,121 @@
+{
+  "scope": "合成逻辑和时间参考检查，非产品实现、非真实政策验收",
+  "checks": [
+    {
+      "id": "T01",
+      "actual": "SATISFIED",
+      "expected": "SATISFIED",
+      "pass": true
+    },
+    {
+      "id": "T02",
+      "actual": "NOT_SATISFIED",
+      "expected": "NOT_SATISFIED",
+      "pass": true
+    },
+    {
+      "id": "T03",
+      "actual": "UNKNOWN",
+      "expected": "UNKNOWN",
+      "pass": true
+    },
+    {
+      "id": "T04",
+      "actual": "UNKNOWN",
+      "expected": "UNKNOWN",
+      "pass": true
+    },
+    {
+      "id": "T05",
+      "actual": "UNKNOWN",
+      "expected": "UNKNOWN",
+      "pass": true
+    },
+    {
+      "id": "T06",
+      "actual": "UNKNOWN",
+      "expected": "UNKNOWN",
+      "pass": true
+    },
+    {
+      "id": "T07",
+      "actual": "SATISFIED",
+      "expected": "SATISFIED",
+      "pass": true
+    },
+    {
+      "id": "T08",
+      "actual": "UNKNOWN",
+      "expected": "UNKNOWN",
+      "pass": true
+    },
+    {
+      "id": "T09",
+      "actual": "NOT_SATISFIED",
+      "expected": "NOT_SATISFIED",
+      "pass": true
+    },
+    {
+      "id": "T10",
+      "actual": "UNKNOWN",
+      "expected": "UNKNOWN",
+      "pass": true
+    },
+    {
+      "id": "T11",
+      "actual": "UNKNOWN",
+      "expected": "UNKNOWN",
+      "pass": true
+    },
+    {
+      "id": "T12",
+      "actual": "2027-04-09T08:00:00+08:00",
+      "expected": "2027-04-09T08:00:00+08:00",
+      "pass": true
+    },
+    {
+      "id": "T13",
+      "actual": "2027-04-09T22:00:00+08:00",
+      "expected": "2027-04-09T22:00:00+08:00",
+      "pass": true
+    },
+    {
+      "id": "T14",
+      "actual": "2027-04-08T09:00:00+09:00",
+      "expected": "2027-04-08T09:00:00+09:00",
+      "pass": true
+    },
+    {
+      "id": "T15",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "id": "T16",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "id": "T17",
+      "actual": false,
+      "expected": false,
+      "pass": true
+    },
+    {
+      "id": "T18",
+      "actual": true,
+      "expected": true,
+      "pass": true
+    },
+    {
+      "id": "T19",
+      "actual": 9,
+      "expected": 9,
+      "pass": true
+    }
+  ],
+  "passed": 19,
+  "actual_service": "NOT_RUN"
+}
