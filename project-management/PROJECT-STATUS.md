@@ -1,3 +1,6 @@
+# P9-01 学科学习输入锁及六轨资格边界已核验
+[19项源锁](preparation/P9-01-LEARN-SOURCE-LOCK.csv) 0443c97dcea69633fba294ad54a7d21fc99b1c48；[输入及边界](preparation/P9-01-LEARN-INPUT-BOUNDARY.md) 151eeb92747d985e3449902ccdfb3f2380a90d4e。原六族签核、六规范及七研究参考已定位；正式考纲缺口、47题主题映射非正式答案、7篇未审稿、固定动画及参考断言、10组未授权AI动作不得升格。P9-02继续原交接矩阵及实体/接口/事件对账。P8候选归档不等冻结；A0限定许可、全部实施及发布门保留。
+
 # P8-06 学习工作台候选交接归档完成，正式冻结及运行门仍开放
 [候选交接及10项S7门](preparation/P8-06-PLAN-HANDOFF-AND-OPEN-GATES.md) b61559a65df6e5e03b030a087c93e3853c5a92ed；[P8源锁](preparation/P8-SOURCE-LOCK.csv) 7422aecec4b39c73a9668ddb63773bb58a8a6acd，15/15输入blob匹配、两输出逐字回读一致。303原验收、50转移、PLAN06 12场景及全部门禁保持；不声称P8正式冻结。P9-01学科学习六族与六轨原输入核验。A0限定实施许可、A1 BLOCKED，未启动Muse。
 
