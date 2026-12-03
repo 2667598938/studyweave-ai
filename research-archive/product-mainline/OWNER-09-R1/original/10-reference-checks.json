@@ -1,0 +1,135 @@
+{
+  "scope": "合成离线算术、集合、字符串及结构检查，不证明生产行为；未运行任何真实服务",
+  "checks": [
+    {
+      "check": "code lexical preservation",
+      "observed": true,
+      "expected": true,
+      "status": "PASS",
+      "scope": "offline synthetic/reference only"
+    },
+    {
+      "check": "admission year not calendar year",
+      "observed": true,
+      "expected": true,
+      "status": "PASS",
+      "scope": "offline synthetic/reference only"
+    },
+    {
+      "check": "format-only unchanged",
+      "observed": true,
+      "expected": true,
+      "status": "PASS",
+      "scope": "offline synthetic/reference only"
+    },
+    {
+      "check": "A to B and B to A distinct",
+      "observed": true,
+      "expected": true,
+      "status": "PASS",
+      "scope": "offline synthetic/reference only"
+    },
+    {
+      "check": "same-stage arithmetic exact",
+      "observed": "4",
+      "expected": "4",
+      "status": "PASS",
+      "scope": "offline synthetic/reference only"
+    },
+    {
+      "check": "zero denominator no ratio",
+      "observed": null,
+      "expected": null,
+      "status": "PASS",
+      "scope": "offline synthetic/reference only"
+    },
+    {
+      "check": "unknown denominator not 0 percent",
+      "observed": null,
+      "expected": null,
+      "status": "PASS",
+      "scope": "offline synthetic/reference only"
+    },
+    {
+      "check": "two watch one delivery",
+      "observed": [
+        [
+          "w1",
+          "w2"
+        ]
+      ],
+      "expected": [
+        [
+          "w1",
+          "w2"
+        ]
+      ],
+      "status": "PASS",
+      "scope": "offline synthetic/reference only"
+    },
+    {
+      "check": "cancel one watch preserves other",
+      "observed": [
+        [
+          "w2"
+        ]
+      ],
+      "expected": [
+        [
+          "w2"
+        ]
+      ],
+      "status": "PASS",
+      "scope": "offline synthetic/reference only"
+    },
+    {
+      "check": "global opt-out",
+      "observed": [],
+      "expected": [],
+      "status": "PASS",
+      "scope": "offline synthetic/reference only"
+    },
+    {
+      "check": "date-only remains date",
+      "observed": "2027-03-20",
+      "expected": "2027-03-20",
+      "status": "PASS",
+      "scope": "offline synthetic/reference only"
+    },
+    {
+      "check": "unique acceptance ids",
+      "observed": 72,
+      "expected": 72,
+      "status": "PASS",
+      "scope": "offline synthetic/reference only"
+    },
+    {
+      "check": "all real acceptance NOT_RUN",
+      "observed": true,
+      "expected": true,
+      "status": "PASS",
+      "scope": "offline synthetic/reference only"
+    },
+    {
+      "check": "decision coverage",
+      "observed": 9,
+      "expected": 9,
+      "status": "PASS",
+      "scope": "offline synthetic/reference only"
+    },
+    {
+      "check": "source sha formats",
+      "observed": true,
+      "expected": true,
+      "status": "PASS",
+      "scope": "offline synthetic/reference only"
+    },
+    {
+      "check": "state transitions unique",
+      "observed": 50,
+      "expected": 50,
+      "status": "PASS",
+      "scope": "offline synthetic/reference only"
+    }
+  ]
+}
