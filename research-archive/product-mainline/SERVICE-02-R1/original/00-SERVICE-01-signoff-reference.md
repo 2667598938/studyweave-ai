@@ -1,0 +1,2 @@
+# SERVICE-01 正式签核引用
+2026-12-03，Owner全部Q1–Q9及整体规则通过，明确授权原件和签核入库。远端独立研究分支 c1f66513764fdcaf0a1aae42bb1026786bbb0a3b 已含 SERVICE-01-R1/original 12份原件（本地逐件Git Blob SHA与远端一致）及 owner-signoff.md（blob 7cacc954eb25e89ba0c27d5eab44e0a07f6b795e）。原ZIP SHA256 c14a7efc11d630ee4c909a1a4b351be8c22d235c82d9d2adbcfd51327054e369，ZIP二进制未归档。主线签核37/67；main 08449e5cb1e7a3bd33598e3d66a16cf44fdaaff6不修改。LEARN-CROSS暂停，10项实施PAUSED、READY=0；不开发，不发布。

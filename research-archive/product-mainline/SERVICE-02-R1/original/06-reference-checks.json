@@ -1,0 +1,175 @@
+{
+  "scope": "27 executed synthetic pure reference checks; not actual source crawler, notification, consent, concurrency, AI, billing or application tests",
+  "checks": [
+    {
+      "case": "same scope",
+      "actual": true,
+      "expected": true,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "wrong year",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "wrong mode",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "explicit wildcard",
+      "actual": true,
+      "expected": true,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "same facts no diff",
+      "actual": [],
+      "expected": [],
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "subject delta",
+      "actual": [
+        "subject"
+      ],
+      "expected": [
+        "subject"
+      ],
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "cross scope incomparable",
+      "actual": null,
+      "expected": null,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "stage mismatch",
+      "actual": null,
+      "expected": null,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "unknown not zero",
+      "actual": [
+        "quota"
+      ],
+      "expected": [
+        "quota"
+      ],
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "proposal not default",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "proposal opt in",
+      "actual": true,
+      "expected": true,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "unreviewed denied",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "confirmed change eligible",
+      "actual": true,
+      "expected": true,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "same transition dedup",
+      "actual": true,
+      "expected": true,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "return old value new version",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "global off",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "cancel epoch",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "channel absent",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "expiry boundary",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "valid send",
+      "actual": true,
+      "expected": true,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "quiet midnight",
+      "actual": true,
+      "expected": true,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "quiet end",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "watch-specific dedup",
+      "actual": 2,
+      "expected": 2,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "unknown not retryable",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "stale plan target",
+      "actual": false,
+      "expected": false,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "coverage missing denominator",
+      "actual": null,
+      "expected": null,
+      "status": "PASS_REFERENCE_ONLY"
+    },
+    {
+      "case": "408 domains unique",
+      "actual": 4,
+      "expected": 4,
+      "status": "PASS_REFERENCE_ONLY"
+    }
+  ]
+}

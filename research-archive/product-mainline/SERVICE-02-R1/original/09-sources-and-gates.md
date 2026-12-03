@@ -1,0 +1,2 @@
+# 依据、限制与交接
+实际读取main 08449e5cb1e7a3bd33598e3d66a16cf44fdaaff6 的S1能力树与动作交叉表、engineering-spec/S6/02-admissions-retest-and-transfer.md、engineering-spec/S5/15-agent-automation-sync-contract.md、NOTIF-02/03/09-owner-signoff.md。SERVICE01正式签核见00。公开来源核阅见07。两份官网公告是语义及身份的参考证据，不意味着完成历年差异抓取；未打开最终目录核实实际最终变化，不编造具体真实改考情况。教育部管理规定仅检索摘要复核，本轮不展开新的法律结论。合成数据无真实院校名称。候选资源、分拣级别和UI布局未做真实性能/运营验证。待工程核验：授权源访问、抓取安全与频率、版本CAS、并发去重、时区/DST、通知渠道真实回执、外发隐私、考试锁、统一账本、S7。原有研究全部保持；历史归档按实际远端库存，完整ZIP仍未确认。无代码开发、生产接入、采集或推送通知；下一项SERVICE03复试计划与规则计算。

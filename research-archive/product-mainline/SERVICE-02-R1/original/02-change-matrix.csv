@@ -1,0 +1,13 @@
+﻿type,fields,comparison_scope,rule,priority_candidate
+EXAM_SUBJECT,考试科目代码、名称、组合、满分,相同招生scope/考季,科目切换与408四科映射,P1
+SYLLABUS,考纲版本、范围、题型,同科目及发布主体,知识差异待审,P2
+REFERENCE_BOOK,参考书名、作者、版次、ISBN（若披露）,同科目,版本变化不等于范围变化,P2
+QUOTA,拟/实际、总/统考/推免、人数,同统计阶段及范围,不可将未知算0,P1
+ELIGIBILITY,学历、专业限制、专项、条件,同scope及招生类型,四态核验,P1
+DEADLINE,报名、确认、材料等截止,日期、时区、适用对象,不明确不倒计时,P0候选
+RETEST,复试线、权重、方式、科目,规则版本及单项合格线,SERVICE03计算权威,P1
+TRANSFER,调剂条件及时间,考季、招生类型,SERVICE05权威,P1
+FEE,学费、学制、奖助,币种、单位及范围,分开列示,P2
+PROGRAM,新增、明确停招、方向调整,必须具备正式证据,404不等于停招,P1
+CORRECTION,更正、撤回、替代关系,原事件及新发布资格,保留历史,P0/P1候选
+OTHER,其他官方已核信息,分类人工复核,无影响不得造差异,P3

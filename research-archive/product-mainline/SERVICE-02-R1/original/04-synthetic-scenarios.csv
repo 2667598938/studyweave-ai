@@ -1,0 +1,11 @@
+﻿id,scenario,expected,notification,plan_effect
+SYN-01,同考季专业课850→408拟议,PROPOSED,独立核验且启用拟议才可提醒,仅条件性预案
+SYN-02,拟议转正式408,FINAL,独立审批、不同事件,本人确认后改计划
+SYN-03,同页换导航与抓取日期,NO_CHANGE,不通知,无操作
+SYN-04,公告404,STALE,核查失败非停招,保持原计划
+SYN-05,同scope人数含推免口径变化,CONFLICT_OR_INCOMPARABLE,待核，不算差额,不改招生结论
+SYN-06,官方明确撤回上个通知,WITHDRAWN,新更正事件,重新预览
+SYN-07,静默期截止已过,EXPIRED,不补发行动提醒,可查历史
+SYN-08,双订阅重叠,VERIFIED,独立watch身份，UI合并,不重复写计划
+SYN-09,发送结果未知,UNKNOWN,查询原回执,不盲重试
+SYN-10,AI草稿确认后院校head更新,STALE,重新预览,不写旧草稿
