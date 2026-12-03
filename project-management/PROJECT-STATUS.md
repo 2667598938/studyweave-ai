@@ -1,3 +1,6 @@
+# P8-06 学习工作台候选交接归档完成，正式冻结及运行门仍开放
+[候选交接及10项S7门](preparation/P8-06-PLAN-HANDOFF-AND-OPEN-GATES.md) b61559a65df6e5e03b030a087c93e3853c5a92ed；[P8源锁](preparation/P8-SOURCE-LOCK.csv) 7422aecec4b39c73a9668ddb63773bb58a8a6acd，15/15输入blob匹配、两输出逐字回读一致。303原验收、50转移、PLAN06 12场景及全部门禁保持；不声称P8正式冻结。P9-01学科学习六族与六轨原输入核验。A0限定实施许可、A1 BLOCKED，未启动Muse。
+
 # P8-05 原验收执行路由已核验（候选未冻结）
 [303条执行候选](preparation/P8-05-ACCEPTANCE-EXECUTION-ROUTING.csv) 09d69acd0564ee6715cf658900e41e6a21d842db；[远端回读核验](preparation/P8-05-REMOTE-VERIFICATION.md) 6abd54cce0f6cfbb58b42299d900dd0ddf77ac5a。303唯一ID/15列/原文/原blob及预期全部对账，原CSV列宽异常0；292运行候选、11治理或参考候选，实际303条均NOT_RUN。P8-06继续交接候选索引与开放阻断，随后启动学科学习原输入核验；不关闭S7门、A1 BLOCKED、A0原许可保持。
 
