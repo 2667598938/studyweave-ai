@@ -1,0 +1,13 @@
+﻿source,url,observed_public_mechanism,candidate_adaptation
+Alibaba material,https://lowcode-engine.cn/site/docs/specs/material-spec,物料描述、属性、业务组件复用,不用其任意代码能力；现有Vue3候选独立适配
+Alibaba editor,https://lowcode-engine.cn/site/docs/guide/design/editor,编排生成Schema，设计态与渲染态分离,注册式渲染；不引入任意JS
+Alibaba renderer,https://lowcode-engine.cn/site/docs/guide/design/renderer,Schema及组件渲染,不直接采用React实现
+Airbnb Ghost,https://medium.com/airbnb-engineering/a-deep-dive-into-airbnbs-server-driven-ui-system-842244c5f5,Web/iOS/Android服务端驱动UI,客户端能力协商、基础回退
+Airbnb Journey,https://medium.com/airbnb-engineering/journey-platform-a-low-code-tool-for-creating-interactive-user-workflows-9954f51fa3f8,拖拽式事件驱动通知工作流,有限事件图、注册动作与通知权威
+Shopify JSON templates,https://shopify.dev/docs/storefronts/themes/architecture/templates/json-templates,模板与可增删区块、数量限制,动态专题实例而非新业务域
+Shopify sections,https://shopify.dev/docs/storefronts/themes/architecture/sections,预设、可复用区块与扩展,组合物料和插槽
+Firebase In-App Messaging,https://firebase.google.com/docs/in-app-messaging/compose-campaign/,站内消息预览、受众、事件触发,本地规则、禁止默认第三方追踪
+Firebase Remote Config,https://firebase.google.com/docs/remote-config/rollouts/about,灰度与对照,与O24实验分组独立
+AWS AppConfig,https://docs.aws.amazon.com/appconfig/latest/userguide/monitoring-deployments.html,渐进发布、告警回退,只回退仍合格的已批准展示配置
+Microsoft ExP,https://www.microsoft.com/en-us/research/articles/patterns-of-trustworthy-experimentation-during-experiment-stage/,SRM、数据质量与提前窥视风险,教学与风险护栏、预注册
+Airbnb Lottie,https://github.com/airbnb/lottie-web,JSON动画资源及渲染,禁止表达式/外链，审核后有界播放

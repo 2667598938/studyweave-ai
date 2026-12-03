@@ -1,4 +1,8 @@
 # 主线签核叠加（独立研究分支）
+2026-12-03：产品功能族66/67，Owner 23/24；OWNER-02原Q7继续暂缓。OWNER-19 R2低代码12项候选决策及OWNER-CROSS R2 24项整改方向已批准并授权归档，不关闭风险（0/24）。前后端完整低代码及BE-LC-01至12并行研究方向获准，详细合同待审。10项实施PAUSED、READY=0，LEARN-CROSS及全部发布闸门保留，main仍18/67。仅实际推送并逐文件核验后开始后续纯研究。见 [低代码签核](OWNER-19-R2-lowcode/owner-signoff.md)、[跨域整改签核](OWNER-CROSS-R2/owner-signoff.md)。
+
+## 历史状态（原样保留）
+# 主线签核叠加（独立研究分支）
 2026-12-03：正式产品规则66/67；Owner 23/24，OWNER-02原Q7继续暂缓。单Owner及Q7 R2专项研究方向8/8通过，追加授权归档，196项实际验收NOT_RUN。见 [签核](OWNER-02-Q7-R2/owner-signoff.md)。完整低代码搭建系统作为OWNER-19 R2新增研究方向，尚未签核其详细规则及入库授权。OWNER-CROSS 24项风险保持整改；LEARN-CROSS原整改闸门保持；10项实施PAUSED、READY=0；main仍18/67。保留全部发布闸门。
 
 ## 本轮活动与下一步
