@@ -1,0 +1,7 @@
+action_ref,class,ai_boundary,operation,guard,limit
+O02-ACT-01,R,READ,查看待办、差异与回执,获准投影,非授权工具
+O02-ACT-02,D,DRAFT_OR_PREVIEW,本人未执行申请撤回预览,PENDING且无job,AI不提交撤回
+O02-ACT-03,A,HUMAN_REVIEW,批准/驳回,独审+MFA+quorum,AI不能审核
+既有域D,D,PREVIEW,草稿、获准认领/分派,注册策略/handler,生产白名单待审
+既有域E,E,NONE,同步限制新增准入,注册限制命令+incident+MFA,不扩大E白名单
+既有域恢复,A,PREVIEW,恢复申请,新申请+独审+修复证据,不沿用E权限

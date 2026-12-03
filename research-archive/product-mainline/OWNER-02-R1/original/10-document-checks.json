@@ -1,0 +1,20 @@
+{
+  "kind": "document_structure_and_reference_transition_checks_only",
+  "checks": {
+    "state_matrix_unique": true,
+    "terminal_approval_no_outgoing": true,
+    "unknown_no_direct_ready": true,
+    "retry_requires_proof": true,
+    "restoration_new_A": true,
+    "no_direct_restore": true,
+    "all_24_modules": true,
+    "three_baseline_actions": true,
+    "human_review_not_ai": true,
+    "sixty_cases": true,
+    "nine_decisions": true,
+    "source_sha_format": true
+  },
+  "passed": 12,
+  "production_acceptance": "NOT_RUN",
+  "limitations": "No live handler, identity, MFA, real payments, or concurrency execution."
+}
