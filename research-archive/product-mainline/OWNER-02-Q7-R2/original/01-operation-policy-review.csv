@@ -1,0 +1,79 @@
+﻿historical_id,module,historical_action,historical_policy,candidate_review,bounded_subset,boundary,production_authorization,actual_acceptance
+O01-ACT-01,O01,筛选/下钻指标,R,R_QUERY,,当前角色、用途、对象、环境、脱敏、epoch；未知拒绝；只读不写业务事实,NOT_AUTHORIZED,NOT_RUN
+O01-ACT-02,O01,保存个人筛选,D,D_BOUNDED_CANDIDATE,个人筛选及布局,仅本人视图，不影响指标口径、权限或他人；正式白名单、执行器与权限验收前不可生产执行,NOT_AUTHORIZED,NOT_RUN
+O02-ACT-01,O02,看申请差异和回执,R,R_QUERY,,当前角色、用途、对象、环境、脱敏、epoch；未知拒绝；只读不写业务事实,NOT_AUTHORIZED,NOT_RUN
+O02-ACT-02,O02,撤回本人未执行申请,D,D_BOUNDED_CANDIDATE,撤回本人PENDING申请,无执行job；CAS审批竞争；批准或已执行不得撤回；正式白名单、执行器与权限验收前不可生产执行,NOT_AUTHORIZED,NOT_RUN
+O02-ACT-03,O02,批准/驳回,A,A_INDEPENDENT,,独立真人及领域资格、旧策略、fresh UV、对象版本/有效期、真实handler；无独审则阻断,NOT_AUTHORIZED,NOT_RUN
+O03-ACT-01,O03,搜索脱敏账号和变更历史,R,R_QUERY,,当前角色、用途、对象、环境、脱敏、epoch；未知拒绝；只读不写业务事实,NOT_AUTHORIZED,NOT_RUN
+O03-ACT-02,O03,冻结或解冻账号,A,A_INDEPENDENT,,独立真人及领域资格、旧策略、fresh UV、对象版本/有效期、真实handler；无独审则阻断,NOT_AUTHORIZED,NOT_RUN
+O03-ACT-03,O03,撤销指定用户会话,A,A_INDEPENDENT,,独立真人及领域资格、旧策略、fresh UV、对象版本/有效期、真实handler；无独审则阻断,NOT_AUTHORIZED,NOT_RUN
+O04-ACT-01,O04,分派/转交工单,D,D_BOUNDED_CANDIDATE,同范围工单分派,仅合格客服、用途和对象不扩大；转敏感域须另审；正式白名单、执行器与权限验收前不可生产执行,NOT_AUTHORIZED,NOT_RUN
+O04-ACT-02,O04,回复及关闭/重开,D,D_BOUNDED_CANDIDATE,普通回复、合格重开,禁止代确认付款/退款/删除；关闭须全部义务已证且有复核入口；正式白名单、执行器与权限验收前不可生产执行,NOT_AUTHORIZED,NOT_RUN
+O04-ACT-03,O04,转财务退款申请,D,D_BOUNDED_CANDIDATE,转交退款申请草稿,不出款、不冻结账本、不改变用户原请求时间；正式白名单、执行器与权限验收前不可生产执行,NOT_AUTHORIZED,NOT_RUN
+O05-ACT-01,O05,检查考纲覆盖/版本差异,R,R_QUERY,,当前角色、用途、对象、环境、脱敏、epoch；未知拒绝；只读不写业务事实,NOT_AUTHORIZED,NOT_RUN
+O05-ACT-02,O05,登记来源/编辑草稿,D,D_DRAFT,,版本化草稿/合成预览；禁止真实外呼、发布、执行域命令及计费,NOT_AUTHORIZED,NOT_RUN
+O05-ACT-03,O05,独立审核并发布,A,A_INDEPENDENT,,独立真人及领域资格、旧策略、fresh UV、对象版本/有效期、真实handler；无独审则阻断,NOT_AUTHORIZED,NOT_RUN
+O05-ACT-04,O05,撤回内容并发起影响分析,A,A_INDEPENDENT,,独立真人及领域资格、旧策略、fresh UV、对象版本/有效期、真实handler；无独审则阻断,NOT_AUTHORIZED,NOT_RUN
+O05-ACT-05,O05,申请索引重建,A,A_INDEPENDENT,,独立真人及领域资格、旧策略、fresh UV、对象版本/有效期、真实handler；无独审则阻断,NOT_AUTHORIZED,NOT_RUN
+O06-ACT-01,O06,导入合法题目/去重,D,D_DRAFT,,版本化草稿/合成预览；禁止真实外呼、发布、执行域命令及计费,NOT_AUTHORIZED,NOT_RUN
+O06-ACT-02,O06,编辑评分规则与组卷蓝图,D,D_DRAFT,,版本化草稿/合成预览；禁止真实外呼、发布、执行域命令及计费,NOT_AUTHORIZED,NOT_RUN
+O06-ACT-03,O06,审核并发布试题/试卷,A,A_INDEPENDENT,,独立真人及领域资格、旧策略、fresh UV、对象版本/有效期、真实handler；无独审则阻断,NOT_AUTHORIZED,NOT_RUN
+O06-ACT-04,O06,撤题/纠错复评,A,A_INDEPENDENT,,独立真人及领域资格、旧策略、fresh UV、对象版本/有效期、真实handler；无独审则阻断,NOT_AUTHORIZED,NOT_RUN
+O07-ACT-01,O07,登记素材/分镜/参数Schema,D,D_DRAFT,,版本化草稿/合成预览；禁止真实外呼、发布、执行域命令及计费,NOT_AUTHORIZED,NOT_RUN
+O07-ACT-02,O07,运行受限预览与计算校验,D,D_DRAFT,,版本化草稿/合成预览；禁止真实外呼、发布、执行域命令及计费,NOT_AUTHORIZED,NOT_RUN
+O07-ACT-03,O07,发布或撤回场景,A,A_INDEPENDENT,,独立真人及领域资格、旧策略、fresh UV、对象版本/有效期、真实handler；无独审则阻断,NOT_AUTHORIZED,NOT_RUN
+O08-ACT-01,O08,受理事故/分析影响,D,D_BOUNDED_CANDIDATE,受理质量线索,不认定已核缺陷、不自动冻结发布；正式白名单、执行器与权限验收前不可生产执行,NOT_AUTHORIZED,NOT_RUN
+O08-ACT-02,O08,冻结发布或限制受影响内容,A,A_INDEPENDENT,,独立真人及领域资格、旧策略、fresh UV、对象版本/有效期、真实handler；无独审则阻断,NOT_AUTHORIZED,NOT_RUN
+O08-ACT-03,O08,拟定通知/修订/复测,D,D_DRAFT,,版本化草稿/合成预览；禁止真实外呼、发布、执行域命令及计费,NOT_AUTHORIZED,NOT_RUN
+O08-ACT-04,O08,申请恢复及关闭重大事故,A,A_INDEPENDENT,,独立真人及领域资格、旧策略、fresh UV、对象版本/有效期、真实handler；无独审则阻断,NOT_AUTHORIZED,NOT_RUN
+O09-ACT-01,O09,登记官方源和版本差异,D,D_DRAFT,,版本化草稿/合成预览；禁止真实外呼、发布、执行域命令及计费,NOT_AUTHORIZED,NOT_RUN
+O09-ACT-02,O09,审核发布考季变更,A,A_INDEPENDENT,,独立真人及领域资格、旧策略、fresh UV、对象版本/有效期、真实handler；无独审则阻断,NOT_AUTHORIZED,NOT_RUN
+O09-ACT-03,O09,生成订阅通知预览,D,D_DRAFT,,版本化草稿/合成预览；禁止真实外呼、发布、执行域命令及计费,NOT_AUTHORIZED,NOT_RUN
+O10-ACT-01,O10,受理举报/申诉,D,D_BOUNDED_CANDIDATE,受理举报和申诉,不定罪、不自动限制账户；正式白名单、执行器与权限验收前不可生产执行,NOT_AUTHORIZED,NOT_RUN
+O10-ACT-02,O10,限制或恢复成员/分享权限,A,A_INDEPENDENT,,独立真人及领域资格、旧策略、fresh UV、对象版本/有效期、真实handler；无独审则阻断,NOT_AUTHORIZED,NOT_RUN
+O10-ACT-03,O10,审核教师资格及班组权限,A,A_INDEPENDENT,,独立真人及领域资格、旧策略、fresh UV、对象版本/有效期、真实handler；无独审则阻断,NOT_AUTHORIZED,NOT_RUN
+O11-ACT-01,O11,登记供应商候选及受控凭据引用,D,D_DRAFT,,版本化草稿/合成预览；禁止真实外呼、发布、执行域命令及计费,NOT_AUTHORIZED,NOT_RUN
+O11-ACT-02,O11,申请能力探测/密钥轮换/启用,A,A_INDEPENDENT,,独立真人及领域资格、旧策略、fresh UV、对象版本/有效期、真实handler；无独审则阻断,NOT_AUTHORIZED,NOT_RUN
+O11-ACT-03,O11,阻断新增供应商/模型准入,E,E_RESTRICT_ONLY,,固定注册新增准入限制、incident、MFA、scope、CAS、同步权威回执；恢复必须A,NOT_AUTHORIZED,NOT_RUN
+O11-ACT-04,O11,恢复或扩大准入,A,A_INDEPENDENT,,独立真人及领域资格、旧策略、fresh UV、对象版本/有效期、真实handler；无独审则阻断,NOT_AUTHORIZED,NOT_RUN
+O12-ACT-01,O12,对比成本/预算/降级状态,R,R_QUERY,,当前角色、用途、对象、环境、脱敏、epoch；未知拒绝；只读不写业务事实,NOT_AUTHORIZED,NOT_RUN
+O12-ACT-02,O12,草拟路由及预算调整,D,D_DRAFT,,版本化草稿/合成预览；禁止真实外呼、发布、执行域命令及计费,NOT_AUTHORIZED,NOT_RUN
+O12-ACT-03,O12,紧急冻结平台预算,E,E_RESTRICT_ONLY,,固定注册新增准入限制、incident、MFA、scope、CAS、同步权威回执；恢复必须A,NOT_AUTHORIZED,NOT_RUN
+O12-ACT-04,O12,发布路由/预算修订及恢复,A,A_INDEPENDENT,,独立真人及领域资格、旧策略、fresh UV、对象版本/有效期、真实handler；无独审则阻断,NOT_AUTHORIZED,NOT_RUN
+O13-ACT-01,O13,查看队列、租约、脱敏trace,R,R_QUERY,,当前角色、用途、对象、环境、脱敏、epoch；未知拒绝；只读不写业务事实,NOT_AUTHORIZED,NOT_RUN
+O13-ACT-02,O13,取消生产Agent任务,A,A_INDEPENDENT,,独立真人及领域资格、旧策略、fresh UV、对象版本/有效期、真实handler；无独审则阻断,NOT_AUTHORIZED,NOT_RUN
+O13-ACT-03,O13,安全重试,A,A_INDEPENDENT,,独立真人及领域资格、旧策略、fresh UV、对象版本/有效期、真实handler；无独审则阻断,NOT_AUTHORIZED,NOT_RUN
+O13-ACT-04,O13,停用工具/恢复工具,A,A_INDEPENDENT,,独立真人及领域资格、旧策略、fresh UV、对象版本/有效期、真实handler；无独审则阻断,NOT_AUTHORIZED,NOT_RUN
+O14-ACT-01,O14,查看公共检索质量与清理状态,R,R_QUERY,,当前角色、用途、对象、环境、脱敏、epoch；未知拒绝；只读不写业务事实,NOT_AUTHORIZED,NOT_RUN
+O14-ACT-02,O14,校验ACL/构建清单,D,D_DRAFT,,版本化草稿/合成预览；禁止真实外呼、发布、执行域命令及计费,NOT_AUTHORIZED,NOT_RUN
+O14-ACT-03,O14,重建公共索引/回滚/清理任务,A,A_INDEPENDENT,,独立真人及领域资格、旧策略、fresh UV、对象版本/有效期、真实handler；无独审则阻断,NOT_AUTHORIZED,NOT_RUN
+O15-ACT-01,O15,登记评测数据与实验草案,D,D_DRAFT,,版本化草稿/合成预览；禁止真实外呼、发布、执行域命令及计费,NOT_AUTHORIZED,NOT_RUN
+O15-ACT-02,O15,冻结数据并申请运行,A,A_INDEPENDENT,,独立真人及领域资格、旧策略、fresh UV、对象版本/有效期、真实handler；无独审则阻断,NOT_AUTHORIZED,NOT_RUN
+O15-ACT-03,O15,比较质量覆盖成本/错误,R,R_QUERY,,当前角色、用途、对象、环境、脱敏、epoch；未知拒绝；只读不写业务事实,NOT_AUTHORIZED,NOT_RUN
+O15-ACT-04,O15,审核模型资格,A,A_INDEPENDENT,,独立真人及领域资格、旧策略、fresh UV、对象版本/有效期、真实handler；无独审则阻断,NOT_AUTHORIZED,NOT_RUN
+O16-ACT-01,O16,草拟套餐/模拟毛利,D,D_DRAFT,,版本化草稿/合成预览；禁止真实外呼、发布、执行域命令及计费,NOT_AUTHORIZED,NOT_RUN
+O16-ACT-02,O16,沙盒上架/下架及改价,A,A_INDEPENDENT,,独立真人及领域资格、旧策略、fresh UV、对象版本/有效期、真实handler；无独审则阻断,NOT_AUTHORIZED,NOT_RUN
+O17-ACT-01,O17,查询订单/差异及支付状态,R,R_QUERY,,当前角色、用途、对象、环境、脱敏、epoch；未知拒绝；只读不写业务事实,NOT_AUTHORIZED,NOT_RUN
+O17-ACT-02,O17,退款申请及对账调整,A,A_INDEPENDENT,,独立真人及领域资格、旧策略、fresh UV、对象版本/有效期、真实handler；无独审则阻断,NOT_AUTHORIZED,NOT_RUN
+O17-ACT-03,O17,导出脱敏账单,A,A_INDEPENDENT,,独立真人及领域资格、旧策略、fresh UV、对象版本/有效期、真实handler；无独审则阻断,NOT_AUTHORIZED,NOT_RUN
+O18-ACT-01,O18,查看余额/预占/到期与对账,R,R_QUERY,,当前角色、用途、对象、环境、脱敏、epoch；未知拒绝；只读不写业务事实,NOT_AUTHORIZED,NOT_RUN
+O18-ACT-02,O18,人工补偿申请,A,A_INDEPENDENT,,独立真人及领域资格、旧策略、fresh UV、对象版本/有效期、真实handler；无独审则阻断,NOT_AUTHORIZED,NOT_RUN
+O18-ACT-03,O18,冻结异常用户调用,A,A_INDEPENDENT,,独立真人及领域资格、旧策略、fresh UV、对象版本/有效期、真实handler；无独审则阻断,NOT_AUTHORIZED,NOT_RUN
+O19-ACT-01,O19,草拟公告及开关变更,D,D_DRAFT,,版本化草稿/合成预览；禁止真实外呼、发布、执行域命令及计费,NOT_AUTHORIZED,NOT_RUN
+O19-ACT-02,O19,发布/灰度/回滚,A,A_INDEPENDENT,,独立真人及领域资格、旧策略、fresh UV、对象版本/有效期、真实handler；无独审则阻断,NOT_AUTHORIZED,NOT_RUN
+O19-ACT-03,O19,关闭危险功能的新增准入,E,E_RESTRICT_ONLY,,固定注册新增准入限制、incident、MFA、scope、CAS、同步权威回执；恢复必须A,NOT_AUTHORIZED,NOT_RUN
+O20-ACT-01,O20,查询需求/CI/证据,R,R_QUERY,,当前角色、用途、对象、环境、脱敏、epoch；未知拒绝；只读不写业务事实,NOT_AUTHORIZED,NOT_RUN
+O20-ACT-02,O20,登记缺陷/关联证据,D,D_BOUNDED_CANDIDATE,登记缺陷及既有证据引用,不运行测试、不改任务状态、不认定PASS；正式白名单、执行器与权限验收前不可生产执行,NOT_AUTHORIZED,NOT_RUN
+O20-ACT-03,O20,提交验收及独立审核,A,A_INDEPENDENT,,独立真人及领域资格、旧策略、fresh UV、对象版本/有效期、真实handler；无独审则阻断,NOT_AUTHORIZED,NOT_RUN
+O21-ACT-01,O21,看健康/SLO/队列/脱敏日志,R,R_QUERY,,当前角色、用途、对象、环境、脱敏、epoch；未知拒绝；只读不写业务事实,NOT_AUTHORIZED,NOT_RUN
+O21-ACT-02,O21,认领告警/登记事故/恢复跟踪,D,D_BOUNDED_CANDIDATE,认领告警、登记事故,不停止或恢复服务；未知保留；正式白名单、执行器与权限验收前不可生产执行,NOT_AUTHORIZED,NOT_RUN
+O21-ACT-03,O21,跳转对应治理动作,R,R_QUERY,,当前角色、用途、对象、环境、脱敏、epoch；未知拒绝；只读不写业务事实,NOT_AUTHORIZED,NOT_RUN
+O22-ACT-01,O22,查看审计及授权状态,R,R_QUERY,,当前角色、用途、对象、环境、脱敏、epoch；未知拒绝；只读不写业务事实,NOT_AUTHORIZED,NOT_RUN
+O22-ACT-02,O22,申请权限/短时授权/撤销会话,A,A_INDEPENDENT,,独立真人及领域资格、旧策略、fresh UV、对象版本/有效期、真实handler；无独审则阻断,NOT_AUTHORIZED,NOT_RUN
+O22-ACT-03,O22,紧急访问复核,A,A_INDEPENDENT,,独立真人及领域资格、旧策略、fresh UV、对象版本/有效期、真实handler；无独审则阻断,NOT_AUTHORIZED,NOT_RUN
+O23-ACT-01,O23,受理访问/删除/导出请求,D,D_BOUNDED_CANDIDATE,受理与分派权利请求,不读取额外正文、不替本人授权、不将受理当删除完成；正式白名单、执行器与权限验收前不可生产执行,NOT_AUTHORIZED,NOT_RUN
+O23-ACT-02,O23,追踪清理/受限留存,R,R_QUERY,,当前角色、用途、对象、环境、脱敏、epoch；未知拒绝；只读不写业务事实,NOT_AUTHORIZED,NOT_RUN
+O23-ACT-03,O23,处理隐私请求及配置留存,A,A_INDEPENDENT,,独立真人及领域资格、旧策略、fresh UV、对象版本/有效期、真实handler；无独审则阻断,NOT_AUTHORIZED,NOT_RUN
+O24-ACT-01,O24,看漏斗/留存/反馈,R,R_QUERY,,当前角色、用途、对象、环境、脱敏、epoch；未知拒绝；只读不写业务事实,NOT_AUTHORIZED,NOT_RUN
+O24-ACT-02,O24,草拟实验和停止条件,D,D_DRAFT,,版本化草稿/合成预览；禁止真实外呼、发布、执行域命令及计费,NOT_AUTHORIZED,NOT_RUN
+O24-ACT-03,O24,启动/停止实验,A,A_INDEPENDENT,,独立真人及领域资格、旧策略、fresh UV、对象版本/有效期、真实handler；无独审则阻断,NOT_AUTHORIZED,NOT_RUN
