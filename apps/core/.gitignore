@@ -1,1 +1,6 @@
 target/
+
+# Maven Wrapper bootstrap artifact: fetched from wrapperUrl and verified against
+# wrapperSha256Sum in maven-wrapper.properties. Not committed (no unverified
+# binaries in the repo); deleting it forces a clean, verified re-download.
+.mvn/wrapper/maven-wrapper.jar
