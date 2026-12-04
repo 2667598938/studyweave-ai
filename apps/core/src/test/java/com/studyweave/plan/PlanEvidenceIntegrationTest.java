@@ -291,4 +291,35 @@ class PlanEvidenceIntegrationTest {
         assertThat(lastCell.get("seconds").asLong()).isEqualTo(60);
         assertThat(root.get("stats").get("total_seconds").asLong()).isEqualTo(60);
     }
+
+    @Test
+    void capacityPreviewRequiresSessionAndReturnsDeterministicNetMinutes() throws Exception {
+        String payload = json.writeValueAsString(Map.of(
+                "days", List.of(Map.of(
+                        "date", "2026-12-07",
+                        "available", List.of(
+                                Map.of("start", "09:00", "end", "12:00"),
+                                Map.of("start", "10:00", "end", "13:00")),
+                        "occupied", List.of(Map.of("start", "10:00", "end", "11:30")),
+                        "daily_limit_minutes", 180)),
+                "weekly_limit_minutes", 600,
+                "requested_minutes", 200));
+
+        MvcResult anonymous = mvc.perform(post("/plan/capacity/preview")
+                .contentType(MediaType.APPLICATION_JSON).content(payload)).andReturn();
+        assertThat(anonymous.getResponse().getStatus()).isEqualTo(401);
+
+        String cookie = signUp();
+        MvcResult result = mvc.perform(post("/plan/capacity/preview")
+                .cookie(new Cookie("sw_a1_session", cookie))
+                .contentType(MediaType.APPLICATION_JSON).content(payload)).andReturn();
+        assertThat(result.getResponse().getStatus()).isEqualTo(200);
+        JsonNode root = body(result);
+        JsonNode day = root.get("days").get(0);
+        assertThat(day.get("gross_available_minutes").asInt()).isEqualTo(240);
+        assertThat(day.get("occupied_minutes").asInt()).isEqualTo(90);
+        assertThat(day.get("net_minutes").asInt()).isEqualTo(150);
+        assertThat(day.get("concrete_windows").asBoolean()).isTrue();
+        assertThat(root.get("unscheduled_minutes").asInt()).isEqualTo(50);
+    }
 }

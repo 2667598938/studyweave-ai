@@ -22,6 +22,7 @@ const proxy = Object.fromEntries(
     '/plan/overview',
     '/plan/goals',
     '/plan/tasks',
+    '/plan/capacity',
   ].map((path) => [path, { target: core, changeOrigin: false }]),
 )
 
