@@ -13,15 +13,15 @@
   "remote_push": "PENDING for this slice; previous rev1 push was BLOCKED_502 in the old sandbox",
   "control_claim": "C5 autonomous development: no peer ACK or claim approval required; old BOTH_ACK_REQUIRED gate is not a development blocker",
   "a1_state": "CANDIDATE_IMPLEMENTATION (email OTP, register, login, session, logout, receipts, outbox/inbox relay; not independently accepted)",
-  "c5_r3_remediation": "01/02/03/05/06/07 fixed with tests; 04 partially fixed (profile detection + bean/route isolation; real empty-DB process evidence still pending)",
+  "c5_r3_remediation": "01/02/03/04/05/06/07 fixed with tests and process-level A0/A1 isolation evidence",
   "tests": "41/41 PASS (A0 23, A1 18) against isolated MariaDB 11.8.9 at 127.0.0.1:13306; evidence tests/evidence/run-tests-20261204T133718Z",
   "environment_note": "No MySQL 8/Docker in this sandbox; MariaDB used as MySQL-compatible local target. CAST(? AS JSON) removed because MariaDB rejects it; MySQL implicit JSON conversion is equivalent. MySQL 8 reverification still required.",
   "token_usage": "no observed incremental deduction available; cost ledger unchanged per observed-only policy",
   "open_items": [
-    "real empty-schema default A0 process evidence",
     "proof persistence across restart",
     "GET /auth/receipts/{key} subject binding",
     "session replacement flow (501, outside A1 scope)",
     "MySQL 8 reverification and real browser E2E"
-  ]
+  ],
+  "process_evidence": "tests/evidence/process-a0-a1-20261204T134415Z"
 }

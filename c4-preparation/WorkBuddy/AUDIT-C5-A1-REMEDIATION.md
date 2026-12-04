@@ -233,12 +233,12 @@ A1 A1ResendCooldownTest                      3 PASS
 
 环境：JDK 21.0.13.1、MariaDB 11.8.9（MySQL 兼容，隔离库 studyweave_a0，127.0.0.1:13306）。
 证据目录：`tests/evidence/run-tests-20261204T133718Z/`（完整日志、surefire XML、退出码）。
+进程级隔离证据：`tests/evidence/process-a0-a1-20261204T134415Z/`（默认 A0 空库启动 404/无业务表；显式 a1 profile 应用 V1–V6 并暴露 bootstrap）。
 说明：本次环境没有 MySQL 8 与 Docker，使用工作区内 MariaDB 兼容层真实执行；SQL 已去除
 `CAST(? AS JSON)`（MariaDB 不支持，MySQL 隐式转换等价）。这不代表 MySQL 8 环境验收通过。
 
 ## 仍未关闭（如实保留）
 
-- C5-R3-04 的「真实空库默认启动」进程级证据尚未在本次环境录制（测试上下文已覆盖 bean/路由隔离）。
 - 会话替换（满额后选择旧会话原子撤销并新建）仍为 501，属 A1 明确范围外。
 - proof 仍为进程内内存态，重启失效；审计要求持久化尚未完成。
 - `GET /auth/receipts/{key}` 的调用主体绑定仍未实现（当前仅命令+摘要绑定）。

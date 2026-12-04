@@ -1,0 +1,21 @@
+Process-level isolation evidence (C5-R3-04)
+stamp_utc=20261204T134415Z
+environment=JDK 21.0.13.1, MariaDB 11.8.9 at 127.0.0.1:13306, schema studyweave_a0
+
+Default A0 start (no a1 profile), empty schema:
+  command: java -jar target/studyweave-core-a0-0.1.0-A0.jar --server.port=18080
+  startup: Started StudyweaveA0Application (see a0-default-startup.log)
+  GET /actuator/health/readiness -> 200
+  GET /auth/bootstrap           -> 404
+  POST /auth/register           -> 404
+  SHOW TABLES FROM studyweave_a0 -> flyway_schema_history only (0 business tables)
+
+A1 start (--spring.profiles.active=a1), same schema:
+  command: java -jar target/studyweave-core-a0-0.1.0-A0.jar --server.port=18081 --spring.profiles.active=a1
+  startup: Flyway applied V1..V6, now at version v6 (see a1-process-startup.log)
+  GET /actuator/health/readiness -> 200
+  GET /auth/bootstrap           -> 200 (snake_case bootstrap payload, see a1-bootstrap-response.json)
+  SELECT COUNT(*) a1_% tables   -> 10
+
+Result: default A0 start does not register A1 beans/routes and does not create A1 tables;
+the explicit a1 profile applies the A1 migrations and exposes the A1 bootstrap route.
