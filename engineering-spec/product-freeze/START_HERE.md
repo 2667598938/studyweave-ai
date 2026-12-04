@@ -1,3 +1,6 @@
+## P15 Owner全域工程候选交接
+[六切片交接及开放门](../../project-management/preparation/P15-06-OWNER-HANDOFF-AND-OPEN-GATES.md) · [141项源锁](../../project-management/preparation/P15-06-SOURCE-LOCK.csv)。2703原登记全NOT_RUN，24整改OPEN，Q7暂缓。
+
 ## P14 服务域工程候选交接
 [六切片交接及开放门](../../project-management/preparation/P14-06-SERVICE-HANDOFF-AND-OPEN-GATES.md) · [132项源锁](../../project-management/preparation/P14-SOURCE-LOCK.csv)。1448原验收实际全NOT_RUN，原签核及安全门保留。
 
