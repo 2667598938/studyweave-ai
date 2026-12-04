@@ -1,3 +1,6 @@
+# P12-01 知识管理六族原来源及472验收追踪已核验
+[18原源锁](preparation/P12-01-KNOW-SOURCE-LOCK.csv) 7724178be8a3e482691d6059c3d6d125292bacc5；[472验收](preparation/P12-01-KNOW-ACCEPTANCE-TRACE.csv) 0bfbb373a8ba6d9a3d1028f61400bf2b7de54a85；[输入边界](preparation/P12-01-KNOW-INPUT-BOUNDARY.md) 8e66a493a27164f216bfce5c70e78fd2eebaee1c。原行及来源、族内唯一ID、列宽0异常，全部NOT_RUN；图谱R2后签获准，原工程和实施阻断不变。P12-02笔记/版本/并发候选；原门保持。
+
 # P11-06 AI原生系统工程候选交接已归档（P11准备切片6/6，正式冻结及真实验收未完成）
 [最终交接](preparation/P11-06-AI-HANDOFF-AND-OPEN-GATES.md) feff52539451172ef4ad658b728f8a23e7e58d23；[65项综合源锁](preparation/P11-SOURCE-LOCK.csv) 1e2f7a9dbb72f9ee4247542d5914116151276709；[482验收执行路由](preparation/P11-06-AI-ACCEPTANCE-EXECUTION-ROUTING.csv) dab4261fc046512b2911b17359fdd1e6583c90d2。482/482原ID/原行/来源blob匹配；13/13成果再回读一致；346支持原记录及144动作候选对账，未授权未冻结。28原跨族审查18一致/5澄清/2工程开放/3实施阻断不变。全部实际NOT_RUN。P12-01待领取；原门、A0限定预检及A1 BLOCKED保持。Muse未启动、main未改。
 
