@@ -1,0 +1,10 @@
+# P14-01 服务、通知、隐私及公开引导工程准备入口
+2026-12-04。P13候选交接已完成，原实施门不扩大。以当前授权分支实际原件为依据，非Yanshi，Vue3/TS、Java21/Spring Boot、MySQL8原技术栈保持。原SERVICE01–07、SERVICE-CROSS、ACCOUNT05/06、PUBLIC-ONBOARDING均有独立签核。P14不增加第68能力族，Owner全域另P15，不重新研究法律或全国招生事实。
+## 原件及实测边界
+[服务及公开源锁](P14-01-SERVICE-PUBLIC-CONTRACT-SOURCE-LOCK.csv) 0a213fbba1a503ff2ea7c990d21f6446b0d3d1f8（7服务+1交叉+1公开）；[通知9专题](P14-01-NOTIF-CONTRACT-SOURCE-LOCK.csv) e29f919d427039f0e9db467f60edd3058758295e；[隐私01–06](P14-01-PRIV-01-06-CONTRACT-SOURCE-LOCK.csv) 9c2bf2939fb742bffbc09e400272946ec791c4af；[隐私07–11](P14-01-PRIV-07-11-CONTRACT-SOURCE-LOCK.csv) 0dba3c3105262e9222697fe13c05554f58fb2e17。ACCOUNT05签核9697746f637b573eae5ce7372944e34a0a422af0、ACCOUNT06签核ecb345ca100407ef1c3c07d4e96f8dea64069787，路径engineering-spec/product-freeze/reviews/ACCOUNT-0{5,6}-final-signoff.md。
+[服务519](P14-01-SERVICE-ACCEPTANCE-TRACE.csv) 3c341f30746925d7b0c16e9aa6d0f6c7cf283e08（72/76/77/75/90/94/35）；[通知287](P14-01-NOTIF-ACCEPTANCE-TRACE.csv) 91788979b8765d727d8882172fb3f33319f01b75；[隐私532](P14-01-PRIV-ACCEPTANCE-TRACE.csv) 8e853fb1e6057cf129f43c23f05818a293c21fab；[跨域与公开92](P14-01-CROSS-PUBLIC-ACCEPTANCE-TRACE.csv) 4006c0c5f9b8a3d13ffbb5aa22c83be058c42f6f（48服务跨域、12隐私旅程、32公开）；合计1430登记，专题内ID唯一、原行保留、全NOT_RUN，非1430独立测试。
+[160支持记录](P14-01-CROSS-AUDIT-AUTHORITY-TRACE.csv) 1fb7ab30e09f8360ffbb63c93a04872a8f8a00fd：24服务整改、21两两审查、20权威、24 Owner交接、12动作、36隐私审计、8通知专题汇总及15原正文发现。前一次尝试误预期通知CSV15行，已按实际8行并正文15发现分别登记；不混分母。原隐私10产品明确/16工程开放/9依赖/1延期保持。
+## 继承及覆盖
+SERVICE06 R1-S1 supplement 41fb04c7c92a31aff3c82ca5ce1eeae13f6ce218明确替代旧粗粒度限制，默认关闭，逐项合格学习数据，禁止私人原件跨owner及泄题；SERVICE-CROSS后签e043cd728cab9643abeb84e5bf27ebc7ee163d7b及2bb1da1be46433fb0bb29c5dca9a81c3d3130b27，统一接收方考试门与多watch合并；SERVICE04旧FastAPI描述仅隔离意图，当前D0技术栈Java21不变。S6/02 b8f2ac48fdc50d3755e1bb08e29400348d3b64ce、03 e607a8b43dd457c582fc10ad9aa7f37e964e9068、05 7f10c387feedddd4e28979ee2f2c105fdacda707；R2 core_schema 687ca265346686f236d31178a50ef6cffc52dbb2；owner_additive 73cf9d401df8aedb8a5999c7de715f32989347fc。
+## 切片顺序
+P14-02招生事实/变更/复试及调剂材料；P14-03机试与模拟面试、评分/考试；P14-04社区、自习室、教师；P14-05通知、帮助、隐私及公开引导；P14-06综合源锁与候选交接。普通手工/必要权利免费，主动AI原计量、教师个人AI不默认免扣，Owner工作个人扣0。实际安全、真实来源/人员/通知/商业/系统门全部未验。
