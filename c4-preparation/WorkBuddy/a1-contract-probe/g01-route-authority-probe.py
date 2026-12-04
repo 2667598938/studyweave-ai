@@ -45,9 +45,7 @@ RE_SPRING = re.compile(
     re.S,
 )
 RE_EXPRESS = re.compile(
-    r'\.(get|post|put|delete|patch)\s*\(\s*[\'"]([^\'"]+)[\'"]',
-    re.I,
-)
+    r'\.(get|post|put|delete|patch)\s*\(\s*[\'"](/[^\'"]*)[\'"]', re.I)
 HTTP_METHODS = {"POST", "GET", "PUT", "DELETE", "PATCH"}
 
 
@@ -81,6 +79,7 @@ def scan_handlers():
                     text = open(full, encoding="utf-8", errors="replace").read()
                 except OSError:
                     continue
+                is_java = name.endswith(".java")
                 for lineno, line in enumerate(text.splitlines(), 1):
                     for m in RE_SPRING.finditer(line):
                         ann, path = m.group(1), m.group(2)
@@ -92,8 +91,12 @@ def scan_handlers():
                             "PatchMapping": "PATCH",
                         }
                         found.append((methods.get(ann, "ANY"), norm(path), f"{full}:{lineno}"))
-                    for m in RE_EXPRESS.finditer(line):
-                        found.append((m.group(1).upper(), norm(m.group(2)), f"{full}:{lineno}"))
+                    # Only non-Java sources use Express-style router calls. In Java,
+                    # `row.get("state")` is a Map access, not a route; matching it
+                    # produced ten false duplicates (audit of this probe itself).
+                    if not is_java:
+                        for m in RE_EXPRESS.finditer(line):
+                            found.append((m.group(1).upper(), norm(m.group(2)), f"{full}:{lineno}"))
     return found
 
 

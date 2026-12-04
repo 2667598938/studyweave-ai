@@ -18,7 +18,7 @@
 | C5-A1-06 | P1 | 已整改并验证 | 回执绑定命令与请求摘要，复用 key 冲突返回 409 |
 | C5-A1-07 | P1 | 已整改并验证 | 同 ID 异 payload 记入冲突表，不覆盖投影 |
 | C5-A1-08 | P1 | 已整改 | 账号状态过滤、会话上限、cookie secure 可配置；替换仍 501 |
-| C5-A1-09 | P2 | 未整改 | optional JAR code=-1 与探针部分成功语义 |
+| C5-A1-09 | P2 | 已整改并验证 | optional JAR 只豁免 404；schema 失败跳过依赖探针 |
 
 ## 逐条说明
 
@@ -152,9 +152,21 @@ datasource 与监听地址；表名 + 任意成功迁移不证明库身份。
 
 ### C5-A1-09（P2）遗留项
 
-未整改：`install_artifact` 对 optional JAR 的 `code=-1` 仍视作成功；
-`run-all-probes.sh` 在某个 schema 失败后仍继续运行依赖它的探针。
-两项都属 P2，排在 P1 之后。
+整改：
+1. `install_artifact`：原来 `code not in (404, -1)` 把完整性失败（-1）一并豁免，
+   与「fail closed」注释矛盾；改为只豁免真正的 404；
+2. `run-all-probes.sh`：`apply_schema` 失败后不再继续运行依赖该 schema 的探针，
+   改为打印 `SKIP G0x probe: schema failed` 并计入失败。
+
+验证：
+- `test-fetch-maven-deps.py` 新增 2 例（pom 打包 JAR 404 可接受；JAR 校验失败必须拒绝），
+  该脚本 13/13 PASS；
+- `test-runner-skip-on-schema-failure.sh`：临时把两个 schema 替换为非法 SQL，
+  断言 runner 退出非 0、G03 与 G04 均被 SKIP，随后 trap 恢复原文件。3/3 PASS。
+
+附带修复（探针自身缺陷）：G01 的 Express 正则把 Java 的 `row.get("state")`
+误判为 GET 路由，产生 10 条假重复。已限定「仅非 Java 文件使用 Express 正则」
+且路径必须以 `/` 开头。修复后 G01 恢复 4 PASS / 0 FAIL。
 
 ## 测试与证据
 

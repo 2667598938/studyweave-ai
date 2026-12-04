@@ -90,5 +90,37 @@ with tempfile.TemporaryDirectory() as td:
     else: no("仍存在硬编码 /home/hatch 路径")
 
 print("---")
+# Audit C5-A1-09: optional JAR semantics for pom-packaged artifacts.
+#   genuine 404  -> acceptable (no JAR published)
+#   code -1      -> checksum failure, must fail closed
+with tempfile.TemporaryDirectory() as td:
+    orig_ensure = fd.ensure_artifact
+    orig_gav = fd.gav_path
+    try:
+        fd.gav_path = lambda g, a, v, ext: os.path.join(td, f"{a}-{v}.{ext}")
+
+        # case 1: pom ok, jar 404 -> success, no jar recorded
+        def ensure_404(g, a, v, ext):
+            return (True, 200) if ext == "pom" else (False, 404)
+        fd.ensure_artifact = ensure_404
+        ok1, why1 = fd.install_artifact("g", "a", "v", "pom")
+        if ok1 and why1 is None:
+            ok("pom 打包且 JAR 404 视为可接受")
+        else:
+            no(f"pom 打包且 JAR 404 被误判: ok={ok1} why={why1}")
+
+        # case 2: pom ok, jar integrity failure (-1) -> must fail closed
+        def ensure_bad(g, a, v, ext):
+            return (True, 200) if ext == "pom" else (False, -1)
+        fd.ensure_artifact = ensure_bad
+        ok2, why2 = fd.install_artifact("g", "a", "v", "pom")
+        if (not ok2) and why2 == "jar(optional-verify)":
+            ok("pom 打包但 JAR 校验失败时 fail closed")
+        else:
+            no(f"optional JAR 校验失败被放过: ok={ok2} why={why2}")
+    finally:
+        fd.ensure_artifact = orig_ensure
+        fd.gav_path = orig_gav
+
 print(f"fetch-maven-deps regression: PASS={PASS} FAIL={FAIL}")
 sys.exit(0 if FAIL == 0 else 1)

@@ -1,0 +1,8 @@
+PASS: 成功退出(rc=0)不被当作约束拒绝
+PASS: mock: rc=0被拒
+PASS: mock: 期望1062实际1062通过
+PASS: mock: 期望1062实际1452被拒(不误通过)
+PASS: mock: 网络断连错误不被当作约束拒绝
+PASS: mock: 语法错误不被当作约束拒绝
+---
+RV-02 fault injection: PASS=6 FAIL=0

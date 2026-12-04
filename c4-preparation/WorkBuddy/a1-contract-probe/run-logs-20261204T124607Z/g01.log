@@ -1,0 +1,19 @@
+[FAIL   ] single-handler   GET state                              duplicate: /workspace/studyweave-ai/apps/core/src/main/java/com/studyweave/a1/AuthService.java:242, /workspace/studyweave-ai/apps/core/src/main/java/com/studyweave/a1/AuthService.java:668, /workspace/studyweave-ai/apps/core/src/main/java/com/studyweave/a1/AuthService.java:707
+[FAIL   ] single-handler   GET public_id                          duplicate: /workspace/studyweave-ai/apps/core/src/main/java/com/studyweave/a1/AuthService.java:438, /workspace/studyweave-ai/apps/core/src/main/java/com/studyweave/a1/AuthService.java:529
+[FAIL   ] single-handler   GET id                                 duplicate: /workspace/studyweave-ai/apps/core/src/main/java/com/studyweave/a1/AuthService.java:439, /workspace/studyweave-ai/apps/core/src/main/java/com/studyweave/a1/AuthService.java:476, /workspace/studyweave-ai/apps/core/src/main/java/com/studyweave/a1/AuthService.java:527
+[FAIL   ] single-handler   GET original_http_status               duplicate: /workspace/studyweave-ai/apps/core/src/main/java/com/studyweave/a1/AuthService.java:664, /workspace/studyweave-ai/apps/core/src/main/java/com/studyweave/a1/AuthService.java:703
+[FAIL   ] single-handler   GET request_id                         duplicate: /workspace/studyweave-ai/apps/core/src/main/java/com/studyweave/a1/AuthService.java:666, /workspace/studyweave-ai/apps/core/src/main/java/com/studyweave/a1/AuthService.java:705
+[FAIL   ] single-handler   GET command                            duplicate: /workspace/studyweave-ai/apps/core/src/main/java/com/studyweave/a1/AuthService.java:667, /workspace/studyweave-ai/apps/core/src/main/java/com/studyweave/a1/AuthService.java:706
+[FAIL   ] single-handler   GET result_ref                         duplicate: /workspace/studyweave-ai/apps/core/src/main/java/com/studyweave/a1/AuthService.java:669, /workspace/studyweave-ai/apps/core/src/main/java/com/studyweave/a1/AuthService.java:708
+[FAIL   ] single-handler   GET result_code                        duplicate: /workspace/studyweave-ai/apps/core/src/main/java/com/studyweave/a1/AuthService.java:670, /workspace/studyweave-ai/apps/core/src/main/java/com/studyweave/a1/AuthService.java:709
+[FAIL   ] single-handler   GET event_key                          duplicate: /workspace/studyweave-ai/apps/core/src/main/java/com/studyweave/a1/OutboxRelay.java:91, /workspace/studyweave-ai/apps/core/src/main/java/com/studyweave/a1/OutboxRelay.java:145
+[FAIL   ] single-handler   GET payload                            duplicate: /workspace/studyweave-ai/apps/core/src/main/java/com/studyweave/a1/OutboxRelay.java:95, /workspace/studyweave-ai/apps/core/src/main/java/com/studyweave/a1/OutboxRelay.java:146
+[PENDING] owned-single     POST /api/v1/auth/register             not implemented (A1 gated by P3-G06)
+[PENDING] owned-single     POST /api/v1/auth/login                not implemented (A1 gated by P3-G06)
+[PENDING] owned-single     POST /api/v1/auth/logout               not implemented (A1 gated by P3-G06)
+[PASS   ] forbidden-legacy POST /api/v1/auth/refresh              0 handler, as required
+[PASS   ] forbidden-legacy POST /api/v1/auth/recovery             0 handler, as required
+[PASS   ] forbidden-legacy POST /api/v1/auth/recovery/confirm     0 handler, as required
+[PENDING] http             all legacy routes                      no --base-url supplied; dynamic evidence requires a running A1 service
+
+PASS=3 PENDING=4 FAIL=10 total=17

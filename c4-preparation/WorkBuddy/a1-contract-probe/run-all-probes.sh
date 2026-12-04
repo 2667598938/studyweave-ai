@@ -46,12 +46,20 @@ echo; echo "--- G02 candidate constraints ---"
 bash "$DIR/run.sh" >"$LOGDIR/g02.log" 2>&1; rc=$?; tail -3 "$LOGDIR/g02.log"; mark $rc
 
 echo; echo "--- G03 two-connection locks ---"
-apply_schema g03 "$DIR/schema.sql" || { mark 1; }
-python3 "$DIR/g03-lock-probe.py" >"$LOGDIR/g03.log" 2>&1; rc=$?; tail -3 "$LOGDIR/g03.log"; mark $rc
+if apply_schema g03 "$DIR/schema.sql"; then
+  python3 "$DIR/g03-lock-probe.py" >"$LOGDIR/g03.log" 2>&1; rc=$?; tail -3 "$LOGDIR/g03.log"; mark $rc
+else
+  # Audit C5-A1-09: a failed schema must not be followed by a probe that
+  # depends on it — a partial success would look like coverage.
+  mark 1; echo "SKIP G03 probe: schema failed (see $LOGDIR/g03-schema.log)"
+fi
 
 echo; echo "--- G04 event transactions ---"
-apply_schema g04 "$DIR/g04-schema.sql" || { mark 1; }
-python3 "$DIR/g04-event-probe.py" >"$LOGDIR/g04.log" 2>&1; rc=$?; tail -3 "$LOGDIR/g04.log"; mark $rc
+if apply_schema g04 "$DIR/g04-schema.sql"; then
+  python3 "$DIR/g04-event-probe.py" >"$LOGDIR/g04.log" 2>&1; rc=$?; tail -3 "$LOGDIR/g04.log"; mark $rc
+else
+  mark 1; echo "SKIP G04 probe: schema failed (see $LOGDIR/g04-schema.log)"
+fi
 
 echo; echo "--- A0 infra regression ---"
 sh "$ROOT/tests/evidence/infra-regression.sh" >"$LOGDIR/infra.log" 2>&1; rc=$?; tail -2 "$LOGDIR/infra.log"; mark $rc

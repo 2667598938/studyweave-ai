@@ -1,0 +1,8 @@
+=== baseline (clean tree) ===
+  FAIL  clean tree has no violation (rc=1, FAIL=10)
+=== case A: duplicate handler on /api/v1/auth/register ===
+  PASS  duplicate register handler detected (rc=1, FAIL=12)
+=== case B: forbidden legacy route /api/v1/auth/refresh ===
+  PASS  forbidden refresh route detected (rc=1, FAIL=11)
+
+G01 negative tests: PASS=2 FAIL=1

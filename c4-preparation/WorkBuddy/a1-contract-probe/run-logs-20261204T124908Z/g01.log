@@ -1,0 +1,10 @@
+[PASS   ] single-handler   all declared routes                    10 handler declaration(s), 0 duplicate
+[PENDING] owned-single     POST /api/v1/auth/register             not implemented (A1 gated by P3-G06)
+[PENDING] owned-single     POST /api/v1/auth/login                not implemented (A1 gated by P3-G06)
+[PENDING] owned-single     POST /api/v1/auth/logout               not implemented (A1 gated by P3-G06)
+[PASS   ] forbidden-legacy POST /api/v1/auth/refresh              0 handler, as required
+[PASS   ] forbidden-legacy POST /api/v1/auth/recovery             0 handler, as required
+[PASS   ] forbidden-legacy POST /api/v1/auth/recovery/confirm     0 handler, as required
+[PENDING] http             all legacy routes                      no --base-url supplied; dynamic evidence requires a running A1 service
+
+PASS=4 PENDING=4 FAIL=0 total=8

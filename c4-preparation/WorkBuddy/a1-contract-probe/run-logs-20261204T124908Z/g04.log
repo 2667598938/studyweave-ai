@@ -1,0 +1,8 @@
+PASS: A1R9-17 重复事件被inbox去重，投影未变(原子性): state=CREATED, inbox=1
+PASS: A1R9-17 同ID异载荷被隔离(未覆盖投影)
+PASS: A1R9-18 缺失事件读权威快照(REVOKED)，未复活已撤销会话
+PASS: A1R9-19 旧事件无证据未生成权威副作用(无投影)
+PASS: A1R9-20 允许字段事件通过最小化检查
+PASS: A1R9-20 含OTP/邮箱/秘密的事件被拒(extra=['email', 'otp', 'session_secret'], leaked=['otp', 'email', 'secret'])
+===
+G04 event probe: PASS=6 FAIL=0

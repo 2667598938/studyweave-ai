@@ -568,8 +568,11 @@ def install_artifact(g, a, v, packaging="jar"):
         # were verified by fetch(); a 404 simply means no JAR exists.
         ok, code = ensure_artifact(g, a, v, "jar")
         has_jar = ok
-        if not ok and code not in (404, -1):
-            # -1 means an integrity failure of a cached/served JAR: fail closed.
+        if not ok and code != 404:
+            # Only a genuine 404 may mean "this pom-packaged artifact has no JAR".
+            # code == -1 is a checksum failure of cached or served bytes and must
+            # fail closed; the previous (404, -1) exemption contradicted the
+            # documented guarantee (audit C5-A1-09).
             return False, "jar(optional-verify)"
 
     repo_dir = os.path.dirname(gav_path(g, a, v, "pom"))
