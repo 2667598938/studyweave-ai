@@ -1,14 +1,22 @@
-# 文件所有权与冲突控制
-远端已核实开发基线 48ed28b9c1d64e65b892addfbd039b532a81e593；WorkBuddy本地HEAD、未提交文件未知。以下为保留边界，不代表路径已经存在。
-|路径|写入责任|
+# C5 文件所有权与冲突控制（GLM 50 / ChatGPT 27）
+Owner 2026-12-04 批准。当前基线 dfbbe01839d0351e90518528ee465c93f84251c7；依据 [02-TASK-OWNERSHIP.json](02-TASK-OWNERSHIP.json)。本次只改变工程责任，不改变原任务/合同/依赖/验收/启用权限；不覆盖未提交本地成果。WorkBuddy停止新增写入、GLM接管的实际本地状态待其自行核实，不以ACK作为开发审批。
+
+|路径或职责|写入责任|
 |---|---|
-|apps/core/src/main/java/com/studyweave/a0/**|WorkBuddy|
-|apps/core/src/main/resources/**|WorkBuddy|
-|apps/core/pom.xml、mvnw、.mvn/**|WorkBuddy|
-|apps/web/**、infra/**、tests/evidence/**|WorkBuddy|
-|apps/core/src/main/java/com/studyweave/domain/**|ChatGPT候选，逐任务领取后生效|
-|packages/engines/**、knowledge-assets/**|ChatGPT候选，先核实架构|
-|tools/independent-audit/**|ChatGPT，原审计分支保持不变|
-|engineering-spec/**|原合同保护，禁止擅改|
-|project-management/**|控制文件单一协调者，原任务池不覆盖|
-共享接口、应用层、依赖、迁移由WorkBuddy集成，ChatGPT提供补丁建议。领取记录须含任务ID、基线SHA、精确文件列表、负责人、状态、交接证据。双方先交换git status与diff文件名；重叠文件冻结新增写入，现有工作保留，协商单一写者。禁止强推及直接main写入。
+|apps/core/src/main/java/com/studyweave/a0/**、a1/**|GLM，保留已存在成果|
+|后续认证、账户安全、学习计划、知识中心、主动学习、错题复测、学情、个人图谱、可信答案、教学质量事故、版本管理及研发管理的任务专属实现和测试|GLM，按原任务合同与实际目录划分；不能以目录猜测为由覆盖另一代理代码|
+|apps/core/src/main/resources/**、apps/core/pom.xml、mvnw、.mvn/**、apps/web/**、infra/**、tests/evidence/**|GLM主集成；ChatGPT核心变更通过独立分支或补丁交付，接口、依赖、迁移和应用集成统一由GLM处理|
+|apps/core/src/main/java/com/studyweave/domain/**|按当前77项任务归属拆分，GLM负责50项的专属业务文件；ChatGPT负责27项中的核心领域文件，不将整个domain目录一刀切独占|
+|packages/engines/**、knowledge-assets/**|ChatGPT主责专业动画、实验计算、知识资产核心标准和引擎；GLM负责知识中心等获准任务的消费、适配及专属UI/API。共享知识资产/引擎文件保持单写者|
+|AI核心协议转换、模型调度、深度工具绑定、复杂账本、支付、评分、同步、隐私等27项中的核心专属实现|ChatGPT；GLM做适配、UI、集成及交叉验证|
+|c4-preparation/WorkBuddy/**|保留历史，GLM接管可追加其证据或在c4-preparation/GLM/**新建记录，不篡改原历史|
+|tools/independent-audit/**、独立审计分支reports/**|ChatGPT独立审计职责；本次不修改审计工具或报告|
+|engineering-spec/**、原任务池及原验收表|原合同保护，禁止未经授权更改|
+|project-management/c4/**|已获准的责任与交接规范由协调者更新；其他控制文件保留历史，禁止双写或伪造ACK|
+
+## 实施原则
+- GLM在现有获准分支 development/chatgpt-c4-core 继续，不重置、不强推、不写main。ChatGPT核心业务交付在独立开发分支/补丁中，不与GLM同时写入共享业务文件。未创建新核心分支属于本次范围之外。
+- 责任以任务ID为准，目录是实际文件分工的辅助说明。每切片自动用git diff记录文件；没有真实重叠时不需要逐文件领取/审批。确有重叠，仅协调相同文件及共享接口的单一写者，其余工作继续。
+- 跨领域合同由原权威约束，候选实现不得作为正式启用或验收。独立复验方不得对自己编写的代码自签；GLM负责实现的任务由ChatGPT独立审核，ChatGPT负责实现的任务由GLM交叉审核并保留Owner原最终验收权。
+- 原控制账本和C4/C5旧身份检查工具是历史辅助，不是现行门禁；旧工具不认识GLM，不得作为当前责任权威或强制执行。保留历史记录，不伪造ACK，不要求另建控制系统。
+- 任何新任务ID、新产品能力、真实服务或生产授权均不由本文件产生。
