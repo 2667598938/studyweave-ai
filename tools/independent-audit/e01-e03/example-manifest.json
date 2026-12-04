@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "implementation_sha": "REPLACE_WITH_ACTUAL_DEVELOPMENT_COMMIT",
+  "requirement_links": [
+    {
+      "family_id": "PLAN-01",
+      "requirement_id": "REQ-02",
+      "code_paths": [
+        "apps/core/REPLACE_WITH_TRACKED_SOURCE.java"
+      ],
+      "test_paths": [
+        "tests/REPLACE_WITH_TRACKED_TEST.java"
+      ]
+    }
+  ],
+  "api_db": {
+    "contract_status": "FROZEN",
+    "expected_operations": [
+      {
+        "method": "GET",
+        "path": "/example",
+        "operation_id": "example",
+        "persistence": [
+          {
+            "table": "example_table",
+            "columns": [
+              "id"
+            ]
+          }
+        ]
+      }
+    ],
+    "observed_operations": [
+      {
+        "method": "GET",
+        "path": "/example",
+        "operation_id": "example"
+      }
+    ],
+    "observed_tables": [
+      {
+        "table": "example_table",
+        "columns": [
+          "id"
+        ]
+      }
+    ]
+  }
+}
