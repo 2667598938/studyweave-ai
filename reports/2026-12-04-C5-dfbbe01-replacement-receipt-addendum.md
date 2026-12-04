@@ -1,0 +1,3 @@
+# C5第五轮补充审计：替换意图与回执授权
+2026-12-04。固定开发HEAD dfbbe01839d0351e90518528ee465c93f84251c7。写入前发现独立审计分支已推进至7264bc2e951898f9a5183c22e08b195d82196c70，已回读 reports/2026-12-04-C5-dfbbe01-proof-session-replacement.md；其中R5-01~04与本轮主要复验重合，故不重复登记或覆盖。
+新增细化 C5-R5-05（P1）：apps/core/src/main/java/com/studyweave/a1/AuthService.java:448-455,478-490,799-809；a1/web/AuthController.java receipt；db/migration-a1/V8__a1_replacement_intents.sql。会话替换引用作为可兑换新会话的凭证原样进入普通回执result_ref，回执GET此前仍缺主体绑定。login重放返回replacement_ref并重读会话列表，未检查意图OPEN、到期或当前账号状态。既有回执授权问题因此扩大到新替换功能。整改：区分公开标识与机密兑换凭证，受控摘要保存，绑定合法认证流程；回执最小披露，重放不扩大权限或返回失效凭证；补过期、已消费、跨主体访问及授权失败测试。关联历史A1-06，不重复累计旧缺陷。仅静态证据，未运行仓库代码，未确认实际泄露。主报告的验收边界保持不变；不新增门禁、不暂停其他正常开发。
