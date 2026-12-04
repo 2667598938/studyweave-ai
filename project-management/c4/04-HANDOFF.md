@@ -1,3 +1,18 @@
+# 当前有效交接：C5 · GLM 50项 / ChatGPT 27项（Owner 2026-12-04批准）
+当前开发基线 dfbbe01839d0351e90518528ee465c93f84251c7（后续以真实最新HEAD为准）。GLM继承WorkBuddy原32项并接收以下18项：
+AUTH-A2-1-PASSWORD、AUTH-A2-2-RECOVERY、AUTH-A2-3-STEPUP、AUTH-A2-4-REBIND、AUTH-A2-5-HIGH-RISK、AUTH-A4、PLAN-02、PLAN-03、LEARN-01、LEARN-02、LEARN-03、PRACTICE-05、PRACTICE-06、KNOW-04、AI-06、OWNER-08、OWNER-19、OWNER-20。
+完整GLM主责任务（50）：AUTH-A0、AUTH-A1、AUTH-A2-3-STEPUP、AUTH-A2-1-PASSWORD、AUTH-A2-2-RECOVERY、AUTH-A2-4-REBIND、AUTH-A2-5-HIGH-RISK、AUTH-A3、AUTH-A4、PLAN-01、PLAN-02、PLAN-03、PLAN-04、PLAN-05、PLAN-06、LEARN-01、LEARN-02、LEARN-03、LEARN-06、PRACTICE-01、PRACTICE-02、PRACTICE-05、PRACTICE-06、KNOW-01、KNOW-02、KNOW-03、KNOW-04、AI-06、SERVICE-01、SERVICE-02、SERVICE-04、SERVICE-05、SERVICE-06、SERVICE-07、ACCOUNT-01、ACCOUNT-06、OWNER-01、OWNER-02、OWNER-03、OWNER-04、OWNER-05、OWNER-06、OWNER-08、OWNER-09、OWNER-10、OWNER-11、OWNER-19、OWNER-20、OWNER-21、OWNER-24。
+完整ChatGPT主责任务（27，含AUTH-A0-REVIEW独立审计）：AUTH-A0-REVIEW、LEARN-04、LEARN-05、PRACTICE-03、PRACTICE-04、KNOW-05、KNOW-06、AI-01、AI-02、AI-03、AI-04、AI-05、SERVICE-03、ACCOUNT-02、ACCOUNT-03、ACCOUNT-04、ACCOUNT-05、OWNER-07、OWNER-12、OWNER-13、OWNER-14、OWNER-15、OWNER-16、OWNER-17、OWNER-18、OWNER-22、OWNER-23。
+
+执行入口：[当前77项责任表](02-TASK-OWNERSHIP.json)、[文件归属](03-FILE-OWNERSHIP.md)、[C5自主研发规范](16-C5-AUTONOMOUS-DEVELOPMENT.md)。本节覆盖下方历史分工、WorkBuddy名称、待ACK/领取阻断等过时要求；不覆盖原研究合同、实际技术依赖、验收、安全与发布边界。旧C4及旧身份C5工具/账本留存，不要求执行。
+GLM继续当前分支已有认证实现，先核最新审计（audit/e01-e03-20261204/reports/），复核已修项并对真实风险整改，同时持续开发无依赖的授权任务。优先认证剩余事务/凭证/回执、A2安全链，以及PLAN、LEARN等可独立开展的功能切片，不因一个模块未正式验收停全项目。MySQL8与浏览器复验缺口如实保留，原A0/A1验收未签核。
+ChatGPT集中于27项复杂核心（含独立审计任务），通过独立开发分支或补丁交付；GLM负责适配、集成及交叉审计，不自行签核自己开发的功能。双方不重复建设、仅协调真实文件冲突，不建立新管理机制。
+切片完成后实际测试、记录任务ID与当前SHA、正常提交、远端回读、读取最新独立审计、继续后续工作。现行预算300元人民币，实际扣费未知。不修改main、不强推、不连接未授权真实服务，不伪造测试或关闭原门禁。WorkBuddy旧历史及GLM接管原件保留。此次责任调整不证明GLM已读取新版、本地工作树状态或所有测试已完成。
+
+---
+
+# 以下为历史交接与研究授权原文（责任及流程以顶部为准）
+
 # 最新执行规则：C5 自主研发（优先于下列C4历史协同约束）
 请先读 [16-C5-AUTONOMOUS-DEVELOPMENT.md](16-C5-AUTONOMOUS-DEVELOPMENT.md)。各自已授权任务无需等待对方ACK或领取审批；原安全、实际依赖、正式验收与上线约束保留。旧C4控制工具仅供可选交接记录，不再作为研发阻断。继续实际开发，不重置现有工作。当前预算300元人民币。
 
