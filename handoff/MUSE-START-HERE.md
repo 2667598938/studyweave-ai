@@ -17,3 +17,6 @@
 
 ## P11 AI原生系统六族工程候选（只读，不是实施授权）
 [六切片交接及开放门](../project-management/preparation/P11-06-AI-HANDOFF-AND-OPEN-GATES.md) · [65项综合源锁](../project-management/preparation/P11-SOURCE-LOCK.csv) · [144原动作](../project-management/preparation/P11-04-144-ACTION-CLOSURE-TRACE.csv) · [482原验收执行路由](../project-management/preparation/P11-06-AI-ACCEPTANCE-EXECUTION-ROUTING.csv)。原动作均未授权未冻结，真实模型、安全、音频、教学验证、计费门未关闭，不得领取AI实施任务；原A0预检不扩大。
+
+## P12 个人知识管理六族工程候选（只读，不是实施授权）
+[六切片交接及开放门](../project-management/preparation/P12-06-KNOW-HANDOFF-AND-OPEN-GATES.md) · [54项综合源锁](../project-management/preparation/P12-SOURCE-LOCK.csv) · [472原验收执行路由](../project-management/preparation/P12-06-KNOW-ACCEPTANCE-EXECUTION-ROUTING.csv)。图谱R2三模式为已批准视觉候选；真实扫描、安全、权限、离线、存储、恢复及视觉门未关闭，不得领取KNOW实施任务；原A0预检不扩大。
