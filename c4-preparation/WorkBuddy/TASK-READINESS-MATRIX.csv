@@ -1,0 +1,33 @@
+task_id,original_state,source,archive_dir,sums_checked,sums_ok,sums_failed,acceptance_total,not_run,other_status,integrity
+AUTH-A0,READY,frozen-review,engineering-spec/product-freeze/reviews/AUTH-A0-acceptance-R4.csv,0,0,0,12,12,,N/A (review csv)
+AUTH-A1,CONDITIONAL,frozen-review,engineering-spec/product-freeze/reviews/AUTH-A1-R9-acceptance.csv,0,0,0,22,22,,N/A (review csv)
+AUTH-A3,CONDITIONAL,none,,0,0,0,0,0,,NO_SOURCE
+PLAN-01,CONDITIONAL,frozen-review-fallback,engineering-spec/product-freeze/reviews/PLAN-01-R2-acceptance.csv,0,0,0,48,48,,N/A (no SHA256SUMS sidecar)
+PLAN-04,CONDITIONAL,frozen-review-fallback,engineering-spec/product-freeze/reviews/PLAN-04-acceptance.csv,0,0,0,72,72,,N/A (no SHA256SUMS sidecar)
+PLAN-05,CONDITIONAL,frozen-review-fallback,engineering-spec/product-freeze/reviews/PLAN-05-acceptance.csv,0,0,0,72,72,,N/A (no SHA256SUMS sidecar)
+PLAN-06,CONDITIONAL,signoff-only,engineering-spec/product-freeze/reviews/PLAN-06-final-signoff.md,0,0,0,0,0,,SIGNOFF_ONLY
+LEARN-06,CONDITIONAL,frozen-review-fallback,engineering-spec/product-freeze/reviews/LEARN-06-reference-checks.csv,0,0,0,22,22,,N/A (no SHA256SUMS sidecar)
+PRACTICE-01,CONDITIONAL,research-archive,research-archive/product-mainline/PRACTICE-01-R1/original,5,5,0,38,38,,OK
+PRACTICE-02,CONDITIONAL,research-archive,research-archive/product-mainline/PRACTICE-02-R1/original,5,5,0,53,53,,OK
+KNOW-01,CONDITIONAL,research-archive,research-archive/product-mainline/KNOW-01-R1/original,8,8,0,74,74,,OK
+KNOW-02,CONDITIONAL,research-archive,research-archive/product-mainline/KNOW-02-R1/original,8,8,0,86,86,,OK
+KNOW-03,CONDITIONAL,research-archive,research-archive/product-mainline/KNOW-03-R1/original,8,8,0,85,85,,OK
+SERVICE-01,CONDITIONAL,research-archive,research-archive/product-mainline/SERVICE-01-R1/original,11,11,0,72,72,,OK
+SERVICE-02,CONDITIONAL,research-archive,research-archive/product-mainline/SERVICE-02-R1/original,11,11,0,76,76,,OK
+SERVICE-04,CONDITIONAL,research-archive,research-archive/product-mainline/SERVICE-04-R1/original,10,10,0,75,75,,OK
+SERVICE-05,CONDITIONAL,research-archive,research-archive/product-mainline/SERVICE-05-R1/original,11,11,0,90,90,,OK
+SERVICE-06,CONDITIONAL,research-archive,research-archive/product-mainline/SERVICE-06-R1/original,11,11,0,94,94,,OK
+SERVICE-07,CONDITIONAL,research-archive,research-archive/product-mainline/SERVICE-07-R1/original,11,11,0,35,35,,OK
+ACCOUNT-01,CONDITIONAL,frozen-review-fallback,engineering-spec/product-freeze/reviews/ACCOUNT-01-acceptance-trace.csv,0,0,0,43,43,,N/A (no SHA256SUMS sidecar)
+ACCOUNT-06,CONDITIONAL,signoff-only,engineering-spec/product-freeze/reviews/ACCOUNT-06-final-signoff.md,0,0,0,0,0,,SIGNOFF_ONLY
+OWNER-01,CONDITIONAL,research-archive,research-archive/product-mainline/OWNER-01-R1/original,11,11,0,46,46,,OK
+OWNER-02,CONDITIONAL,research-archive,research-archive/product-mainline/OWNER-02-Q7-R2/original,7,7,0,196,196,,OK
+OWNER-03,CONDITIONAL,research-archive,research-archive/product-mainline/OWNER-03-R1/original,11,11,0,66,66,,OK
+OWNER-04,CONDITIONAL,research-archive,research-archive/product-mainline/OWNER-04-R1/original,11,11,0,53,53,,OK
+OWNER-05,CONDITIONAL,research-archive,research-archive/product-mainline/OWNER-05-R1/original,12,12,0,80,80,,OK
+OWNER-06,CONDITIONAL,research-archive,research-archive/product-mainline/OWNER-06-R1/original,13,13,0,94,94,,OK
+OWNER-09,CONDITIONAL,research-archive,research-archive/product-mainline/OWNER-09-R1/original,11,11,0,72,72,,OK
+OWNER-10,CONDITIONAL,research-archive,research-archive/product-mainline/OWNER-10-R1/original,11,11,0,72,72,,OK
+OWNER-11,CONDITIONAL,research-archive,research-archive/product-mainline/OWNER-11-R1/original,10,10,0,74,74,,OK
+OWNER-21,CONDITIONAL,research-archive,research-archive/product-mainline/OWNER-21-R1/original,10,10,0,87,87,,OK
+OWNER-24,CONDITIONAL,research-archive,research-archive/product-mainline/OWNER-24-R1/original,9,9,0,92,92,,OK
