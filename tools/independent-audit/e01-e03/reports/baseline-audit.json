@@ -1,0 +1,641 @@
+{
+  "schema_version": 1,
+  "kind": "STATIC_AUDIT_NOT_RUNTIME_ACCEPTANCE",
+  "control_sha": "d6b256c5e1abf688c99378def9e182da1c255b13",
+  "development_sha": "21bd8fbdee3b4e8512c91a1fce87bf39b17e832c",
+  "source": {
+    "queue": {
+      "path": "project-management/IMPLEMENTATION-QUEUE.json",
+      "git_blob_sha": "8e1255d49280c57c272360340ba784c2d2e637a5"
+    },
+    "families": {
+      "path": "project-management/preparation/P1-FAMILY-SOURCE-INDEX.csv",
+      "git_blob_sha": "263ec0f23576b3faf0a83a5820df2ccb8d91f047"
+    },
+    "routes": {
+      "path": "project-management/preparation/P16-02-API-ROUTE-AUTHORITY-CANDIDATES.csv",
+      "git_blob_sha": "8e7295da75c7c13b93973fc725bfd37acda07a5d"
+    },
+    "schemas": {
+      "path": "project-management/preparation/P16-02-SCHEMA-NAMESPACE-CANDIDATES.csv",
+      "git_blob_sha": "c19e0d8dfe4ba2dce8a9b2191d8b623e9e52ebc4"
+    },
+    "entities": {
+      "path": "project-management/preparation/P16-03-ENTITY-AUTHORITY-CANDIDATES.csv",
+      "git_blob_sha": "f4f401968597c9090f053127bdd02562d632b54c"
+    },
+    "actions": {
+      "path": "project-management/preparation/P16-04-ACTION-PERMISSION-CANDIDATES.csv",
+      "git_blob_sha": "b6b0c382a61dfc99a8ae6d0214382ee337735d52"
+    },
+    "s7": {
+      "path": "project-management/preparation/P16-06-S7-OPEN-GATE-ROUTING.csv",
+      "git_blob_sha": "e9705893310fac62de5361c0a0d5e49f37c84df1"
+    },
+    "owner": {
+      "path": "project-management/preparation/P15-05-OWNER-CROSS-REMEDIATION-ROUTING.csv",
+      "git_blob_sha": "bfdd8f6acd55b7e76bdc034a97372960993f78d0"
+    },
+    "conflicts": {
+      "path": "project-management/preparation/P16-05-HISTORICAL-CONFLICT-ROUTING.csv",
+      "git_blob_sha": "3284ebbdd7c1264ded9599152433e0b60782077f"
+    },
+    "a0": {
+      "path": "project-management/preparation/P2-A0-ACCEPTANCE-EVIDENCE-TEMPLATE.csv",
+      "git_blob_sha": "b30e6ed46cbb7c2415c118b8359bc269a2fe3005"
+    }
+  },
+  "queue": {
+    "tasks": 77,
+    "authorized": 76,
+    "internal_dependency_edges": 142,
+    "states": {
+      "READY": 1,
+      "WAITING_EVIDENCE": 1,
+      "CONDITIONAL": 75
+    },
+    "production_authorized": false
+  },
+  "coverage": {
+    "families": 67,
+    "unique_requirements": 31,
+    "requirement_family_links": 171,
+    "verified_declared_links": null,
+    "tracked_files_checked": 0,
+    "unmapped_links": null,
+    "implementation_completion_rate": null,
+    "runtime_completion_rate": null
+  },
+  "domains": {
+    "PLAN": {
+      "families": 6,
+      "states": {
+        "CONDITIONAL": 6
+      },
+      "requirement_links": 18,
+      "mapped_links": 0
+    },
+    "LEARN": {
+      "families": 6,
+      "states": {
+        "CONDITIONAL": 6
+      },
+      "requirement_links": 21,
+      "mapped_links": 0
+    },
+    "PRACTICE": {
+      "families": 6,
+      "states": {
+        "CONDITIONAL": 6
+      },
+      "requirement_links": 17,
+      "mapped_links": 0
+    },
+    "KNOW": {
+      "families": 6,
+      "states": {
+        "CONDITIONAL": 6
+      },
+      "requirement_links": 15,
+      "mapped_links": 0
+    },
+    "AI": {
+      "families": 6,
+      "states": {
+        "CONDITIONAL": 6
+      },
+      "requirement_links": 22,
+      "mapped_links": 0
+    },
+    "SERVICE": {
+      "families": 7,
+      "states": {
+        "CONDITIONAL": 7
+      },
+      "requirement_links": 17,
+      "mapped_links": 0
+    },
+    "ACCOUNT": {
+      "families": 6,
+      "states": {
+        "CONDITIONAL": 6
+      },
+      "requirement_links": 13,
+      "mapped_links": 0
+    },
+    "OWNER": {
+      "families": 24,
+      "states": {
+        "CONDITIONAL": 24
+      },
+      "requirement_links": 48,
+      "mapped_links": 0
+    }
+  },
+  "gates": [
+    {
+      "name": "s7",
+      "total": 10,
+      "closed": 0,
+      "not_run": 10
+    },
+    {
+      "name": "owner",
+      "total": 24,
+      "closed": 0,
+      "not_run": 24
+    },
+    {
+      "name": "conflicts",
+      "total": 50,
+      "closed": 0,
+      "not_run": 50
+    },
+    {
+      "name": "actions",
+      "total": 144,
+      "closed": 0,
+      "not_run": 144
+    },
+    {
+      "name": "a0",
+      "total": 12,
+      "closed": 0,
+      "not_run": 12
+    }
+  ],
+  "api_db": {
+    "candidate_declarations": 429,
+    "candidate_route_keys": 417,
+    "relative_overlap_groups": 12,
+    "overlaps": [
+      {
+        "key": "GET /learning/duration",
+        "operations": [
+          {
+            "source": "baseline/r2/engineering/contracts/openapi.yaml",
+            "operation_id": "duration"
+          },
+          {
+            "source": "engineering-spec/S5/16-learning-runtime.openapi.json",
+            "operation_id": "readFocusDuration"
+          }
+        ]
+      },
+      {
+        "key": "POST /focus/sessions",
+        "operations": [
+          {
+            "source": "baseline/r2/engineering/contracts/openapi.yaml",
+            "operation_id": "startFocus"
+          },
+          {
+            "source": "engineering-spec/S5/16-learning-runtime.openapi.json",
+            "operation_id": "startFocusSession"
+          }
+        ]
+      },
+      {
+        "key": "POST /focus/sessions/{}/transition",
+        "operations": [
+          {
+            "source": "baseline/r2/engineering/contracts/openapi.yaml",
+            "operation_id": "transitionFocus"
+          },
+          {
+            "source": "engineering-spec/S5/16-learning-runtime.openapi.json",
+            "operation_id": "transitionFocusSession"
+          }
+        ]
+      },
+      {
+        "key": "POST /billing/quotes",
+        "operations": [
+          {
+            "source": "specs/02C/contracts/openapi.yaml",
+            "operation_id": "c02_createQuote"
+          },
+          {
+            "source": "engineering-spec/S5/08-billing-config.openapi.json",
+            "operation_id": "createExecutionQuote"
+          }
+        ]
+      },
+      {
+        "key": "POST /billing/quotes/{}/confirm",
+        "operations": [
+          {
+            "source": "specs/02C/contracts/openapi.yaml",
+            "operation_id": "c02_confirmQuote"
+          },
+          {
+            "source": "engineering-spec/S5/08-billing-config.openapi.json",
+            "operation_id": "confirmExecutionQuote"
+          }
+        ]
+      },
+      {
+        "key": "POST /internal/billing/reserve",
+        "operations": [
+          {
+            "source": "specs/02C/contracts/openapi.yaml",
+            "operation_id": "c02_reserve"
+          },
+          {
+            "source": "engineering-spec/S5/08-billing-config.openapi.json",
+            "operation_id": "reserveExecution"
+          }
+        ]
+      },
+      {
+        "key": "POST /internal/billing/usage-evidence",
+        "operations": [
+          {
+            "source": "specs/02C/contracts/openapi.yaml",
+            "operation_id": "c02_recordUsage"
+          },
+          {
+            "source": "engineering-spec/S5/08-billing-config.openapi.json",
+            "operation_id": "registerExecutionEvidence"
+          }
+        ]
+      },
+      {
+        "key": "POST /internal/billing/settle",
+        "operations": [
+          {
+            "source": "specs/02C/contracts/openapi.yaml",
+            "operation_id": "c02_settle"
+          },
+          {
+            "source": "engineering-spec/S5/08-billing-config.openapi.json",
+            "operation_id": "settleExecution"
+          }
+        ]
+      },
+      {
+        "key": "POST /internal/billing/release",
+        "operations": [
+          {
+            "source": "specs/02C/contracts/openapi.yaml",
+            "operation_id": "c02_release"
+          },
+          {
+            "source": "engineering-spec/S5/08-billing-config.openapi.json",
+            "operation_id": "releaseExecution"
+          }
+        ]
+      },
+      {
+        "key": "GET /ai/runs/{}/snapshot",
+        "operations": [
+          {
+            "source": "specs/02D/contracts/openapi.yaml",
+            "operation_id": "getSnapshot"
+          },
+          {
+            "source": "engineering-spec/S5/16-learning-runtime.openapi.json",
+            "operation_id": "readRunSnapshot"
+          }
+        ]
+      },
+      {
+        "key": "POST /owner/changes/{}/review",
+        "operations": [
+          {
+            "source": "specs/02F/contracts/openapi.yaml",
+            "operation_id": "reviewOwnerChange02F"
+          },
+          {
+            "source": "specs/owner-console/02_接口与数据库/owner_openapi.yaml",
+            "operation_id": "reviewOwnerChange"
+          }
+        ]
+      },
+      {
+        "key": "GET /v3/kb/deletions/{}",
+        "operations": [
+          {
+            "source": "specs/03G/contracts/openapi.json",
+            "operation_id": "getDeletion"
+          },
+          {
+            "source": "engineering-spec/S5/25-security-privacy.openapi.json",
+            "operation_id": "readDeletionCase"
+          }
+        ]
+      }
+    ],
+    "schema_overlap_groups": 37,
+    "schema_overlaps": [
+      {
+        "key": "Error",
+        "sources": [
+          "baseline/r2/engineering/contracts/openapi.yaml",
+          "specs/02A/contracts/openapi.yaml",
+          "specs/02B/contracts/openapi.yaml",
+          "specs/02C/contracts/openapi.yaml",
+          "specs/02D/contracts/openapi.yaml",
+          "specs/02E/contracts/openapi.yaml",
+          "specs/02F/contracts/openapi.yaml",
+          "specs/03A/contracts/openapi.yaml",
+          "specs/03B/contracts/openapi.yaml",
+          "specs/03C/contracts/openapi.yaml",
+          "specs/03D/contracts/openapi.yaml",
+          "specs/03E/contracts/openapi.yaml",
+          "specs/03F/contracts/openapi.yaml",
+          "specs/03G/contracts/openapi.json",
+          "specs/owner-console/02_接口与数据库/owner_openapi.yaml",
+          "engineering-spec/S5/08-billing-config.openapi.json",
+          "engineering-spec/S5/16-learning-runtime.openapi.json",
+          "engineering-spec/S5/25-security-privacy.openapi.json"
+        ]
+      },
+      {
+        "key": "RevokeRequest",
+        "sources": [
+          "specs/02A/contracts/openapi.yaml",
+          "specs/02B/contracts/openapi.yaml"
+        ]
+      },
+      {
+        "key": "ChangeReceipt",
+        "sources": [
+          "specs/02A/contracts/openapi.yaml",
+          "specs/02F/contracts/openapi.yaml"
+        ]
+      },
+      {
+        "key": "ProviderView",
+        "sources": [
+          "specs/02A/contracts/openapi.yaml",
+          "specs/02B/contracts/openapi.yaml"
+        ]
+      },
+      {
+        "key": "ProbeView",
+        "sources": [
+          "specs/02A/contracts/openapi.yaml",
+          "specs/02D/contracts/openapi.yaml"
+        ]
+      },
+      {
+        "key": "ReleaseRequest",
+        "sources": [
+          "specs/02B/contracts/openapi.yaml",
+          "specs/02C/contracts/openapi.yaml",
+          "engineering-spec/S5/08-billing-config.openapi.json"
+        ]
+      },
+      {
+        "key": "ReasonRequest",
+        "sources": [
+          "specs/02B/contracts/openapi.yaml",
+          "specs/02F/contracts/openapi.yaml"
+        ]
+      },
+      {
+        "key": "Check",
+        "sources": [
+          "specs/02B/contracts/openapi.yaml",
+          "specs/03G/contracts/openapi.json"
+        ]
+      },
+      {
+        "key": "ReleaseView",
+        "sources": [
+          "specs/02B/contracts/openapi.yaml",
+          "engineering-spec/S5/08-billing-config.openapi.json"
+        ]
+      },
+      {
+        "key": "Accepted",
+        "sources": [
+          "specs/02B/contracts/openapi.yaml",
+          "engineering-spec/S5/08-billing-config.openapi.json"
+        ]
+      },
+      {
+        "key": "ClaimRequest",
+        "sources": [
+          "specs/02B/contracts/openapi.yaml",
+          "specs/03B/contracts/openapi.yaml",
+          "specs/03C/contracts/openapi.yaml"
+        ]
+      },
+      {
+        "key": "ClaimView",
+        "sources": [
+          "specs/02B/contracts/openapi.yaml",
+          "specs/03C/contracts/openapi.yaml"
+        ]
+      },
+      {
+        "key": "ReceiptView",
+        "sources": [
+          "specs/02B/contracts/openapi.yaml",
+          "specs/03D/contracts/openapi.yaml"
+        ]
+      },
+      {
+        "key": "ActivationRequest",
+        "sources": [
+          "specs/02C/contracts/openapi.yaml",
+          "specs/02D/contracts/openapi.yaml",
+          "specs/03D/contracts/openapi.yaml"
+        ]
+      },
+      {
+        "key": "QuoteRequest",
+        "sources": [
+          "specs/02C/contracts/openapi.yaml",
+          "engineering-spec/S5/08-billing-config.openapi.json"
+        ]
+      },
+      {
+        "key": "QuoteView",
+        "sources": [
+          "specs/02C/contracts/openapi.yaml",
+          "engineering-spec/S5/08-billing-config.openapi.json"
+        ]
+      },
+      {
+        "key": "ReserveRequest",
+        "sources": [
+          "specs/02C/contracts/openapi.yaml",
+          "engineering-spec/S5/08-billing-config.openapi.json"
+        ]
+      },
+      {
+        "key": "EvidenceRequest",
+        "sources": [
+          "specs/02C/contracts/openapi.yaml",
+          "specs/03D/contracts/openapi.yaml",
+          "specs/03E/contracts/openapi.yaml",
+          "engineering-spec/S5/08-billing-config.openapi.json"
+        ]
+      },
+      {
+        "key": "EvidenceView",
+        "sources": [
+          "specs/02C/contracts/openapi.yaml",
+          "specs/03D/contracts/openapi.yaml"
+        ]
+      },
+      {
+        "key": "SettleRequest",
+        "sources": [
+          "specs/02C/contracts/openapi.yaml",
+          "engineering-spec/S5/08-billing-config.openapi.json"
+        ]
+      },
+      {
+        "key": "Candidate",
+        "sources": [
+          "specs/02D/contracts/openapi.yaml",
+          "specs/03B/contracts/openapi.yaml",
+          "specs/03C/contracts/openapi.yaml"
+        ]
+      },
+      {
+        "key": "RoutePolicy",
+        "sources": [
+          "specs/02D/contracts/openapi.yaml",
+          "specs/03D/contracts/openapi.yaml"
+        ]
+      },
+      {
+        "key": "JobView",
+        "sources": [
+          "specs/02D/contracts/openapi.yaml",
+          "specs/03C/contracts/openapi.yaml"
+        ]
+      },
+      {
+        "key": "RetryRequest",
+        "sources": [
+          "specs/02D/contracts/openapi.yaml",
+          "specs/03B/contracts/openapi.yaml"
+        ]
+      },
+      {
+        "key": "Metric",
+        "sources": [
+          "specs/02D/contracts/openapi.yaml",
+          "specs/02E/contracts/openapi.yaml"
+        ]
+      },
+      {
+        "key": "Snapshot",
+        "sources": [
+          "specs/02D/contracts/openapi.yaml",
+          "specs/03A/contracts/openapi.yaml",
+          "specs/03E/contracts/openapi.yaml"
+        ]
+      },
+      {
+        "key": "RunView",
+        "sources": [
+          "specs/02E/contracts/openapi.yaml",
+          "specs/03D/contracts/openapi.yaml"
+        ]
+      },
+      {
+        "key": "ExecutionView",
+        "sources": [
+          "specs/02F/contracts/openapi.yaml",
+          "engineering-spec/S5/08-billing-config.openapi.json"
+        ]
+      },
+      {
+        "key": "VersionCommand",
+        "sources": [
+          "specs/03A/contracts/openapi.yaml",
+          "specs/03C/contracts/openapi.yaml"
+        ]
+      },
+      {
+        "key": "Job",
+        "sources": [
+          "specs/03A/contracts/openapi.yaml",
+          "specs/03B/contracts/openapi.yaml"
+        ]
+      },
+      {
+        "key": "Locator",
+        "sources": [
+          "specs/03B/contracts/openapi.yaml",
+          "specs/03F/contracts/openapi.yaml"
+        ]
+      },
+      {
+        "key": "PolicyCreate",
+        "sources": [
+          "specs/03D/contracts/openapi.yaml",
+          "specs/03F/contracts/openapi.yaml"
+        ]
+      },
+      {
+        "key": "PolicyView",
+        "sources": [
+          "specs/03D/contracts/openapi.yaml",
+          "specs/03F/contracts/openapi.yaml"
+        ]
+      },
+      {
+        "key": "Id",
+        "sources": [
+          "specs/03G/contracts/openapi.json",
+          "engineering-spec/S5/08-billing-config.openapi.json"
+        ]
+      },
+      {
+        "key": "Hash",
+        "sources": [
+          "specs/03G/contracts/openapi.json",
+          "engineering-spec/S5/08-billing-config.openapi.json"
+        ]
+      },
+      {
+        "key": "Version",
+        "sources": [
+          "specs/03G/contracts/openapi.json",
+          "engineering-spec/S5/08-billing-config.openapi.json"
+        ]
+      },
+      {
+        "key": "Receipt",
+        "sources": [
+          "specs/03G/contracts/openapi.json",
+          "engineering-spec/S5/16-learning-runtime.openapi.json",
+          "engineering-spec/S5/25-security-privacy.openapi.json"
+        ]
+      }
+    ],
+    "candidate_entities": 296,
+    "unique_domain_entity_keys": 296,
+    "declared_export_checks": {
+      "status": "NOT_VERIFIED",
+      "expected_operations": null,
+      "observed_operations": null,
+      "missing_routes": [],
+      "unexpected_routes": [],
+      "operation_id_mismatch": [],
+      "missing_tables": [],
+      "missing_columns": [],
+      "duplicate_routes": [],
+      "duplicate_tables": []
+    }
+  },
+  "issues": [],
+  "limitations": [
+    "Candidate inventories do not establish frozen API, deployed routes or physical tables.",
+    "A verified declared link proves tracked path existence, not semantic requirement coverage or test success.",
+    "Gate results are source-ledger states, not independently rerun tests.",
+    "No code, build scripts, CI or SQL executed; no production access."
+  ],
+  "self_test": {
+    "assertions": 14,
+    "status": "PASS"
+  }
+}
