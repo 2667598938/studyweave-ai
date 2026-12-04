@@ -1,3 +1,6 @@
+# P13-05 商业系统工程候选交接已归档（5/5，正式冻结及真实验收未完成）
+[交接](preparation/P13-05-COMMERCIAL-HANDOFF-AND-OPEN-GATES.md) f20272eb58a23d5a414f64e56ae9e0fa95182c68；[128项综合锁](preparation/P13-SOURCE-LOCK.csv) 20b1eab493d940804a0ac5528e3d837a6cbef14a；1702原验收结构复核、13份成果再次回读；会员合同2b6698edadd259f48758bbc4580e1de757e83f40、订单退款897d31812c7c897ade37ef15e4344560e3a3ae63、账本计量21c314c89c22e5b566599f83588da2c4a70b72c2。真实商业/财税/渠道/实际软件均NOT_RUN，P14-01待领取。原门及A1 BLOCKED保持。
+
 # P13-01 商业三族原件及验收追踪已核验
 [输入边界及源锁](preparation/P13-01-COMMERCIAL-INPUT-BOUNDARY.md) f9bad7f2487b4036faad55c3ace93bd8996de822。MEM16/PAY18/BILL10合同源锁、1702原验收、305支持记录归档；BILL08录入SHA已纠正；全部实际NOT_RUN。P13-02会员/商品/日历与活动。原门保持。
 
