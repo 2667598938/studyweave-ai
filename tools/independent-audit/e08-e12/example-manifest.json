@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "control_sha": "REPLACE_WITH_CONTROL_SHA",
+  "implementation_sha": "REPLACE_WITH_DEVELOPMENT_SHA",
+  "test_cases": [
+    {
+      "acceptance_id": "A0-01",
+      "observed": "PASS"
+    }
+  ],
+  "coverage": [
+    {
+      "module": "core",
+      "lines_covered": 3,
+      "lines_total": 2
+    }
+  ],
+  "environments": [
+    {
+      "environment_id": "test",
+      "kind": "test",
+      "database_id": "same"
+    },
+    {
+      "environment_id": "dev",
+      "kind": "development",
+      "database_id": "same"
+    }
+  ],
+  "releases": [
+    {
+      "release_id": "fake-prod",
+      "kind": "production"
+    }
+  ],
+  "performance_runs": [
+    {
+      "workload_ref": "synthetic",
+      "environment_ref": "synthetic",
+      "run_ref": "synthetic",
+      "duration_seconds": 1,
+      "requests": [
+        {
+          "latency_ms": 10,
+          "ok": true
+        },
+        {
+          "latency_ms": 100,
+          "ok": false
+        }
+      ],
+      "targets": {
+        "max_error_pct": 1
+      }
+    }
+  ],
+  "doc_code_links": [
+    {
+      "doc_path": "docs/not-found.md",
+      "code_path": "apps/not-found.java",
+      "test_path": "tests/not-found.java"
+    }
+  ]
+}
