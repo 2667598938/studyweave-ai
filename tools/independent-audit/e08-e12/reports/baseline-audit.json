@@ -1,0 +1,273 @@
+{
+  "schema_version": 1,
+  "kind": "STATIC_AND_DECLARED_EVIDENCE_AUDIT_NOT_ACCEPTANCE",
+  "control_sha": "d6b256c5e1abf688c99378def9e182da1c255b13",
+  "development_sha": "21bd8fbdee3b4e8512c91a1fce87bf39b17e832c",
+  "source": {
+    "queue": {
+      "path": "project-management/IMPLEMENTATION-QUEUE.json",
+      "git_blob_sha": "8e1255d49280c57c272360340ba784c2d2e637a5"
+    },
+    "a0": {
+      "path": "project-management/preparation/P2-A0-ACCEPTANCE-EVIDENCE-TEMPLATE.csv",
+      "git_blob_sha": "b30e6ed46cbb7c2415c118b8359bc269a2fe3005"
+    },
+    "a1r6": {
+      "path": "engineering-spec/product-freeze/reviews/AUTH-A1-R6-acceptance.csv",
+      "git_blob_sha": "30d54c447edcaa4a1b09484499f908dd492c2a10"
+    },
+    "a1r7": {
+      "path": "engineering-spec/product-freeze/reviews/AUTH-A1-R7-acceptance.csv",
+      "git_blob_sha": "f473a9c232ad1e7443dc58203276c5d6dbf81a28"
+    },
+    "a1r9": {
+      "path": "engineering-spec/product-freeze/reviews/AUTH-A1-R9-acceptance.csv",
+      "git_blob_sha": "f4661cafa7c08dfb37c9b8dc5cf263be1677b004"
+    },
+    "s7": {
+      "path": "project-management/preparation/P16-06-S7-OPEN-GATE-ROUTING.csv",
+      "git_blob_sha": "e9705893310fac62de5361c0a0d5e49f37c84df1"
+    },
+    "locks": {
+      "path": "project-management/preparation/P4-SOURCE-LOCK.csv",
+      "git_blob_sha": "0db1c2309ea0f643e2b862ccbd400cb3950e82c6"
+    }
+  },
+  "E08": {
+    "registered_acceptance_rows": 61,
+    "groups": {
+      "a0": {
+        "registered": 12,
+        "ledger_states": {
+          "NOT_RUN": 12
+        }
+      },
+      "a1r6": {
+        "registered": 18,
+        "ledger_states": {
+          "NOT_RUN": 18
+        }
+      },
+      "a1r7": {
+        "registered": 9,
+        "ledger_states": {
+          "NOT_RUN": 9
+        }
+      },
+      "a1r9": {
+        "registered": 22,
+        "ledger_states": {
+          "NOT_RUN": 22
+        }
+      }
+    },
+    "declared_cases": null,
+    "declared_coverage": null,
+    "actual_test_pass_rate": null,
+    "actual_code_coverage": null
+  },
+  "E09": {
+    "declared_environments": null,
+    "shared_identity_collisions": null,
+    "actual_isolation_verified": false
+  },
+  "E10": {
+    "production_authorized": false,
+    "release_gate_ledger": [
+      {
+        "id": "S7-B01",
+        "status": "OPEN",
+        "actual": "NOT_RUN"
+      },
+      {
+        "id": "S7-B02",
+        "status": "OPEN",
+        "actual": "NOT_RUN"
+      },
+      {
+        "id": "S7-B03",
+        "status": "OPEN",
+        "actual": "NOT_RUN"
+      },
+      {
+        "id": "S7-B04",
+        "status": "OPEN",
+        "actual": "NOT_RUN"
+      },
+      {
+        "id": "S7-B05",
+        "status": "OPEN",
+        "actual": "NOT_RUN"
+      },
+      {
+        "id": "S7-B06",
+        "status": "OPEN",
+        "actual": "NOT_RUN"
+      },
+      {
+        "id": "S7-B07",
+        "status": "OPEN",
+        "actual": "NOT_RUN"
+      },
+      {
+        "id": "S7-B08",
+        "status": "OPEN",
+        "actual": "NOT_RUN"
+      },
+      {
+        "id": "S7-B09",
+        "status": "OPEN",
+        "actual": "NOT_RUN"
+      },
+      {
+        "id": "S7-B10",
+        "status": "OPEN",
+        "actual": "NOT_RUN"
+      }
+    ],
+    "declared_releases": null,
+    "actual_release_verified": false
+  },
+  "E11": {
+    "declared_runs": null,
+    "actual_performance_verified": false
+  },
+  "E12": {
+    "source_locks": [
+      {
+        "path": "engineering-spec/product-freeze/reviews/AUTH-A0-implementation-handoff-R4.md",
+        "expected": "26758d58850b2c961fb065ba83be20ce87d808e4",
+        "observed": "26758d58850b2c961fb065ba83be20ce87d808e4",
+        "status": "MATCH"
+      },
+      {
+        "path": "engineering-spec/product-freeze/reviews/AUTH-A0-owner-authorization.md",
+        "expected": "73fa3f5da69d46f9743e61a3bc673ab68f1c50e3",
+        "observed": "73fa3f5da69d46f9743e61a3bc673ab68f1c50e3",
+        "status": "MATCH"
+      },
+      {
+        "path": "engineering-spec/product-freeze/reviews/AUTH-A0-acceptance-R4.csv",
+        "expected": "6ef3454dac6d5f1bce86608a8efadd6312c46017",
+        "observed": "6ef3454dac6d5f1bce86608a8efadd6312c46017",
+        "status": "MATCH"
+      },
+      {
+        "path": "engineering-spec/product-freeze/reviews/AUTH-G0-review-R4.md",
+        "expected": "436252c696701159fe49690648c548f05684b065",
+        "observed": "436252c696701159fe49690648c548f05684b065",
+        "status": "MATCH"
+      },
+      {
+        "path": "engineering-spec/product-freeze/reviews/AUTH-G0-conflict-crosswalk-R4.csv",
+        "expected": "89903dda249fca8c59038e39a5b3df73e5aa8dd6",
+        "observed": "89903dda249fca8c59038e39a5b3df73e5aa8dd6",
+        "status": "MATCH"
+      },
+      {
+        "path": "project-management/D0-OWNER-RESUME-20261204.md",
+        "expected": "5a28c6a4b2b42ef130061906ed0c264bb7d49886",
+        "observed": "5a28c6a4b2b42ef130061906ed0c264bb7d49886",
+        "status": "MATCH"
+      },
+      {
+        "path": "project-management/D0-MUSE-SINGLE-TRACK-20261204.md",
+        "expected": "0e5394d4b9f1f68835955e3718ad909b9f77a597",
+        "observed": "0e5394d4b9f1f68835955e3718ad909b9f77a597",
+        "status": "MATCH"
+      },
+      {
+        "path": "project-management/preparation/P1-BASELINE.md",
+        "expected": "f3103cc9ca1799a3d1e192eff666eb7f1710b0f4",
+        "observed": "f3103cc9ca1799a3d1e192eff666eb7f1710b0f4",
+        "status": "MATCH"
+      },
+      {
+        "path": "project-management/preparation/P1-FAMILY-SOURCE-INDEX.csv",
+        "expected": "263ec0f23576b3faf0a83a5820df2ccb8d91f047",
+        "observed": "263ec0f23576b3faf0a83a5820df2ccb8d91f047",
+        "status": "MATCH"
+      },
+      {
+        "path": "project-management/preparation/P1-GATE-ALLOCATION.csv",
+        "expected": "52db9971a3eec5942726a0a0229587c78d118618",
+        "observed": "52db9971a3eec5942726a0a0229587c78d118618",
+        "status": "MATCH"
+      },
+      {
+        "path": "project-management/preparation/P2-A0-ACCEPTANCE-EVIDENCE-TEMPLATE.csv",
+        "expected": "b30e6ed46cbb7c2415c118b8359bc269a2fe3005",
+        "observed": "b30e6ed46cbb7c2415c118b8359bc269a2fe3005",
+        "status": "MATCH"
+      },
+      {
+        "path": "project-management/preparation/P2-A0-INPUT-RECEIPT.md",
+        "expected": "9976b9ea4cf5b074d6f1448c66979a5bee8e5f03",
+        "observed": "9976b9ea4cf5b074d6f1448c66979a5bee8e5f03",
+        "status": "MATCH"
+      },
+      {
+        "path": "project-management/preparation/P2-MUSE-PREFLIGHT.md",
+        "expected": "2168c4f7a885191d98c626a68604c4b22d27b331",
+        "observed": "2168c4f7a885191d98c626a68604c4b22d27b331",
+        "status": "MATCH"
+      },
+      {
+        "path": "project-management/preparation/P3-A1-CONVERGENCE.md",
+        "expected": "9fe6c95808468e0d619d5eeebed190d0a2428fae",
+        "observed": "9fe6c95808468e0d619d5eeebed190d0a2428fae",
+        "status": "MATCH"
+      },
+      {
+        "path": "project-management/preparation/P3-A1-ERROR-TRACE.csv",
+        "expected": "bbdfc3e229e3af35ec331594bdcd6831788fe3d8",
+        "observed": "bbdfc3e229e3af35ec331594bdcd6831788fe3d8",
+        "status": "MATCH"
+      },
+      {
+        "path": "project-management/preparation/P3-A1-OPENAPI-CANDIDATE.json",
+        "expected": "50e19e44de80a9f21e0a4a6f173bc328f0d142dc",
+        "observed": "50e19e44de80a9f21e0a4a6f173bc328f0d142dc",
+        "status": "MATCH"
+      },
+      {
+        "path": "project-management/preparation/P3-A1-REMAINING-GATES.csv",
+        "expected": "611a6da78d64b6fef43039cc316de4249aa25285",
+        "observed": "611a6da78d64b6fef43039cc316de4249aa25285",
+        "status": "MATCH"
+      },
+      {
+        "path": "project-management/preparation/P3-A1-ROUTE-COLLISIONS.csv",
+        "expected": "065ed446dc812d4ecfc5c91546daba7ab37ae98c",
+        "observed": "065ed446dc812d4ecfc5c91546daba7ab37ae98c",
+        "status": "MATCH"
+      },
+      {
+        "path": "project-management/preparation/P3-A1-STATIC-EVIDENCE.json",
+        "expected": "71f0f4c8f00df895da7d958a3a380ecee69a7f20",
+        "observed": "71f0f4c8f00df895da7d958a3a380ecee69a7f20",
+        "status": "MATCH"
+      }
+    ],
+    "matched": 19,
+    "total": 19,
+    "declared_doc_links": null,
+    "actual_semantic_sync_verified": false
+  },
+  "issues": [],
+  "limitations": [
+    "Declarations are not independently verified runtime results.",
+    "Original acceptance registrations are not independent test executions.",
+    "No environment, deployment, backup, load or monitoring execution.",
+    "Blob and tracked-path comparison cannot prove semantic equivalence."
+  ],
+  "unit_self_test": {
+    "assertions": 24,
+    "status": "PASS"
+  },
+  "integration_self_test": {
+    "assertions": 11,
+    "status": "PASS",
+    "kind": "SYNTHETIC_MANIFEST_CHECKS_WITH_PINNED_REPOSITORY_INPUTS"
+  }
+}
