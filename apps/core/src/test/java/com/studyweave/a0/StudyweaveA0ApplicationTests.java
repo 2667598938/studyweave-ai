@@ -15,7 +15,8 @@ import static org.assertj.core.api.Assertions.assertThat;
  * Asserts: context loads, readiness is really UP against the real DB, and
  * business paths that must not exist return 404 (A0-10).
  */
-@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
+@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
+        properties = "spring.flyway.enabled=false")
 class StudyweaveA0ApplicationTests {
 
     @Autowired

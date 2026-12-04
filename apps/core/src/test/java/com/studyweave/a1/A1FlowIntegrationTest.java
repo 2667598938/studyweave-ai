@@ -452,6 +452,104 @@ class A1FlowIntegrationTest {
                 .andReturn();
     }
 
+    /**
+     * Audit C5-A1-06: a request key is bound to a command and payload. Reusing it
+     * for a different email, or for a different command, must be rejected instead
+     * of returning the first request's outcome.
+     */
+    @Test
+    @Order(10)
+    void requestKeyIsBoundToCommandAndPayload() throws Exception {
+        String key = requestKey();
+        String first = "bind-a-" + UUID.randomUUID().toString().substring(0, 8) + "@example.com";
+        String second = "bind-b-" + UUID.randomUUID().toString().substring(0, 8) + "@example.com";
+
+        MvcResult ok = mvc.perform(post("/auth/email/challenges")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json.writeValueAsString(Map.of(
+                                "email", first,
+                                "purpose", "IDENTITY_DISCOVERY",
+                                "request_key", key))))
+                .andReturn();
+        assertThat(status(ok)).isEqualTo(202);
+
+        // Same key, different payload.
+        MvcResult differentBody = mvc.perform(post("/auth/email/challenges")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json.writeValueAsString(Map.of(
+                                "email", second,
+                                "purpose", "IDENTITY_DISCOVERY",
+                                "request_key", key))))
+                .andReturn();
+        assertThat(differentBody.getResponse().getStatus()).isEqualTo(409);
+        assertThat(body(differentBody).get("code").asText()).isEqualTo("IDEMPOTENCY_KEY_REUSED");
+
+        // Same key, different command.
+        MvcResult differentCommand = mvc.perform(post("/auth/login")
+                        .header("X-CSRF-Token", csrf())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json.writeValueAsString(Map.of(
+                                "proof_ref", "p1_whatever",
+                                "keep_signed_in", false,
+                                "request_key", key))))
+                .andReturn();
+        assertThat(differentCommand.getResponse().getStatus()).isEqualTo(409);
+        assertThat(body(differentCommand).get("code").asText()).isEqualTo("COMMAND_MISMATCH");
+    }
+
+    /**
+     * Audit C5-A1-07: the same event_key with different content is a conflict,
+     * not a replay. It must be recorded and must not overwrite the projection.
+     */
+    @Test
+    @Order(11)
+    void inboxRecordsPayloadConflict() {
+        relay.drainOnce(10_000); // settle pending
+
+        String eventKey = Ulid.next();
+        String aggregateId = Ulid.next();
+        jdbc.update("""
+                INSERT INTO a1_inbox (consumer, event_key, payload_digest, processed_at)
+                VALUES (?,?,?,?)
+                """, OutboxRelay.CONSUMER, eventKey,
+                sha256Hex("{\"k\":\"original\"}"),
+                java.time.LocalDateTime.now(java.time.ZoneOffset.UTC));
+
+        jdbc.update("""
+                INSERT INTO a1_outbox
+                  (event_key, environment, aggregate_type, aggregate_id,
+                   aggregate_version, event_type, payload, created_at)
+                VALUES (?,?,?,?,?,?,CAST(? AS JSON),?)
+                """, eventKey, "local", "CONFLICT_AGGREGATE", aggregateId, 1L,
+                "CONFLICT_EVENT", "{\"k\":\"tampered\"}",
+                java.time.LocalDateTime.now(java.time.ZoneOffset.UTC));
+
+        int conflicts = relay.auditConflicts();
+        assertThat(conflicts).as("mismatched payload must be recorded").isGreaterThanOrEqualTo(1);
+
+        Integer rows = jdbc.queryForObject("""
+                SELECT COUNT(*) FROM a1_inbox_conflict
+                WHERE event_key = ? AND stored_digest <> incoming_digest
+                """, Integer.class, eventKey);
+        assertThat(rows).isEqualTo(1);
+
+        // The stored projection digest must remain the original one.
+        String stored = jdbc.queryForObject("""
+                SELECT payload_digest FROM a1_inbox WHERE consumer = ? AND event_key = ?
+                """, String.class, OutboxRelay.CONSUMER, eventKey);
+        assertThat(stored).isEqualTo(sha256Hex("{\"k\":\"original\"}"));
+    }
+
+    private static String sha256Hex(String value) {
+        try {
+            java.security.MessageDigest md = java.security.MessageDigest.getInstance("SHA-256");
+            return java.util.HexFormat.of().formatHex(
+                    md.digest(value.getBytes(java.nio.charset.StandardCharsets.UTF_8)));
+        } catch (java.security.NoSuchAlgorithmException e) {
+            throw new IllegalStateException(e);
+        }
+    }
+
     @Test
     @Order(2)
     void legacyRoutesStayGone() throws Exception {

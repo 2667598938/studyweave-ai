@@ -22,7 +22,11 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
  * It also proves the A1 slice is opt-in rather than always-on, which is what the
  * audit asked for: "候选路由与 DDL 随默认 A0 启动生效" must not happen.
  */
-@SpringBootTest(classes = StudyweaveA0Application.class)
+// A0 tests assert the A0 surface only (health, 404, no A1 beans). They do not
+// need schema migration, and running Flyway here would collide with the A1
+// migration history in the shared isolated database.
+@SpringBootTest(classes = StudyweaveA0Application.class,
+        properties = "spring.flyway.enabled=false")
 @AutoConfigureMockMvc
 class A0DefaultProfileTest {
 

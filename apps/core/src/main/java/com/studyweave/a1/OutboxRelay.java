@@ -47,9 +47,9 @@ public class OutboxRelay {
 
     public enum Outcome { PROJECTED, OLD, GAP }
 
-    public record Result(int projected, int old, int gap) {
+    public record Result(int projected, int old, int gap, int conflict) {
         public int total() {
-            return projected + old + gap;
+            return projected + old + gap + conflict;
         }
     }
 
@@ -84,6 +84,7 @@ public class OutboxRelay {
         int projected = 0;
         int old = 0;
         int gap = 0;
+        int conflict = 0;
         Instant now = Instant.now();
 
         for (Map<String, Object> row : pending) {
@@ -97,7 +98,9 @@ public class OutboxRelay {
 
             if (version <= applied) {
                 // OLD: record that we saw it, but apply nothing.
-                markInbox(eventKey, payload, now);
+                if (!markInbox(eventKey, payload, now)) {
+                    conflict++;
+                }
                 old++;
                 continue;
             }
@@ -112,9 +115,48 @@ public class OutboxRelay {
             if (markInbox(eventKey, payload, now)) {
                 touchState(aggregateType, aggregateId, version, now);
                 projected++;
+            } else {
+                conflict++;
             }
         }
-        return new Result(projected, old, gap);
+        return new Result(projected, old, gap, conflict);
+    }
+
+    /**
+     * C5-A1-07: the pending query joins on event_key, so an event whose key is
+     * already in the inbox is never re-examined. A tampered payload for a known
+     * key would therefore go unnoticed. This scan compares the stored digest
+     * with the current outbox payload and records any mismatch.
+     *
+     * @return number of conflicts newly recorded
+     */
+    @Transactional
+    public int auditConflicts() {
+        List<Map<String, Object>> rows = jdbc.queryForList("""
+                SELECT o.event_key, o.payload, i.payload_digest
+                FROM a1_outbox o
+                JOIN a1_inbox i ON i.consumer = ? AND i.event_key = o.event_key
+                WHERE o.environment = ?
+                """, CONSUMER, environment);
+
+        int conflicts = 0;
+        Instant now = Instant.now();
+        for (Map<String, Object> row : rows) {
+            String eventKey = String.valueOf(row.get("event_key"));
+            String payload = String.valueOf(row.get("payload"));
+            String stored = String.valueOf(row.get("payload_digest"));
+            String incoming = sha256(payload);
+            if (stored.equals(incoming)) {
+                continue;
+            }
+            int inserted = jdbc.update("""
+                    INSERT IGNORE INTO a1_inbox_conflict
+                      (consumer, event_key, stored_digest, incoming_digest, detected_at)
+                    VALUES (?,?,?,?,?)
+                    """, CONSUMER, eventKey, stored, incoming, toDb(now));
+            conflicts += inserted;
+        }
+        return conflicts;
     }
 
     private long appliedVersion(String aggregateType, String aggregateId) {
@@ -128,13 +170,33 @@ public class OutboxRelay {
         return ((Number) rows.get(0).get("applied_version")).longValue();
     }
 
+    /**
+     * Insert the inbox row if new. When it already exists, compare the stored
+     * digest with the incoming one (C5-A1-07): identical means a legitimate
+     * replay, different means the same event id carries other content, which is
+     * recorded as a conflict and never silently treated as processed.
+     */
     private boolean markInbox(String eventKey, String payload, Instant now) {
+        String digest = sha256(payload);
         int inserted = jdbc.update("""
                 INSERT IGNORE INTO a1_inbox
                   (consumer, event_key, payload_digest, processed_at)
                 VALUES (?,?,?,?)
-                """, CONSUMER, eventKey, sha256(payload), toDb(now));
-        return inserted == 1;
+                """, CONSUMER, eventKey, digest, toDb(now));
+        if (inserted == 1) {
+            return true;
+        }
+        List<String> stored = jdbc.queryForList("""
+                SELECT payload_digest FROM a1_inbox WHERE consumer = ? AND event_key = ?
+                """, String.class, CONSUMER, eventKey);
+        if (!stored.isEmpty() && !stored.get(0).equals(digest)) {
+            jdbc.update("""
+                    INSERT IGNORE INTO a1_inbox_conflict
+                      (consumer, event_key, stored_digest, incoming_digest, detected_at)
+                    VALUES (?,?,?,?,?)
+                    """, CONSUMER, eventKey, stored.get(0), digest, toDb(now));
+        }
+        return false;
     }
 
     private void touchState(String aggregateType, String aggregateId, long version, Instant now) {

@@ -131,12 +131,14 @@ public class AuthService {
 
         String email = normalizeEmail(req.email());
         String digest = sha256("email:" + email);
+        String binding = requestDigest(email, req.purpose());
+        verifyBinding(req.requestKey(), "issue", binding);
 
         Optional<A1Dtos.IssueResponse> replay = replayIssue(req.requestKey());
         if (replay.isPresent()) {
             return replay.get();
         }
-        beginReceipt(req.requestKey(), "issue");
+        beginReceipt(req.requestKey(), "issue", binding);
 
         Instant now = Instant.now();
         enforceResendCooldown(digest, now);
@@ -212,6 +214,9 @@ public class AuthService {
         require(req.requestKey() != null && req.requestKey().length() >= 16,
                 "INVALID_REQUEST", "request_key is required");
 
+        String binding = requestDigest(challengeId, req.code());
+        verifyBinding(req.requestKey(), "verify", binding);
+
         Optional<A1Dtos.ReceiptResponse> replay = terminalReceipt(req.requestKey());
         if (replay.isPresent() && "VERIFIED".equals(replay.get().state())) {
             // A1R9-10: replaying a verify must not hand out another proof.
@@ -220,7 +225,7 @@ public class AuthService {
                     replay.get().resultCode() == null ? "LOGIN" : replay.get().resultCode(),
                     null, Instant.now().plus(PROOF_TTL));
         }
-        beginReceipt(req.requestKey(), "verify");
+        beginReceipt(req.requestKey(), "verify", binding);
 
         // Deliberately NOT locked with FOR UPDATE: the failure counter is written
         // in a separate transaction, and holding a row lock here would make that
@@ -293,6 +298,10 @@ public class AuthService {
         require(req.privacyNoticeVersion() != null && req.privacyNoticeVersion().length() == 26,
                 "PRIVACY_NOT_ACCEPTED", "privacy_notice_version is required");
 
+        String binding = requestDigest(req.proofRef(), req.termsVersion(),
+                req.privacyNoticeVersion(), req.confirmCreate());
+        verifyBinding(req.requestKey(), "register", binding);
+
         Optional<A1Dtos.ReceiptResponse> replay = terminalReceipt(req.requestKey());
         if (replay.isPresent()) {
             A1Dtos.ReceiptResponse r = replay.get();
@@ -303,7 +312,7 @@ public class AuthService {
                     created ? null : "reauth");
         }
 
-        beginReceipt(req.requestKey(), "register");
+        beginReceipt(req.requestKey(), "register", binding);
         Proof proof = consumeProof(req.proofRef());
 
         Optional<Identity> existing = identity(proof.emailDigest());
@@ -355,6 +364,9 @@ public class AuthService {
         require(req != null && req.requestKey() != null && req.requestKey().length() >= 16,
                 "INVALID_REQUEST", "request_key is required");
 
+        String binding = requestDigest(req.proofRef(), req.keepSignedIn());
+        verifyBinding(req.requestKey(), "login", binding);
+
         Optional<A1Dtos.ReceiptResponse> replay = terminalReceipt(req.requestKey());
         if (replay.isPresent()) {
             // A1R9-10: a replay must never mint a new session secret.
@@ -362,7 +374,7 @@ public class AuthService {
                     replay.get().requestId(), "SESSION_CREATED", null, List.of()), null);
         }
 
-        beginReceipt(req.requestKey(), "login");
+        beginReceipt(req.requestKey(), "login", binding);
         Proof proof = consumeProof(req.proofRef());
         Identity identity = identity(proof.emailDigest())
                 .orElseThrow(() -> new A1Exception("IDENTITY_NOT_FOUND",
@@ -438,13 +450,15 @@ public class AuthService {
         require(req != null && req.requestKey() != null && req.requestKey().length() >= 16,
                 "INVALID_REQUEST", "request_key is required");
 
+        verifyBinding(req.requestKey(), "logout", requestDigest("logout"));
+
         Optional<A1Dtos.ReceiptResponse> replay = terminalReceipt(req.requestKey());
         if (replay.isPresent()) {
             return new A1Dtos.LogoutResponse(replay.get().requestId(),
                     replay.get().resultCode() == null ? "ALREADY_REVOKED" : replay.get().resultCode());
         }
 
-        beginReceipt(req.requestKey(), "logout");
+        beginReceipt(req.requestKey(), "logout", requestDigest("logout"));
         String requestId = Ulid.next();
         if (cookieSecret == null || cookieSecret.isBlank()) {
             completeReceipt(req.requestKey(), "ALREADY_REVOKED", null, "ALREADY_REVOKED", 200);
@@ -605,13 +619,66 @@ public class AuthService {
         return receipt(requestKey).filter(r -> !"UNKNOWN".equals(r.state()));
     }
 
+    private record ReceiptRow(String requestId, String command, String state,
+                              String resultRef, String resultCode, Integer httpStatus,
+                              String digest) {
+    }
+
     /** Record intent before doing any work, so a crash leaves a visible UNKNOWN. */
-    private void beginReceipt(String requestKey, String command) {
+    private void beginReceipt(String requestKey, String command, String digest) {
         jdbc.update("""
                 INSERT IGNORE INTO a1_auth_receipts
-                  (environment, request_key, request_id, command, state, created_at)
-                VALUES (?,?,?,?,'UNKNOWN',?)
-                """, environment, requestKey, Ulid.next(), command, toDb(Instant.now()));
+                  (environment, request_key, request_id, command, request_digest, state, created_at)
+                VALUES (?,?,?,?,?,'UNKNOWN',?)
+                """, environment, requestKey, Ulid.next(), command, digest, toDb(Instant.now()));
+    }
+
+    /**
+     * C5-A1-06: a request key is bound to one command and one payload. Reusing a
+     * key for a different command or body must fail loudly instead of returning
+     * another request's outcome.
+     */
+    private void verifyBinding(String requestKey, String command, String digest) {
+        receiptRow(requestKey).ifPresent(row -> {
+            if (!command.equals(row.command())) {
+                throw new A1Exception("COMMAND_MISMATCH",
+                        "request_key was used for a different command", 409);
+            }
+            if (row.digest() != null && !digest.equals(row.digest())) {
+                throw new A1Exception("IDEMPOTENCY_KEY_REUSED",
+                        "request_key was used with a different payload", 409);
+            }
+        });
+    }
+
+    private Optional<ReceiptRow> receiptRow(String requestKey) {
+        List<Map<String, Object>> rows = jdbc.queryForList("""
+                SELECT request_id, command, state, result_ref, result_code,
+                       original_http_status, request_digest
+                FROM a1_auth_receipts WHERE environment = ? AND request_key = ?
+                """, environment, requestKey);
+        if (rows.isEmpty()) {
+            return Optional.empty();
+        }
+        Map<String, Object> r = rows.get(0);
+        Number status = (Number) r.get("original_http_status");
+        return Optional.of(new ReceiptRow(
+                String.valueOf(r.get("request_id")),
+                String.valueOf(r.get("command")),
+                String.valueOf(r.get("state")),
+                (String) r.get("result_ref"),
+                (String) r.get("result_code"),
+                status == null ? null : status.intValue(),
+                (String) r.get("request_digest")));
+    }
+
+    /** Stable digest over the command inputs; order is fixed per call site. */
+    private static String requestDigest(Object... parts) {
+        StringBuilder sb = new StringBuilder();
+        for (Object part : parts) {
+            sb.append(part == null ? "" : String.valueOf(part)).append('\u001f');
+        }
+        return sha256("req:" + sb);
     }
 
     /** Promote the intent row to its terminal outcome. */

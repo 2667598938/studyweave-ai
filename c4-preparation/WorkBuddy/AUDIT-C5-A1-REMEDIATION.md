@@ -15,8 +15,8 @@
 | C5-A1-03 | P1 | 已整改待补测 | OTP 换 SecureRandom；resend 冷却强制 |
 | C5-A1-04 | P1 | 已整改并验证 | A1 改为显式 profile；默认启动无 A1 bean/路由 |
 | C5-A1-05 | P1 | 部分 | guard 增加 profile 判断；Spring 最终配置校验未做 |
-| C5-A1-06 | P1 | 未整改 | 回执缺主体绑定与请求摘要校验 |
-| C5-A1-07 | P1 | 部分 | inbox 与投影同事务；同 ID 异 payload 未检测 |
+| C5-A1-06 | P1 | 已整改并验证 | 回执绑定命令与请求摘要，复用 key 冲突返回 409 |
+| C5-A1-07 | P1 | 已整改并验证 | 同 ID 异 payload 记入冲突表，不覆盖投影 |
 | C5-A1-08 | P1 | 部分 | 增加账号状态过滤与会话上限；cookie secure 待配置化 |
 | C5-A1-09 | P2 | 未整改 | optional JAR code=-1 与探针部分成功语义 |
 
@@ -99,16 +99,33 @@ datasource 与监听地址；表名 + 任意成功迁移不证明库身份。
 问题原文：`GET /auth/receipts/{requestKey}` 仅凭 key 返回，未校验 command/主体/请求摘要；
 跨命令同 key 可能返回错误结果；issue 重放重算时间而非原值。
 
-现状：未整改。回执表主键仍是 `(environment, request_key)`，没有主体维度，
-查询不校验调用者身份。这是下一批的首要项。
+整改：
+1. `V4` 给回执加 `request_digest CHAR(64)`，记录命令输入的规范化哈希；
+2. 每个命令在复用检查前调用 `verifyBinding`：command 不符返回 409 COMMAND_MISMATCH，
+   摘要不符返回 409 IDEMPOTENCY_KEY_REUSED；
+3. 回执仍按 `(environment, request_key)` 存储，但内容不再可跨命令/跨载荷复用。
+
+验证：`requestKeyIsBoundToCommandAndPayload`
+- 同 key 换邮箱 → 409 IDEMPOTENCY_KEY_REUSED；
+- 同 key 换命令 → 409 COMMAND_MISMATCH。
+
+仍未做：`GET /auth/receipts/{key}` 的调用者身份校验（无登录态时无法判定主体），
+以及 issue 重放返回原始时间为而非重算时间。
 
 ### C5-A1-07（P1）inbox 去重不等于投影原子
 
-已做：inbox 写入与投影状态更新在同一 `@Transactional` 内；重复投递 `INSERT IGNORE`
-返回 0 行即视为已处理。
+整改：
+1. inbox 写入与投影状态更新仍在同一 `@Transactional` 内；
+2. 新增 `V5 a1_inbox_conflict`；
+3. `markInbox` 在 `INSERT IGNORE` 返回 0 时比对已存摘要与来件摘要，
+   不同则写入冲突表且不覆盖投影；
+4. 新增 `auditConflicts()` 扫描 outbox 与 inbox 的同 key 摘要差异，
+   覆盖「pending 查询按 key 反连接、已见 key 不再复查」的盲区。
 
-未做：同一 `event_key` 携带不同 `payload` 时没有冲突检测与隔离，
-目前会静默按首次内容处理。审计要求的「同 ID 异 payload 摘要比对」缺失。
+验证：`inboxRecordsPayloadConflict`
+- 预置 inbox 摘要为 `{"k":"original"}`，outbox 放同 key 的 `{"k":"tampered"}`；
+- `auditConflicts()` 返回 ≥1，冲突表新增 1 行；
+- inbox 存储的摘要仍为原值，未被覆盖。
 
 ### C5-A1-08（P1）登录未过滤账号状态、无会话上限
 
@@ -130,8 +147,8 @@ datasource 与监听地址；表名 + 任意成功迁移不证明库身份。
 ```
 A0 StudyweaveA0ApplicationTests   2 PASS
 A0 A0DefaultProfileTest           3 PASS
-A1 A1FlowIntegrationTest          9 PASS
-合计 14/14 PASS
+A1 A1FlowIntegrationTest          11 PASS
+合计 16/16 PASS
 ```
 
 环境：JDK 21.0.2、MySQL 8.0.46（隔离库 studyweave_a0，127.0.0.1:13306）。
