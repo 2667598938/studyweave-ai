@@ -1,3 +1,6 @@
+# P12-03 私人资料、容量、安全及PDF候选已核验
+[61原转换](preparation/P12-03-DOCUMENT-PDF-STATE-TRACE.csv) 9b62b6ac5b348637a476b45fb70007f04248cf18；[工程合同](preparation/P12-03-DOCUMENT-PDF-CONTRACT.md) a7e9ff20564f8de370f180b98a8a386ca9e70a9a，均回读一致。上传默认仅本人合法阅读、强制安全扫描、独立AI许可、真实容量/版本、精确锚点及后签可信门已对账。P12-04图谱/卡片/R2视觉；实际NOT_RUN，原门保持。
+
 # P12-02 笔记、块、版本及冲突候选已核验
 [26转换](preparation/P12-02-NOTE-STATE-TRACE.csv) af9fdb37af660e86be7ec511c77b992f5f68a223；[工程合同](preparation/P12-02-NOTE-VERSION-CONTRACT.md) 65a41e99660d2b4e4962846fb38ce4de3dacf33c。两文件回读一致。原历史字段缺口、版本CAS、合并预览、AI差异及来源血缘已对账。全部实际NOT_RUN。P12-03私人资料/PDF。原门保持。
 
