@@ -1,0 +1,10 @@
+exit_code=0
+timestamp=20261204T205954Z
+database=MariaDB 10.11.14 (real DB; MySQL 8.0.46 formal rehearsal remains a separate open item)
+backend_command=mvn -B test (full reactor; STUDYWEAVE_DB_URL=jdbc:mysql://127.0.0.1:13306/studyweave_a0)
+backend_total=71 tests, 0 failures, 0 errors, 0 skipped, BUILD SUCCESS
+frontend_command=npx vitest run (apps/web)
+frontend_total=25 tests passed (2 files)
+frontend_build=npm run build -> vue-tsc + vite success
+scope=R8-01/02/03/04/05/06/08/09/10/11/14 remediation slices
+note=Developer self-test evidence only; NOT independent acceptance, NOT production verification.

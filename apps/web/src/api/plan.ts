@@ -32,6 +32,8 @@ export interface DaySummary {
   tasks: Task[]
   planned_minutes: number
   completed_minutes: number
+  /** Authoritative raw total; minutes are only a display projection. */
+  completed_seconds: number
 }
 
 export interface Stats {
@@ -40,12 +42,14 @@ export interface Stats {
   streak_days: number
   total_minutes: number
   active_goals: number
+  total_seconds: number
 }
 
 export interface HeatmapCell {
   date: string
   completed_tasks: number
   minutes: number
+  seconds: number
 }
 
 export interface Overview {
@@ -89,10 +93,29 @@ export const planApi = {
       body: { ...input, request_key: newRequestKey() },
     }),
 
-  completeTask: (taskId: string, spentSeconds: number, csrf: string) =>
+  /**
+   * Complete a task with a STABLE request key (R8-03): the caller persists the
+   * key with the pending operation and reuses it when retrying after a lost
+   * response, so the server replays the original result instead of treating
+   * the retry as a second completion.
+   *
+   * source/segmentId: TIMER evidence carries the server-bound segment id;
+   * MANUAL is an explicit minute declaration and sends no segment id.
+   */
+  completeTask: (
+    taskId: string,
+    evidence: { spentSeconds: number; source: 'TIMER' | 'MANUAL'; segmentId?: string },
+    requestKey: string,
+    csrf: string,
+  ) =>
     request<Task>(`/plan/tasks/${taskId}/complete`, {
       method: 'POST',
       csrf,
-      body: { spent_seconds: spentSeconds, request_key: newRequestKey() },
+      body: {
+        spent_seconds: evidence.spentSeconds,
+        request_key: requestKey,
+        source: evidence.source,
+        ...(evidence.segmentId ? { segment_id: evidence.segmentId } : {}),
+      },
     }),
 }

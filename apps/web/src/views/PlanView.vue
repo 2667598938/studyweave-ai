@@ -5,7 +5,7 @@ import FocusTimer from '../components/FocusTimer.vue'
 import Heatmap from '../components/Heatmap.vue'
 import StatePanel from '../components/StatePanel.vue'
 import { planApi } from '../api/plan'
-import { ApiError } from '../api/http'
+import { ApiError, newRequestKey } from '../api/http'
 import { useFocusStore } from '../stores/focus'
 import { usePlanStore } from '../stores/plan'
 import { useSessionStore } from '../stores/session'
@@ -111,6 +111,13 @@ const spentInput = ref(0)
 const completeSource = ref<'evidence' | 'manual'>('manual')
 /** 正在随完成框一起提交的证据段 id（避免提交期间被替换的段误消费）。 */
 const consumingSegmentId = ref('')
+/** 全局提交锁：同一时刻只允许一个完成请求，切换任务不会形成并发写。 */
+const submitting = ref(false)
+/**
+ * 未决操作的稳定请求键（R8-03）。同一个完成框从第一次提交起复用同一个键，
+ * 并按账号持久化到 sessionStorage；响应丢失/刷新后重试仍命中服务端原回执。
+ */
+const pendingRequestKey = ref('')
 
 const pendingEvidence = computed(() => focus.evidence)
 
@@ -122,8 +129,32 @@ const evidenceText = computed(() => {
   return `${minutes} 分 ${seconds} 秒（${e.seconds} 秒）`
 })
 
+function pendingStorageKey(): string {
+  return `studyweave.plan.pendingComplete.${session.profile?.user_id ?? 'anonymous'}`
+}
+
+interface PersistedPending {
+  taskId: string
+  requestKey: string
+  source: 'TIMER' | 'MANUAL'
+  segmentId: string
+  spentSeconds: number
+}
+
+function savePending(pending: PersistedPending | null) {
+  try {
+    if (pending) sessionStorage.setItem(pendingStorageKey(), JSON.stringify(pending))
+    else sessionStorage.removeItem(pendingStorageKey())
+  } catch {
+    // storage unavailable: the in-memory key still covers this session.
+  }
+}
+
 function startComplete(taskId: string, plannedMinutes: number) {
+  if (submitting.value) return
   completingId.value = taskId
+  pendingRequestKey.value = ''
+  consumingSegmentId.value = ''
   if (pendingEvidence.value) {
     completeSource.value = 'evidence'
     consumingSegmentId.value = pendingEvidence.value.segmentId
@@ -134,44 +165,97 @@ function startComplete(taskId: string, plannedMinutes: number) {
 }
 
 function useManualInput() {
+  if (submitting.value) return
   completeSource.value = 'manual'
 }
 
 function cancelComplete() {
+  if (submitting.value) return // in-flight context cannot be cancelled mid-flight
   completingId.value = ''
   consumingSegmentId.value = ''
+  pendingRequestKey.value = ''
 }
 
 /**
- * 只在回执成功后消费证据并关闭输入框（F11）：失败保留草稿与证据，可直接重试；
- * 证据按 segmentId 恰好消费一次（F04）。
+ * 只在回执成功后消费证据并关闭输入框（F11/R8-02）。
+ *
+ * 提交前把账号、任务、来源、段 ID、秒数和请求键全部冻结为不可变快照；
+ * await 之后不再读取任何可变表单状态。失败/未知保留快照、请求键与证据，
+ * 重试复用同一键；成功才消费该快照对应的段（恰好一次）。
  */
 async function confirmComplete(taskId: string) {
+  if (submitting.value) return
+
+  const userId = session.profile?.user_id ?? ''
+  const evidenceNow = pendingEvidence.value
+  let source: 'TIMER' | 'MANUAL'
+  let segmentId = ''
   let spentSeconds: number
-  if (completeSource.value === 'evidence' && pendingEvidence.value) {
-    if (pendingEvidence.value.segmentId !== consumingSegmentId.value) {
+
+  if (completeSource.value === 'evidence') {
+    if (!evidenceNow || evidenceNow.segmentId !== consumingSegmentId.value) {
       plan.actionError = '计时证据已变化，请重新选择。'
       return
     }
-    spentSeconds = pendingEvidence.value.seconds
+    source = 'TIMER'
+    segmentId = evidenceNow.segmentId
+    spentSeconds = evidenceNow.seconds
   } else {
     const minutes = spentInput.value
     if (!Number.isFinite(minutes) || !Number.isInteger(minutes) || minutes < 0 || minutes > 1440) {
       plan.actionError = '请输入 0–1440 的整数分钟。'
       return
     }
+    source = 'MANUAL'
     spentSeconds = minutes * 60
   }
 
-  const done = await plan.completeTask(taskId, spentSeconds)
-  if (done) {
-    if (completeSource.value === 'evidence') {
-      focus.consumeEvidence(consumingSegmentId.value)
+  if (!pendingRequestKey.value) pendingRequestKey.value = newRequestKey()
+  const requestKey = pendingRequestKey.value
+  const snapshot: PersistedPending = { taskId, requestKey, source, segmentId, spentSeconds }
+  savePending(snapshot)
+
+  submitting.value = true
+  if (source === 'TIMER' && segmentId) focus.lockEvidence(segmentId)
+  try {
+    const done = await plan.completeTask(
+      taskId,
+      { spentSeconds, source, ...(segmentId ? { segmentId } : {}) },
+      requestKey,
+    )
+    if (!done) return // failure / unknown: keep everything for a same-key retry
+
+    // Success: consume EXACTLY the segment captured in the snapshot, only if it
+    // is still the pending evidence. Never read the current form here.
+    if (source === 'TIMER' && segmentId) {
+      focus.consumeEvidence(segmentId)
     }
-    completingId.value = ''
+    savePending(null)
+    pendingRequestKey.value = ''
     consumingSegmentId.value = ''
+    if (completingId.value === taskId) completingId.value = ''
+  } finally {
+    if (source === 'TIMER' && segmentId) focus.unlockEvidence(segmentId)
+    submitting.value = false
   }
-  // 失败：保留输入框与证据，plan.actionError 已由 store 展示。
+}
+
+/** 刷新后恢复未决提交：保留同一请求键，用户确认后可安全重试。 */
+function restorePending() {
+  try {
+    const raw = sessionStorage.getItem(pendingStorageKey())
+    if (!raw) return
+    const pending = JSON.parse(raw) as PersistedPending
+    if (!pending || !pending.taskId || !pending.requestKey) return
+    completingId.value = pending.taskId
+    pendingRequestKey.value = pending.requestKey
+    consumingSegmentId.value = pending.segmentId ?? ''
+    completeSource.value = pending.source === 'TIMER' ? 'evidence' : 'manual'
+    spentInput.value = pending.source === 'MANUAL' ? pending.spentSeconds / 60 : spentInput.value
+    plan.actionError = '上次提交结果未知，已保留请求；请点「保存记录」用同一请求重试，不会重复累计。'
+  } catch {
+    // ignore corrupt pending state
+  }
 }
 
 function isToday(date: string): boolean {
@@ -193,6 +277,7 @@ onMounted(() => {
     return
   }
   if (plan.loadState === 'idle' || plan.loadState === 'error') plan.refresh()
+  restorePending()
 })
 </script>
 

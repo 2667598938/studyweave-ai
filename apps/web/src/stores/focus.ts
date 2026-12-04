@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia'
-import { computed, ref, watch } from 'vue'
+import { computed, nextTick, ref, watch } from 'vue'
 import { useSessionStore } from './session'
 
 /**
@@ -80,11 +80,26 @@ export const useFocusStore = defineStore('focus', () => {
   const evidence = ref<FocusEvidence | null>(null)
   /** 已消费段的 id（防止同段二次发出），环状保留最近 CONSUMED_HISTORY 个。 */
   const consumedSegmentIds = ref<string[]>([])
+  /**
+   * R8-05: while a completion request is in flight for a pending segment,
+   * that evidence is locked and a newly finished segment cannot replace it.
+   * PlanView calls lockEvidence(id) before the request and unlock in finally.
+   */
+  const lockedSegmentId = ref('')
   /** 显示用时钟；interval/visibilitychange 时刷新。 */
   const now = ref(Date.now())
 
   let ticker: ReturnType<typeof setInterval> | undefined
   let loadedKey = ''
+  /**
+   * The account that the CURRENT in-memory state belongs to. Saving is only
+   * allowed while the confirmed session still matches it: during a direct
+   * profile swap, stale watcher callbacks from A must not write A's cleared
+   * state into B's storage (R8-04).
+   */
+  let ownerUserId = ''
+  /** Suppress the watcher flush caused by load() assigning restored/default state. */
+  let suppressSaveUntilFlush = false
 
   // ------------------------------------------------------------ elapsed
 
@@ -220,7 +235,10 @@ export const useFocusStore = defineStore('focus', () => {
         beginSegment('break')
       } else {
         // 休息段自然结束：不产生证据，回到专注段等待用户开始。
-        endStretch()
+        // 清空累计值，否则下一次开始前的显示会扣掉休息秒数（R8-06）。
+        accumulatedMs.value = 0
+        stretchStartedAt.value = null
+        running.value = false
         pomodoroPhase.value = 'focus'
         segmentId.value = ''
         releaseTickerIfIdle()
@@ -250,9 +268,16 @@ export const useFocusStore = defineStore('focus', () => {
     segmentId.value = ''
     if (wasBreak) {
       pomodoroPhase.value = 'focus'
+      accumulatedMs.value = 0
       return null
     }
     if (seconds <= 0) return null
+    // Never overwrite evidence that is being submitted (R8-05); the newer
+    // segment is discarded from the pending slot but still counted as time
+    // only if the user explicitly records it manually later.
+    if (lockedSegmentId.value && evidence.value?.segmentId === lockedSegmentId.value) {
+      return null
+    }
     evidence.value = {
       segmentId: finishedId,
       mode: mode.value,
@@ -268,6 +293,9 @@ export const useFocusStore = defineStore('focus', () => {
     endStretch()
     segmentId.value = ''
     if (seconds <= 0) return
+    if (lockedSegmentId.value && evidence.value?.segmentId === lockedSegmentId.value) {
+      return
+    }
     evidence.value = {
       segmentId: finishedId,
       mode: mode.value,
@@ -294,9 +322,12 @@ export const useFocusStore = defineStore('focus', () => {
 
   function skipBreak() {
     if (mode.value !== 'pomodoro' || pomodoroPhase.value !== 'break') return
-    endStretch()
+    running.value = false
+    stretchStartedAt.value = null
+    accumulatedMs.value = 0
     segmentId.value = ''
     pomodoroPhase.value = 'focus'
+    releaseTickerIfIdle()
   }
 
   // ------------------------------------------------------------ evidence
@@ -316,7 +347,16 @@ export const useFocusStore = defineStore('focus', () => {
 
   /** 用户显式丢弃待使用证据（与任务无关地放弃这段计时）。 */
   function discardEvidence() {
+    if (lockedSegmentId.value) return // cannot discard while submitting
     evidence.value = null
+  }
+
+  function lockEvidence(id: string) {
+    if (evidence.value?.segmentId === id) lockedSegmentId.value = id
+  }
+
+  function unlockEvidence(id: string) {
+    if (lockedSegmentId.value === id) lockedSegmentId.value = ''
   }
 
   // ------------------------------------------------------------ input
@@ -351,7 +391,12 @@ export const useFocusStore = defineStore('focus', () => {
   }
 
   function save() {
+    if (suppressSaveUntilFlush) return
     if (typeof sessionStorage === 'undefined') return
+    if (!loadedKey || !ownerUserId) return
+    // Identity changed but load() has not run yet (or its watcher is still
+    // flushing): do not write this state under the new account.
+    if ((session.profile?.user_id ?? '') !== ownerUserId) return
     const payload: PersistedFocus = {
       v: 1,
       mode: mode.value,
@@ -366,18 +411,40 @@ export const useFocusStore = defineStore('focus', () => {
       savedAt: Date.now(),
     }
     try {
-      sessionStorage.setItem(storageKey(persistenceUser()), JSON.stringify(payload))
+      sessionStorage.setItem(loadedKey, JSON.stringify(payload))
     } catch {
       // 存储满/禁用时计时功能不受影响，只是刷新后不能恢复。
     }
   }
 
-  function persistenceUser(): string {
-    return session.profile?.user_id ?? 'anonymous'
+  function resetState() {
+    running.value = false
+    stretchStartedAt.value = null
+    segmentId.value = ''
+    accumulatedMs.value = 0
+    pomodoroPhase.value = 'focus'
+    cycles.value = 0
+    evidence.value = null
+    releaseTickerIfIdle()
   }
 
-  function load(key: string) {
+  /**
+   * R8-04: switching identity must FIRST discard the previous account's
+   * in-memory segment/evidence/ticker, even when the new account has no stored
+   * timer. Otherwise A's state survives into B and the save watcher can write
+   * it under B's key.
+   */
+  function load(key: string, userId: string) {
+    resetState()
     loadedKey = key
+    ownerUserId = userId
+    // Assignments below (and resetState) flush in the next microtask; skip
+    // that echo save so switching to an account with no stored timer leaves
+    // its storage empty until the user actually changes something.
+    suppressSaveUntilFlush = true
+    void nextTick(() => {
+      suppressSaveUntilFlush = false
+    })
     if (typeof sessionStorage === 'undefined') return
     try {
       const raw = sessionStorage.getItem(key)
@@ -401,14 +468,18 @@ export const useFocusStore = defineStore('focus', () => {
     }
   }
 
-  // 账号隔离：跟随会话身份加载/清理；登出或会话过期时丢弃计时与证据。
+  // 账号隔离：跟随会话身份加载/清理；登出、会话过期或直接切换 profile 时
+  // 都先清除旧账号状态。
   watch(
     () => session.profile?.user_id ?? '',
-    (userId) => {
-      if (!userId) return
+    (userId, previous) => {
+      if (!userId) {
+        if (previous) clearForSignOut()
+        return
+      }
       const key = storageKey(userId)
       if (key === loadedKey) return
-      load(key)
+      load(key, userId)
     },
     { immediate: true },
   )
@@ -430,6 +501,7 @@ export const useFocusStore = defineStore('focus', () => {
       }
     }
     loadedKey = ''
+    ownerUserId = ''
     running.value = false
     stretchStartedAt.value = null
     segmentId.value = ''
@@ -471,6 +543,8 @@ export const useFocusStore = defineStore('focus', () => {
     skipBreak,
     consumeEvidence,
     discardEvidence,
+    lockEvidence,
+    unlockEvidence,
     setCustomMinutes,
     clearForSignOut,
   }

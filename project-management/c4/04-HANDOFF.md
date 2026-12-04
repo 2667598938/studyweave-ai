@@ -1,3 +1,20 @@
+# GLM C5-R8 审计整改切片（2026-12-05，基线 `835ed8a`）
+
+- 范围：只处理 GLM 原责任的 PLAN/计时/迁移项，不覆盖 Codex 网关核心，不修改 main。对应独立审计 `b795175` 的 R8-01~14 中可在本切片闭合的部分。
+- R8-10（PLAN 幂等）：`plan_receipts` 增加 `request_hash/resource_id`（V16）；完成请求先 `SELECT ... FOR UPDATE` 锁任务行，同键同体重放原结果，同键异体/异任务返回 `REQUEST_KEY_REUSED` 409，不同键竞争同一任务只有一个 200、另一个 `TASK_ALREADY_DONE`；回执与业务效果同事务，失败回滚不留孤儿键。
+- R8-01（证据权威）：新增 `plan_focus_segments`（V16）。TIMER 请求携带 `segment_id`，库级 `(environment,user_id,segment_id)` 主键保证一段只能绑定一个任务；跨任务复用返回 `SEGMENT_ALREADY_CONSUMED`；MANUAL 不得携带段 ID。客户端时长仍不是服务端可信测量，服务端只做绑定/去重。
+- R8-03（未知结果恢复）：完成请求使用稳定 `request_key`，PlanView 按账号持久化未决操作（sessionStorage），刷新后保留同一键重试；服务端原回执重放，不新增累计。
+- R8-02（提交上下文）：提交前冻结任务/来源/段 ID/秒数/键，全局提交锁；await 后只使用快照，成功才消费对应段；失败保留。R8-05：提交中的证据段加锁，新段不得覆盖。
+- R8-04/R8-12（账号隔离）：focus store 在直接切换 profile 时先清空旧账号段/证据/计时器，保存按已加载身份校验；plan store 用身份代次丢弃换号后才返回的旧响应，切换时清空私有状态。
+- R8-11（任务/目标所有权）：V16 先检查存量跨所有者任务（有错即中止、不删改），再加 `(environment,goal_id,user_id)` 组合 FK，最后删旧 goal-only FK；目标计数子查询同时限定 `user_id`。
+- R8-14（统计口径）：DaySummary/Stats/HeatmapCell 增加权威 `*_seconds` 原始值，今日完成秒数改为先求和再除 60，与总量/热力图一致；原分钟字段保留为显示投影。
+- R8-06（边界）：休息自然结束、手动结束、跳过后立即清零累计，回到专注显示完整目标。
+- R8-08/R8-09（V15）：改为先加组合 FK 再删旧 FK，消除约束空窗；新增 `A1PlanOwnershipMigrationTest` 覆盖 V15/V16 每个 schema 变更边界、失败重跑、存量错绑拒绝与库级负例。
+- 测试证据：`tests/evidence/run-tests-20261204T205954Z-r8/`（后端 71 tests / 0 failures / 0 errors / 0 skipped，真实 MariaDB 10.11.14；前端 vitest 25/25；`vue-tsc`+vite build 成功）。新增 `PlanEvidenceIntegrationTest` 4 项与 `A1PlanOwnershipMigrationTest` 4 项。
+- 未闭合/边界：R8-07（系统时钟跳变的可靠单调时钟与用户确认策略）尚未实现；R8-13（计划归属日/完成日/证据日的时区口径）需原产品合同确认，未擅改；R8-03 的服务端「崩溃后未决操作对账」仍依赖任务行状态与同键重放，尚未做独立恢复调度；**MySQL 8.0.46 上的 V15/V16 故障注入复验待补**（本轮为 MariaDB）。以上均为开发自测，不构成独立验收。
+
+---
+
 # 当前有效交接：C5 · Kuka-T 50项 / ChatGPT 27项（Owner 2026-12-05确认）
 执行模型由GLM更换为Kuka-T，原77项任务池、50/27分工、文件所有权原则、真实依赖和正式验收机制不变。以[02任务责任表](02-TASK-OWNERSHIP.json)、[03文件归属](03-FILE-OWNERSHIP.md)、[16 C5规范](16-C5-AUTONOMOUS-DEVELOPMENT.md)为现行依据。下文GLM/WorkBuddy/Muse执行记录保留原文，不再代表当前主要开发执行者。
 实际开发交接基线：development/chatgpt-c4-core @ 51fde7a0009908ce09ba416e2bf492981c486b8b（每轮以真实最新HEAD为准）。独立审计入口：audit/e01-e03-20261204/reports/；接管时审计HEAD 5d892002e6b1e67332d0c18013014e7373537c4c。保留全部已有业务、核心研发、研究及审计成果；不得重置或强推，不修改main。

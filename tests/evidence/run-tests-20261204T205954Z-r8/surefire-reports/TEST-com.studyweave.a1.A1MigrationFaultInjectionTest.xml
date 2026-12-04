@@ -1,0 +1,1696 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report.xsd" version="3.0.2" name="com.studyweave.a1.A1MigrationFaultInjectionTest" time="18.68" tests="4" errors="0" skipped="0" failures="0" flakes="0">
+  <properties>
+    <property name="java.specification.version" value="25"/>
+    <property name="sun.jnu.encoding" value="UTF-8"/>
+    <property name="java.class.path" value="/workspace/studyweave-ai/apps/core/target/test-classes:/workspace/studyweave-ai/apps/core/target/classes:/root/.m2/repository/org/springframework/boot/spring-boot-starter-web/3.5.16/spring-boot-starter-web-3.5.16.jar:/root/.m2/repository/org/springframework/boot/spring-boot-starter/3.5.16/spring-boot-starter-3.5.16.jar:/root/.m2/repository/org/springframework/boot/spring-boot/3.5.16/spring-boot-3.5.16.jar:/root/.m2/repository/org/springframework/boot/spring-boot-autoconfigure/3.5.16/spring-boot-autoconfigure-3.5.16.jar:/root/.m2/repository/org/springframework/boot/spring-boot-starter-logging/3.5.16/spring-boot-starter-logging-3.5.16.jar:/root/.m2/repository/ch/qos/logback/logback-classic/1.5.34/logback-classic-1.5.34.jar:/root/.m2/repository/ch/qos/logback/logback-core/1.5.34/logback-core-1.5.34.jar:/root/.m2/repository/org/apache/logging/log4j/log4j-to-slf4j/2.24.3/log4j-to-slf4j-2.24.3.jar:/root/.m2/repository/org/apache/logging/log4j/log4j-api/2.24.3/log4j-api-2.24.3.jar:/root/.m2/repository/org/slf4j/jul-to-slf4j/2.0.18/jul-to-slf4j-2.0.18.jar:/root/.m2/repository/jakarta/annotation/jakarta.annotation-api/2.1.1/jakarta.annotation-api-2.1.1.jar:/root/.m2/repository/org/yaml/snakeyaml/2.4/snakeyaml-2.4.jar:/root/.m2/repository/org/springframework/boot/spring-boot-starter-json/3.5.16/spring-boot-starter-json-3.5.16.jar:/root/.m2/repository/com/fasterxml/jackson/core/jackson-databind/2.21.4/jackson-databind-2.21.4.jar:/root/.m2/repository/com/fasterxml/jackson/datatype/jackson-datatype-jdk8/2.21.4/jackson-datatype-jdk8-2.21.4.jar:/root/.m2/repository/com/fasterxml/jackson/module/jackson-module-parameter-names/2.21.4/jackson-module-parameter-names-2.21.4.jar:/root/.m2/repository/org/springframework/boot/spring-boot-starter-tomcat/3.5.16/spring-boot-starter-tomcat-3.5.16.jar:/root/.m2/repository/org/apache/tomcat/embed/tomcat-embed-core/10.1.55/tomcat-embed-core-10.1.55.jar:/root/.m2/repository/org/apache/tomcat/embed/tomcat-embed-el/10.1.55/tomcat-embed-el-10.1.55.jar:/root/.m2/repository/org/apache/tomcat/embed/tomcat-embed-websocket/10.1.55/tomcat-embed-websocket-10.1.55.jar:/root/.m2/repository/org/springframework/spring-web/6.2.19/spring-web-6.2.19.jar:/root/.m2/repository/org/springframework/spring-beans/6.2.19/spring-beans-6.2.19.jar:/root/.m2/repository/org/springframework/spring-webmvc/6.2.19/spring-webmvc-6.2.19.jar:/root/.m2/repository/org/springframework/spring-aop/6.2.19/spring-aop-6.2.19.jar:/root/.m2/repository/org/springframework/spring-context/6.2.19/spring-context-6.2.19.jar:/root/.m2/repository/org/springframework/spring-expression/6.2.19/spring-expression-6.2.19.jar:/root/.m2/repository/org/springframework/boot/spring-boot-starter-actuator/3.5.16/spring-boot-starter-actuator-3.5.16.jar:/root/.m2/repository/org/springframework/boot/spring-boot-actuator-autoconfigure/3.5.16/spring-boot-actuator-autoconfigure-3.5.16.jar:/root/.m2/repository/org/springframework/boot/spring-boot-actuator/3.5.16/spring-boot-actuator-3.5.16.jar:/root/.m2/repository/io/micrometer/micrometer-observation/1.15.12/micrometer-observation-1.15.12.jar:/root/.m2/repository/io/micrometer/micrometer-commons/1.15.12/micrometer-commons-1.15.12.jar:/root/.m2/repository/io/micrometer/micrometer-jakarta9/1.15.12/micrometer-jakarta9-1.15.12.jar:/root/.m2/repository/io/micrometer/micrometer-core/1.15.12/micrometer-core-1.15.12.jar:/root/.m2/repository/org/hdrhistogram/HdrHistogram/2.2.2/HdrHistogram-2.2.2.jar:/root/.m2/repository/org/latencyutils/LatencyUtils/2.0.3/LatencyUtils-2.0.3.jar:/root/.m2/repository/org/springframework/boot/spring-boot-starter-jdbc/3.5.16/spring-boot-starter-jdbc-3.5.16.jar:/root/.m2/repository/com/zaxxer/HikariCP/6.3.3/HikariCP-6.3.3.jar:/root/.m2/repository/org/slf4j/slf4j-api/2.0.18/slf4j-api-2.0.18.jar:/root/.m2/repository/org/springframework/spring-jdbc/6.2.19/spring-jdbc-6.2.19.jar:/root/.m2/repository/org/springframework/spring-tx/6.2.19/spring-tx-6.2.19.jar:/root/.m2/repository/org/flywaydb/flyway-core/11.7.2/flyway-core-11.7.2.jar:/root/.m2/repository/com/fasterxml/jackson/dataformat/jackson-dataformat-toml/2.21.4/jackson-dataformat-toml-2.21.4.jar:/root/.m2/repository/com/fasterxml/jackson/core/jackson-core/2.21.4/jackson-core-2.21.4.jar:/root/.m2/repository/com/fasterxml/jackson/datatype/jackson-datatype-jsr310/2.21.4/jackson-datatype-jsr310-2.21.4.jar:/root/.m2/repository/com/fasterxml/jackson/core/jackson-annotations/2.21/jackson-annotations-2.21.jar:/root/.m2/repository/org/flywaydb/flyway-mysql/11.7.2/flyway-mysql-11.7.2.jar:/root/.m2/repository/com/mysql/mysql-connector-j/9.7.0/mysql-connector-j-9.7.0.jar:/root/.m2/repository/org/springframework/boot/spring-boot-starter-test/3.5.16/spring-boot-starter-test-3.5.16.jar:/root/.m2/repository/org/springframework/boot/spring-boot-test/3.5.16/spring-boot-test-3.5.16.jar:/root/.m2/repository/org/springframework/boot/spring-boot-test-autoconfigure/3.5.16/spring-boot-test-autoconfigure-3.5.16.jar:/root/.m2/repository/com/jayway/jsonpath/json-path/2.9.0/json-path-2.9.0.jar:/root/.m2/repository/jakarta/xml/bind/jakarta.xml.bind-api/4.0.5/jakarta.xml.bind-api-4.0.5.jar:/root/.m2/repository/jakarta/activation/jakarta.activation-api/2.1.4/jakarta.activation-api-2.1.4.jar:/root/.m2/repository/net/minidev/json-smart/2.5.2/json-smart-2.5.2.jar:/root/.m2/repository/net/minidev/accessors-smart/2.5.2/accessors-smart-2.5.2.jar:/root/.m2/repository/org/ow2/asm/asm/9.7.1/asm-9.7.1.jar:/root/.m2/repository/org/assertj/assertj-core/3.27.7/assertj-core-3.27.7.jar:/root/.m2/repository/net/bytebuddy/byte-buddy/1.17.8/byte-buddy-1.17.8.jar:/root/.m2/repository/org/awaitility/awaitility/4.2.2/awaitility-4.2.2.jar:/root/.m2/repository/org/hamcrest/hamcrest/3.0/hamcrest-3.0.jar:/root/.m2/repository/org/junit/jupiter/junit-jupiter/5.12.2/junit-jupiter-5.12.2.jar:/root/.m2/repository/org/junit/jupiter/junit-jupiter-api/5.12.2/junit-jupiter-api-5.12.2.jar:/root/.m2/repository/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar:/root/.m2/repository/org/junit/platform/junit-platform-commons/1.12.2/junit-platform-commons-1.12.2.jar:/root/.m2/repository/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar:/root/.m2/repository/org/junit/jupiter/junit-jupiter-params/5.12.2/junit-jupiter-params-5.12.2.jar:/root/.m2/repository/org/junit/jupiter/junit-jupiter-engine/5.12.2/junit-jupiter-engine-5.12.2.jar:/root/.m2/repository/org/junit/platform/junit-platform-engine/1.12.2/junit-platform-engine-1.12.2.jar:/root/.m2/repository/org/mockito/mockito-core/5.17.0/mockito-core-5.17.0.jar:/root/.m2/repository/net/bytebuddy/byte-buddy-agent/1.17.8/byte-buddy-agent-1.17.8.jar:/root/.m2/repository/org/objenesis/objenesis/3.3/objenesis-3.3.jar:/root/.m2/repository/org/mockito/mockito-junit-jupiter/5.17.0/mockito-junit-jupiter-5.17.0.jar:/root/.m2/repository/org/skyscreamer/jsonassert/1.5.3/jsonassert-1.5.3.jar:/root/.m2/repository/com/vaadin/external/google/android-json/0.0.20131108.vaadin1/android-json-0.0.20131108.vaadin1.jar:/root/.m2/repository/org/springframework/spring-core/6.2.19/spring-core-6.2.19.jar:/root/.m2/repository/org/springframework/spring-jcl/6.2.19/spring-jcl-6.2.19.jar:/root/.m2/repository/org/springframework/spring-test/6.2.19/spring-test-6.2.19.jar:/root/.m2/repository/org/xmlunit/xmlunit-core/2.10.4/xmlunit-core-2.10.4.jar:"/>
+    <property name="java.vm.vendor" value="Eclipse Adoptium"/>
+    <property name="sun.arch.data.model" value="64"/>
+    <property name="java.vendor.url" value="https://adoptium.net/"/>
+    <property name="user.timezone" value="Asia/Shanghai"/>
+    <property name="os.name" value="Linux"/>
+    <property name="java.vm.specification.version" value="25"/>
+    <property name="APPLICATION_NAME" value="studyweave-core-a0"/>
+    <property name="sun.java.launcher" value="SUN_STANDARD"/>
+    <property name="sun.boot.library.path" value="/root/.local/share/mise/installs/java/25.0.4+101.0.LTS/lib"/>
+    <property name="sun.java.command" value="/workspace/studyweave-ai/apps/core/target/surefire/surefirebooter-20261205045850179_3.jar /workspace/studyweave-ai/apps/core/target/surefire 2026-12-05T04-58-50_106-jvmRun1 surefire-20261205045850179_1tmp surefire_0-20261205045850179_2tmp"/>
+    <property name="jdk.debug" value="release"/>
+    <property name="surefire.test.class.path" value="/workspace/studyweave-ai/apps/core/target/test-classes:/workspace/studyweave-ai/apps/core/target/classes:/root/.m2/repository/org/springframework/boot/spring-boot-starter-web/3.5.16/spring-boot-starter-web-3.5.16.jar:/root/.m2/repository/org/springframework/boot/spring-boot-starter/3.5.16/spring-boot-starter-3.5.16.jar:/root/.m2/repository/org/springframework/boot/spring-boot/3.5.16/spring-boot-3.5.16.jar:/root/.m2/repository/org/springframework/boot/spring-boot-autoconfigure/3.5.16/spring-boot-autoconfigure-3.5.16.jar:/root/.m2/repository/org/springframework/boot/spring-boot-starter-logging/3.5.16/spring-boot-starter-logging-3.5.16.jar:/root/.m2/repository/ch/qos/logback/logback-classic/1.5.34/logback-classic-1.5.34.jar:/root/.m2/repository/ch/qos/logback/logback-core/1.5.34/logback-core-1.5.34.jar:/root/.m2/repository/org/apache/logging/log4j/log4j-to-slf4j/2.24.3/log4j-to-slf4j-2.24.3.jar:/root/.m2/repository/org/apache/logging/log4j/log4j-api/2.24.3/log4j-api-2.24.3.jar:/root/.m2/repository/org/slf4j/jul-to-slf4j/2.0.18/jul-to-slf4j-2.0.18.jar:/root/.m2/repository/jakarta/annotation/jakarta.annotation-api/2.1.1/jakarta.annotation-api-2.1.1.jar:/root/.m2/repository/org/yaml/snakeyaml/2.4/snakeyaml-2.4.jar:/root/.m2/repository/org/springframework/boot/spring-boot-starter-json/3.5.16/spring-boot-starter-json-3.5.16.jar:/root/.m2/repository/com/fasterxml/jackson/core/jackson-databind/2.21.4/jackson-databind-2.21.4.jar:/root/.m2/repository/com/fasterxml/jackson/datatype/jackson-datatype-jdk8/2.21.4/jackson-datatype-jdk8-2.21.4.jar:/root/.m2/repository/com/fasterxml/jackson/module/jackson-module-parameter-names/2.21.4/jackson-module-parameter-names-2.21.4.jar:/root/.m2/repository/org/springframework/boot/spring-boot-starter-tomcat/3.5.16/spring-boot-starter-tomcat-3.5.16.jar:/root/.m2/repository/org/apache/tomcat/embed/tomcat-embed-core/10.1.55/tomcat-embed-core-10.1.55.jar:/root/.m2/repository/org/apache/tomcat/embed/tomcat-embed-el/10.1.55/tomcat-embed-el-10.1.55.jar:/root/.m2/repository/org/apache/tomcat/embed/tomcat-embed-websocket/10.1.55/tomcat-embed-websocket-10.1.55.jar:/root/.m2/repository/org/springframework/spring-web/6.2.19/spring-web-6.2.19.jar:/root/.m2/repository/org/springframework/spring-beans/6.2.19/spring-beans-6.2.19.jar:/root/.m2/repository/org/springframework/spring-webmvc/6.2.19/spring-webmvc-6.2.19.jar:/root/.m2/repository/org/springframework/spring-aop/6.2.19/spring-aop-6.2.19.jar:/root/.m2/repository/org/springframework/spring-context/6.2.19/spring-context-6.2.19.jar:/root/.m2/repository/org/springframework/spring-expression/6.2.19/spring-expression-6.2.19.jar:/root/.m2/repository/org/springframework/boot/spring-boot-starter-actuator/3.5.16/spring-boot-starter-actuator-3.5.16.jar:/root/.m2/repository/org/springframework/boot/spring-boot-actuator-autoconfigure/3.5.16/spring-boot-actuator-autoconfigure-3.5.16.jar:/root/.m2/repository/org/springframework/boot/spring-boot-actuator/3.5.16/spring-boot-actuator-3.5.16.jar:/root/.m2/repository/io/micrometer/micrometer-observation/1.15.12/micrometer-observation-1.15.12.jar:/root/.m2/repository/io/micrometer/micrometer-commons/1.15.12/micrometer-commons-1.15.12.jar:/root/.m2/repository/io/micrometer/micrometer-jakarta9/1.15.12/micrometer-jakarta9-1.15.12.jar:/root/.m2/repository/io/micrometer/micrometer-core/1.15.12/micrometer-core-1.15.12.jar:/root/.m2/repository/org/hdrhistogram/HdrHistogram/2.2.2/HdrHistogram-2.2.2.jar:/root/.m2/repository/org/latencyutils/LatencyUtils/2.0.3/LatencyUtils-2.0.3.jar:/root/.m2/repository/org/springframework/boot/spring-boot-starter-jdbc/3.5.16/spring-boot-starter-jdbc-3.5.16.jar:/root/.m2/repository/com/zaxxer/HikariCP/6.3.3/HikariCP-6.3.3.jar:/root/.m2/repository/org/slf4j/slf4j-api/2.0.18/slf4j-api-2.0.18.jar:/root/.m2/repository/org/springframework/spring-jdbc/6.2.19/spring-jdbc-6.2.19.jar:/root/.m2/repository/org/springframework/spring-tx/6.2.19/spring-tx-6.2.19.jar:/root/.m2/repository/org/flywaydb/flyway-core/11.7.2/flyway-core-11.7.2.jar:/root/.m2/repository/com/fasterxml/jackson/dataformat/jackson-dataformat-toml/2.21.4/jackson-dataformat-toml-2.21.4.jar:/root/.m2/repository/com/fasterxml/jackson/core/jackson-core/2.21.4/jackson-core-2.21.4.jar:/root/.m2/repository/com/fasterxml/jackson/datatype/jackson-datatype-jsr310/2.21.4/jackson-datatype-jsr310-2.21.4.jar:/root/.m2/repository/com/fasterxml/jackson/core/jackson-annotations/2.21/jackson-annotations-2.21.jar:/root/.m2/repository/org/flywaydb/flyway-mysql/11.7.2/flyway-mysql-11.7.2.jar:/root/.m2/repository/com/mysql/mysql-connector-j/9.7.0/mysql-connector-j-9.7.0.jar:/root/.m2/repository/org/springframework/boot/spring-boot-starter-test/3.5.16/spring-boot-starter-test-3.5.16.jar:/root/.m2/repository/org/springframework/boot/spring-boot-test/3.5.16/spring-boot-test-3.5.16.jar:/root/.m2/repository/org/springframework/boot/spring-boot-test-autoconfigure/3.5.16/spring-boot-test-autoconfigure-3.5.16.jar:/root/.m2/repository/com/jayway/jsonpath/json-path/2.9.0/json-path-2.9.0.jar:/root/.m2/repository/jakarta/xml/bind/jakarta.xml.bind-api/4.0.5/jakarta.xml.bind-api-4.0.5.jar:/root/.m2/repository/jakarta/activation/jakarta.activation-api/2.1.4/jakarta.activation-api-2.1.4.jar:/root/.m2/repository/net/minidev/json-smart/2.5.2/json-smart-2.5.2.jar:/root/.m2/repository/net/minidev/accessors-smart/2.5.2/accessors-smart-2.5.2.jar:/root/.m2/repository/org/ow2/asm/asm/9.7.1/asm-9.7.1.jar:/root/.m2/repository/org/assertj/assertj-core/3.27.7/assertj-core-3.27.7.jar:/root/.m2/repository/net/bytebuddy/byte-buddy/1.17.8/byte-buddy-1.17.8.jar:/root/.m2/repository/org/awaitility/awaitility/4.2.2/awaitility-4.2.2.jar:/root/.m2/repository/org/hamcrest/hamcrest/3.0/hamcrest-3.0.jar:/root/.m2/repository/org/junit/jupiter/junit-jupiter/5.12.2/junit-jupiter-5.12.2.jar:/root/.m2/repository/org/junit/jupiter/junit-jupiter-api/5.12.2/junit-jupiter-api-5.12.2.jar:/root/.m2/repository/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar:/root/.m2/repository/org/junit/platform/junit-platform-commons/1.12.2/junit-platform-commons-1.12.2.jar:/root/.m2/repository/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar:/root/.m2/repository/org/junit/jupiter/junit-jupiter-params/5.12.2/junit-jupiter-params-5.12.2.jar:/root/.m2/repository/org/junit/jupiter/junit-jupiter-engine/5.12.2/junit-jupiter-engine-5.12.2.jar:/root/.m2/repository/org/junit/platform/junit-platform-engine/1.12.2/junit-platform-engine-1.12.2.jar:/root/.m2/repository/org/mockito/mockito-core/5.17.0/mockito-core-5.17.0.jar:/root/.m2/repository/net/bytebuddy/byte-buddy-agent/1.17.8/byte-buddy-agent-1.17.8.jar:/root/.m2/repository/org/objenesis/objenesis/3.3/objenesis-3.3.jar:/root/.m2/repository/org/mockito/mockito-junit-jupiter/5.17.0/mockito-junit-jupiter-5.17.0.jar:/root/.m2/repository/org/skyscreamer/jsonassert/1.5.3/jsonassert-1.5.3.jar:/root/.m2/repository/com/vaadin/external/google/android-json/0.0.20131108.vaadin1/android-json-0.0.20131108.vaadin1.jar:/root/.m2/repository/org/springframework/spring-core/6.2.19/spring-core-6.2.19.jar:/root/.m2/repository/org/springframework/spring-jcl/6.2.19/spring-jcl-6.2.19.jar:/root/.m2/repository/org/springframework/spring-test/6.2.19/spring-test-6.2.19.jar:/root/.m2/repository/org/xmlunit/xmlunit-core/2.10.4/xmlunit-core-2.10.4.jar:"/>
+    <property name="sun.cpu.endian" value="little"/>
+    <property name="user.home" value="/root"/>
+    <property name="user.language" value="en"/>
+    <property name="java.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.version.date" value="2026-08-18"/>
+    <property name="java.home" value="/root/.local/share/mise/installs/java/25.0.4+101.0.LTS"/>
+    <property name="file.separator" value="/"/>
+    <property name="basedir" value="/workspace/studyweave-ai/apps/core"/>
+    <property name="java.vm.compressedOopsMode" value="32-bit"/>
+    <property name="line.separator" value="&#10;"/>
+    <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.specification.name" value="Java Platform API Specification"/>
+    <property name="FILE_LOG_CHARSET" value="UTF-8"/>
+    <property name="java.awt.headless" value="true"/>
+    <property name="surefire.real.class.path" value="/workspace/studyweave-ai/apps/core/target/surefire/surefirebooter-20261205045850179_3.jar"/>
+    <property name="polyglot.engine.WarnInterpreterOnly" value="false"/>
+    <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+    <property name="java.runtime.version" value="25.0.4.1+1-LTS"/>
+    <property name="user.name" value="root"/>
+    <property name="stdout.encoding" value="UTF-8"/>
+    <property name="path.separator" value=":"/>
+    <property name="os.version" value="5.15.120.byteatom-ck.16"/>
+    <property name="java.runtime.name" value="OpenJDK Runtime Environment"/>
+    <property name="file.encoding" value="UTF-8"/>
+    <property name="java.vm.name" value="OpenJDK 64-Bit Server VM"/>
+    <property name="java.vendor.version" value="Temurin-25.0.4.1+1"/>
+    <property name="localRepository" value="/root/.m2/repository"/>
+    <property name="java.vendor.url.bug" value="https://github.com/adoptium/adoptium-support/issues"/>
+    <property name="java.io.tmpdir" value="/tmp"/>
+    <property name="com.zaxxer.hikari.pool_number" value="3"/>
+    <property name="java.version" value="25.0.4.1"/>
+    <property name="user.dir" value="/workspace/studyweave-ai/apps/core"/>
+    <property name="os.arch" value="amd64"/>
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+    <property name="PID" value="19901"/>
+    <property name="CONSOLE_LOG_CHARSET" value="UTF-8"/>
+    <property name="native.encoding" value="UTF-8"/>
+    <property name="java.library.path" value="/app/lib:/usr/java/packages/lib:/usr/lib64:/lib64:/lib:/usr/lib"/>
+    <property name="java.vm.info" value="mixed mode, sharing"/>
+    <property name="stderr.encoding" value="UTF-8"/>
+    <property name="java.vendor" value="Eclipse Adoptium"/>
+    <property name="java.vm.version" value="25.0.4.1+1-LTS"/>
+    <property name="stdin.encoding" value="UTF-8"/>
+    <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
+    <property name="java.class.version" value="69.0"/>
+    <property name="LOGGED_APPLICATION_NAME" value="[studyweave-core-a0] "/>
+  </properties>
+  <testcase name="v14ReRunAfterSuccessfulUpgradeIsANoop" classname="com.studyweave.a1.A1MigrationFaultInjectionTest" time="0.585">
+    <system-out><![CDATA[2026-12-05T04:59:15.942+08:00  INFO 19901 --- [studyweave-core-a0] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://127.0.0.1:13306/studyweave_migtest_377b1927 (MySQL 5.5)
+2026-12-05T04:59:15.949+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table `studyweave_migtest_377b1927`.`flyway_schema_history` does not exist yet
+2026-12-05T04:59:15.950+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 16 migrations (execution time 00:00.004s)
+2026-12-05T04:59:15.955+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table `studyweave_migtest_377b1927`.`flyway_schema_history` ...
+2026-12-05T04:59:16.020+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `studyweave_migtest_377b1927`: << Empty Schema >>
+2026-12-05T04:59:16.026+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_377b1927` to version "1 - a1 core"
+2026-12-05T04:59:16.100+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_377b1927` to version "2 - a1 inbox"
+2026-12-05T04:59:16.107+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_377b1927` to version "3 - a1 projection state"
+2026-12-05T04:59:16.116+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_377b1927` to version "4 - a1 receipt binding"
+2026-12-05T04:59:16.129+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_377b1927` to version "5 - a1 inbox conflict"
+2026-12-05T04:59:16.136+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_377b1927` to version "6 - a1 resend guard"
+2026-12-05T04:59:16.141+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_377b1927` to version "7 - a1 proofs"
+2026-12-05T04:59:16.160+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_377b1927` to version "8 - a1 replacement intents"
+2026-12-05T04:59:16.171+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_377b1927` to version "9 - a1 proof consumption"
+2026-12-05T04:59:16.184+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 9 migrations to schema `studyweave_migtest_377b1927`, now at version v9 (execution time 00:00.114s)
+2026-12-05T04:59:16.200+08:00  INFO 19901 --- [studyweave-core-a0] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://127.0.0.1:13306/studyweave_migtest_377b1927 (MySQL 5.5)
+2026-12-05T04:59:16.204+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 16 migrations (execution time 00:00.002s)
+2026-12-05T04:59:16.205+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `studyweave_migtest_377b1927`: 9
+2026-12-05T04:59:16.206+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_377b1927` to version "10 - a1 proof digest"
+2026-12-05T04:59:16.274+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_377b1927` to version "11 - a1 identity claims"
+2026-12-05T04:59:16.284+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_377b1927` to version "12 - a1 replacement digest"
+2026-12-05T04:59:16.330+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_377b1927` to version "13 - plan core"
+2026-12-05T04:59:16.347+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_377b1927` to version "14 - a1 receipt replacement digest"
+2026-12-05T04:59:16.352+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_377b1927` to version "15 - a1 session identity ownership"
+2026-12-05T04:59:16.353+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:16.353+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:16.414+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_377b1927` to version "16 - plan evidence receipts ownership"
+2026-12-05T04:59:16.426+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:16.435+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:16.467+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 7 migrations to schema `studyweave_migtest_377b1927`, now at version v16 (execution time 00:00.233s)
+]]></system-out>
+  </testcase>
+  <testcase name="v12InterruptedAtEverySchemaChangeRecovers" classname="com.studyweave.a1.A1MigrationFaultInjectionTest" time="6.471">
+    <system-out><![CDATA[2026-12-05T04:59:16.515+08:00  INFO 19901 --- [studyweave-core-a0] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://127.0.0.1:13306/studyweave_migtest_3e1c5dad (MySQL 5.5)
+2026-12-05T04:59:16.518+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table `studyweave_migtest_3e1c5dad`.`flyway_schema_history` does not exist yet
+2026-12-05T04:59:16.518+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 16 migrations (execution time 00:00.001s)
+2026-12-05T04:59:16.520+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table `studyweave_migtest_3e1c5dad`.`flyway_schema_history` ...
+2026-12-05T04:59:16.531+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `studyweave_migtest_3e1c5dad`: << Empty Schema >>
+2026-12-05T04:59:16.533+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_3e1c5dad` to version "1 - a1 core"
+2026-12-05T04:59:16.565+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_3e1c5dad` to version "2 - a1 inbox"
+2026-12-05T04:59:16.571+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_3e1c5dad` to version "3 - a1 projection state"
+2026-12-05T04:59:16.580+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_3e1c5dad` to version "4 - a1 receipt binding"
+2026-12-05T04:59:16.595+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_3e1c5dad` to version "5 - a1 inbox conflict"
+2026-12-05T04:59:16.601+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_3e1c5dad` to version "6 - a1 resend guard"
+2026-12-05T04:59:16.606+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_3e1c5dad` to version "7 - a1 proofs"
+2026-12-05T04:59:16.613+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_3e1c5dad` to version "8 - a1 replacement intents"
+2026-12-05T04:59:16.621+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_3e1c5dad` to version "9 - a1 proof consumption"
+2026-12-05T04:59:16.633+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_3e1c5dad` to version "10 - a1 proof digest"
+2026-12-05T04:59:16.697+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_3e1c5dad` to version "11 - a1 identity claims"
+2026-12-05T04:59:16.703+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 11 migrations to schema `studyweave_migtest_3e1c5dad`, now at version v11 (execution time 00:00.137s)
+2026-12-05T04:59:16.737+08:00  INFO 19901 --- [studyweave-core-a0] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://127.0.0.1:13306/studyweave_migtest_3e1c5dad (MySQL 5.5)
+2026-12-05T04:59:16.755+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 16 migrations (execution time 00:00.002s)
+2026-12-05T04:59:16.756+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `studyweave_migtest_3e1c5dad`: 11
+2026-12-05T04:59:16.757+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_3e1c5dad` to version "12 - a1 replacement digest"
+2026-12-05T04:59:16.818+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_3e1c5dad` to version "13 - plan core"
+2026-12-05T04:59:16.833+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_3e1c5dad` to version "14 - a1 receipt replacement digest"
+2026-12-05T04:59:16.838+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_3e1c5dad` to version "15 - a1 session identity ownership"
+2026-12-05T04:59:16.838+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:16.839+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:16.922+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_3e1c5dad` to version "16 - plan evidence receipts ownership"
+2026-12-05T04:59:16.934+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:16.945+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:16.986+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 5 migrations to schema `studyweave_migtest_3e1c5dad`, now at version v16 (execution time 00:00.205s)
+2026-12-05T04:59:17.044+08:00  INFO 19901 --- [studyweave-core-a0] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://127.0.0.1:13306/studyweave_migtest_2c581e37 (MySQL 5.5)
+2026-12-05T04:59:17.048+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table `studyweave_migtest_2c581e37`.`flyway_schema_history` does not exist yet
+2026-12-05T04:59:17.048+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 16 migrations (execution time 00:00.001s)
+2026-12-05T04:59:17.050+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table `studyweave_migtest_2c581e37`.`flyway_schema_history` ...
+2026-12-05T04:59:17.132+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `studyweave_migtest_2c581e37`: << Empty Schema >>
+2026-12-05T04:59:17.134+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_2c581e37` to version "1 - a1 core"
+2026-12-05T04:59:17.174+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_2c581e37` to version "2 - a1 inbox"
+2026-12-05T04:59:17.182+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_2c581e37` to version "3 - a1 projection state"
+2026-12-05T04:59:17.192+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_2c581e37` to version "4 - a1 receipt binding"
+2026-12-05T04:59:17.214+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_2c581e37` to version "5 - a1 inbox conflict"
+2026-12-05T04:59:17.221+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_2c581e37` to version "6 - a1 resend guard"
+2026-12-05T04:59:17.227+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_2c581e37` to version "7 - a1 proofs"
+2026-12-05T04:59:17.237+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_2c581e37` to version "8 - a1 replacement intents"
+2026-12-05T04:59:17.246+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_2c581e37` to version "9 - a1 proof consumption"
+2026-12-05T04:59:17.258+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_2c581e37` to version "10 - a1 proof digest"
+2026-12-05T04:59:17.319+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_2c581e37` to version "11 - a1 identity claims"
+2026-12-05T04:59:17.325+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 11 migrations to schema `studyweave_migtest_2c581e37`, now at version v11 (execution time 00:00.155s)
+2026-12-05T04:59:17.345+08:00  INFO 19901 --- [studyweave-core-a0] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://127.0.0.1:13306/studyweave_migtest_2c581e37 (MySQL 5.5)
+2026-12-05T04:59:17.349+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 16 migrations (execution time 00:00.002s)
+2026-12-05T04:59:17.350+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `studyweave_migtest_2c581e37`: 11
+2026-12-05T04:59:17.351+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_2c581e37` to version "12 - a1 replacement digest"
+2026-12-05T04:59:17.352+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:17.402+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_2c581e37` to version "13 - plan core"
+2026-12-05T04:59:17.416+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_2c581e37` to version "14 - a1 receipt replacement digest"
+2026-12-05T04:59:17.421+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_2c581e37` to version "15 - a1 session identity ownership"
+2026-12-05T04:59:17.421+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:17.422+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:17.518+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_2c581e37` to version "16 - plan evidence receipts ownership"
+2026-12-05T04:59:17.545+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:17.570+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:17.645+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 5 migrations to schema `studyweave_migtest_2c581e37`, now at version v16 (execution time 00:00.276s)
+2026-12-05T04:59:17.748+08:00  INFO 19901 --- [studyweave-core-a0] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://127.0.0.1:13306/studyweave_migtest_f910ba28 (MySQL 5.5)
+2026-12-05T04:59:17.752+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table `studyweave_migtest_f910ba28`.`flyway_schema_history` does not exist yet
+2026-12-05T04:59:17.753+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 16 migrations (execution time 00:00.002s)
+2026-12-05T04:59:17.755+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table `studyweave_migtest_f910ba28`.`flyway_schema_history` ...
+2026-12-05T04:59:17.769+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `studyweave_migtest_f910ba28`: << Empty Schema >>
+2026-12-05T04:59:17.780+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_f910ba28` to version "1 - a1 core"
+2026-12-05T04:59:17.845+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_f910ba28` to version "2 - a1 inbox"
+2026-12-05T04:59:17.852+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_f910ba28` to version "3 - a1 projection state"
+2026-12-05T04:59:17.868+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_f910ba28` to version "4 - a1 receipt binding"
+2026-12-05T04:59:17.901+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_f910ba28` to version "5 - a1 inbox conflict"
+2026-12-05T04:59:17.910+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_f910ba28` to version "6 - a1 resend guard"
+2026-12-05T04:59:17.919+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_f910ba28` to version "7 - a1 proofs"
+2026-12-05T04:59:17.928+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_f910ba28` to version "8 - a1 replacement intents"
+2026-12-05T04:59:17.942+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_f910ba28` to version "9 - a1 proof consumption"
+2026-12-05T04:59:17.964+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_f910ba28` to version "10 - a1 proof digest"
+2026-12-05T04:59:18.103+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_f910ba28` to version "11 - a1 identity claims"
+2026-12-05T04:59:18.110+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 11 migrations to schema `studyweave_migtest_f910ba28`, now at version v11 (execution time 00:00.305s)
+2026-12-05T04:59:18.142+08:00  INFO 19901 --- [studyweave-core-a0] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://127.0.0.1:13306/studyweave_migtest_f910ba28 (MySQL 5.5)
+2026-12-05T04:59:18.145+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 16 migrations (execution time 00:00.002s)
+2026-12-05T04:59:18.147+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `studyweave_migtest_f910ba28`: 11
+2026-12-05T04:59:18.148+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_f910ba28` to version "12 - a1 replacement digest"
+2026-12-05T04:59:18.149+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:18.227+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_f910ba28` to version "13 - plan core"
+2026-12-05T04:59:18.257+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_f910ba28` to version "14 - a1 receipt replacement digest"
+2026-12-05T04:59:18.260+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_f910ba28` to version "15 - a1 session identity ownership"
+2026-12-05T04:59:18.260+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:18.261+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:18.393+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_f910ba28` to version "16 - plan evidence receipts ownership"
+2026-12-05T04:59:18.420+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:18.446+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:18.522+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 5 migrations to schema `studyweave_migtest_f910ba28`, now at version v16 (execution time 00:00.359s)
+2026-12-05T04:59:18.634+08:00  INFO 19901 --- [studyweave-core-a0] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://127.0.0.1:13306/studyweave_migtest_6b64fdd2 (MySQL 5.5)
+2026-12-05T04:59:18.639+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table `studyweave_migtest_6b64fdd2`.`flyway_schema_history` does not exist yet
+2026-12-05T04:59:18.639+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 16 migrations (execution time 00:00.001s)
+2026-12-05T04:59:18.642+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table `studyweave_migtest_6b64fdd2`.`flyway_schema_history` ...
+2026-12-05T04:59:18.654+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `studyweave_migtest_6b64fdd2`: << Empty Schema >>
+2026-12-05T04:59:18.655+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_6b64fdd2` to version "1 - a1 core"
+2026-12-05T04:59:18.719+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_6b64fdd2` to version "2 - a1 inbox"
+2026-12-05T04:59:18.727+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_6b64fdd2` to version "3 - a1 projection state"
+2026-12-05T04:59:18.743+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_6b64fdd2` to version "4 - a1 receipt binding"
+2026-12-05T04:59:18.774+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_6b64fdd2` to version "5 - a1 inbox conflict"
+2026-12-05T04:59:18.787+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_6b64fdd2` to version "6 - a1 resend guard"
+2026-12-05T04:59:18.793+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_6b64fdd2` to version "7 - a1 proofs"
+2026-12-05T04:59:18.804+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_6b64fdd2` to version "8 - a1 replacement intents"
+2026-12-05T04:59:18.818+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_6b64fdd2` to version "9 - a1 proof consumption"
+2026-12-05T04:59:18.839+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_6b64fdd2` to version "10 - a1 proof digest"
+2026-12-05T04:59:18.978+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_6b64fdd2` to version "11 - a1 identity claims"
+2026-12-05T04:59:18.987+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 11 migrations to schema `studyweave_migtest_6b64fdd2`, now at version v11 (execution time 00:00.295s)
+2026-12-05T04:59:19.044+08:00  INFO 19901 --- [studyweave-core-a0] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://127.0.0.1:13306/studyweave_migtest_6b64fdd2 (MySQL 5.5)
+2026-12-05T04:59:19.048+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 16 migrations (execution time 00:00.002s)
+2026-12-05T04:59:19.049+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `studyweave_migtest_6b64fdd2`: 11
+2026-12-05T04:59:19.051+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_6b64fdd2` to version "12 - a1 replacement digest"
+2026-12-05T04:59:19.052+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:19.053+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:19.101+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_6b64fdd2` to version "13 - plan core"
+2026-12-05T04:59:19.133+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_6b64fdd2` to version "14 - a1 receipt replacement digest"
+2026-12-05T04:59:19.137+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_6b64fdd2` to version "15 - a1 session identity ownership"
+2026-12-05T04:59:19.138+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:19.139+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:19.268+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_6b64fdd2` to version "16 - plan evidence receipts ownership"
+2026-12-05T04:59:19.296+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:19.323+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:19.399+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 5 migrations to schema `studyweave_migtest_6b64fdd2`, now at version v16 (execution time 00:00.331s)
+2026-12-05T04:59:19.497+08:00  INFO 19901 --- [studyweave-core-a0] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://127.0.0.1:13306/studyweave_migtest_fe209087 (MySQL 5.5)
+2026-12-05T04:59:19.499+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table `studyweave_migtest_fe209087`.`flyway_schema_history` does not exist yet
+2026-12-05T04:59:19.499+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 16 migrations (execution time 00:00.001s)
+2026-12-05T04:59:19.501+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table `studyweave_migtest_fe209087`.`flyway_schema_history` ...
+2026-12-05T04:59:19.515+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `studyweave_migtest_fe209087`: << Empty Schema >>
+2026-12-05T04:59:19.516+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_fe209087` to version "1 - a1 core"
+2026-12-05T04:59:19.594+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_fe209087` to version "2 - a1 inbox"
+2026-12-05T04:59:19.603+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_fe209087` to version "3 - a1 projection state"
+2026-12-05T04:59:19.618+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_fe209087` to version "4 - a1 receipt binding"
+2026-12-05T04:59:19.651+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_fe209087` to version "5 - a1 inbox conflict"
+2026-12-05T04:59:19.660+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_fe209087` to version "6 - a1 resend guard"
+2026-12-05T04:59:19.669+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_fe209087` to version "7 - a1 proofs"
+2026-12-05T04:59:19.680+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_fe209087` to version "8 - a1 replacement intents"
+2026-12-05T04:59:19.692+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_fe209087` to version "9 - a1 proof consumption"
+2026-12-05T04:59:19.714+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_fe209087` to version "10 - a1 proof digest"
+2026-12-05T04:59:19.854+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_fe209087` to version "11 - a1 identity claims"
+2026-12-05T04:59:19.863+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 11 migrations to schema `studyweave_migtest_fe209087`, now at version v11 (execution time 00:00.317s)
+2026-12-05T04:59:19.945+08:00  INFO 19901 --- [studyweave-core-a0] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://127.0.0.1:13306/studyweave_migtest_fe209087 (MySQL 5.5)
+2026-12-05T04:59:19.947+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 16 migrations (execution time 00:00.001s)
+2026-12-05T04:59:19.948+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `studyweave_migtest_fe209087`: 11
+2026-12-05T04:59:19.968+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_fe209087` to version "12 - a1 replacement digest"
+2026-12-05T04:59:19.970+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:19.971+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:19.971+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:19.991+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_fe209087` to version "13 - plan core"
+2026-12-05T04:59:20.029+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_fe209087` to version "14 - a1 receipt replacement digest"
+2026-12-05T04:59:20.033+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_fe209087` to version "15 - a1 session identity ownership"
+2026-12-05T04:59:20.033+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:20.034+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:20.147+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_fe209087` to version "16 - plan evidence receipts ownership"
+2026-12-05T04:59:20.174+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:20.201+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:20.276+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 5 migrations to schema `studyweave_migtest_fe209087`, now at version v16 (execution time 00:00.296s)
+2026-12-05T04:59:20.374+08:00  INFO 19901 --- [studyweave-core-a0] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://127.0.0.1:13306/studyweave_migtest_d5e9db64 (MySQL 5.5)
+2026-12-05T04:59:20.379+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table `studyweave_migtest_d5e9db64`.`flyway_schema_history` does not exist yet
+2026-12-05T04:59:20.379+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 16 migrations (execution time 00:00.004s)
+2026-12-05T04:59:20.381+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table `studyweave_migtest_d5e9db64`.`flyway_schema_history` ...
+2026-12-05T04:59:20.392+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `studyweave_migtest_d5e9db64`: << Empty Schema >>
+2026-12-05T04:59:20.394+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_d5e9db64` to version "1 - a1 core"
+2026-12-05T04:59:20.470+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_d5e9db64` to version "2 - a1 inbox"
+2026-12-05T04:59:20.477+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_d5e9db64` to version "3 - a1 projection state"
+2026-12-05T04:59:20.492+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_d5e9db64` to version "4 - a1 receipt binding"
+2026-12-05T04:59:20.525+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_d5e9db64` to version "5 - a1 inbox conflict"
+2026-12-05T04:59:20.534+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_d5e9db64` to version "6 - a1 resend guard"
+2026-12-05T04:59:20.544+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_d5e9db64` to version "7 - a1 proofs"
+2026-12-05T04:59:20.554+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_d5e9db64` to version "8 - a1 replacement intents"
+2026-12-05T04:59:20.568+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_d5e9db64` to version "9 - a1 proof consumption"
+2026-12-05T04:59:20.589+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_d5e9db64` to version "10 - a1 proof digest"
+2026-12-05T04:59:20.728+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_d5e9db64` to version "11 - a1 identity claims"
+2026-12-05T04:59:20.735+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 11 migrations to schema `studyweave_migtest_d5e9db64`, now at version v11 (execution time 00:00.307s)
+2026-12-05T04:59:20.833+08:00  INFO 19901 --- [studyweave-core-a0] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://127.0.0.1:13306/studyweave_migtest_d5e9db64 (MySQL 5.5)
+2026-12-05T04:59:20.838+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 16 migrations (execution time 00:00.002s)
+2026-12-05T04:59:20.844+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `studyweave_migtest_d5e9db64`: 11
+2026-12-05T04:59:20.845+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_d5e9db64` to version "12 - a1 replacement digest"
+2026-12-05T04:59:20.846+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:20.847+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:20.847+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:20.848+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:20.848+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:20.865+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_d5e9db64` to version "13 - plan core"
+2026-12-05T04:59:20.885+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_d5e9db64` to version "14 - a1 receipt replacement digest"
+2026-12-05T04:59:20.894+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_d5e9db64` to version "15 - a1 session identity ownership"
+2026-12-05T04:59:20.894+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:20.895+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:21.020+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_d5e9db64` to version "16 - plan evidence receipts ownership"
+2026-12-05T04:59:21.047+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:21.073+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:21.149+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 5 migrations to schema `studyweave_migtest_d5e9db64`, now at version v16 (execution time 00:00.281s)
+2026-12-05T04:59:21.247+08:00  INFO 19901 --- [studyweave-core-a0] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://127.0.0.1:13306/studyweave_migtest_5206b70f (MySQL 5.5)
+2026-12-05T04:59:21.250+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table `studyweave_migtest_5206b70f`.`flyway_schema_history` does not exist yet
+2026-12-05T04:59:21.251+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 16 migrations (execution time 00:00.001s)
+2026-12-05T04:59:21.252+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table `studyweave_migtest_5206b70f`.`flyway_schema_history` ...
+2026-12-05T04:59:21.265+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `studyweave_migtest_5206b70f`: << Empty Schema >>
+2026-12-05T04:59:21.266+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_5206b70f` to version "1 - a1 core"
+2026-12-05T04:59:21.345+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_5206b70f` to version "2 - a1 inbox"
+2026-12-05T04:59:21.354+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_5206b70f` to version "3 - a1 projection state"
+2026-12-05T04:59:21.370+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_5206b70f` to version "4 - a1 receipt binding"
+2026-12-05T04:59:21.403+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_5206b70f` to version "5 - a1 inbox conflict"
+2026-12-05T04:59:21.411+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_5206b70f` to version "6 - a1 resend guard"
+2026-12-05T04:59:21.419+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_5206b70f` to version "7 - a1 proofs"
+2026-12-05T04:59:21.430+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_5206b70f` to version "8 - a1 replacement intents"
+2026-12-05T04:59:21.443+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_5206b70f` to version "9 - a1 proof consumption"
+2026-12-05T04:59:21.464+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_5206b70f` to version "10 - a1 proof digest"
+2026-12-05T04:59:21.602+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_5206b70f` to version "11 - a1 identity claims"
+2026-12-05T04:59:21.610+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 11 migrations to schema `studyweave_migtest_5206b70f`, now at version v11 (execution time 00:00.313s)
+2026-12-05T04:59:21.725+08:00  INFO 19901 --- [studyweave-core-a0] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://127.0.0.1:13306/studyweave_migtest_5206b70f (MySQL 5.5)
+2026-12-05T04:59:21.732+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 16 migrations (execution time 00:00.005s)
+2026-12-05T04:59:21.733+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `studyweave_migtest_5206b70f`: 11
+2026-12-05T04:59:21.734+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_5206b70f` to version "12 - a1 replacement digest"
+2026-12-05T04:59:21.735+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:21.735+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:21.736+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:21.736+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:21.736+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:21.737+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:21.740+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_5206b70f` to version "13 - plan core"
+2026-12-05T04:59:21.753+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_5206b70f` to version "14 - a1 receipt replacement digest"
+2026-12-05T04:59:21.760+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_5206b70f` to version "15 - a1 session identity ownership"
+2026-12-05T04:59:21.760+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:21.761+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:21.890+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_5206b70f` to version "16 - plan evidence receipts ownership"
+2026-12-05T04:59:21.916+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:21.943+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:22.020+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 5 migrations to schema `studyweave_migtest_5206b70f`, now at version v16 (execution time 00:00.269s)
+2026-12-05T04:59:22.117+08:00  INFO 19901 --- [studyweave-core-a0] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://127.0.0.1:13306/studyweave_migtest_e450eab5 (MySQL 5.5)
+2026-12-05T04:59:22.121+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table `studyweave_migtest_e450eab5`.`flyway_schema_history` does not exist yet
+2026-12-05T04:59:22.121+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 16 migrations (execution time 00:00.002s)
+2026-12-05T04:59:22.123+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table `studyweave_migtest_e450eab5`.`flyway_schema_history` ...
+2026-12-05T04:59:22.135+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `studyweave_migtest_e450eab5`: << Empty Schema >>
+2026-12-05T04:59:22.137+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_e450eab5` to version "1 - a1 core"
+2026-12-05T04:59:22.215+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_e450eab5` to version "2 - a1 inbox"
+2026-12-05T04:59:22.222+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_e450eab5` to version "3 - a1 projection state"
+2026-12-05T04:59:22.239+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_e450eab5` to version "4 - a1 receipt binding"
+2026-12-05T04:59:22.272+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_e450eab5` to version "5 - a1 inbox conflict"
+2026-12-05T04:59:22.280+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_e450eab5` to version "6 - a1 resend guard"
+2026-12-05T04:59:22.291+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_e450eab5` to version "7 - a1 proofs"
+2026-12-05T04:59:22.299+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_e450eab5` to version "8 - a1 replacement intents"
+2026-12-05T04:59:22.312+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_e450eab5` to version "9 - a1 proof consumption"
+2026-12-05T04:59:22.332+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_e450eab5` to version "10 - a1 proof digest"
+2026-12-05T04:59:22.471+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_e450eab5` to version "11 - a1 identity claims"
+2026-12-05T04:59:22.479+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 11 migrations to schema `studyweave_migtest_e450eab5`, now at version v11 (execution time 00:00.310s)
+2026-12-05T04:59:22.600+08:00  INFO 19901 --- [studyweave-core-a0] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://127.0.0.1:13306/studyweave_migtest_e450eab5 (MySQL 5.5)
+2026-12-05T04:59:22.603+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 16 migrations (execution time 00:00.001s)
+2026-12-05T04:59:22.604+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `studyweave_migtest_e450eab5`: 11
+2026-12-05T04:59:22.605+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_e450eab5` to version "12 - a1 replacement digest"
+2026-12-05T04:59:22.605+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:22.606+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:22.606+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:22.607+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:22.607+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:22.608+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:22.611+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_e450eab5` to version "13 - plan core"
+2026-12-05T04:59:22.627+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_e450eab5` to version "14 - a1 receipt replacement digest"
+2026-12-05T04:59:22.630+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_e450eab5` to version "15 - a1 session identity ownership"
+2026-12-05T04:59:22.630+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:22.631+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:22.757+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_e450eab5` to version "16 - plan evidence receipts ownership"
+2026-12-05T04:59:22.786+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:22.809+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:22.885+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 5 migrations to schema `studyweave_migtest_e450eab5`, now at version v16 (execution time 00:00.264s)
+]]></system-out>
+  </testcase>
+  <testcase name="v10WithAFailedHistoryRowRecoversAfterRepair" classname="com.studyweave.a1.A1MigrationFaultInjectionTest" time="0.879">
+    <system-out><![CDATA[2026-12-05T04:59:23.010+08:00  INFO 19901 --- [studyweave-core-a0] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://127.0.0.1:13306/studyweave_migtest_9a77cab6 (MySQL 5.5)
+2026-12-05T04:59:23.032+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table `studyweave_migtest_9a77cab6`.`flyway_schema_history` does not exist yet
+2026-12-05T04:59:23.032+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 16 migrations (execution time 00:00.010s)
+2026-12-05T04:59:23.035+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table `studyweave_migtest_9a77cab6`.`flyway_schema_history` ...
+2026-12-05T04:59:23.048+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `studyweave_migtest_9a77cab6`: << Empty Schema >>
+2026-12-05T04:59:23.051+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_9a77cab6` to version "1 - a1 core"
+2026-12-05T04:59:23.088+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_9a77cab6` to version "2 - a1 inbox"
+2026-12-05T04:59:23.097+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_9a77cab6` to version "3 - a1 projection state"
+2026-12-05T04:59:23.109+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_9a77cab6` to version "4 - a1 receipt binding"
+2026-12-05T04:59:23.140+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_9a77cab6` to version "5 - a1 inbox conflict"
+2026-12-05T04:59:23.148+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_9a77cab6` to version "6 - a1 resend guard"
+2026-12-05T04:59:23.157+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_9a77cab6` to version "7 - a1 proofs"
+2026-12-05T04:59:23.169+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_9a77cab6` to version "8 - a1 replacement intents"
+2026-12-05T04:59:23.183+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_9a77cab6` to version "9 - a1 proof consumption"
+2026-12-05T04:59:23.204+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 9 migrations to schema `studyweave_migtest_9a77cab6`, now at version v9 (execution time 00:00.125s)
+2026-12-05T04:59:23.280+08:00  INFO 19901 --- [studyweave-core-a0] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://127.0.0.1:13306/studyweave_migtest_9a77cab6 (MySQL 5.5)
+2026-12-05T04:59:23.288+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbRepair       : Successfully repaired schema history table `studyweave_migtest_9a77cab6`.`flyway_schema_history` (execution time 00:00.006s).
+2026-12-05T04:59:23.288+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbRepair       : Manual cleanup of the remaining effects of the failed migration may still be required.
+2026-12-05T04:59:23.293+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 16 migrations (execution time 00:00.001s)
+2026-12-05T04:59:23.294+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `studyweave_migtest_9a77cab6`: 9
+2026-12-05T04:59:23.295+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_9a77cab6` to version "10 - a1 proof digest"
+2026-12-05T04:59:23.296+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:23.297+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:23.298+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:23.358+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_9a77cab6` to version "11 - a1 identity claims"
+2026-12-05T04:59:23.366+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_9a77cab6` to version "12 - a1 replacement digest"
+2026-12-05T04:59:23.475+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_9a77cab6` to version "13 - plan core"
+2026-12-05T04:59:23.506+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_9a77cab6` to version "14 - a1 receipt replacement digest"
+2026-12-05T04:59:23.509+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_9a77cab6` to version "15 - a1 session identity ownership"
+2026-12-05T04:59:23.510+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:23.510+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:23.642+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_9a77cab6` to version "16 - plan evidence receipts ownership"
+2026-12-05T04:59:23.666+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:23.690+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:23.766+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 7 migrations to schema `studyweave_migtest_9a77cab6`, now at version v16 (execution time 00:00.445s)
+]]></system-out>
+  </testcase>
+  <testcase name="v10InterruptedAtEverySchemaChangeRecovers" classname="com.studyweave.a1.A1MigrationFaultInjectionTest" time="10.737">
+    <system-out><![CDATA[2026-12-05T04:59:23.864+08:00  INFO 19901 --- [studyweave-core-a0] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://127.0.0.1:13306/studyweave_migtest_a0387eb8 (MySQL 5.5)
+2026-12-05T04:59:23.866+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table `studyweave_migtest_a0387eb8`.`flyway_schema_history` does not exist yet
+2026-12-05T04:59:23.869+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 16 migrations (execution time 00:00.003s)
+2026-12-05T04:59:23.872+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table `studyweave_migtest_a0387eb8`.`flyway_schema_history` ...
+2026-12-05T04:59:23.884+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `studyweave_migtest_a0387eb8`: << Empty Schema >>
+2026-12-05T04:59:23.886+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_a0387eb8` to version "1 - a1 core"
+2026-12-05T04:59:23.962+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_a0387eb8` to version "2 - a1 inbox"
+2026-12-05T04:59:23.970+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_a0387eb8` to version "3 - a1 projection state"
+2026-12-05T04:59:23.987+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_a0387eb8` to version "4 - a1 receipt binding"
+2026-12-05T04:59:24.018+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_a0387eb8` to version "5 - a1 inbox conflict"
+2026-12-05T04:59:24.027+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_a0387eb8` to version "6 - a1 resend guard"
+2026-12-05T04:59:24.036+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_a0387eb8` to version "7 - a1 proofs"
+2026-12-05T04:59:24.046+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_a0387eb8` to version "8 - a1 replacement intents"
+2026-12-05T04:59:24.060+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_a0387eb8` to version "9 - a1 proof consumption"
+2026-12-05T04:59:24.081+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 9 migrations to schema `studyweave_migtest_a0387eb8`, now at version v9 (execution time 00:00.172s)
+2026-12-05T04:59:24.095+08:00  INFO 19901 --- [studyweave-core-a0] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://127.0.0.1:13306/studyweave_migtest_a0387eb8 (MySQL 5.5)
+2026-12-05T04:59:24.097+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 16 migrations (execution time 00:00.001s)
+2026-12-05T04:59:24.098+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `studyweave_migtest_a0387eb8`: 9
+2026-12-05T04:59:24.099+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_a0387eb8` to version "10 - a1 proof digest"
+2026-12-05T04:59:24.234+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_a0387eb8` to version "11 - a1 identity claims"
+2026-12-05T04:59:24.243+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_a0387eb8` to version "12 - a1 replacement digest"
+2026-12-05T04:59:24.351+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_a0387eb8` to version "13 - plan core"
+2026-12-05T04:59:24.380+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_a0387eb8` to version "14 - a1 receipt replacement digest"
+2026-12-05T04:59:24.384+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_a0387eb8` to version "15 - a1 session identity ownership"
+2026-12-05T04:59:24.384+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:24.384+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:24.516+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_a0387eb8` to version "16 - plan evidence receipts ownership"
+2026-12-05T04:59:24.542+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:24.567+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:24.645+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 7 migrations to schema `studyweave_migtest_a0387eb8`, now at version v16 (execution time 00:00.524s)
+2026-12-05T04:59:24.753+08:00  INFO 19901 --- [studyweave-core-a0] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://127.0.0.1:13306/studyweave_migtest_72b64189 (MySQL 5.5)
+2026-12-05T04:59:24.759+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table `studyweave_migtest_72b64189`.`flyway_schema_history` does not exist yet
+2026-12-05T04:59:24.759+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 16 migrations (execution time 00:00.004s)
+2026-12-05T04:59:24.762+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table `studyweave_migtest_72b64189`.`flyway_schema_history` ...
+2026-12-05T04:59:24.801+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `studyweave_migtest_72b64189`: << Empty Schema >>
+2026-12-05T04:59:24.802+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_72b64189` to version "1 - a1 core"
+2026-12-05T04:59:24.848+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_72b64189` to version "2 - a1 inbox"
+2026-12-05T04:59:24.854+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_72b64189` to version "3 - a1 projection state"
+2026-12-05T04:59:24.869+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_72b64189` to version "4 - a1 receipt binding"
+2026-12-05T04:59:24.900+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_72b64189` to version "5 - a1 inbox conflict"
+2026-12-05T04:59:24.909+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_72b64189` to version "6 - a1 resend guard"
+2026-12-05T04:59:24.916+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_72b64189` to version "7 - a1 proofs"
+2026-12-05T04:59:24.928+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_72b64189` to version "8 - a1 replacement intents"
+2026-12-05T04:59:24.941+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_72b64189` to version "9 - a1 proof consumption"
+2026-12-05T04:59:24.964+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 9 migrations to schema `studyweave_migtest_72b64189`, now at version v9 (execution time 00:00.132s)
+2026-12-05T04:59:25.000+08:00  INFO 19901 --- [studyweave-core-a0] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://127.0.0.1:13306/studyweave_migtest_72b64189 (MySQL 5.5)
+2026-12-05T04:59:25.020+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 16 migrations (execution time 00:00.019s)
+2026-12-05T04:59:25.053+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `studyweave_migtest_72b64189`: 9
+2026-12-05T04:59:25.063+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_72b64189` to version "10 - a1 proof digest"
+2026-12-05T04:59:25.075+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:25.239+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_72b64189` to version "11 - a1 identity claims"
+2026-12-05T04:59:25.301+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_72b64189` to version "12 - a1 replacement digest"
+2026-12-05T04:59:25.356+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_72b64189` to version "13 - plan core"
+2026-12-05T04:59:25.369+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_72b64189` to version "14 - a1 receipt replacement digest"
+2026-12-05T04:59:25.372+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_72b64189` to version "15 - a1 session identity ownership"
+2026-12-05T04:59:25.372+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:25.373+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:25.428+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_72b64189` to version "16 - plan evidence receipts ownership"
+2026-12-05T04:59:25.440+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:25.455+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:25.532+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 7 migrations to schema `studyweave_migtest_72b64189`, now at version v16 (execution time 00:00.410s)
+2026-12-05T04:59:25.635+08:00  INFO 19901 --- [studyweave-core-a0] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://127.0.0.1:13306/studyweave_migtest_74da9b72 (MySQL 5.5)
+2026-12-05T04:59:25.640+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table `studyweave_migtest_74da9b72`.`flyway_schema_history` does not exist yet
+2026-12-05T04:59:25.640+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 16 migrations (execution time 00:00.004s)
+2026-12-05T04:59:25.642+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table `studyweave_migtest_74da9b72`.`flyway_schema_history` ...
+2026-12-05T04:59:25.660+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `studyweave_migtest_74da9b72`: << Empty Schema >>
+2026-12-05T04:59:25.662+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_74da9b72` to version "1 - a1 core"
+2026-12-05T04:59:25.726+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_74da9b72` to version "2 - a1 inbox"
+2026-12-05T04:59:25.734+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_74da9b72` to version "3 - a1 projection state"
+2026-12-05T04:59:25.752+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_74da9b72` to version "4 - a1 receipt binding"
+2026-12-05T04:59:25.785+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_74da9b72` to version "5 - a1 inbox conflict"
+2026-12-05T04:59:25.794+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_74da9b72` to version "6 - a1 resend guard"
+2026-12-05T04:59:25.803+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_74da9b72` to version "7 - a1 proofs"
+2026-12-05T04:59:25.813+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_74da9b72` to version "8 - a1 replacement intents"
+2026-12-05T04:59:25.827+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_74da9b72` to version "9 - a1 proof consumption"
+2026-12-05T04:59:25.849+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 9 migrations to schema `studyweave_migtest_74da9b72`, now at version v9 (execution time 00:00.159s)
+2026-12-05T04:59:25.877+08:00  INFO 19901 --- [studyweave-core-a0] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://127.0.0.1:13306/studyweave_migtest_74da9b72 (MySQL 5.5)
+2026-12-05T04:59:25.880+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 16 migrations (execution time 00:00.001s)
+2026-12-05T04:59:25.881+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `studyweave_migtest_74da9b72`: 9
+2026-12-05T04:59:25.882+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_74da9b72` to version "10 - a1 proof digest"
+2026-12-05T04:59:25.883+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:26.001+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_74da9b72` to version "11 - a1 identity claims"
+2026-12-05T04:59:26.010+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_74da9b72` to version "12 - a1 replacement digest"
+2026-12-05T04:59:26.119+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_74da9b72` to version "13 - plan core"
+2026-12-05T04:59:26.149+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_74da9b72` to version "14 - a1 receipt replacement digest"
+2026-12-05T04:59:26.156+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_74da9b72` to version "15 - a1 session identity ownership"
+2026-12-05T04:59:26.157+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:26.157+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:26.284+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_74da9b72` to version "16 - plan evidence receipts ownership"
+2026-12-05T04:59:26.311+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:26.335+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:26.411+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 7 migrations to schema `studyweave_migtest_74da9b72`, now at version v16 (execution time 00:00.503s)
+2026-12-05T04:59:26.510+08:00  INFO 19901 --- [studyweave-core-a0] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://127.0.0.1:13306/studyweave_migtest_0d644957 (MySQL 5.5)
+2026-12-05T04:59:26.512+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table `studyweave_migtest_0d644957`.`flyway_schema_history` does not exist yet
+2026-12-05T04:59:26.513+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 16 migrations (execution time 00:00.001s)
+2026-12-05T04:59:26.514+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table `studyweave_migtest_0d644957`.`flyway_schema_history` ...
+2026-12-05T04:59:26.528+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `studyweave_migtest_0d644957`: << Empty Schema >>
+2026-12-05T04:59:26.530+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_0d644957` to version "1 - a1 core"
+2026-12-05T04:59:26.608+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_0d644957` to version "2 - a1 inbox"
+2026-12-05T04:59:26.618+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_0d644957` to version "3 - a1 projection state"
+2026-12-05T04:59:26.631+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_0d644957` to version "4 - a1 receipt binding"
+2026-12-05T04:59:26.665+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_0d644957` to version "5 - a1 inbox conflict"
+2026-12-05T04:59:26.672+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_0d644957` to version "6 - a1 resend guard"
+2026-12-05T04:59:26.681+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_0d644957` to version "7 - a1 proofs"
+2026-12-05T04:59:26.692+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_0d644957` to version "8 - a1 replacement intents"
+2026-12-05T04:59:26.705+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_0d644957` to version "9 - a1 proof consumption"
+2026-12-05T04:59:26.726+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 9 migrations to schema `studyweave_migtest_0d644957`, now at version v9 (execution time 00:00.170s)
+2026-12-05T04:59:26.807+08:00  INFO 19901 --- [studyweave-core-a0] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://127.0.0.1:13306/studyweave_migtest_0d644957 (MySQL 5.5)
+2026-12-05T04:59:26.811+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 16 migrations (execution time 00:00.002s)
+2026-12-05T04:59:26.812+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `studyweave_migtest_0d644957`: 9
+2026-12-05T04:59:26.813+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_0d644957` to version "10 - a1 proof digest"
+2026-12-05T04:59:26.816+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:26.820+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:26.888+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_0d644957` to version "11 - a1 identity claims"
+2026-12-05T04:59:26.898+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_0d644957` to version "12 - a1 replacement digest"
+2026-12-05T04:59:26.995+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_0d644957` to version "13 - plan core"
+2026-12-05T04:59:27.027+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_0d644957` to version "14 - a1 receipt replacement digest"
+2026-12-05T04:59:27.031+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_0d644957` to version "15 - a1 session identity ownership"
+2026-12-05T04:59:27.032+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:27.032+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:27.163+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_0d644957` to version "16 - plan evidence receipts ownership"
+2026-12-05T04:59:27.188+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:27.214+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:27.291+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 7 migrations to schema `studyweave_migtest_0d644957`, now at version v16 (execution time 00:00.449s)
+2026-12-05T04:59:27.392+08:00  INFO 19901 --- [studyweave-core-a0] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://127.0.0.1:13306/studyweave_migtest_4a5df53b (MySQL 5.5)
+2026-12-05T04:59:27.401+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table `studyweave_migtest_4a5df53b`.`flyway_schema_history` does not exist yet
+2026-12-05T04:59:27.401+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 16 migrations (execution time 00:00.007s)
+2026-12-05T04:59:27.403+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table `studyweave_migtest_4a5df53b`.`flyway_schema_history` ...
+2026-12-05T04:59:27.415+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `studyweave_migtest_4a5df53b`: << Empty Schema >>
+2026-12-05T04:59:27.420+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_4a5df53b` to version "1 - a1 core"
+2026-12-05T04:59:27.483+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_4a5df53b` to version "2 - a1 inbox"
+2026-12-05T04:59:27.491+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_4a5df53b` to version "3 - a1 projection state"
+2026-12-05T04:59:27.506+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_4a5df53b` to version "4 - a1 receipt binding"
+2026-12-05T04:59:27.538+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_4a5df53b` to version "5 - a1 inbox conflict"
+2026-12-05T04:59:27.548+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_4a5df53b` to version "6 - a1 resend guard"
+2026-12-05T04:59:27.558+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_4a5df53b` to version "7 - a1 proofs"
+2026-12-05T04:59:27.569+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_4a5df53b` to version "8 - a1 replacement intents"
+2026-12-05T04:59:27.580+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_4a5df53b` to version "9 - a1 proof consumption"
+2026-12-05T04:59:27.600+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 9 migrations to schema `studyweave_migtest_4a5df53b`, now at version v9 (execution time 00:00.154s)
+2026-12-05T04:59:27.675+08:00  INFO 19901 --- [studyweave-core-a0] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://127.0.0.1:13306/studyweave_migtest_4a5df53b (MySQL 5.5)
+2026-12-05T04:59:27.678+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 16 migrations (execution time 00:00.001s)
+2026-12-05T04:59:27.679+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `studyweave_migtest_4a5df53b`: 9
+2026-12-05T04:59:27.680+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_4a5df53b` to version "10 - a1 proof digest"
+2026-12-05T04:59:27.681+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:27.683+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:27.683+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:27.753+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_4a5df53b` to version "11 - a1 identity claims"
+2026-12-05T04:59:27.761+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_4a5df53b` to version "12 - a1 replacement digest"
+2026-12-05T04:59:27.871+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_4a5df53b` to version "13 - plan core"
+2026-12-05T04:59:27.903+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_4a5df53b` to version "14 - a1 receipt replacement digest"
+2026-12-05T04:59:27.906+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_4a5df53b` to version "15 - a1 session identity ownership"
+2026-12-05T04:59:27.906+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:27.907+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:28.042+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_4a5df53b` to version "16 - plan evidence receipts ownership"
+2026-12-05T04:59:28.067+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:28.093+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:28.168+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 7 migrations to schema `studyweave_migtest_4a5df53b`, now at version v16 (execution time 00:00.466s)
+2026-12-05T04:59:28.265+08:00  INFO 19901 --- [studyweave-core-a0] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://127.0.0.1:13306/studyweave_migtest_0b1eb5e9 (MySQL 5.5)
+2026-12-05T04:59:28.267+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table `studyweave_migtest_0b1eb5e9`.`flyway_schema_history` does not exist yet
+2026-12-05T04:59:28.267+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 16 migrations (execution time 00:00.001s)
+2026-12-05T04:59:28.269+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table `studyweave_migtest_0b1eb5e9`.`flyway_schema_history` ...
+2026-12-05T04:59:28.284+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `studyweave_migtest_0b1eb5e9`: << Empty Schema >>
+2026-12-05T04:59:28.285+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_0b1eb5e9` to version "1 - a1 core"
+2026-12-05T04:59:28.363+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_0b1eb5e9` to version "2 - a1 inbox"
+2026-12-05T04:59:28.371+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_0b1eb5e9` to version "3 - a1 projection state"
+2026-12-05T04:59:28.387+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_0b1eb5e9` to version "4 - a1 receipt binding"
+2026-12-05T04:59:28.420+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_0b1eb5e9` to version "5 - a1 inbox conflict"
+2026-12-05T04:59:28.428+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_0b1eb5e9` to version "6 - a1 resend guard"
+2026-12-05T04:59:28.437+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_0b1eb5e9` to version "7 - a1 proofs"
+2026-12-05T04:59:28.448+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_0b1eb5e9` to version "8 - a1 replacement intents"
+2026-12-05T04:59:28.460+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_0b1eb5e9` to version "9 - a1 proof consumption"
+2026-12-05T04:59:28.481+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 9 migrations to schema `studyweave_migtest_0b1eb5e9`, now at version v9 (execution time 00:00.172s)
+2026-12-05T04:59:28.569+08:00  INFO 19901 --- [studyweave-core-a0] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://127.0.0.1:13306/studyweave_migtest_0b1eb5e9 (MySQL 5.5)
+2026-12-05T04:59:28.572+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 16 migrations (execution time 00:00.002s)
+2026-12-05T04:59:28.573+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `studyweave_migtest_0b1eb5e9`: 9
+2026-12-05T04:59:28.575+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_0b1eb5e9` to version "10 - a1 proof digest"
+2026-12-05T04:59:28.576+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:28.576+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:28.577+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:28.578+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:28.578+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:28.633+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_0b1eb5e9` to version "11 - a1 identity claims"
+2026-12-05T04:59:28.643+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_0b1eb5e9` to version "12 - a1 replacement digest"
+2026-12-05T04:59:28.748+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_0b1eb5e9` to version "13 - plan core"
+2026-12-05T04:59:28.784+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_0b1eb5e9` to version "14 - a1 receipt replacement digest"
+2026-12-05T04:59:28.788+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_0b1eb5e9` to version "15 - a1 session identity ownership"
+2026-12-05T04:59:28.788+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:28.789+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:28.925+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_0b1eb5e9` to version "16 - plan evidence receipts ownership"
+2026-12-05T04:59:28.951+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:28.977+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:29.055+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 7 migrations to schema `studyweave_migtest_0b1eb5e9`, now at version v16 (execution time 00:00.454s)
+2026-12-05T04:59:29.162+08:00  INFO 19901 --- [studyweave-core-a0] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://127.0.0.1:13306/studyweave_migtest_00ce89f8 (MySQL 5.5)
+2026-12-05T04:59:29.166+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table `studyweave_migtest_00ce89f8`.`flyway_schema_history` does not exist yet
+2026-12-05T04:59:29.166+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 16 migrations (execution time 00:00.002s)
+2026-12-05T04:59:29.168+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table `studyweave_migtest_00ce89f8`.`flyway_schema_history` ...
+2026-12-05T04:59:29.179+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `studyweave_migtest_00ce89f8`: << Empty Schema >>
+2026-12-05T04:59:29.181+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_00ce89f8` to version "1 - a1 core"
+2026-12-05T04:59:29.246+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_00ce89f8` to version "2 - a1 inbox"
+2026-12-05T04:59:29.254+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_00ce89f8` to version "3 - a1 projection state"
+2026-12-05T04:59:29.272+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_00ce89f8` to version "4 - a1 receipt binding"
+2026-12-05T04:59:29.305+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_00ce89f8` to version "5 - a1 inbox conflict"
+2026-12-05T04:59:29.314+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_00ce89f8` to version "6 - a1 resend guard"
+2026-12-05T04:59:29.322+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_00ce89f8` to version "7 - a1 proofs"
+2026-12-05T04:59:29.340+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_00ce89f8` to version "8 - a1 replacement intents"
+2026-12-05T04:59:29.348+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_00ce89f8` to version "9 - a1 proof consumption"
+2026-12-05T04:59:29.366+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 9 migrations to schema `studyweave_migtest_00ce89f8`, now at version v9 (execution time 00:00.151s)
+2026-12-05T04:59:29.471+08:00  INFO 19901 --- [studyweave-core-a0] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://127.0.0.1:13306/studyweave_migtest_00ce89f8 (MySQL 5.5)
+2026-12-05T04:59:29.474+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 16 migrations (execution time 00:00.002s)
+2026-12-05T04:59:29.475+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `studyweave_migtest_00ce89f8`: 9
+2026-12-05T04:59:29.476+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_00ce89f8` to version "10 - a1 proof digest"
+2026-12-05T04:59:29.477+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:29.478+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:29.479+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:29.479+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:29.480+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:29.481+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:29.518+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_00ce89f8` to version "11 - a1 identity claims"
+2026-12-05T04:59:29.526+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_00ce89f8` to version "12 - a1 replacement digest"
+2026-12-05T04:59:29.633+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_00ce89f8` to version "13 - plan core"
+2026-12-05T04:59:29.664+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_00ce89f8` to version "14 - a1 receipt replacement digest"
+2026-12-05T04:59:29.667+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_00ce89f8` to version "15 - a1 session identity ownership"
+2026-12-05T04:59:29.668+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:29.668+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:29.802+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_00ce89f8` to version "16 - plan evidence receipts ownership"
+2026-12-05T04:59:29.830+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:29.856+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:29.933+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 7 migrations to schema `studyweave_migtest_00ce89f8`, now at version v16 (execution time 00:00.437s)
+2026-12-05T04:59:30.031+08:00  INFO 19901 --- [studyweave-core-a0] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://127.0.0.1:13306/studyweave_migtest_42a49e77 (MySQL 5.5)
+2026-12-05T04:59:30.033+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table `studyweave_migtest_42a49e77`.`flyway_schema_history` does not exist yet
+2026-12-05T04:59:30.033+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 16 migrations (execution time 00:00.001s)
+2026-12-05T04:59:30.035+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table `studyweave_migtest_42a49e77`.`flyway_schema_history` ...
+2026-12-05T04:59:30.049+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `studyweave_migtest_42a49e77`: << Empty Schema >>
+2026-12-05T04:59:30.051+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_42a49e77` to version "1 - a1 core"
+2026-12-05T04:59:30.127+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_42a49e77` to version "2 - a1 inbox"
+2026-12-05T04:59:30.136+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_42a49e77` to version "3 - a1 projection state"
+2026-12-05T04:59:30.151+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_42a49e77` to version "4 - a1 receipt binding"
+2026-12-05T04:59:30.185+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_42a49e77` to version "5 - a1 inbox conflict"
+2026-12-05T04:59:30.192+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_42a49e77` to version "6 - a1 resend guard"
+2026-12-05T04:59:30.201+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_42a49e77` to version "7 - a1 proofs"
+2026-12-05T04:59:30.211+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_42a49e77` to version "8 - a1 replacement intents"
+2026-12-05T04:59:30.225+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_42a49e77` to version "9 - a1 proof consumption"
+2026-12-05T04:59:30.247+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 9 migrations to schema `studyweave_migtest_42a49e77`, now at version v9 (execution time 00:00.172s)
+2026-12-05T04:59:30.354+08:00  INFO 19901 --- [studyweave-core-a0] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://127.0.0.1:13306/studyweave_migtest_42a49e77 (MySQL 5.5)
+2026-12-05T04:59:30.357+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 16 migrations (execution time 00:00.002s)
+2026-12-05T04:59:30.358+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `studyweave_migtest_42a49e77`: 9
+2026-12-05T04:59:30.361+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_42a49e77` to version "10 - a1 proof digest"
+2026-12-05T04:59:30.362+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:30.363+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:30.363+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:30.364+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:30.364+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:30.365+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:30.403+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_42a49e77` to version "11 - a1 identity claims"
+2026-12-05T04:59:30.410+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_42a49e77` to version "12 - a1 replacement digest"
+2026-12-05T04:59:30.517+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_42a49e77` to version "13 - plan core"
+2026-12-05T04:59:30.546+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_42a49e77` to version "14 - a1 receipt replacement digest"
+2026-12-05T04:59:30.549+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_42a49e77` to version "15 - a1 session identity ownership"
+2026-12-05T04:59:30.549+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:30.550+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:30.687+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_42a49e77` to version "16 - plan evidence receipts ownership"
+2026-12-05T04:59:30.713+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:30.738+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:30.816+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 7 migrations to schema `studyweave_migtest_42a49e77`, now at version v16 (execution time 00:00.431s)
+2026-12-05T04:59:30.922+08:00  INFO 19901 --- [studyweave-core-a0] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://127.0.0.1:13306/studyweave_migtest_4a2569c6 (MySQL 5.5)
+2026-12-05T04:59:30.926+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table `studyweave_migtest_4a2569c6`.`flyway_schema_history` does not exist yet
+2026-12-05T04:59:30.926+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 16 migrations (execution time 00:00.001s)
+2026-12-05T04:59:30.930+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table `studyweave_migtest_4a2569c6`.`flyway_schema_history` ...
+2026-12-05T04:59:30.946+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `studyweave_migtest_4a2569c6`: << Empty Schema >>
+2026-12-05T04:59:30.947+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_4a2569c6` to version "1 - a1 core"
+2026-12-05T04:59:31.093+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_4a2569c6` to version "2 - a1 inbox"
+2026-12-05T04:59:31.105+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_4a2569c6` to version "3 - a1 projection state"
+2026-12-05T04:59:31.121+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_4a2569c6` to version "4 - a1 receipt binding"
+2026-12-05T04:59:31.154+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_4a2569c6` to version "5 - a1 inbox conflict"
+2026-12-05T04:59:31.162+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_4a2569c6` to version "6 - a1 resend guard"
+2026-12-05T04:59:31.171+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_4a2569c6` to version "7 - a1 proofs"
+2026-12-05T04:59:31.182+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_4a2569c6` to version "8 - a1 replacement intents"
+2026-12-05T04:59:31.194+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_4a2569c6` to version "9 - a1 proof consumption"
+2026-12-05T04:59:31.215+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 9 migrations to schema `studyweave_migtest_4a2569c6`, now at version v9 (execution time 00:00.239s)
+2026-12-05T04:59:31.342+08:00  INFO 19901 --- [studyweave-core-a0] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://127.0.0.1:13306/studyweave_migtest_4a2569c6 (MySQL 5.5)
+2026-12-05T04:59:31.345+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 16 migrations (execution time 00:00.001s)
+2026-12-05T04:59:31.346+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `studyweave_migtest_4a2569c6`: 9
+2026-12-05T04:59:31.347+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_4a2569c6` to version "10 - a1 proof digest"
+2026-12-05T04:59:31.347+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:31.348+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:31.348+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:31.348+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:31.349+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:31.352+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:31.355+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:31.372+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_4a2569c6` to version "11 - a1 identity claims"
+2026-12-05T04:59:31.379+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_4a2569c6` to version "12 - a1 replacement digest"
+2026-12-05T04:59:31.485+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_4a2569c6` to version "13 - plan core"
+2026-12-05T04:59:31.516+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_4a2569c6` to version "14 - a1 receipt replacement digest"
+2026-12-05T04:59:31.520+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_4a2569c6` to version "15 - a1 session identity ownership"
+2026-12-05T04:59:31.521+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:31.521+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:31.652+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_4a2569c6` to version "16 - plan evidence receipts ownership"
+2026-12-05T04:59:31.680+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:31.705+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:31.783+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 7 migrations to schema `studyweave_migtest_4a2569c6`, now at version v16 (execution time 00:00.412s)
+2026-12-05T04:59:31.880+08:00  INFO 19901 --- [studyweave-core-a0] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://127.0.0.1:13306/studyweave_migtest_d01f6ee6 (MySQL 5.5)
+2026-12-05T04:59:31.883+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table `studyweave_migtest_d01f6ee6`.`flyway_schema_history` does not exist yet
+2026-12-05T04:59:31.884+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 16 migrations (execution time 00:00.002s)
+2026-12-05T04:59:31.886+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table `studyweave_migtest_d01f6ee6`.`flyway_schema_history` ...
+2026-12-05T04:59:31.897+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `studyweave_migtest_d01f6ee6`: << Empty Schema >>
+2026-12-05T04:59:31.898+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_d01f6ee6` to version "1 - a1 core"
+2026-12-05T04:59:31.977+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_d01f6ee6` to version "2 - a1 inbox"
+2026-12-05T04:59:31.986+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_d01f6ee6` to version "3 - a1 projection state"
+2026-12-05T04:59:32.034+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_d01f6ee6` to version "4 - a1 receipt binding"
+2026-12-05T04:59:32.066+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_d01f6ee6` to version "5 - a1 inbox conflict"
+2026-12-05T04:59:32.075+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_d01f6ee6` to version "6 - a1 resend guard"
+2026-12-05T04:59:32.084+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_d01f6ee6` to version "7 - a1 proofs"
+2026-12-05T04:59:32.095+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_d01f6ee6` to version "8 - a1 replacement intents"
+2026-12-05T04:59:32.107+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_d01f6ee6` to version "9 - a1 proof consumption"
+2026-12-05T04:59:32.130+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 9 migrations to schema `studyweave_migtest_d01f6ee6`, now at version v9 (execution time 00:00.208s)
+2026-12-05T04:59:32.273+08:00  INFO 19901 --- [studyweave-core-a0] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://127.0.0.1:13306/studyweave_migtest_d01f6ee6 (MySQL 5.5)
+2026-12-05T04:59:32.281+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 16 migrations (execution time 00:00.006s)
+2026-12-05T04:59:32.282+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `studyweave_migtest_d01f6ee6`: 9
+2026-12-05T04:59:32.283+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_d01f6ee6` to version "10 - a1 proof digest"
+2026-12-05T04:59:32.284+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:32.285+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:32.285+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:32.285+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:32.286+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:32.287+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:32.288+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:32.288+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:32.297+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_d01f6ee6` to version "11 - a1 identity claims"
+2026-12-05T04:59:32.304+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_d01f6ee6` to version "12 - a1 replacement digest"
+2026-12-05T04:59:32.399+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_d01f6ee6` to version "13 - plan core"
+2026-12-05T04:59:32.430+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_d01f6ee6` to version "14 - a1 receipt replacement digest"
+2026-12-05T04:59:32.433+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_d01f6ee6` to version "15 - a1 session identity ownership"
+2026-12-05T04:59:32.434+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:32.434+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:32.564+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_d01f6ee6` to version "16 - plan evidence receipts ownership"
+2026-12-05T04:59:32.591+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:32.615+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:32.689+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 7 migrations to schema `studyweave_migtest_d01f6ee6`, now at version v16 (execution time 00:00.385s)
+2026-12-05T04:59:32.791+08:00  INFO 19901 --- [studyweave-core-a0] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://127.0.0.1:13306/studyweave_migtest_cb51680a (MySQL 5.5)
+2026-12-05T04:59:32.794+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table `studyweave_migtest_cb51680a`.`flyway_schema_history` does not exist yet
+2026-12-05T04:59:32.794+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 16 migrations (execution time 00:00.001s)
+2026-12-05T04:59:32.799+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table `studyweave_migtest_cb51680a`.`flyway_schema_history` ...
+2026-12-05T04:59:32.861+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `studyweave_migtest_cb51680a`: << Empty Schema >>
+2026-12-05T04:59:32.862+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_cb51680a` to version "1 - a1 core"
+2026-12-05T04:59:32.897+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_cb51680a` to version "2 - a1 inbox"
+2026-12-05T04:59:32.903+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_cb51680a` to version "3 - a1 projection state"
+2026-12-05T04:59:32.918+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_cb51680a` to version "4 - a1 receipt binding"
+2026-12-05T04:59:32.941+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_cb51680a` to version "5 - a1 inbox conflict"
+2026-12-05T04:59:32.950+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_cb51680a` to version "6 - a1 resend guard"
+2026-12-05T04:59:32.959+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_cb51680a` to version "7 - a1 proofs"
+2026-12-05T04:59:32.970+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_cb51680a` to version "8 - a1 replacement intents"
+2026-12-05T04:59:32.983+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_cb51680a` to version "9 - a1 proof consumption"
+2026-12-05T04:59:33.053+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 9 migrations to schema `studyweave_migtest_cb51680a`, now at version v9 (execution time 00:00.165s)
+2026-12-05T04:59:33.213+08:00  INFO 19901 --- [studyweave-core-a0] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://127.0.0.1:13306/studyweave_migtest_cb51680a (MySQL 5.5)
+2026-12-05T04:59:33.220+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 16 migrations (execution time 00:00.004s)
+2026-12-05T04:59:33.222+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `studyweave_migtest_cb51680a`: 9
+2026-12-05T04:59:33.223+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_cb51680a` to version "10 - a1 proof digest"
+2026-12-05T04:59:33.224+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:33.225+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:33.225+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:33.226+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:33.226+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:33.227+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:33.227+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:33.228+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:33.228+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:33.229+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:33.236+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_cb51680a` to version "11 - a1 identity claims"
+2026-12-05T04:59:33.243+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_cb51680a` to version "12 - a1 replacement digest"
+2026-12-05T04:59:33.321+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_cb51680a` to version "13 - plan core"
+2026-12-05T04:59:33.355+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_cb51680a` to version "14 - a1 receipt replacement digest"
+2026-12-05T04:59:33.362+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_cb51680a` to version "15 - a1 session identity ownership"
+2026-12-05T04:59:33.362+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:33.362+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:33.490+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_cb51680a` to version "16 - plan evidence receipts ownership"
+2026-12-05T04:59:33.517+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:33.542+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:33.618+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 7 migrations to schema `studyweave_migtest_cb51680a`, now at version v16 (execution time 00:00.367s)
+2026-12-05T04:59:33.721+08:00  INFO 19901 --- [studyweave-core-a0] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://127.0.0.1:13306/studyweave_migtest_70f719c8 (MySQL 5.5)
+2026-12-05T04:59:33.724+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table `studyweave_migtest_70f719c8`.`flyway_schema_history` does not exist yet
+2026-12-05T04:59:33.725+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 16 migrations (execution time 00:00.003s)
+2026-12-05T04:59:33.727+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table `studyweave_migtest_70f719c8`.`flyway_schema_history` ...
+2026-12-05T04:59:33.741+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `studyweave_migtest_70f719c8`: << Empty Schema >>
+2026-12-05T04:59:33.742+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_70f719c8` to version "1 - a1 core"
+2026-12-05T04:59:33.813+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_70f719c8` to version "2 - a1 inbox"
+2026-12-05T04:59:33.822+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_70f719c8` to version "3 - a1 projection state"
+2026-12-05T04:59:33.838+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_70f719c8` to version "4 - a1 receipt binding"
+2026-12-05T04:59:33.871+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_70f719c8` to version "5 - a1 inbox conflict"
+2026-12-05T04:59:33.879+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_70f719c8` to version "6 - a1 resend guard"
+2026-12-05T04:59:33.888+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_70f719c8` to version "7 - a1 proofs"
+2026-12-05T04:59:33.899+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_70f719c8` to version "8 - a1 replacement intents"
+2026-12-05T04:59:33.911+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_70f719c8` to version "9 - a1 proof consumption"
+2026-12-05T04:59:33.934+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 9 migrations to schema `studyweave_migtest_70f719c8`, now at version v9 (execution time 00:00.166s)
+2026-12-05T04:59:34.091+08:00  INFO 19901 --- [studyweave-core-a0] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://127.0.0.1:13306/studyweave_migtest_70f719c8 (MySQL 5.5)
+2026-12-05T04:59:34.095+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 16 migrations (execution time 00:00.002s)
+2026-12-05T04:59:34.095+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `studyweave_migtest_70f719c8`: 9
+2026-12-05T04:59:34.097+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_70f719c8` to version "10 - a1 proof digest"
+2026-12-05T04:59:34.098+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:34.098+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:34.099+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:34.099+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:34.099+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:34.100+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:34.100+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:34.101+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:34.101+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:34.101+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:34.104+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_70f719c8` to version "11 - a1 identity claims"
+2026-12-05T04:59:34.110+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_70f719c8` to version "12 - a1 replacement digest"
+2026-12-05T04:59:34.206+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_70f719c8` to version "13 - plan core"
+2026-12-05T04:59:34.238+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_70f719c8` to version "14 - a1 receipt replacement digest"
+2026-12-05T04:59:34.241+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_70f719c8` to version "15 - a1 session identity ownership"
+2026-12-05T04:59:34.241+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:34.242+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:34.375+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Migrating schema `studyweave_migtest_70f719c8` to version "16 - plan evidence receipts ownership"
+2026-12-05T04:59:34.403+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:34.428+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.c.i.s.DefaultSqlScriptExecutor       : +---+
+| 1 |
++---+
+| 1 |
++---+
+
+2026-12-05T04:59:34.503+08:00  INFO 19901 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Successfully applied 7 migrations to schema `studyweave_migtest_70f719c8`, now at version v16 (execution time 00:00.388s)
+]]></system-out>
+  </testcase>
+</testsuite>

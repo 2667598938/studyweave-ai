@@ -336,6 +336,30 @@ describe('persistence and account isolation (F07)', () => {
     expect(second.focus.evidence).toBeNull()
   })
 
+  it('a DIRECT profile swap on the same store clears A before loading B (R8-04)', async () => {
+    const { session, focus } = setup('user-1')
+    focus.switchMode('stopwatch')
+    focus.start()
+    vi.setSystemTime(START + 5_000)
+    focus.endSegment()
+    const aSegment = focus.evidence!.segmentId
+    await nextTick()
+    expect(aSegment).toBeTruthy()
+
+    // Same pinia/session store: restore()/acceptSession() can replace the
+    // profile while status stays 'authenticated'.
+    session.profile = { ...session.profile!, user_id: 'user-2' }
+    await nextTick()
+
+    expect(focus.running).toBe(false)
+    expect(focus.segmentId).toBe('')
+    expect(focus.evidence).toBeNull()
+    expect(sessionStorage.getItem('studyweave.focus.v1.user-2')).toBeNull()
+
+    // A's stored copy remains A's; B never inherits it.
+    expect(sessionStorage.getItem('studyweave.focus.v1.user-1')).not.toBeNull()
+  })
+
   it('signing out stops the timer and removes the stored state', async () => {
     const { session, focus } = setup('user-1')
     focus.switchMode('stopwatch')

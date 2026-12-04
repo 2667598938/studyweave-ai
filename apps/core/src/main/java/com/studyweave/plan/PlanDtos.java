@@ -55,14 +55,27 @@ public final class PlanDtos {
             Instant completedAt) {
     }
 
-    public record CompleteRequest(Integer spentSeconds, String requestKey) {
+    /**
+     * Completion request.
+     *
+     * source = TIMER carries the client segment id; the server binds that
+     * segment to at most one task (R8-01). source = MANUAL is an explicit
+     * minute declaration and must not carry a segment id. A null source is
+     * accepted for older clients and inferred from segmentId.
+     */
+    public record CompleteRequest(
+            Integer spentSeconds,
+            String requestKey,
+            String segmentId,
+            String source) {
     }
 
     public record DaySummary(
             LocalDate date,
             List<TaskResponse> tasks,
             int plannedMinutes,
-            int completedMinutes) {
+            int completedMinutes,
+            long completedSeconds) {
     }
 
     public record Stats(
@@ -70,10 +83,11 @@ public final class PlanDtos {
             long completedTasks,
             int streakDays,
             long totalMinutes,
-            int activeGoals) {
+            int activeGoals,
+            long totalSeconds) {
     }
 
-    public record HeatmapCell(LocalDate date, int completedTasks, int minutes) {
+    public record HeatmapCell(LocalDate date, int completedTasks, int minutes, long seconds) {
     }
 
     public record OverviewResponse(

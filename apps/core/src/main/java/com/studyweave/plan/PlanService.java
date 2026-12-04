@@ -67,11 +67,12 @@ public class PlanService {
         PlanDtos.Stats stats = stats(userId, today);
         List<PlanDtos.HeatmapCell> heatmap = heatmap(userId, today);
 
+        long todaySeconds = todayTasks.stream().mapToLong(PlanDtos.TaskResponse::spentSeconds).sum();
         return new PlanDtos.OverviewResponse(
                 goals,
                 new PlanDtos.DaySummary(today, todayTasks,
                         todayTasks.stream().mapToInt(PlanDtos.TaskResponse::plannedMinutes).sum(),
-                        todayTasks.stream().mapToInt(t -> t.spentSeconds() / 60).sum()),
+                        (int) (todaySeconds / 60), todaySeconds),
                 stats, heatmap, today);
     }
 
@@ -88,10 +89,20 @@ public class PlanService {
         long userId = auth.requireUserId(cookieSecret);
         require(req != null, "INVALID_REQUEST", "body is required");
         requireKey(req.requestKey());
-        Optional<String> replay = replayId(userId, "goal.create", req.requestKey());
-        if (replay.isPresent()) {
-            return goal(userId, replay.get(), LocalDate.now(ZoneOffset.UTC));
+        // Body-bound idempotency: a key reused with a different goal payload is
+        // a conflict, never the old result (R8-10). The id is generated up front
+        // so the claim row can carry the eventual result id.
+        String goalHash = requestHash("goal.create",
+                req.title(), req.examName(), req.examYear(), req.examDate(),
+                req.targetScore(), req.weeklyHours());
+        Replay replay = findReceipt(userId, "goal.create", req.requestKey());
+        if (replay != null) {
+            if (!replay.matches(goalHash, null)) {
+                throw requestKeyReused();
+            }
+            return goal(userId, replay.resultId(), LocalDate.now(ZoneOffset.UTC));
         }
+        String goalId = Ulid.next();
 
         String title = text(req.title(), 1, 120, "title");
         String examName = text(req.examName(), 1, 120, "exam_name");
@@ -110,7 +121,6 @@ public class PlanService {
         }
 
         Instant now = Instant.now();
-        String goalId = Ulid.next();
         jdbc.update("""
                 INSERT INTO plan_goals
                   (environment, id, user_id, title, exam_name, exam_year, exam_date,
@@ -119,7 +129,7 @@ public class PlanService {
                 """, environment, goalId, userId, title, examName, req.examYear(),
                 req.examDate() == null ? null : Date.valueOf(req.examDate()),
                 req.targetScore(), req.weeklyHours(), toDb(now), toDb(now));
-        recordReceipt(userId, "goal.create", req.requestKey(), goalId);
+        recordReceipt(userId, "goal.create", req.requestKey(), goalHash, null, goalId);
         return goal(userId, goalId, LocalDate.now(ZoneOffset.UTC));
     }
 
@@ -128,10 +138,16 @@ public class PlanService {
         long userId = auth.requireUserId(cookieSecret);
         require(req != null, "INVALID_REQUEST", "body is required");
         requireKey(req.requestKey());
-        Optional<String> replay = replayId(userId, "task.create", req.requestKey());
-        if (replay.isPresent()) {
-            return task(userId, replay.get());
+        String taskHash = requestHash("task.create", goalId,
+                req.title(), req.subject(), req.dueDate(), req.plannedMinutes());
+        Replay replay = findReceipt(userId, "task.create", req.requestKey());
+        if (replay != null) {
+            if (!replay.matches(taskHash, null)) {
+                throw requestKeyReused();
+            }
+            return task(userId, replay.resultId());
         }
+        String taskId = Ulid.next();
 
         require(Ulid.isValid(goalId), "INVALID_REQUEST", "goal id is invalid");
         String title = text(req.title(), 1, 200, "title");
@@ -147,7 +163,6 @@ public class PlanService {
         require(owns != null && owns == 1, "GOAL_NOT_FOUND", "goal does not exist", 404);
 
         Instant now = Instant.now();
-        String taskId = Ulid.next();
         jdbc.update("""
                 INSERT INTO plan_tasks
                   (environment, id, user_id, goal_id, subject, title, due_date,
@@ -155,14 +170,21 @@ public class PlanService {
                 VALUES (?,?,?,?,?,?,?,?,0,'TODO',?)
                 """, environment, taskId, userId, goalId, subject, title,
                 Date.valueOf(req.dueDate()), req.plannedMinutes(), toDb(now));
-        recordReceipt(userId, "task.create", req.requestKey(), taskId);
+        recordReceipt(userId, "task.create", req.requestKey(), taskHash, taskId, taskId);
         return task(userId, taskId);
     }
 
     /**
      * Completing a task records evidence, not a boolean: the focused seconds the
-     * user actually spent. A second completion of the same task is refused
-     * instead of silently overwriting the recorded time.
+     * user actually spent.
+     *
+     * C5-R8 (R8-01/R8-03/R8-10):
+     *  - the request key is claimed atomically and bound to (taskId, seconds,
+     *    segmentId); a same-key/different-body replay is a 409;
+     *  - a TIMER segment is inserted once and bound to exactly one task;
+     *    reusing it for another task is rejected with SEGMENT_ALREADY_CONSUMED;
+     *  - the task's conditional UPDATE stays the final guard against two
+     *    different keys completing the same task.
      */
     @Transactional
     public PlanDtos.TaskResponse completeTask(String cookieSecret, String taskId,
@@ -171,31 +193,105 @@ public class PlanService {
         require(req != null, "INVALID_REQUEST", "body is required");
         requireKey(req.requestKey());
         require(Ulid.isValid(taskId), "INVALID_REQUEST", "task id is invalid");
-        require(req.spentSeconds() == null
-                        || (req.spentSeconds() >= 0 && req.spentSeconds() <= 86400),
+        int seconds = req.spentSeconds() == null ? 0 : req.spentSeconds();
+        require(seconds >= 0 && seconds <= 86400,
                 "INVALID_REQUEST", "spent_seconds must be between 0 and 86400");
 
-        Optional<String> replay = replayId(userId, "task.complete", req.requestKey());
-        if (replay.isPresent()) {
-            return task(userId, replay.get());
+        String source = req.source() == null
+                ? (req.segmentId() == null ? "MANUAL" : "TIMER")
+                : req.source().trim().toUpperCase(java.util.Locale.ROOT);
+        require(source.equals("TIMER") || source.equals("MANUAL"),
+                "INVALID_REQUEST", "source must be TIMER or MANUAL");
+        String segmentId = req.segmentId();
+        if ("TIMER".equals(source)) {
+            require(segmentId != null && segmentId.matches("[0-9a-fA-F-]{8,36}"),
+                    "INVALID_REQUEST", "segment_id is required for TIMER evidence");
+            require(seconds > 0, "INVALID_REQUEST", "timer evidence must contain positive seconds");
+        } else {
+            require(segmentId == null || segmentId.isBlank(),
+                    "INVALID_REQUEST", "MANUAL declarations must not carry a segment_id");
+            segmentId = null;
+        }
+
+        String requestHash = requestHash("task.complete", taskId,
+                seconds, source, segmentId == null ? "" : segmentId);
+
+        // Serialize all completion attempts for this task on its row. The lock
+        // is held until this transaction commits, so a concurrent retry sees
+        // either the old TODO state (and proceeds) or the committed DONE state
+        // plus the winner's receipt (and replays / conflicts) — never a
+        // double-write race (R8-10).
+        List<Map<String, Object>> locked = jdbc.queryForList("""
+                SELECT state FROM plan_tasks
+                 WHERE environment = ? AND id = ? AND user_id = ?
+                 FOR UPDATE
+                """, environment, taskId, userId);
+        require(!locked.isEmpty(), "TASK_NOT_FOUND", "task does not exist", 404);
+
+        Replay replay = findReceipt(userId, "task.complete", req.requestKey());
+        if (replay != null) {
+            if (!replay.matches(requestHash, taskId)) {
+                throw requestKeyReused();
+            }
+            return task(userId, replay.resultId());
+        }
+
+        String state = String.valueOf(locked.get(0).get("state"));
+        require("TODO".equals(state), "TASK_ALREADY_DONE", "task was already completed", 409);
+
+        if (segmentId != null) {
+            bindSegment(userId, segmentId, source, seconds, taskId, req.requestKey());
         }
 
         int changed = jdbc.update("""
                 UPDATE plan_tasks
                    SET state = 'DONE', spent_seconds = ?, completed_at = ?
                  WHERE environment = ? AND id = ? AND user_id = ? AND state = 'TODO'
-                """, req.spentSeconds() == null ? 0 : req.spentSeconds(),
-                toDb(Instant.now()), environment, taskId, userId);
+                """, seconds, toDb(Instant.now()), environment, taskId, userId);
         if (changed != 1) {
-            Integer exists = jdbc.queryForObject("""
-                    SELECT COUNT(*) FROM plan_tasks
-                    WHERE environment = ? AND id = ? AND user_id = ?
-                    """, Integer.class, environment, taskId, userId);
-            require(exists != null && exists == 1, "TASK_NOT_FOUND", "task does not exist", 404);
             throw new A1Exception("TASK_ALREADY_DONE", "task was already completed", 409);
         }
-        recordReceipt(userId, "task.complete", req.requestKey(), taskId);
+        recordReceipt(userId, "task.complete", req.requestKey(), requestHash, taskId, taskId);
         return task(userId, taskId);
+    }
+
+    /**
+     * Idempotent segment insert + single-task binding. The primary key
+     * (environment, user_id, segment_id) makes a concurrent duplicate insert
+     * fail; we then read the existing row and only accept it when it is the
+     * SAME segment (same task, seconds and request) — otherwise the segment
+     * has already been spent elsewhere.
+     */
+    private void bindSegment(long userId, String segmentId, String source, int seconds,
+                             String taskId, String requestKey) {
+        Instant now = Instant.now();
+        try {
+            jdbc.update("""
+                    INSERT INTO plan_focus_segments
+                      (environment, user_id, segment_id, source, mode, seconds,
+                       task_id, request_key, created_at, consumed_at)
+                    VALUES (?,?,?,?, 'TIMER', ?,?,?,?,?)
+                    """, environment, userId, segmentId, source, seconds, taskId,
+                    requestKey, toDb(now), toDb(now));
+            return;
+        } catch (org.springframework.dao.DuplicateKeyException race) {
+            // Fall through to the authoritative row read.
+        }
+        List<Map<String, Object>> rows = jdbc.queryForList("""
+                SELECT task_id, seconds FROM plan_focus_segments
+                WHERE environment = ? AND user_id = ? AND segment_id = ?
+                FOR UPDATE
+                """, environment, userId, segmentId);
+        if (rows.isEmpty()) {
+            throw new A1Exception("SEGMENT_BIND_FAILED", "timer evidence could not be recorded", 409);
+        }
+        Map<String, Object> row = rows.get(0);
+        String boundTask = row.get("task_id") == null ? null : String.valueOf(row.get("task_id"));
+        int boundSeconds = ((Number) row.get("seconds")).intValue();
+        if (!taskId.equals(boundTask) || boundSeconds != seconds) {
+            throw new A1Exception("SEGMENT_ALREADY_CONSUMED",
+                    "this focus segment was already used for another task", 409);
+        }
     }
 
     // ------------------------------------------------------------------ internals
@@ -205,9 +301,11 @@ public class PlanService {
                 SELECT g.id, g.title, g.exam_name, g.exam_year, g.exam_date, g.target_score,
                        g.weekly_hours, g.status,
                        (SELECT COUNT(*) FROM plan_tasks t
-                         WHERE t.environment = g.environment AND t.goal_id = g.id) AS task_count,
+                         WHERE t.environment = g.environment AND t.goal_id = g.id
+                           AND t.user_id = g.user_id) AS task_count,
                        (SELECT COUNT(*) FROM plan_tasks t
                          WHERE t.environment = g.environment AND t.goal_id = g.id
+                           AND t.user_id = g.user_id
                            AND t.state = 'DONE') AS done_count
                 FROM plan_goals g
                 WHERE g.environment = ? AND g.user_id = ? AND g.status <> 'ARCHIVED'
@@ -318,20 +416,22 @@ public class PlanService {
                 break;
             }
         }
+        long totalSeconds = ((Number) totals.get("seconds")).longValue();
         return new PlanDtos.Stats(
                 ((Number) totals.get("total")).longValue(),
                 ((Number) totals.get("done")).longValue(),
                 streak,
-                ((Number) totals.get("seconds")).longValue() / 60,
-                activeGoals == null ? 0 : activeGoals);
+                totalSeconds / 60,
+                activeGoals == null ? 0 : activeGoals,
+                totalSeconds);
     }
 
     /** Completed tasks and focused minutes per day, oldest first. */
     private List<PlanDtos.HeatmapCell> heatmap(long userId, LocalDate today) {
         LocalDate from = today.minusDays(HEATMAP_DAYS - 1);
-        Map<LocalDate, int[]> byDay = new LinkedHashMap<>();
+        Map<LocalDate, long[]> byDay = new LinkedHashMap<>();
         for (LocalDate d = from; !d.isAfter(today); d = d.plusDays(1)) {
-            byDay.put(d, new int[2]);
+            byDay.put(d, new long[2]);
         }
         List<Map<String, Object>> rows = jdbc.queryForList("""
                 SELECT due_date, COUNT(*) AS done, COALESCE(SUM(spent_seconds), 0) AS seconds
@@ -341,31 +441,112 @@ public class PlanService {
                 """, environment, userId, Date.valueOf(from));
         for (Map<String, Object> r : rows) {
             LocalDate d = ((java.sql.Date) r.get("due_date")).toLocalDate();
-            int[] cell = byDay.get(d);
+            long[] cell = byDay.get(d);
             if (cell != null) {
-                cell[0] = ((Number) r.get("done")).intValue();
-                cell[1] = (int) (((Number) r.get("seconds")).longValue() / 60);
+                cell[0] = ((Number) r.get("done")).longValue();
+                cell[1] = ((Number) r.get("seconds")).longValue();
             }
         }
         List<PlanDtos.HeatmapCell> out = new ArrayList<>();
         byDay.forEach((date, cell) -> out.add(
-                new PlanDtos.HeatmapCell(date, cell[0], cell[1])));
+                new PlanDtos.HeatmapCell(date, (int) cell[0], (int) (cell[1] / 60), cell[1])));
         return out;
     }
 
-    private Optional<String> replayId(long userId, String command, String requestKey) {
-        return jdbc.queryForList("""
-                SELECT result_id FROM plan_receipts
-                WHERE environment = ? AND user_id = ? AND request_key = ? AND command = ?
-                """, String.class, environment, userId, requestKey, command).stream().findFirst();
+    /**
+     * Read a committed receipt for this exact key, or null when the key is new.
+     * Called inside the caller's transaction AFTER acquiring the per-resource
+     * lock (task row for completion, or a short key-claim insert for creates).
+     *
+     * <p>Concurrency design (R8-10): completion first does
+     * {@code SELECT ... FOR UPDATE} on the task row. Two requests for the same
+     * task therefore serialize; the loser sees state=DONE and the winner's
+     * committed receipt, and can replay by its own key only if it is the same
+     * request. Different keys get TASK_ALREADY_DONE. No SELECT-then-INSERT
+     * race remains for the same resource.
+     */
+    private Replay findReceipt(long userId, String command, String requestKey) {
+        List<Replay> rows = jdbc.query("""
+                SELECT result_id, request_hash, resource_id
+                  FROM plan_receipts
+                 WHERE environment = ? AND user_id = ? AND request_key = ? AND command = ?
+                """, (rs, i) -> new Replay(
+                rs.getString("result_id"),
+                rs.getString("request_hash"),
+                rs.getString("resource_id")),
+                environment, userId, requestKey, command);
+        return rows.isEmpty() ? null : rows.get(0);
     }
 
-    private void recordReceipt(long userId, String command, String requestKey, String resultId) {
-        jdbc.update("""
-                INSERT IGNORE INTO plan_receipts
-                  (environment, user_id, request_key, command, result_id, created_at)
-                VALUES (?,?,?,?,?,?)
-                """, environment, userId, requestKey, command, resultId, toDb(Instant.now()));
+    /** Insert the success receipt in the SAME transaction as the business effect. */
+    private void recordReceipt(long userId, String command, String requestKey,
+                               String requestHash, String resourceId, String resultId) {
+        try {
+            jdbc.update("""
+                    INSERT INTO plan_receipts
+                      (environment, user_id, request_key, command, request_hash,
+                       resource_id, result_id, created_at)
+                    VALUES (?,?,?,?,?,?,?,?)
+                    """, environment, userId, requestKey, command, requestHash,
+                    resourceId, resultId, toDb(Instant.now()));
+        } catch (org.springframework.dao.DuplicateKeyException duplicate) {
+            // Same request key replayed concurrently (create commands have no
+            // row lock). The transaction rolls back; the client retries the
+            // same stable key and then reads the winner's committed receipt.
+            throw new A1Exception("REQUEST_IN_PROGRESS",
+                    "the same request is being processed; retry with the same request_key", 409);
+        }
+    }
+
+    private record Replay(String resultId, String requestHash, String resourceId) {
+        boolean matches(String expectedHash, String expectedResource) {
+            // Legacy rows (pre-V16) have a NULL hash: they predate body binding,
+            // so only the resource can be checked. create-goal receipts have no
+            // resource and remain replayable by their original key.
+            if (requestHash == null) {
+                return expectedResource == null || expectedResource.equals(resourceId);
+            }
+            return requestHash.equals(expectedHash)
+                    && (expectedResource == null || expectedResource.equals(resourceId));
+        }
+    }
+
+    private static A1Exception requestKeyReused() {
+        return new A1Exception("REQUEST_KEY_REUSED",
+                "request_key was already used with a different request", 409);
+    }
+
+    /**
+     * Stable SHA-256 fingerprint of command, path resource and normalized
+     * scalar arguments. Values are appended in a fixed order with a length
+     * prefix, so concatenation ambiguity cannot make two different payloads
+     * hash identically. No JSON mapper or locale-dependent formatting.
+     */
+    private static String requestHash(String command, String resource, Object... values) {
+        StringBuilder canonical = new StringBuilder(command).append('|')
+                .append(resource == null ? "" : resource);
+        for (Object value : values) {
+            String rendered = renderHashValue(value);
+            canonical.append('|').append(rendered.length()).append(':').append(rendered);
+        }
+        try {
+            return sha256Hex(canonical.toString());
+        } catch (Exception e) {
+            throw new IllegalStateException("cannot hash request", e);
+        }
+    }
+
+    private static String renderHashValue(Object value) {
+        if (value == null) return "<null>";
+        if (value instanceof java.time.LocalDate date) return date.toString();
+        if (value instanceof BigDecimal decimal) return decimal.stripTrailingZeros().toPlainString();
+        return String.valueOf(value);
+    }
+
+    private static String sha256Hex(String input) throws Exception {
+        byte[] digest = java.security.MessageDigest.getInstance("SHA-256")
+                .digest(input.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        return java.util.HexFormat.of().formatHex(digest);
     }
 
     private static void requireKey(String requestKey) {
