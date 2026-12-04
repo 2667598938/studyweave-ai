@@ -272,8 +272,8 @@ class A1MigrationFaultInjectionTest {
 
         // Flyway history: every version recorded as successful, nothing left failed.
         assertThat(count(s, "SELECT COUNT(*) FROM flyway_schema_history"
-                        + " WHERE success=1 AND version IN ('10','11','12','13','14')"))
-                .as("all upgrade versions are recorded as successful").isEqualTo(5);
+                        + " WHERE success=1 AND version IN ('10','11','12','13','14','15')"))
+                .as("all upgrade versions are recorded as successful").isEqualTo(6);
         assertThat(count(s, "SELECT COUNT(*) FROM flyway_schema_history WHERE success=0"))
                 .as("no failed migration row is left behind").isZero();
     }

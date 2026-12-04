@@ -18,6 +18,13 @@ ChatGPT保留原27项复杂核心与独立审计，已有核心代码或其他�
 - MySQL 8 复验（关闭 R7-F10 的 MySQL8 缺口）：`tests/evidence/run-tests-mysql8-20261204T183536Z/`，真实 `8.0.46-0ubuntu0.24.04.5`（非 MariaDB），61 tests / 0 failures / 0 errors / exit 0；其中故障注入 4 项覆盖 V10 全部 10 个、V12 全部 6 个 schema 变更边界及失败历史行 repair 路径，迁移演练验证数据保留与 F09 回执转换。
 - 下一步：PLAN-02/03 的合同状态为 INDEXED_NOT_FROZEN，且依赖合格题库/评分/先修映射与冻结排期规则（P8-06 S7-B02/B05/B09 仍 OPEN），只能做隔离候选、不得接入为正式诊断/计划权威；LEARN-01/02/03 同样受教学内容资格门限制。优先在已冻结的 AUTH 与 PLAN-01/04 边界内补齐可独立验证的切片。若 Kuka-T 已推进相关文件，以真实 HEAD 合并为准，不重复实现。
 
+## GLM C5-R7 后续：TX-03 / DB-01（2026-12-05）
+
+- TX-03（P1，request_id 不一致）：首次 issue/verify/register/login/replace/logout 响应统一读取回执行上的权威 `request_id`，不再另行生成；新增集成测试断言 issue/verify 首响应与 `a1_auth_receipts.request_id` 逐字一致。
+- DB-01（P1，会话/替换意图可跨账户错绑 identity）：新增 V15，为 identities 增加 `(environment,id,user_id)` 唯一键，sessions 与 replacement_intents 的 identity 外键替换为 `(environment,identity_id,user_id)` 组合外键；迁移先检查存量错绑并硬失败（不静默删改），DDL 全部条件可重跑。新增双负例（A 的 user + B 的 identity 均被数据库拒绝）及正例。
+- 证据：`tests/evidence/run-tests-mysql8-20261204T184723Z/`，真实 MySQL 8.0.46，63 tests / 0 failures / 0 errors / exit 0。
+- **仍开放（不得宣称已修）**：C5-TX-01（事务内 UNKNOWN 的崩溃恢复/独立意图持久化）、C5-TX-02（同键并发原子领取与 UNKNOWN 恢复）、C5-EV-01（投影版本单调的数据库级并发约束）、C5-EV-02（inbox/投影/缺口缺 environment 维度）、C5-EV-03（U64 版本用 long 处理）、C5-EV-04（缺口饥饿与恢复）。这些需要回执状态/迁移与跨进程并发设计，下一切片处理；AUTH-A0/A1 正式验收仍未签核。
+
 ---
 
 # 以下为更换前历史执行与交接原文（现行身份以顶部为准）

@@ -178,8 +178,8 @@ class A1MigrationRehearsalTest {
                         .as("the raw ref is gone from every table").isZero();
 
                 assertThat(count(s, "SELECT COUNT(*) FROM flyway_schema_history"
-                        + " WHERE success=1 AND version IN ('10','11','12','13','14')"))
-                        .as("the upgrade is recorded, not silently skipped").isEqualTo(5);
+                        + " WHERE success=1 AND version IN ('10','11','12','13','14','15')"))
+                        .as("the upgrade is recorded, not silently skipped").isEqualTo(6);
             }
         } finally {
             try (Connection admin = DriverManager.getConnection(baseUrl, user, password);

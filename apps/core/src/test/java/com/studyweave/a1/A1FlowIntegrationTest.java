@@ -27,6 +27,8 @@ import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatCode;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 
@@ -1098,6 +1100,81 @@ class A1FlowIntegrationTest {
         String proof = node.get("proof_ref").asText();
         assertThat(proof).isNotBlank();
         return proof;
+    }
+
+    // ------------------------------------------------- C5-R7 TX-03 / DB-01
+
+    @Test
+    void firstResponseAndReceiptShareTheAuthoritativeRequestId() throws Exception {
+        String email = "reqid-" + UUID.randomUUID().toString().substring(0, 10) + "@example.com";
+
+        // issue: capture the request_key so the receipt can be read back.
+        String issueKey = requestKey();
+        MvcResult issue = mvc.perform(post("/auth/email/challenges")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json.writeValueAsString(Map.of(
+                                "email", email,
+                                "purpose", "IDENTITY_DISCOVERY",
+                                "request_key", issueKey))))
+                .andReturn();
+        assertThat(status(issue)).isEqualTo(202);
+        String issueRequestId = body(issue).get("request_id").asText();
+        assertThat(receiptRequestId(issueKey)).isEqualTo(issueRequestId);
+
+        String challengeId = body(issue).get("challenge_id").asText();
+        String code = mail.latest(email).code();
+        String verifyKey = requestKey();
+        MvcResult verified = mvc.perform(post("/auth/email/challenges/" + challengeId + "/verify")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json.writeValueAsString(Map.of(
+                                "code", code, "request_key", verifyKey))))
+                .andReturn();
+        assertThat(status(verified)).isEqualTo(200);
+        assertThat(receiptRequestId(verifyKey))
+                .as("verify response request_id is the receipt's authoritative id")
+                .isEqualTo(body(verified).get("request_id").asText());
+    }
+
+    @Test
+    void sessionAndReplacementCannotBindAnotherUsersIdentity() {
+        UserIdentity owner = insertUserIdentity(
+                sha256Hex("email:owner-" + UUID.randomUUID() + "@example.com"), "ACTIVE");
+        UserIdentity other = insertUserIdentity(
+                sha256Hex("email:other-" + UUID.randomUUID() + "@example.com"), "ACTIVE");
+        java.time.LocalDateTime now = java.time.LocalDateTime.now(java.time.ZoneOffset.UTC);
+
+        // session: owner user_id + other identity_id must violate the composite FK.
+        assertThatThrownBy(() -> jdbc.update("""
+                INSERT INTO a1_auth_sessions
+                  (id, environment, user_id, identity_id, secret_digest, strength, state,
+                   version, idle_expires_at, absolute_expires_at, created_at, revoked_at)
+                VALUES (?,?,?,?,?,'EMAIL_LOW','ACTIVE',0,?,?,?,NULL)
+                """, Ulid.next(), "local", owner.userId(), other.identityId(),
+                sha256Hex("session:" + Ulid.randomHex(32)),
+                now.plusHours(2), now.plusHours(24), now))
+                .as("DB-01: a session cannot cross-attach another account's identity")
+                .isInstanceOf(org.springframework.dao.DataIntegrityViolationException.class);
+
+        // replacement intent: same negative case.
+        assertThatThrownBy(() -> jdbc.update("""
+                INSERT INTO a1_auth_replacement_intents
+                  (environment, replacement_digest, user_id, identity_id, keep_signed_in,
+                   state, expires_at, created_at)
+                VALUES ('local', ?, ?, ?, 0, 'OPEN', ?, ?)
+                """, Ulid.next(), owner.userId(), other.identityId(),
+                now.plusMinutes(10), now))
+                .as("DB-01: a replacement intent cannot cross-attach another account's identity")
+                .isInstanceOf(org.springframework.dao.DataIntegrityViolationException.class);
+
+        // Correctly paired rows still insert (positive control).
+        assertThatCode(() -> insertActiveSession(owner)).doesNotThrowAnyException();
+    }
+
+    private String receiptRequestId(String requestKey) {
+        return jdbc.queryForObject("""
+                SELECT request_id FROM a1_auth_receipts
+                WHERE environment = 'local' AND request_key = ?
+                """, String.class, requestKey);
     }
 
     private MvcResult register(String proof, String terms, String privacy) throws Exception {

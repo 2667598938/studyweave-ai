@@ -179,7 +179,7 @@ public class AuthService {
         mail.deliver(email, challengeId, code);
 
         A1Dtos.IssueResponse response = new A1Dtos.IssueResponse(
-                Ulid.next(), challengeId, "ACCEPTED", expiresAt, resendAt);
+                requestIdOf(req.requestKey()), challengeId, "ACCEPTED", expiresAt, resendAt);
         completeReceipt(req.requestKey(), "ACCEPTED", challengeId, "ACCEPTED", 202);
         return response;
     }
@@ -327,7 +327,7 @@ public class AuthService {
         String next = existing ? "LOGIN" : "CONFIRM_CREATE_OR_BIND";
 
         A1Dtos.VerifyResponse response =
-                new A1Dtos.VerifyResponse(Ulid.next(), next, proofRef, proofExpiry);
+                new A1Dtos.VerifyResponse(requestIdOf(req.requestKey()), next, proofRef, proofExpiry);
         // result_ref must stay a 26-char ULID per the contract; the proof itself
         // is deliberately not persisted in the receipt.
         completeReceipt(req.requestKey(), "VERIFIED", challengeId, next, 200);
@@ -395,7 +395,7 @@ public class AuthService {
 
         Optional<Identity> existing = identity(proof.emailDigest());
         if (existing.isPresent()) {
-            String requestId = Ulid.next();
+            String requestId = requestIdOf(req.requestKey());
             completeReceipt(req.requestKey(), "ALREADY_CREATED",
                     existing.get().publicId(), "ALREADY_CREATED", 200);
             return new A1Dtos.RegisterResponse(requestId, "ALREADY_CREATED",
@@ -429,7 +429,7 @@ public class AuthService {
                     "identity namespace changed concurrently; retry the request", 409);
         }
 
-        String requestId = Ulid.next();
+        String requestId = requestIdOf(req.requestKey());
         completeReceipt(req.requestKey(), "CREATED", publicId, "CREATED", 201);
         enqueue("USER", publicId, 1, "USER_REGISTERED",
                 Map.of("user_id", publicId, "provider", PROVIDER));
@@ -498,7 +498,7 @@ public class AuthService {
                     VALUES (?,?,?,?,?, 'OPEN', ?, ?)
                     """, environment, replacementDigest, identity.userId(), identity.id(),
                     keep, toDb(now.plus(REPLACEMENT_TTL)), toDb(now));
-            String requestId = Ulid.next();
+            String requestId = requestIdOf(req.requestKey());
             completeReceipt(req.requestKey(), "REPLACEMENT_REQUIRED",
                     replacementDigest, "REPLACEMENT_REQUIRED", 200);
             return new LoginOutcome(new A1Dtos.LoginResponse(
@@ -524,7 +524,7 @@ public class AuthService {
         List<A1Dtos.SessionSummary> sessions = new ArrayList<>();
         sessions.add(new A1Dtos.SessionSummary(sessionId, now, idle, true));
 
-        String requestId = Ulid.next();
+        String requestId = requestIdOf(req.requestKey());
         completeReceipt(req.requestKey(), "SESSION_CREATED", sessionId, "SESSION_CREATED", 200);
         enqueue("SESSION", sessionId, 1, "SESSION_CREATED",
                 Map.of("user_id", identity.publicId(), "strength", "EMAIL_LOW"));
@@ -640,7 +640,7 @@ public class AuthService {
                  WHERE environment = ? AND replacement_digest = ? AND state = 'OPEN'
                 """, toDb(now), environment, replacementDigest);
 
-        String requestId = Ulid.next();
+        String requestId = requestIdOf(req.requestKey());
         completeReceipt(req.requestKey(), "SESSION_CREATED", sessionId, "SESSION_CREATED", 200);
         enqueue("SESSION", req.selectedSessionId(), 2, "SESSION_REVOKED",
                 Map.of("reason", "replaced"));
@@ -724,7 +724,7 @@ public class AuthService {
         }
 
         beginReceipt(req.requestKey(), "logout", requestDigest("logout"));
-        String requestId = Ulid.next();
+        String requestId = requestIdOf(req.requestKey());
         if (cookieSecret == null || cookieSecret.isBlank()) {
             completeReceipt(req.requestKey(), "ALREADY_REVOKED", null, "ALREADY_REVOKED", 200);
             return new A1Dtos.LogoutResponse(requestId, "ALREADY_REVOKED");
@@ -1015,13 +1015,32 @@ public class AuthService {
                               String digest) {
     }
 
-    /** Record intent before doing any work, so a crash leaves a visible UNKNOWN. */
+    /**
+     * Record intent before doing any work, so a crash leaves a visible UNKNOWN.
+     * C5-TX-01/02 remain open: a true atomic claim with owner token, lease and
+     * failure classification needs its own receipt-state migration; changing
+     * the INSERT result handling without that would break legitimate retries
+     * after definitive 4xx failures in the non-transactional issue/verify
+     * flows. Do not pretend this is solved.
+     */
     private void beginReceipt(String requestKey, String command, String digest) {
         jdbc.update("""
                 INSERT IGNORE INTO a1_auth_receipts
                   (environment, request_key, request_id, command, request_digest, state, created_at)
                 VALUES (?,?,?,?,?,'UNKNOWN',?)
                 """, environment, requestKey, Ulid.next(), command, digest, toDb(Instant.now()));
+    }
+
+    /**
+     * C5-TX-03: the authoritative request id is the one stored on the receipt.
+     * First responses and replays must expose the same value, so callers read
+     * it back after beginReceipt instead of minting a second ULID.
+     */
+    private String requestIdOf(String requestKey) {
+        return receiptRow(requestKey)
+                .orElseThrow(() -> new A1Exception("RECEIPT_NOT_FOUND",
+                        "receipt intent disappeared", 500))
+                .requestId();
     }
 
     /**
