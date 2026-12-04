@@ -1,3 +1,6 @@
+# P11-03 上下文/记忆/撤权候选已核验
+[50原记录](preparation/P11-03-CONTEXT-MEMORY-TRACE.csv) 67be03b1ea1401c54a1dc56c63fbc1c948a463e4；[工程合同](preparation/P11-03-CONTEXT-MEMORY-CONTRACT.md) d22c6c376451424ce47ac95427bd46c7cb662622，两文件回读一致。C/G/U实际使用、双开关默认关、源权威、外发独立许可、撤权屏障与清理均对账；真实测试NOT_RUN。P11-04原144动作与Agent审批。全部原门保持。
+
 # P11-02 全局运行时/模型路由/统一计量候选已核验
 [96原矩阵追踪](preparation/P11-02-RUNTIME-ROUTING-TRACE.csv) 2d20ba13531f15a8ae586aebb46879101f5ca934；[工程合同](preparation/P11-02-RUNTIME-ROUTING-BILLING-CONTRACT.md) 494b231c469d98715abbd9c79277ee467d606a24，两文件回读一致。后签默认智能仅本地、核验前仅状态、稳定execution、Owner个人扣0、混合根预算迁移前逐步许可；02C/S5报价路由重叠待统一。P11-03上下文及记忆。真实验收NOT_RUN，原门保持。
 
