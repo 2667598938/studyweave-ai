@@ -1,3 +1,6 @@
+# DEV-01–04 执行增补（2026-12-04，非新全局门）
+现行D0授权及任务池revision保持不变。每次启动/恢复先读控制分支最新头，执行[DEV-01 连续开发与断点恢复](../project-management/development/DEV-01-CONTINUOUS-EXECUTION-AND-RESUME.md)；每切片按[DEV-02 进度证据](../project-management/development/DEV-02-PROGRESS-AND-TRACEABILITY.md)、[DEV-03 真实浏览器视觉验收](../project-management/development/DEV-03-VISUAL-AND-BROWSER-ACCEPTANCE.md)、[DEV-04 测试质量交付](../project-management/development/DEV-04-TEST-QUALITY-AND-DELIVERY.md)记录适用证据。[初始快照](../project-management/development/DEV-02-BASELINE-SNAPSHOT.json)仅静态基线，不是已完成软件。开发分支保留原工作，不盲合并控制分支；从最新控制ref只读取得规范并安全同步所需文件。平台风险确认仍由用户在Muse平台完成。首任务仍A0真实预检及12项验收；之后自主连续推进，保留独审、生产门与未批Q7。无需等待四份规范以外的新增研究。
+
 # Muse 当前唯一入口 · 全量已批准功能自主连续开发
 先核[Owner新授权](../project-management/D0-MUSE-CONTINUOUS-DEVELOPMENT-20261204.md)及[机器队列](../project-management/IMPLEMENTATION-QUEUE.json) revision=D0-MUSE-CONTINUOUS-20261204、授权blob匹配、无更新Owner停令；条件不符不得按新模式实施。控制分支 research/archive-learn-cross-r1-r7-20261202；独立开发分支 development/muse-continuous-20261204。先A0真实预检与12项验收；然后按依赖和可测试冻结合同连续开发所有已批准功能，无需重复Owner审批。等待独审时继续不依赖其结果的合同与测试准备，安全门不得自批。每切片真实测试、提交开发分支、远端核验、领取下一合格任务。未决Q7、生产、真实收费及真实外呼仍禁止；main不改。下列P0–P17历史交接只作为合同及证据来源，旧暂停、仅A0和禁止开发分支推送文字由新授权覆盖，技术及验收要求保留。
 
