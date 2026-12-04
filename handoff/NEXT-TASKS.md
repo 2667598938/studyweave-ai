@@ -1,3 +1,6 @@
+# P17 准备结项后的下一实际任务
+从[Muse唯一入口](MUSE-START-HERE.md)进入，读取[P17最终准入](../project-management/preparation/P17-01-FINAL-ADMISSION-AND-MUSE-HANDOFF.md)，只领取原AUTH-A0条件预检；缺原件/安全隔离/基线证据则阻断。12项实际验收后交独立只读审计；不自动领取A1，不开启扩展研究。以下保留历史交接。
+
 # 现行下一实际任务仍为Muse AUTH-A0
 P5–P7是后续A1原合同准备，不改变原A0预检及12项验收，不自动解锁A1。见[Muse入口](MUSE-START-HERE.md)及[A1执行准备](../project-management/preparation/P7-A1-EXECUTION-HANDOFF.md)。
 
