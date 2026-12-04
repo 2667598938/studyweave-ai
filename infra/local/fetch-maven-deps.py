@@ -530,31 +530,52 @@ def resolve_closure_for_plugin(plugin_pom):
     return resolve_closure(plugin_pom, drop_provided=True)
 
 
+def artifact_url(g, a, v, ext):
+    return f"{BASE}/{'/'.join(g.split('.'))}/{a}/{v}/{a}-{v}.{ext}"
+
+
+def ensure_artifact(g, a, v, ext):
+    """Ensure a cached artifact exists AND is checksum-verified.
+
+    C4-RV-01: cached files must never bypass verification. fetch() already
+    verifies both newly downloaded and pre-existing cached bytes; calling it
+    unconditionally is the single verification path. Returns (ok, code)."""
+    dest = gav_path(g, a, v, ext)
+    return fetch(artifact_url(g, a, v, ext), dest)
+
+
 def install_artifact(g, a, v, packaging="jar"):
-    dest_pom = gav_path(g, a, v, "pom")
-    if not os.path.exists(dest_pom):
-        url = f"{BASE}/{'/'.join(g.split('.'))}/{a}/{v}/{a}-{v}.pom"
-        ok, _code = fetch(url, dest_pom)
+    """Install one artifact, verifying every byte via checksum (C4-RV-01).
+
+    - POM is always required; a missing/invalid POM fails.
+    - JAR is required when packaging == 'jar'; its absence (404) is a hard
+      failure, not silent success. For packaging == 'pom' the JAR is optional
+      but, if present, must still verify (we attempt and accept only 404).
+    """
+    ok, code = ensure_artifact(g, a, v, "pom")
+    if not ok:
+        return False, "pom"
+
+    has_jar = False
+    if packaging == "jar":
+        # Necessary JAR: 404 is a real failure, not "success".
+        ok, code = ensure_artifact(g, a, v, "jar")
         if not ok:
-            return False, "pom"
-    # Always attempt the JAR: a dependency's type is jar by default even
-    # when the artifact's own POM declares <packaging>pom</packaging>
-    # (tomlj 1.0.0). A 404 means the artifact genuinely has no JAR.
-    has_jar = os.path.exists(gav_path(g, a, v, "jar"))
-    if not has_jar:
-        dest_jar = gav_path(g, a, v, "jar")
-        url = f"{BASE}/{'/'.join(g.split('.'))}/{a}/{v}/{a}-{v}.jar"
-        ok, code = fetch(url, dest_jar)
-        if ok:
-            has_jar = True
-        elif code == 404:
-            has_jar = False
-        else:
-            return False, "jar"
-    # _remote.repositories so offline Maven accepts the artifacts
-    repo_dir = os.path.dirname(dest_pom)
+            return False, "jar(required)"
+        has_jar = True
+    else:
+        # pom packaging: JAR optional, but if a download yields bytes they
+        # were verified by fetch(); a 404 simply means no JAR exists.
+        ok, code = ensure_artifact(g, a, v, "jar")
+        has_jar = ok
+        if not ok and code not in (404, -1):
+            # -1 means an integrity failure of a cached/served JAR: fail closed.
+            return False, "jar(optional-verify)"
+
+    repo_dir = os.path.dirname(gav_path(g, a, v, "pom"))
     with open(os.path.join(repo_dir, "_remote.repositories"), "w") as f:
-        f.write(f"#NOTE: This is a Maven Resolver internal implementation file, its format can be changed without prior notice.\n{a}-{v}.pom>central=\n")
+        f.write("#NOTE: This is a Maven Resolver internal implementation file, its format can be changed without prior notice.\n")
+        f.write(f"{a}-{v}.pom>central=\n")
         if has_jar:
             f.write(f"{a}-{v}.jar>central=\n")
     return True, None

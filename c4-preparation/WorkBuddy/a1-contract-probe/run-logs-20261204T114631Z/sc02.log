@@ -1,0 +1,13 @@
+PASS: sha512_of 与已知空文件哈希一致
+PASS: sha512_of 缺失文件返回None
+PASS: fetch_checksum 拒绝非hex内容
+PASS: fetch_checksum 接受合法sha512并小写化
+PASS: fetch_checksum 解析带文件名的sidecar
+PASS: verify_artifact 缺失文件 fail-closed
+PASS: verify_artifact 匹配校验通过
+PASS: verify_artifact 不匹配校验拒绝
+PASS: verify_artifact 无sidecar标记UNVERIFIED而非信任
+PASS: fetch 缓存校验失败返回完整性错误码-1(fail closed)
+PASS: 无硬编码 /home/hatch 路径
+---
+fetch-maven-deps regression: PASS=11 FAIL=0
