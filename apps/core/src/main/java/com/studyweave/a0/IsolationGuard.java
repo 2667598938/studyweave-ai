@@ -19,7 +19,18 @@ import java.util.regex.Pattern;
  * or schema with real business data. This guard fails fast BEFORE Spring
  * starts when:
  *   - the JDBC URL host is not loopback, or the port/schema is not allowlisted;
- *   - the target schema already contains business tables (non-empty DB).
+ *   - the target schema already contains tables this application did not create.
+ *
+ * C5 update (AUTH-A1 slice): a schema that this application already migrated is
+ * no longer treated as "non-empty and therefore foreign". The rule is now:
+ *   - empty schema                     -> allowed (first migration);
+ *   - every table is a known A1 table
+ *     AND flyway_schema_history has a
+ *     successful entry                 -> allowed (our own migration);
+ *   - any other table, or no flyway
+ *     history                          -> refused, exactly as before.
+ * The unknown-table refusal is what keeps a mis-pointed URL from touching a real
+ * business database, so that protection is preserved rather than dropped.
  *
  * It performs one short, read-only connection to the configured URL — the
  * same URL Spring will use — and issues only metadata queries. No writes,
@@ -31,6 +42,21 @@ final class IsolationGuard {
     private static final Set<Integer> ALLOWED_PORTS = Set.of(13306);
     private static final Set<String> ALLOWED_SCHEMAS =
             Set.of("studyweave_a0", "studyweave_a1_contract_probe");
+
+    /**
+     * Tables this application is allowed to find in its own schema.
+     * Must be kept in sync with db/migration/V*.sql; a table that appears here
+     * without a migration, or a migration table missing from here, will make the
+     * guard refuse — which is the intended fail-closed direction.
+     */
+    private static final Set<String> APPLICATION_TABLES = Set.of(
+            "a1_users",
+            "a1_login_identities",
+            "a1_email_challenges",
+            "a1_auth_sessions",
+            "a1_auth_receipts",
+            "a1_outbox",
+            "a1_auth_limit_buckets");
 
     // jdbc:mysql://host:port/schema?params
     private static final Pattern URL = Pattern.compile(
@@ -68,9 +94,29 @@ final class IsolationGuard {
                 }
             }
             if (!business.isEmpty()) {
-                throw new IllegalStateException(
-                        "AUTH-A0 isolation guard: schema " + schema + " is NOT empty; business tables present: "
-                                + business + "; refusing to start (never autogrant or migrate a non-empty DB)");
+                Set<String> unknown = new LinkedHashSet<>(business);
+                unknown.removeAll(APPLICATION_TABLES);
+                if (!unknown.isEmpty()) {
+                    throw new IllegalStateException(
+                            "AUTH-A0 isolation guard: schema " + schema
+                                    + " contains tables this application never created: " + unknown
+                                    + "; refusing to start (never autogrant or migrate a foreign DB)");
+                }
+                // All tables are ours; require real Flyway history before trusting it.
+                boolean tracked = false;
+                try (Statement s = c.createStatement();
+                     ResultSet rs = s.executeQuery(
+                             "SELECT COUNT(*) FROM flyway_schema_history WHERE success = 1")) {
+                    tracked = rs.next() && rs.getInt(1) > 0;
+                } catch (SQLException missingHistory) {
+                    tracked = false;
+                }
+                if (!tracked) {
+                    throw new IllegalStateException(
+                            "AUTH-A1 isolation guard: schema " + schema
+                                    + " has A1 tables but no successful flyway history;"
+                                    + " refusing to start (state cannot be trusted)");
+                }
             }
         } catch (SQLException e) {
             throw new IllegalStateException(

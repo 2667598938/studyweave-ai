@@ -9,6 +9,11 @@ server:
 spring:
   application:
     name: studyweave-core-a0
+  jackson:
+    # AUTH-A1 wire format is snake_case per the frozen OpenAPI candidate.
+    property-naming-strategy: SNAKE_CASE
+    serialization:
+      write-dates-as-timestamps: false
   datasource:
     url: ${STUDYWEAVE_DB_URL}
     username: ${STUDYWEAVE_DB_USER}

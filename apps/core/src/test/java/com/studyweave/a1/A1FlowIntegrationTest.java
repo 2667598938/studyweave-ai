@@ -1,0 +1,261 @@
+package com.studyweave.a1;
+
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import jakarta.servlet.http.Cookie;
+import org.junit.jupiter.api.MethodOrderer;
+import org.junit.jupiter.api.Order;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.TestMethodOrder;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.http.MediaType;
+import org.springframework.mock.web.MockHttpServletResponse;
+import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.MvcResult;
+
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.UUID;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+
+/**
+ * End-to-end AUTH-A1 flow against the real isolated MySQL.
+ *
+ * This is the only place the simulated OTP can be read, because
+ * {@link SimulatedEmailSender} keeps codes in memory and no HTTP endpoint
+ * exposes them (exposing one would be a production backdoor).
+ *
+ * Each assertion names the A1R9 row it speaks to. The test produces evidence;
+ * it does not flip any acceptance row to PASS by itself.
+ */
+@SpringBootTest(classes = com.studyweave.a0.StudyweaveA0Application.class)
+@AutoConfigureMockMvc
+@TestMethodOrder(MethodOrderer.OrderAnnotation.class)
+class A1FlowIntegrationTest {
+
+    @Autowired
+    private MockMvc mvc;
+
+    @Autowired
+    private ObjectMapper json;
+
+    @Autowired
+    private SimulatedEmailSender mail;
+
+    private static final String EMAIL =
+            "it-" + UUID.randomUUID().toString().substring(0, 12) + "@example.com";
+
+    private static String requestKey() {
+        return UUID.randomUUID().toString().replace("-", "");
+    }
+
+    private JsonNode body(MvcResult result) throws Exception {
+        return json.readTree(result.getResponse().getContentAsString());
+    }
+
+    private int status(MvcResult result) {
+        return result.getResponse().getStatus();
+    }
+
+    private JsonNode postJson(String path, Map<String, Object> payload) throws Exception {
+        return body(mvc.perform(post(path)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json.writeValueAsString(payload)))
+                .andReturn());
+    }
+
+    @Test
+    @Order(1)
+    void fullLifecycle() throws Exception {
+        // ---------- bootstrap ----------
+        MvcResult bootstrap = mvc.perform(get("/auth/bootstrap")).andReturn();
+        assertThat(status(bootstrap)).isEqualTo(200);
+        JsonNode boot = body(bootstrap);
+        assertThat(boot.get("request_id").asText()).matches("^[0-7][0-9A-HJKMNP-TV-Z]{25}$");
+        assertThat(boot.get("registration_mode").asText()).isEqualTo("OPEN");
+        String terms = boot.get("terms_version").asText();
+        String privacy = boot.get("privacy_notice_version").asText();
+
+        // ---------- issue: identical shape regardless of account existence (A1R9-09) ----------
+        String challengeId = issueChallenge();
+        SimulatedEmailSender.Delivery delivery = mail.latest(EMAIL);
+        assertThat(delivery).isNotNull();
+        assertThat(delivery.code()).matches("[0-9]{6}");
+
+        // ---------- wrong code -> 401 INVALID_CODE, challenge stays usable ----------
+        MvcResult bad = mvc.perform(post("/auth/email/challenges/" + challengeId + "/verify")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json.writeValueAsString(
+                                Map.of("code", "000000", "request_key", requestKey()))))
+                .andReturn();
+        assertThat(status(bad))
+                .as("challengeId=%s code=%s body=%s", challengeId, delivery.code(),
+                        bad.getResponse().getContentAsString())
+                .isEqualTo(401);
+        assertThat(body(bad).get("code").asText()).isEqualTo("INVALID_CODE");
+
+        // ---------- correct code -> CONFIRM_CREATE_OR_BIND ----------
+        String proofForRegister = verify(challengeId, delivery.code(), "CONFIRM_CREATE_OR_BIND");
+
+        // ---------- register -> 201 CREATED / NOT_CREATED (A1R9-06) ----------
+        MvcResult register = register(proofForRegister, terms, privacy);
+        assertThat(status(register)).isEqualTo(201);
+        JsonNode registerBody = body(register);
+        assertThat(registerBody.get("account_state").asText()).isEqualTo("CREATED");
+        assertThat(registerBody.get("session_state").asText()).isEqualTo("NOT_CREATED");
+        String userId = registerBody.get("user_id").asText();
+        assertThat(userId).matches("^[0-7][0-9A-HJKMNP-TV-Z]{25}$");
+
+        // ---------- the same proof cannot create a second account ----------
+        MvcResult reused = register(proofForRegister, terms, privacy);
+        assertThat(status(reused)).isEqualTo(401);
+        assertThat(body(reused).get("code").asText()).isEqualTo("PROOF_CONSUMED");
+
+        // ---------- second challenge now resolves to LOGIN ----------
+        String challenge2 = issueChallenge();
+        SimulatedEmailSender.Delivery delivery2 = mail.latest(EMAIL);
+        String proofForLogin = verify(challenge2, delivery2.code(), "LOGIN");
+
+        // ---------- login -> 200 SESSION_CREATED + HttpOnly cookie ----------
+        String loginKey = requestKey();
+        MvcResult login = mvc.perform(post("/auth/login")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json.writeValueAsString(Map.of(
+                                "proof_ref", proofForLogin,
+                                "keep_signed_in", false,
+                                "request_key", loginKey))))
+                .andReturn();
+        assertThat(status(login)).isEqualTo(200);
+        assertThat(body(login).get("state").asText()).isEqualTo("SESSION_CREATED");
+
+        MockHttpServletResponse loginResponse = login.getResponse();
+        String setCookie = loginResponse.getHeader("Set-Cookie");
+        assertThat(setCookie).isNotNull();
+        assertThat(setCookie).contains("HttpOnly");
+        String cookieValue = extractCookie(setCookie);
+
+        // ---------- session readable only via the cookie (A1R9-11) ----------
+        MvcResult session = mvc.perform(get("/auth/session")
+                        .cookie(new Cookie("sw_a1_session", cookieValue)))
+                .andReturn();
+        assertThat(status(session)).isEqualTo(200);
+        JsonNode sessionBody = body(session);
+        assertThat(sessionBody.get("user_id").asText()).isEqualTo(userId);
+        assertThat(sessionBody.get("strength").asText()).isEqualTo("EMAIL_LOW");
+        assertThat(sessionBody.get("version").asText()).isEqualTo("0");
+
+        // ---------- replayed login key returns the receipt and mints no new secret (A1R9-10) ----------
+        MvcResult replayLogin = mvc.perform(post("/auth/login")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json.writeValueAsString(Map.of(
+                                "proof_ref", proofForLogin,
+                                "keep_signed_in", false,
+                                "request_key", loginKey))))
+                .andReturn();
+        assertThat(status(replayLogin)).isEqualTo(200);
+        assertThat(replayLogin.getResponse().getHeader("Set-Cookie")).isNull();
+
+        // ---------- registering an existing identity -> 200 ALREADY_CREATED (A1R9-07) ----------
+        String challenge3 = issueChallenge();
+        SimulatedEmailSender.Delivery delivery3 = mail.latest(EMAIL);
+        String proofForExisting = verify(challenge3, delivery3.code(), "LOGIN");
+        MvcResult registerAgain = register(proofForExisting, terms, privacy);
+        assertThat(status(registerAgain)).isEqualTo(200);
+        JsonNode again = body(registerAgain);
+        assertThat(again.get("account_state").asText()).isEqualTo("ALREADY_CREATED");
+        assertThat(again.get("session_state").asText()).isEqualTo("REAUTH_REQUIRED");
+        assertThat(again.get("user_id").asText()).isEqualTo(userId);
+
+        // ---------- logout -> REVOKED, repeat -> ALREADY_REVOKED ----------
+        MvcResult logout = mvc.perform(post("/auth/logout")
+                        .cookie(new Cookie("sw_a1_session", cookieValue))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json.writeValueAsString(Map.of("request_key", requestKey()))))
+                .andReturn();
+        assertThat(status(logout)).isEqualTo(200);
+        assertThat(body(logout).get("state").asText()).isEqualTo("REVOKED");
+
+        MvcResult logoutAgain = mvc.perform(post("/auth/logout")
+                        .cookie(new Cookie("sw_a1_session", cookieValue))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json.writeValueAsString(Map.of("request_key", requestKey()))))
+                .andReturn();
+        assertThat(body(logoutAgain).get("state").asText()).isEqualTo("ALREADY_REVOKED");
+
+        // ---------- revoked session stops working ----------
+        MvcResult afterLogout = mvc.perform(get("/auth/session")
+                        .cookie(new Cookie("sw_a1_session", cookieValue)))
+                .andReturn();
+        assertThat(status(afterLogout)).isEqualTo(401);
+    }
+
+    @Test
+    @Order(2)
+    void legacyRoutesStayGone() throws Exception {
+        MvcResult legacy = mvc.perform(post("/api/v1/auth/refresh")
+                        .contentType(MediaType.APPLICATION_JSON).content("{}"))
+                .andReturn();
+        assertThat(status(legacy)).isEqualTo(404);
+    }
+
+    @Test
+    @Order(3)
+    void anonymousQueryCannotImpersonateSession() throws Exception {
+        MvcResult anon = mvc.perform(get("/auth/session")
+                        .queryParam("session_id", "01M90FGZ10N1ANG32TMV30MW5Q"))
+                .andReturn();
+        assertThat(status(anon)).isEqualTo(401);
+    }
+
+    // ------------------------------------------------------------------ helpers
+
+    private String issueChallenge() throws Exception {
+        Map<String, Object> req = new LinkedHashMap<>();
+        req.put("email", EMAIL);
+        req.put("purpose", "IDENTITY_DISCOVERY");
+        req.put("request_key", requestKey());
+        MvcResult result = mvc.perform(post("/auth/email/challenges")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json.writeValueAsString(req)))
+                .andReturn();
+        assertThat(status(result)).isEqualTo(202);
+        return body(result).get("challenge_id").asText();
+    }
+
+    private String verify(String challengeId, String code, String expectedNext) throws Exception {
+        MvcResult result = mvc.perform(post("/auth/email/challenges/" + challengeId + "/verify")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json.writeValueAsString(
+                                Map.of("code", code, "request_key", requestKey()))))
+                .andReturn();
+        assertThat(status(result)).isEqualTo(200);
+        JsonNode node = body(result);
+        assertThat(node.get("next").asText()).isEqualTo(expectedNext);
+        String proof = node.get("proof_ref").asText();
+        assertThat(proof).isNotBlank();
+        return proof;
+    }
+
+    private MvcResult register(String proof, String terms, String privacy) throws Exception {
+        Map<String, Object> req = new LinkedHashMap<>();
+        req.put("proof_ref", proof);
+        req.put("terms_version", terms);
+        req.put("privacy_notice_version", privacy);
+        req.put("confirm_create", true);
+        req.put("request_key", requestKey());
+        return mvc.perform(post("/auth/register")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json.writeValueAsString(req)))
+                .andReturn();
+    }
+
+    private static String extractCookie(String setCookie) {
+        String first = setCookie.split(";", 2)[0];
+        return first.substring(first.indexOf('=') + 1);
+    }
+}

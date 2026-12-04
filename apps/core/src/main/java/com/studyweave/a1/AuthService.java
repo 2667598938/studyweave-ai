@@ -1,0 +1,613 @@
+package com.studyweave.a1;
+
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.dao.DuplicateKeyException;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.time.Duration;
+import java.time.Instant;
+import java.time.temporal.ChronoUnit;
+import java.util.ArrayList;
+import java.util.HexFormat;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.concurrent.ConcurrentHashMap;
+
+/**
+ * AUTH-A1 email-OTP auth slice (C5 autonomous candidate implementation).
+ *
+ * Scope implemented here: bootstrap, OTP issue/verify, register, login, session,
+ * logout, receipt replay. Session replacement is intentionally left unimplemented
+ * (see {@link #replace}) because A1R9 has no acceptance row for it and the
+ * selected-session list flow belongs to the next slice.
+ *
+ * Safety properties enforced in code:
+ *  - no legacy password column is read or written anywhere (A1R9-02);
+ *  - OTP codes and session secrets are only stored as salted hashes; neither is logged;
+ *  - issue() returns the same shape whether or not the email exists (A1R9-09);
+ *  - a replayed request_key returns the recorded outcome and never a new secret (A1R9-10);
+ *  - register answers 201 CREATED or 200 ALREADY_CREATED only (A1R9-06/07);
+ *  - token buckets are incremented with a conditional UPDATE so the cap cannot
+ *    be oversold under concurrency (A1R9-12).
+ *
+ * Everything is CANDIDATE: no acceptance row is marked PASS by this class.
+ */
+@Service
+public class AuthService {
+
+    private static final Duration CHALLENGE_TTL = Duration.ofMinutes(10);
+    private static final Duration RESEND_DELAY = Duration.ofSeconds(60);
+    private static final Duration PROOF_TTL = Duration.ofMinutes(10);
+    private static final Duration SESSION_IDLE = Duration.ofMinutes(30);
+    private static final Duration SESSION_ABSOLUTE = Duration.ofHours(12);
+    private static final int MAX_ATTEMPTS = 5;
+    private static final int ISSUE_CAP_PER_HOUR = 5;
+    private static final String PROVIDER = "EMAIL";
+
+    private final JdbcTemplate jdbc;
+    private final SimulatedEmailSender mail;
+    private final String environment;
+    private final String pepper;
+
+    /** Verification proofs are short-lived and single-use; kept in memory on purpose. */
+    private final Map<String, Proof> proofs = new ConcurrentHashMap<>();
+
+    private record Proof(String emailDigest, String emailDisplay, Instant expiresAt, boolean used) {
+        Proof consume() {
+            return new Proof(emailDigest, emailDisplay, expiresAt, true);
+        }
+    }
+
+    public AuthService(JdbcTemplate jdbc,
+                       SimulatedEmailSender mail,
+                       @Value("${studyweave.a1.environment:local}") String environment,
+                       @Value("${studyweave.a1.otp-pepper:}") String configuredPepper) {
+        this.jdbc = jdbc;
+        this.mail = mail;
+        this.environment = environment;
+        this.pepper = (configuredPepper == null || configuredPepper.isBlank())
+                ? Ulid.randomHex(16)
+                : configuredPepper;
+    }
+
+    // ------------------------------------------------------------------ bootstrap
+
+    public A1Dtos.BootstrapResponse bootstrap() {
+        return new A1Dtos.BootstrapResponse(
+                Ulid.next(),
+                Ulid.randomHex(32),
+                Ulid.next(),
+                Ulid.next(),
+                "OPEN",
+                Instant.now());
+    }
+
+    // ------------------------------------------------------------------ issue
+
+    @Transactional
+    public A1Dtos.IssueResponse issue(A1Dtos.IssueRequest req) {
+        require(req != null, "INVALID_REQUEST", "body is required");
+        require(req.email() != null && !req.email().isBlank(), "INVALID_REQUEST", "email is required");
+        require(req.requestKey() != null && req.requestKey().length() >= 16
+                        && req.requestKey().length() <= 128,
+                "INVALID_REQUEST", "request_key must be 16..128 chars");
+        require("IDENTITY_DISCOVERY".equals(req.purpose()),
+                "INVALID_REQUEST", "purpose must be IDENTITY_DISCOVERY");
+
+        String email = normalizeEmail(req.email());
+        String digest = sha256("email:" + email);
+
+        Optional<A1Dtos.IssueResponse> replay = replayIssue(req.requestKey());
+        if (replay.isPresent()) {
+            return replay.get();
+        }
+
+        Instant now = Instant.now();
+        consumeBucket("issue:" + digest, now, ISSUE_CAP_PER_HOUR);
+
+        String challengeId = Ulid.next();
+        String code = sixDigits();
+        Instant expiresAt = now.plus(CHALLENGE_TTL);
+        Instant resendAt = now.plus(RESEND_DELAY);
+
+        // One live challenge per email: a new issue supersedes the previous one.
+        jdbc.update("""
+                UPDATE a1_email_challenges SET state = 'SUPERSEDED'
+                WHERE environment = ? AND email_digest = ? AND state = 'ISSUED'
+                """, environment, digest);
+
+        jdbc.update("""
+                INSERT INTO a1_email_challenges
+                  (id, environment, email_digest, email_display, purpose, code_hash,
+                   attempts, state, expires_at, resend_at, created_at, request_key)
+                VALUES (?,?,?,?,?,?,0,'ISSUED',?,?,?,?)
+                """,
+                challengeId, environment, digest, email, req.purpose(),
+                sha256("otp:" + challengeId + ":" + code + ":" + pepper),
+                toDb(expiresAt), toDb(resendAt), toDb(now), req.requestKey());
+
+        // Simulated channel only: the code never leaves the process and is not logged.
+        mail.deliver(email, challengeId, code);
+
+        A1Dtos.IssueResponse response = new A1Dtos.IssueResponse(
+                Ulid.next(), challengeId, "ACCEPTED", expiresAt, resendAt);
+        writeReceipt(req.requestKey(), "issue", "ACCEPTED", challengeId, "ACCEPTED", 202);
+        return response;
+    }
+
+    private Optional<A1Dtos.IssueResponse> replayIssue(String requestKey) {
+        return receipt(requestKey).map(r -> new A1Dtos.IssueResponse(
+                r.requestId(), r.resultRef(), "ACCEPTED",
+                Instant.now().plus(CHALLENGE_TTL), Instant.now().plus(RESEND_DELAY)));
+    }
+
+    // ------------------------------------------------------------------ verify
+
+    @Transactional
+    public A1Dtos.VerifyResponse verify(String challengeId, A1Dtos.VerifyRequest req) {
+        require(Ulid.isValid(challengeId), "INVALID_REQUEST", "challenge id is invalid");
+        require(req != null && req.code() != null && req.code().matches("[0-9]{6}"),
+                "INVALID_REQUEST", "code must be 6 digits");
+        require(req.requestKey() != null && req.requestKey().length() >= 16,
+                "INVALID_REQUEST", "request_key is required");
+
+        Optional<A1Dtos.ReceiptResponse> replay = receipt(req.requestKey());
+        if (replay.isPresent() && "VERIFIED".equals(replay.get().state())) {
+            // A1R9-10: replaying a verify must not hand out another proof.
+            return new A1Dtos.VerifyResponse(
+                    replay.get().requestId(),
+                    replay.get().resultCode() == null ? "LOGIN" : replay.get().resultCode(),
+                    null, Instant.now().plus(PROOF_TTL));
+        }
+
+        List<Map<String, Object>> rows = jdbc.queryForList("""
+                SELECT email_digest, email_display, code_hash, attempts, state, expires_at
+                FROM a1_email_challenges WHERE environment = ? AND id = ?
+                """, environment, challengeId);
+        require(!rows.isEmpty(), "CHALLENGE_NOT_FOUND", "challenge does not exist");
+        Map<String, Object> row = rows.get(0);
+
+        String state = String.valueOf(row.get("state"));
+        require("ISSUED".equals(state), "CHALLENGE_NOT_ACTIVE", "challenge is not active");
+        Instant expiresAt = toInstant(row.get("expires_at"));
+        require(Instant.now().isBefore(expiresAt), "CHALLENGE_EXPIRED", "challenge expired");
+
+        int attempts = ((Number) row.get("attempts")).intValue();
+        require(attempts < MAX_ATTEMPTS, "TOO_MANY_ATTEMPTS", "too many attempts");
+
+        String expected = String.valueOf(row.get("code_hash"));
+        String actual = sha256("otp:" + challengeId + ":" + req.code() + ":" + pepper);
+        if (!constantTimeEquals(expected, actual)) {
+            jdbc.update("""
+                    UPDATE a1_email_challenges SET attempts = attempts + 1
+                    WHERE environment = ? AND id = ?
+                    """, environment, challengeId);
+            throw new A1Exception("INVALID_CODE", "code is not correct", 401);
+        }
+
+        jdbc.update("""
+                UPDATE a1_email_challenges SET state = 'VERIFIED'
+                WHERE environment = ? AND id = ? AND state = 'ISSUED'
+                """, environment, challengeId);
+
+        String emailDigest = String.valueOf(row.get("email_digest"));
+        String emailDisplay = String.valueOf(row.get("email_display"));
+        String proofRef = "p1_" + Ulid.randomHex(24);
+        Instant proofExpiry = Instant.now().plus(PROOF_TTL);
+        proofs.put(proofRef, new Proof(emailDigest, emailDisplay, proofExpiry, false));
+
+        boolean existing = identityExists(emailDigest);
+        String next = existing ? "LOGIN" : "CONFIRM_CREATE_OR_BIND";
+
+        A1Dtos.VerifyResponse response =
+                new A1Dtos.VerifyResponse(Ulid.next(), next, proofRef, proofExpiry);
+        // result_ref must stay a 26-char ULID per the contract; the proof itself
+        // is deliberately not persisted in the receipt.
+        writeReceipt(req.requestKey(), "verify", "VERIFIED", challengeId, next, 200);
+        return response;
+    }
+
+    // ------------------------------------------------------------------ register
+
+    @Transactional
+    public A1Dtos.RegisterResponse register(A1Dtos.RegisterRequest req) {
+        require(req != null, "INVALID_REQUEST", "body is required");
+        require(req.requestKey() != null && req.requestKey().length() >= 16,
+                "INVALID_REQUEST", "request_key is required");
+        require(Boolean.TRUE.equals(req.confirmCreate()),
+                "CONFIRM_REQUIRED", "confirm_create must be true");
+        require(req.termsVersion() != null && req.termsVersion().length() == 26,
+                "TERMS_NOT_ACCEPTED", "terms_version is required");
+        require(req.privacyNoticeVersion() != null && req.privacyNoticeVersion().length() == 26,
+                "PRIVACY_NOT_ACCEPTED", "privacy_notice_version is required");
+
+        Optional<A1Dtos.ReceiptResponse> replay = receipt(req.requestKey());
+        if (replay.isPresent()) {
+            A1Dtos.ReceiptResponse r = replay.get();
+            boolean created = Integer.valueOf(201).equals(r.originalHttpStatus());
+            return new A1Dtos.RegisterResponse(r.requestId(),
+                    created ? "CREATED" : "ALREADY_CREATED",
+                    "NOT_CREATED", r.resultRef(),
+                    created ? null : "reauth");
+        }
+
+        Proof proof = consumeProof(req.proofRef());
+
+        Optional<Identity> existing = identity(proof.emailDigest());
+        if (existing.isPresent()) {
+            String requestId = Ulid.next();
+            writeReceipt(req.requestKey(), "register", "ALREADY_CREATED",
+                    existing.get().publicId(), "ALREADY_CREATED", 200);
+            return new A1Dtos.RegisterResponse(requestId, "ALREADY_CREATED",
+                    "REAUTH_REQUIRED", existing.get().publicId(), "reauth");
+        }
+
+        Instant now = Instant.now();
+        long userId = Ids.next();
+        String publicId = Ulid.next();
+
+        jdbc.update("""
+                INSERT INTO a1_users (id, environment, public_id, status, created_at)
+                VALUES (?,?,?,'ACTIVE',?)
+                """, userId, environment, publicId, toDb(now));
+
+        try {
+            jdbc.update("""
+                    INSERT INTO a1_login_identities
+                      (id, environment, provider, key_digest, user_id, email_display,
+                       verified_at, created_at)
+                    VALUES (?,?,?,?,?,?,?,?)
+                    """, Ids.next(), environment, PROVIDER, proof.emailDigest(),
+                    userId, proof.emailDisplay(), toDb(now), toDb(now));
+        } catch (DuplicateKeyException race) {
+            // Concurrent register for the same email: the other transaction won.
+            Identity winner = identity(proof.emailDigest()).orElseThrow(() -> race);
+            writeReceipt(req.requestKey(), "register", "ALREADY_CREATED",
+                    winner.publicId(), "ALREADY_CREATED", 200);
+            return new A1Dtos.RegisterResponse(Ulid.next(), "ALREADY_CREATED",
+                    "REAUTH_REQUIRED", winner.publicId(), "reauth");
+        }
+
+        String requestId = Ulid.next();
+        writeReceipt(req.requestKey(), "register", "CREATED", publicId, "CREATED", 201);
+        enqueue("USER", publicId, 1, "USER_REGISTERED",
+                Map.of("user_id", publicId, "provider", PROVIDER));
+        return new A1Dtos.RegisterResponse(requestId, "CREATED", "NOT_CREATED", publicId, null);
+    }
+
+    // ------------------------------------------------------------------ login
+
+    @Transactional
+    public LoginOutcome login(A1Dtos.LoginRequest req) {
+        require(req != null && req.requestKey() != null && req.requestKey().length() >= 16,
+                "INVALID_REQUEST", "request_key is required");
+
+        Optional<A1Dtos.ReceiptResponse> replay = receipt(req.requestKey());
+        if (replay.isPresent()) {
+            // A1R9-10: a replay must never mint a new session secret.
+            return new LoginOutcome(new A1Dtos.LoginResponse(
+                    replay.get().requestId(), "SESSION_CREATED", null, List.of()), null);
+        }
+
+        Proof proof = consumeProof(req.proofRef());
+        Identity identity = identity(proof.emailDigest())
+                .orElseThrow(() -> new A1Exception("IDENTITY_NOT_FOUND",
+                        "no account for this identity", 401));
+
+        Instant now = Instant.now();
+        String sessionId = Ulid.next();
+        String secret = Ulid.randomHex(32);
+        String secretDigest = sha256("session:" + secret);
+        Instant idle = now.plus(SESSION_IDLE);
+        Instant absolute = now.plus(SESSION_ABSOLUTE);
+        boolean keep = Boolean.TRUE.equals(req.keepSignedIn());
+
+        jdbc.update("""
+                INSERT INTO a1_auth_sessions
+                  (id, environment, user_id, identity_id, secret_digest, strength, state,
+                   version, idle_expires_at, absolute_expires_at, created_at, revoked_at)
+                VALUES (?,?,?,?,?,'EMAIL_LOW','ACTIVE',0,?,?,?,NULL)
+                """, sessionId, environment, identity.userId(), identity.id(),
+                secretDigest, toDb(keep ? absolute : idle), toDb(absolute), toDb(now));
+
+        List<A1Dtos.SessionSummary> sessions = new ArrayList<>();
+        sessions.add(new A1Dtos.SessionSummary(sessionId, now, keep ? absolute : idle, true));
+
+        String requestId = Ulid.next();
+        writeReceipt(req.requestKey(), "login", "SESSION_CREATED", sessionId, "SESSION_CREATED", 200);
+        enqueue("SESSION", sessionId, 1, "SESSION_CREATED",
+                Map.of("user_id", identity.publicId(), "strength", "EMAIL_LOW"));
+        return new LoginOutcome(
+                new A1Dtos.LoginResponse(requestId, "SESSION_CREATED", null, sessions),
+                secret);
+    }
+
+    public record LoginOutcome(A1Dtos.LoginResponse body, String cookieSecret) {
+    }
+
+    // ------------------------------------------------------------------ session
+
+    public A1Dtos.SessionResponse session(String cookieSecret) {
+        require(cookieSecret != null && !cookieSecret.isBlank(),
+                "NOT_AUTHENTICATED", "session cookie is missing", 401);
+        String digest = sha256("session:" + cookieSecret);
+        List<Map<String, Object>> rows = jdbc.queryForList("""
+                SELECT s.id, s.absolute_expires_at, s.idle_expires_at, s.strength,
+                       s.version, u.public_id
+                FROM a1_auth_sessions s
+                JOIN a1_users u ON u.environment = s.environment AND u.id = s.user_id
+                WHERE s.environment = ? AND s.secret_digest = ? AND s.state = 'ACTIVE'
+                """, environment, digest);
+        require(!rows.isEmpty(), "NOT_AUTHENTICATED", "session is not active", 401);
+        Map<String, Object> row = rows.get(0);
+
+        Instant idle = toInstant(row.get("idle_expires_at"));
+        require(Instant.now().isBefore(idle), "SESSION_EXPIRED", "session expired", 401);
+
+        return new A1Dtos.SessionResponse(
+                String.valueOf(row.get("public_id")),
+                String.valueOf(row.get("id")),
+                toInstant(row.get("absolute_expires_at")),
+                idle,
+                String.valueOf(row.get("strength")),
+                String.valueOf(row.get("version")));
+    }
+
+    // ------------------------------------------------------------------ logout
+
+    @Transactional
+    public A1Dtos.LogoutResponse logout(String cookieSecret, A1Dtos.LogoutRequest req) {
+        require(req != null && req.requestKey() != null && req.requestKey().length() >= 16,
+                "INVALID_REQUEST", "request_key is required");
+
+        Optional<A1Dtos.ReceiptResponse> replay = receipt(req.requestKey());
+        if (replay.isPresent()) {
+            return new A1Dtos.LogoutResponse(replay.get().requestId(),
+                    replay.get().resultCode() == null ? "ALREADY_REVOKED" : replay.get().resultCode());
+        }
+
+        String requestId = Ulid.next();
+        if (cookieSecret == null || cookieSecret.isBlank()) {
+            writeReceipt(req.requestKey(), "logout", "ALREADY_REVOKED", null, "ALREADY_REVOKED", 200);
+            return new A1Dtos.LogoutResponse(requestId, "ALREADY_REVOKED");
+        }
+
+        String digest = sha256("session:" + cookieSecret);
+        int changed = jdbc.update("""
+                UPDATE a1_auth_sessions SET state = 'REVOKED', revoked_at = ?
+                WHERE environment = ? AND secret_digest = ? AND state = 'ACTIVE'
+                """, toDb(Instant.now()), environment, digest);
+
+        String state = changed > 0 ? "REVOKED" : "ALREADY_REVOKED";
+        writeReceipt(req.requestKey(), "logout", state, null, state, 200);
+        if (changed > 0) {
+            enqueue("SESSION", digest.substring(0, 26).toUpperCase(), 2, "SESSION_REVOKED",
+                    Map.of("reason", "logout"));
+        }
+        return new A1Dtos.LogoutResponse(requestId, state);
+    }
+
+    // ------------------------------------------------------------------ replace (not in A1 scope)
+
+    public A1Dtos.ReplaceResponse replace(A1Dtos.ReplaceRequest req) {
+        throw new A1Exception("NOT_IMPLEMENTED",
+                "session replacement is outside the A1 acceptance set", 501);
+    }
+
+    // ------------------------------------------------------------------ receipt
+
+    public A1Dtos.ReceiptResponse receiptFor(String requestKey) {
+        return receipt(requestKey).orElseThrow(
+                () -> new A1Exception("RECEIPT_NOT_FOUND", "no receipt for this key", 404));
+    }
+
+    // ------------------------------------------------------------------ internals
+
+    private record Identity(long id, long userId, String publicId) {
+    }
+
+    private boolean identityExists(String emailDigest) {
+        return identity(emailDigest).isPresent();
+    }
+
+    private Optional<Identity> identity(String emailDigest) {
+        List<Map<String, Object>> rows = jdbc.queryForList("""
+                SELECT i.id, i.user_id, u.public_id
+                FROM a1_login_identities i
+                JOIN a1_users u ON u.environment = i.environment AND u.id = i.user_id
+                WHERE i.environment = ? AND i.provider = ? AND i.key_digest = ?
+                """, environment, PROVIDER, emailDigest);
+        if (rows.isEmpty()) {
+            return Optional.empty();
+        }
+        Map<String, Object> r = rows.get(0);
+        return Optional.of(new Identity(
+                ((Number) r.get("id")).longValue(),
+                ((Number) r.get("user_id")).longValue(),
+                String.valueOf(r.get("public_id"))));
+    }
+
+    /**
+     * Single-use proof. A second use of the same proof is rejected, which is what
+     * keeps a captured proof_ref from being replayed into a second account or session.
+     */
+    private Proof consumeProof(String proofRef) {
+        require(proofRef != null && !proofRef.isBlank(),
+                "PROOF_REQUIRED", "proof_ref is required", 401);
+        Proof current = proofs.get(proofRef);
+        require(current != null, "PROOF_INVALID", "proof is unknown or expired", 401);
+        require(!current.used(), "PROOF_CONSUMED", "proof was already used", 401);
+        require(Instant.now().isBefore(current.expiresAt()),
+                "PROOF_EXPIRED", "proof expired", 401);
+        Proof consumed = current.consume();
+        proofs.put(proofRef, consumed);
+        return consumed;
+    }
+
+    /** Conditional increment: the row is only bumped while used < cap. */
+    private void consumeBucket(String key, Instant now, int cap) {
+        String digest = sha256("bucket:" + key);
+        Instant windowStart = now.truncatedTo(ChronoUnit.HOURS);
+        Instant windowEnd = windowStart.plus(Duration.ofHours(1));
+
+        jdbc.update("""
+                INSERT INTO a1_auth_limit_buckets
+                  (environment, bucket_digest, window_start, window_end, used, held, cap)
+                VALUES (?,?,?,?,0,0,?)
+                ON DUPLICATE KEY UPDATE cap = VALUES(cap)
+                """, environment, digest, toDb(windowStart), toDb(windowEnd), cap);
+
+        int bumped = jdbc.update("""
+                UPDATE a1_auth_limit_buckets SET used = used + 1
+                WHERE environment = ? AND bucket_digest = ? AND window_start = ? AND used < cap
+                """, environment, digest, toDb(windowStart));
+
+        if (bumped == 0) {
+            throw new A1Exception("RATE_LIMITED", "too many requests in this window", 429);
+        }
+    }
+
+    private void enqueue(String aggregateType, String aggregateId, long version,
+                         String eventType, Map<String, Object> payload) {
+        // A1R9-20: payload keys are limited to non-secret business identifiers.
+        String json = toJson(payload);
+        jdbc.update("""
+                INSERT INTO a1_outbox
+                  (event_key, environment, aggregate_type, aggregate_id,
+                   aggregate_version, event_type, payload, created_at)
+                VALUES (?,?,?,?,?,?,CAST(? AS JSON),?)
+                """, Ulid.next(), environment, aggregateType, aggregateId,
+                version, eventType, json, toDb(Instant.now()));
+    }
+
+    private Optional<A1Dtos.ReceiptResponse> receipt(String requestKey) {
+        List<Map<String, Object>> rows = jdbc.queryForList("""
+                SELECT request_id, command, state, result_ref, result_code, original_http_status
+                FROM a1_auth_receipts WHERE environment = ? AND request_key = ?
+                """, environment, requestKey);
+        if (rows.isEmpty()) {
+            return Optional.empty();
+        }
+        Map<String, Object> r = rows.get(0);
+        Number status = (Number) r.get("original_http_status");
+        return Optional.of(new A1Dtos.ReceiptResponse(
+                String.valueOf(r.get("request_id")),
+                String.valueOf(r.get("command")),
+                String.valueOf(r.get("state")),
+                (String) r.get("result_ref"),
+                (String) r.get("result_code"),
+                status == null ? null : status.intValue()));
+    }
+
+    private void writeReceipt(String requestKey, String command, String state,
+                              String resultRef, String resultCode, int httpStatus) {
+        jdbc.update("""
+                INSERT INTO a1_auth_receipts
+                  (environment, request_key, request_id, command, state,
+                   result_ref, result_code, original_http_status, created_at)
+                VALUES (?,?,?,?,?,?,?,?,?)
+                """, environment, requestKey, Ulid.next(), command, state,
+                resultRef, resultCode, httpStatus, toDb(Instant.now()));
+    }
+
+    private static String normalizeEmail(String raw) {
+        String trimmed = raw.trim();
+        int at = trimmed.lastIndexOf('@');
+        require(at > 0 && at < trimmed.length() - 1, "INVALID_EMAIL", "email is malformed");
+        return trimmed.substring(0, at).toLowerCase() + "@" + trimmed.substring(at + 1).toLowerCase();
+    }
+
+    private static String sixDigits() {
+        int n = 100000 + (int) (Math.random() * 900000);
+        return Integer.toString(n);
+    }
+
+    /**
+     * Store timestamps as UTC wall-clock in DATETIME(6). Timestamp.from(instant)
+     * would silently use the JVM default zone, which made a freshly issued
+     * challenge look expired by the local offset when read back. Writing and
+     * reading both use ZoneOffset.UTC, so the round trip is zone-independent.
+     */
+    private static java.time.LocalDateTime toDb(Instant instant) {
+        // Pass LocalDateTime straight to the driver. java.sql.Timestamp carries an
+        // implicit JVM-zone conversion, which stored UTC instants shifted by the
+        // local offset; LocalDateTime is written to DATETIME as-is.
+        return java.time.LocalDateTime.ofInstant(instant, java.time.ZoneOffset.UTC);
+    }
+
+    /**
+     * MySQL Connector/J 9 returns java.time.LocalDateTime for DATETIME columns
+     * rather than java.sql.Timestamp. Both shapes are accepted here so the
+     * mapping does not depend on the driver version. LocalDateTime is
+     * interpreted in the JVM zone, which is the same zone toDb() wrote with,
+     * so the round trip stays consistent.
+     */
+    private static Instant toInstant(Object value) {
+        if (value instanceof java.sql.Timestamp ts) {
+            // Read the wall-clock literally and pin it to UTC. Timestamp.toInstant()
+            // would reinterpret it through the JVM zone and shift by the local offset.
+            return ts.toLocalDateTime().toInstant(java.time.ZoneOffset.UTC);
+        }
+        if (value instanceof java.time.LocalDateTime ldt) {
+            return ldt.toInstant(java.time.ZoneOffset.UTC);
+        }
+        if (value instanceof java.time.OffsetDateTime odt) {
+            return odt.toInstant();
+        }
+        if (value instanceof Instant i) {
+            return i;
+        }
+        throw new IllegalStateException("unexpected temporal value: "
+                + (value == null ? "null" : value.getClass().getName()));
+    }
+
+    private static String sha256(String input) {
+        try {
+            MessageDigest md = MessageDigest.getInstance("SHA-256");
+            return HexFormat.of().formatHex(md.digest(input.getBytes(StandardCharsets.UTF_8)));
+        } catch (NoSuchAlgorithmException e) {
+            throw new IllegalStateException("SHA-256 unavailable", e);
+        }
+    }
+
+    private static boolean constantTimeEquals(String a, String b) {
+        if (a == null || b == null || a.length() != b.length()) {
+            return false;
+        }
+        int diff = 0;
+        for (int i = 0; i < a.length(); i++) {
+            diff |= a.charAt(i) ^ b.charAt(i);
+        }
+        return diff == 0;
+    }
+
+    private static String toJson(Map<String, Object> payload) {
+        StringBuilder sb = new StringBuilder("{");
+        boolean first = true;
+        for (Map.Entry<String, Object> e : payload.entrySet()) {
+            if (!first) {
+                sb.append(',');
+            }
+            first = false;
+            sb.append('"').append(e.getKey().replace("\"", "")).append("\":\"")
+                    .append(String.valueOf(e.getValue()).replace("\"", "")).append('"');
+        }
+        return sb.append('}').toString();
+    }
+
+    private static void require(boolean condition, String code, String message) {
+        require(condition, code, message, 400);
+    }
+
+    private static void require(boolean condition, String code, String message, int status) {
+        if (!condition) {
+            throw new A1Exception(code, message, status);
+        }
+    }
+}

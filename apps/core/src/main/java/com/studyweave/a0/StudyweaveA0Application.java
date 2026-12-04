@@ -8,7 +8,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
  * Serves health/readiness only. No business routes, no auth, no mail,
  * no external AI, no charging. Non-health paths return 404 by default.
  */
-@SpringBootApplication
+@SpringBootApplication(scanBasePackages = "com.studyweave")
 public class StudyweaveA0Application {
 
     /**
