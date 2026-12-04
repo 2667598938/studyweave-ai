@@ -17,15 +17,23 @@ Writes a summary to /tmp/maven-fetch-summary.txt.
 No credentials are stored: curl uses the HTTPS_PROXY environment variable.
 """
 import concurrent.futures
+import hashlib
 import os
 import re
 import subprocess
 import sys
 import xml.etree.ElementTree as ET
 
-BASE = "https://repo.maven.apache.org/maven2"
-REPO = "/root/.m2/repository"
-PROJECT_POM = "/home/hatch/workspace/studyweave-ai/apps/core/pom.xml"
+BASE = os.environ.get("MAVEN_REPO_BASE", "https://repo.maven.apache.org/maven2")
+# A0-SC-02: no hardcoded absolute paths; configurable, with sane defaults.
+REPO = os.environ.get("MAVEN_LOCAL_REPO", os.path.expanduser("~/.m2/repository"))
+PROJECT_POM = os.environ.get(
+    "STUDYWEAVE_CORE_POM",
+    os.path.normpath(os.path.join(os.path.dirname(__file__), "..", "..", "apps", "core", "pom.xml")),
+)
+# Integrity policy: default strict; set MAVEN_ALLOW_UNVERIFIED=1 only for a
+# mirror that publishes no checksums, and record that decision in evidence.
+VERIFY = os.environ.get("MAVEN_ALLOW_UNVERIFIED", "0") != "1"
 
 # Maven 3.8.7 built-in default plugin versions (from Maven's super POM).
 MAVEN_DEFAULT_PLUGINS = {
@@ -61,13 +69,84 @@ def gav_path(g, a, v, ext="jar"):
     return os.path.join(REPO, *g.split("."), a, v, f"{a}-{v}.{ext}")
 
 
-def fetch(url, dest):
+def sha512_of(path):
+    """Return lowercase hex SHA-512 of a file, or None if unreadable."""
+    h = hashlib.sha512()
+    try:
+        with open(path, "rb") as f:
+            for block in iter(lambda: f.read(1 << 20), b""):
+                h.update(block)
+    except OSError:
+        return None
+    return h.hexdigest()
+
+
+def fetch_checksum(url, algo="sha512"):
+    """Fetch the published checksum sidecar URL; return lowercase hex or None.
+    Maven Central publishes <artifact>.sha512 / .sha1 plain-text checksums."""
+    r = subprocess.run(
+        ["curl", "-s", "-L", "--max-time", "60", url],
+        capture_output=True, text=True,
+    )
+    if r.returncode != 0:
+        return None
+    first = r.stdout.strip().split()[0] if r.stdout.strip() else ""
+    # Accept only a pure hex string of the expected length.
+    expected_len = {"sha512": 128, "sha1": 40}.get(algo, 0)
+    if len(first) == expected_len and re.fullmatch(r"[0-9a-fA-F]+", first):
+        return first.lower()
+    return None
+
+
+def verify_artifact(dest, url):
+    """Verify a downloaded artifact against the published checksum.
+
+    A0-SC-02: HTTP 200 + non-empty size is NOT sufficient. If a checksum
+    sidecar exists, it MUST match; a mismatch fails closed. If no sidecar is
+    published (some mirrors omit it), we record 'UNVERIFIED' rather than
+    silently trusting the bytes (caller decides policy)."""
+    if not os.path.exists(dest) or os.path.getsize(dest) == 0:
+        return False, "MISSING"
+    published = fetch_checksum(url + ".sha512", "sha512")
+    algo = "sha512"
+    if published is None:
+        published = fetch_checksum(url + ".sha1", "sha1")
+        algo = "sha1"
+    if published is None:
+        return False, "UNVERIFIED"
+    if algo == "sha512":
+        actual = sha512_of(dest)
+    else:
+        h = hashlib.sha1()
+        with open(dest, "rb") as f:
+            for block in iter(lambda: f.read(1 << 20), b""):
+                h.update(block)
+        actual = h.hexdigest()
+    return (actual == published), algo
+
+
+def fetch(url, dest, verify=True):
     """Download url to dest with curl (uses HTTPS_PROXY env).
+
+    A0-SC-02 remediation:
+      * Non-empty cache is NOT blindly trusted if verify=True: it must match
+        the published checksum before being accepted.
+      * HTTP 200 + size alone is never treated as integrity evidence.
+      * A checksum mismatch fails closed and removes the bad file.
     Returns (ok, http_code). A 404 is reported, not fatal: some artifacts
-    declare <packaging>pom</packaging> yet publish a JAR (e.g. tomlj
-    1.0.0), while others genuinely have no JAR."""
+    declare <packaging>pom</packaging> yet publish a JAR, while others
+    genuinely have no JAR."""
     if os.path.exists(dest) and os.path.getsize(dest) > 0:
-        return True, 200
+        if not verify:
+            return True, 200
+        ok, how = verify_artifact(dest, url)
+        if ok:
+            return True, 200
+        # A0-SC-02 fail closed: never trust cached bytes that fail checksum.
+        # Remove the bad file and require an explicit re-fetch; do not
+        # silently continue with unverified content.
+        os.remove(dest)
+        return False, -1  # integrity failure of cached artifact
     os.makedirs(os.path.dirname(dest), exist_ok=True)
     tmp = dest + ".tmp"
     code = 0
@@ -82,6 +161,13 @@ def fetch(url, dest):
         except Exception:
             code = 0
         if code == 200 and os.path.exists(tmp) and os.path.getsize(tmp) > 0:
+            if verify:
+                ok, how = verify_artifact(tmp, url)
+                if not ok:
+                    # Fail closed: never install unverified/mismatched bytes.
+                    if os.path.exists(tmp):
+                        os.remove(tmp)
+                    return False, -1  # integrity failure, distinct from HTTP code
             os.replace(tmp, dest)
             return True, code
         if code == 404:
