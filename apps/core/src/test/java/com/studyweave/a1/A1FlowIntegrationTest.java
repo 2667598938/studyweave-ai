@@ -619,12 +619,15 @@ class A1FlowIntegrationTest {
     }
 
     /**
-     * AUTH-A1-R3 / C5-R3-06: the product limit is ten live sessions, and the
-     * check must use a current read so concurrent logins cannot exceed it.
+     * AUTH-A1-R3 / C5-R3-06 / AUTH-01 Q5: the product limit is ten live
+     * sessions. A full account does not get an eleventh session and nothing is
+     * revoked silently: the login returns a limited-purpose replacement intent
+     * plus the user's own session list, and the explicit replacement revokes the
+     * selected session and creates the new one atomically.
      */
     @Test
     @Order(13)
-    void sessionCapIsTenAndRejectsEleventh() throws Exception {
+    void sessionCapIsTenAndOffersReplacement() throws Exception {
         String email = "cap-" + UUID.randomUUID().toString().substring(0, 10) + "@example.com";
         String digest = sha256Hex("email:" + email);
         UserIdentity user = insertUserIdentity(digest, "ACTIVE");
@@ -634,21 +637,42 @@ class A1FlowIntegrationTest {
 
         String proof = verify(issueChallengeFor(email),
                 mail.latest(email).code(), "LOGIN");
-        MvcResult denied = login(proof);
-        assertThat(status(denied)).isEqualTo(409);
-        assertThat(body(denied).get("code").asText()).isEqualTo("SESSION_LIMIT_REACHED");
+        MvcResult full = login(proof);
+        assertThat(status(full)).isEqualTo(200);
+        assertThat(full.getResponse().getHeader("Set-Cookie"))
+                .as("a full account must not receive a session cookie").isNull();
+        JsonNode fullBody = body(full);
+        assertThat(fullBody.get("state").asText()).isEqualTo("REPLACEMENT_REQUIRED");
+        String replacementRef = fullBody.get("replacement_ref").asText();
+        assertThat(replacementRef).matches("^[0-7][0-9A-HJKMNP-TV-Z]{25}$");
+        assertThat(fullBody.get("sessions").size()).isEqualTo(10);
+        String selected = fullBody.get("sessions").get(0).get("session_id").asText();
 
-        // Freeing one slot must let the next login through.
-        jdbc.update("""
-                UPDATE a1_auth_sessions SET state = 'REVOKED', revoked_at = ?
+        MvcResult replaced = replace(replacementRef, selected);
+        assertThat(status(replaced)).isEqualTo(200);
+        assertThat(body(replaced).get("state").asText()).isEqualTo("SESSION_CREATED");
+        assertThat(replaced.getResponse().getHeader("Set-Cookie")).isNotNull();
+
+        Integer active = jdbc.queryForObject("""
+                SELECT COUNT(*) FROM a1_auth_sessions
                 WHERE environment = 'local' AND user_id = ? AND state = 'ACTIVE'
-                LIMIT 1
-                """, java.time.LocalDateTime.now(java.time.ZoneOffset.UTC), user.userId());
+                """, Integer.class, user.userId());
+        assertThat(active).as("one session is revoked and one created").isEqualTo(10);
 
-        String proof2 = verify(issueChallengeFor(email),
-                mail.latest(email).code(), "LOGIN");
-        MvcResult allowed = login(proof2);
-        assertThat(status(allowed)).as("one revoked session frees a slot").isEqualTo(200);
+        MvcResult reused = replace(replacementRef, selected);
+        assertThat(status(reused)).isEqualTo(409);
+        assertThat(body(reused).get("code").asText()).isEqualTo("REPLACEMENT_CONSUMED");
+    }
+
+    private MvcResult replace(String replacementRef, String selectedSessionId) throws Exception {
+        return mvc.perform(post("/auth/session-replacement")
+                        .header("X-CSRF-Token", csrf())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json.writeValueAsString(Map.of(
+                                "replacement_ref", replacementRef,
+                                "selected_session_id", selectedSessionId,
+                                "request_key", requestKey()))))
+                .andReturn();
     }
 
     /**

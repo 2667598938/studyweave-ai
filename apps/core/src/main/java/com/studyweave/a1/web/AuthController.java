@@ -82,18 +82,30 @@ public class AuthController {
         service.requireCsrf(csrf);
         AuthService.LoginOutcome outcome = service.login(request);
         if (outcome.cookieSecret() != null) {
-            ResponseCookie cookie = ResponseCookie.from(COOKIE, outcome.cookieSecret())
-                    .httpOnly(true)
-                    // Configurable: false only for the loopback candidate run.
-                    // Any real deployment must set studyweave.a1.cookie-secure=true.
-                    .secure(cookieSecure)
-                    .sameSite("Lax")
-                    .path("/auth")
-                    .maxAge(Duration.ofHours(12))
-                    .build();
-            httpResponse.addHeader(HttpHeaders.SET_COOKIE, cookie.toString());
+            httpResponse.addHeader(HttpHeaders.SET_COOKIE,
+                    sessionCookie(outcome.cookieSecret(),
+                            Boolean.TRUE.equals(request.keepSignedIn())).toString());
         }
         return ResponseEntity.ok(outcome.body());
+    }
+
+    /**
+     * The cookie must live as long as the server-side session's absolute window
+     * (24h normal, 30d keep-signed-in). A 12h cookie used to cut a 24h session
+     * short. Path=/ so future authenticated endpoints outside /auth also receive
+     * it; SameSite=Lax plus the CSRF token remains the write protection.
+     */
+    private ResponseCookie sessionCookie(String secret, boolean keepSignedIn) {
+        return ResponseCookie.from(COOKIE, secret)
+                .httpOnly(true)
+                // Configurable: false only for the loopback candidate run. Any
+                // real deployment must set studyweave.a1.cookie-secure=true and
+                // use the __Host-sw_session name required by AUTH-A1-R4.
+                .secure(cookieSecure)
+                .sameSite("Lax")
+                .path("/")
+                .maxAge(keepSignedIn ? Duration.ofDays(30) : Duration.ofHours(24))
+                .build();
     }
 
     @GetMapping("/session")
@@ -114,7 +126,7 @@ public class AuthController {
                 .httpOnly(true)
                 .secure(cookieSecure)
                 .sameSite("Lax")
-                .path("/auth")
+                .path("/")
                 .maxAge(Duration.ZERO)
                 .build();
         httpResponse.addHeader(HttpHeaders.SET_COOKIE, cleared.toString());
@@ -127,10 +139,16 @@ public class AuthController {
     }
 
     @PostMapping("/session-replacement")
-    public A1Dtos.ReplaceResponse replace(
+    public ResponseEntity<A1Dtos.ReplaceResponse> replace(
             @RequestHeader(value = "X-CSRF-Token", required = false) String csrf,
-            @RequestBody A1Dtos.ReplaceRequest request) {
+            @RequestBody A1Dtos.ReplaceRequest request,
+            HttpServletResponse httpResponse) {
         service.requireCsrf(csrf);
-        return service.replace(request);
+        AuthService.ReplacementOutcome outcome = service.replace(request);
+        if (outcome.cookieSecret() != null) {
+            httpResponse.addHeader(HttpHeaders.SET_COOKIE,
+                    sessionCookie(outcome.cookieSecret(), outcome.keepSignedIn()).toString());
+        }
+        return ResponseEntity.ok(outcome.body());
     }
 }

@@ -22,7 +22,6 @@ import java.util.HexFormat;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
-import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * AUTH-A1 email-OTP auth slice (C5 autonomous candidate implementation).
@@ -54,6 +53,7 @@ public class AuthService {
     private static final Duration CHALLENGE_TTL = Duration.ofMinutes(5);
     private static final Duration RESEND_DELAY = Duration.ofSeconds(60);
     private static final Duration PROOF_TTL = Duration.ofMinutes(10);
+    private static final Duration REPLACEMENT_TTL = Duration.ofMinutes(10);
     private static final Duration SESSION_IDLE = Duration.ofHours(2);
     private static final Duration SESSION_ABSOLUTE = Duration.ofHours(24);
     private static final Duration SESSION_KEEP_IDLE = Duration.ofDays(7);
@@ -79,13 +79,7 @@ public class AuthService {
      */
     private final TransactionTemplate independentTx;
 
-    /** Verification proofs are short-lived and single-use; kept in memory on purpose. */
-    private final Map<String, Proof> proofs = new ConcurrentHashMap<>();
-
-    private record Proof(String emailDigest, String emailDisplay, Instant expiresAt, boolean used) {
-        Proof consume() {
-            return new Proof(emailDigest, emailDisplay, expiresAt, true);
-        }
+    private record Proof(String emailDigest, String emailDisplay) {
     }
 
     public AuthService(JdbcTemplate jdbc,
@@ -321,7 +315,16 @@ public class AuthService {
         String emailDisplay = String.valueOf(row.get("email_display"));
         String proofRef = "p1_" + Ulid.randomHex(24);
         Instant proofExpiry = Instant.now().plus(PROOF_TTL);
-        proofs.put(proofRef, new Proof(emailDigest, emailDisplay, proofExpiry, false));
+        // C5 open item: persist the one-time proof so a restart cannot lose an
+        // in-flight registration/login, and so single use is enforced by the
+        // database rather than by one JVM's map.
+        jdbc.update("""
+                INSERT INTO a1_auth_proofs
+                  (environment, proof_ref, email_digest, email_display, state,
+                   expires_at, created_at)
+                VALUES (?,?,?,?, 'OPEN', ?, ?)
+                """, environment, proofRef, emailDigest, emailDisplay,
+                toDb(proofExpiry), toDb(Instant.now()));
 
         boolean existing = identityExists(emailDigest);
         String next = existing ? "LOGIN" : "CONFIRM_CREATE_OR_BIND";
@@ -445,6 +448,12 @@ public class AuthService {
         Optional<A1Dtos.ReceiptResponse> replay = terminalReceipt(req.requestKey());
         if (replay.isPresent()) {
             // A1R9-10: a replay must never mint a new session secret.
+            if ("REPLACEMENT_REQUIRED".equals(replay.get().state())) {
+                String ref = replay.get().resultRef();
+                return new LoginOutcome(new A1Dtos.LoginResponse(
+                        replay.get().requestId(), "REPLACEMENT_REQUIRED", ref,
+                        sessionsForReplacement(ref)), null);
+            }
             return new LoginOutcome(new A1Dtos.LoginResponse(
                     replay.get().requestId(), "SESSION_CREATED", null, List.of()), null);
         }
@@ -459,12 +468,33 @@ public class AuthService {
                 "account is not active", 403);
 
         Instant now = Instant.now();
-        enforceSessionCap(identity.userId());
+        boolean keep = Boolean.TRUE.equals(req.keepSignedIn());
+        List<Map<String, Object>> active = lockActiveSessions(identity.userId());
+        if (active.size() >= MAX_ACTIVE_SESSIONS) {
+            // AUTH-01 Q5: do not mint an eleventh session and do not revoke
+            // anything silently. Issue a limited-purpose intent and show the
+            // user's own sessions; the explicit replacement call does the
+            // revoke + create atomically.
+            String replacementRef = Ulid.next();
+            jdbc.update("""
+                    INSERT INTO a1_auth_replacement_intents
+                      (environment, replacement_ref, user_id, identity_id, keep_signed_in,
+                       state, expires_at, created_at)
+                    VALUES (?,?,?,?,?, 'OPEN', ?, ?)
+                    """, environment, replacementRef, identity.userId(), identity.id(),
+                    keep, toDb(now.plus(REPLACEMENT_TTL)), toDb(now));
+            String requestId = Ulid.next();
+            completeReceipt(req.requestKey(), "REPLACEMENT_REQUIRED",
+                    replacementRef, "REPLACEMENT_REQUIRED", 200);
+            return new LoginOutcome(new A1Dtos.LoginResponse(
+                    requestId, "REPLACEMENT_REQUIRED", replacementRef,
+                    toSummaries(active, false)), null);
+        }
+
         String sessionId = Ulid.next();
         String secret = Ulid.randomHex(32);
         String secretDigest = sha256("session:" + secret);
         // AUTH-A1-R3: normal 24h absolute / 2h idle; keep-signed-in 30d / 7d.
-        boolean keep = Boolean.TRUE.equals(req.keepSignedIn());
         Instant idle = now.plus(keep ? SESSION_KEEP_IDLE : SESSION_IDLE);
         Instant absolute = now.plus(keep ? SESSION_KEEP_ABSOLUTE : SESSION_ABSOLUTE);
 
@@ -474,10 +504,10 @@ public class AuthService {
                    version, idle_expires_at, absolute_expires_at, created_at, revoked_at)
                 VALUES (?,?,?,?,?,'EMAIL_LOW','ACTIVE',0,?,?,?,NULL)
                 """, sessionId, environment, identity.userId(), identity.id(),
-                secretDigest, toDb(keep ? absolute : idle), toDb(absolute), toDb(now));
+                secretDigest, toDb(idle), toDb(absolute), toDb(now));
 
         List<A1Dtos.SessionSummary> sessions = new ArrayList<>();
-        sessions.add(new A1Dtos.SessionSummary(sessionId, now, keep ? absolute : idle, true));
+        sessions.add(new A1Dtos.SessionSummary(sessionId, now, idle, true));
 
         String requestId = Ulid.next();
         completeReceipt(req.requestKey(), "SESSION_CREATED", sessionId, "SESSION_CREATED", 200);
@@ -489,6 +519,96 @@ public class AuthService {
     }
 
     public record LoginOutcome(A1Dtos.LoginResponse body, String cookieSecret) {
+    }
+
+    /**
+     * AUTH-01 Q5: revoke the selected session and create its replacement in one
+     * transaction. The intent is single-use and short-lived; cancelling simply
+     * lets it expire and changes nothing.
+     */
+    @Transactional
+    public ReplacementOutcome replace(A1Dtos.ReplaceRequest req) {
+        require(req != null, "INVALID_REQUEST", "body is required");
+        require(req.replacementRef() != null && !req.replacementRef().isBlank(),
+                "INVALID_REQUEST", "replacement_ref is required");
+        require(Ulid.isValid(req.selectedSessionId()),
+                "INVALID_REQUEST", "selected_session_id is invalid");
+        require(req.requestKey() != null && req.requestKey().length() >= 16,
+                "INVALID_REQUEST", "request_key is required");
+
+        String binding = requestDigest(req.replacementRef(), req.selectedSessionId());
+        verifyBinding(req.requestKey(), "replace", binding);
+
+        Optional<A1Dtos.ReceiptResponse> replay = terminalReceipt(req.requestKey());
+        if (replay.isPresent()) {
+            return new ReplacementOutcome(new A1Dtos.ReplaceResponse(
+                    replay.get().requestId(),
+                    replay.get().resultCode() == null ? "SESSION_CREATED" : replay.get().resultCode()),
+                    null, false);
+        }
+        beginReceipt(req.requestKey(), "replace", binding);
+
+        List<Map<String, Object>> rows = jdbc.queryForList("""
+                SELECT r.user_id, r.identity_id, r.keep_signed_in, r.state, r.expires_at,
+                       u.public_id
+                FROM a1_auth_replacement_intents r
+                JOIN a1_users u ON u.environment = r.environment AND u.id = r.user_id
+                WHERE r.environment = ? AND r.replacement_ref = ?
+                FOR UPDATE
+                """, environment, req.replacementRef());
+        require(!rows.isEmpty(), "REPLACEMENT_INVALID",
+                "replacement intent is unknown or expired", 401);
+        Map<String, Object> row = rows.get(0);
+        require("OPEN".equals(String.valueOf(row.get("state"))),
+                "REPLACEMENT_CONSUMED", "replacement intent was already used", 409);
+        require(Instant.now().isBefore(toInstant(row.get("expires_at"))),
+                "REPLACEMENT_EXPIRED", "replacement intent expired", 401);
+
+        long userId = ((Number) row.get("user_id")).longValue();
+        long identityId = ((Number) row.get("identity_id")).longValue();
+        Object keepRaw = row.get("keep_signed_in");
+        boolean keep = keepRaw instanceof Boolean b ? b
+                : keepRaw instanceof Number n && n.intValue() == 1;
+        String publicId = String.valueOf(row.get("public_id"));
+        Instant now = Instant.now();
+
+        int revoked = jdbc.update("""
+                UPDATE a1_auth_sessions SET state = 'REVOKED', revoked_at = ?
+                WHERE environment = ? AND id = ? AND user_id = ? AND state = 'ACTIVE'
+                """, toDb(now), environment, req.selectedSessionId(), userId);
+        require(revoked == 1, "SESSION_NOT_ACTIVE",
+                "the selected session is no longer active", 409);
+
+        String sessionId = Ulid.next();
+        String secret = Ulid.randomHex(32);
+        Instant idle = now.plus(keep ? SESSION_KEEP_IDLE : SESSION_IDLE);
+        Instant absolute = now.plus(keep ? SESSION_KEEP_ABSOLUTE : SESSION_ABSOLUTE);
+        jdbc.update("""
+                INSERT INTO a1_auth_sessions
+                  (id, environment, user_id, identity_id, secret_digest, strength, state,
+                   version, idle_expires_at, absolute_expires_at, created_at, revoked_at)
+                VALUES (?,?,?,?,?,'EMAIL_LOW','ACTIVE',0,?,?,?,NULL)
+                """, sessionId, environment, userId, identityId,
+                sha256("session:" + secret), toDb(idle), toDb(absolute), toDb(now));
+
+        jdbc.update("""
+                UPDATE a1_auth_replacement_intents
+                   SET state = 'CONSUMED', consumed_at = ?
+                 WHERE environment = ? AND replacement_ref = ? AND state = 'OPEN'
+                """, toDb(now), environment, req.replacementRef());
+
+        String requestId = Ulid.next();
+        completeReceipt(req.requestKey(), "SESSION_CREATED", sessionId, "SESSION_CREATED", 200);
+        enqueue("SESSION", req.selectedSessionId(), 2, "SESSION_REVOKED",
+                Map.of("reason", "replaced"));
+        enqueue("SESSION", sessionId, 1, "SESSION_CREATED",
+                Map.of("user_id", publicId, "strength", "EMAIL_LOW"));
+        return new ReplacementOutcome(
+                new A1Dtos.ReplaceResponse(requestId, "SESSION_CREATED"), secret, keep);
+    }
+
+    public record ReplacementOutcome(A1Dtos.ReplaceResponse body,
+                                     String cookieSecret, boolean keepSignedIn) {
     }
 
     // ------------------------------------------------------------------ session
@@ -569,13 +689,6 @@ public class AuthService {
         return new A1Dtos.LogoutResponse(requestId, state);
     }
 
-    // ------------------------------------------------------------------ replace (not in A1 scope)
-
-    public A1Dtos.ReplaceResponse replace(A1Dtos.ReplaceRequest req) {
-        throw new A1Exception("NOT_IMPLEMENTED",
-                "session replacement is outside the A1 acceptance set", 501);
-    }
-
     // ------------------------------------------------------------------ receipt
 
     public A1Dtos.ReceiptResponse receiptFor(String requestKey) {
@@ -617,45 +730,83 @@ public class AuthService {
     private Proof consumeProof(String proofRef) {
         require(proofRef != null && !proofRef.isBlank(),
                 "PROOF_REQUIRED", "proof_ref is required", 401);
-        // C5-A1-02: get-then-put let two callers both see used=false.
-        // ConcurrentHashMap.compute runs the whole check-and-set under the
-        // key's bin lock, so exactly one caller can consume the proof.
-        return proofs.compute(proofRef, (key, current) -> {
-            if (current == null) {
-                throw new A1Exception("PROOF_INVALID", "proof is unknown or expired", 401);
-            }
-            if (current.used()) {
-                throw new A1Exception("PROOF_CONSUMED", "proof was already used", 401);
-            }
-            if (!Instant.now().isBefore(current.expiresAt())) {
-                throw new A1Exception("PROOF_EXPIRED", "proof expired", 401);
-            }
-            return current.consume();
-        });
+        List<Map<String, Object>> rows = jdbc.queryForList("""
+                SELECT email_digest, email_display, state, expires_at
+                FROM a1_auth_proofs
+                WHERE environment = ? AND proof_ref = ?
+                """, environment, proofRef);
+        if (rows.isEmpty()) {
+            throw new A1Exception("PROOF_INVALID", "proof is unknown or expired", 401);
+        }
+        Map<String, Object> row = rows.get(0);
+        if (!"OPEN".equals(String.valueOf(row.get("state")))) {
+            throw new A1Exception("PROOF_CONSUMED", "proof was already used", 401);
+        }
+        if (!Instant.now().isBefore(toInstant(row.get("expires_at")))) {
+            throw new A1Exception("PROOF_EXPIRED", "proof expired", 401);
+        }
+        // C5-A1-02 + persistence: the ledger INSERT is the atomic consume. A
+        // concurrent caller hits the primary key and loses cleanly, which works
+        // on MySQL and MariaDB alike (an UPDATE of the proof row can raise
+        // "Record has changed" on MariaDB under REPEATABLE READ).
+        try {
+            jdbc.update("""
+                    INSERT INTO a1_auth_proof_consumptions
+                      (environment, proof_ref, consumed_at)
+                    VALUES (?,?,?)
+                    """, environment, proofRef, toDb(Instant.now()));
+        } catch (DuplicateKeyException alreadyUsed) {
+            throw new A1Exception("PROOF_CONSUMED", "proof was already used", 401);
+        }
+        return new Proof(String.valueOf(row.get("email_digest")),
+                String.valueOf(row.get("email_display")));
     }
 
     /**
-     * C5-A1-08 / C5-R3-06: bound the number of live sessions per account. The
-     * user row is locked first, then the active sessions are read with a current
-     * (locking) read. Under REPEATABLE READ a plain COUNT after the user lock can
-     * still use the transaction's old snapshot and admit an extra session; FOR
-     * UPDATE forces the read to see the latest committed rows.
+     * C5-A1-08 / C5-R3-06: lock the user row, then read the live sessions with a
+     * current (locking) read. Under REPEATABLE READ a plain COUNT after the user
+     * lock can still use the transaction's old snapshot and admit an extra
+     * session; FOR UPDATE forces the read to see the latest committed rows.
      */
-    private void enforceSessionCap(long userId) {
+    private List<Map<String, Object>> lockActiveSessions(long userId) {
         jdbc.queryForList("""
                 SELECT id FROM a1_users WHERE environment = ? AND id = ? FOR UPDATE
                 """, environment, userId);
-        List<String> active = jdbc.queryForList("""
-                SELECT id FROM a1_auth_sessions
+        return jdbc.queryForList("""
+                SELECT id, created_at, idle_expires_at, absolute_expires_at
+                FROM a1_auth_sessions
                 WHERE environment = ? AND user_id = ? AND state = 'ACTIVE'
                   AND idle_expires_at > ? AND absolute_expires_at > ?
+                ORDER BY created_at
                 FOR UPDATE
-                """, String.class, environment, userId,
+                """, environment, userId,
                 toDb(Instant.now()), toDb(Instant.now()));
-        if (active.size() >= MAX_ACTIVE_SESSIONS) {
-            throw new A1Exception("SESSION_LIMIT_REACHED",
-                    "too many active sessions for this account", 409);
+    }
+
+    private List<A1Dtos.SessionSummary> toSummaries(List<Map<String, Object>> rows,
+                                                    boolean current) {
+        List<A1Dtos.SessionSummary> out = new ArrayList<>();
+        for (Map<String, Object> row : rows) {
+            out.add(new A1Dtos.SessionSummary(
+                    String.valueOf(row.get("id")),
+                    toInstant(row.get("created_at")),
+                    toInstant(row.get("idle_expires_at")),
+                    current));
         }
+        return out;
+    }
+
+    /** The session list for a replacement intent, re-read on a replayed login. */
+    private List<A1Dtos.SessionSummary> sessionsForReplacement(String replacementRef) {
+        List<Map<String, Object>> rows = jdbc.queryForList("""
+                SELECT s.id, s.created_at, s.idle_expires_at
+                FROM a1_auth_replacement_intents r
+                JOIN a1_auth_sessions s
+                  ON s.environment = r.environment AND s.user_id = r.user_id
+                WHERE r.environment = ? AND r.replacement_ref = ? AND s.state = 'ACTIVE'
+                ORDER BY s.created_at
+                """, environment, replacementRef);
+        return toSummaries(rows, false);
     }
 
     private void consumeBucket(String key, Instant windowStart, Duration window, long cap) {

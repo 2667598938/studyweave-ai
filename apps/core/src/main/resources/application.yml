@@ -27,6 +27,11 @@ spring:
       # longer hold a connection for the whole request), but a real service still
       # needs room for concurrent requests; 10 is a candidate local-dev value.
       maximum-pool-size: 10
+      # READ COMMITTED avoids MariaDB's "Record has changed since last read"
+      # on concurrent unique-key inserts and keeps each statement's snapshot
+      # current; the explicit conditional UPDATEs and FOR UPDATE reads remain
+      # the correctness mechanism.
+      transaction-isolation: TRANSACTION_READ_COMMITTED
   flyway:
     enabled: true
     # A0 default: only the empty baseline. A1 migrations live in a separate

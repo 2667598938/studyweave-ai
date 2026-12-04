@@ -240,6 +240,20 @@ A1 A1ResendCooldownTest                      3 PASS
 ## 仍未关闭（如实保留）
 
 - 会话替换（满额后选择旧会话原子撤销并新建）仍为 501，属 A1 明确范围外。
-- proof 仍为进程内内存态，重启失效；审计要求持久化尚未完成。
 - `GET /auth/receipts/{key}` 的调用主体绑定仍未实现（当前仅命令+摘要绑定）。
 - 未做真实浏览器端到端、未启用真实邮件、未部署、未做 MySQL 8 复验。
+
+
+---
+
+# 同日后续切片：凭据持久化、会话替换与连接隔离（2026-12-04）
+
+| 项 | 实现 | 验证 |
+|---|---|---|
+| 一次性凭据持久化 | V7 `a1_auth_proofs` + V9 `a1_auth_proof_consumptions`；验证成功写入 proof，注册/登录用唯一键 INSERT 原子消费，重启后仍有效 | 并发同 proof 注册恰好 `[201, 401]`；重复消费返回 PROOF_CONSUMED |
+| 会话满额替换（AUTH-01 Q5） | V8 `a1_auth_replacement_intents`；满 10 会话时登录返回 200 `REPLACEMENT_REQUIRED` + 本人会话列表 + 单次意图，不再静默撤销或发放第 11 个会话；`POST /auth/session-replacement` 在一个事务内撤销所选会话并创建新会话、写 cookie | 预置 10 会话→登录 200/无 cookie/10 条列表；替换后仍为 10 个 ACTIVE、新 cookie；重放意图 409 REPLACEMENT_CONSUMED |
+| Cookie 期限/路径 | maxAge 由 12h 改为 24h（普通）/30d（保持登录），Path=/；与 AUTH-A1-R3 绝对窗口一致 | 集成测试断言 Set-Cookie 存在；登出清理同路径 |
+| 事务隔离 | Hikari `TRANSACTION_READ_COMMITTED`；避免 MariaDB 在 REPEATABLE READ 下对并发唯一键插入报 1020 快照冲突 | 41/41 全绿 |
+
+证据：`tests/evidence/run-tests-20261204T133718Z/` 为 R3 主切片；本切片提交前再次执行 41/41 PASS。
+说明：`READ_COMMITTED` 是应用连接级配置，不改变数据库全局设置。
