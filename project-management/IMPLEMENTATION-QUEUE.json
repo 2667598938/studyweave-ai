@@ -1174,12 +1174,23 @@
             "path": "research-archive/product-mainline/PRACTICE-01-R1/owner-signoff.md",
             "git_blob_sha": "657b7bde7d9771c7be42d5e60e4a1b176759404b",
             "evidence_kind": "DIRECT_SIGNOFF_PATH"
+          },
+          {
+            "path": "research-archive/product-mainline/PRACTICE-01-R1/original/02-PRACTICE-01.md",
+            "git_blob_sha": "6f39e134631c4e238e0128ec1763412c7ccc9f9e"
           }
         ],
-        "source_locator": "research-archive/product-mainline/PRACTICE-01-R1/original/01-product-contract.md",
-        "source_locator_state": "MISSING",
+        "source_locator": "research-archive/product-mainline/PRACTICE-01-R1/original/02-PRACTICE-01.md",
+        "source_locator_state": "6f39e134631c4e238e0128ec1763412c7ccc9f9e",
         "handoff": "project-management/preparation/P10-06-PRACTICE-HANDOFF-AND-OPEN-GATES.md",
-        "source_verification_required": true
+        "source_verification_required": true,
+        "source_locator_correction": {
+          "historical_path": "research-archive/product-mainline/PRACTICE-01-R1/original/01-product-contract.md",
+          "authority": "project-management/preparation/P10-01-PRACTICE-INPUT-BOUNDARY.md",
+          "authority_git_blob_sha": "3322c4106c21d674bc2ac71a032457b3d5284ee6",
+          "verified_at_control_sha": "873bf0abe7e3f33c13bd81402e8dd1afb50f5727",
+          "note": "Correct existing pointer only; historical P1 index preserved; no change in product approval, contract freeze, dependency or runtime status."
+        }
       },
       "phase_candidate": "D3",
       "pages": "U10",
