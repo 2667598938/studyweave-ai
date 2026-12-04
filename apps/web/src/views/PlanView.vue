@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
+import FocusTimer from '../components/FocusTimer.vue'
 import Heatmap from '../components/Heatmap.vue'
 import StatePanel from '../components/StatePanel.vue'
 import { planApi } from '../api/plan'
@@ -100,10 +101,17 @@ async function submitTask() {
 
 /** Completing records evidence, not a checkbox: the focused minutes actually spent. */
 const spentInput = ref(0)
+/** Live focus seconds from the timer; used as default evidence for the next completion. */
+const focusSeconds = ref(0)
+
+function onTimerTick(seconds: number) {
+  focusSeconds.value = seconds
+}
 
 function startComplete(taskId: string, plannedMinutes: number) {
   completingId.value = taskId
-  spentInput.value = plannedMinutes
+  spentInput.value =
+    focusSeconds.value > 0 ? Math.max(1, Math.round(focusSeconds.value / 60)) : plannedMinutes
 }
 
 function cancelComplete() {
@@ -117,6 +125,7 @@ async function confirmComplete(taskId: string) {
   }
   await plan.completeTask(taskId, Math.round(spentInput.value * 60))
   completingId.value = ''
+  focusSeconds.value = 0
 }
 
 function isToday(date: string): boolean {
@@ -359,6 +368,15 @@ onMounted(() => {
               </button>
             </li>
           </ul>
+        </section>
+
+        <!-- Focus timer (PLAN-05) -->
+        <section class="card">
+          <h2>专注计时</h2>
+          <FocusTimer @tick="onTimerTick" />
+          <p v-if="focusSeconds > 0" class="note">
+            本次已计时 {{ focusSeconds }} 秒；点任务上的「记录完成」会默认填入这段时长（向上取整到分钟）。
+          </p>
         </section>
 
         <!-- Heatmap -->

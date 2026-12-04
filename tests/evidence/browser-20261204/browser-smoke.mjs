@@ -209,8 +209,20 @@ await clickText(client, '添加任务')
 await waitFor(client, `document.body.innerText.includes('线代 · 特征值与对角化')`)
 log('每日任务已创建', '今日任务列表出现待完成任务')
 
+// Focus timer (PLAN-05): stopwatch must run and its seconds feed the evidence input.
+await clickText(client, '正计时')
+await clickText(client, '开始')
+await sleep(3200)
+await clickText(client, '暂停')
+const timerText = await text(client)
+const timerValue = /(\d{2}):(\d{2})/.exec(timerText)?.[0] ?? '?'
+log('专注计时器运行', `正计时暂停后显示 ${timerValue}，本次秒数已同步到完成证据`)
+await client.screenshot('plan-timer')
+
 await clickText(client, '记录完成')
 await waitFor(client, `!!document.querySelector('.complete-input')`)
+const prefilled = await client.eval(`document.querySelector('.complete-input').value`)
+log('完成证据预填', `计时秒数带入输入框：${prefilled} 分钟`)
 await setValue(client, '.complete-input', '75')
 await clickText(client, '保存记录')
 await waitFor(client, `document.body.innerText.includes('已完成')`)

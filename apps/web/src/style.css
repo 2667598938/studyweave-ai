@@ -304,3 +304,22 @@ a:hover { text-decoration: underline; }
 .dev-title { font-size: 13px; font-weight: 600; color: var(--warning); margin-bottom: 4px; }
 .dev-line { font-size: 13px; color: var(--ink-soft); }
 .dev-line code { font-family: var(--mono); font-size: 15px; letter-spacing: 0.2em; color: var(--ink); }
+
+/* ---------- focus timer ---------- */
+.timer { display: flex; flex-direction: column; gap: 12px; }
+.timer-modes { display: flex; gap: 6px; }
+.timer-mode {
+  padding: 5px 12px; font-size: 13px; font-family: inherit;
+  border: 1px solid var(--border); border-radius: 999px;
+  background: var(--surface); color: var(--muted); cursor: pointer;
+}
+.timer-mode.active { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); font-weight: 600; }
+.timer-label { color: var(--muted); font-size: 13px; }
+.timer-display { font-family: var(--mono); font-size: 44px; letter-spacing: 0.04em; line-height: 1; }
+.timer-track { height: 6px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+.timer-fill { display: block; height: 100%; background: var(--primary); transition: width 0.4s ease; }
+.timer-custom { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.timer-custom .input { width: 110px; }
+.timer-actions { display: flex; gap: 8px; }
+.timer-note, .timer-finished { font-size: 13px; color: var(--muted); }
+.timer-finished { color: var(--success); font-weight: 500; }

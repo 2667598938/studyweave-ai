@@ -1,11 +1,11 @@
 # 最新执行记录：C5-R6 切片（GLM，2026-12-04）
 
-- 开发 HEAD：本切片提交 SHA 见下方"提交"一节（提交后回填）；基线 764cf74。
+- 开发 HEAD：`cc1a4fe`（PLAN/前端切片）与 `3e7ac5b`（认证整改），已推送并远端回读一致；基线 764cf74。
 - 已完成实际功能：A 线 4 项审计整改（V10 就地转换、身份命名空间占锁、替换重放列表有效期过滤、
   替换凭证摘要存储 + 重放重新武装）；B 线前端真实产品化（首页/统一登录/验证码/注册后重新验证登录/
   会话管理/满额替换页/账号设置禁用态/学习计划）；C 线 PLAN-01+PLAN-04 后端与前端。
-- 测试证据：`tests/evidence/run-tests-20261204T150349Z/`（57 tests / 0 failed / exit 0）；
-  浏览器证据 `tests/evidence/browser-20261204/`（12 步真实 Chromium 走查）；
+- 测试证据：`tests/evidence/run-tests-20261204T151846Z/`（57 tests / 0 failed / exit 0）；
+  浏览器证据 `tests/evidence/browser-20261204/`（14 步真实 Chromium 走查）；
   前端构建 `tests/evidence/web-build-20261204.log`。
 - 未完成/整改中：MySQL 8.0.46 正式复验（镜像源不可达，仅 MariaDB 10.11.14 兼容环境）；
   满额替换的浏览器自动化；AUTH-A2 密码/找回/二次验证/换绑后端未交付（前端为禁用态）。
