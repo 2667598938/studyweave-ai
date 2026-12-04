@@ -29,3 +29,6 @@
 
 ## P15 Owner全域工程候选（只读，不是实施授权）
 [六切片交接与开放门](../project-management/preparation/P15-06-OWNER-HANDOFF-AND-OPEN-GATES.md) · [141项源锁](../project-management/preparation/P15-06-SOURCE-LOCK.csv)。2703原登记实际NOT_RUN，24跨域整改OPEN，Q7暂缓，原A0预检范围不扩大。
+
+## P16 全局工程收敛候选（只读，不是正式冻结或实施授权）
+[六切片交接与开放门](../project-management/preparation/P16-06-GLOBAL-HANDOFF-AND-OPEN-GATES.md) · [34项源锁](../project-management/preparation/P16-06-SOURCE-LOCK.csv) · [S7十门](../project-management/preparation/P16-06-S7-OPEN-GATE-ROUTING.csv)。所有实际NOT_RUN，完整API/DDL/权限/锁序等仍待冻结；原A0限定预检范围不扩大，A1 BLOCKED。
