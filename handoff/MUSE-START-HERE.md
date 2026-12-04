@@ -1,3 +1,6 @@
+# 当前 A0 独立审计交接增补
+[A0 独立审计受理清单](../project-management/development/AUTH-A0-INDEPENDENT-AUDIT-INTAKE.md)已记录本轮私有交接包及19项源锁复核，原12项实际验收仍NOT_RUN。Muse安装结束后按原P2预检及DEV-01–04执行，提交实证供独审；不增加门禁、不改变现行授权。PRACTICE-01源路径已按P10原记录修复于机器队列，其他任务不变。
+
 # DEV-01–04 执行增补（2026-12-04，非新全局门）
 现行D0授权及任务池revision保持不变。每次启动/恢复先读控制分支最新头，执行[DEV-01 连续开发与断点恢复](../project-management/development/DEV-01-CONTINUOUS-EXECUTION-AND-RESUME.md)；每切片按[DEV-02 进度证据](../project-management/development/DEV-02-PROGRESS-AND-TRACEABILITY.md)、[DEV-03 真实浏览器视觉验收](../project-management/development/DEV-03-VISUAL-AND-BROWSER-ACCEPTANCE.md)、[DEV-04 测试质量交付](../project-management/development/DEV-04-TEST-QUALITY-AND-DELIVERY.md)记录适用证据。[初始快照](../project-management/development/DEV-02-BASELINE-SNAPSHOT.json)仅静态基线，不是已完成软件。开发分支保留原工作，不盲合并控制分支；从最新控制ref只读取得规范并安全同步所需文件。平台风险确认仍由用户在Muse平台完成。首任务仍A0真实预检及12项验收；之后自主连续推进，保留独审、生产门与未批Q7。无需等待四份规范以外的新增研究。
 
