@@ -1,3 +1,6 @@
+# 当前下一任务 · Muse 自主连续开发
+新[授权](../project-management/D0-MUSE-CONTINUOUS-DEVELOPMENT-20261204.md)及[队列](../project-management/IMPLEMENTATION-QUEUE.json)生效后，从[Muse入口](MUSE-START-HERE.md)先执行A0预检及实际开发；其余已批准功能均已授权合同收敛和条件实施。真实依赖与独立验收通过后自动进入下一合格切片，不向Owner重复申请；单项阻断不阻无依赖任务。每轮更新开发分支证据、核远端SHA。保留安全/生产门及未批Q7。以下为历史交接。
+
 # P17 准备结项后的下一实际任务
 从[Muse唯一入口](MUSE-START-HERE.md)进入，读取[P17最终准入](../project-management/preparation/P17-01-FINAL-ADMISSION-AND-MUSE-HANDOFF.md)，只领取原AUTH-A0条件预检；缺原件/安全隔离/基线证据则阻断。12项实际验收后交独立只读审计；不自动领取A1，不开启扩展研究。以下保留历史交接。
 
