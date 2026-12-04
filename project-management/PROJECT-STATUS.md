@@ -1,3 +1,6 @@
+# P12-06 个人知识管理工程候选交接已归档（P12准备切片6/6，正式冻结及真实验收未完成）
+[最终交接](preparation/P12-06-KNOW-HANDOFF-AND-OPEN-GATES.md) 802ad0d3c6a807be465f7c6dcabf3f4bd69f884f；[54项综合源锁](preparation/P12-SOURCE-LOCK.csv) 07cf78873c3b7f8b66c9bae76db1ca7e18e7c09f；[472验收执行路由](preparation/P12-06-KNOW-ACCEPTANCE-EXECUTION-ROUTING.csv) 7db215846440652983a92097b94dac890d96bfdc。472/472原ID/原行/来源blob匹配；12/12成果再回读一致；249支持原记录及22跨族原审查（19澄清/1视觉后签批准/1工程开放/1实施阻断）。具体夹具断言未冻结，全部实际NOT_RUN。P13-01待领取；原门、A0限定预检及A1 BLOCKED保持。Muse未启动、main未改。
+
 # P12-05 删除/恢复/导出及离线同步候选已核验
 [114原记录](preparation/P12-05-RIGHTS-OFFLINE-TRACE.csv) de825fc6d102a70771f5573628e235f3e85a6bf8；[工程合同](preparation/P12-05-RIGHTS-OFFLINE-CONTRACT.md) 7fd6703744916e15ea793486277c8bd909725efc，两文件回读一致。原权利屏障、库存、导出、设备许可、同步与冲突及22跨族审查已对账，实际NOT_RUN；P12-06最终验收路由及交接。原门保持。
 
