@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "rev": 4,
+  "rev": 5,
   "source_blob": "d0d01d86271d37dec17d116a2b5e6ae2896f1091",
   "acks": {
     "WorkBuddy": {
-      "head": "3d91fb03f8a7b0a7fcfbdc9e04a0e8cbbede27cf",
+      "head": "4ba16bac9d455cb9a6db1378018a7ccdd00a6519",
       "branch": "development/chatgpt-c4-core",
       "dirty": [],
-      "evidence": "Added SPEC-COMPLIANCE-CHECK-20261204.md: 13 clauses of 01/03/05/07 mapped to concrete commits/evidence; ownership recomputed (16119bc..HEAD 72 files = 58 WorkBuddy + 16 李文博 docs archive commits), 0 ownership violations, 0 hits in ChatGPT domains; 5 judgement calls disclosed for cross-review; explicit non-actions (no self-approval, no fake ACK, no bypass of BOTH_ACK_REQUIRED, no main write, no force push). RV-07 remains CLOSED with positive+negative evidence."
+      "evidence": "C5 autonomous development: AUTH-A1 candidate slice implemented (7+2 tables via V1-V3, 9 endpoints, CSRF, idempotent receipts, token bucket, outbox+inbox projection with NEXT/OLD/GAP discipline). Real tests 10/10 PASS on JDK21 + MySQL 8.0.46. A1R9 coverage: 15 candidate-evidence, 2 probe-only, 2 partial, 2 unimplemented, 1 kept disabled, 0 self-approved PASS. All work pushed and remote SHA verified."
     }
   },
   "claims": {},
@@ -56,6 +56,17 @@
       "expected_rev": 3,
       "event_id": "wb-reack-spec-3d91fb0",
       "rev": 4
+    },
+    {
+      "type": "ACK",
+      "actor": "WorkBuddy",
+      "head": "4ba16bac9d455cb9a6db1378018a7ccdd00a6519",
+      "branch": "development/chatgpt-c4-core",
+      "dirty": [],
+      "evidence": "C5 autonomous development: AUTH-A1 candidate slice implemented (7+2 tables via V1-V3, 9 endpoints, CSRF, idempotent receipts, token bucket, outbox+inbox projection with NEXT/OLD/GAP discipline). Real tests 10/10 PASS on JDK21 + MySQL 8.0.46. A1R9 coverage: 15 candidate-evidence, 2 probe-only, 2 partial, 2 unimplemented, 1 kept disabled, 0 self-approved PASS. All work pushed and remote SHA verified.",
+      "expected_rev": 4,
+      "event_id": "wb-ack-c5-4ba16bac",
+      "rev": 5
     }
   ],
   "budget": {
