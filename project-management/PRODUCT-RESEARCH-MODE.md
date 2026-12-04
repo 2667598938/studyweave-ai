@@ -1,3 +1,6 @@
+# 现行模式 · Muse 全量已批准功能自主连续开发
+[新Owner授权](D0-MUSE-CONTINUOUS-DEVELOPMENT-20261204.md)在[任务池](IMPLEMENTATION-QUEUE.json) revision=D0-MUSE-CONTINUOUS-20261204且授权blob匹配时生效。届时取消旧全局研究暂停及逐模块Owner实施授权，开发与生产分离；旧安全、验收、未批准政策及新Owner停令仍有效。以下是历史记录，不再作为现行实施权限。
+
 # D0/P4 当前生效 · Muse正式开发首切片交接
 按[Owner单线指令](D0-MUSE-SINGLE-TRACK-20261204.md)和[最终交接](preparation/P4-MUSE-FINAL-HANDOFF.md)仅A0原恢复授权生效，其他暂停及安全门保持。
 
