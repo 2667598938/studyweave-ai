@@ -1,3 +1,6 @@
+# P13-01 商业三族原件及验收追踪已核验
+[输入边界及源锁](preparation/P13-01-COMMERCIAL-INPUT-BOUNDARY.md) f9bad7f2487b4036faad55c3ace93bd8996de822。MEM16/PAY18/BILL10合同源锁、1702原验收、305支持记录归档；BILL08录入SHA已纠正；全部实际NOT_RUN。P13-02会员/商品/日历与活动。原门保持。
+
 # P12-06 个人知识管理工程候选交接已归档（P12准备切片6/6，正式冻结及真实验收未完成）
 [最终交接](preparation/P12-06-KNOW-HANDOFF-AND-OPEN-GATES.md) 802ad0d3c6a807be465f7c6dcabf3f4bd69f884f；[54项综合源锁](preparation/P12-SOURCE-LOCK.csv) 07cf78873c3b7f8b66c9bae76db1ca7e18e7c09f；[472验收执行路由](preparation/P12-06-KNOW-ACCEPTANCE-EXECUTION-ROUTING.csv) 7db215846440652983a92097b94dac890d96bfdc。472/472原ID/原行/来源blob匹配；12/12成果再回读一致；249支持原记录及22跨族原审查（19澄清/1视觉后签批准/1工程开放/1实施阻断）。具体夹具断言未冻结，全部实际NOT_RUN。P13-01待领取；原门、A0限定预检及A1 BLOCKED保持。Muse未启动、main未改。
 
