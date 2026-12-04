@@ -32,4 +32,16 @@ public class SimulatedEmailSender {
     public Delivery latest(String email) {
         return latestByEmail.get(email.toLowerCase());
     }
+
+    /**
+     * Most recent delivery per address, newest first. Only the dev-only mailbox
+     * endpoint reads this; it never appears in a production response because that
+     * endpoint is not registered unless explicitly enabled.
+     */
+    public java.util.List<Delivery> recent() {
+        return latestByEmail.values().stream()
+                .sorted(java.util.Comparator.comparing(Delivery::at).reversed())
+                .limit(20)
+                .toList();
+    }
 }

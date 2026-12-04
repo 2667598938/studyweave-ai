@@ -792,8 +792,8 @@ class A1FlowIntegrationTest {
         assertThat(active).as("nothing may be revoked or created").isEqualTo(10);
         String intentState = jdbc.queryForObject("""
                 SELECT state FROM a1_auth_replacement_intents
-                WHERE environment = 'local' AND replacement_ref = ?
-                """, String.class, replacementRef);
+                WHERE environment = 'local' AND replacement_digest = ?
+                """, String.class, sha256Hex("replacement:" + replacementRef));
         assertThat(intentState).isEqualTo("OPEN");
     }
 
@@ -854,6 +854,172 @@ class A1FlowIntegrationTest {
                 WHERE environment = 'local' AND proof_digest = ?
                 """, Integer.class, proof);
         assertThat(raw).as("the raw credential must never be stored").isZero();
+    }
+
+    /**
+     * C5-R6-02: two different valid proofs for one address registering at the
+     * same time must produce one account, one identity and one registration
+     * event. The loser answers ALREADY_CREATED and must not leave a user row
+     * without an identity behind.
+     */
+    @Test
+    @Order(19)
+    void concurrentRegistrationOfOneEmailLeavesNoOrphanUser() throws Exception {
+        String email = "race-" + UUID.randomUUID().toString().substring(0, 10) + "@example.com";
+        MvcResult boot = mvc.perform(get("/auth/bootstrap")).andReturn();
+        JsonNode bootBody = body(boot);
+        String terms = bootBody.get("terms_version").asText();
+        String privacy = bootBody.get("privacy_notice_version").asText();
+
+        String proofA = verify(issueChallengeFor(email),
+                mail.latest(email).code(), "CONFIRM_CREATE_OR_BIND");
+        String proofB = verify(issueChallengeFor(email),
+                mail.latest(email).code(), "CONFIRM_CREATE_OR_BIND");
+        assertThat(proofA).isNotEqualTo(proofB);
+
+        ExecutorService pool = Executors.newFixedThreadPool(2);
+        try {
+            Future<Integer> first = pool.submit(() -> status(register(proofA, terms, privacy)));
+            Future<Integer> second = pool.submit(() -> status(register(proofB, terms, privacy)));
+            assertThat(List.of(first.get(30, TimeUnit.SECONDS), second.get(30, TimeUnit.SECONDS)))
+                    .as("exactly one creation, the other is told the account exists")
+                    .containsExactlyInAnyOrder(201, 200);
+        } finally {
+            pool.shutdownNow();
+        }
+
+        String digest = sha256Hex("email:" + email);
+        Integer users = jdbc.queryForObject("""
+                SELECT COUNT(*) FROM a1_users u
+                JOIN a1_login_identities i
+                  ON i.environment = u.environment AND i.user_id = u.id
+                WHERE u.environment = 'local' AND i.key_digest = ?
+                """, Integer.class, digest);
+        assertThat(users).as("no account without an identity may survive").isEqualTo(1);
+
+        Integer identities = jdbc.queryForObject("""
+                SELECT COUNT(*) FROM a1_login_identities
+                WHERE environment = 'local' AND key_digest = ?
+                """, Integer.class, digest);
+        assertThat(identities).isEqualTo(1);
+
+        Integer events = jdbc.queryForObject("""
+                SELECT COUNT(*) FROM a1_outbox
+                WHERE environment = 'local' AND event_type = 'USER_REGISTERED'
+                  AND JSON_UNQUOTE(JSON_EXTRACT(payload, '$.user_id')) = ?
+                """, Integer.class, jdbc.queryForObject("""
+                SELECT u.public_id FROM a1_users u
+                JOIN a1_login_identities i ON i.environment = u.environment AND i.user_id = u.id
+                WHERE u.environment = 'local' AND i.key_digest = ?
+                """, String.class, digest));
+        assertThat(events).as("one registration event, not one per attempt").isEqualTo(1);
+    }
+
+    /**
+     * C5-R6-04 / R5-05: the replacement credential is stored as a digest only,
+     * in the intent table and in the receipt. A replayed login re-arms the same
+     * intent with a fresh ref; the previous ref stops working immediately.
+     */
+    @Test
+    @Order(20)
+    void replacementCredentialIsNeverStoredRaw() throws Exception {
+        String email = "cap-digest-" + UUID.randomUUID().toString().substring(0, 10) + "@example.com";
+        UserIdentity user = insertUserIdentity(sha256Hex("email:" + email), "ACTIVE");
+        for (int i = 0; i < 10; i++) {
+            insertActiveSession(user);
+        }
+        String proof = verify(issueChallengeFor(email), mail.latest(email).code(), "LOGIN");
+        String loginKey = requestKey();
+        MvcResult first = loginWithKey(proof, loginKey);
+        assertThat(status(first)).isEqualTo(200);
+        String rawRef = body(first).get("replacement_ref").asText();
+        String selected = body(first).get("sessions").get(0).get("session_id").asText();
+
+        Integer byDigest = jdbc.queryForObject("""
+                SELECT COUNT(*) FROM a1_auth_replacement_intents
+                WHERE environment = 'local' AND replacement_digest = ?
+                """, Integer.class, sha256Hex("replacement:" + rawRef));
+        assertThat(byDigest).isEqualTo(1);
+        Integer rawInIntents = jdbc.queryForObject("""
+                SELECT COUNT(*) FROM a1_auth_replacement_intents
+                WHERE environment = 'local' AND replacement_digest = ?
+                """, Integer.class, rawRef);
+        assertThat(rawInIntents).as("no raw credential in the intent table").isZero();
+
+        String storedResultRef = jdbc.queryForObject("""
+                SELECT result_ref FROM a1_auth_receipts
+                WHERE environment = 'local' AND request_key = ?
+                """, String.class, loginKey);
+        assertThat(storedResultRef)
+                .as("the receipt stores the digest, not the redeemable ref")
+                .isNotEqualTo(rawRef)
+                .isEqualTo(sha256Hex("replacement:" + rawRef));
+
+        // Replaying the login cannot read the old ref back: it re-arms the intent.
+        MvcResult replay = loginWithKey(proof, loginKey);
+        assertThat(status(replay)).isEqualTo(200);
+        String rotatedRef = body(replay).get("replacement_ref").asText();
+        assertThat(rotatedRef).isNotEqualTo(rawRef).matches("^[0-7][0-9A-HJKMNP-TV-Z]{25}$");
+        assertThat(body(replay).get("sessions").size()).isEqualTo(10);
+
+        MvcResult stale = replace(rawRef, selected);
+        assertThat(status(stale)).isEqualTo(401);
+        assertThat(body(stale).get("code").asText()).isEqualTo("REPLACEMENT_INVALID");
+
+        MvcResult redeemed = replace(rotatedRef, selected);
+        assertThat(status(redeemed)).isEqualTo(200);
+        assertThat(body(redeemed).get("state").asText()).isEqualTo("SESSION_CREATED");
+    }
+
+    /**
+     * C5-R6-03: the session list returned on a replayed REPLACEMENT_REQUIRED
+     * login uses the same authority as the first issuance. A session whose
+     * window ended while the intent was open is not offered for replacement.
+     */
+    @Test
+    @Order(21)
+    void replacementReplayListOmitsSessionsThatExpiredMeanwhile() throws Exception {
+        String email = "cap-list-" + UUID.randomUUID().toString().substring(0, 10) + "@example.com";
+        UserIdentity user = insertUserIdentity(sha256Hex("email:" + email), "ACTIVE");
+        for (int i = 0; i < 10; i++) {
+            insertActiveSession(user);
+        }
+        String proof = verify(issueChallengeFor(email), mail.latest(email).code(), "LOGIN");
+        String loginKey = requestKey();
+        MvcResult first = loginWithKey(proof, loginKey);
+        String rawRef = body(first).get("replacement_ref").asText();
+        assertThat(body(first).get("sessions").size()).isEqualTo(10);
+        String expiredId = body(first).get("sessions").get(3).get("session_id").asText();
+
+        jdbc.update("""
+                UPDATE a1_auth_sessions SET idle_expires_at = ?
+                WHERE environment = 'local' AND id = ?
+                """, java.time.LocalDateTime.now(java.time.ZoneOffset.UTC).minusMinutes(1), expiredId);
+
+        MvcResult replay = loginWithKey(proof, loginKey);
+        assertThat(status(replay)).isEqualTo(200);
+        JsonNode sessions = body(replay).get("sessions");
+        assertThat(sessions.size()).as("the expired session is not offered").isEqualTo(9);
+        for (JsonNode session : sessions) {
+            assertThat(session.get("session_id").asText()).isNotEqualTo(expiredId);
+        }
+
+        MvcResult denied = replace(rawRef, expiredId);
+        assertThat(status(denied)).isEqualTo(401);
+        assertThat(body(denied).get("code").asText())
+                .as("the ref was rotated by the replay, so the stale one is refused")
+                .isEqualTo("REPLACEMENT_INVALID");
+    }
+
+    /**
+     * The dev mailbox must not exist unless it is explicitly enabled: it hands
+     * out the OTP of the simulated channel. Default profile → 404.
+     */
+    @Test
+    @Order(22)
+    void devMailboxIsAbsentByDefault() throws Exception {
+        MvcResult result = mvc.perform(get("/auth/dev/mailbox")).andReturn();
+        assertThat(status(result)).isEqualTo(404);
     }
 
     // ------------------------------------------------------------------ helpers

@@ -27,9 +27,7 @@ import java.util.Optional;
  * AUTH-A1 email-OTP auth slice (C5 autonomous candidate implementation).
  *
  * Scope implemented here: bootstrap, OTP issue/verify, register, login, session,
- * logout, receipt replay. Session replacement is intentionally left unimplemented
- * (see {@link #replace}) because A1R9 has no acceptance row for it and the
- * selected-session list flow belongs to the next slice.
+ * logout, receipt replay and the ten-session replacement flow (AUTH-01 Q5).
  *
  * Safety properties enforced in code:
  *  - no legacy password column is read or written anywhere (A1R9-02);
@@ -391,6 +389,9 @@ public class AuthService {
 
         beginReceipt(req.requestKey(), "register", binding);
         Proof proof = consumeProof(req.proofRef());
+        // C5-R6-02: hold the identity namespace before the existence check, so
+        // two different proofs for one address cannot both decide "no account".
+        claimIdentityNamespace(proof.emailDigest());
 
         Optional<Identity> existing = identity(proof.emailDigest());
         if (existing.isPresent()) {
@@ -419,12 +420,13 @@ public class AuthService {
                     """, Ids.next(), environment, PROVIDER, proof.emailDigest(),
                     userId, proof.emailDisplay(), toDb(now), toDb(now));
         } catch (DuplicateKeyException race) {
-            // Concurrent register for the same email: the other transaction won.
-            Identity winner = identity(proof.emailDigest()).orElseThrow(() -> race);
-            completeReceipt(req.requestKey(), "ALREADY_CREATED",
-                    winner.publicId(), "ALREADY_CREATED", 200);
-            return new A1Dtos.RegisterResponse(Ulid.next(), "ALREADY_CREATED",
-                    "REAUTH_REQUIRED", winner.publicId(), "reauth");
+            // C5-R6-02: unreachable while the namespace claim is held (both
+            // registrations serialize on it). It can only mean a writer that
+            // bypassed this service. The transaction must roll back: returning
+            // ALREADY_CREATED here used to commit the user row without any
+            // identity, leaving an account that can neither log in nor register.
+            throw new A1Exception("REGISTRATION_CONFLICT",
+                    "identity namespace changed concurrently; retry the request", 409);
         }
 
         String requestId = Ulid.next();
@@ -448,13 +450,16 @@ public class AuthService {
         if (replay.isPresent()) {
             // A1R9-10: a replay must never mint a new session secret.
             if ("REPLACEMENT_REQUIRED".equals(replay.get().state())) {
-                String ref = replay.get().resultRef();
-                // C5-R5-05: a replay must not hand back an expired, consumed or
-                // disabled-account credential. The ref is a bearer credential.
-                requireReplacementIntentValid(ref);
+                String digest = replay.get().resultRef();
+                // C5-R5-05 / R6-04: only the digest is stored, so the raw ref
+                // cannot be read back. Re-arm the same intent with a fresh ref
+                // (single use, short lived, same account and identity) instead
+                // of persisting the credential. The previous ref dies here.
+                requireReplacementIntentValid(digest);
+                String ref = rotateReplacementRef(req.requestKey(), digest);
                 return new LoginOutcome(new A1Dtos.LoginResponse(
                         replay.get().requestId(), "REPLACEMENT_REQUIRED", ref,
-                        sessionsForReplacement(ref)), null);
+                        sessionsForReplacement(sha256("replacement:" + ref))), null);
             }
             return new LoginOutcome(new A1Dtos.LoginResponse(
                     replay.get().requestId(), "SESSION_CREATED", null, List.of()), null);
@@ -483,16 +488,19 @@ public class AuthService {
             // user's own sessions; the explicit replacement call does the
             // revoke + create atomically.
             String replacementRef = Ulid.next();
+            // C5-R6-04: only a digest of the credential is stored; the raw ref
+            // exists in the response that created it and nowhere else.
+            String replacementDigest = sha256("replacement:" + replacementRef);
             jdbc.update("""
                     INSERT INTO a1_auth_replacement_intents
-                      (environment, replacement_ref, user_id, identity_id, keep_signed_in,
+                      (environment, replacement_digest, user_id, identity_id, keep_signed_in,
                        state, expires_at, created_at)
                     VALUES (?,?,?,?,?, 'OPEN', ?, ?)
-                    """, environment, replacementRef, identity.userId(), identity.id(),
+                    """, environment, replacementDigest, identity.userId(), identity.id(),
                     keep, toDb(now.plus(REPLACEMENT_TTL)), toDb(now));
             String requestId = Ulid.next();
             completeReceipt(req.requestKey(), "REPLACEMENT_REQUIRED",
-                    replacementRef, "REPLACEMENT_REQUIRED", 200);
+                    replacementDigest, "REPLACEMENT_REQUIRED", 200);
             return new LoginOutcome(new A1Dtos.LoginResponse(
                     requestId, "REPLACEMENT_REQUIRED", replacementRef,
                     toSummaries(active, false)), null);
@@ -555,13 +563,17 @@ public class AuthService {
         }
         beginReceipt(req.requestKey(), "replace", binding);
 
+        // C5-R6-04: the presented ref is converted to the stored digest before
+        // any lookup, so the raw credential is never used as a database key.
+        String replacementDigest = sha256("replacement:" + req.replacementRef());
+
         // Find the account without locking, then lock it and re-read the intent.
         // The unlocked read only locates the row; every decision below happens
         // under the user lock (C5-R5-01).
         List<Map<String, Object>> hint = jdbc.queryForList("""
                 SELECT user_id FROM a1_auth_replacement_intents
-                WHERE environment = ? AND replacement_ref = ?
-                """, environment, req.replacementRef());
+                WHERE environment = ? AND replacement_digest = ?
+                """, environment, replacementDigest);
         require(!hint.isEmpty(), "REPLACEMENT_INVALID",
                 "replacement intent is unknown or expired", 401);
         long userId = ((Number) hint.get(0).get("user_id")).longValue();
@@ -574,9 +586,9 @@ public class AuthService {
                 SELECT r.identity_id, r.keep_signed_in, r.state, r.expires_at, u.public_id
                 FROM a1_auth_replacement_intents r
                 JOIN a1_users u ON u.environment = r.environment AND u.id = r.user_id
-                WHERE r.environment = ? AND r.replacement_ref = ?
+                WHERE r.environment = ? AND r.replacement_digest = ?
                 FOR UPDATE
-                """, environment, req.replacementRef());
+                """, environment, replacementDigest);
         require(!rows.isEmpty(), "REPLACEMENT_INVALID",
                 "replacement intent is unknown or expired", 401);
         Map<String, Object> row = rows.get(0);
@@ -625,8 +637,8 @@ public class AuthService {
         jdbc.update("""
                 UPDATE a1_auth_replacement_intents
                    SET state = 'CONSUMED', consumed_at = ?
-                 WHERE environment = ? AND replacement_ref = ? AND state = 'OPEN'
-                """, toDb(now), environment, req.replacementRef());
+                 WHERE environment = ? AND replacement_digest = ? AND state = 'OPEN'
+                """, toDb(now), environment, replacementDigest);
 
         String requestId = Ulid.next();
         completeReceipt(req.requestKey(), "SESSION_CREATED", sessionId, "SESSION_CREATED", 200);
@@ -672,6 +684,28 @@ public class AuthService {
                 idle,
                 String.valueOf(row.get("strength")),
                 String.valueOf(row.get("version")));
+    }
+
+    /**
+     * Resolve the authenticated account for a cookie, or reject the request.
+     * Used by business modules (PLAN, ...) that need the internal user id for
+     * scoped queries. The same authority as {@link #session}: active session,
+     * active account, both windows still open.
+     */
+    public long requireUserId(String cookieSecret) {
+        require(cookieSecret != null && !cookieSecret.isBlank(),
+                "NOT_AUTHENTICATED", "session cookie is missing", 401);
+        List<Map<String, Object>> rows = jdbc.queryForList("""
+                SELECT s.user_id
+                FROM a1_auth_sessions s
+                JOIN a1_users u ON u.environment = s.environment AND u.id = s.user_id
+                WHERE s.environment = ? AND s.secret_digest = ? AND s.state = 'ACTIVE'
+                  AND u.status = 'ACTIVE'
+                  AND s.absolute_expires_at > ? AND s.idle_expires_at > ?
+                """, environment, sha256("session:" + cookieSecret),
+                toDb(Instant.now()), toDb(Instant.now()));
+        require(!rows.isEmpty(), "NOT_AUTHENTICATED", "session is not active", 401);
+        return ((Number) rows.get(0).get("user_id")).longValue();
     }
 
     // ------------------------------------------------------------------ logout
@@ -845,17 +879,62 @@ public class AuthService {
         return out;
     }
 
-    /** The session list for a replacement intent, re-read on a replayed login. */
-    private List<A1Dtos.SessionSummary> sessionsForReplacement(String replacementRef) {
+    /**
+     * The session list for a replacement intent, re-read on a replayed login.
+     *
+     * C5-R6-03: the same authority as a first issuance. Filtering on
+     * state = 'ACTIVE' alone listed sessions whose idle or absolute window had
+     * already ended; the user could pick one and then fail at redemption.
+     */
+    private List<A1Dtos.SessionSummary> sessionsForReplacement(String replacementDigest) {
         List<Map<String, Object>> rows = jdbc.queryForList("""
-                SELECT s.id, s.created_at, s.idle_expires_at
+                SELECT s.id, s.created_at, s.idle_expires_at, s.absolute_expires_at
                 FROM a1_auth_replacement_intents r
                 JOIN a1_auth_sessions s
                   ON s.environment = r.environment AND s.user_id = r.user_id
-                WHERE r.environment = ? AND r.replacement_ref = ? AND s.state = 'ACTIVE'
+                WHERE r.environment = ? AND r.replacement_digest = ? AND s.state = 'ACTIVE'
+                  AND s.idle_expires_at > ? AND s.absolute_expires_at > ?
                 ORDER BY s.created_at
-                """, environment, replacementRef);
+                """, environment, replacementDigest,
+                toDb(Instant.now()), toDb(Instant.now()));
         return toSummaries(rows, false);
+    }
+
+    /** C5-R6-02: serialize registration per identity namespace. */
+    private void claimIdentityNamespace(String emailDigest) {
+        jdbc.update("""
+                INSERT IGNORE INTO a1_auth_identity_claims
+                  (environment, provider, key_digest, created_at)
+                VALUES (?,?,?,?)
+                """, environment, PROVIDER, emailDigest, toDb(Instant.now()));
+        jdbc.queryForList("""
+                SELECT key_digest FROM a1_auth_identity_claims
+                WHERE environment = ? AND provider = ? AND key_digest = ?
+                FOR UPDATE
+                """, environment, PROVIDER, emailDigest);
+    }
+
+    /**
+     * C5-R6-04: re-arm an intent with a fresh credential. The stored value is a
+     * digest, so a replayed login cannot read the original ref back; it mints a
+     * new one for the SAME intent, which keeps the intent single-use and
+     * invalidates the previous ref immediately.
+     */
+    private String rotateReplacementRef(String requestKey, String currentDigest) {
+        String fresh = Ulid.next();
+        String freshDigest = sha256("replacement:" + fresh);
+        int rotated = jdbc.update("""
+                UPDATE a1_auth_replacement_intents
+                   SET replacement_digest = ?
+                 WHERE environment = ? AND replacement_digest = ? AND state = 'OPEN'
+                """, freshDigest, environment, currentDigest);
+        require(rotated == 1, "REPLACEMENT_INVALID",
+                "replacement intent is no longer valid; authenticate again", 409);
+        jdbc.update("""
+                UPDATE a1_auth_receipts SET result_ref = ?
+                 WHERE environment = ? AND request_key = ?
+                """, freshDigest, environment, requestKey);
+        return fresh;
     }
 
     /** C5-R5-01: lock the account row and read its current status. */
@@ -867,14 +946,14 @@ public class AuthService {
         return rows.get(0);
     }
 
-    /** C5-R5-05: an intent returned on replay must still be redeemable. */
-    private void requireReplacementIntentValid(String replacementRef) {
+    /** C5-R5-05 / R6-04: an intent returned on replay must still be redeemable. */
+    private void requireReplacementIntentValid(String replacementDigest) {
         List<Map<String, Object>> rows = jdbc.queryForList("""
                 SELECT r.state, r.expires_at, u.status
                 FROM a1_auth_replacement_intents r
                 JOIN a1_users u ON u.environment = r.environment AND u.id = r.user_id
-                WHERE r.environment = ? AND r.replacement_ref = ?
-                """, environment, replacementRef);
+                WHERE r.environment = ? AND r.replacement_digest = ?
+                """, environment, replacementDigest);
         boolean valid = !rows.isEmpty()
                 && "OPEN".equals(String.valueOf(rows.get(0).get("state")))
                 && "ACTIVE".equals(String.valueOf(rows.get(0).get("status")))

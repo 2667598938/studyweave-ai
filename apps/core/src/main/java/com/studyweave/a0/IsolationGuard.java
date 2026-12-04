@@ -52,11 +52,15 @@ final class IsolationGuard {
             "a1_auth_resend_guards",
             "a1_auth_proofs",
             "a1_auth_replacement_intents",
+            "a1_auth_identity_claims",
             "a1_auth_proof_consumptions",
             "a1_inbox",
             "a1_projection_state",
             "a1_projection_gap",
-            "a1_inbox_conflict");
+            "a1_inbox_conflict",
+            "plan_goals",
+            "plan_tasks",
+            "plan_receipts");
 
     private IsolationGuard() {}
 
