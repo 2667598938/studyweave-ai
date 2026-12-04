@@ -1,3 +1,6 @@
+# P17-01 最终准入准备产物已核验（文档结项，非全系统开发就绪）
+[最终准入和Muse交接](preparation/P17-01-FINAL-ADMISSION-AND-MUSE-HANDOFF.md) dfe4ad267919080baa071993a9973ede4253a920 已逐字回读；任务登记 1b611dd19da54ee9db7595d7f741ffbea74f8f39 回读一致。P17-01准备VERIFIED；P0–P17准备主线结项，P15/P16候选归档非正式冻结。仅AUTH-A0原隔离预检可领取，12实际NOT_RUN；独审WAITING_EVIDENCE，A1 BLOCKED，其他7项PAUSED。S7十门、Owner24整改、LEARN-CROSS、Q7暂缓及原发布门均保留。尚未启动Muse、未开发业务、未修改main。下一实际任务为Muse原A0预检；原队列不变。
+
 # P16-06 全局工程收敛候选交接归档（6/6，正式冻结未完成）
 [交接](preparation/P16-06-GLOBAL-HANDOFF-AND-OPEN-GATES.md) 7585fd3fa7e641a9efb00d5cb4e7d4ccafc3a71d；[34项源锁](preparation/P16-06-SOURCE-LOCK.csv) 59a128b8fda019b209ec14f09f5763f3819ae2a5。429声明/417相对路由键/12组重叠、37 Schema同名组、296候选实体、49事件/144原动作、43局部锁边静态无环、50原冲突仍OPEN。15前序产物再次回读；[S7十门](preparation/P16-06-S7-OPEN-GATE-ROUTING.csv) ffba65b11f4953fad1d27142b12966c500f98e20 全OPEN/NOT_RUN。完整解析与DDL、真实消费者、逐意图权限、全局锁序、逐冲突闭合及实际验收未完成。P15/P16准备切片12/12；P17-01待领取。A0限定隔离预检、A1 BLOCKED保持；未启动Muse、不改main。
 
