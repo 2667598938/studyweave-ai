@@ -1,3 +1,6 @@
+# P11-01 AI六族输入与482原验收追踪已核验
+[18源锁](preparation/P11-01-AI-SOURCE-LOCK.csv) f63c02410f0091e55b7fc356fd318c471dff67b7；[482原验收](preparation/P11-01-AI-ACCEPTANCE-TRACE.csv) 397fddc8bc8cd604fbea7ab8cbbba86b876c6676；[权威边界](preparation/P11-01-AI-INPUT-BOUNDARY.md) 5a81901a0675508bf6a6bbbe498fff982ddf1bae。六族原签核/合同/验收来源齐全；族内ID唯一，列宽异常0，全NOT_RUN。P11-02模型与报价/本地执行和流式运行；144原动作未授权未冻结，原门保持。
+
 # P10-06 练测工程候选交接已归档（P10准备切片6/6，正式冻结及真实验收未完成）
 [最终交接](preparation/P10-06-PRACTICE-HANDOFF-AND-OPEN-GATES.md) cba0769b88894ecacfbf6219c38a6f45a8b8341b；[49项综合源锁](preparation/P10-SOURCE-LOCK.csv) 986194ff73bbfc6ca27eb8a476664afef6cd71e6；[378验收执行路由](preparation/P10-06-ACCEPTANCE-EXECUTION-ROUTING.csv) 3c104911d7e76b2faf08230717a20ba4c9945075。378/378原行、ID及来源匹配；11/11成果再回读blob匹配；136条其他原记录追踪。原P05部分期望与场景同文，具体夹具/断言仍待冻结，全部实际NOT_RUN。P11-01待领取；全部原门、A0限定预检、A1 BLOCKED保持。Muse未启动，main未改。
 
