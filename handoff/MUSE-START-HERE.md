@@ -1,3 +1,6 @@
+# P17 最终准入 · 当前唯一执行入口
+[P17最终准入与开放门](../project-management/preparation/P17-01-FINAL-ADMISSION-AND-MUSE-HANDOFF.md)（已回读的准备文档提交 dfe4ad267919080baa071993a9973ede4253a920）。当前唯一获准领取任务 AUTH-A0：先实际本地预检，通过后仅执行隔离底座；原P4、P2及机器队列范围保持。12项实际NOT_RUN，A0-REVIEW等待证据，A1 BLOCKED，其他7项PAUSED。全系统正式冻结与生产准入未通过。以下保留历次交接索引，非新增授权。
+
 # Muse唯一正式开发入口 · P4
 当前仅 AUTH-A0 原隔离基础工程可领取；先通过本地预检。正式交接：[P4](../project-management/preparation/P4-MUSE-FINAL-HANDOFF.md) · [源锁](../project-management/preparation/P4-SOURCE-LOCK.csv) · [当前任务池](../project-management/IMPLEMENTATION-QUEUE.json) · [预检](../project-management/preparation/P2-MUSE-PREFLIGHT.md) · [原件回执](../project-management/preparation/P2-A0-INPUT-RECEIPT.md)。
 固定授权分支 research/archive-learn-cross-r1-r7-20261202；读取最新分支头，核对本次交接与任何更新Owner停令。原件ZIP私下提供，禁止公开上传。保留本地工作，不重置/盲合并，不接生产、真实邮件/支付/AI。禁止擅自远端代码推送、修改main、进入A1。A0完成后交实际12项证据，等待独立审计。
