@@ -11,8 +11,8 @@
 | ID | 严重度 | 状态 | 一句话 |
 |---|---|---|---|
 | C5-A1-01 | P1 | 已整改并验证 | 错码计数独立事务持久化；状态迁移条件更新 |
-| C5-A1-02 | P1 | 已整改待补测 | proof 消费改为原子 compute |
-| C5-A1-03 | P1 | 已整改待补测 | OTP 换 SecureRandom；resend 冷却强制 |
+| C5-A1-02 | P1 | 已整改并验证 | proof 原子消费；并发 2 调用只有 1 个成功 |
+| C5-A1-03 | P1 | 已整改并验证 | SecureRandom + resend 冷却；429 路径实测 |
 | C5-A1-04 | P1 | 已整改并验证 | A1 改为显式 profile；默认启动无 A1 bean/路由 |
 | C5-A1-05 | P1 | 已整改并验证 | EffectiveConfigGuard 校验实际 JDBC URL 与监听地址，4 个单测 |
 | C5-A1-06 | P1 | 已整改并验证 | 回执绑定命令与请求摘要，复用 key 冲突返回 409 |
@@ -47,8 +47,11 @@
 整改：改为 `ConcurrentHashMap.compute`，把「存在性、已用、未过期、标记已用」
 放在同一个 key 的 bin 锁内完成，只有一个调用能拿到 proof。
 
-未做：并发双消费的实测用例（需两线程同 proof），尚未补。
-持久化 proof 仍未做，重启失效的问题依旧存在。
+验证：`concurrentProofConsumptionOnlyOneWins`
+- 两个线程用同一 proof 并发注册（各自不同 request_key 与 CSRF）；
+- 结果恰好 `[201, 401]`，只有一个能消费 proof。
+
+未做：proof 持久化（仍为内存态，重启失效）。
 
 ### C5-A1-03（P1）OTP 非密码学随机 + resend 未强制
 
@@ -58,8 +61,11 @@
    未到 `created_at + resendDelay` 直接 429 RESEND_TOO_SOON；
 3. 冷却时长可配置 `studyweave.a1.resend-delay-seconds`（默认 60）。
 
-未做：冷却逻辑的独立测试。集成测试为便于多次签发把该值设为 0，
-因此「429 冷却」这条路径当前**没有测试覆盖**，只有代码。
+验证：`A1ResendCooldownTest`（独立上下文，`resend-delay-seconds=60`）
+- 同邮箱 60s 内第二次签发 → 429 `RESEND_TOO_SOON`；
+- 不同邮箱互不影响，均 202。
+
+说明：主集成测试为便于多次签发把该值设为 0，冷却路径单独覆盖。
 
 ### C5-A1-04（P1）A1 随默认 A0 启动生效
 
@@ -156,8 +162,9 @@ datasource 与监听地址；表名 + 任意成功迁移不证明库身份。
 A0 StudyweaveA0ApplicationTests   2 PASS
 A0 A0DefaultProfileTest           3 PASS
 A0 EffectiveConfigGuardTest       4 PASS
-A1 A1FlowIntegrationTest          11 PASS
-合计 20/20 PASS
+A1 A1FlowIntegrationTest          12 PASS
+A1 A1ResendCooldownTest            2 PASS
+合计 23/23 PASS
 ```
 
 环境：JDK 21.0.2、MySQL 8.0.46（隔离库 studyweave_a0，127.0.0.1:13306）。
@@ -166,6 +173,7 @@ A1 A1FlowIntegrationTest          11 PASS
 ## 边界
 
 - 本文件不代表审计结论，只记录我方整改动作与验证范围。
-- 仅 C5-A1-09（P2）未整改；P1 八项中七项已验证、一项（A1-08 的替换流程）明确留待后续。
+- 仅 C5-A1-09（P2）未整改；P1 八项全部有代码整改，其中七项有实测，
+  A1-08 的会话替换（501）明确留待后续。
 - 不得据此宣称审计通过：审计方仍需独立复核，且未做真实浏览器端到端与启用验证。
 - 未做真实浏览器端到端、未启用真实邮件、未部署。

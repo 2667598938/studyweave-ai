@@ -550,6 +550,56 @@ class A1FlowIntegrationTest {
         }
     }
 
+    /**
+     * Audit C5-A1-02: two callers racing on the same proof — exactly one may
+     * create the account, the other must see PROOF_CONSUMED. Before the atomic
+     * compute() both could pass the used==false check.
+     */
+    @Test
+    @Order(12)
+    void concurrentProofConsumptionOnlyOneWins() throws Exception {
+        String email = "proof-" + UUID.randomUUID().toString().substring(0, 10) + "@example.com";
+        String challengeId = issueChallengeFor(email);
+        String proof = verify(challengeId, mail.latest(email).code(), "CONFIRM_CREATE_OR_BIND");
+
+        JsonNode boot = body(mvc.perform(get("/auth/bootstrap")).andReturn());
+        String terms = boot.get("terms_version").asText();
+        String privacy = boot.get("privacy_notice_version").asText();
+
+        int callers = 2;
+        ExecutorService pool = Executors.newFixedThreadPool(callers);
+        CountDownLatch start = new CountDownLatch(1);
+        List<Future<Integer>> futures = new ArrayList<>();
+
+        for (int i = 0; i < callers; i++) {
+            futures.add(pool.submit(() -> {
+                String csrfToken = csrf();
+                Map<String, Object> req = new LinkedHashMap<>();
+                req.put("proof_ref", proof);
+                req.put("terms_version", terms);
+                req.put("privacy_notice_version", privacy);
+                req.put("confirm_create", true);
+                req.put("request_key", requestKey());
+                start.await();
+                return mvc.perform(post("/auth/register")
+                                .header("X-CSRF-Token", csrfToken)
+                                .contentType(MediaType.APPLICATION_JSON)
+                                .content(json.writeValueAsString(req)))
+                        .andReturn().getResponse().getStatus();
+            }));
+        }
+        start.countDown();
+
+        List<Integer> statuses = new ArrayList<>();
+        for (Future<Integer> f : futures) {
+            statuses.add(f.get(30, TimeUnit.SECONDS));
+        }
+        pool.shutdown();
+
+        assertThat(statuses).as("exactly one register may consume the proof")
+                .containsExactlyInAnyOrder(201, 401);
+    }
+
     @Test
     @Order(2)
     void legacyRoutesStayGone() throws Exception {
