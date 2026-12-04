@@ -1,3 +1,6 @@
+## P16 全局工程收敛候选交接
+[六切片交接](../../project-management/preparation/P16-06-GLOBAL-HANDOFF-AND-OPEN-GATES.md) · [34项源锁](../../project-management/preparation/P16-06-SOURCE-LOCK.csv) · [S7十门](../../project-management/preparation/P16-06-S7-OPEN-GATE-ROUTING.csv)。正式冻结及实际验收未完成，原门不变。
+
 ## P15 Owner全域工程候选交接
 [六切片交接及开放门](../../project-management/preparation/P15-06-OWNER-HANDOFF-AND-OPEN-GATES.md) · [141项源锁](../../project-management/preparation/P15-06-SOURCE-LOCK.csv)。2703原登记全NOT_RUN，24整改OPEN，Q7暂缓。
 
