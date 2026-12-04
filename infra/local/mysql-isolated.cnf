@@ -1,0 +1,11 @@
+# Isolated mysqld for AUTH-A0 (executed path in this VM).
+# Path-independent: datadir/socket/pid/log are passed by run-isolated-mysql.sh.
+# Identical parameters to infra/local/docker-compose.yml, minus the container:
+# MySQL 8.0.46, database studyweave_a0, dedicated user studyweave_a0,
+# loopback only, port 13306, separate data directory.
+[mysqld]
+user=mysql
+port=13306
+bind-address=127.0.0.1
+mysqlx=0
+# No production data. No external network access beyond loopback.

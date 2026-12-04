@@ -1,0 +1,1496 @@
+[1mApache Maven 3.8.7[m
+Maven home: /usr/share/maven
+Java version: 21.0.13.1, vendor: Ubuntu, runtime: /usr/lib/jvm/java-21-openjdk-amd64
+Default locale: en_US, platform encoding: UTF-8
+OS name: "linux", version: "7.0.0-44-generic", arch: "amd64", family: "unix"
+[[1;36mDEBUG[m] Created new class realm maven.api
+[[1;36mDEBUG[m] Importing foreign packages into class realm maven.api
+[[1;36mDEBUG[m]   Imported: javax.annotation.* < plexus.core
+[[1;36mDEBUG[m]   Imported: javax.annotation.security.* < plexus.core
+[[1;36mDEBUG[m]   Imported: javax.inject.* < plexus.core
+[[1;36mDEBUG[m]   Imported: org.apache.maven.* < plexus.core
+[[1;36mDEBUG[m]   Imported: org.apache.maven.artifact < plexus.core
+[[1;36mDEBUG[m]   Imported: org.apache.maven.classrealm < plexus.core
+[[1;36mDEBUG[m]   Imported: org.apache.maven.cli < plexus.core
+[[1;36mDEBUG[m]   Imported: org.apache.maven.configuration < plexus.core
+[[1;36mDEBUG[m]   Imported: org.apache.maven.exception < plexus.core
+[[1;36mDEBUG[m]   Imported: org.apache.maven.execution < plexus.core
+[[1;36mDEBUG[m]   Imported: org.apache.maven.execution.scope < plexus.core
+[[1;36mDEBUG[m]   Imported: org.apache.maven.lifecycle < plexus.core
+[[1;36mDEBUG[m]   Imported: org.apache.maven.model < plexus.core
+[[1;36mDEBUG[m]   Imported: org.apache.maven.monitor < plexus.core
+[[1;36mDEBUG[m]   Imported: org.apache.maven.plugin < plexus.core
+[[1;36mDEBUG[m]   Imported: org.apache.maven.profiles < plexus.core
+[[1;36mDEBUG[m]   Imported: org.apache.maven.project < plexus.core
+[[1;36mDEBUG[m]   Imported: org.apache.maven.reporting < plexus.core
+[[1;36mDEBUG[m]   Imported: org.apache.maven.repository < plexus.core
+[[1;36mDEBUG[m]   Imported: org.apache.maven.rtinfo < plexus.core
+[[1;36mDEBUG[m]   Imported: org.apache.maven.settings < plexus.core
+[[1;36mDEBUG[m]   Imported: org.apache.maven.toolchain < plexus.core
+[[1;36mDEBUG[m]   Imported: org.apache.maven.usability < plexus.core
+[[1;36mDEBUG[m]   Imported: org.apache.maven.wagon.* < plexus.core
+[[1;36mDEBUG[m]   Imported: org.apache.maven.wagon.authentication < plexus.core
+[[1;36mDEBUG[m]   Imported: org.apache.maven.wagon.authorization < plexus.core
+[[1;36mDEBUG[m]   Imported: org.apache.maven.wagon.events < plexus.core
+[[1;36mDEBUG[m]   Imported: org.apache.maven.wagon.observers < plexus.core
+[[1;36mDEBUG[m]   Imported: org.apache.maven.wagon.proxy < plexus.core
+[[1;36mDEBUG[m]   Imported: org.apache.maven.wagon.repository < plexus.core
+[[1;36mDEBUG[m]   Imported: org.apache.maven.wagon.resource < plexus.core
+[[1;36mDEBUG[m]   Imported: org.codehaus.classworlds < plexus.core
+[[1;36mDEBUG[m]   Imported: org.codehaus.plexus.* < plexus.core
+[[1;36mDEBUG[m]   Imported: org.codehaus.plexus.classworlds < plexus.core
+[[1;36mDEBUG[m]   Imported: org.codehaus.plexus.component < plexus.core
+[[1;36mDEBUG[m]   Imported: org.codehaus.plexus.configuration < plexus.core
+[[1;36mDEBUG[m]   Imported: org.codehaus.plexus.container < plexus.core
+[[1;36mDEBUG[m]   Imported: org.codehaus.plexus.context < plexus.core
+[[1;36mDEBUG[m]   Imported: org.codehaus.plexus.lifecycle < plexus.core
+[[1;36mDEBUG[m]   Imported: org.codehaus.plexus.logging < plexus.core
+[[1;36mDEBUG[m]   Imported: org.codehaus.plexus.personality < plexus.core
+[[1;36mDEBUG[m]   Imported: org.codehaus.plexus.util.xml.Xpp3Dom < plexus.core
+[[1;36mDEBUG[m]   Imported: org.codehaus.plexus.util.xml.pull.XmlPullParser < plexus.core
+[[1;36mDEBUG[m]   Imported: org.codehaus.plexus.util.xml.pull.XmlPullParserException < plexus.core
+[[1;36mDEBUG[m]   Imported: org.codehaus.plexus.util.xml.pull.XmlSerializer < plexus.core
+[[1;36mDEBUG[m]   Imported: org.eclipse.aether.* < plexus.core
+[[1;36mDEBUG[m]   Imported: org.eclipse.aether.artifact < plexus.core
+[[1;36mDEBUG[m]   Imported: org.eclipse.aether.collection < plexus.core
+[[1;36mDEBUG[m]   Imported: org.eclipse.aether.deployment < plexus.core
+[[1;36mDEBUG[m]   Imported: org.eclipse.aether.graph < plexus.core
+[[1;36mDEBUG[m]   Imported: org.eclipse.aether.impl < plexus.core
+[[1;36mDEBUG[m]   Imported: org.eclipse.aether.installation < plexus.core
+[[1;36mDEBUG[m]   Imported: org.eclipse.aether.internal.impl < plexus.core
+[[1;36mDEBUG[m]   Imported: org.eclipse.aether.metadata < plexus.core
+[[1;36mDEBUG[m]   Imported: org.eclipse.aether.repository < plexus.core
+[[1;36mDEBUG[m]   Imported: org.eclipse.aether.resolution < plexus.core
+[[1;36mDEBUG[m]   Imported: org.eclipse.aether.spi < plexus.core
+[[1;36mDEBUG[m]   Imported: org.eclipse.aether.transfer < plexus.core
+[[1;36mDEBUG[m]   Imported: org.eclipse.aether.version < plexus.core
+[[1;36mDEBUG[m]   Imported: org.fusesource.jansi.* < plexus.core
+[[1;36mDEBUG[m]   Imported: org.slf4j.* < plexus.core
+[[1;36mDEBUG[m]   Imported: org.slf4j.event.* < plexus.core
+[[1;36mDEBUG[m]   Imported: org.slf4j.helpers.* < plexus.core
+[[1;36mDEBUG[m]   Imported: org.slf4j.spi.* < plexus.core
+[[1;36mDEBUG[m] Populating class realm maven.api
+[[1;34mINFO[m] Error stacktraces are turned on.
+[[1;36mDEBUG[m] Message scheme: color
+[[1;36mDEBUG[m] Message styles: [1;36mdebug[m [1;34minfo[m [1;33mwarning[m [1;31merror[m [1;32msuccess[m [1;31mfailure[m [1mstrong[m [32mmojo[m [36mproject[m
+[[1;36mDEBUG[m] Reading global settings from /usr/share/maven/conf/settings.xml
+[[1;36mDEBUG[m] Reading user settings from /root/.m2/settings.xml
+[[1;36mDEBUG[m] Reading global toolchains from /usr/share/maven/conf/toolchains.xml
+[[1;36mDEBUG[m] Reading user toolchains from /root/.m2/toolchains.xml
+[[1;36mDEBUG[m] Using local repository at /root/.m2/repository
+[[1;36mDEBUG[m] Using manager EnhancedLocalRepositoryManager with priority 10.0 for /root/.m2/repository
+[[1;34mINFO[m] Scanning for projects...
+[[1;36mDEBUG[m] Extension realms for project com.studyweave:studyweave-core-a0:jar:0.1.0-A0: (none)
+[[1;36mDEBUG[m] Looking up lifecycle mappings for packaging jar from ClassRealm[plexus.core, parent: null]
+[[1;36mDEBUG[m] Extension realms for project org.springframework.boot:spring-boot-starter-parent:pom:3.5.16: (none)
+[[1;36mDEBUG[m] Looking up lifecycle mappings for packaging pom from ClassRealm[plexus.core, parent: null]
+[[1;36mDEBUG[m] Extension realms for project org.springframework.boot:spring-boot-dependencies:pom:3.5.16: (none)
+[[1;36mDEBUG[m] Looking up lifecycle mappings for packaging pom from ClassRealm[plexus.core, parent: null]
+[[1;36mDEBUG[m] === REACTOR BUILD PLAN ================================================
+[[1;36mDEBUG[m] Project: com.studyweave:studyweave-core-a0:jar:0.1.0-A0
+[[1;36mDEBUG[m] Tasks:   [test]
+[[1;36mDEBUG[m] Style:   Regular
+[[1;36mDEBUG[m] =======================================================================
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m-----------------< [0;36mcom.studyweave:studyweave-core-a0[0;1m >------------------[m
+[[1;34mINFO[m] [1mBuilding StudyWeave Core (AUTH-A0 isolated foundation) 0.1.0-A0[m
+[[1;34mINFO[m] [1m--------------------------------[ jar ]---------------------------------[m
+[[1;36mDEBUG[m] Lifecycle default -> [validate, initialize, generate-sources, process-sources, generate-resources, process-resources, compile, process-classes, generate-test-sources, process-test-sources, generate-test-resources, process-test-resources, test-compile, process-test-classes, test, prepare-package, package, pre-integration-test, integration-test, post-integration-test, verify, install, deploy]
+[[1;36mDEBUG[m] Lifecycle clean -> [pre-clean, clean, post-clean]
+[[1;36mDEBUG[m] Lifecycle site -> [pre-site, site, post-site, site-deploy]
+[[1;36mDEBUG[m] Lifecycle default -> [validate, initialize, generate-sources, process-sources, generate-resources, process-resources, compile, process-classes, generate-test-sources, process-test-sources, generate-test-resources, process-test-resources, test-compile, process-test-classes, test, prepare-package, package, pre-integration-test, integration-test, post-integration-test, verify, install, deploy]
+[[1;36mDEBUG[m] Lifecycle clean -> [pre-clean, clean, post-clean]
+[[1;36mDEBUG[m] Lifecycle site -> [pre-site, site, post-site, site-deploy]
+[[1;36mDEBUG[m] Lifecycle default -> [validate, initialize, generate-sources, process-sources, generate-resources, process-resources, compile, process-classes, generate-test-sources, process-test-sources, generate-test-resources, process-test-resources, test-compile, process-test-classes, test, prepare-package, package, pre-integration-test, integration-test, post-integration-test, verify, install, deploy]
+[[1;36mDEBUG[m] Lifecycle clean -> [pre-clean, clean, post-clean]
+[[1;36mDEBUG[m] Lifecycle site -> [pre-site, site, post-site, site-deploy]
+[[1;36mDEBUG[m] Lifecycle default -> [validate, initialize, generate-sources, process-sources, generate-resources, process-resources, compile, process-classes, generate-test-sources, process-test-sources, generate-test-resources, process-test-resources, test-compile, process-test-classes, test, prepare-package, package, pre-integration-test, integration-test, post-integration-test, verify, install, deploy]
+[[1;36mDEBUG[m] Lifecycle clean -> [pre-clean, clean, post-clean]
+[[1;36mDEBUG[m] Lifecycle site -> [pre-site, site, post-site, site-deploy]
+[[1;36mDEBUG[m] Lifecycle default -> [validate, initialize, generate-sources, process-sources, generate-resources, process-resources, compile, process-classes, generate-test-sources, process-test-sources, generate-test-resources, process-test-resources, test-compile, process-test-classes, test, prepare-package, package, pre-integration-test, integration-test, post-integration-test, verify, install, deploy]
+[[1;36mDEBUG[m] Lifecycle clean -> [pre-clean, clean, post-clean]
+[[1;36mDEBUG[m] Lifecycle site -> [pre-site, site, post-site, site-deploy]
+[[1;36mDEBUG[m] Lifecycle default -> [validate, initialize, generate-sources, process-sources, generate-resources, process-resources, compile, process-classes, generate-test-sources, process-test-sources, generate-test-resources, process-test-resources, test-compile, process-test-classes, test, prepare-package, package, pre-integration-test, integration-test, post-integration-test, verify, install, deploy]
+[[1;36mDEBUG[m] Lifecycle clean -> [pre-clean, clean, post-clean]
+[[1;36mDEBUG[m] Lifecycle site -> [pre-site, site, post-site, site-deploy]
+[[1;36mDEBUG[m] === PROJECT BUILD PLAN ================================================
+[[1;36mDEBUG[m] Project:       com.studyweave:studyweave-core-a0:0.1.0-A0
+[[1;36mDEBUG[m] Dependencies (collect): []
+[[1;36mDEBUG[m] Dependencies (resolve): [compile, test]
+[[1;36mDEBUG[m] Repositories (dependencies): [central (https://repo.maven.apache.org/maven2, default, releases)]
+[[1;36mDEBUG[m] Repositories (plugins)     : [central (https://repo.maven.apache.org/maven2, default, releases)]
+[[1;36mDEBUG[m] -----------------------------------------------------------------------
+[[1;36mDEBUG[m] Goal:          org.apache.maven.plugins:maven-resources-plugin:3.3.1:resources (default-resources)
+[[1;36mDEBUG[m] Style:         Regular
+[[1;36mDEBUG[m] Configuration: <?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+  <addDefaultExcludes default-value="true"/>
+  <buildFilters default-value="${project.build.filters}"/>
+  <delimiters>
+    <delimiter>@</delimiter>
+  </delimiters>
+  <encoding default-value="${project.build.sourceEncoding}"/>
+  <escapeWindowsPaths default-value="true"/>
+  <fileNameFiltering default-value="false"/>
+  <includeEmptyDirs default-value="false"/>
+  <outputDirectory default-value="${project.build.outputDirectory}"/>
+  <overwrite default-value="false"/>
+  <project default-value="${project}"/>
+  <propertiesEncoding>UTF-8</propertiesEncoding>
+  <resources default-value="${project.resources}"/>
+  <session default-value="${session}"/>
+  <skip default-value="false">${maven.resources.skip}</skip>
+  <supportMultiLineFiltering default-value="false"/>
+  <useBuildFilters default-value="true"/>
+  <useDefaultDelimiters default-value="true">false</useDefaultDelimiters>
+</configuration>
+[[1;36mDEBUG[m] -----------------------------------------------------------------------
+[[1;36mDEBUG[m] Goal:          org.apache.maven.plugins:maven-compiler-plugin:3.14.1:compile (default-compile)
+[[1;36mDEBUG[m] Style:         Regular
+[[1;36mDEBUG[m] Configuration: <?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+  <annotationProcessorPathsUseDepMgmt default-value="false"/>
+  <basedir default-value="${basedir}"/>
+  <buildDirectory default-value="${project.build.directory}"/>
+  <compilePath default-value="${project.compileClasspathElements}"/>
+  <compileSourceRoots default-value="${project.compileSourceRoots}"/>
+  <compilerId default-value="javac">${maven.compiler.compilerId}</compilerId>
+  <compilerReuseStrategy default-value="${reuseCreated}">${maven.compiler.compilerReuseStrategy}</compilerReuseStrategy>
+  <compilerVersion>${maven.compiler.compilerVersion}</compilerVersion>
+  <createMissingPackageInfoClass default-value="true">${maven.compiler.createMissingPackageInfoClass}</createMissingPackageInfoClass>
+  <debug default-value="true">${maven.compiler.debug}</debug>
+  <debugFileName default-value="javac"/>
+  <debuglevel>${maven.compiler.debuglevel}</debuglevel>
+  <enablePreview default-value="false">${maven.compiler.enablePreview}</enablePreview>
+  <encoding default-value="${project.build.sourceEncoding}">${encoding}</encoding>
+  <executable>${maven.compiler.executable}</executable>
+  <failOnError default-value="true">${maven.compiler.failOnError}</failOnError>
+  <failOnWarning default-value="false">${maven.compiler.failOnWarning}</failOnWarning>
+  <fileExtensions default-value="class,jar"/>
+  <forceJavacCompilerUse default-value="false">${maven.compiler.forceJavacCompilerUse}</forceJavacCompilerUse>
+  <forceLegacyJavacApi default-value="false">${maven.compiler.forceLegacyJavacApi}</forceLegacyJavacApi>
+  <fork default-value="false">${maven.compiler.fork}</fork>
+  <generatedSourcesDirectory default-value="${project.build.directory}/generated-sources/annotations"/>
+  <implicit>${maven.compiler.implicit}</implicit>
+  <maxmem>${maven.compiler.maxmem}</maxmem>
+  <meminitial>${maven.compiler.meminitial}</meminitial>
+  <moduleVersion default-value="${project.version}">${maven.compiler.moduleVersion}</moduleVersion>
+  <mojoExecution default-value="${mojoExecution}"/>
+  <optimize default-value="false">${maven.compiler.optimize}</optimize>
+  <outputDirectory default-value="${project.build.outputDirectory}">${maven.compiler.outputDirectory}</outputDirectory>
+  <outputTimestamp default-value="${project.build.outputTimestamp}"/>
+  <parameters default-value="false">true</parameters>
+  <proc>${maven.compiler.proc}</proc>
+  <project default-value="${project}"/>
+  <projectArtifact default-value="${project.artifact}"/>
+  <release>${maven.compiler.release}</release>
+  <session default-value="${session}"/>
+  <showCompilationChanges default-value="false">${maven.compiler.showCompilationChanges}</showCompilationChanges>
+  <showDeprecation default-value="false">${maven.compiler.showDeprecation}</showDeprecation>
+  <showWarnings default-value="true">${maven.compiler.showWarnings}</showWarnings>
+  <skipMain>${maven.main.skip}</skipMain>
+  <skipMultiThreadWarning default-value="false">${maven.compiler.skipMultiThreadWarning}</skipMultiThreadWarning>
+  <source default-value="1.8">${maven.compiler.source}</source>
+  <staleMillis default-value="0">${lastModGranularityMs}</staleMillis>
+  <target default-value="1.8">${maven.compiler.target}</target>
+  <useIncrementalCompilation default-value="true">${maven.compiler.useIncrementalCompilation}</useIncrementalCompilation>
+  <useModuleVersion default-value="true">${maven.compiler.useModuleVersion}</useModuleVersion>
+  <verbose default-value="false">${maven.compiler.verbose}</verbose>
+</configuration>
+[[1;36mDEBUG[m] -----------------------------------------------------------------------
+[[1;36mDEBUG[m] Goal:          org.apache.maven.plugins:maven-resources-plugin:3.3.1:testResources (default-testResources)
+[[1;36mDEBUG[m] Style:         Regular
+[[1;36mDEBUG[m] Configuration: <?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+  <addDefaultExcludes default-value="true"/>
+  <buildFilters default-value="${project.build.filters}"/>
+  <delimiters>
+    <delimiter>@</delimiter>
+  </delimiters>
+  <encoding default-value="${project.build.sourceEncoding}"/>
+  <escapeWindowsPaths default-value="true"/>
+  <fileNameFiltering default-value="false"/>
+  <includeEmptyDirs default-value="false"/>
+  <outputDirectory default-value="${project.build.testOutputDirectory}"/>
+  <overwrite default-value="false"/>
+  <project default-value="${project}"/>
+  <propertiesEncoding>UTF-8</propertiesEncoding>
+  <resources default-value="${project.testResources}"/>
+  <session default-value="${session}"/>
+  <skip default-value="false">${maven.test.skip}</skip>
+  <supportMultiLineFiltering default-value="false"/>
+  <useBuildFilters default-value="true"/>
+  <useDefaultDelimiters default-value="true">false</useDefaultDelimiters>
+</configuration>
+[[1;36mDEBUG[m] -----------------------------------------------------------------------
+[[1;36mDEBUG[m] Goal:          org.apache.maven.plugins:maven-compiler-plugin:3.14.1:testCompile (default-testCompile)
+[[1;36mDEBUG[m] Style:         Regular
+[[1;36mDEBUG[m] Configuration: <?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+  <annotationProcessorPathsUseDepMgmt default-value="false"/>
+  <basedir default-value="${basedir}"/>
+  <buildDirectory default-value="${project.build.directory}"/>
+  <compileSourceRoots default-value="${project.testCompileSourceRoots}"/>
+  <compilerId default-value="javac">${maven.compiler.compilerId}</compilerId>
+  <compilerReuseStrategy default-value="${reuseCreated}">${maven.compiler.compilerReuseStrategy}</compilerReuseStrategy>
+  <compilerVersion>${maven.compiler.compilerVersion}</compilerVersion>
+  <createMissingPackageInfoClass default-value="true">${maven.compiler.createMissingPackageInfoClass}</createMissingPackageInfoClass>
+  <debug default-value="true">${maven.compiler.debug}</debug>
+  <debugFileName default-value="javac-test"/>
+  <debuglevel>${maven.compiler.debuglevel}</debuglevel>
+  <enablePreview default-value="false">${maven.compiler.enablePreview}</enablePreview>
+  <encoding default-value="${project.build.sourceEncoding}">${encoding}</encoding>
+  <executable>${maven.compiler.executable}</executable>
+  <failOnError default-value="true">${maven.compiler.failOnError}</failOnError>
+  <failOnWarning default-value="false">${maven.compiler.failOnWarning}</failOnWarning>
+  <fileExtensions default-value="class,jar"/>
+  <forceJavacCompilerUse default-value="false">${maven.compiler.forceJavacCompilerUse}</forceJavacCompilerUse>
+  <forceLegacyJavacApi default-value="false">${maven.compiler.forceLegacyJavacApi}</forceLegacyJavacApi>
+  <fork default-value="false">${maven.compiler.fork}</fork>
+  <generatedTestSourcesDirectory default-value="${project.build.directory}/generated-test-sources/test-annotations"/>
+  <implicit>${maven.compiler.implicit}</implicit>
+  <maxmem>${maven.compiler.maxmem}</maxmem>
+  <meminitial>${maven.compiler.meminitial}</meminitial>
+  <mojoExecution default-value="${mojoExecution}"/>
+  <optimize default-value="false">${maven.compiler.optimize}</optimize>
+  <outputDirectory default-value="${project.build.testOutputDirectory}"/>
+  <outputTimestamp default-value="${project.build.outputTimestamp}"/>
+  <parameters default-value="false">true</parameters>
+  <proc>${maven.compiler.proc}</proc>
+  <project default-value="${project}"/>
+  <release>${maven.compiler.release}</release>
+  <session default-value="${session}"/>
+  <showCompilationChanges default-value="false">${maven.compiler.showCompilationChanges}</showCompilationChanges>
+  <showDeprecation default-value="false">${maven.compiler.showDeprecation}</showDeprecation>
+  <showWarnings default-value="true">${maven.compiler.showWarnings}</showWarnings>
+  <skip>${maven.test.skip}</skip>
+  <skipMultiThreadWarning default-value="false">${maven.compiler.skipMultiThreadWarning}</skipMultiThreadWarning>
+  <source default-value="1.8">${maven.compiler.source}</source>
+  <staleMillis default-value="0">${lastModGranularityMs}</staleMillis>
+  <target default-value="1.8">${maven.compiler.target}</target>
+  <testPath default-value="${project.testClasspathElements}"/>
+  <testRelease>${maven.compiler.testRelease}</testRelease>
+  <testSource>${maven.compiler.testSource}</testSource>
+  <testTarget>${maven.compiler.testTarget}</testTarget>
+  <useIncrementalCompilation default-value="true">${maven.compiler.useIncrementalCompilation}</useIncrementalCompilation>
+  <useModulePath default-value="true"/>
+  <verbose default-value="false">${maven.compiler.verbose}</verbose>
+</configuration>
+[[1;36mDEBUG[m] -----------------------------------------------------------------------
+[[1;36mDEBUG[m] Goal:          org.apache.maven.plugins:maven-surefire-plugin:3.5.6:test (default-test)
+[[1;36mDEBUG[m] Style:         Regular
+[[1;36mDEBUG[m] Configuration: <?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+  <additionalClasspathDependencies>${maven.test.additionalClasspathDependencies}</additionalClasspathDependencies>
+  <additionalClasspathElements>${maven.test.additionalClasspath}</additionalClasspathElements>
+  <argLine>${argLine}</argLine>
+  <basedir default-value="${basedir}"/>
+  <childDelegation default-value="false">${childDelegation}</childDelegation>
+  <classesDirectory default-value="${project.build.outputDirectory}"/>
+  <classpathDependencyExcludes>${maven.test.dependency.excludes}</classpathDependencyExcludes>
+  <debugForkedProcess>${maven.surefire.debug}</debugForkedProcess>
+  <dependenciesToScan>${dependenciesToScan}</dependenciesToScan>
+  <disableXmlReport>${disableXmlReport}</disableXmlReport>
+  <enableAssertions default-value="true">${enableAssertions}</enableAssertions>
+  <enableOutErrElements default-value="true">${enableOutErrElements}</enableOutErrElements>
+  <enableProcessChecker>${surefire.enableProcessChecker}</enableProcessChecker>
+  <enablePropertiesElement default-value="true">${enablePropertiesElement}</enablePropertiesElement>
+  <encoding default-value="${project.reporting.outputEncoding}">${surefire.encoding}</encoding>
+  <excludeJUnit5Engines>${surefire.excludeJUnit5Engines}</excludeJUnit5Engines>
+  <excludedEnvironmentVariables>${surefire.excludedEnvironmentVariables}</excludedEnvironmentVariables>
+  <excludedGroups>${excludedGroups}</excludedGroups>
+  <excludes>${surefire.excludes}</excludes>
+  <excludesFile>${surefire.excludesFile}</excludesFile>
+  <failIfNoSpecifiedTests default-value="true">${surefire.failIfNoSpecifiedTests}</failIfNoSpecifiedTests>
+  <failIfNoTests default-value="false">${failIfNoTests}</failIfNoTests>
+  <failOnFlakeCount default-value="0">${surefire.failOnFlakeCount}</failOnFlakeCount>
+  <forkCount default-value="1">${forkCount}</forkCount>
+  <forkNode>${surefire.forkNode}</forkNode>
+  <forkedProcessExitTimeoutInSeconds default-value="30">${surefire.exitTimeout}</forkedProcessExitTimeoutInSeconds>
+  <forkedProcessTimeoutInSeconds>${surefire.timeout}</forkedProcessTimeoutInSeconds>
+  <groups>${groups}</groups>
+  <includeJUnit5Engines>${surefire.includeJUnit5Engines}</includeJUnit5Engines>
+  <includes>${surefire.includes}</includes>
+  <includesFile>${surefire.includesFile}</includesFile>
+  <junitArtifactName default-value="junit:junit">${junitArtifactName}</junitArtifactName>
+  <jvm>${jvm}</jvm>
+  <objectFactory>${objectFactory}</objectFactory>
+  <parallel>${parallel}</parallel>
+  <parallelMavenExecution default-value="${session.parallel}"/>
+  <parallelOptimized default-value="true">${parallelOptimized}</parallelOptimized>
+  <parallelTestsTimeoutForcedInSeconds>${surefire.parallel.forcedTimeout}</parallelTestsTimeoutForcedInSeconds>
+  <parallelTestsTimeoutInSeconds>${surefire.parallel.timeout}</parallelTestsTimeoutInSeconds>
+  <perCoreThreadCount default-value="true">${perCoreThreadCount}</perCoreThreadCount>
+  <pluginArtifactMap>${plugin.artifactMap}</pluginArtifactMap>
+  <pluginDescriptor default-value="${plugin}"/>
+  <printSummary default-value="true">${surefire.printSummary}</printSummary>
+  <project default-value="${project}"/>
+  <projectArtifactMap>${project.artifactMap}</projectArtifactMap>
+  <projectBuildDirectory default-value="${project.build.directory}"/>
+  <promoteUserPropertiesToSystemProperties default-value="true"/>
+  <redirectTestOutputToFile default-value="false">${maven.test.redirectTestOutputToFile}</redirectTestOutputToFile>
+  <reportFormat default-value="brief">${surefire.reportFormat}</reportFormat>
+  <reportNameSuffix default-value="">${surefire.reportNameSuffix}</reportNameSuffix>
+  <reportTestTimestamp default-value="false">${reportTestTimestamp}</reportTestTimestamp>
+  <reportsDirectory default-value="${project.build.directory}/surefire-reports"/>
+  <rerunFailingTestsCount default-value="0">${surefire.rerunFailingTestsCount}</rerunFailingTestsCount>
+  <reuseForks default-value="true">${reuseForks}</reuseForks>
+  <runOrder default-value="filesystem">${surefire.runOrder}</runOrder>
+  <runOrderRandomSeed>${surefire.runOrder.random.seed}</runOrderRandomSeed>
+  <runOrderStatisticsFileChecksum>${surefire.runOrder.statisticsFile.checksum}</runOrderStatisticsFileChecksum>
+  <session default-value="${session}"/>
+  <shutdown default-value="exit">${surefire.shutdown}</shutdown>
+  <skip default-value="false">${maven.test.skip}</skip>
+  <skipAfterFailureCount default-value="0">${surefire.skipAfterFailureCount}</skipAfterFailureCount>
+  <skipExec>${maven.test.skip.exec}</skipExec>
+  <skipTests default-value="false">${skipTests}</skipTests>
+  <suiteXmlFiles>${surefire.suiteXmlFiles}</suiteXmlFiles>
+  <systemPropertiesFile>${surefire.systemPropertiesFile}</systemPropertiesFile>
+  <tempDir default-value="surefire">${tempDir}</tempDir>
+  <test>${test}</test>
+  <testClassesDirectory default-value="${project.build.testOutputDirectory}"/>
+  <testFailureIgnore default-value="false">${maven.test.failure.ignore}</testFailureIgnore>
+  <testNGArtifactName default-value="org.testng:testng">${testNGArtifactName}</testNGArtifactName>
+  <testSourceDirectory default-value="${project.build.testSourceDirectory}"/>
+  <threadCount>${threadCount}</threadCount>
+  <threadCountClasses default-value="0">${threadCountClasses}</threadCountClasses>
+  <threadCountMethods default-value="0">${threadCountMethods}</threadCountMethods>
+  <threadCountSuites default-value="0">${threadCountSuites}</threadCountSuites>
+  <trimStackTrace default-value="false">${trimStackTrace}</trimStackTrace>
+  <useFile default-value="true">${surefire.useFile}</useFile>
+  <useManifestOnlyJar default-value="true">${surefire.useManifestOnlyJar}</useManifestOnlyJar>
+  <useModulePath default-value="true">${surefire.useModulePath}</useModulePath>
+  <useSystemClassLoader default-value="true">${surefire.useSystemClassLoader}</useSystemClassLoader>
+  <useUnlimitedThreads default-value="false">${useUnlimitedThreads}</useUnlimitedThreads>
+  <workingDirectory>${basedir}</workingDirectory>
+</configuration>
+[[1;36mDEBUG[m] =======================================================================
+[[1;36mDEBUG[m] Using mirror maven-default-http-blocker (http://0.0.0.0/) for vaadin-snapshots (http://oss.sonatype.org/content/repositories/vaadin-snapshots/).
+[[1;36mDEBUG[m] Using mirror maven-default-http-blocker (http://0.0.0.0/) for vaadin-releases (http://oss.sonatype.org/content/repositories/vaadin-releases/).
+[[1;36mDEBUG[m] Dependency collection stats {ConflictMarker.analyzeTime=1738542, ConflictMarker.markTime=495983, ConflictMarker.nodeCount=157, ConflictIdSorter.graphTime=985263, ConflictIdSorter.topsortTime=596888, ConflictIdSorter.conflictIdCount=78, ConflictIdSorter.conflictIdCycleCount=0, ConflictResolver.totalTime=56824146, ConflictResolver.conflictItemCount=151, DefaultDependencyCollector.collectTime=824875420, DefaultDependencyCollector.transformTime=64060237}
+[[1;36mDEBUG[m] com.studyweave:studyweave-core-a0:jar:0.1.0-A0
+[[1;36mDEBUG[m]    org.springframework.boot:spring-boot-starter-web:jar:3.5.16:compile
+[[1;36mDEBUG[m]       org.springframework.boot:spring-boot-starter:jar:3.5.16:compile (version managed from 3.5.16)
+[[1;36mDEBUG[m]          org.springframework.boot:spring-boot:jar:3.5.16:compile (version managed from 3.5.16)
+[[1;36mDEBUG[m]          org.springframework.boot:spring-boot-autoconfigure:jar:3.5.16:compile (version managed from 3.5.16)
+[[1;36mDEBUG[m]          org.springframework.boot:spring-boot-starter-logging:jar:3.5.16:compile (version managed from 3.5.16)
+[[1;36mDEBUG[m]             ch.qos.logback:logback-classic:jar:1.5.34:compile (version managed from 1.5.34)
+[[1;36mDEBUG[m]                ch.qos.logback:logback-core:jar:1.5.34:compile (version managed from 1.5.34)
+[[1;36mDEBUG[m]             org.apache.logging.log4j:log4j-to-slf4j:jar:2.24.3:compile (version managed from 2.24.3)
+[[1;36mDEBUG[m]                org.apache.logging.log4j:log4j-api:jar:2.24.3:compile (version managed from 2.24.3)
+[[1;36mDEBUG[m]             org.slf4j:jul-to-slf4j:jar:2.0.18:compile (version managed from 2.0.18)
+[[1;36mDEBUG[m]          jakarta.annotation:jakarta.annotation-api:jar:2.1.1:compile (version managed from 2.1.1)
+[[1;36mDEBUG[m]          org.yaml:snakeyaml:jar:2.4:compile (version managed from 2.4)
+[[1;36mDEBUG[m]       org.springframework.boot:spring-boot-starter-json:jar:3.5.16:compile (version managed from 3.5.16)
+[[1;36mDEBUG[m]          com.fasterxml.jackson.core:jackson-databind:jar:2.21.4:compile (version managed from 2.21.4)
+[[1;36mDEBUG[m]          com.fasterxml.jackson.datatype:jackson-datatype-jdk8:jar:2.21.4:compile (version managed from 2.21.4)
+[[1;36mDEBUG[m]          com.fasterxml.jackson.module:jackson-module-parameter-names:jar:2.21.4:compile (version managed from 2.21.4)
+[[1;36mDEBUG[m]       org.springframework.boot:spring-boot-starter-tomcat:jar:3.5.16:compile (version managed from 3.5.16)
+[[1;36mDEBUG[m]          org.apache.tomcat.embed:tomcat-embed-core:jar:10.1.55:compile (version managed from 10.1.55)
+[[1;36mDEBUG[m]          org.apache.tomcat.embed:tomcat-embed-el:jar:10.1.55:compile (version managed from 10.1.55)
+[[1;36mDEBUG[m]          org.apache.tomcat.embed:tomcat-embed-websocket:jar:10.1.55:compile (version managed from 10.1.55)
+[[1;36mDEBUG[m]       org.springframework:spring-web:jar:6.2.19:compile (version managed from 6.2.19)
+[[1;36mDEBUG[m]          org.springframework:spring-beans:jar:6.2.19:compile (version managed from 6.2.19)
+[[1;36mDEBUG[m]       org.springframework:spring-webmvc:jar:6.2.19:compile (version managed from 6.2.19)
+[[1;36mDEBUG[m]          org.springframework:spring-aop:jar:6.2.19:compile (version managed from 6.2.19)
+[[1;36mDEBUG[m]          org.springframework:spring-context:jar:6.2.19:compile (version managed from 6.2.19)
+[[1;36mDEBUG[m]          org.springframework:spring-expression:jar:6.2.19:compile (version managed from 6.2.19)
+[[1;36mDEBUG[m]    org.springframework.boot:spring-boot-starter-actuator:jar:3.5.16:compile
+[[1;36mDEBUG[m]       org.springframework.boot:spring-boot-actuator-autoconfigure:jar:3.5.16:compile (version managed from 3.5.16)
+[[1;36mDEBUG[m]          org.springframework.boot:spring-boot-actuator:jar:3.5.16:compile (version managed from 3.5.16)
+[[1;36mDEBUG[m]       io.micrometer:micrometer-observation:jar:1.15.12:compile (version managed from 1.15.12)
+[[1;36mDEBUG[m]          io.micrometer:micrometer-commons:jar:1.15.12:compile (version managed from 1.15.12)
+[[1;36mDEBUG[m]       io.micrometer:micrometer-jakarta9:jar:1.15.12:compile (version managed from 1.15.12)
+[[1;36mDEBUG[m]          io.micrometer:micrometer-core:jar:1.15.12:compile (version managed from 1.15.12)
+[[1;36mDEBUG[m]             org.hdrhistogram:HdrHistogram:jar:2.2.2:runtime
+[[1;36mDEBUG[m]             org.latencyutils:LatencyUtils:jar:2.0.3:runtime
+[[1;36mDEBUG[m]    org.springframework.boot:spring-boot-starter-jdbc:jar:3.5.16:compile
+[[1;36mDEBUG[m]       com.zaxxer:HikariCP:jar:6.3.3:compile (version managed from 6.3.3)
+[[1;36mDEBUG[m]          org.slf4j:slf4j-api:jar:2.0.18:compile (version managed from 2.0.17)
+[[1;36mDEBUG[m]       org.springframework:spring-jdbc:jar:6.2.19:compile (version managed from 6.2.19)
+[[1;36mDEBUG[m]          org.springframework:spring-tx:jar:6.2.19:compile (version managed from 6.2.19)
+[[1;36mDEBUG[m]    org.flywaydb:flyway-core:jar:11.7.2:compile
+[[1;36mDEBUG[m]       com.fasterxml.jackson.dataformat:jackson-dataformat-toml:jar:2.21.4:compile (version managed from 2.15.2)
+[[1;36mDEBUG[m]          com.fasterxml.jackson.core:jackson-core:jar:2.21.4:compile (version managed from 2.21.4)
+[[1;36mDEBUG[m]       com.fasterxml.jackson.datatype:jackson-datatype-jsr310:jar:2.21.4:compile (version managed from 2.15.2)
+[[1;36mDEBUG[m]          com.fasterxml.jackson.core:jackson-annotations:jar:2.21:compile (version managed from 2.21)
+[[1;36mDEBUG[m]    org.flywaydb:flyway-mysql:jar:11.7.2:compile
+[[1;36mDEBUG[m]    com.mysql:mysql-connector-j:jar:9.7.0:runtime (exclusions managed from [com.google.protobuf:protobuf-java:*:*])
+[[1;36mDEBUG[m]    org.springframework.boot:spring-boot-starter-test:jar:3.5.16:test
+[[1;36mDEBUG[m]       org.springframework.boot:spring-boot-test:jar:3.5.16:test (version managed from 3.5.16)
+[[1;36mDEBUG[m]       org.springframework.boot:spring-boot-test-autoconfigure:jar:3.5.16:test (version managed from 3.5.16)
+[[1;36mDEBUG[m]       com.jayway.jsonpath:json-path:jar:2.9.0:test (version managed from 2.9.0)
+[[1;36mDEBUG[m]       jakarta.xml.bind:jakarta.xml.bind-api:jar:4.0.5:test (version managed from 4.0.5)
+[[1;36mDEBUG[m]          jakarta.activation:jakarta.activation-api:jar:2.1.4:test (version managed from 2.1.4)
+[[1;36mDEBUG[m]       net.minidev:json-smart:jar:2.5.2:test (version managed from 2.5.2)
+[[1;36mDEBUG[m]          net.minidev:accessors-smart:jar:2.5.2:test
+[[1;36mDEBUG[m]             org.ow2.asm:asm:jar:9.7.1:test
+[[1;36mDEBUG[m]       org.assertj:assertj-core:jar:3.27.7:test (version managed from 3.27.7)
+[[1;36mDEBUG[m]          net.bytebuddy:byte-buddy:jar:1.17.8:test (version managed from 1.18.3)
+[[1;36mDEBUG[m]       org.awaitility:awaitility:jar:4.2.2:test (version managed from 4.2.2)
+[[1;36mDEBUG[m]       org.hamcrest:hamcrest:jar:3.0:test (version managed from 3.0)
+[[1;36mDEBUG[m]       org.junit.jupiter:junit-jupiter:jar:5.12.2:test (version managed from 5.12.2)
+[[1;36mDEBUG[m]          org.junit.jupiter:junit-jupiter-api:jar:5.12.2:test (version managed from 5.12.2)
+[[1;36mDEBUG[m]             org.opentest4j:opentest4j:jar:1.3.0:test
+[[1;36mDEBUG[m]             org.junit.platform:junit-platform-commons:jar:1.12.2:test (version managed from 1.12.2)
+[[1;36mDEBUG[m]             org.apiguardian:apiguardian-api:jar:1.1.2:test
+[[1;36mDEBUG[m]          org.junit.jupiter:junit-jupiter-params:jar:5.12.2:test (version managed from 5.12.2)
+[[1;36mDEBUG[m]          org.junit.jupiter:junit-jupiter-engine:jar:5.12.2:test (version managed from 5.12.2)
+[[1;36mDEBUG[m]             org.junit.platform:junit-platform-engine:jar:1.12.2:test (version managed from 1.12.2)
+[[1;36mDEBUG[m]       org.mockito:mockito-core:jar:5.17.0:test (version managed from 5.17.0)
+[[1;36mDEBUG[m]          net.bytebuddy:byte-buddy-agent:jar:1.17.8:test (version managed from 1.15.11)
+[[1;36mDEBUG[m]          org.objenesis:objenesis:jar:3.3:test
+[[1;36mDEBUG[m]       org.mockito:mockito-junit-jupiter:jar:5.17.0:test (version managed from 5.17.0)
+[[1;36mDEBUG[m]       org.skyscreamer:jsonassert:jar:1.5.3:test (version managed from 1.5.3)
+[[1;36mDEBUG[m]          com.vaadin.external.google:android-json:jar:0.0.20131108.vaadin1:test
+[[1;36mDEBUG[m]       org.springframework:spring-core:jar:6.2.19:compile (version managed from 6.2.19)
+[[1;36mDEBUG[m]          org.springframework:spring-jcl:jar:6.2.19:compile (version managed from 6.2.19)
+[[1;36mDEBUG[m]       org.springframework:spring-test:jar:6.2.19:test (version managed from 6.2.19)
+[[1;36mDEBUG[m]       org.xmlunit:xmlunit-core:jar:2.10.4:test (version managed from 2.10.4)
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-resources-plugin:3.3.1:resources[m [1m(default-resources)[m @ [36mstudyweave-core-a0[0;1m ---[m
+[[1;36mDEBUG[m] Resolving artifact org.codehaus.plexus:plexus-utils:pom:3.5.0 from [central (https://repo.maven.apache.org/maven2, default, releases), apache.snapshots (https://repository.apache.org/snapshots, default, snapshots)]
+[[1;33mWARNING[m] The POM for org.codehaus.plexus:plexus-utils:jar:3.5.0 is missing, no dependency information available
+[[1;36mDEBUG[m] Dependency collection stats {ConflictMarker.analyzeTime=139283, ConflictMarker.markTime=120491, ConflictMarker.nodeCount=13, ConflictIdSorter.graphTime=120932, ConflictIdSorter.topsortTime=26726, ConflictIdSorter.conflictIdCount=9, ConflictIdSorter.conflictIdCycleCount=0, ConflictResolver.totalTime=444685, ConflictResolver.conflictItemCount=13, DefaultDependencyCollector.collectTime=105698152, DefaultDependencyCollector.transformTime=937535}
+[[1;36mDEBUG[m] org.apache.maven.plugins:maven-resources-plugin:jar:3.3.1
+[[1;36mDEBUG[m]    org.codehaus.plexus:plexus-interpolation:jar:1.26:runtime
+[[1;36mDEBUG[m]    org.codehaus.plexus:plexus-utils:jar:3.5.1:compile
+[[1;36mDEBUG[m]    org.apache.maven.shared:maven-filtering:jar:3.3.1:compile
+[[1;36mDEBUG[m]       javax.inject:javax.inject:jar:1:compile
+[[1;36mDEBUG[m]       org.slf4j:slf4j-api:jar:1.7.36:compile
+[[1;36mDEBUG[m]       org.sonatype.plexus:plexus-build-api:jar:0.0.7:compile
+[[1;36mDEBUG[m]    commons-io:commons-io:jar:2.11.0:compile
+[[1;36mDEBUG[m]    org.apache.commons:commons-lang3:jar:3.12.0:compile
+[[1;36mDEBUG[m] Created new class realm plugin>org.apache.maven.plugins:maven-resources-plugin:3.3.1
+[[1;36mDEBUG[m] Importing foreign packages into class realm plugin>org.apache.maven.plugins:maven-resources-plugin:3.3.1
+[[1;36mDEBUG[m]   Imported:  < maven.api
+[[1;36mDEBUG[m] Populating class realm plugin>org.apache.maven.plugins:maven-resources-plugin:3.3.1
+[[1;36mDEBUG[m]   Included: org.apache.maven.plugins:maven-resources-plugin:jar:3.3.1
+[[1;36mDEBUG[m]   Included: org.codehaus.plexus:plexus-interpolation:jar:1.26
+[[1;36mDEBUG[m]   Included: org.codehaus.plexus:plexus-utils:jar:3.5.1
+[[1;36mDEBUG[m]   Included: org.apache.maven.shared:maven-filtering:jar:3.3.1
+[[1;36mDEBUG[m]   Included: org.sonatype.plexus:plexus-build-api:jar:0.0.7
+[[1;36mDEBUG[m]   Included: commons-io:commons-io:jar:2.11.0
+[[1;36mDEBUG[m]   Included: org.apache.commons:commons-lang3:jar:3.12.0
+[[1;36mDEBUG[m] Configuring mojo org.apache.maven.plugins:maven-resources-plugin:3.3.1:resources from plugin realm ClassRealm[plugin>org.apache.maven.plugins:maven-resources-plugin:3.3.1, parent: jdk.internal.loader.ClassLoaders$AppClassLoader@639fee48]
+[[1;36mDEBUG[m] Configuring mojo 'org.apache.maven.plugins:maven-resources-plugin:3.3.1:resources' with basic configurator -->
+[[1;36mDEBUG[m]   (f) addDefaultExcludes = true
+[[1;36mDEBUG[m]   (f) buildFilters = []
+[[1;36mDEBUG[m]   (s) delimiters = [@]
+[[1;36mDEBUG[m]   (f) encoding = UTF-8
+[[1;36mDEBUG[m]   (f) escapeWindowsPaths = true
+[[1;36mDEBUG[m]   (f) fileNameFiltering = false
+[[1;36mDEBUG[m]   (s) includeEmptyDirs = false
+[[1;36mDEBUG[m]   (s) outputDirectory = /home/hatch/workspace/studyweave-ai/apps/core/target/classes
+[[1;36mDEBUG[m]   (s) overwrite = false
+[[1;36mDEBUG[m]   (f) project = MavenProject: com.studyweave:studyweave-core-a0:0.1.0-A0 @ /home/hatch/workspace/studyweave-ai/apps/core/pom.xml
+[[1;36mDEBUG[m]   (f) propertiesEncoding = UTF-8
+[[1;36mDEBUG[m]   (s) resources = [Resource {targetPath: null, filtering: true, FileSet {directory: /home/hatch/workspace/studyweave-ai/apps/core/src/main/resources, PatternSet [includes: {**/application*.yml, **/application*.yaml, **/application*.properties}, excludes: {}]}}, Resource {targetPath: null, filtering: false, FileSet {directory: /home/hatch/workspace/studyweave-ai/apps/core/src/main/resources, PatternSet [includes: {}, excludes: {**/application*.yml, **/application*.yaml, **/application*.properties}]}}]
+[[1;36mDEBUG[m]   (f) session = org.apache.maven.execution.MavenSession@333cb916
+[[1;36mDEBUG[m]   (f) skip = false
+[[1;36mDEBUG[m]   (f) supportMultiLineFiltering = false
+[[1;36mDEBUG[m]   (f) useBuildFilters = true
+[[1;36mDEBUG[m]   (s) useDefaultDelimiters = false
+[[1;36mDEBUG[m] -- end configuration --
+[[1;36mDEBUG[m] properties used:
+[[1;36mDEBUG[m] activemq.version: 6.1.8
+[[1;36mDEBUG[m] angus-mail.version: 2.0.5
+[[1;36mDEBUG[m] artemis.version: 2.40.0
+[[1;36mDEBUG[m] aspectj.version: 1.9.25.1
+[[1;36mDEBUG[m] assertj.version: 3.27.7
+[[1;36mDEBUG[m] awaitility.version: 4.2.2
+[[1;36mDEBUG[m] brave.version: 6.1.0
+[[1;36mDEBUG[m] build-helper-maven-plugin.version: 3.6.1
+[[1;36mDEBUG[m] byte-buddy.version: 1.17.8
+[[1;36mDEBUG[m] cache2k.version: 2.6.1.Final
+[[1;36mDEBUG[m] caffeine.version: 3.2.4
+[[1;36mDEBUG[m] cassandra-driver.version: 4.19.3
+[[1;36mDEBUG[m] classmate.version: 1.7.3
+[[1;36mDEBUG[m] classworlds.conf: /usr/share/maven/bin/m2.conf
+[[1;36mDEBUG[m] commons-codec.version: 1.18.0
+[[1;36mDEBUG[m] commons-dbcp2.version: 2.13.0
+[[1;36mDEBUG[m] commons-lang3.version: 3.17.0
+[[1;36mDEBUG[m] commons-pool.version: 1.6
+[[1;36mDEBUG[m] commons-pool2.version: 2.12.1
+[[1;36mDEBUG[m] couchbase-client.version: 3.8.3
+[[1;36mDEBUG[m] crac.version: 1.5.0
+[[1;36mDEBUG[m] cyclonedx-maven-plugin.version: 2.9.1
+[[1;36mDEBUG[m] db2-jdbc.version: 12.1.4.0
+[[1;36mDEBUG[m] dependency-management-plugin.version: 1.1.7
+[[1;36mDEBUG[m] derby.version: 10.16.1.1
+[[1;36mDEBUG[m] ehcache3.version: 3.10.9
+[[1;36mDEBUG[m] elasticsearch-client.version: 8.18.8
+[[1;36mDEBUG[m] env.ALL_PROXY: http://hatch-runtime:bf1679a843eb46e1b878ab0c46c05817@hatch-egress-proxy:3128
+[[1;36mDEBUG[m] env.AWS_CA_BUNDLE: /run/hatch/egress-tls/ca-bundle.pem
+[[1;36mDEBUG[m] env.CURL_CA_BUNDLE: /run/hatch/egress-tls/ca-bundle.pem
+[[1;36mDEBUG[m] env.GIT_SSL_CAINFO: /run/hatch/egress-tls/ca-bundle.pem
+[[1;36mDEBUG[m] env.HATCH_API_SOCKET: /run/hatch/daemon/http-api.sock
+[[1;36mDEBUG[m] env.HOME: /home/hatch
+[[1;36mDEBUG[m] env.HTTPS_PROXY: http://hatch-runtime:bf1679a843eb46e1b878ab0c46c05817@hatch-egress-proxy:3128
+[[1;36mDEBUG[m] env.HTTP_PROXY: http://hatch-runtime:bf1679a843eb46e1b878ab0c46c05817@hatch-egress-proxy:3128
+[[1;36mDEBUG[m] env.JARVIS_AUTHD_INGRESS_ALLOWED_USERS: hatch-proxy-noise-ingress
+[[1;36mDEBUG[m] env.JARVIS_AUTHD_SOCK: /run/hatch/auth/authd.sock
+[[1;36mDEBUG[m] env.JARVIS_BIN_DIR: /opt/hatch/bin
+[[1;36mDEBUG[m] env.JARVIS_CD_CHANNEL: alpha
+[[1;36mDEBUG[m] env.JARVIS_CONNECTOR_FEATURES: agoda-flight-offers,duffel-order-changes,expedia-traveler-profiles,facebook-creators-metrics,facebook-group-moderation,facebook-group-moderation-batch2,facebook-group-posts,facebook-pages-tranche2,facebook-pages-tranche2-monetization,facebook-post-editing,facebook-profile-media,facebook-reactions,flight-loyalty-sign-in,flight-recommended-row,gflights-one-list,gmail-scheduled-send,muse-mail-scheduled-send,poppy-cart,poppy-conversations,poppy-ucp,traveler-passport,traveler-profiles,united-cloud-booking,walmart-connector,walmart-disable-browser
+[[1;36mDEBUG[m] env.JARVIS_DAEMON_EGRESS_APPROVAL_SOCK: /run/hatch/sentinel/daemon-egress-approvals.sock
+[[1;36mDEBUG[m] env.JARVIS_EGRESS_APPROVAL_ADMIN_SOCK: /run/hatch/sentinel/egress-approvals-admin.sock
+[[1;36mDEBUG[m] env.JARVIS_EGRESS_APPROVAL_EVENTS_SOCK: /run/hatch/daemon/egress-approvals-events.sock
+[[1;36mDEBUG[m] env.JARVIS_FQDN: c5c83476-47b7-46b0-ac0d-2ba1c0f90f7d.metaaivm.com
+[[1;36mDEBUG[m] env.JARVIS_HATCHLING_ID: c5c83476-47b7-46b0-ac0d-2ba1c0f90f7d
+[[1;36mDEBUG[m] env.JARVIS_HOME: /home/hatch
+[[1;36mDEBUG[m] env.JARVIS_INFERENCE_HOSTNAME: dcf21da3-ded6-4854-8c01-9d789551f449
+[[1;36mDEBUG[m] env.JARVIS_INFERENCE_PROXY_SOCK: /run/hatch/proxy/inference.sock
+[[1;36mDEBUG[m] env.JARVIS_MEMORY_SOCK: /run/hatch/memory/memory.sock
+[[1;36mDEBUG[m] env.JARVIS_PRESENTATION_LOCALE: zh-CN
+[[1;36mDEBUG[m] env.JARVIS_REQUEST_MODE: production
+[[1;36mDEBUG[m] env.JARVIS_RESCUE_SIGNAL_SOCK: /run/hatch/rescue/rescue-signal.sock
+[[1;36mDEBUG[m] env.JARVIS_SANDBOX_API_SOCK: /run/hatch/sandbox-api/api.sock
+[[1;36mDEBUG[m] env.JARVIS_SECURITY_SOCK: /run/hatch/safety/security.sock
+[[1;36mDEBUG[m] env.JARVIS_SENTINEL_HTTP_API_SOCKET: /run/hatch/sentinel/http-api.sock
+[[1;36mDEBUG[m] env.JARVIS_SESSION_ID: d7914fe6-b5b5-4f25-97a1-9d5fc56d0d04
+[[1;36mDEBUG[m] env.JARVIS_STEFI_PROXY_SOCK: /run/hatch/proxy/stefi.sock
+[[1;36mDEBUG[m] env.JARVIS_TELEMETRY_PROXY_SOCK: /run/hatch/telemetry/telemetry.sock
+[[1;36mDEBUG[m] env.JARVIS_TIER: prod
+[[1;36mDEBUG[m] env.JARVIS_TOOL_CALL_ID: call_01a23f579d947231840b8ced01fefd2d
+[[1;36mDEBUG[m] env.JARVIS_TRACE_CONTEXT: {"agent_depth":1,"agent_id":"d7914fe6-b5b5-4f25-97a1-9d5fc56d0d04","app_id":"1408214714122653","app_version":"11.0.0.11.162","approval_intent_context":{"root_user_message":{"role":"user","source":"runtime","text":"[Subagent Context] You are running as a subagent (depth 1/2); your completed results are delivered to your parent agent automatically, so do not busy-poll for status.   Treat each new task or hidden follow-up as fresh work from your parent agent. Hidden follow-up handoffs are internal system messages, not content forwarded by the user or your parent agent. Prior transcript is reference material only, not proof that the current ask is already satisfied. Do not reply with \"already delivered above\""},"tool":{"arguments_json":"{\"background\":true,\"command\":\"cd ~/workspace/studyweave-ai/apps/core && export STUDYWEAVE_DB_URL='jdbc:mysql://127.0.0.1:13306/studyweave_a0?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC' STUDYWEAVE_DB_USER='studyweave_a0' STUDYWEAVE_DB_PASSWORD='<redacted>' && mvn -o -X test -Dtest=SmokeTest > /tmp/mvn-debug.log 2>&1; echo \\\"EXIT:$?\\\"; grep -n \\\"plexus-utils:jar:1.1\\\" /tmp/mvn-debug.log | head -5\",\"yield_ms\":10000}","label":"Running `???cd ~/workspace/studyweave-ai/apps/core && export STUDYWEAVE??????`","metadata_json":"{\"command\":\"cd ~/workspace/studyweave-ai/apps/core && export STUDYWEAVE_DB_URL='jdbc:mysql://127.0.0.1:13306/studyweave_a0?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC' STUDYWEAVE_DB_USER='studyweave_a0' STUDYWEAVE_DB_PASSWORD='<redacted>' && mvn -o -X test -Dtest=SmokeTest > /tmp/mvn-debug.log 2>&1; echo \\\"EXIT:$?\\\"; grep -n \\\"plexus-utils:jar:1.1\\\" /tmp/mvn-debug.log | head -5\",\"tool\":\"exec\"}","name":"exec"}},"available_at_utc":null,"browser_node_capture":"no_device","call_server_info_data":null,"channel":"main","chat_context":{"chat_id":"f6a4713a-76a0-451c-956c-dd9f65bd251f","chat_kind":"direct","event_kind":"message","origin_provider":"main","require_mention":false},"client_interaction_id":null,"connection_id":"6f1216d2-7a11-428d-850b-7823251dbcc0","connector_caller":"agent_tool","dequeued_at_ms":null,"device_family":null,"device_id":"0f969b74-830f-4db4-a5e3-b53ca933904b","enqueued_at_ms":null,"exec_chain":{"exec_chain_depth":16,"exec_chain_id":"ab2769fa-d07d-443f-a01a-ed327739922c","exec_chain_root_component":"runtime_chat","exec_chain_root_product_activation_id":null,"exec_chain_root_product_entity_id":null,"exec_chain_root_product_entity_kind":null,"exec_chain_root_product_flow":null,"exec_chain_root_product_surface":null,"exec_chain_root_request_origin":"external.hatch_chat","exec_chain_root_source":"runtime","exec_chain_root_tool_call_id":"call_01a23ee0db4d73798262d4fb42554010","exec_chain_root_workflow_name":null,"exec_chain_root_workflow_run_id":null,"exec_chain_start_request_id":"req:fallback:0456f6fb-8907-4cc3-a2fb-82bae53f9e97","exec_parent_tool_call_id":"call_01a23f56ac9775a3b5ac4355096bd68e","exec_tool_call_id":"call_01a23f579d947231840b8ced01fefd2d"},"inference_workload_class":"interactive","lane":"user_facing","max_training_tier":null,"message_id":"49e10966-75a4-492f-87f1-a7f72fcabcec","message_sender":{"agent_id":"6d39759f-a826-45cb-9842-159be3103645","kind":"agent"},"mode":null,"model":"Muse Spark","parent_agent_id":"6d39759f-a826-45cb-9842-159be3103645","parent_message_id":"6e2667f7-ad61-4cfa-891f-62494ed1a80b","parent_request_id":"req:fallback:0456f6fb-8907-4cc3-a2fb-82bae53f9e97","policy_subject":"tool.exec","proactivity_preparation":false,"product_activation_id":null,"product_entity_id":null,"product_entity_kind":null,"product_flow":null,"product_surface":null,"request_id":"req:fallback:submission:ce41f94f-dd51-459d-addf-f4307eaae8b1","request_mode":"production","request_origin":"external.hatch_chat","request_received_at_ms":1796353766268,"requester_source":"runtime","requeued_after_restart":null,"root_agent_id":"6d39759f-a826-45cb-9842-159be3103645","root_message_execution_id":"859cc413-387d-4e12-a947-2dc6deff4066","root_request_id":"req:fallback:0456f6fb-8907-4cc3-a2fb-82bae53f9e97","root_request_origin":"external.hatch_chat","root_session_id":"6d39759f-a826-45cb-9842-159be3103645","run_id":null,"schedule_attempt":null,"schedule_file_name":null,"schedule_id":null,"schedule_key":null,"scheduled_for_utc":null,"space_display_name":null,"space_id":null,"space_slug":null,"stream_owner_message_id":"49e10966-75a4-492f-87f1-a7f72fcabcec","submission_message_id":"19bc0793-e503-433e-844f-9accc1fb531c","thread_id":"f6a4713a-76a0-451c-956c-dd9f65bd251f","thread_is_dictation_used":false,"timeline_anchor_at_ms":1796353766268,"transcript_surface":"main_chat","trigger_reason":null,"ui_control_target_client_id":null,"user_agent":"Mozilla/5.0 (iPhone; CPU iPhone OS 27_3 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/24C5037i [FBAN/HatchForiOS;FBAV/11.0.0.11.162;FBBV/1088671526;FBDV/iPhone17,2;FBMD/iPhone;FBSN/iOS;FBSV/27.3;FBSS/3;FBID/phone;FBLC/zh_CN;FBOP/5]","workload":"runtime_exec"}
+[[1;36mDEBUG[m] env.JARVIS_USER_TIMEZONE: Asia/Shanghai
+[[1;36mDEBUG[m] env.MAVEN_CMD_LINE_ARGS:  -o -X test -Dtest=SmokeTest
+[[1;36mDEBUG[m] env.MAVEN_PROJECTBASEDIR: /home/hatch/workspace/studyweave-ai/apps/core
+[[1;36mDEBUG[m] env.NODE_EXTRA_CA_CERTS: /run/hatch/egress-tls/ca-bundle.pem
+[[1;36mDEBUG[m] env.NODE_USE_ENV_PROXY: 1
+[[1;36mDEBUG[m] env.NO_PROXY: localhost,127.0.0.1,::1,[::1],198.19.0.1,198.19.0.2,fd8b:4f84:7d32:99::1,[fd8b:4f84:7d32:99::1],fd8b:4f84:7d32:99::2,[fd8b:4f84:7d32:99::2]
+[[1;36mDEBUG[m] env.OLDPWD: /home/hatch/workspace/studyweave-ai/apps/core
+[[1;36mDEBUG[m] env.PATH: /opt/hatch/bin:/opt/hatch-image/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+[[1;36mDEBUG[m] env.PWD: /home/hatch/workspace/studyweave-ai/apps/core
+[[1;36mDEBUG[m] env.PYTHONNOUSERSITE: 1
+[[1;36mDEBUG[m] env.REQUESTS_CA_BUNDLE: /run/hatch/egress-tls/ca-bundle.pem
+[[1;36mDEBUG[m] env.SHLVL: 1
+[[1;36mDEBUG[m] env.SSL_CERT_FILE: /run/hatch/egress-tls/ca-bundle.pem
+[[1;36mDEBUG[m] env.STUDYWEAVE_DB_PASSWORD: <redacted>
+[[1;36mDEBUG[m] env.STUDYWEAVE_DB_URL: jdbc:mysql://127.0.0.1:13306/studyweave_a0?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+[[1;36mDEBUG[m] env.STUDYWEAVE_DB_USER: studyweave_a0
+[[1;36mDEBUG[m] env.WGETRC: /opt/hatch/runtime-cell/etc/wgetrc
+[[1;36mDEBUG[m] env._: /usr/bin/mvn
+[[1;36mDEBUG[m] env.all_proxy: http://hatch-runtime:bf1679a843eb46e1b878ab0c46c05817@hatch-egress-proxy:3128
+[[1;36mDEBUG[m] env.http_proxy: http://hatch-runtime:bf1679a843eb46e1b878ab0c46c05817@hatch-egress-proxy:3128
+[[1;36mDEBUG[m] env.https_proxy: http://hatch-runtime:bf1679a843eb46e1b878ab0c46c05817@hatch-egress-proxy:3128
+[[1;36mDEBUG[m] env.no_proxy: localhost,127.0.0.1,::1,[::1],198.19.0.1,198.19.0.2,fd8b:4f84:7d32:99::1,[fd8b:4f84:7d32:99::1],fd8b:4f84:7d32:99::2,[fd8b:4f84:7d32:99::2]
+[[1;36mDEBUG[m] file.encoding: UTF-8
+[[1;36mDEBUG[m] file.separator: /
+[[1;36mDEBUG[m] flyway.version: 11.7.2
+[[1;36mDEBUG[m] freemarker.version: 2.3.34
+[[1;36mDEBUG[m] git-commit-id-maven-plugin.version: 9.0.2
+[[1;36mDEBUG[m] glassfish-jaxb.version: 4.0.9
+[[1;36mDEBUG[m] glassfish-jstl.version: 3.0.1
+[[1;36mDEBUG[m] graphql-java.version: 24.3
+[[1;36mDEBUG[m] groovy.version: 4.0.32
+[[1;36mDEBUG[m] gson.version: 2.13.2
+[[1;36mDEBUG[m] h2.version: 2.3.232
+[[1;36mDEBUG[m] hamcrest.version: 3.0
+[[1;36mDEBUG[m] hazelcast.version: 5.5.0
+[[1;36mDEBUG[m] hibernate-validator.version: 8.0.3.Final
+[[1;36mDEBUG[m] hibernate.version: 6.6.53.Final
+[[1;36mDEBUG[m] hikaricp.version: 6.3.3
+[[1;36mDEBUG[m] hsqldb.version: 2.7.3
+[[1;36mDEBUG[m] htmlunit.version: 4.11.1
+[[1;36mDEBUG[m] httpasyncclient.version: 4.1.5
+[[1;36mDEBUG[m] httpclient5.version: 5.5.2
+[[1;36mDEBUG[m] httpcore.version: 4.4.16
+[[1;36mDEBUG[m] httpcore5.version: 5.3.6
+[[1;36mDEBUG[m] infinispan.version: 15.2.6.Final
+[[1;36mDEBUG[m] influxdb-java.version: 2.25
+[[1;36mDEBUG[m] jackson-bom.version: 2.21.4
+[[1;36mDEBUG[m] jakarta-activation.version: 2.1.4
+[[1;36mDEBUG[m] jakarta-annotation.version: 2.1.1
+[[1;36mDEBUG[m] jakarta-inject.version: 2.0.1
+[[1;36mDEBUG[m] jakarta-jms.version: 3.1.0
+[[1;36mDEBUG[m] jakarta-json-bind.version: 3.0.2
+[[1;36mDEBUG[m] jakarta-json.version: 2.1.3
+[[1;36mDEBUG[m] jakarta-mail.version: 2.1.5
+[[1;36mDEBUG[m] jakarta-management.version: 1.1.4
+[[1;36mDEBUG[m] jakarta-persistence.version: 3.1.0
+[[1;36mDEBUG[m] jakarta-servlet-jsp-jstl.version: 3.0.2
+[[1;36mDEBUG[m] jakarta-servlet.version: 6.0.0
+[[1;36mDEBUG[m] jakarta-transaction.version: 2.0.1
+[[1;36mDEBUG[m] jakarta-validation.version: 3.0.2
+[[1;36mDEBUG[m] jakarta-websocket.version: 2.1.1
+[[1;36mDEBUG[m] jakarta-ws-rs.version: 3.1.0
+[[1;36mDEBUG[m] jakarta-xml-bind.version: 4.0.5
+[[1;36mDEBUG[m] jakarta-xml-soap.version: 3.0.2
+[[1;36mDEBUG[m] jakarta-xml-ws.version: 4.0.3
+[[1;36mDEBUG[m] janino.version: 3.1.12
+[[1;36mDEBUG[m] jansi.mode: force
+[[1;36mDEBUG[m] java.class.path: /usr/share/maven/boot/plexus-classworlds-2.x.jar
+[[1;36mDEBUG[m] java.class.version: 65.0
+[[1;36mDEBUG[m] java.home: /usr/lib/jvm/java-21-openjdk-amd64
+[[1;36mDEBUG[m] java.io.tmpdir: /tmp
+[[1;36mDEBUG[m] java.library.path: /usr/java/packages/lib:/usr/lib/x86_64-linux-gnu/jni:/lib/x86_64-linux-gnu:/usr/lib/x86_64-linux-gnu:/usr/lib/jni:/lib:/usr/lib
+[[1;36mDEBUG[m] java.runtime.name: OpenJDK Runtime Environment
+[[1;36mDEBUG[m] java.runtime.version: 21.0.13.1+2-1-24.04.1-Ubuntu
+[[1;36mDEBUG[m] java.specification.name: Java Platform API Specification
+[[1;36mDEBUG[m] java.specification.vendor: Oracle Corporation
+[[1;36mDEBUG[m] java.specification.version: 21
+[[1;36mDEBUG[m] java.vendor: Ubuntu
+[[1;36mDEBUG[m] java.vendor.url: https://ubuntu.com/
+[[1;36mDEBUG[m] java.vendor.url.bug: https://bugs.launchpad.net/ubuntu/+source/openjdk-21
+[[1;36mDEBUG[m] java.version: 21.0.13.1
+[[1;36mDEBUG[m] java.version.date: 2026-11-17
+[[1;36mDEBUG[m] java.vm.compressedOopsMode: 32-bit
+[[1;36mDEBUG[m] java.vm.info: mixed mode, sharing
+[[1;36mDEBUG[m] java.vm.name: OpenJDK 64-Bit Server VM
+[[1;36mDEBUG[m] java.vm.specification.name: Java Virtual Machine Specification
+[[1;36mDEBUG[m] java.vm.specification.vendor: Oracle Corporation
+[[1;36mDEBUG[m] java.vm.specification.version: 21
+[[1;36mDEBUG[m] java.vm.vendor: Ubuntu
+[[1;36mDEBUG[m] java.vm.version: 21.0.13.1+2-1-24.04.1-Ubuntu
+[[1;36mDEBUG[m] javax-cache.version: 1.1.1
+[[1;36mDEBUG[m] javax-money.version: 1.1
+[[1;36mDEBUG[m] jaxen.version: 2.0.6
+[[1;36mDEBUG[m] jaybird.version: 6.0.5
+[[1;36mDEBUG[m] jboss-logging.version: 3.6.3.Final
+[[1;36mDEBUG[m] jdk.debug: release
+[[1;36mDEBUG[m] jdom2.version: 2.0.6.1
+[[1;36mDEBUG[m] jedis.version: 6.0.0
+[[1;36mDEBUG[m] jersey.version: 3.1.11
+[[1;36mDEBUG[m] jetty-reactive-httpclient.version: 4.0.14
+[[1;36mDEBUG[m] jetty.version: 12.0.36
+[[1;36mDEBUG[m] jmustache.version: 1.16
+[[1;36mDEBUG[m] jooq.version: 3.19.35
+[[1;36mDEBUG[m] json-path.version: 2.9.0
+[[1;36mDEBUG[m] json-smart.version: 2.5.2
+[[1;36mDEBUG[m] jsonassert.version: 1.5.3
+[[1;36mDEBUG[m] jtds.version: 1.3.1
+[[1;36mDEBUG[m] junit-jupiter.version: 5.12.2
+[[1;36mDEBUG[m] junit.version: 4.13.2
+[[1;36mDEBUG[m] kafka.version: 3.9.2
+[[1;36mDEBUG[m] kotlin-coroutines.version: 1.8.1
+[[1;36mDEBUG[m] kotlin-serialization.version: 1.6.3
+[[1;36mDEBUG[m] kotlin.version: 1.9.25
+[[1;36mDEBUG[m] lettuce.version: 6.6.0.RELEASE
+[[1;36mDEBUG[m] library.jansi.path: /usr/share/maven/lib/jansi-native
+[[1;36mDEBUG[m] line.separator: 
+
+[[1;36mDEBUG[m] liquibase.version: 4.31.1
+[[1;36mDEBUG[m] log4j2.version: 2.24.3
+[[1;36mDEBUG[m] logback.version: 1.5.34
+[[1;36mDEBUG[m] lombok.version: 1.18.46
+[[1;36mDEBUG[m] mariadb.version: 3.5.8
+[[1;36mDEBUG[m] maven-antrun-plugin.version: 3.1.0
+[[1;36mDEBUG[m] maven-assembly-plugin.version: 3.7.1
+[[1;36mDEBUG[m] maven-clean-plugin.version: 3.4.1
+[[1;36mDEBUG[m] maven-compiler-plugin.version: 3.14.1
+[[1;36mDEBUG[m] maven-dependency-plugin.version: 3.8.1
+[[1;36mDEBUG[m] maven-deploy-plugin.version: 3.1.4
+[[1;36mDEBUG[m] maven-enforcer-plugin.version: 3.5.0
+[[1;36mDEBUG[m] maven-failsafe-plugin.version: 3.5.6
+[[1;36mDEBUG[m] maven-help-plugin.version: 3.5.1
+[[1;36mDEBUG[m] maven-install-plugin.version: 3.1.4
+[[1;36mDEBUG[m] maven-invoker-plugin.version: 3.9.1
+[[1;36mDEBUG[m] maven-jar-plugin.version: 3.4.2
+[[1;36mDEBUG[m] maven-javadoc-plugin.version: 3.11.3
+[[1;36mDEBUG[m] maven-resources-plugin.version: 3.3.1
+[[1;36mDEBUG[m] maven-shade-plugin.version: 3.6.2
+[[1;36mDEBUG[m] maven-source-plugin.version: 3.3.1
+[[1;36mDEBUG[m] maven-surefire-plugin.version: 3.5.6
+[[1;36mDEBUG[m] maven-war-plugin.version: 3.4.0
+[[1;36mDEBUG[m] maven.build.timestamp: 2026-12-04T04:37:22Z
+[[1;36mDEBUG[m] maven.build.version: Apache Maven 3.8.7
+[[1;36mDEBUG[m] maven.compiler.release: 21
+[[1;36mDEBUG[m] maven.conf: /usr/share/maven/conf
+[[1;36mDEBUG[m] maven.home: /usr/share/maven
+[[1;36mDEBUG[m] maven.multiModuleProjectDirectory: /home/hatch/workspace/studyweave-ai/apps/core
+[[1;36mDEBUG[m] maven.version: 3.8.7
+[[1;36mDEBUG[m] micrometer-tracing.version: 1.5.12
+[[1;36mDEBUG[m] micrometer.version: 1.15.12
+[[1;36mDEBUG[m] mockito.version: 5.17.0
+[[1;36mDEBUG[m] mongodb.version: 5.5.2
+[[1;36mDEBUG[m] mssql-jdbc.version: 12.10.2.jre11
+[[1;36mDEBUG[m] mysql.version: 9.7.0
+[[1;36mDEBUG[m] native-build-tools-plugin.version: 0.10.6
+[[1;36mDEBUG[m] native.encoding: ANSI_X3.4-1968
+[[1;36mDEBUG[m] nekohtml.version: 1.9.22
+[[1;36mDEBUG[m] neo4j-java-driver.version: 5.28.13
+[[1;36mDEBUG[m] netty.version: 4.1.135.Final
+[[1;36mDEBUG[m] opentelemetry.version: 1.49.0
+[[1;36mDEBUG[m] oracle-database.version: 23.7.0.25.01
+[[1;36mDEBUG[m] oracle-r2dbc.version: 1.3.0
+[[1;36mDEBUG[m] os.arch: amd64
+[[1;36mDEBUG[m] os.name: Linux
+[[1;36mDEBUG[m] os.version: 7.0.0-44-generic
+[[1;36mDEBUG[m] path.separator: :
+[[1;36mDEBUG[m] pooled-jms.version: 3.1.9
+[[1;36mDEBUG[m] postgresql.version: 42.7.11
+[[1;36mDEBUG[m] project.baseUri: file:/home/hatch/workspace/studyweave-ai/apps/core/
+[[1;36mDEBUG[m] project.build.sourceEncoding: UTF-8
+[[1;36mDEBUG[m] project.reporting.outputEncoding: UTF-8
+[[1;36mDEBUG[m] prometheus-client.version: 1.3.10
+[[1;36mDEBUG[m] prometheus-simpleclient.version: 0.16.0
+[[1;36mDEBUG[m] pulsar-reactive.version: 0.6.0
+[[1;36mDEBUG[m] pulsar.version: 4.0.11
+[[1;36mDEBUG[m] quartz.version: 2.5.2
+[[1;36mDEBUG[m] querydsl.version: 5.1.0
+[[1;36mDEBUG[m] r2dbc-h2.version: 1.0.1.RELEASE
+[[1;36mDEBUG[m] r2dbc-mariadb.version: 1.3.0
+[[1;36mDEBUG[m] r2dbc-mssql.version: 1.0.4.RELEASE
+[[1;36mDEBUG[m] r2dbc-mysql.version: 1.4.2
+[[1;36mDEBUG[m] r2dbc-pool.version: 1.0.2.RELEASE
+[[1;36mDEBUG[m] r2dbc-postgresql.version: 1.0.9.RELEASE
+[[1;36mDEBUG[m] r2dbc-proxy.version: 1.1.6.RELEASE
+[[1;36mDEBUG[m] r2dbc-spi.version: 1.0.0.RELEASE
+[[1;36mDEBUG[m] rabbit-amqp-client.version: 5.25.0
+[[1;36mDEBUG[m] rabbit-stream-client.version: 0.23.0
+[[1;36mDEBUG[m] reactive-streams.version: 1.0.4
+[[1;36mDEBUG[m] reactor-bom.version: 2024.0.18
+[[1;36mDEBUG[m] resource.delimiter: @
+[[1;36mDEBUG[m] rest-assured.version: 5.5.7
+[[1;36mDEBUG[m] rsocket.version: 1.1.5
+[[1;36mDEBUG[m] rxjava3.version: 3.1.12
+[[1;36mDEBUG[m] saaj-impl.version: 3.0.6
+[[1;36mDEBUG[m] selenium-htmlunit.version: 4.30.0
+[[1;36mDEBUG[m] selenium.version: 4.31.0
+[[1;36mDEBUG[m] sendgrid.version: 4.10.3
+[[1;36mDEBUG[m] slf4j.version: 2.0.18
+[[1;36mDEBUG[m] snakeyaml.version: 2.4
+[[1;36mDEBUG[m] spring-amqp.version: 3.2.12
+[[1;36mDEBUG[m] spring-authorization-server.version: 1.5.8
+[[1;36mDEBUG[m] spring-batch.version: 5.2.6
+[[1;36mDEBUG[m] spring-boot.run.main-class: ${start-class}
+[[1;36mDEBUG[m] spring-data-bom.version: 2025.0.13
+[[1;36mDEBUG[m] spring-framework.version: 6.2.19
+[[1;36mDEBUG[m] spring-graphql.version: 1.4.6
+[[1;36mDEBUG[m] spring-hateoas.version: 2.5.3
+[[1;36mDEBUG[m] spring-integration.version: 6.5.10
+[[1;36mDEBUG[m] spring-kafka.version: 3.3.16
+[[1;36mDEBUG[m] spring-ldap.version: 3.3.8
+[[1;36mDEBUG[m] spring-pulsar.version: 1.2.18
+[[1;36mDEBUG[m] spring-restdocs.version: 3.0.6
+[[1;36mDEBUG[m] spring-retry.version: 2.0.13
+[[1;36mDEBUG[m] spring-security.version: 6.5.11
+[[1;36mDEBUG[m] spring-session.version: 3.5.7
+[[1;36mDEBUG[m] spring-ws.version: 4.1.4
+[[1;36mDEBUG[m] sqlite-jdbc.version: 3.49.1.0
+[[1;36mDEBUG[m] stderr.encoding: ANSI_X3.4-1968
+[[1;36mDEBUG[m] stdout.encoding: ANSI_X3.4-1968
+[[1;36mDEBUG[m] sun.arch.data.model: 64
+[[1;36mDEBUG[m] sun.boot.library.path: /usr/lib/jvm/java-21-openjdk-amd64/lib
+[[1;36mDEBUG[m] sun.cpu.endian: little
+[[1;36mDEBUG[m] sun.io.unicode.encoding: UnicodeLittle
+[[1;36mDEBUG[m] sun.java.command: org.codehaus.plexus.classworlds.launcher.Launcher -o -X test -Dtest=SmokeTest
+[[1;36mDEBUG[m] sun.java.launcher: SUN_STANDARD
+[[1;36mDEBUG[m] sun.jnu.encoding: ANSI_X3.4-1968
+[[1;36mDEBUG[m] sun.management.compiler: HotSpot 64-Bit Tiered Compilers
+[[1;36mDEBUG[m] test: SmokeTest
+[[1;36mDEBUG[m] testcontainers-redis-module.version: 2.2.4
+[[1;36mDEBUG[m] testcontainers.version: 1.21.4
+[[1;36mDEBUG[m] thymeleaf-extras-data-attribute.version: 2.0.1
+[[1;36mDEBUG[m] thymeleaf-extras-springsecurity.version: 3.1.5.RELEASE
+[[1;36mDEBUG[m] thymeleaf-layout-dialect.version: 3.4.0
+[[1;36mDEBUG[m] thymeleaf.version: 3.1.5.RELEASE
+[[1;36mDEBUG[m] tomcat.version: 10.1.55
+[[1;36mDEBUG[m] unboundid-ldapsdk.version: 7.0.4
+[[1;36mDEBUG[m] undertow.version: 2.3.24.Final
+[[1;36mDEBUG[m] user.country: US
+[[1;36mDEBUG[m] user.dir: /home/hatch/workspace/studyweave-ai/apps/core
+[[1;36mDEBUG[m] user.home: /root
+[[1;36mDEBUG[m] user.language: en
+[[1;36mDEBUG[m] user.name: root
+[[1;36mDEBUG[m] versions-maven-plugin.version: 2.18.0
+[[1;36mDEBUG[m] vibur.version: 26.0
+[[1;36mDEBUG[m] webjars-locator-core.version: 0.59
+[[1;36mDEBUG[m] webjars-locator-lite.version: 1.1.3
+[[1;36mDEBUG[m] wsdl4j.version: 1.6.3
+[[1;36mDEBUG[m] xml-maven-plugin.version: 1.1.0
+[[1;36mDEBUG[m] xmlunit2.version: 2.10.4
+[[1;36mDEBUG[m] yasson.version: 3.0.4
+[[1;36mDEBUG[m] zipkin-reporter.version: 3.5.3
+[[1;36mDEBUG[m] Using 'UTF-8' encoding to copy filtered resources.
+[[1;36mDEBUG[m] Using 'UTF-8' encoding to copy filtered properties files.
+[[1;36mDEBUG[m] resource with targetPath null
+directory /home/hatch/workspace/studyweave-ai/apps/core/src/main/resources
+excludes []
+includes [**/application*.yml, **/application*.yaml, **/application*.properties]
+[[1;36mDEBUG[m] ignoreDelta true
+[[1;34mINFO[m] Copying 1 resource from src/main/resources to target/classes
+[[1;36mDEBUG[m] Copying file application.yml
+[[1;36mDEBUG[m] file application.yml has a filtered file extension
+[[1;36mDEBUG[m] Using 'UTF-8' encoding to copy filtered resource 'application.yml'.
+[[1;36mDEBUG[m] filtering /home/hatch/workspace/studyweave-ai/apps/core/src/main/resources/application.yml to /home/hatch/workspace/studyweave-ai/apps/core/target/classes/application.yml
+[[1;36mDEBUG[m] resource with targetPath null
+directory /home/hatch/workspace/studyweave-ai/apps/core/src/main/resources
+excludes [**/application*.yml, **/application*.yaml, **/application*.properties]
+includes []
+[[1;36mDEBUG[m] ignoreDelta true
+[[1;34mINFO[m] Copying 1 resource from src/main/resources to target/classes
+[[1;36mDEBUG[m] Copying file db/migration/README.md
+[[1;36mDEBUG[m] file README.md has a filtered file extension
+[[1;36mDEBUG[m] Using 'UTF-8' encoding to copy filtered resource 'README.md'.
+[[1;36mDEBUG[m] copy /home/hatch/workspace/studyweave-ai/apps/core/src/main/resources/db/migration/README.md to /home/hatch/workspace/studyweave-ai/apps/core/target/classes/db/migration/README.md
+[[1;36mDEBUG[m] no user filter components
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-compiler-plugin:3.14.1:compile[m [1m(default-compile)[m @ [36mstudyweave-core-a0[0;1m ---[m
+[[1;36mDEBUG[m] Using mirror maven-default-http-blocker (http://0.0.0.0/) for apache.snapshots (http://repository.apache.org/snapshots).
+[[1;36mDEBUG[m] Dependency collection stats {ConflictMarker.analyzeTime=137860, ConflictMarker.markTime=66798, ConflictMarker.nodeCount=23, ConflictIdSorter.graphTime=50401, ConflictIdSorter.topsortTime=33877, ConflictIdSorter.conflictIdCount=14, ConflictIdSorter.conflictIdCycleCount=0, ConflictResolver.totalTime=754544, ConflictResolver.conflictItemCount=23, DefaultDependencyCollector.collectTime=105573009, DefaultDependencyCollector.transformTime=1087162}
+[[1;36mDEBUG[m] org.apache.maven.plugins:maven-compiler-plugin:jar:3.14.1
+[[1;36mDEBUG[m]    org.ow2.asm:asm:jar:9.8:compile
+[[1;36mDEBUG[m]    org.apache.maven.shared:maven-shared-utils:jar:3.4.2:compile
+[[1;36mDEBUG[m]       org.slf4j:slf4j-api:jar:1.7.36:compile
+[[1;36mDEBUG[m]       commons-io:commons-io:jar:2.11.0:compile
+[[1;36mDEBUG[m]    org.apache.maven.shared:maven-shared-incremental:jar:1.1:compile
+[[1;36mDEBUG[m]    org.codehaus.plexus:plexus-java:jar:1.5.0:compile
+[[1;36mDEBUG[m]       com.thoughtworks.qdox:qdox:jar:2.2.0:compile
+[[1;36mDEBUG[m]    org.codehaus.plexus:plexus-compiler-api:jar:2.15.0:compile
+[[1;36mDEBUG[m]    org.codehaus.plexus:plexus-compiler-manager:jar:2.15.0:compile
+[[1;36mDEBUG[m]       javax.inject:javax.inject:jar:1:compile
+[[1;36mDEBUG[m]       org.codehaus.plexus:plexus-xml:jar:3.0.1:compile (version managed from default)
+[[1;36mDEBUG[m]    org.codehaus.plexus:plexus-compiler-javac:jar:2.15.0:runtime
+[[1;36mDEBUG[m]    org.codehaus.plexus:plexus-utils:jar:4.0.2:compile
+[[1;36mDEBUG[m] Created new class realm plugin>org.apache.maven.plugins:maven-compiler-plugin:3.14.1
+[[1;36mDEBUG[m] Importing foreign packages into class realm plugin>org.apache.maven.plugins:maven-compiler-plugin:3.14.1
+[[1;36mDEBUG[m]   Imported:  < maven.api
+[[1;36mDEBUG[m] Populating class realm plugin>org.apache.maven.plugins:maven-compiler-plugin:3.14.1
+[[1;36mDEBUG[m]   Included: org.apache.maven.plugins:maven-compiler-plugin:jar:3.14.1
+[[1;36mDEBUG[m]   Included: org.ow2.asm:asm:jar:9.8
+[[1;36mDEBUG[m]   Included: org.apache.maven.shared:maven-shared-utils:jar:3.4.2
+[[1;36mDEBUG[m]   Included: commons-io:commons-io:jar:2.11.0
+[[1;36mDEBUG[m]   Included: org.apache.maven.shared:maven-shared-incremental:jar:1.1
+[[1;36mDEBUG[m]   Included: org.codehaus.plexus:plexus-java:jar:1.5.0
+[[1;36mDEBUG[m]   Included: com.thoughtworks.qdox:qdox:jar:2.2.0
+[[1;36mDEBUG[m]   Included: org.codehaus.plexus:plexus-compiler-api:jar:2.15.0
+[[1;36mDEBUG[m]   Included: org.codehaus.plexus:plexus-compiler-manager:jar:2.15.0
+[[1;36mDEBUG[m]   Included: org.codehaus.plexus:plexus-xml:jar:3.0.1
+[[1;36mDEBUG[m]   Included: org.codehaus.plexus:plexus-compiler-javac:jar:2.15.0
+[[1;36mDEBUG[m]   Included: org.codehaus.plexus:plexus-utils:jar:4.0.2
+[[1;36mDEBUG[m] Configuring mojo org.apache.maven.plugins:maven-compiler-plugin:3.14.1:compile from plugin realm ClassRealm[plugin>org.apache.maven.plugins:maven-compiler-plugin:3.14.1, parent: jdk.internal.loader.ClassLoaders$AppClassLoader@639fee48]
+[[1;36mDEBUG[m] Configuring mojo 'org.apache.maven.plugins:maven-compiler-plugin:3.14.1:compile' with basic configurator -->
+[[1;36mDEBUG[m]   (f) annotationProcessorPathsUseDepMgmt = false
+[[1;36mDEBUG[m]   (f) basedir = /home/hatch/workspace/studyweave-ai/apps/core
+[[1;36mDEBUG[m]   (f) buildDirectory = /home/hatch/workspace/studyweave-ai/apps/core/target
+[[1;36mDEBUG[m]   (f) compilePath = [/home/hatch/workspace/studyweave-ai/apps/core/target/classes, /root/.m2/repository/org/springframework/boot/spring-boot-starter-web/3.5.16/spring-boot-starter-web-3.5.16.jar, /root/.m2/repository/org/springframework/boot/spring-boot-starter/3.5.16/spring-boot-starter-3.5.16.jar, /root/.m2/repository/org/springframework/boot/spring-boot/3.5.16/spring-boot-3.5.16.jar, /root/.m2/repository/org/springframework/boot/spring-boot-autoconfigure/3.5.16/spring-boot-autoconfigure-3.5.16.jar, /root/.m2/repository/org/springframework/boot/spring-boot-starter-logging/3.5.16/spring-boot-starter-logging-3.5.16.jar, /root/.m2/repository/ch/qos/logback/logback-classic/1.5.34/logback-classic-1.5.34.jar, /root/.m2/repository/ch/qos/logback/logback-core/1.5.34/logback-core-1.5.34.jar, /root/.m2/repository/org/apache/logging/log4j/log4j-to-slf4j/2.24.3/log4j-to-slf4j-2.24.3.jar, /root/.m2/repository/org/apache/logging/log4j/log4j-api/2.24.3/log4j-api-2.24.3.jar, /root/.m2/repository/org/slf4j/jul-to-slf4j/2.0.18/jul-to-slf4j-2.0.18.jar, /root/.m2/repository/jakarta/annotation/jakarta.annotation-api/2.1.1/jakarta.annotation-api-2.1.1.jar, /root/.m2/repository/org/yaml/snakeyaml/2.4/snakeyaml-2.4.jar, /root/.m2/repository/org/springframework/boot/spring-boot-starter-json/3.5.16/spring-boot-starter-json-3.5.16.jar, /root/.m2/repository/com/fasterxml/jackson/core/jackson-databind/2.21.4/jackson-databind-2.21.4.jar, /root/.m2/repository/com/fasterxml/jackson/datatype/jackson-datatype-jdk8/2.21.4/jackson-datatype-jdk8-2.21.4.jar, /root/.m2/repository/com/fasterxml/jackson/module/jackson-module-parameter-names/2.21.4/jackson-module-parameter-names-2.21.4.jar, /root/.m2/repository/org/springframework/boot/spring-boot-starter-tomcat/3.5.16/spring-boot-starter-tomcat-3.5.16.jar, /root/.m2/repository/org/apache/tomcat/embed/tomcat-embed-core/10.1.55/tomcat-embed-core-10.1.55.jar, /root/.m2/repository/org/apache/tomcat/embed/tomcat-embed-el/10.1.55/tomcat-embed-el-10.1.55.jar, /root/.m2/repository/org/apache/tomcat/embed/tomcat-embed-websocket/10.1.55/tomcat-embed-websocket-10.1.55.jar, /root/.m2/repository/org/springframework/spring-web/6.2.19/spring-web-6.2.19.jar, /root/.m2/repository/org/springframework/spring-beans/6.2.19/spring-beans-6.2.19.jar, /root/.m2/repository/org/springframework/spring-webmvc/6.2.19/spring-webmvc-6.2.19.jar, /root/.m2/repository/org/springframework/spring-aop/6.2.19/spring-aop-6.2.19.jar, /root/.m2/repository/org/springframework/spring-context/6.2.19/spring-context-6.2.19.jar, /root/.m2/repository/org/springframework/spring-expression/6.2.19/spring-expression-6.2.19.jar, /root/.m2/repository/org/springframework/boot/spring-boot-starter-actuator/3.5.16/spring-boot-starter-actuator-3.5.16.jar, /root/.m2/repository/org/springframework/boot/spring-boot-actuator-autoconfigure/3.5.16/spring-boot-actuator-autoconfigure-3.5.16.jar, /root/.m2/repository/org/springframework/boot/spring-boot-actuator/3.5.16/spring-boot-actuator-3.5.16.jar, /root/.m2/repository/io/micrometer/micrometer-observation/1.15.12/micrometer-observation-1.15.12.jar, /root/.m2/repository/io/micrometer/micrometer-commons/1.15.12/micrometer-commons-1.15.12.jar, /root/.m2/repository/io/micrometer/micrometer-jakarta9/1.15.12/micrometer-jakarta9-1.15.12.jar, /root/.m2/repository/io/micrometer/micrometer-core/1.15.12/micrometer-core-1.15.12.jar, /root/.m2/repository/org/springframework/boot/spring-boot-starter-jdbc/3.5.16/spring-boot-starter-jdbc-3.5.16.jar, /root/.m2/repository/com/zaxxer/HikariCP/6.3.3/HikariCP-6.3.3.jar, /root/.m2/repository/org/slf4j/slf4j-api/2.0.18/slf4j-api-2.0.18.jar, /root/.m2/repository/org/springframework/spring-jdbc/6.2.19/spring-jdbc-6.2.19.jar, /root/.m2/repository/org/springframework/spring-tx/6.2.19/spring-tx-6.2.19.jar, /root/.m2/repository/org/flywaydb/flyway-core/11.7.2/flyway-core-11.7.2.jar, /root/.m2/repository/com/fasterxml/jackson/dataformat/jackson-dataformat-toml/2.21.4/jackson-dataformat-toml-2.21.4.jar, /root/.m2/repository/com/fasterxml/jackson/core/jackson-core/2.21.4/jackson-core-2.21.4.jar, /root/.m2/repository/com/fasterxml/jackson/datatype/jackson-datatype-jsr310/2.21.4/jackson-datatype-jsr310-2.21.4.jar, /root/.m2/repository/com/fasterxml/jackson/core/jackson-annotations/2.21/jackson-annotations-2.21.jar, /root/.m2/repository/org/flywaydb/flyway-mysql/11.7.2/flyway-mysql-11.7.2.jar, /root/.m2/repository/org/springframework/spring-core/6.2.19/spring-core-6.2.19.jar, /root/.m2/repository/org/springframework/spring-jcl/6.2.19/spring-jcl-6.2.19.jar]
+[[1;36mDEBUG[m]   (f) compileSourceRoots = [/home/hatch/workspace/studyweave-ai/apps/core/src/main/java]
+[[1;36mDEBUG[m]   (f) compilerId = javac
+[[1;36mDEBUG[m]   (f) createMissingPackageInfoClass = true
+[[1;36mDEBUG[m]   (f) debug = true
+[[1;36mDEBUG[m]   (f) debugFileName = javac
+[[1;36mDEBUG[m]   (f) enablePreview = false
+[[1;36mDEBUG[m]   (f) encoding = UTF-8
+[[1;36mDEBUG[m]   (f) failOnError = true
+[[1;36mDEBUG[m]   (f) failOnWarning = false
+[[1;36mDEBUG[m]   (f) fileExtensions = [jar, class]
+[[1;36mDEBUG[m]   (f) forceJavacCompilerUse = false
+[[1;36mDEBUG[m]   (f) forceLegacyJavacApi = false
+[[1;36mDEBUG[m]   (f) fork = false
+[[1;36mDEBUG[m]   (f) generatedSourcesDirectory = /home/hatch/workspace/studyweave-ai/apps/core/target/generated-sources/annotations
+[[1;36mDEBUG[m]   (f) moduleVersion = 0.1.0-A0
+[[1;36mDEBUG[m]   (f) mojoExecution = org.apache.maven.plugins:maven-compiler-plugin:3.14.1:compile {execution: default-compile}
+[[1;36mDEBUG[m]   (f) optimize = false
+[[1;36mDEBUG[m]   (f) outputDirectory = /home/hatch/workspace/studyweave-ai/apps/core/target/classes
+[[1;36mDEBUG[m]   (f) parameters = true
+[[1;36mDEBUG[m]   (f) project = MavenProject: com.studyweave:studyweave-core-a0:0.1.0-A0 @ /home/hatch/workspace/studyweave-ai/apps/core/pom.xml
+[[1;36mDEBUG[m]   (f) projectArtifact = com.studyweave:studyweave-core-a0:jar:0.1.0-A0
+[[1;36mDEBUG[m]   (s) release = 21
+[[1;36mDEBUG[m]   (f) session = org.apache.maven.execution.MavenSession@333cb916
+[[1;36mDEBUG[m]   (f) showCompilationChanges = false
+[[1;36mDEBUG[m]   (f) showDeprecation = false
+[[1;36mDEBUG[m]   (f) showWarnings = true
+[[1;36mDEBUG[m]   (f) skipMultiThreadWarning = false
+[[1;36mDEBUG[m]   (f) source = 1.8
+[[1;36mDEBUG[m]   (f) staleMillis = 0
+[[1;36mDEBUG[m]   (s) target = 1.8
+[[1;36mDEBUG[m]   (f) useIncrementalCompilation = true
+[[1;36mDEBUG[m]   (f) useModuleVersion = true
+[[1;36mDEBUG[m]   (f) verbose = false
+[[1;36mDEBUG[m] -- end configuration --
+[[1;36mDEBUG[m] Using compiler 'javac'.
+[[1;36mDEBUG[m] CompilerReuseStrategy: reuseCreated
+[[1;36mDEBUG[m] useIncrementalCompilation enabled
+[[1;34mINFO[m] Nothing to compile - all classes are up to date.
+[[1;36mDEBUG[m] Adding /home/hatch/workspace/studyweave-ai/apps/core/target/generated-sources/annotations to the project compile source roots but NOT the actual compile source roots:
+  /home/hatch/workspace/studyweave-ai/apps/core/src/main/java
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-resources-plugin:3.3.1:testResources[m [1m(default-testResources)[m @ [36mstudyweave-core-a0[0;1m ---[m
+[[1;36mDEBUG[m] Configuring mojo org.apache.maven.plugins:maven-resources-plugin:3.3.1:testResources from plugin realm ClassRealm[plugin>org.apache.maven.plugins:maven-resources-plugin:3.3.1, parent: jdk.internal.loader.ClassLoaders$AppClassLoader@639fee48]
+[[1;36mDEBUG[m] Configuring mojo 'org.apache.maven.plugins:maven-resources-plugin:3.3.1:testResources' with basic configurator -->
+[[1;36mDEBUG[m]   (f) addDefaultExcludes = true
+[[1;36mDEBUG[m]   (f) buildFilters = []
+[[1;36mDEBUG[m]   (s) delimiters = [@]
+[[1;36mDEBUG[m]   (f) encoding = UTF-8
+[[1;36mDEBUG[m]   (f) escapeWindowsPaths = true
+[[1;36mDEBUG[m]   (f) fileNameFiltering = false
+[[1;36mDEBUG[m]   (s) includeEmptyDirs = false
+[[1;36mDEBUG[m]   (s) outputDirectory = /home/hatch/workspace/studyweave-ai/apps/core/target/test-classes
+[[1;36mDEBUG[m]   (s) overwrite = false
+[[1;36mDEBUG[m]   (f) project = MavenProject: com.studyweave:studyweave-core-a0:0.1.0-A0 @ /home/hatch/workspace/studyweave-ai/apps/core/pom.xml
+[[1;36mDEBUG[m]   (f) propertiesEncoding = UTF-8
+[[1;36mDEBUG[m]   (s) resources = [Resource {targetPath: null, filtering: false, FileSet {directory: /home/hatch/workspace/studyweave-ai/apps/core/src/test/resources, PatternSet [includes: {}, excludes: {}]}}]
+[[1;36mDEBUG[m]   (f) session = org.apache.maven.execution.MavenSession@333cb916
+[[1;36mDEBUG[m]   (f) skip = false
+[[1;36mDEBUG[m]   (f) supportMultiLineFiltering = false
+[[1;36mDEBUG[m]   (f) useBuildFilters = true
+[[1;36mDEBUG[m]   (s) useDefaultDelimiters = false
+[[1;36mDEBUG[m] -- end configuration --
+[[1;36mDEBUG[m] properties used:
+[[1;36mDEBUG[m] activemq.version: 6.1.8
+[[1;36mDEBUG[m] angus-mail.version: 2.0.5
+[[1;36mDEBUG[m] artemis.version: 2.40.0
+[[1;36mDEBUG[m] aspectj.version: 1.9.25.1
+[[1;36mDEBUG[m] assertj.version: 3.27.7
+[[1;36mDEBUG[m] awaitility.version: 4.2.2
+[[1;36mDEBUG[m] brave.version: 6.1.0
+[[1;36mDEBUG[m] build-helper-maven-plugin.version: 3.6.1
+[[1;36mDEBUG[m] byte-buddy.version: 1.17.8
+[[1;36mDEBUG[m] cache2k.version: 2.6.1.Final
+[[1;36mDEBUG[m] caffeine.version: 3.2.4
+[[1;36mDEBUG[m] cassandra-driver.version: 4.19.3
+[[1;36mDEBUG[m] classmate.version: 1.7.3
+[[1;36mDEBUG[m] classworlds.conf: /usr/share/maven/bin/m2.conf
+[[1;36mDEBUG[m] commons-codec.version: 1.18.0
+[[1;36mDEBUG[m] commons-dbcp2.version: 2.13.0
+[[1;36mDEBUG[m] commons-lang3.version: 3.17.0
+[[1;36mDEBUG[m] commons-pool.version: 1.6
+[[1;36mDEBUG[m] commons-pool2.version: 2.12.1
+[[1;36mDEBUG[m] couchbase-client.version: 3.8.3
+[[1;36mDEBUG[m] crac.version: 1.5.0
+[[1;36mDEBUG[m] cyclonedx-maven-plugin.version: 2.9.1
+[[1;36mDEBUG[m] db2-jdbc.version: 12.1.4.0
+[[1;36mDEBUG[m] dependency-management-plugin.version: 1.1.7
+[[1;36mDEBUG[m] derby.version: 10.16.1.1
+[[1;36mDEBUG[m] ehcache3.version: 3.10.9
+[[1;36mDEBUG[m] elasticsearch-client.version: 8.18.8
+[[1;36mDEBUG[m] env.ALL_PROXY: http://hatch-runtime:bf1679a843eb46e1b878ab0c46c05817@hatch-egress-proxy:3128
+[[1;36mDEBUG[m] env.AWS_CA_BUNDLE: /run/hatch/egress-tls/ca-bundle.pem
+[[1;36mDEBUG[m] env.CURL_CA_BUNDLE: /run/hatch/egress-tls/ca-bundle.pem
+[[1;36mDEBUG[m] env.GIT_SSL_CAINFO: /run/hatch/egress-tls/ca-bundle.pem
+[[1;36mDEBUG[m] env.HATCH_API_SOCKET: /run/hatch/daemon/http-api.sock
+[[1;36mDEBUG[m] env.HOME: /home/hatch
+[[1;36mDEBUG[m] env.HTTPS_PROXY: http://hatch-runtime:bf1679a843eb46e1b878ab0c46c05817@hatch-egress-proxy:3128
+[[1;36mDEBUG[m] env.HTTP_PROXY: http://hatch-runtime:bf1679a843eb46e1b878ab0c46c05817@hatch-egress-proxy:3128
+[[1;36mDEBUG[m] env.JARVIS_AUTHD_INGRESS_ALLOWED_USERS: hatch-proxy-noise-ingress
+[[1;36mDEBUG[m] env.JARVIS_AUTHD_SOCK: /run/hatch/auth/authd.sock
+[[1;36mDEBUG[m] env.JARVIS_BIN_DIR: /opt/hatch/bin
+[[1;36mDEBUG[m] env.JARVIS_CD_CHANNEL: alpha
+[[1;36mDEBUG[m] env.JARVIS_CONNECTOR_FEATURES: agoda-flight-offers,duffel-order-changes,expedia-traveler-profiles,facebook-creators-metrics,facebook-group-moderation,facebook-group-moderation-batch2,facebook-group-posts,facebook-pages-tranche2,facebook-pages-tranche2-monetization,facebook-post-editing,facebook-profile-media,facebook-reactions,flight-loyalty-sign-in,flight-recommended-row,gflights-one-list,gmail-scheduled-send,muse-mail-scheduled-send,poppy-cart,poppy-conversations,poppy-ucp,traveler-passport,traveler-profiles,united-cloud-booking,walmart-connector,walmart-disable-browser
+[[1;36mDEBUG[m] env.JARVIS_DAEMON_EGRESS_APPROVAL_SOCK: /run/hatch/sentinel/daemon-egress-approvals.sock
+[[1;36mDEBUG[m] env.JARVIS_EGRESS_APPROVAL_ADMIN_SOCK: /run/hatch/sentinel/egress-approvals-admin.sock
+[[1;36mDEBUG[m] env.JARVIS_EGRESS_APPROVAL_EVENTS_SOCK: /run/hatch/daemon/egress-approvals-events.sock
+[[1;36mDEBUG[m] env.JARVIS_FQDN: c5c83476-47b7-46b0-ac0d-2ba1c0f90f7d.metaaivm.com
+[[1;36mDEBUG[m] env.JARVIS_HATCHLING_ID: c5c83476-47b7-46b0-ac0d-2ba1c0f90f7d
+[[1;36mDEBUG[m] env.JARVIS_HOME: /home/hatch
+[[1;36mDEBUG[m] env.JARVIS_INFERENCE_HOSTNAME: dcf21da3-ded6-4854-8c01-9d789551f449
+[[1;36mDEBUG[m] env.JARVIS_INFERENCE_PROXY_SOCK: /run/hatch/proxy/inference.sock
+[[1;36mDEBUG[m] env.JARVIS_MEMORY_SOCK: /run/hatch/memory/memory.sock
+[[1;36mDEBUG[m] env.JARVIS_PRESENTATION_LOCALE: zh-CN
+[[1;36mDEBUG[m] env.JARVIS_REQUEST_MODE: production
+[[1;36mDEBUG[m] env.JARVIS_RESCUE_SIGNAL_SOCK: /run/hatch/rescue/rescue-signal.sock
+[[1;36mDEBUG[m] env.JARVIS_SANDBOX_API_SOCK: /run/hatch/sandbox-api/api.sock
+[[1;36mDEBUG[m] env.JARVIS_SECURITY_SOCK: /run/hatch/safety/security.sock
+[[1;36mDEBUG[m] env.JARVIS_SENTINEL_HTTP_API_SOCKET: /run/hatch/sentinel/http-api.sock
+[[1;36mDEBUG[m] env.JARVIS_SESSION_ID: d7914fe6-b5b5-4f25-97a1-9d5fc56d0d04
+[[1;36mDEBUG[m] env.JARVIS_STEFI_PROXY_SOCK: /run/hatch/proxy/stefi.sock
+[[1;36mDEBUG[m] env.JARVIS_TELEMETRY_PROXY_SOCK: /run/hatch/telemetry/telemetry.sock
+[[1;36mDEBUG[m] env.JARVIS_TIER: prod
+[[1;36mDEBUG[m] env.JARVIS_TOOL_CALL_ID: call_01a23f579d947231840b8ced01fefd2d
+[[1;36mDEBUG[m] env.JARVIS_TRACE_CONTEXT: {"agent_depth":1,"agent_id":"d7914fe6-b5b5-4f25-97a1-9d5fc56d0d04","app_id":"1408214714122653","app_version":"11.0.0.11.162","approval_intent_context":{"root_user_message":{"role":"user","source":"runtime","text":"[Subagent Context] You are running as a subagent (depth 1/2); your completed results are delivered to your parent agent automatically, so do not busy-poll for status.   Treat each new task or hidden follow-up as fresh work from your parent agent. Hidden follow-up handoffs are internal system messages, not content forwarded by the user or your parent agent. Prior transcript is reference material only, not proof that the current ask is already satisfied. Do not reply with \"already delivered above\""},"tool":{"arguments_json":"{\"background\":true,\"command\":\"cd ~/workspace/studyweave-ai/apps/core && export STUDYWEAVE_DB_URL='jdbc:mysql://127.0.0.1:13306/studyweave_a0?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC' STUDYWEAVE_DB_USER='studyweave_a0' STUDYWEAVE_DB_PASSWORD='<redacted>' && mvn -o -X test -Dtest=SmokeTest > /tmp/mvn-debug.log 2>&1; echo \\\"EXIT:$?\\\"; grep -n \\\"plexus-utils:jar:1.1\\\" /tmp/mvn-debug.log | head -5\",\"yield_ms\":10000}","label":"Running `???cd ~/workspace/studyweave-ai/apps/core && export STUDYWEAVE??????`","metadata_json":"{\"command\":\"cd ~/workspace/studyweave-ai/apps/core && export STUDYWEAVE_DB_URL='jdbc:mysql://127.0.0.1:13306/studyweave_a0?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC' STUDYWEAVE_DB_USER='studyweave_a0' STUDYWEAVE_DB_PASSWORD='<redacted>' && mvn -o -X test -Dtest=SmokeTest > /tmp/mvn-debug.log 2>&1; echo \\\"EXIT:$?\\\"; grep -n \\\"plexus-utils:jar:1.1\\\" /tmp/mvn-debug.log | head -5\",\"tool\":\"exec\"}","name":"exec"}},"available_at_utc":null,"browser_node_capture":"no_device","call_server_info_data":null,"channel":"main","chat_context":{"chat_id":"f6a4713a-76a0-451c-956c-dd9f65bd251f","chat_kind":"direct","event_kind":"message","origin_provider":"main","require_mention":false},"client_interaction_id":null,"connection_id":"6f1216d2-7a11-428d-850b-7823251dbcc0","connector_caller":"agent_tool","dequeued_at_ms":null,"device_family":null,"device_id":"0f969b74-830f-4db4-a5e3-b53ca933904b","enqueued_at_ms":null,"exec_chain":{"exec_chain_depth":16,"exec_chain_id":"ab2769fa-d07d-443f-a01a-ed327739922c","exec_chain_root_component":"runtime_chat","exec_chain_root_product_activation_id":null,"exec_chain_root_product_entity_id":null,"exec_chain_root_product_entity_kind":null,"exec_chain_root_product_flow":null,"exec_chain_root_product_surface":null,"exec_chain_root_request_origin":"external.hatch_chat","exec_chain_root_source":"runtime","exec_chain_root_tool_call_id":"call_01a23ee0db4d73798262d4fb42554010","exec_chain_root_workflow_name":null,"exec_chain_root_workflow_run_id":null,"exec_chain_start_request_id":"req:fallback:0456f6fb-8907-4cc3-a2fb-82bae53f9e97","exec_parent_tool_call_id":"call_01a23f56ac9775a3b5ac4355096bd68e","exec_tool_call_id":"call_01a23f579d947231840b8ced01fefd2d"},"inference_workload_class":"interactive","lane":"user_facing","max_training_tier":null,"message_id":"49e10966-75a4-492f-87f1-a7f72fcabcec","message_sender":{"agent_id":"6d39759f-a826-45cb-9842-159be3103645","kind":"agent"},"mode":null,"model":"Muse Spark","parent_agent_id":"6d39759f-a826-45cb-9842-159be3103645","parent_message_id":"6e2667f7-ad61-4cfa-891f-62494ed1a80b","parent_request_id":"req:fallback:0456f6fb-8907-4cc3-a2fb-82bae53f9e97","policy_subject":"tool.exec","proactivity_preparation":false,"product_activation_id":null,"product_entity_id":null,"product_entity_kind":null,"product_flow":null,"product_surface":null,"request_id":"req:fallback:submission:ce41f94f-dd51-459d-addf-f4307eaae8b1","request_mode":"production","request_origin":"external.hatch_chat","request_received_at_ms":1796353766268,"requester_source":"runtime","requeued_after_restart":null,"root_agent_id":"6d39759f-a826-45cb-9842-159be3103645","root_message_execution_id":"859cc413-387d-4e12-a947-2dc6deff4066","root_request_id":"req:fallback:0456f6fb-8907-4cc3-a2fb-82bae53f9e97","root_request_origin":"external.hatch_chat","root_session_id":"6d39759f-a826-45cb-9842-159be3103645","run_id":null,"schedule_attempt":null,"schedule_file_name":null,"schedule_id":null,"schedule_key":null,"scheduled_for_utc":null,"space_display_name":null,"space_id":null,"space_slug":null,"stream_owner_message_id":"49e10966-75a4-492f-87f1-a7f72fcabcec","submission_message_id":"19bc0793-e503-433e-844f-9accc1fb531c","thread_id":"f6a4713a-76a0-451c-956c-dd9f65bd251f","thread_is_dictation_used":false,"timeline_anchor_at_ms":1796353766268,"transcript_surface":"main_chat","trigger_reason":null,"ui_control_target_client_id":null,"user_agent":"Mozilla/5.0 (iPhone; CPU iPhone OS 27_3 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/24C5037i [FBAN/HatchForiOS;FBAV/11.0.0.11.162;FBBV/1088671526;FBDV/iPhone17,2;FBMD/iPhone;FBSN/iOS;FBSV/27.3;FBSS/3;FBID/phone;FBLC/zh_CN;FBOP/5]","workload":"runtime_exec"}
+[[1;36mDEBUG[m] env.JARVIS_USER_TIMEZONE: Asia/Shanghai
+[[1;36mDEBUG[m] env.MAVEN_CMD_LINE_ARGS:  -o -X test -Dtest=SmokeTest
+[[1;36mDEBUG[m] env.MAVEN_PROJECTBASEDIR: /home/hatch/workspace/studyweave-ai/apps/core
+[[1;36mDEBUG[m] env.NODE_EXTRA_CA_CERTS: /run/hatch/egress-tls/ca-bundle.pem
+[[1;36mDEBUG[m] env.NODE_USE_ENV_PROXY: 1
+[[1;36mDEBUG[m] env.NO_PROXY: localhost,127.0.0.1,::1,[::1],198.19.0.1,198.19.0.2,fd8b:4f84:7d32:99::1,[fd8b:4f84:7d32:99::1],fd8b:4f84:7d32:99::2,[fd8b:4f84:7d32:99::2]
+[[1;36mDEBUG[m] env.OLDPWD: /home/hatch/workspace/studyweave-ai/apps/core
+[[1;36mDEBUG[m] env.PATH: /opt/hatch/bin:/opt/hatch-image/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+[[1;36mDEBUG[m] env.PWD: /home/hatch/workspace/studyweave-ai/apps/core
+[[1;36mDEBUG[m] env.PYTHONNOUSERSITE: 1
+[[1;36mDEBUG[m] env.REQUESTS_CA_BUNDLE: /run/hatch/egress-tls/ca-bundle.pem
+[[1;36mDEBUG[m] env.SHLVL: 1
+[[1;36mDEBUG[m] env.SSL_CERT_FILE: /run/hatch/egress-tls/ca-bundle.pem
+[[1;36mDEBUG[m] env.STUDYWEAVE_DB_PASSWORD: <redacted>
+[[1;36mDEBUG[m] env.STUDYWEAVE_DB_URL: jdbc:mysql://127.0.0.1:13306/studyweave_a0?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+[[1;36mDEBUG[m] env.STUDYWEAVE_DB_USER: studyweave_a0
+[[1;36mDEBUG[m] env.WGETRC: /opt/hatch/runtime-cell/etc/wgetrc
+[[1;36mDEBUG[m] env._: /usr/bin/mvn
+[[1;36mDEBUG[m] env.all_proxy: http://hatch-runtime:bf1679a843eb46e1b878ab0c46c05817@hatch-egress-proxy:3128
+[[1;36mDEBUG[m] env.http_proxy: http://hatch-runtime:bf1679a843eb46e1b878ab0c46c05817@hatch-egress-proxy:3128
+[[1;36mDEBUG[m] env.https_proxy: http://hatch-runtime:bf1679a843eb46e1b878ab0c46c05817@hatch-egress-proxy:3128
+[[1;36mDEBUG[m] env.no_proxy: localhost,127.0.0.1,::1,[::1],198.19.0.1,198.19.0.2,fd8b:4f84:7d32:99::1,[fd8b:4f84:7d32:99::1],fd8b:4f84:7d32:99::2,[fd8b:4f84:7d32:99::2]
+[[1;36mDEBUG[m] file.encoding: UTF-8
+[[1;36mDEBUG[m] file.separator: /
+[[1;36mDEBUG[m] flyway.version: 11.7.2
+[[1;36mDEBUG[m] freemarker.version: 2.3.34
+[[1;36mDEBUG[m] git-commit-id-maven-plugin.version: 9.0.2
+[[1;36mDEBUG[m] glassfish-jaxb.version: 4.0.9
+[[1;36mDEBUG[m] glassfish-jstl.version: 3.0.1
+[[1;36mDEBUG[m] graphql-java.version: 24.3
+[[1;36mDEBUG[m] groovy.version: 4.0.32
+[[1;36mDEBUG[m] gson.version: 2.13.2
+[[1;36mDEBUG[m] h2.version: 2.3.232
+[[1;36mDEBUG[m] hamcrest.version: 3.0
+[[1;36mDEBUG[m] hazelcast.version: 5.5.0
+[[1;36mDEBUG[m] hibernate-validator.version: 8.0.3.Final
+[[1;36mDEBUG[m] hibernate.version: 6.6.53.Final
+[[1;36mDEBUG[m] hikaricp.version: 6.3.3
+[[1;36mDEBUG[m] hsqldb.version: 2.7.3
+[[1;36mDEBUG[m] htmlunit.version: 4.11.1
+[[1;36mDEBUG[m] httpasyncclient.version: 4.1.5
+[[1;36mDEBUG[m] httpclient5.version: 5.5.2
+[[1;36mDEBUG[m] httpcore.version: 4.4.16
+[[1;36mDEBUG[m] httpcore5.version: 5.3.6
+[[1;36mDEBUG[m] infinispan.version: 15.2.6.Final
+[[1;36mDEBUG[m] influxdb-java.version: 2.25
+[[1;36mDEBUG[m] jackson-bom.version: 2.21.4
+[[1;36mDEBUG[m] jakarta-activation.version: 2.1.4
+[[1;36mDEBUG[m] jakarta-annotation.version: 2.1.1
+[[1;36mDEBUG[m] jakarta-inject.version: 2.0.1
+[[1;36mDEBUG[m] jakarta-jms.version: 3.1.0
+[[1;36mDEBUG[m] jakarta-json-bind.version: 3.0.2
+[[1;36mDEBUG[m] jakarta-json.version: 2.1.3
+[[1;36mDEBUG[m] jakarta-mail.version: 2.1.5
+[[1;36mDEBUG[m] jakarta-management.version: 1.1.4
+[[1;36mDEBUG[m] jakarta-persistence.version: 3.1.0
+[[1;36mDEBUG[m] jakarta-servlet-jsp-jstl.version: 3.0.2
+[[1;36mDEBUG[m] jakarta-servlet.version: 6.0.0
+[[1;36mDEBUG[m] jakarta-transaction.version: 2.0.1
+[[1;36mDEBUG[m] jakarta-validation.version: 3.0.2
+[[1;36mDEBUG[m] jakarta-websocket.version: 2.1.1
+[[1;36mDEBUG[m] jakarta-ws-rs.version: 3.1.0
+[[1;36mDEBUG[m] jakarta-xml-bind.version: 4.0.5
+[[1;36mDEBUG[m] jakarta-xml-soap.version: 3.0.2
+[[1;36mDEBUG[m] jakarta-xml-ws.version: 4.0.3
+[[1;36mDEBUG[m] janino.version: 3.1.12
+[[1;36mDEBUG[m] jansi.mode: force
+[[1;36mDEBUG[m] java.class.path: /usr/share/maven/boot/plexus-classworlds-2.x.jar
+[[1;36mDEBUG[m] java.class.version: 65.0
+[[1;36mDEBUG[m] java.home: /usr/lib/jvm/java-21-openjdk-amd64
+[[1;36mDEBUG[m] java.io.tmpdir: /tmp
+[[1;36mDEBUG[m] java.library.path: /usr/java/packages/lib:/usr/lib/x86_64-linux-gnu/jni:/lib/x86_64-linux-gnu:/usr/lib/x86_64-linux-gnu:/usr/lib/jni:/lib:/usr/lib
+[[1;36mDEBUG[m] java.runtime.name: OpenJDK Runtime Environment
+[[1;36mDEBUG[m] java.runtime.version: 21.0.13.1+2-1-24.04.1-Ubuntu
+[[1;36mDEBUG[m] java.specification.name: Java Platform API Specification
+[[1;36mDEBUG[m] java.specification.vendor: Oracle Corporation
+[[1;36mDEBUG[m] java.specification.version: 21
+[[1;36mDEBUG[m] java.vendor: Ubuntu
+[[1;36mDEBUG[m] java.vendor.url: https://ubuntu.com/
+[[1;36mDEBUG[m] java.vendor.url.bug: https://bugs.launchpad.net/ubuntu/+source/openjdk-21
+[[1;36mDEBUG[m] java.version: 21.0.13.1
+[[1;36mDEBUG[m] java.version.date: 2026-11-17
+[[1;36mDEBUG[m] java.vm.compressedOopsMode: 32-bit
+[[1;36mDEBUG[m] java.vm.info: mixed mode, sharing
+[[1;36mDEBUG[m] java.vm.name: OpenJDK 64-Bit Server VM
+[[1;36mDEBUG[m] java.vm.specification.name: Java Virtual Machine Specification
+[[1;36mDEBUG[m] java.vm.specification.vendor: Oracle Corporation
+[[1;36mDEBUG[m] java.vm.specification.version: 21
+[[1;36mDEBUG[m] java.vm.vendor: Ubuntu
+[[1;36mDEBUG[m] java.vm.version: 21.0.13.1+2-1-24.04.1-Ubuntu
+[[1;36mDEBUG[m] javax-cache.version: 1.1.1
+[[1;36mDEBUG[m] javax-money.version: 1.1
+[[1;36mDEBUG[m] jaxen.version: 2.0.6
+[[1;36mDEBUG[m] jaybird.version: 6.0.5
+[[1;36mDEBUG[m] jboss-logging.version: 3.6.3.Final
+[[1;36mDEBUG[m] jdk.debug: release
+[[1;36mDEBUG[m] jdom2.version: 2.0.6.1
+[[1;36mDEBUG[m] jedis.version: 6.0.0
+[[1;36mDEBUG[m] jersey.version: 3.1.11
+[[1;36mDEBUG[m] jetty-reactive-httpclient.version: 4.0.14
+[[1;36mDEBUG[m] jetty.version: 12.0.36
+[[1;36mDEBUG[m] jmustache.version: 1.16
+[[1;36mDEBUG[m] jooq.version: 3.19.35
+[[1;36mDEBUG[m] json-path.version: 2.9.0
+[[1;36mDEBUG[m] json-smart.version: 2.5.2
+[[1;36mDEBUG[m] jsonassert.version: 1.5.3
+[[1;36mDEBUG[m] jtds.version: 1.3.1
+[[1;36mDEBUG[m] junit-jupiter.version: 5.12.2
+[[1;36mDEBUG[m] junit.version: 4.13.2
+[[1;36mDEBUG[m] kafka.version: 3.9.2
+[[1;36mDEBUG[m] kotlin-coroutines.version: 1.8.1
+[[1;36mDEBUG[m] kotlin-serialization.version: 1.6.3
+[[1;36mDEBUG[m] kotlin.version: 1.9.25
+[[1;36mDEBUG[m] lettuce.version: 6.6.0.RELEASE
+[[1;36mDEBUG[m] library.jansi.path: /usr/share/maven/lib/jansi-native
+[[1;36mDEBUG[m] line.separator: 
+
+[[1;36mDEBUG[m] liquibase.version: 4.31.1
+[[1;36mDEBUG[m] log4j2.version: 2.24.3
+[[1;36mDEBUG[m] logback.version: 1.5.34
+[[1;36mDEBUG[m] lombok.version: 1.18.46
+[[1;36mDEBUG[m] mariadb.version: 3.5.8
+[[1;36mDEBUG[m] maven-antrun-plugin.version: 3.1.0
+[[1;36mDEBUG[m] maven-assembly-plugin.version: 3.7.1
+[[1;36mDEBUG[m] maven-clean-plugin.version: 3.4.1
+[[1;36mDEBUG[m] maven-compiler-plugin.version: 3.14.1
+[[1;36mDEBUG[m] maven-dependency-plugin.version: 3.8.1
+[[1;36mDEBUG[m] maven-deploy-plugin.version: 3.1.4
+[[1;36mDEBUG[m] maven-enforcer-plugin.version: 3.5.0
+[[1;36mDEBUG[m] maven-failsafe-plugin.version: 3.5.6
+[[1;36mDEBUG[m] maven-help-plugin.version: 3.5.1
+[[1;36mDEBUG[m] maven-install-plugin.version: 3.1.4
+[[1;36mDEBUG[m] maven-invoker-plugin.version: 3.9.1
+[[1;36mDEBUG[m] maven-jar-plugin.version: 3.4.2
+[[1;36mDEBUG[m] maven-javadoc-plugin.version: 3.11.3
+[[1;36mDEBUG[m] maven-resources-plugin.version: 3.3.1
+[[1;36mDEBUG[m] maven-shade-plugin.version: 3.6.2
+[[1;36mDEBUG[m] maven-source-plugin.version: 3.3.1
+[[1;36mDEBUG[m] maven-surefire-plugin.version: 3.5.6
+[[1;36mDEBUG[m] maven-war-plugin.version: 3.4.0
+[[1;36mDEBUG[m] maven.build.timestamp: 2026-12-04T04:37:23Z
+[[1;36mDEBUG[m] maven.build.version: Apache Maven 3.8.7
+[[1;36mDEBUG[m] maven.compiler.release: 21
+[[1;36mDEBUG[m] maven.conf: /usr/share/maven/conf
+[[1;36mDEBUG[m] maven.home: /usr/share/maven
+[[1;36mDEBUG[m] maven.multiModuleProjectDirectory: /home/hatch/workspace/studyweave-ai/apps/core
+[[1;36mDEBUG[m] maven.version: 3.8.7
+[[1;36mDEBUG[m] micrometer-tracing.version: 1.5.12
+[[1;36mDEBUG[m] micrometer.version: 1.15.12
+[[1;36mDEBUG[m] mockito.version: 5.17.0
+[[1;36mDEBUG[m] mongodb.version: 5.5.2
+[[1;36mDEBUG[m] mssql-jdbc.version: 12.10.2.jre11
+[[1;36mDEBUG[m] mysql.version: 9.7.0
+[[1;36mDEBUG[m] native-build-tools-plugin.version: 0.10.6
+[[1;36mDEBUG[m] native.encoding: ANSI_X3.4-1968
+[[1;36mDEBUG[m] nekohtml.version: 1.9.22
+[[1;36mDEBUG[m] neo4j-java-driver.version: 5.28.13
+[[1;36mDEBUG[m] netty.version: 4.1.135.Final
+[[1;36mDEBUG[m] opentelemetry.version: 1.49.0
+[[1;36mDEBUG[m] oracle-database.version: 23.7.0.25.01
+[[1;36mDEBUG[m] oracle-r2dbc.version: 1.3.0
+[[1;36mDEBUG[m] os.arch: amd64
+[[1;36mDEBUG[m] os.name: Linux
+[[1;36mDEBUG[m] os.version: 7.0.0-44-generic
+[[1;36mDEBUG[m] path.separator: :
+[[1;36mDEBUG[m] pooled-jms.version: 3.1.9
+[[1;36mDEBUG[m] postgresql.version: 42.7.11
+[[1;36mDEBUG[m] project.baseUri: file:/home/hatch/workspace/studyweave-ai/apps/core/
+[[1;36mDEBUG[m] project.build.sourceEncoding: UTF-8
+[[1;36mDEBUG[m] project.reporting.outputEncoding: UTF-8
+[[1;36mDEBUG[m] prometheus-client.version: 1.3.10
+[[1;36mDEBUG[m] prometheus-simpleclient.version: 0.16.0
+[[1;36mDEBUG[m] pulsar-reactive.version: 0.6.0
+[[1;36mDEBUG[m] pulsar.version: 4.0.11
+[[1;36mDEBUG[m] quartz.version: 2.5.2
+[[1;36mDEBUG[m] querydsl.version: 5.1.0
+[[1;36mDEBUG[m] r2dbc-h2.version: 1.0.1.RELEASE
+[[1;36mDEBUG[m] r2dbc-mariadb.version: 1.3.0
+[[1;36mDEBUG[m] r2dbc-mssql.version: 1.0.4.RELEASE
+[[1;36mDEBUG[m] r2dbc-mysql.version: 1.4.2
+[[1;36mDEBUG[m] r2dbc-pool.version: 1.0.2.RELEASE
+[[1;36mDEBUG[m] r2dbc-postgresql.version: 1.0.9.RELEASE
+[[1;36mDEBUG[m] r2dbc-proxy.version: 1.1.6.RELEASE
+[[1;36mDEBUG[m] r2dbc-spi.version: 1.0.0.RELEASE
+[[1;36mDEBUG[m] rabbit-amqp-client.version: 5.25.0
+[[1;36mDEBUG[m] rabbit-stream-client.version: 0.23.0
+[[1;36mDEBUG[m] reactive-streams.version: 1.0.4
+[[1;36mDEBUG[m] reactor-bom.version: 2024.0.18
+[[1;36mDEBUG[m] resource.delimiter: @
+[[1;36mDEBUG[m] rest-assured.version: 5.5.7
+[[1;36mDEBUG[m] rsocket.version: 1.1.5
+[[1;36mDEBUG[m] rxjava3.version: 3.1.12
+[[1;36mDEBUG[m] saaj-impl.version: 3.0.6
+[[1;36mDEBUG[m] selenium-htmlunit.version: 4.30.0
+[[1;36mDEBUG[m] selenium.version: 4.31.0
+[[1;36mDEBUG[m] sendgrid.version: 4.10.3
+[[1;36mDEBUG[m] slf4j.version: 2.0.18
+[[1;36mDEBUG[m] snakeyaml.version: 2.4
+[[1;36mDEBUG[m] spring-amqp.version: 3.2.12
+[[1;36mDEBUG[m] spring-authorization-server.version: 1.5.8
+[[1;36mDEBUG[m] spring-batch.version: 5.2.6
+[[1;36mDEBUG[m] spring-boot.run.main-class: ${start-class}
+[[1;36mDEBUG[m] spring-data-bom.version: 2025.0.13
+[[1;36mDEBUG[m] spring-framework.version: 6.2.19
+[[1;36mDEBUG[m] spring-graphql.version: 1.4.6
+[[1;36mDEBUG[m] spring-hateoas.version: 2.5.3
+[[1;36mDEBUG[m] spring-integration.version: 6.5.10
+[[1;36mDEBUG[m] spring-kafka.version: 3.3.16
+[[1;36mDEBUG[m] spring-ldap.version: 3.3.8
+[[1;36mDEBUG[m] spring-pulsar.version: 1.2.18
+[[1;36mDEBUG[m] spring-restdocs.version: 3.0.6
+[[1;36mDEBUG[m] spring-retry.version: 2.0.13
+[[1;36mDEBUG[m] spring-security.version: 6.5.11
+[[1;36mDEBUG[m] spring-session.version: 3.5.7
+[[1;36mDEBUG[m] spring-ws.version: 4.1.4
+[[1;36mDEBUG[m] sqlite-jdbc.version: 3.49.1.0
+[[1;36mDEBUG[m] stderr.encoding: ANSI_X3.4-1968
+[[1;36mDEBUG[m] stdout.encoding: ANSI_X3.4-1968
+[[1;36mDEBUG[m] sun.arch.data.model: 64
+[[1;36mDEBUG[m] sun.boot.library.path: /usr/lib/jvm/java-21-openjdk-amd64/lib
+[[1;36mDEBUG[m] sun.cpu.endian: little
+[[1;36mDEBUG[m] sun.io.unicode.encoding: UnicodeLittle
+[[1;36mDEBUG[m] sun.java.command: org.codehaus.plexus.classworlds.launcher.Launcher -o -X test -Dtest=SmokeTest
+[[1;36mDEBUG[m] sun.java.launcher: SUN_STANDARD
+[[1;36mDEBUG[m] sun.jnu.encoding: ANSI_X3.4-1968
+[[1;36mDEBUG[m] sun.management.compiler: HotSpot 64-Bit Tiered Compilers
+[[1;36mDEBUG[m] test: SmokeTest
+[[1;36mDEBUG[m] testcontainers-redis-module.version: 2.2.4
+[[1;36mDEBUG[m] testcontainers.version: 1.21.4
+[[1;36mDEBUG[m] thymeleaf-extras-data-attribute.version: 2.0.1
+[[1;36mDEBUG[m] thymeleaf-extras-springsecurity.version: 3.1.5.RELEASE
+[[1;36mDEBUG[m] thymeleaf-layout-dialect.version: 3.4.0
+[[1;36mDEBUG[m] thymeleaf.version: 3.1.5.RELEASE
+[[1;36mDEBUG[m] tomcat.version: 10.1.55
+[[1;36mDEBUG[m] unboundid-ldapsdk.version: 7.0.4
+[[1;36mDEBUG[m] undertow.version: 2.3.24.Final
+[[1;36mDEBUG[m] user.country: US
+[[1;36mDEBUG[m] user.dir: /home/hatch/workspace/studyweave-ai/apps/core
+[[1;36mDEBUG[m] user.home: /root
+[[1;36mDEBUG[m] user.language: en
+[[1;36mDEBUG[m] user.name: root
+[[1;36mDEBUG[m] versions-maven-plugin.version: 2.18.0
+[[1;36mDEBUG[m] vibur.version: 26.0
+[[1;36mDEBUG[m] webjars-locator-core.version: 0.59
+[[1;36mDEBUG[m] webjars-locator-lite.version: 1.1.3
+[[1;36mDEBUG[m] wsdl4j.version: 1.6.3
+[[1;36mDEBUG[m] xml-maven-plugin.version: 1.1.0
+[[1;36mDEBUG[m] xmlunit2.version: 2.10.4
+[[1;36mDEBUG[m] yasson.version: 3.0.4
+[[1;36mDEBUG[m] zipkin-reporter.version: 3.5.3
+[[1;36mDEBUG[m] Using 'UTF-8' encoding to copy filtered resources.
+[[1;36mDEBUG[m] Using 'UTF-8' encoding to copy filtered properties files.
+[[1;36mDEBUG[m] resource with targetPath null
+directory /home/hatch/workspace/studyweave-ai/apps/core/src/test/resources
+excludes []
+includes []
+[[1;34mINFO[m] skip non existing resourceDirectory /home/hatch/workspace/studyweave-ai/apps/core/src/test/resources
+[[1;36mDEBUG[m] no user filter components
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-compiler-plugin:3.14.1:testCompile[m [1m(default-testCompile)[m @ [36mstudyweave-core-a0[0;1m ---[m
+[[1;36mDEBUG[m] Configuring mojo org.apache.maven.plugins:maven-compiler-plugin:3.14.1:testCompile from plugin realm ClassRealm[plugin>org.apache.maven.plugins:maven-compiler-plugin:3.14.1, parent: jdk.internal.loader.ClassLoaders$AppClassLoader@639fee48]
+[[1;36mDEBUG[m] Configuring mojo 'org.apache.maven.plugins:maven-compiler-plugin:3.14.1:testCompile' with basic configurator -->
+[[1;36mDEBUG[m]   (f) annotationProcessorPathsUseDepMgmt = false
+[[1;36mDEBUG[m]   (f) basedir = /home/hatch/workspace/studyweave-ai/apps/core
+[[1;36mDEBUG[m]   (f) buildDirectory = /home/hatch/workspace/studyweave-ai/apps/core/target
+[[1;36mDEBUG[m]   (f) compileSourceRoots = [/home/hatch/workspace/studyweave-ai/apps/core/src/test/java]
+[[1;36mDEBUG[m]   (f) compilerId = javac
+[[1;36mDEBUG[m]   (f) createMissingPackageInfoClass = true
+[[1;36mDEBUG[m]   (f) debug = true
+[[1;36mDEBUG[m]   (f) debugFileName = javac-test
+[[1;36mDEBUG[m]   (f) enablePreview = false
+[[1;36mDEBUG[m]   (f) encoding = UTF-8
+[[1;36mDEBUG[m]   (f) failOnError = true
+[[1;36mDEBUG[m]   (f) failOnWarning = false
+[[1;36mDEBUG[m]   (f) fileExtensions = [jar, class]
+[[1;36mDEBUG[m]   (f) forceJavacCompilerUse = false
+[[1;36mDEBUG[m]   (f) forceLegacyJavacApi = false
+[[1;36mDEBUG[m]   (f) fork = false
+[[1;36mDEBUG[m]   (f) generatedTestSourcesDirectory = /home/hatch/workspace/studyweave-ai/apps/core/target/generated-test-sources/test-annotations
+[[1;36mDEBUG[m]   (f) mojoExecution = org.apache.maven.plugins:maven-compiler-plugin:3.14.1:testCompile {execution: default-testCompile}
+[[1;36mDEBUG[m]   (f) optimize = false
+[[1;36mDEBUG[m]   (f) outputDirectory = /home/hatch/workspace/studyweave-ai/apps/core/target/test-classes
+[[1;36mDEBUG[m]   (f) parameters = true
+[[1;36mDEBUG[m]   (f) project = MavenProject: com.studyweave:studyweave-core-a0:0.1.0-A0 @ /home/hatch/workspace/studyweave-ai/apps/core/pom.xml
+[[1;36mDEBUG[m]   (s) release = 21
+[[1;36mDEBUG[m]   (f) session = org.apache.maven.execution.MavenSession@333cb916
+[[1;36mDEBUG[m]   (f) showCompilationChanges = false
+[[1;36mDEBUG[m]   (f) showDeprecation = false
+[[1;36mDEBUG[m]   (f) showWarnings = true
+[[1;36mDEBUG[m]   (f) skipMultiThreadWarning = false
+[[1;36mDEBUG[m]   (f) source = 1.8
+[[1;36mDEBUG[m]   (f) staleMillis = 0
+[[1;36mDEBUG[m]   (s) target = 1.8
+[[1;36mDEBUG[m]   (f) testPath = [/home/hatch/workspace/studyweave-ai/apps/core/target/test-classes, /home/hatch/workspace/studyweave-ai/apps/core/target/classes, /root/.m2/repository/org/springframework/boot/spring-boot-starter-web/3.5.16/spring-boot-starter-web-3.5.16.jar, /root/.m2/repository/org/springframework/boot/spring-boot-starter/3.5.16/spring-boot-starter-3.5.16.jar, /root/.m2/repository/org/springframework/boot/spring-boot/3.5.16/spring-boot-3.5.16.jar, /root/.m2/repository/org/springframework/boot/spring-boot-autoconfigure/3.5.16/spring-boot-autoconfigure-3.5.16.jar, /root/.m2/repository/org/springframework/boot/spring-boot-starter-logging/3.5.16/spring-boot-starter-logging-3.5.16.jar, /root/.m2/repository/ch/qos/logback/logback-classic/1.5.34/logback-classic-1.5.34.jar, /root/.m2/repository/ch/qos/logback/logback-core/1.5.34/logback-core-1.5.34.jar, /root/.m2/repository/org/apache/logging/log4j/log4j-to-slf4j/2.24.3/log4j-to-slf4j-2.24.3.jar, /root/.m2/repository/org/apache/logging/log4j/log4j-api/2.24.3/log4j-api-2.24.3.jar, /root/.m2/repository/org/slf4j/jul-to-slf4j/2.0.18/jul-to-slf4j-2.0.18.jar, /root/.m2/repository/jakarta/annotation/jakarta.annotation-api/2.1.1/jakarta.annotation-api-2.1.1.jar, /root/.m2/repository/org/yaml/snakeyaml/2.4/snakeyaml-2.4.jar, /root/.m2/repository/org/springframework/boot/spring-boot-starter-json/3.5.16/spring-boot-starter-json-3.5.16.jar, /root/.m2/repository/com/fasterxml/jackson/core/jackson-databind/2.21.4/jackson-databind-2.21.4.jar, /root/.m2/repository/com/fasterxml/jackson/datatype/jackson-datatype-jdk8/2.21.4/jackson-datatype-jdk8-2.21.4.jar, /root/.m2/repository/com/fasterxml/jackson/module/jackson-module-parameter-names/2.21.4/jackson-module-parameter-names-2.21.4.jar, /root/.m2/repository/org/springframework/boot/spring-boot-starter-tomcat/3.5.16/spring-boot-starter-tomcat-3.5.16.jar, /root/.m2/repository/org/apache/tomcat/embed/tomcat-embed-core/10.1.55/tomcat-embed-core-10.1.55.jar, /root/.m2/repository/org/apache/tomcat/embed/tomcat-embed-el/10.1.55/tomcat-embed-el-10.1.55.jar, /root/.m2/repository/org/apache/tomcat/embed/tomcat-embed-websocket/10.1.55/tomcat-embed-websocket-10.1.55.jar, /root/.m2/repository/org/springframework/spring-web/6.2.19/spring-web-6.2.19.jar, /root/.m2/repository/org/springframework/spring-beans/6.2.19/spring-beans-6.2.19.jar, /root/.m2/repository/org/springframework/spring-webmvc/6.2.19/spring-webmvc-6.2.19.jar, /root/.m2/repository/org/springframework/spring-aop/6.2.19/spring-aop-6.2.19.jar, /root/.m2/repository/org/springframework/spring-context/6.2.19/spring-context-6.2.19.jar, /root/.m2/repository/org/springframework/spring-expression/6.2.19/spring-expression-6.2.19.jar, /root/.m2/repository/org/springframework/boot/spring-boot-starter-actuator/3.5.16/spring-boot-starter-actuator-3.5.16.jar, /root/.m2/repository/org/springframework/boot/spring-boot-actuator-autoconfigure/3.5.16/spring-boot-actuator-autoconfigure-3.5.16.jar, /root/.m2/repository/org/springframework/boot/spring-boot-actuator/3.5.16/spring-boot-actuator-3.5.16.jar, /root/.m2/repository/io/micrometer/micrometer-observation/1.15.12/micrometer-observation-1.15.12.jar, /root/.m2/repository/io/micrometer/micrometer-commons/1.15.12/micrometer-commons-1.15.12.jar, /root/.m2/repository/io/micrometer/micrometer-jakarta9/1.15.12/micrometer-jakarta9-1.15.12.jar, /root/.m2/repository/io/micrometer/micrometer-core/1.15.12/micrometer-core-1.15.12.jar, /root/.m2/repository/org/hdrhistogram/HdrHistogram/2.2.2/HdrHistogram-2.2.2.jar, /root/.m2/repository/org/latencyutils/LatencyUtils/2.0.3/LatencyUtils-2.0.3.jar, /root/.m2/repository/org/springframework/boot/spring-boot-starter-jdbc/3.5.16/spring-boot-starter-jdbc-3.5.16.jar, /root/.m2/repository/com/zaxxer/HikariCP/6.3.3/HikariCP-6.3.3.jar, /root/.m2/repository/org/slf4j/slf4j-api/2.0.18/slf4j-api-2.0.18.jar, /root/.m2/repository/org/springframework/spring-jdbc/6.2.19/spring-jdbc-6.2.19.jar, /root/.m2/repository/org/springframework/spring-tx/6.2.19/spring-tx-6.2.19.jar, /root/.m2/repository/org/flywaydb/flyway-core/11.7.2/flyway-core-11.7.2.jar, /root/.m2/repository/com/fasterxml/jackson/dataformat/jackson-dataformat-toml/2.21.4/jackson-dataformat-toml-2.21.4.jar, /root/.m2/repository/com/fasterxml/jackson/core/jackson-core/2.21.4/jackson-core-2.21.4.jar, /root/.m2/repository/com/fasterxml/jackson/datatype/jackson-datatype-jsr310/2.21.4/jackson-datatype-jsr310-2.21.4.jar, /root/.m2/repository/com/fasterxml/jackson/core/jackson-annotations/2.21/jackson-annotations-2.21.jar, /root/.m2/repository/org/flywaydb/flyway-mysql/11.7.2/flyway-mysql-11.7.2.jar, /root/.m2/repository/com/mysql/mysql-connector-j/9.7.0/mysql-connector-j-9.7.0.jar, /root/.m2/repository/org/springframework/boot/spring-boot-starter-test/3.5.16/spring-boot-starter-test-3.5.16.jar, /root/.m2/repository/org/springframework/boot/spring-boot-test/3.5.16/spring-boot-test-3.5.16.jar, /root/.m2/repository/org/springframework/boot/spring-boot-test-autoconfigure/3.5.16/spring-boot-test-autoconfigure-3.5.16.jar, /root/.m2/repository/com/jayway/jsonpath/json-path/2.9.0/json-path-2.9.0.jar, /root/.m2/repository/jakarta/xml/bind/jakarta.xml.bind-api/4.0.5/jakarta.xml.bind-api-4.0.5.jar, /root/.m2/repository/jakarta/activation/jakarta.activation-api/2.1.4/jakarta.activation-api-2.1.4.jar, /root/.m2/repository/net/minidev/json-smart/2.5.2/json-smart-2.5.2.jar, /root/.m2/repository/net/minidev/accessors-smart/2.5.2/accessors-smart-2.5.2.jar, /root/.m2/repository/org/ow2/asm/asm/9.7.1/asm-9.7.1.jar, /root/.m2/repository/org/assertj/assertj-core/3.27.7/assertj-core-3.27.7.jar, /root/.m2/repository/net/bytebuddy/byte-buddy/1.17.8/byte-buddy-1.17.8.jar, /root/.m2/repository/org/awaitility/awaitility/4.2.2/awaitility-4.2.2.jar, /root/.m2/repository/org/hamcrest/hamcrest/3.0/hamcrest-3.0.jar, /root/.m2/repository/org/junit/jupiter/junit-jupiter/5.12.2/junit-jupiter-5.12.2.jar, /root/.m2/repository/org/junit/jupiter/junit-jupiter-api/5.12.2/junit-jupiter-api-5.12.2.jar, /root/.m2/repository/org/opentest4j/opentest4j/1.3.0/opentest4j-1.3.0.jar, /root/.m2/repository/org/junit/platform/junit-platform-commons/1.12.2/junit-platform-commons-1.12.2.jar, /root/.m2/repository/org/apiguardian/apiguardian-api/1.1.2/apiguardian-api-1.1.2.jar, /root/.m2/repository/org/junit/jupiter/junit-jupiter-params/5.12.2/junit-jupiter-params-5.12.2.jar, /root/.m2/repository/org/junit/jupiter/junit-jupiter-engine/5.12.2/junit-jupiter-engine-5.12.2.jar, /root/.m2/repository/org/junit/platform/junit-platform-engine/1.12.2/junit-platform-engine-1.12.2.jar, /root/.m2/repository/org/mockito/mockito-core/5.17.0/mockito-core-5.17.0.jar, /root/.m2/repository/net/bytebuddy/byte-buddy-agent/1.17.8/byte-buddy-agent-1.17.8.jar, /root/.m2/repository/org/objenesis/objenesis/3.3/objenesis-3.3.jar, /root/.m2/repository/org/mockito/mockito-junit-jupiter/5.17.0/mockito-junit-jupiter-5.17.0.jar, /root/.m2/repository/org/skyscreamer/jsonassert/1.5.3/jsonassert-1.5.3.jar, /root/.m2/repository/com/vaadin/external/google/android-json/0.0.20131108.vaadin1/android-json-0.0.20131108.vaadin1.jar, /root/.m2/repository/org/springframework/spring-core/6.2.19/spring-core-6.2.19.jar, /root/.m2/repository/org/springframework/spring-jcl/6.2.19/spring-jcl-6.2.19.jar, /root/.m2/repository/org/springframework/spring-test/6.2.19/spring-test-6.2.19.jar, /root/.m2/repository/org/xmlunit/xmlunit-core/2.10.4/xmlunit-core-2.10.4.jar]
+[[1;36mDEBUG[m]   (f) useIncrementalCompilation = true
+[[1;36mDEBUG[m]   (f) useModulePath = true
+[[1;36mDEBUG[m]   (f) verbose = false
+[[1;36mDEBUG[m] -- end configuration --
+[[1;36mDEBUG[m] Using compiler 'javac'.
+[[1;36mDEBUG[m] CompilerReuseStrategy: reuseCreated
+[[1;36mDEBUG[m] useIncrementalCompilation enabled
+[[1;34mINFO[m] Nothing to compile - all classes are up to date.
+[[1;36mDEBUG[m] Adding /home/hatch/workspace/studyweave-ai/apps/core/target/generated-test-sources/test-annotations to the project test-compile source roots but NOT the actual test-compile source roots:
+  /home/hatch/workspace/studyweave-ai/apps/core/src/test/java
+[[1;34mINFO[m] 
+[[1;34mINFO[m] [1m--- [0;32mmaven-surefire-plugin:3.5.6:test[m [1m(default-test)[m @ [36mstudyweave-core-a0[0;1m ---[m
+[[1;36mDEBUG[m] Dependency collection stats {ConflictMarker.analyzeTime=241261, ConflictMarker.markTime=64296, ConflictMarker.nodeCount=25, ConflictIdSorter.graphTime=72570, ConflictIdSorter.topsortTime=59607, ConflictIdSorter.conflictIdCount=15, ConflictIdSorter.conflictIdCycleCount=0, ConflictResolver.totalTime=751565, ConflictResolver.conflictItemCount=25, DefaultDependencyCollector.collectTime=184883763, DefaultDependencyCollector.transformTime=1284681}
+[[1;36mDEBUG[m] org.apache.maven.plugins:maven-surefire-plugin:jar:3.5.6
+[[1;36mDEBUG[m]    org.apache.maven.surefire:surefire-api:jar:3.5.6:compile
+[[1;36mDEBUG[m]       org.apache.maven.surefire:surefire-logger-api:jar:3.5.6:compile
+[[1;36mDEBUG[m]       org.apache.maven.surefire:surefire-shared-utils:jar:3.5.6:compile (version managed from default)
+[[1;36mDEBUG[m]    org.apache.maven.surefire:surefire-extensions-api:jar:3.5.6:compile
+[[1;36mDEBUG[m]    org.apache.maven.surefire:maven-surefire-common:jar:3.5.6:compile
+[[1;36mDEBUG[m]       org.apache.maven.surefire:surefire-booter:jar:3.5.6:compile
+[[1;36mDEBUG[m]          org.apache.maven.surefire:surefire-extensions-spi:jar:3.5.6:compile
+[[1;36mDEBUG[m]       org.apache.maven.resolver:maven-resolver-util:jar:1.4.1:compile
+[[1;36mDEBUG[m]          org.apache.maven.resolver:maven-resolver-api:jar:1.4.1:compile
+[[1;36mDEBUG[m]       org.apache.maven.shared:maven-common-artifact-filters:jar:3.4.0:compile (version managed from default)
+[[1;36mDEBUG[m]          org.slf4j:slf4j-api:jar:1.7.36:compile (version managed from default)
+[[1;36mDEBUG[m]       org.codehaus.plexus:plexus-java:jar:1.5.2:compile (version managed from default)
+[[1;36mDEBUG[m]          org.ow2.asm:asm:jar:9.9.1:compile
+[[1;36mDEBUG[m]          com.thoughtworks.qdox:qdox:jar:2.2.0:compile
+[[1;36mDEBUG[m]    org.codehaus.plexus:plexus-utils:jar:1.1:runtime
+[[1;36mDEBUG[m] Resolving artifact org.codehaus.plexus:plexus-utils:jar:1.1 from [central (https://repo.maven.apache.org/maven2, default, releases)]
+[[1;34mINFO[m] [1m------------------------------------------------------------------------[m
+[[1;34mINFO[m] [1;31mBUILD FAILURE[m
+[[1;34mINFO[m] [1m------------------------------------------------------------------------[m
+[[1;34mINFO[m] Total time:  3.322 s
+[[1;34mINFO[m] Finished at: 2026-12-04T04:37:23Z
+[[1;34mINFO[m] [1m------------------------------------------------------------------------[m
+[[1;31mERROR[m] Failed to execute goal [32morg.apache.maven.plugins:maven-surefire-plugin:3.5.6:test[m [1m(default-test)[m on project [36mstudyweave-core-a0[m: [1;31mExecution default-test of goal org.apache.maven.plugins:maven-surefire-plugin:3.5.6:test failed: Plugin org.apache.maven.plugins:maven-surefire-plugin:3.5.6 or one of its dependencies could not be resolved: Cannot access central (https://repo.maven.apache.org/maven2) in offline mode and the artifact org.codehaus.plexus:plexus-utils:jar:1.1 has not been downloaded from it before.[m -> [1m[Help 1][m
+[1;31morg.apache.maven.lifecycle.LifecycleExecutionException[m: [1;31mFailed to execute goal [32morg.apache.maven.plugins:maven-surefire-plugin:3.5.6:test[m [1m(default-test)[m on project [36mstudyweave-core-a0[m: [1;31mExecution default-test of goal org.apache.maven.plugins:maven-surefire-plugin:3.5.6:test failed: Plugin org.apache.maven.plugins:maven-surefire-plugin:3.5.6 or one of its dependencies could not be resolved: Cannot access central (https://repo.maven.apache.org/maven2) in offline mode and the artifact org.codehaus.plexus:plexus-utils:jar:1.1 has not been downloaded from it before.[m[m
+    [1mat[m org.apache.maven.lifecycle.internal.MojoExecutor.doExecute2 ([1mMojoExecutor.java:375[m)
+    [1mat[m org.apache.maven.lifecycle.internal.MojoExecutor.doExecute ([1mMojoExecutor.java:351[m)
+    [1mat[m org.apache.maven.lifecycle.internal.MojoExecutor.execute ([1mMojoExecutor.java:215[m)
+    [1mat[m org.apache.maven.lifecycle.internal.MojoExecutor.execute ([1mMojoExecutor.java:171[m)
+    [1mat[m org.apache.maven.lifecycle.internal.MojoExecutor.execute ([1mMojoExecutor.java:163[m)
+    [1mat[m org.apache.maven.lifecycle.internal.LifecycleModuleBuilder.buildProject ([1mLifecycleModuleBuilder.java:117[m)
+    [1mat[m org.apache.maven.lifecycle.internal.LifecycleModuleBuilder.buildProject ([1mLifecycleModuleBuilder.java:81[m)
+    [1mat[m org.apache.maven.lifecycle.internal.builder.singlethreaded.SingleThreadedBuilder.build ([1mSingleThreadedBuilder.java:56[m)
+    [1mat[m org.apache.maven.lifecycle.internal.LifecycleStarter.execute ([1mLifecycleStarter.java:128[m)
+    [1mat[m org.apache.maven.DefaultMaven.doExecute ([1mDefaultMaven.java:298[m)
+    [1mat[m org.apache.maven.DefaultMaven.doExecute ([1mDefaultMaven.java:192[m)
+    [1mat[m org.apache.maven.DefaultMaven.execute ([1mDefaultMaven.java:105[m)
+    [1mat[m org.apache.maven.cli.MavenCli.execute ([1mMavenCli.java:960[m)
+    [1mat[m org.apache.maven.cli.MavenCli.doMain ([1mMavenCli.java:293[m)
+    [1mat[m org.apache.maven.cli.MavenCli.main ([1mMavenCli.java:196[m)
+    [1mat[m jdk.internal.reflect.DirectMethodHandleAccessor.invoke ([1mDirectMethodHandleAccessor.java:103[m)
+    [1mat[m java.lang.reflect.Method.invoke ([1mMethod.java:580[m)
+    [1mat[m org.codehaus.plexus.classworlds.launcher.Launcher.launchEnhanced ([1mLauncher.java:283[m)
+    [1mat[m org.codehaus.plexus.classworlds.launcher.Launcher.launch ([1mLauncher.java:226[m)
+    [1mat[m org.codehaus.plexus.classworlds.launcher.Launcher.mainWithExitCode ([1mLauncher.java:407[m)
+    [1mat[m org.codehaus.plexus.classworlds.launcher.Launcher.main ([1mLauncher.java:348[m)
+[1mCaused by[m: org.apache.maven.plugin.PluginExecutionException: [1;31mExecution default-test of goal org.apache.maven.plugins:maven-surefire-plugin:3.5.6:test failed: Plugin org.apache.maven.plugins:maven-surefire-plugin:3.5.6 or one of its dependencies could not be resolved: Cannot access central (https://repo.maven.apache.org/maven2) in offline mode and the artifact org.codehaus.plexus:plexus-utils:jar:1.1 has not been downloaded from it before.[m
+    [1mat[m org.apache.maven.plugin.DefaultBuildPluginManager.executeMojo ([1mDefaultBuildPluginManager.java:109[m)
+    [1mat[m org.apache.maven.lifecycle.internal.MojoExecutor.doExecute2 ([1mMojoExecutor.java:370[m)
+    [1mat[m org.apache.maven.lifecycle.internal.MojoExecutor.doExecute ([1mMojoExecutor.java:351[m)
+    [1mat[m org.apache.maven.lifecycle.internal.MojoExecutor.execute ([1mMojoExecutor.java:215[m)
+    [1mat[m org.apache.maven.lifecycle.internal.MojoExecutor.execute ([1mMojoExecutor.java:171[m)
+    [1mat[m org.apache.maven.lifecycle.internal.MojoExecutor.execute ([1mMojoExecutor.java:163[m)
+    [1mat[m org.apache.maven.lifecycle.internal.LifecycleModuleBuilder.buildProject ([1mLifecycleModuleBuilder.java:117[m)
+    [1mat[m org.apache.maven.lifecycle.internal.LifecycleModuleBuilder.buildProject ([1mLifecycleModuleBuilder.java:81[m)
+    [1mat[m org.apache.maven.lifecycle.internal.builder.singlethreaded.SingleThreadedBuilder.build ([1mSingleThreadedBuilder.java:56[m)
+    [1mat[m org.apache.maven.lifecycle.internal.LifecycleStarter.execute ([1mLifecycleStarter.java:128[m)
+    [1mat[m org.apache.maven.DefaultMaven.doExecute ([1mDefaultMaven.java:298[m)
+    [1mat[m org.apache.maven.DefaultMaven.doExecute ([1mDefaultMaven.java:192[m)
+    [1mat[m org.apache.maven.DefaultMaven.execute ([1mDefaultMaven.java:105[m)
+    [1mat[m org.apache.maven.cli.MavenCli.execute ([1mMavenCli.java:960[m)
+    [1mat[m org.apache.maven.cli.MavenCli.doMain ([1mMavenCli.java:293[m)
+    [1mat[m org.apache.maven.cli.MavenCli.main ([1mMavenCli.java:196[m)
+    [1mat[m jdk.internal.reflect.DirectMethodHandleAccessor.invoke ([1mDirectMethodHandleAccessor.java:103[m)
+    [1mat[m java.lang.reflect.Method.invoke ([1mMethod.java:580[m)
+    [1mat[m org.codehaus.plexus.classworlds.launcher.Launcher.launchEnhanced ([1mLauncher.java:283[m)
+    [1mat[m org.codehaus.plexus.classworlds.launcher.Launcher.launch ([1mLauncher.java:226[m)
+    [1mat[m org.codehaus.plexus.classworlds.launcher.Launcher.mainWithExitCode ([1mLauncher.java:407[m)
+    [1mat[m org.codehaus.plexus.classworlds.launcher.Launcher.main ([1mLauncher.java:348[m)
+[1mCaused by[m: org.apache.maven.plugin.PluginResolutionException: [1;31mPlugin org.apache.maven.plugins:maven-surefire-plugin:3.5.6 or one of its dependencies could not be resolved: Cannot access central (https://repo.maven.apache.org/maven2) in offline mode and the artifact org.codehaus.plexus:plexus-utils:jar:1.1 has not been downloaded from it before.[m
+    [1mat[m org.apache.maven.plugin.internal.DefaultPluginDependenciesResolver.resolveInternal ([1mDefaultPluginDependenciesResolver.java:234[m)
+    [1mat[m org.apache.maven.plugin.internal.DefaultPluginDependenciesResolver.resolve ([1mDefaultPluginDependenciesResolver.java:165[m)
+    [1mat[m org.apache.maven.plugin.internal.DefaultMavenPluginManager.createPluginRealm ([1mDefaultMavenPluginManager.java:404[m)
+    [1mat[m org.apache.maven.plugin.internal.DefaultMavenPluginManager.setupPluginRealm ([1mDefaultMavenPluginManager.java:374[m)
+    [1mat[m org.apache.maven.plugin.DefaultBuildPluginManager.getPluginRealm ([1mDefaultBuildPluginManager.java:234[m)
+    [1mat[m org.apache.maven.plugin.DefaultBuildPluginManager.executeMojo ([1mDefaultBuildPluginManager.java:105[m)
+    [1mat[m org.apache.maven.lifecycle.internal.MojoExecutor.doExecute2 ([1mMojoExecutor.java:370[m)
+    [1mat[m org.apache.maven.lifecycle.internal.MojoExecutor.doExecute ([1mMojoExecutor.java:351[m)
+    [1mat[m org.apache.maven.lifecycle.internal.MojoExecutor.execute ([1mMojoExecutor.java:215[m)
+    [1mat[m org.apache.maven.lifecycle.internal.MojoExecutor.execute ([1mMojoExecutor.java:171[m)
+    [1mat[m org.apache.maven.lifecycle.internal.MojoExecutor.execute ([1mMojoExecutor.java:163[m)
+    [1mat[m org.apache.maven.lifecycle.internal.LifecycleModuleBuilder.buildProject ([1mLifecycleModuleBuilder.java:117[m)
+    [1mat[m org.apache.maven.lifecycle.internal.LifecycleModuleBuilder.buildProject ([1mLifecycleModuleBuilder.java:81[m)
+    [1mat[m org.apache.maven.lifecycle.internal.builder.singlethreaded.SingleThreadedBuilder.build ([1mSingleThreadedBuilder.java:56[m)
+    [1mat[m org.apache.maven.lifecycle.internal.LifecycleStarter.execute ([1mLifecycleStarter.java:128[m)
+    [1mat[m org.apache.maven.DefaultMaven.doExecute ([1mDefaultMaven.java:298[m)
+    [1mat[m org.apache.maven.DefaultMaven.doExecute ([1mDefaultMaven.java:192[m)
+    [1mat[m org.apache.maven.DefaultMaven.execute ([1mDefaultMaven.java:105[m)
+    [1mat[m org.apache.maven.cli.MavenCli.execute ([1mMavenCli.java:960[m)
+    [1mat[m org.apache.maven.cli.MavenCli.doMain ([1mMavenCli.java:293[m)
+    [1mat[m org.apache.maven.cli.MavenCli.main ([1mMavenCli.java:196[m)
+    [1mat[m jdk.internal.reflect.DirectMethodHandleAccessor.invoke ([1mDirectMethodHandleAccessor.java:103[m)
+    [1mat[m java.lang.reflect.Method.invoke ([1mMethod.java:580[m)
+    [1mat[m org.codehaus.plexus.classworlds.launcher.Launcher.launchEnhanced ([1mLauncher.java:283[m)
+    [1mat[m org.codehaus.plexus.classworlds.launcher.Launcher.launch ([1mLauncher.java:226[m)
+    [1mat[m org.codehaus.plexus.classworlds.launcher.Launcher.mainWithExitCode ([1mLauncher.java:407[m)
+    [1mat[m org.codehaus.plexus.classworlds.launcher.Launcher.main ([1mLauncher.java:348[m)
+[1mCaused by[m: org.eclipse.aether.resolution.ArtifactResolutionException: [1;31mCannot access central (https://repo.maven.apache.org/maven2) in offline mode and the artifact org.codehaus.plexus:plexus-utils:jar:1.1 has not been downloaded from it before.[m
+    [1mat[m org.eclipse.aether.internal.impl.DefaultArtifactResolver.resolve ([1mDefaultArtifactResolver.java:425[m)
+    [1mat[m org.eclipse.aether.internal.impl.DefaultArtifactResolver.resolveArtifacts ([1mDefaultArtifactResolver.java:229[m)
+    [1mat[m org.eclipse.aether.internal.impl.DefaultRepositorySystem.resolveDependencies ([1mDefaultRepositorySystem.java:340[m)
+    [1mat[m org.apache.maven.plugin.internal.DefaultPluginDependenciesResolver.resolveInternal ([1mDefaultPluginDependenciesResolver.java:226[m)
+    [1mat[m org.apache.maven.plugin.internal.DefaultPluginDependenciesResolver.resolve ([1mDefaultPluginDependenciesResolver.java:165[m)
+    [1mat[m org.apache.maven.plugin.internal.DefaultMavenPluginManager.createPluginRealm ([1mDefaultMavenPluginManager.java:404[m)
+    [1mat[m org.apache.maven.plugin.internal.DefaultMavenPluginManager.setupPluginRealm ([1mDefaultMavenPluginManager.java:374[m)
+    [1mat[m org.apache.maven.plugin.DefaultBuildPluginManager.getPluginRealm ([1mDefaultBuildPluginManager.java:234[m)
+    [1mat[m org.apache.maven.plugin.DefaultBuildPluginManager.executeMojo ([1mDefaultBuildPluginManager.java:105[m)
+    [1mat[m org.apache.maven.lifecycle.internal.MojoExecutor.doExecute2 ([1mMojoExecutor.java:370[m)
+    [1mat[m org.apache.maven.lifecycle.internal.MojoExecutor.doExecute ([1mMojoExecutor.java:351[m)
+    [1mat[m org.apache.maven.lifecycle.internal.MojoExecutor.execute ([1mMojoExecutor.java:215[m)
+    [1mat[m org.apache.maven.lifecycle.internal.MojoExecutor.execute ([1mMojoExecutor.java:171[m)
+    [1mat[m org.apache.maven.lifecycle.internal.MojoExecutor.execute ([1mMojoExecutor.java:163[m)
+    [1mat[m org.apache.maven.lifecycle.internal.LifecycleModuleBuilder.buildProject ([1mLifecycleModuleBuilder.java:117[m)
+    [1mat[m org.apache.maven.lifecycle.internal.LifecycleModuleBuilder.buildProject ([1mLifecycleModuleBuilder.java:81[m)
+    [1mat[m org.apache.maven.lifecycle.internal.builder.singlethreaded.SingleThreadedBuilder.build ([1mSingleThreadedBuilder.java:56[m)
+    [1mat[m org.apache.maven.lifecycle.internal.LifecycleStarter.execute ([1mLifecycleStarter.java:128[m)
+    [1mat[m org.apache.maven.DefaultMaven.doExecute ([1mDefaultMaven.java:298[m)
+    [1mat[m org.apache.maven.DefaultMaven.doExecute ([1mDefaultMaven.java:192[m)
+    [1mat[m org.apache.maven.DefaultMaven.execute ([1mDefaultMaven.java:105[m)
+    [1mat[m org.apache.maven.cli.MavenCli.execute ([1mMavenCli.java:960[m)
+    [1mat[m org.apache.maven.cli.MavenCli.doMain ([1mMavenCli.java:293[m)
+    [1mat[m org.apache.maven.cli.MavenCli.main ([1mMavenCli.java:196[m)
+    [1mat[m jdk.internal.reflect.DirectMethodHandleAccessor.invoke ([1mDirectMethodHandleAccessor.java:103[m)
+    [1mat[m java.lang.reflect.Method.invoke ([1mMethod.java:580[m)
+    [1mat[m org.codehaus.plexus.classworlds.launcher.Launcher.launchEnhanced ([1mLauncher.java:283[m)
+    [1mat[m org.codehaus.plexus.classworlds.launcher.Launcher.launch ([1mLauncher.java:226[m)
+    [1mat[m org.codehaus.plexus.classworlds.launcher.Launcher.mainWithExitCode ([1mLauncher.java:407[m)
+    [1mat[m org.codehaus.plexus.classworlds.launcher.Launcher.main ([1mLauncher.java:348[m)
+[1mCaused by[m: org.eclipse.aether.transfer.ArtifactNotFoundException: [1;31mCannot access central (https://repo.maven.apache.org/maven2) in offline mode and the artifact org.codehaus.plexus:plexus-utils:jar:1.1 has not been downloaded from it before.[m
+    [1mat[m org.eclipse.aether.internal.impl.DefaultArtifactResolver.resolve ([1mDefaultArtifactResolver.java:374[m)
+    [1mat[m org.eclipse.aether.internal.impl.DefaultArtifactResolver.resolveArtifacts ([1mDefaultArtifactResolver.java:229[m)
+    [1mat[m org.eclipse.aether.internal.impl.DefaultRepositorySystem.resolveDependencies ([1mDefaultRepositorySystem.java:340[m)
+    [1mat[m org.apache.maven.plugin.internal.DefaultPluginDependenciesResolver.resolveInternal ([1mDefaultPluginDependenciesResolver.java:226[m)
+    [1mat[m org.apache.maven.plugin.internal.DefaultPluginDependenciesResolver.resolve ([1mDefaultPluginDependenciesResolver.java:165[m)
+    [1mat[m org.apache.maven.plugin.internal.DefaultMavenPluginManager.createPluginRealm ([1mDefaultMavenPluginManager.java:404[m)
+    [1mat[m org.apache.maven.plugin.internal.DefaultMavenPluginManager.setupPluginRealm ([1mDefaultMavenPluginManager.java:374[m)
+    [1mat[m org.apache.maven.plugin.DefaultBuildPluginManager.getPluginRealm ([1mDefaultBuildPluginManager.java:234[m)
+    [1mat[m org.apache.maven.plugin.DefaultBuildPluginManager.executeMojo ([1mDefaultBuildPluginManager.java:105[m)
+    [1mat[m org.apache.maven.lifecycle.internal.MojoExecutor.doExecute2 ([1mMojoExecutor.java:370[m)
+    [1mat[m org.apache.maven.lifecycle.internal.MojoExecutor.doExecute ([1mMojoExecutor.java:351[m)
+    [1mat[m org.apache.maven.lifecycle.internal.MojoExecutor.execute ([1mMojoExecutor.java:215[m)
+    [1mat[m org.apache.maven.lifecycle.internal.MojoExecutor.execute ([1mMojoExecutor.java:171[m)
+    [1mat[m org.apache.maven.lifecycle.internal.MojoExecutor.execute ([1mMojoExecutor.java:163[m)
+    [1mat[m org.apache.maven.lifecycle.internal.LifecycleModuleBuilder.buildProject ([1mLifecycleModuleBuilder.java:117[m)
+    [1mat[m org.apache.maven.lifecycle.internal.LifecycleModuleBuilder.buildProject ([1mLifecycleModuleBuilder.java:81[m)
+    [1mat[m org.apache.maven.lifecycle.internal.builder.singlethreaded.SingleThreadedBuilder.build ([1mSingleThreadedBuilder.java:56[m)
+    [1mat[m org.apache.maven.lifecycle.internal.LifecycleStarter.execute ([1mLifecycleStarter.java:128[m)
+    [1mat[m org.apache.maven.DefaultMaven.doExecute ([1mDefaultMaven.java:298[m)
+    [1mat[m org.apache.maven.DefaultMaven.doExecute ([1mDefaultMaven.java:192[m)
+    [1mat[m org.apache.maven.DefaultMaven.execute ([1mDefaultMaven.java:105[m)
+    [1mat[m org.apache.maven.cli.MavenCli.execute ([1mMavenCli.java:960[m)
+    [1mat[m org.apache.maven.cli.MavenCli.doMain ([1mMavenCli.java:293[m)
+    [1mat[m org.apache.maven.cli.MavenCli.main ([1mMavenCli.java:196[m)
+    [1mat[m jdk.internal.reflect.DirectMethodHandleAccessor.invoke ([1mDirectMethodHandleAccessor.java:103[m)
+    [1mat[m java.lang.reflect.Method.invoke ([1mMethod.java:580[m)
+    [1mat[m org.codehaus.plexus.classworlds.launcher.Launcher.launchEnhanced ([1mLauncher.java:283[m)
+    [1mat[m org.codehaus.plexus.classworlds.launcher.Launcher.launch ([1mLauncher.java:226[m)
+    [1mat[m org.codehaus.plexus.classworlds.launcher.Launcher.mainWithExitCode ([1mLauncher.java:407[m)
+    [1mat[m org.codehaus.plexus.classworlds.launcher.Launcher.main ([1mLauncher.java:348[m)
+[1mCaused by[m: org.eclipse.aether.transfer.RepositoryOfflineException: [1;31mCannot access central (https://repo.maven.apache.org/maven2) in offline mode[m
+    [1mat[m org.eclipse.aether.internal.impl.DefaultOfflineController.checkOffline ([1mDefaultOfflineController.java:59[m)
+    [1mat[m org.eclipse.aether.internal.impl.Utils.checkOffline ([1mUtils.java:123[m)
+    [1mat[m org.eclipse.aether.internal.impl.DefaultArtifactResolver.resolve ([1mDefaultArtifactResolver.java:368[m)
+    [1mat[m org.eclipse.aether.internal.impl.DefaultArtifactResolver.resolveArtifacts ([1mDefaultArtifactResolver.java:229[m)
+    [1mat[m org.eclipse.aether.internal.impl.DefaultRepositorySystem.resolveDependencies ([1mDefaultRepositorySystem.java:340[m)
+    [1mat[m org.apache.maven.plugin.internal.DefaultPluginDependenciesResolver.resolveInternal ([1mDefaultPluginDependenciesResolver.java:226[m)
+    [1mat[m org.apache.maven.plugin.internal.DefaultPluginDependenciesResolver.resolve ([1mDefaultPluginDependenciesResolver.java:165[m)
+    [1mat[m org.apache.maven.plugin.internal.DefaultMavenPluginManager.createPluginRealm ([1mDefaultMavenPluginManager.java:404[m)
+    [1mat[m org.apache.maven.plugin.internal.DefaultMavenPluginManager.setupPluginRealm ([1mDefaultMavenPluginManager.java:374[m)
+    [1mat[m org.apache.maven.plugin.DefaultBuildPluginManager.getPluginRealm ([1mDefaultBuildPluginManager.java:234[m)
+    [1mat[m org.apache.maven.plugin.DefaultBuildPluginManager.executeMojo ([1mDefaultBuildPluginManager.java:105[m)
+    [1mat[m org.apache.maven.lifecycle.internal.MojoExecutor.doExecute2 ([1mMojoExecutor.java:370[m)
+    [1mat[m org.apache.maven.lifecycle.internal.MojoExecutor.doExecute ([1mMojoExecutor.java:351[m)
+    [1mat[m org.apache.maven.lifecycle.internal.MojoExecutor.execute ([1mMojoExecutor.java:215[m)
+    [1mat[m org.apache.maven.lifecycle.internal.MojoExecutor.execute ([1mMojoExecutor.java:171[m)
+    [1mat[m org.apache.maven.lifecycle.internal.MojoExecutor.execute ([1mMojoExecutor.java:163[m)
+    [1mat[m org.apache.maven.lifecycle.internal.LifecycleModuleBuilder.buildProject ([1mLifecycleModuleBuilder.java:117[m)
+    [1mat[m org.apache.maven.lifecycle.internal.LifecycleModuleBuilder.buildProject ([1mLifecycleModuleBuilder.java:81[m)
+    [1mat[m org.apache.maven.lifecycle.internal.builder.singlethreaded.SingleThreadedBuilder.build ([1mSingleThreadedBuilder.java:56[m)
+    [1mat[m org.apache.maven.lifecycle.internal.LifecycleStarter.execute ([1mLifecycleStarter.java:128[m)
+    [1mat[m org.apache.maven.DefaultMaven.doExecute ([1mDefaultMaven.java:298[m)
+    [1mat[m org.apache.maven.DefaultMaven.doExecute ([1mDefaultMaven.java:192[m)
+    [1mat[m org.apache.maven.DefaultMaven.execute ([1mDefaultMaven.java:105[m)
+    [1mat[m org.apache.maven.cli.MavenCli.execute ([1mMavenCli.java:960[m)
+    [1mat[m org.apache.maven.cli.MavenCli.doMain ([1mMavenCli.java:293[m)
+    [1mat[m org.apache.maven.cli.MavenCli.main ([1mMavenCli.java:196[m)
+    [1mat[m jdk.internal.reflect.DirectMethodHandleAccessor.invoke ([1mDirectMethodHandleAccessor.java:103[m)
+    [1mat[m java.lang.reflect.Method.invoke ([1mMethod.java:580[m)
+    [1mat[m org.codehaus.plexus.classworlds.launcher.Launcher.launchEnhanced ([1mLauncher.java:283[m)
+    [1mat[m org.codehaus.plexus.classworlds.launcher.Launcher.launch ([1mLauncher.java:226[m)
+    [1mat[m org.codehaus.plexus.classworlds.launcher.Launcher.mainWithExitCode ([1mLauncher.java:407[m)
+    [1mat[m org.codehaus.plexus.classworlds.launcher.Launcher.main ([1mLauncher.java:348[m)
+[[1;31mERROR[m] 
+[[1;31mERROR[m] 
+[[1;31mERROR[m] For more information about the errors and possible solutions, please read the following articles:
+[[1;31mERROR[m] [1m[Help 1][m http://cwiki.apache.org/confluence/display/MAVEN/PluginResolutionException

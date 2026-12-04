@@ -1,0 +1,47 @@
+# AUTH-A0 isolated foundation — Core configuration.
+# Fail-fast: DB settings have NO defaults. Missing env vars must fail startup
+# (A0-08); wrong DB config must make readiness fail (A0-07).
+# Loopback only; no business routes are defined in this module.
+server:
+  address: 127.0.0.1
+  port: 8080
+
+spring:
+  application:
+    name: studyweave-core-a0
+  datasource:
+    url: ${STUDYWEAVE_DB_URL}
+    username: ${STUDYWEAVE_DB_USER}
+    password: ${STUDYWEAVE_DB_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      connection-timeout: 5000
+      validation-timeout: 3000
+      maximum-pool-size: 2
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+    baseline-version: "0"
+    validate-on-migrate: true
+    # No migrations exist yet on purpose: A0 only rehearses the empty-DB
+    # baseline. Never run historical R2 SQL or create business tables here.
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+      probes:
+        enabled: true
+  health:
+    db:
+      enabled: true
+
+logging:
+  level:
+    root: INFO
+    com.studyweave: INFO

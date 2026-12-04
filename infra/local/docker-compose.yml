@@ -1,0 +1,47 @@
+# AUTH-A0 isolated local environment (intended topology).
+# Image pinned by digest (mysql:8.0.46).
+#
+# EXECUTION STATUS IN THIS VM — DEVIATION (see docker-deviation.md):
+# Docker containers cannot run on this VM (kernel blocks setns to mount
+# namespaces and session-keyring creation in container init; dockerd itself
+# only starts with --iptables=false --bridge=none --storage-driver=vfs plus
+# a runc --no-new-keyring wrapper, and even then `docker run` fails).
+# Therefore this Compose file was NOT executed here. The executed path is
+# the local isolated mysqld defined by mysql-isolated.cnf and started by
+# run-isolated-mysql.sh, with identical parameters: MySQL 8.0.46, database
+# studyweave_a0, dedicated user studyweave_a0, loopback only, port 13306,
+# separate data directory. Do NOT treat the Compose path as verified.
+
+name: studyweave-a0
+
+services:
+  mysql:
+    image: mysql:8.0.46@sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b
+    container_name: studyweave-a0-mysql
+    restart: "no"
+    environment:
+      MYSQL_DATABASE: studyweave_a0
+      MYSQL_USER: studyweave_a0
+      # Passwords come from a local env file that is NEVER committed.
+      MYSQL_PASSWORD: ${STUDYWEAVE_DB_PASSWORD:?missing STUDYWEAVE_DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${STUDYWEAVE_DB_ROOT_PASSWORD:?missing STUDYWEAVE_DB_ROOT_PASSWORD}
+    ports:
+      - "127.0.0.1:13306:3306"
+    volumes:
+      - studyweave-a0-mysql-data:/var/lib/mysql
+    networks:
+      - studyweave-a0-net
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-u", "studyweave_a0", "-p$$STUDYWEAVE_DB_PASSWORD"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+networks:
+  studyweave-a0-net:
+    driver: bridge
+    internal: true
+
+volumes:
+  studyweave-a0-mysql-data:
+    name: studyweave-a0-mysql-data

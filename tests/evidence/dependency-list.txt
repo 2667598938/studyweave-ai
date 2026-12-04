@@ -1,0 +1,56 @@
+# AUTH-A0 dependency list — resolved versions actually used
+# Generated 2026-12-04 from the real repackaged jar (BOOT-INF/lib) and the
+# curl-populated offline Maven repo (/root/.m2/repository, 620 artifacts).
+# Runtime classpath (44 jars, from target/studyweave-core-a0-0.1.0-A0.jar):
+#
+
+HdrHistogram-2.2.2.jar
+HikariCP-6.3.3.jar
+LatencyUtils-2.0.3.jar
+flyway-core-11.7.2.jar
+flyway-mysql-11.7.2.jar
+jackson-annotations-2.21.jar
+jackson-core-2.21.4.jar
+jackson-databind-2.21.4.jar
+jackson-dataformat-toml-2.21.4.jar
+jackson-datatype-jdk8-2.21.4.jar
+jackson-datatype-jsr310-2.21.4.jar
+jackson-module-parameter-names-2.21.4.jar
+jakarta.annotation-api-2.1.1.jar
+jul-to-slf4j-2.0.18.jar
+log4j-api-2.24.3.jar
+log4j-to-slf4j-2.24.3.jar
+logback-classic-1.5.34.jar
+logback-core-1.5.34.jar
+micrometer-commons-1.15.12.jar
+micrometer-core-1.15.12.jar
+micrometer-jakarta9-1.15.12.jar
+micrometer-observation-1.15.12.jar
+mysql-connector-j-9.7.0.jar
+slf4j-api-2.0.18.jar
+snakeyaml-2.4.jar
+spring-aop-6.2.19.jar
+spring-beans-6.2.19.jar
+spring-boot-3.5.16.jar
+spring-boot-actuator-3.5.16.jar
+spring-boot-actuator-autoconfigure-3.5.16.jar
+spring-boot-autoconfigure-3.5.16.jar
+spring-boot-jarmode-tools-3.5.16.jar
+spring-context-6.2.19.jar
+spring-core-6.2.19.jar
+spring-expression-6.2.19.jar
+spring-jcl-6.2.19.jar
+spring-jdbc-6.2.19.jar
+spring-tx-6.2.19.jar
+spring-web-6.2.19.jar
+spring-webmvc-6.2.19.jar
+tomcat-embed-core-10.1.55.jar
+tomcat-embed-el-10.1.55.jar
+tomcat-embed-websocket-10.1.55.jar
+#
+# Test classpath additions (spring-boot-starter-test, from the resolver closure):
+# junit-jupiter 5.12.2, mockito-core 5.17.0, assertj-core 3.27.4,
+# spring-boot-test 3.5.16, spring-test 6.2.19, byte-buddy 1.17.8
+# (full closure: 294 project artifacts + 497 plugin-realm entries;
+# see /tmp/fetch-maven-deps.py for the resolver and
+# /tmp/maven-fetch-summary.txt for counts).
