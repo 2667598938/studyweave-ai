@@ -149,6 +149,8 @@ const evidenceText = computed(() => {
       </button>
     </div>
 
+    <p v-if="focus.clockWarning" class="timer-error" role="alert">{{ focus.clockWarning }}</p>
+
     <p v-if="focus.evidence" class="timer-finished">
       {{ evidenceText }}，尚未记录到任务。完成任务时可一键使用这段精确秒数；
       <button class="link-like" type="button" @click="focus.discardEvidence()">丢弃</button>。

@@ -238,6 +238,41 @@ describe('evidence identity and idempotent consumption (F04/F11)', () => {
     expect(focus.consumeEvidence(second)!.seconds).toBe(25)
   })
 
+  it('a large forward wall-clock jump between visible ticks raises a warning (R8-07)', () => {
+    const { focus } = setup()
+    focus.switchMode('stopwatch')
+    focus.start()
+    // Normal tick cadence first.
+    vi.advanceTimersByTime(500)
+    expect(focus.clockWarning).toBe('')
+    // Clock jumps forward by 10 minutes while the page stays visible; the
+    // interval callback observes the inconsistent delta.
+    vi.setSystemTime(START + 10 * 60_000)
+    vi.advanceTimersByTime(500)
+    expect(focus.clockWarning).not.toBe('')
+  })
+
+  it('replacement evidence cannot overwrite a locked pending segment (R8-05)', () => {
+    const { focus } = setup()
+    focus.switchMode('stopwatch')
+    focus.start()
+    vi.setSystemTime(START + 5_000)
+    focus.endSegment()
+    const locked = focus.evidence!.segmentId
+    focus.lockEvidence(locked)
+
+    focus.start()
+    vi.setSystemTime(START + 10_000)
+    focus.endSegment()
+    expect(focus.evidence!.segmentId).toBe(locked)
+
+    focus.unlockEvidence(locked)
+    focus.start()
+    vi.setSystemTime(START + 15_000)
+    focus.endSegment()
+    expect(focus.evidence!.segmentId).not.toBe(locked)
+  })
+
   it('three seconds stay three seconds (F05: no rounding up to a minute)', () => {
     const { focus } = setup()
     focus.switchMode('stopwatch')

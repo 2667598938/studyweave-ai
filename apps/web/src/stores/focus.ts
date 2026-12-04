@@ -76,6 +76,13 @@ export const useFocusStore = defineStore('focus', () => {
   const customMinutes = ref(45)
   const customMinutesError = ref('')
   const cycles = ref(0)
+  /**
+   * R8-07: set when a visible tick observes a wall-clock jump inconsistent
+   * with the polling interval. The timer never claims this is tamper-proof;
+   * the UI asks the user to confirm the elapsed time before recording it.
+   * Background/sleep resumes are exempt because a long gap there is normal.
+   */
+  const clockWarning = ref('')
   /** 最近一段结束、未被消费/丢弃的证据；成功写入任务前一直保留。 */
   const evidence = ref<FocusEvidence | null>(null)
   /** 已消费段的 id（防止同段二次发出），环状保留最近 CONSUMED_HISTORY 个。 */
@@ -100,6 +107,8 @@ export const useFocusStore = defineStore('focus', () => {
   let ownerUserId = ''
   /** Suppress the watcher flush caused by load() assigning restored/default state. */
   let suppressSaveUntilFlush = false
+  /** Last visible tick time used to detect forward/backward clock jumps. */
+  let lastTickAt = 0
 
   // ------------------------------------------------------------ elapsed
 
@@ -152,10 +161,29 @@ export const useFocusStore = defineStore('focus', () => {
 
   function ensureTicker() {
     if (ticker !== undefined || typeof window === 'undefined') return
+    lastTickAt = Date.now()
     ticker = setInterval(() => {
-      now.value = Date.now()
+      const at = Date.now()
+      detectClockJump(at)
+      now.value = at
+      lastTickAt = at
       checkNaturalCompletion()
     }, TICK_MS)
+  }
+
+  /**
+   * Visible-tick jump detection (R8-07). A regular 500ms tick whose wall clock
+   * leaps by more than 5 minutes (or moves backwards) is more likely a system
+   * clock change than genuine study; flag it for user confirmation instead of
+   * silently recording inflated/zeroed time. Background resumes go through
+   * onVisible() and are exempt because throttling/sleep legitimately gaps.
+   */
+  function detectClockJump(at: number) {
+    if (lastTickAt === 0) return
+    const delta = at - lastTickAt
+    if (delta < -5_000 || delta > 5 * 60_000) {
+      clockWarning.value = '检测到系统时间发生明显跳变；请核对本次计时后再记录，必要时改用手工申报。'
+    }
   }
 
   function releaseTickerIfIdle() {
@@ -167,7 +195,10 @@ export const useFocusStore = defineStore('focus', () => {
 
   /** 页面从后台回到前台：立即校正显示并检查自然结束（后台 interval 被节流）。 */
   function onVisible() {
-    now.value = Date.now()
+    // Exempt from jump detection: a throttled/suspended background tab can
+    // legitimately be absent for a long time.
+    lastTickAt = Date.now()
+    now.value = lastTickAt
     checkNaturalCompletion()
   }
 
@@ -527,6 +558,7 @@ export const useFocusStore = defineStore('focus', () => {
     customMinutesError,
     cycles,
     evidence,
+    clockWarning,
     now,
     displaySeconds,
     targetSeconds,

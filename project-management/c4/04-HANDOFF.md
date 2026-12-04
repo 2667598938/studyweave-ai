@@ -12,6 +12,7 @@
 - R8-08/R8-09（V15）：改为先加组合 FK 再删旧 FK，消除约束空窗；新增 `A1PlanOwnershipMigrationTest` 覆盖 V15/V16 每个 schema 变更边界、失败重跑、存量错绑拒绝与库级负例。
 - 测试证据：`tests/evidence/run-tests-20261204T205954Z-r8/`（后端 71 tests / 0 failures / 0 errors / 0 skipped，真实 MariaDB 10.11.14；前端 vitest 25/25；`vue-tsc`+vite build 成功）。新增 `PlanEvidenceIntegrationTest` 4 项与 `A1PlanOwnershipMigrationTest` 4 项。
 - 未闭合/边界：R8-07（系统时钟跳变的可靠单调时钟与用户确认策略）尚未实现；R8-13（计划归属日/完成日/证据日的时区口径）需原产品合同确认，未擅改；R8-03 的服务端「崩溃后未决操作对账」仍依赖任务行状态与同键重放，尚未做独立恢复调度；**MySQL 8.0.46 上的 V15/V16 故障注入复验待补**（本轮为 MariaDB）。以上均为开发自测，不构成独立验收。
+- 后续追加（同分支 `b4cda98` 及之后）：PLAN-03 确定性容量预览 `POST /plan/capacity/preview`（P03-08/09/10/12/14 算术：重叠去重、占用扣减、0 与未知分离、跨午夜分日、日/周硬上限），7 个纯逻辑测试 + 1 个真实 HTTP 鉴权/计算测试；**仅为只读容量算术，不是自动排课、可行性求解器或 PLAN-03 整体完成**。R8-07 已补「可见 tick 大幅/反向时钟跳变提示」（后台/休眠恢复豁免，不宣称防篡改），前端 27/27。
 
 ---
 
