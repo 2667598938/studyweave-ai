@@ -14,8 +14,9 @@ ChatGPT保留原27项复杂核心与独立审计，已有核心代码或其他�
 - F09（历史回执摘要）：新增 V14，将 `command='login' AND state='REPLACEMENT_REQUIRED' AND CHAR_LENGTH(result_ref)=26` 的历史明文 ref 转为 `SHA2(CONCAT('replacement:', result_ref),256)`；64 位摘要与其他回执（如 SESSION_CREATED）不受影响，长度过滤保证幂等。
 - F10（中断恢复）：V10/V12 每个 DDL 步骤改为基于 information_schema 的条件执行，崩溃后整脚本可安全重跑（ADD/UPDATE/MODIFY/PK/DROP 均有状态守卫；UPDATE 从仍存在的原始列重算，不会二次哈希）。Checksum 说明：尚无正式环境应用旧版 V10/V12（A0/A1 未验收、MySQL8 复验未做）；若一次性开发库记录过旧 checksum，升级前执行 `flyway repair` 同步校验和，最终结构与数据结果不变。
 - 测试证据：`tests/evidence/run-tests-20261204T182403Z/`（后端 61 tests / 0 failures / 0 errors / exit 0；前端 vitest 22/22、`vue-tsc` + vite build exit 0）；`tests/evidence/browser-r7-20261205/`（真实 Chromium + 真实 Core/MariaDB 10 步走查：非法倒计时、3 秒证据、刷新恢复、失败保留重试、成功消费一次、第二任务不可复用；数据库复核 `spent_seconds=3`）。
-- 环境边界：本轮使用 MariaDB 10.11.14 兼容层（批准的隔离端口 13306），**不是 MySQL 8.0.46**；MySQL8 正式复验、独立审计与正式验收仍开放。自测不构成独立验收。
-- 下一步：PLAN-02 前测诊断、PLAN-03 阶段计划（先核对原冻结合同），LEARN-01/02/03；AUTH-A2 剩余能力。若 Kuka-T 已在同一文件上开发，以真实 HEAD 合并为准，不重复实现。
+- 环境边界：MariaDB 10.11.14 兼容层完成首轮；**真实 MySQL 8.0.46 复验已完成**（见下条）。独立审计与正式验收仍开放，自测不构成独立验收。
+- MySQL 8 复验（关闭 R7-F10 的 MySQL8 缺口）：`tests/evidence/run-tests-mysql8-20261204T183536Z/`，真实 `8.0.46-0ubuntu0.24.04.5`（非 MariaDB），61 tests / 0 failures / 0 errors / exit 0；其中故障注入 4 项覆盖 V10 全部 10 个、V12 全部 6 个 schema 变更边界及失败历史行 repair 路径，迁移演练验证数据保留与 F09 回执转换。
+- 下一步：PLAN-02/03 的合同状态为 INDEXED_NOT_FROZEN，且依赖合格题库/评分/先修映射与冻结排期规则（P8-06 S7-B02/B05/B09 仍 OPEN），只能做隔离候选、不得接入为正式诊断/计划权威；LEARN-01/02/03 同样受教学内容资格门限制。优先在已冻结的 AUTH 与 PLAN-01/04 边界内补齐可独立验证的切片。若 Kuka-T 已推进相关文件，以真实 HEAD 合并为准，不重复实现。
 
 ---
 
