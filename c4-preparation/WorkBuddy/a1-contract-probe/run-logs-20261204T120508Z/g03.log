@@ -1,0 +1,6 @@
+PASS: A1R9-12 双连接并发 cap=1 仅1次成功(used=1, results=[(1, 'reserved'), (2, 'rejected')])
+PASS: A1R9-13 FK隐式锁: 子事务未提交时父行删除被阻塞(真实双连接)
+PASS: A1R9-14 InnoDB检测到死锁且一事务回滚(真实双连接)
+PASS: A1R9-14 回滚后同键重试成功(失败方=b)
+===
+G03 lock probe: PASS=4 FAIL=0

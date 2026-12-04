@@ -1,0 +1,30 @@
+=== 应用候选 DDL（显式 docker exec -i）===
+PASS: 候选DDL应用成功(真实MySQL 8.0.46)
+PASS: G02必需的4张候选表确实存在(4)
+=== A6-06 identity namespace 唯一性 ===
+PASS: 正例: 插入 identity (env=prod,id=1,provider=EMAIL,user=1)
+PASS: 正例数据确实落库(否则负例无效)
+PASS: 负例: 重复 namespace (同env+provider+key_digest 应拒绝) (MySQL错误码 1062 符合期望)
+PASS: 正例: 不同namespace允许 (provider=PHONE)
+=== A6-06 session FK + secret UNIQUE + expiry CHECK ===
+PASS: 正例: 合法session (FK指向identity)
+PASS: session正例数据确实落库
+PASS: 负例: FK违约 (identity_ref不存在应拒绝) (MySQL错误码 1452 符合期望)
+PASS: 负例: secret_digest重复应拒绝 (MySQL错误码 1062 符合期望)
+PASS: 负例: idle>absolute 违反CHECK应拒绝 (MySQL错误码 3819 符合期望)
+=== A6-09 bucket PK + CHECK window ===
+PASS: 正例: 合法bucket
+PASS: bucket正例数据确实落库
+PASS: 负例: 重复PK (同env+digest+window_start 应拒绝) (MySQL错误码 1062 符合期望)
+PASS: 负例: window_end<=window_start 违反CHECK应拒绝 (MySQL错误码 3819 符合期望)
+=== A1R9-05 U64 边界 ===
+PASS: 正例: BIGINT UNSIGNED 最大值 18446744073709551615 可写
+PASS: U64最大值正确读出(18446744073709551615)
+PASS: 负例: 超U64最大值 18446744073709551616 应拒绝 (MySQL错误码 1264 符合期望)
+=== A6-12 outbox 唯一性 + U64版本 ===
+PASS: 正例: 合法outbox事件
+PASS: outbox正例数据确实落库
+PASS: 负例: 重复event_key应拒绝 (MySQL错误码 1062 符合期望)
+PASS: 负例: 重复aggregate_version应拒绝 (MySQL错误码 1062 符合期望)
+---
+A1 contract probe: PASS=22 FAIL=0

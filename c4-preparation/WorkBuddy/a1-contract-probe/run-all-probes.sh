@@ -36,6 +36,12 @@ apply_schema(){ local name="$1" file="$2" rc
   echo "[schema] $name OK (4 required tables present)"; return 0
 }
 
+echo; echo "--- G01 route authority (static) ---"
+python3 "$DIR/g01-route-authority-probe.py" >"$LOGDIR/g01.log" 2>&1; rc=$?; tail -2 "$LOGDIR/g01.log"; mark $rc
+
+echo; echo "--- G01 negative tests ---"
+sh "$DIR/test-g01-negative.sh" >"$LOGDIR/g01-negative.log" 2>&1; rc=$?; tail -2 "$LOGDIR/g01-negative.log"; mark $rc
+
 echo; echo "--- G02 candidate constraints ---"
 bash "$DIR/run.sh" >"$LOGDIR/g02.log" 2>&1; rc=$?; tail -3 "$LOGDIR/g02.log"; mark $rc
 

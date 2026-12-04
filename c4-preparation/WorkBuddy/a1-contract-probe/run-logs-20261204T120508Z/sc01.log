@@ -1,0 +1,23 @@
+PASS: parse_target 正常 host:port
+PASS: parse_target 小写化
+PASS: parse_target 拒绝畸形输入: 'evil.com:443 repo.maven.apache'
+PASS: parse_target 拒绝畸形输入: 'user@repo.maven.apache.org:443'
+PASS: parse_target 拒绝畸形输入: 'repo.maven.apache.org:443/path'
+PASS: parse_target 拒绝畸形输入: '[::1]:443'
+PASS: parse_target 拒绝畸形输入: 'repo.maven.apache.org'
+PASS: parse_target 拒绝畸形输入: ''
+PASS: parse_target 拒绝畸形输入: 'host:notaport'
+PASS: parse_target 拒绝畸形输入: 'host:'
+PASS: parse_target 正确解析合法格式(白名单由is_allowed拒绝)
+PASS: is_allowed 允许: repo.maven.apache.org:443
+PASS: is_allowed 允许: mirrors.tencent.com:443
+PASS: is_allowed 允许: repo1.maven.org:443
+PASS: is_allowed 拒绝: evil.com:443
+PASS: is_allowed 拒绝: 192.168.1.1:443
+PASS: is_allowed 拒绝: 127.0.0.1:22
+PASS: is_allowed 拒绝: repo.maven.apache.org:8080
+PASS: is_allowed 拒绝: notrepo.maven.apache.org.evil.com:443
+PASS: is_allowed 拒绝: repo.maven.apache.org:443 evil:443
+PASS: 真实loopback CONNECT 非白名单 -> 403 (无外联)
+---
+maven-proxy regression: PASS=21 FAIL=0
