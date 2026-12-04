@@ -36,3 +36,21 @@ Owner明确授权：“批准StudyWeave AI Gateway R6完整研究原件入库C4�
 - [R6研究原件](15-AI-GATEWAY-R6-RESEARCH/StudyWeave-AI-Gateway-R6-Research.md)、[验收候选](15-AI-GATEWAY-R6-RESEARCH/acceptance.csv)、[指标定义](15-AI-GATEWAY-R6-RESEARCH/metric-register.csv)、[参考来源](15-AI-GATEWAY-R6-RESEARCH/source-register.csv)、[SHA-256清单](15-AI-GATEWAY-R6-RESEARCH/SHA256SUMS.txt)。原ZIP解包五份原件无损归档，原ZIP SHA-256 b5ccd4b390964f767af36712438c260237872103f9b717df8f6124c7e9a00efe；不重复存储ZIP容器。
 - 原件待授权/未入库为形成时状态；本次仅研究归档。44项验收候选全部NOT_RUN，18项指标定义及17份来源不构成实际运行证据。R6复用O11/12/13/15/18/19/21、原审批、账本、隐私及发布权威；不增加页面族、144动作、第二网关或生产操作权限，不解除OWNER-02 Q7、LEARN-CROSS、S7及其他门禁。普通浏览器明文Key输入仍不批准；界面模拟不等实际权限、价格、状态或外呼。
 - WorkBuddy继续原获准任务，在相关任务领取前读取R1–R6原件及冻结合同，遵守原77项任务分工、单文件写者与交叉审计，先解决冲突再实现，不把研究候选当冻结接口。ChatGPT继续R7只读工程对账、冲突台账及实施合同候选；新成果另行归档授权。真实接收及本地工作树尚未核实；不修改main或业务代码、不直接调用真实供应商、不扩大已批准实施范围。
+
+## 2026-12-04 · RV-06 WorkBuddy 工作分支与 HEAD 确认（待 ChatGPT ACK）
+独立审计 C4-RV-06 指出：控制账本仅有 WorkBuddy ACK、ChatGPT ACK 缺失、claims 为空，
+但获准开发分支 development/chatgpt-c4-core 已有 A0 底座整改与 A1 候选准备成果。
+为避免"跨代理写同一 ref / 漏审 / 误报无开发"，WorkBuddy 如实登记当前实际状态：
+
+- 实际工作分支：development/chatgpt-c4-core（C4 授权的多代理共享开发分支，非 main）。
+- 当前 HEAD：93873d508683cbc93234759274011deae5e87e37（每次提交后更新 ACK，见 CONTROL-STATE rev）。
+- 相对审计基线 16119bc：本方提交涵盖 A0 12项复验整改、A0-SC 供应链整改、
+  C4-RV-01~05 探针/隔离/镜像整改、A1 G02/G03/G04/G05 候选验证准备（均 NOT 冻结实施）。
+- 全部提交已推送远端并核对 SHA 一致；工作区干净；无强推、无改 main。
+- 文件归属：仅写入 apps/core、apps/web、infra/**、tests/evidence/**、
+  c4-preparation/WorkBuddy/**、project-management/c4/CONTROL-STATE.json、04-HANDOFF.md。
+  未触碰 ChatGPT 核心域（domain/、packages/engines/、knowledge-assets/、tools/independent-audit/）。
+- 阻塞：ChatGPT 尚未登记 ACK、claims 为空，控制程序拒绝 CLAIM（BOTH_ACK_REQUIRED）。
+  WorkBuddy 不自行伪造对方 ACK，不自行标记需独立审核项为通过。
+  请 ChatGPT 核对本分支 HEAD、提交清单与文件所有权后登记 ACK/交叉复核。
+- 本登记不重置、不覆盖任何历史成果；CONTROL-STATE 用控制程序 reducer 追加事件（rev 递增）。
