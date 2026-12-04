@@ -1,0 +1,207 @@
+{
+  "scope": "synthetic restricted-profile oracle, no network, no real service or application tests",
+  "passed": 22,
+  "total": 22,
+  "results": [
+    {
+      "id": "F01",
+      "description": "Chat inclusive output",
+      "expected": {
+        "input": 80,
+        "read": 20,
+        "output": 50
+      },
+      "actual": {
+        "input": 80,
+        "read": 20,
+        "output": 50
+      },
+      "pass": true
+    },
+    {
+      "id": "F02",
+      "description": "Responses inclusive output",
+      "expected": {
+        "input": 80,
+        "read": 20,
+        "output": 50
+      },
+      "actual": {
+        "input": 80,
+        "read": 20,
+        "output": 50
+      },
+      "pass": true
+    },
+    {
+      "id": "F03",
+      "description": "DeepSeek disjoint cache",
+      "expected": {
+        "input": 80,
+        "read": 20,
+        "output": 50
+      },
+      "actual": {
+        "input": 80,
+        "read": 20,
+        "output": 50
+      },
+      "pass": true
+    },
+    {
+      "id": "F04",
+      "description": "Anthropic disjoint input/cache TTL",
+      "expected": {
+        "input": 70,
+        "read": 20,
+        "write_5m": 4,
+        "write_1h": 6,
+        "output": 50
+      },
+      "actual": {
+        "input": 70,
+        "read": 20,
+        "write_5m": 4,
+        "write_1h": 6,
+        "output": 50
+      },
+      "pass": true
+    },
+    {
+      "id": "F05",
+      "description": "Gemini distinct thought count",
+      "expected": {
+        "input": 80,
+        "read": 20,
+        "output": 35,
+        "thought": 15
+      },
+      "actual": {
+        "input": 80,
+        "read": 20,
+        "output": 35,
+        "thought": 15
+      },
+      "pass": true
+    },
+    {
+      "id": "F06",
+      "description": "missing final",
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN",
+      "pass": true
+    },
+    {
+      "id": "F07",
+      "description": "negative count",
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN",
+      "pass": true
+    },
+    {
+      "id": "F08",
+      "description": "cached exceeds input",
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN",
+      "pass": true
+    },
+    {
+      "id": "F09",
+      "description": "reasoning exceeds output",
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN",
+      "pass": true
+    },
+    {
+      "id": "F10",
+      "description": "inconsistent total",
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN",
+      "pass": true
+    },
+    {
+      "id": "F11",
+      "description": "missing cached count",
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN",
+      "pass": true
+    },
+    {
+      "id": "F12",
+      "description": "noninteger count",
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN",
+      "pass": true
+    },
+    {
+      "id": "F13",
+      "description": "unapproved cache write semantics",
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN",
+      "pass": true
+    },
+    {
+      "id": "F14",
+      "description": "DeepSeek mismatched cache",
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN",
+      "pass": true
+    },
+    {
+      "id": "F15",
+      "description": "Anthropic inconsistent TTL",
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN",
+      "pass": true
+    },
+    {
+      "id": "F16",
+      "description": "Gemini unregistered tool charges",
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN",
+      "pass": true
+    },
+    {
+      "id": "F17",
+      "description": "unverified aggregator mapping",
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN",
+      "pass": true
+    },
+    {
+      "id": "F18",
+      "description": "cumulative output not sum",
+      "expected": 9,
+      "actual": 9,
+      "pass": true
+    },
+    {
+      "id": "F19",
+      "description": "cumulative count regression",
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN",
+      "pass": true
+    },
+    {
+      "id": "F20",
+      "description": "round once per unit 0.4+0.4",
+      "expected": 1,
+      "actual": 1,
+      "pass": true
+    },
+    {
+      "id": "F21",
+      "description": "missing tariff",
+      "expected": "UNKNOWN",
+      "actual": "UNKNOWN",
+      "pass": true
+    },
+    {
+      "id": "F22",
+      "description": "large exact integer",
+      "expected": 9223372036854775807,
+      "actual": 9223372036854775807,
+      "pass": true
+    }
+  ]
+}
