@@ -56,7 +56,10 @@ final class IsolationGuard {
             "a1_auth_sessions",
             "a1_auth_receipts",
             "a1_outbox",
-            "a1_auth_limit_buckets");
+            "a1_auth_limit_buckets",
+            "a1_inbox",
+            "a1_projection_state",
+            "a1_projection_gap");
 
     // jdbc:mysql://host:port/schema?params
     private static final Pattern URL = Pattern.compile(

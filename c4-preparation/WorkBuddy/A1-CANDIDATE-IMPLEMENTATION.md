@@ -66,18 +66,18 @@
 | A1R9-15 | 提交未知时查原回执 | 部分 | 已做到「先落回执再执行」，缺崩溃后人工恢复流程 |
 | A1R9-16 | 回调逆序不重取前置锁 | **未实现** | 需回调切片 |
 | A1R9-17 | inbox 与投影原子去重 | 候选证据 | G04 6/6 + `OutboxRelay` 幂等测试 |
-| A1R9-18 | 缺失事件拉快照不恢复撤销 | 探针 | G04 6/6 |
-| A1R9-19 | 无证据不生成新副作用 | 探针 | G04 6/6 |
+| A1R9-18 | 缺失事件拉快照不恢复撤销 | 候选证据 | G04 6/6 + relay 缺口检测（写 gap 表、不应用） |
+| A1R9-19 | 无证据不生成新副作用 | 候选证据 | G04 6/6 + 旧版本事件不回退投影 |
 | A1R9-20 | 事件不含 OTP/Cookie/邮箱 | 探针 + 候选证据 | G04 拒绝 extra 字段；outbox payload 仅 id |
 | A1R9-21 | 未获渠道资格不启用真实发送 | **保持禁用** | 仅 `SimulatedEmailSender`，无网络调用 |
 | A1R9-22 | 合并 S7 路径/schema/锁图后冻结 | 部分 | G01 静态 4 PASS；冻结待 Owner |
 
-汇总：候选证据 13 条、探针覆盖 4 条、部分 2 条、未实现 2 条、保持禁用 1 条。
+汇总：候选证据 15 条、探针覆盖 2 条、部分 2 条、未实现 2 条、保持禁用 1 条。
 **0 条 PASS。**
 
 ## 3. 测试与运行证据
 
-`apps/core/src/test/java/com/studyweave/a1/A1FlowIntegrationTest.java`（7 个测试）：
+`apps/core/src/test/java/com/studyweave/a1/A1FlowIntegrationTest.java`（8 个测试）：
 
 1. `fullLifecycle`：bootstrap → issue → 错码 401 → 正确码 → register 201 → proof 复用 401 → login 200+HttpOnly → session 200 → login 重放无 cookie → register 重复 200 ALREADY_CREATED → logout REVOKED → 再 logout ALREADY_REVOKED → 撤销后 session 401。
 2. `legacyRoutesStayGone`：`POST /api/v1/auth/refresh` → 404。
@@ -86,13 +86,14 @@
 5. `concurrentIssueRespectsCap`：10 个并发 issue，恰好 5 个 202、5 个 429（A1R9-12）。
 6. `inboxDeduplicatesReplays`：首次 drain 投影全部待处理事件，第二次为 0 且不增行（A1R9-17）。
 7. `unknownReceiptExposesNoOutcome`：UNKNOWN 回执查询返回空的 result_ref/result_code/original_http_status（A1R9-08）。
+8. `relayRefusesGapsAndStaleEvents`：version 3 在 version 2 缺失时只写 gap 表、不推进投影；另一条 version 1 被判 OLD、状态不回退（A1R9-18/19）。
 
 执行结果（2026-12-04）：
 
 ```
 A0 StudyweaveA0ApplicationTests  Tests run: 2, Failures: 0, Errors: 0
-A1 A1FlowIntegrationTest         Tests run: 7, Failures: 0, Errors: 0
-合计 9/9 PASS
+A1 A1FlowIntegrationTest         Tests run: 8, Failures: 0, Errors: 0
+合计 10/10 PASS
 ```
 
 环境：JDK 21.0.2、Maven 3.8.7（wrapper，SHA-256 已固定）、MySQL 8.0.46（隔离库 `studyweave_a0`，127.0.0.1:13306）。
@@ -104,7 +105,7 @@ A1 A1FlowIntegrationTest         Tests run: 7, Failures: 0, Errors: 0
 2. **proof 存在内存**：进程重启即失效，测试可接受，生产需落表；已在此注明。
 3. **CSRF 存在内存**：单实例假设；多实例需共享存储。
 4. **限流只按邮箱**：未按 IP/设备维度；单实例内 cap 的并发正确性已验证，多实例跨进程竞争未测。
-5. **inbox 已实现但未接调度器**：`OutboxRelay.drainOnce()` 为 pull 模式，测试直接调用；自动调度属启用决策，尚未授权。`A1R9-18/19` 仍只有探针证据。
+5. **inbox 已实现但未接调度器**：`OutboxRelay.drainOnce()` 为 pull 模式，测试直接调用；自动调度属启用决策，尚未授权。缺口的"拉权威快照"目前只做到「记录 gap 并拒绝应用」，尚未自动回填快照。
 6. **时间统一 UTC**：DATETIME 存 UTC 字面值，读回按 UTC 解释；迁移脚本与查询均假设 UTC。
 7. **IsolationGuard 放宽**：允许"全部表均为本应用表 + 有 Flyway 成功历史"的库启动；未知表仍拒绝。该改动扩大了合法启动集合，需交叉复核。
 

@@ -1,5 +1,6 @@
 package com.studyweave.a1;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -8,48 +9,68 @@ import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.time.Instant;
+import java.time.LocalDateTime;
 import java.time.ZoneOffset;
 import java.util.HexFormat;
 import java.util.List;
 import java.util.Map;
 
 /**
- * Outbox → inbox relay for the local projection (A1R9-17).
+ * Outbox → projection relay with version discipline (A1R9-17/18/19).
  *
- * The relay is deliberately pull-based: {@link #drainOnce()} is called by the
- * caller (a test now, a scheduler later). No background thread is started,
- * because a self-scheduling consumer would be an activation decision that is
- * not granted yet.
+ * The relay is pull-based: {@link #drainOnce(int)} is called by the caller
+ * (tests now, a scheduler later). No background thread is started, because
+ * self-scheduling would be an activation decision that is not granted yet.
  *
- * Idempotency comes from the database, not from application memory: the inbox
- * primary key is (consumer, event_key) and the insert is INSERT IGNORE, so a
- * duplicate delivery inserts zero rows and is counted as "already processed".
- * That is what makes a crash between insert and acknowledgement safe.
+ * Per delivery, the version is compared with the highest applied version:
+ *
+ *   version <= applied            -> OLD. Nothing is applied, nothing is written
+ *                                    to the inbox; a stale event can never
+ *                                    resurrect a revoked state (A1R9-19).
+ *   version == applied + 1        -> NEXT. Projected, inbox row and state row
+ *                                    advance together in one transaction (A1R9-17).
+ *   version >  applied + 1        -> GAP. The event is NOT applied; a row is
+ *                                    written to a1_projection_gap instead, so the
+ *                                    missing event is reconciled against the
+ *                                    authoritative table rather than guessed
+ *                                    (A1R9-18).
+ *
+ * Idempotency still comes from the database: inbox PK is (consumer, event_key)
+ * and the insert is INSERT IGNORE.
  */
 @Service
 public class OutboxRelay {
 
     public static final String CONSUMER = "local-projection";
 
+    public enum Outcome { PROJECTED, OLD, GAP }
+
+    public record Result(int projected, int old, int gap) {
+        public int total() {
+            return projected + old + gap;
+        }
+    }
+
     private final JdbcTemplate jdbc;
     private final String environment;
 
     public OutboxRelay(JdbcTemplate jdbc,
-                       @org.springframework.beans.factory.annotation.Value(
-                               "${studyweave.a1.environment:local}") String environment) {
+                       @Value("${studyweave.a1.environment:local}") String environment) {
         this.jdbc = jdbc;
         this.environment = environment;
     }
 
-    /**
-     * Project up to {@code limit} undelivered events.
-     *
-     * @return number of events this call actually projected (0 means nothing new)
-     */
     @Transactional
     public int drainOnce(int limit) {
+        return drain(limit).projected();
+    }
+
+    /** Classify and apply pending events; the counts are the evidence. */
+    @Transactional
+    public Result drain(int limit) {
         List<Map<String, Object>> pending = jdbc.queryForList("""
-                SELECT o.event_key, o.payload
+                SELECT o.event_key, o.aggregate_type, o.aggregate_id,
+                       o.aggregate_version, o.payload
                 FROM a1_outbox o
                 LEFT JOIN a1_inbox i
                   ON i.consumer = ? AND i.event_key = o.event_key
@@ -59,21 +80,83 @@ public class OutboxRelay {
                 """, CONSUMER, environment, limit);
 
         int projected = 0;
+        int old = 0;
+        int gap = 0;
         Instant now = Instant.now();
+
         for (Map<String, Object> row : pending) {
             String eventKey = String.valueOf(row.get("event_key"));
+            String aggregateType = String.valueOf(row.get("aggregate_type"));
+            String aggregateId = String.valueOf(row.get("aggregate_id"));
+            long version = ((Number) row.get("aggregate_version")).longValue();
             String payload = String.valueOf(row.get("payload"));
-            int inserted = jdbc.update("""
-                    INSERT IGNORE INTO a1_inbox
-                      (consumer, event_key, payload_digest, processed_at)
-                    VALUES (?,?,?,?)
-                    """, CONSUMER, eventKey, sha256(payload),
-                    java.time.LocalDateTime.ofInstant(now, ZoneOffset.UTC));
-            if (inserted == 1) {
+
+            long applied = appliedVersion(aggregateType, aggregateId);
+
+            if (version <= applied) {
+                // OLD: record that we saw it, but apply nothing.
+                markInbox(eventKey, payload, now);
+                old++;
+                continue;
+            }
+            if (version > applied + 1) {
+                // GAP: refuse to apply; leave the gap visible for reconciliation.
+                recordGap(aggregateType, aggregateId, applied + 1, version, eventKey, now);
+                gap++;
+                continue;
+            }
+
+            // NEXT: apply atomically with the inbox row.
+            if (markInbox(eventKey, payload, now)) {
+                touchState(aggregateType, aggregateId, version, now);
                 projected++;
             }
         }
-        return projected;
+        return new Result(projected, old, gap);
+    }
+
+    private long appliedVersion(String aggregateType, String aggregateId) {
+        List<Map<String, Object>> rows = jdbc.queryForList("""
+                SELECT applied_version FROM a1_projection_state
+                WHERE consumer = ? AND aggregate_type = ? AND aggregate_id = ?
+                """, CONSUMER, aggregateType, aggregateId);
+        if (rows.isEmpty()) {
+            return 0L;
+        }
+        return ((Number) rows.get(0).get("applied_version")).longValue();
+    }
+
+    private boolean markInbox(String eventKey, String payload, Instant now) {
+        int inserted = jdbc.update("""
+                INSERT IGNORE INTO a1_inbox
+                  (consumer, event_key, payload_digest, processed_at)
+                VALUES (?,?,?,?)
+                """, CONSUMER, eventKey, sha256(payload), toDb(now));
+        return inserted == 1;
+    }
+
+    private void touchState(String aggregateType, String aggregateId, long version, Instant now) {
+        jdbc.update("""
+                INSERT INTO a1_projection_state
+                  (consumer, aggregate_type, aggregate_id, applied_version, updated_at)
+                VALUES (?,?,?,?,?)
+                ON DUPLICATE KEY UPDATE applied_version = VALUES(applied_version),
+                                        updated_at = VALUES(updated_at)
+                """, CONSUMER, aggregateType, aggregateId, version, toDb(now));
+    }
+
+    private void recordGap(String aggregateType, String aggregateId, long expected,
+                           long received, String eventKey, Instant now) {
+        jdbc.update("""
+                INSERT IGNORE INTO a1_projection_gap
+                  (consumer, aggregate_type, aggregate_id, expected_version,
+                   received_version, event_key, detected_at)
+                VALUES (?,?,?,?,?,?,?)
+                """, CONSUMER, aggregateType, aggregateId, expected, received, eventKey, toDb(now));
+    }
+
+    private static LocalDateTime toDb(Instant instant) {
+        return LocalDateTime.ofInstant(instant, ZoneOffset.UTC);
     }
 
     private static String sha256(String input) {

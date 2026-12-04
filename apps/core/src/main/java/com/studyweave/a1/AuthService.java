@@ -392,6 +392,15 @@ public class AuthService {
         }
 
         String digest = sha256("session:" + cookieSecret);
+        // Resolve the session id first: the event's aggregate id must be the same
+        // aggregate that SESSION_CREATED used, otherwise the version sequence
+        // starts at 2 for a brand-new aggregate and looks like a gap.
+        List<Map<String, Object>> existing = jdbc.queryForList("""
+                SELECT id FROM a1_auth_sessions
+                WHERE environment = ? AND secret_digest = ?
+                """, environment, digest);
+        String sessionId = existing.isEmpty() ? null : String.valueOf(existing.get(0).get("id"));
+
         int changed = jdbc.update("""
                 UPDATE a1_auth_sessions SET state = 'REVOKED', revoked_at = ?
                 WHERE environment = ? AND secret_digest = ? AND state = 'ACTIVE'
@@ -399,8 +408,8 @@ public class AuthService {
 
         String state = changed > 0 ? "REVOKED" : "ALREADY_REVOKED";
         completeReceipt(req.requestKey(), state, null, state, 200);
-        if (changed > 0) {
-            enqueue("SESSION", digest.substring(0, 26).toUpperCase(), 2, "SESSION_REVOKED",
+        if (changed > 0 && sessionId != null) {
+            enqueue("SESSION", sessionId, 2, "SESSION_REVOKED",
                     Map.of("reason", "logout"));
         }
         return new A1Dtos.LogoutResponse(requestId, state);

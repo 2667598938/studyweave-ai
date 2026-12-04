@@ -336,6 +336,66 @@ class A1FlowIntegrationTest {
                 .as("no original status for UNKNOWN").isTrue();
     }
 
+    /**
+     * A1R9-18/19: the relay must refuse a gapped event instead of applying it,
+     * and must not let a stale event roll the projection back.
+     */
+    @Test
+    @Order(8)
+    void relayRefusesGapsAndStaleEvents() {
+        relay.drainOnce(10_000); // clear pending from earlier tests
+
+        String aggregateId = Ulid.next();
+        insertOutbox(aggregateId, 1L);
+        assertThat(relay.drain(1000).projected()).isEqualTo(1);
+        assertThat(appliedVersion(aggregateId)).isEqualTo(1L);
+
+        // Gap: version 3 arrives while 2 is missing -> must not be applied.
+        insertOutbox(aggregateId, 3L);
+        OutboxRelay.Result gapped = relay.drain(1000);
+        assertThat(gapped.gap()).as("the gapped event is refused, not applied")
+                .isGreaterThanOrEqualTo(1);
+        assertThat(appliedVersion(aggregateId)).as("gap must not advance state").isEqualTo(1L);
+
+        Integer gapRows = jdbc.queryForObject("""
+                SELECT COUNT(*) FROM a1_projection_gap
+                WHERE aggregate_id = ? AND expected_version = 2 AND received_version = 3
+                """, Integer.class, aggregateId);
+        assertThat(gapRows).isEqualTo(1);
+
+        // Stale: another version 1 for the same aggregate -> OLD, no rollback.
+        // A different event_type is used because the unique key
+        // (env,type,id,version,event_type) already forbids the identical row.
+        insertOutbox(aggregateId, 1L, "TEST_EVENT_REPLAY");
+        OutboxRelay.Result stale = relay.drain(1000);
+        assertThat(stale.old()).isGreaterThanOrEqualTo(1);
+        assertThat(appliedVersion(aggregateId)).as("stale event must not change state")
+                .isEqualTo(1L);
+    }
+
+    private void insertOutbox(String aggregateId, long version) {
+        insertOutbox(aggregateId, version, "TEST_EVENT");
+    }
+
+    private void insertOutbox(String aggregateId, long version, String eventType) {
+        jdbc.update("""
+                INSERT INTO a1_outbox
+                  (event_key, environment, aggregate_type, aggregate_id,
+                   aggregate_version, event_type, payload, created_at)
+                VALUES (?,?,?,?,?,?,CAST(? AS JSON),?)
+                """, Ulid.next(), "local", "TEST_AGGREGATE", aggregateId, version,
+                eventType, "{\"k\":\"v\"}",
+                java.time.LocalDateTime.now(java.time.ZoneOffset.UTC));
+    }
+
+    private long appliedVersion(String aggregateId) {
+        java.util.List<Long> rows = jdbc.queryForList("""
+                SELECT applied_version FROM a1_projection_state
+                WHERE consumer = ? AND aggregate_type = 'TEST_AGGREGATE' AND aggregate_id = ?
+                """, Long.class, OutboxRelay.CONSUMER, aggregateId);
+        return rows.isEmpty() ? 0L : rows.get(0);
+    }
+
     @Test
     @Order(2)
     void legacyRoutesStayGone() throws Exception {
