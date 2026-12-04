@@ -54,6 +54,12 @@ class A1FlowIntegrationTest {
     @Autowired
     private SimulatedEmailSender mail;
 
+    @Autowired
+    private OutboxRelay relay;
+
+    @Autowired
+    private org.springframework.jdbc.core.JdbcTemplate jdbc;
+
     private static final String EMAIL =
             "it-" + UUID.randomUUID().toString().substring(0, 12) + "@example.com";
 
@@ -270,6 +276,64 @@ class A1FlowIntegrationTest {
 
         assertThat(accepted).as("accepted issues must equal the cap of 5").isEqualTo(5);
         assertThat(limited).as("the remaining callers must be rate limited").isEqualTo(5);
+    }
+
+    /**
+     * A1R9-17: duplicate delivery must not create a second projection row.
+     * The relay projects pending events once; a second drain finds nothing new,
+     * and the inbox row count equals the number of events actually projected.
+     */
+    @Test
+    @Order(6)
+    void inboxDeduplicatesReplays() {
+        int before = inboxRows();
+
+        int first = relay.drainOnce(100);
+        assertThat(first).as("the lifecycle should have produced at least one event")
+                .isGreaterThan(0);
+
+        // Compare the delta, not the global count: the isolated DB keeps rows
+        // from earlier runs, so an absolute assertion would be flaky.
+        int after = inboxRows();
+        assertThat(after - before).as("each projected event adds exactly one row")
+                .isEqualTo(first);
+
+        int second = relay.drainOnce(100);
+        assertThat(second).as("a second drain must project nothing new").isZero();
+        assertThat(inboxRows()).as("a replay must not add rows").isEqualTo(after);
+    }
+
+    private int inboxRows() {
+        Integer rows = jdbc.queryForObject(
+                "SELECT COUNT(*) FROM a1_inbox WHERE consumer = ?",
+                Integer.class, OutboxRelay.CONSUMER);
+        return rows == null ? 0 : rows;
+    }
+
+    /**
+     * A1R9-08: an UNKNOWN outcome must expose no original HTTP status, result code
+     * or result ref. The row is inserted directly because a real crash cannot be
+     * simulated in-process; the shape contract is what this asserts.
+     */
+    @Test
+    @Order(7)
+    void unknownReceiptExposesNoOutcome() throws Exception {
+        String key = "unknown-" + UUID.randomUUID().toString().replace("-", "");
+        jdbc.update("""
+                INSERT INTO a1_auth_receipts
+                  (environment, request_key, request_id, command, state, created_at)
+                VALUES (?,?,?,'register','UNKNOWN',?)
+                """, "local", key, Ulid.next(),
+                java.time.LocalDateTime.now(java.time.ZoneOffset.UTC));
+
+        MvcResult result = mvc.perform(get("/auth/receipts/" + key)).andReturn();
+        assertThat(status(result)).isEqualTo(200);
+        JsonNode body = body(result);
+        assertThat(body.get("state").asText()).isEqualTo("UNKNOWN");
+        assertThat(body.get("result_ref").isNull()).as("no result_ref for UNKNOWN").isTrue();
+        assertThat(body.get("result_code").isNull()).as("no result_code for UNKNOWN").isTrue();
+        assertThat(body.get("original_http_status").isNull())
+                .as("no original status for UNKNOWN").isTrue();
     }
 
     @Test

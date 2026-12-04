@@ -56,40 +56,43 @@
 | A1R9-05 | U64 最大值可读、超界拒绝 | 候选证据 | BIGINT UNSIGNED；G02 探针 |
 | A1R9-06 | 注册 201 仅 CREATED/NOT_CREATED | 候选证据 | 集成测试 201 断言 |
 | A1R9-07 | 注册 200 仅 ALREADY_CREATED/REAUTH_REQUIRED | 候选证据 | 集成测试 200 断言 |
-| A1R9-08 | UNKNOWN 无原 HTTP/code/result_ref | **未实现** | 回执无 UNKNOWN 状态路径 |
+| A1R9-08 | UNKNOWN 无原 HTTP/code/result_ref | 候选证据（形状） | begin 先写 UNKNOWN、终态再更新；测试断言三字段为空 |
 | A1R9-09 | 邮箱存在/不存在不可区分 | 候选证据 | issue 不查存在性；测试同形 |
 | A1R9-10 | 重放不发秘密 | 候选证据 | login 重放无 Set-Cookie；proof 单次 |
 | A1R9-11 | 匿名链不替代原 session | 候选证据 | 匿名 query 401 测试 |
-| A1R9-12 | 同一主体 cap 不超卖 | 部分 | 条件 UPDATE 已实现，缺并发压测 |
+| A1R9-12 | 同一主体 cap 不超卖 | 候选证据（并发） | 10 并发 → 恰好 5×202 + 5×429 |
 | A1R9-13 | FK 隐式锁双连接验证 | 探针 | G03 4/4 |
 | A1R9-14 | 死锁回滚后同键重试无 IO | 探针 | G03 4/4 |
-| A1R9-15 | 提交未知时查原回执 | **未实现** | 需事务恢复流程 |
+| A1R9-15 | 提交未知时查原回执 | 部分 | 已做到「先落回执再执行」，缺崩溃后人工恢复流程 |
 | A1R9-16 | 回调逆序不重取前置锁 | **未实现** | 需回调切片 |
-| A1R9-17 | inbox 与投影原子去重 | 探针 | G04 6/6（应用侧未接 inbox） |
+| A1R9-17 | inbox 与投影原子去重 | 候选证据 | G04 6/6 + `OutboxRelay` 幂等测试 |
 | A1R9-18 | 缺失事件拉快照不恢复撤销 | 探针 | G04 6/6 |
 | A1R9-19 | 无证据不生成新副作用 | 探针 | G04 6/6 |
 | A1R9-20 | 事件不含 OTP/Cookie/邮箱 | 探针 + 候选证据 | G04 拒绝 extra 字段；outbox payload 仅 id |
 | A1R9-21 | 未获渠道资格不启用真实发送 | **保持禁用** | 仅 `SimulatedEmailSender`，无网络调用 |
 | A1R9-22 | 合并 S7 路径/schema/锁图后冻结 | 部分 | G01 静态 4 PASS；冻结待 Owner |
 
-汇总：候选证据 10 条、探针覆盖 5 条、部分 2 条、未实现 4 条、保持禁用 1 条。
+汇总：候选证据 13 条、探针覆盖 4 条、部分 2 条、未实现 2 条、保持禁用 1 条。
 **0 条 PASS。**
 
 ## 3. 测试与运行证据
 
-`apps/core/src/test/java/com/studyweave/a1/A1FlowIntegrationTest.java`（4 个测试）：
+`apps/core/src/test/java/com/studyweave/a1/A1FlowIntegrationTest.java`（7 个测试）：
 
 1. `fullLifecycle`：bootstrap → issue → 错码 401 → 正确码 → register 201 → proof 复用 401 → login 200+HttpOnly → session 200 → login 重放无 cookie → register 重复 200 ALREADY_CREATED → logout REVOKED → 再 logout ALREADY_REVOKED → 撤销后 session 401。
 2. `legacyRoutesStayGone`：`POST /api/v1/auth/refresh` → 404。
 3. `anonymousQueryCannotImpersonateSession`：`?session_id=` → 401。
 4. `writeWithoutCsrfIsRejected`：无 CSRF 的 login → 403 `CSRF_REQUIRED`。
+5. `concurrentIssueRespectsCap`：10 个并发 issue，恰好 5 个 202、5 个 429（A1R9-12）。
+6. `inboxDeduplicatesReplays`：首次 drain 投影全部待处理事件，第二次为 0 且不增行（A1R9-17）。
+7. `unknownReceiptExposesNoOutcome`：UNKNOWN 回执查询返回空的 result_ref/result_code/original_http_status（A1R9-08）。
 
 执行结果（2026-12-04）：
 
 ```
 A0 StudyweaveA0ApplicationTests  Tests run: 2, Failures: 0, Errors: 0
-A1 A1FlowIntegrationTest         Tests run: 4, Failures: 0, Errors: 0
-合计 6/6 PASS
+A1 A1FlowIntegrationTest         Tests run: 7, Failures: 0, Errors: 0
+合计 9/9 PASS
 ```
 
 环境：JDK 21.0.2、Maven 3.8.7（wrapper，SHA-256 已固定）、MySQL 8.0.46（隔离库 `studyweave_a0`，127.0.0.1:13306）。
@@ -100,8 +103,8 @@ A1 A1FlowIntegrationTest         Tests run: 4, Failures: 0, Errors: 0
 1. **session-replacement 返回 501**：A1R9 无对应验收条目，且选择会话列表属于下一片；未假装实现。
 2. **proof 存在内存**：进程重启即失效，测试可接受，生产需落表；已在此注明。
 3. **CSRF 存在内存**：单实例假设；多实例需共享存储。
-4. **限流只按邮箱**：未按 IP/设备维度，`A1R9-12` 的并发压测未做。
-5. **inbox 未接**：G04 只验证了数据库层约束，应用侧消费者尚未实现，`A1R9-17~19` 不能算实现完成。
+4. **限流只按邮箱**：未按 IP/设备维度；单实例内 cap 的并发正确性已验证，多实例跨进程竞争未测。
+5. **inbox 已实现但未接调度器**：`OutboxRelay.drainOnce()` 为 pull 模式，测试直接调用；自动调度属启用决策，尚未授权。`A1R9-18/19` 仍只有探针证据。
 6. **时间统一 UTC**：DATETIME 存 UTC 字面值，读回按 UTC 解释；迁移脚本与查询均假设 UTC。
 7. **IsolationGuard 放宽**：允许"全部表均为本应用表 + 有 Flyway 成功历史"的库启动；未知表仍拒绝。该改动扩大了合法启动集合，需交叉复核。
 
@@ -109,7 +112,6 @@ A1 A1FlowIntegrationTest         Tests run: 4, Failures: 0, Errors: 0
 
 按 C5"每切片实测、提交、回读"继续：
 
-1. 补 A1R9-12 并发压测（同邮箱并发 issue，断言 cap 不破）；
-2. 实现 A1R9-08 的 UNKNOWN 回执路径；
-3. 接 inbox 消费者，闭合 A1R9-17~19；
-4. 以上完成后再请独立复核，任何一条都不由我方自签 PASS。
+1. 补 A1R9-18/19 的应用侧消费者行为（快照回退、旧事件无副作用）；
+2. A1R9-15 的崩溃后恢复流程（人工核账入口）；
+3. 以上完成后再请独立复核，任何一条都不由我方自签 PASS。

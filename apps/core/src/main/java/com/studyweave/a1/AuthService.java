@@ -115,6 +115,7 @@ public class AuthService {
         if (replay.isPresent()) {
             return replay.get();
         }
+        beginReceipt(req.requestKey(), "issue");
 
         Instant now = Instant.now();
         consumeBucket("issue:" + digest, now, ISSUE_CAP_PER_HOUR);
@@ -145,12 +146,12 @@ public class AuthService {
 
         A1Dtos.IssueResponse response = new A1Dtos.IssueResponse(
                 Ulid.next(), challengeId, "ACCEPTED", expiresAt, resendAt);
-        writeReceipt(req.requestKey(), "issue", "ACCEPTED", challengeId, "ACCEPTED", 202);
+        completeReceipt(req.requestKey(), "ACCEPTED", challengeId, "ACCEPTED", 202);
         return response;
     }
 
     private Optional<A1Dtos.IssueResponse> replayIssue(String requestKey) {
-        return receipt(requestKey).map(r -> new A1Dtos.IssueResponse(
+        return terminalReceipt(requestKey).map(r -> new A1Dtos.IssueResponse(
                 r.requestId(), r.resultRef(), "ACCEPTED",
                 Instant.now().plus(CHALLENGE_TTL), Instant.now().plus(RESEND_DELAY)));
     }
@@ -165,7 +166,7 @@ public class AuthService {
         require(req.requestKey() != null && req.requestKey().length() >= 16,
                 "INVALID_REQUEST", "request_key is required");
 
-        Optional<A1Dtos.ReceiptResponse> replay = receipt(req.requestKey());
+        Optional<A1Dtos.ReceiptResponse> replay = terminalReceipt(req.requestKey());
         if (replay.isPresent() && "VERIFIED".equals(replay.get().state())) {
             // A1R9-10: replaying a verify must not hand out another proof.
             return new A1Dtos.VerifyResponse(
@@ -173,6 +174,7 @@ public class AuthService {
                     replay.get().resultCode() == null ? "LOGIN" : replay.get().resultCode(),
                     null, Instant.now().plus(PROOF_TTL));
         }
+        beginReceipt(req.requestKey(), "verify");
 
         List<Map<String, Object>> rows = jdbc.queryForList("""
                 SELECT email_digest, email_display, code_hash, attempts, state, expires_at
@@ -217,7 +219,7 @@ public class AuthService {
                 new A1Dtos.VerifyResponse(Ulid.next(), next, proofRef, proofExpiry);
         // result_ref must stay a 26-char ULID per the contract; the proof itself
         // is deliberately not persisted in the receipt.
-        writeReceipt(req.requestKey(), "verify", "VERIFIED", challengeId, next, 200);
+        completeReceipt(req.requestKey(), "VERIFIED", challengeId, next, 200);
         return response;
     }
 
@@ -235,7 +237,7 @@ public class AuthService {
         require(req.privacyNoticeVersion() != null && req.privacyNoticeVersion().length() == 26,
                 "PRIVACY_NOT_ACCEPTED", "privacy_notice_version is required");
 
-        Optional<A1Dtos.ReceiptResponse> replay = receipt(req.requestKey());
+        Optional<A1Dtos.ReceiptResponse> replay = terminalReceipt(req.requestKey());
         if (replay.isPresent()) {
             A1Dtos.ReceiptResponse r = replay.get();
             boolean created = Integer.valueOf(201).equals(r.originalHttpStatus());
@@ -245,12 +247,13 @@ public class AuthService {
                     created ? null : "reauth");
         }
 
+        beginReceipt(req.requestKey(), "register");
         Proof proof = consumeProof(req.proofRef());
 
         Optional<Identity> existing = identity(proof.emailDigest());
         if (existing.isPresent()) {
             String requestId = Ulid.next();
-            writeReceipt(req.requestKey(), "register", "ALREADY_CREATED",
+            completeReceipt(req.requestKey(), "ALREADY_CREATED",
                     existing.get().publicId(), "ALREADY_CREATED", 200);
             return new A1Dtos.RegisterResponse(requestId, "ALREADY_CREATED",
                     "REAUTH_REQUIRED", existing.get().publicId(), "reauth");
@@ -276,14 +279,14 @@ public class AuthService {
         } catch (DuplicateKeyException race) {
             // Concurrent register for the same email: the other transaction won.
             Identity winner = identity(proof.emailDigest()).orElseThrow(() -> race);
-            writeReceipt(req.requestKey(), "register", "ALREADY_CREATED",
+            completeReceipt(req.requestKey(), "ALREADY_CREATED",
                     winner.publicId(), "ALREADY_CREATED", 200);
             return new A1Dtos.RegisterResponse(Ulid.next(), "ALREADY_CREATED",
                     "REAUTH_REQUIRED", winner.publicId(), "reauth");
         }
 
         String requestId = Ulid.next();
-        writeReceipt(req.requestKey(), "register", "CREATED", publicId, "CREATED", 201);
+        completeReceipt(req.requestKey(), "CREATED", publicId, "CREATED", 201);
         enqueue("USER", publicId, 1, "USER_REGISTERED",
                 Map.of("user_id", publicId, "provider", PROVIDER));
         return new A1Dtos.RegisterResponse(requestId, "CREATED", "NOT_CREATED", publicId, null);
@@ -296,13 +299,14 @@ public class AuthService {
         require(req != null && req.requestKey() != null && req.requestKey().length() >= 16,
                 "INVALID_REQUEST", "request_key is required");
 
-        Optional<A1Dtos.ReceiptResponse> replay = receipt(req.requestKey());
+        Optional<A1Dtos.ReceiptResponse> replay = terminalReceipt(req.requestKey());
         if (replay.isPresent()) {
             // A1R9-10: a replay must never mint a new session secret.
             return new LoginOutcome(new A1Dtos.LoginResponse(
                     replay.get().requestId(), "SESSION_CREATED", null, List.of()), null);
         }
 
+        beginReceipt(req.requestKey(), "login");
         Proof proof = consumeProof(req.proofRef());
         Identity identity = identity(proof.emailDigest())
                 .orElseThrow(() -> new A1Exception("IDENTITY_NOT_FOUND",
@@ -328,7 +332,7 @@ public class AuthService {
         sessions.add(new A1Dtos.SessionSummary(sessionId, now, keep ? absolute : idle, true));
 
         String requestId = Ulid.next();
-        writeReceipt(req.requestKey(), "login", "SESSION_CREATED", sessionId, "SESSION_CREATED", 200);
+        completeReceipt(req.requestKey(), "SESSION_CREATED", sessionId, "SESSION_CREATED", 200);
         enqueue("SESSION", sessionId, 1, "SESSION_CREATED",
                 Map.of("user_id", identity.publicId(), "strength", "EMAIL_LOW"));
         return new LoginOutcome(
@@ -374,15 +378,16 @@ public class AuthService {
         require(req != null && req.requestKey() != null && req.requestKey().length() >= 16,
                 "INVALID_REQUEST", "request_key is required");
 
-        Optional<A1Dtos.ReceiptResponse> replay = receipt(req.requestKey());
+        Optional<A1Dtos.ReceiptResponse> replay = terminalReceipt(req.requestKey());
         if (replay.isPresent()) {
             return new A1Dtos.LogoutResponse(replay.get().requestId(),
                     replay.get().resultCode() == null ? "ALREADY_REVOKED" : replay.get().resultCode());
         }
 
+        beginReceipt(req.requestKey(), "logout");
         String requestId = Ulid.next();
         if (cookieSecret == null || cookieSecret.isBlank()) {
-            writeReceipt(req.requestKey(), "logout", "ALREADY_REVOKED", null, "ALREADY_REVOKED", 200);
+            completeReceipt(req.requestKey(), "ALREADY_REVOKED", null, "ALREADY_REVOKED", 200);
             return new A1Dtos.LogoutResponse(requestId, "ALREADY_REVOKED");
         }
 
@@ -393,7 +398,7 @@ public class AuthService {
                 """, toDb(Instant.now()), environment, digest);
 
         String state = changed > 0 ? "REVOKED" : "ALREADY_REVOKED";
-        writeReceipt(req.requestKey(), "logout", state, null, state, 200);
+        completeReceipt(req.requestKey(), state, null, state, 200);
         if (changed > 0) {
             enqueue("SESSION", digest.substring(0, 26).toUpperCase(), 2, "SESSION_REVOKED",
                     Map.of("reason", "logout"));
@@ -494,6 +499,34 @@ public class AuthService {
                 version, eventType, json, toDb(Instant.now()));
     }
 
+    /**
+     * A receipt that reached a terminal state. An UNKNOWN row means a previous
+     * attempt did not finish, so it must not be replayed as if it were the answer
+     * (A1R9-08: UNKNOWN carries no original HTTP status, code or result ref).
+     */
+    private Optional<A1Dtos.ReceiptResponse> terminalReceipt(String requestKey) {
+        return receipt(requestKey).filter(r -> !"UNKNOWN".equals(r.state()));
+    }
+
+    /** Record intent before doing any work, so a crash leaves a visible UNKNOWN. */
+    private void beginReceipt(String requestKey, String command) {
+        jdbc.update("""
+                INSERT IGNORE INTO a1_auth_receipts
+                  (environment, request_key, request_id, command, state, created_at)
+                VALUES (?,?,?,?,'UNKNOWN',?)
+                """, environment, requestKey, Ulid.next(), command, toDb(Instant.now()));
+    }
+
+    /** Promote the intent row to its terminal outcome. */
+    private void completeReceipt(String requestKey, String state,
+                                 String resultRef, String resultCode, int httpStatus) {
+        jdbc.update("""
+                UPDATE a1_auth_receipts
+                SET state = ?, result_ref = ?, result_code = ?, original_http_status = ?
+                WHERE environment = ? AND request_key = ?
+                """, state, resultRef, resultCode, httpStatus, environment, requestKey);
+    }
+
     private Optional<A1Dtos.ReceiptResponse> receipt(String requestKey) {
         List<Map<String, Object>> rows = jdbc.queryForList("""
                 SELECT request_id, command, state, result_ref, result_code, original_http_status
@@ -511,17 +544,6 @@ public class AuthService {
                 (String) r.get("result_ref"),
                 (String) r.get("result_code"),
                 status == null ? null : status.intValue()));
-    }
-
-    private void writeReceipt(String requestKey, String command, String state,
-                              String resultRef, String resultCode, int httpStatus) {
-        jdbc.update("""
-                INSERT INTO a1_auth_receipts
-                  (environment, request_key, request_id, command, state,
-                   result_ref, result_code, original_http_status, created_at)
-                VALUES (?,?,?,?,?,?,?,?,?)
-                """, environment, requestKey, Ulid.next(), command, state,
-                resultRef, resultCode, httpStatus, toDb(Instant.now()));
     }
 
     private static String normalizeEmail(String raw) {
