@@ -3,10 +3,13 @@
   "workbuddy_local_commits": [
     "20cfbaf",
     "38bdd03",
-    "d4aa893"
+    "d4aa893",
+    "a9a9c9c",
+    "4b1d3e3"
   ],
   "remote_push": "BLOCKED_502 (github.com and api.github.com return 502 in sandbox; token valid per connector gateway HTTP 200; not an auth failure)",
   "control_claim": "BLOCKED_BOTH_ACK_REQUIRED (ChatGPT ACK not registered in CONTROL-STATE rev 1)",
   "a1_state": "PREP_DOCUMENTED_NOT_FROZEN (contract convergence at c4-preparation/WorkBuddy/, no business code, no gate closure)",
-  "token_usage": "no observed incremental deduction available; cost ledger unchanged per observed-only policy"
+  "token_usage": "no observed incremental deduction available; cost ledger unchanged per observed-only policy",
+  "a0_regression": "infra-regression.sh 10/10 PASS (real syntax bug found and fixed); core tests 2/2 PASS; readiness UP"
 }
