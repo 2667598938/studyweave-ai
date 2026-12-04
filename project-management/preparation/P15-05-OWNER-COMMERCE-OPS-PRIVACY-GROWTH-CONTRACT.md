@@ -1,0 +1,14 @@
+# P15-05 O16–18/O20–24 商业、工程证据、运维、隐私与增长候选合同
+继承P13商业、P14隐私、P15-02审批、P15-03质量及P15-04联合发布；24项Owner跨域原整改逐项见P15-05-OWNER-CROSS-REMEDIATION-ROUTING.csv（e30712052d13f6df10fc0d0e3ddf7da0829a5255），均OPEN/NOT_RUN。不扩大实施。
+## 1 O16–18真实商业
+P13唯一商品/合同、订单资金、YC账本合同为具体工程候选。O16工作台只草稿、成本模拟、合格商品/权益版本审批，不能直接余额/付款；四档及43权益、月度/增益稳定义务，不以等级数字自动授权。O17按订单、付款、退款、义务、回执五层对账；实际原币整数本金及真实采购精度分开；未决原款/退款/hold不能重发或填0，客服不代裁决。O18唯一grant/lot/ledger及He/Hr互斥、FEFO完整价格路径、稳定义务、永久免扣原execution栅栏；工作AI正常计量个人扣0，教师/学生非工作角色不继承。资金、YC、平台成本、资源各量纲不混。配置只影响合法新报价，不破坏原承诺，真实渠道、财税、资质、独审、人员和测试仍阻断；不接真实服务。
+## 2 O20工程证据
+TASK-REGISTER、IMPLEMENTATION-QUEUE、授权、独立产品签核、固定Git commit/tree、真实构建/测试/环境原件、S7阻断分别为权威。O20只投影及合法验收申请，不从UI/AI刷新自动运行CI或领取任务。历史owner_work_items UQ(work_key),package_id/level/state/commit/version仅研发候选；owner_delivery_evidence UQ(work_id,artifact_sha256),result,verified_by旧users FK需管理主体修订，上传/摘要非通过。交付绑定task/delivery/parent+head/scope/lock/环境/真实执行者/日志及test revision，独立审计需真实复现、证据hash、失败及未执行，重测新revision、保留旧结论。产品66/67、Owner23/24；阶段归档数非冻结或实现比率；工程分母未冻结不报综合百分比。历史10暂停由现行仅A0预检例外覆盖，AUTH-A1须真实A0审计/合同冻结/新授权。依赖缺项或环、未知拒领取。
+## 3 O21运行、事故及恢复
+拓扑稳定service/instance/dependency/env/region/build/config/责任域/实际证据及水位，现行D0 Java21/MySQL8，不从O21历史PostgreSQL候选替换选型。健康、业务可用、数据质量、发布、事故及操作独立。失联UNKNOWN不显示全绿，健康恢复非模型/资格恢复。SLO/预算依据真实定义及成熟分母；100请求成功90、失败5、未知5→整体成功率区间90–95%，可判定90/95另列；未知总体拒算。P95原样本或可合并直方图，禁止平均实例P95；候选99.9%非SLA。脱敏结构日志、trace、审计、业务回执分开，固定白名单、限基数/速率/保留；不记录OTP、token、密钥、prompt、答案、私人附件。原owner_incidents UQ(dedup_key),service,severity,state,assignee_id旧users FK；候选env/domain/root correlation/incident/obligation分别稳定，O08教学/O22安全/O23隐私/O04工单独立。报警按事件/窗口/规则/影响去重，通知非处理，严重度非独审授权。应急仅原批准E，真实权威阻新、排空/传播/修复/审核/恢复各轴，未决不关，迟到证据重开。容量及备份按真实RTO/RPO和恢复测试，不猜承诺；隔离恢复、当前授权/墓碑/账本水位、逐义务校验才切流。
+## 4 O23治理
+真实处理活动注册purpose/subject/category/source/receiver/region/legal basis/field/retention/lineage/域责任，目录≠许可。Core唯一当前授权与RightsCase父头，原域实际清理；P14统一导出、注销、删除与合法受限留存。旧owner_privacy_requests强制user/due_at不足表达注销/匿名或未知期限，禁止造活动主体或法律截止。屏障、墓碑、在途闭合、真实库存、逐目标清理回执、外部副本独立；备份恢复不复活。Owner默认仅脱敏投影，用户必要权利无需自由裁量；高风险跨用户访问另审。供应商、真实地区、法律与出境独立，未知拒新，PRIVATE训练/评测禁。隐私事故真实报告独立法定义务，不等待内部审批；O21/O22/O23原权威。
+## 5 O24活动与实验
+原owner_growth_experiments UQ(experiment_key,revision),metric_key/allocation_basis_points/eligibility_policy，assignments UQ(experiment_id,user_id)缺真实固定随机分组与独立曝光/退出，S6扩展需冻结实验身份、分配世代/subject、arm/实际exposure、protocol及metric/guardrail。rollout_id与experiment_id不同，配置/设备/登录不能重新随机；分组、资格、曝光、行为、结果、撤回独立。版本更改不静默改变试验口径；预先冻结假设、主要指标/分母/成熟期/样本/统计方法、停止护栏；报告SRM、缺失、污染、不确定性，灰度或相关非因果。盲测题族与公共RAG/实验隔离。活动稳定(env,campaign,beneficiary,benefit,occurrence)，revision只证据；宣传/报名/领取/发放分轴，原P13预算S+H+M≤cap，未知拒新。三天本地模型免扣仅候选活动，不扩外部/资格、不暗扣或后补；实际费用、真实账本与承诺保留。停止阻新而不没收原权益；邀请不取通讯录/默认营销，真实商业未验。
+## 6 验收
+验证原资金/YC/成本精确量纲及预算、版本与活动并发、真实分组/曝光/SRM及缺失、O20证据完整性/越权、O21未知及恢复、O23各用途/撤权与事故、跨域相关ID及原义务、单Owner审批。24整改分别给P16的API/DDL/事务/权限/冲突/发布，原Q7/LEARN-CROSS/OWNER-CROSS/S7全部保留。实际NOT_RUN。
