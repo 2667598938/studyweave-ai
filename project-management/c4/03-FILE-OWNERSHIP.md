@@ -1,22 +1,22 @@
-# C5 文件所有权与冲突控制（GLM 50 / ChatGPT 27）
-Owner 2026-12-04 批准。当前基线 dfbbe01839d0351e90518528ee465c93f84251c7；依据 [02-TASK-OWNERSHIP.json](02-TASK-OWNERSHIP.json)。本次只改变工程责任，不改变原任务/合同/依赖/验收/启用权限；不覆盖未提交本地成果。WorkBuddy停止新增写入、GLM接管的实际本地状态待其自行核实，不以ACK作为开发审批。
+# C5 文件所有权与冲突控制（Kuka-T 50 / ChatGPT 27）
+Owner 2026-12-05 确认更换执行模型，沿用2026-12-04批准的50/27分工。当前基线 51fde7a0009908ce09ba416e2bf492981c486b8b；依据 [02-TASK-OWNERSHIP.json](02-TASK-OWNERSHIP.json)。本次只改变工程责任，不改变原任务/合同/依赖/验收/启用权限；不覆盖未提交本地成果。原WorkBuddy及GLM应停止对同一工作树/共享文件的新增写入，Kuka-T接管与本地状态待实际核实，不以ACK作为开发审批。
 
 |路径或职责|写入责任|
 |---|---|
-|apps/core/src/main/java/com/studyweave/a0/**、a1/**|GLM，保留已存在成果|
-|后续认证、账户安全、学习计划、知识中心、主动学习、错题复测、学情、个人图谱、可信答案、教学质量事故、版本管理及研发管理的任务专属实现和测试|GLM，按原任务合同与实际目录划分；不能以目录猜测为由覆盖另一代理代码|
-|apps/core/src/main/resources/**、apps/core/pom.xml、mvnw、.mvn/**、apps/web/**、infra/**、tests/evidence/**|GLM主集成；ChatGPT核心变更通过独立分支或补丁交付，接口、依赖、迁移和应用集成统一由GLM处理|
-|apps/core/src/main/java/com/studyweave/domain/**|按当前77项任务归属拆分，GLM负责50项的专属业务文件；ChatGPT负责27项中的核心领域文件，不将整个domain目录一刀切独占|
-|packages/engines/**、knowledge-assets/**|ChatGPT主责专业动画、实验计算、知识资产核心标准和引擎；GLM负责知识中心等获准任务的消费、适配及专属UI/API。共享知识资产/引擎文件保持单写者|
-|AI核心协议转换、模型调度、深度工具绑定、复杂账本、支付、评分、同步、隐私等27项中的核心专属实现|ChatGPT；GLM做适配、UI、集成及交叉验证|
-|c4-preparation/WorkBuddy/**|保留历史，GLM接管可追加其证据或在c4-preparation/GLM/**新建记录，不篡改原历史|
+|apps/core/src/main/java/com/studyweave/a0/**、a1/**|Kuka-T，保留已存在成果|
+|后续认证、账户安全、学习计划、知识中心、主动学习、错题复测、学情、个人图谱、可信答案、教学质量事故、版本管理及研发管理的任务专属实现和测试|Kuka-T，按原任务合同与实际目录划分；不能以目录猜测为由覆盖另一代理代码|
+|apps/core/src/main/resources/**、apps/core/pom.xml、mvnw、.mvn/**、apps/web/**、infra/**、tests/evidence/**|Kuka-T主集成；ChatGPT核心变更通过独立分支或补丁交付，接口、依赖、迁移和应用集成统一由Kuka-T处理|
+|apps/core/src/main/java/com/studyweave/domain/**|按当前77项任务归属拆分，Kuka-T负责50项的专属业务文件；ChatGPT负责27项中的核心领域文件，不将整个domain目录一刀切独占|
+|packages/engines/**、knowledge-assets/**|ChatGPT主责专业动画、实验计算、知识资产核心标准和引擎；Kuka-T负责知识中心等获准任务的消费、适配及专属UI/API。共享知识资产/引擎文件保持单写者|
+|AI核心协议转换、模型调度、深度工具绑定、复杂账本、支付、评分、同步、隐私等27项中的核心专属实现|ChatGPT；Kuka-T做适配、UI、集成及交叉验证|
+|c4-preparation/WorkBuddy/**、c4-preparation/GLM/**|保留既有历史及证据；Kuka-T可在既有交接文档追加明确署名的进展或在c4-preparation/Kuka-T/**新建记录，不篡改原历史|
 |tools/independent-audit/**、独立审计分支reports/**|ChatGPT独立审计职责；本次不修改审计工具或报告|
 |engineering-spec/**、原任务池及原验收表|原合同保护，禁止未经授权更改|
 |project-management/c4/**|已获准的责任与交接规范由协调者更新；其他控制文件保留历史，禁止双写或伪造ACK|
 
 ## 实施原则
-- GLM在现有获准分支 development/chatgpt-c4-core 继续，不重置、不强推、不写main。ChatGPT核心业务交付在独立开发分支/补丁中，不与GLM同时写入共享业务文件。未创建新核心分支属于本次范围之外。
+- Kuka-T在现有获准分支 development/chatgpt-c4-core 继续，不重置、不强推、不写main。ChatGPT核心业务交付在独立开发分支/补丁中，不与Kuka-T同时写入共享业务文件。现有核心分支/补丁保留，核实实际HEAD后集成；本次不新建或改写任何核心开发分支。
 - 责任以任务ID为准，目录是实际文件分工的辅助说明。每切片自动用git diff记录文件；没有真实重叠时不需要逐文件领取/审批。确有重叠，仅协调相同文件及共享接口的单一写者，其余工作继续。
-- 跨领域合同由原权威约束，候选实现不得作为正式启用或验收。独立复验方不得对自己编写的代码自签；GLM负责实现的任务由ChatGPT独立审核，ChatGPT负责实现的任务由GLM交叉审核并保留Owner原最终验收权。
-- 原控制账本和C4/C5旧身份检查工具是历史辅助，不是现行门禁；旧工具不认识GLM，不得作为当前责任权威或强制执行。保留历史记录，不伪造ACK，不要求另建控制系统。
+- 跨领域合同由原权威约束，候选实现不得作为正式启用或验收。独立复验方不得对自己编写的代码自签；Kuka-T负责实现的任务由ChatGPT独立审核，ChatGPT负责实现的任务由Kuka-T交叉审核并保留Owner原最终验收权。
+- 原控制账本和C4/C5旧身份检查工具是历史辅助，不是现行门禁；旧工具不认识Kuka-T，不得作为当前责任权威或强制执行。保留历史记录，不伪造ACK，不要求另建控制系统。
 - 任何新任务ID、新产品能力、真实服务或生产授权均不由本文件产生。
