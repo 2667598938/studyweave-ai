@@ -1,3 +1,6 @@
+# P14-06 服务域工程候选交接已归档（6/6，正式冻结及真实验收未完成）
+[交接](preparation/P14-06-SERVICE-HANDOFF-AND-OPEN-GATES.md) ecf8c92914e93fed80e0ad7cb1099c52033d3055；[132项综合源锁](preparation/P14-SOURCE-LOCK.csv) 01c746cf7b74a07eac08ef93ff6c7f1071b67e70。1448原验收登记（含18条自习室后签补充）、319支持记录、17/17前序产物再次回读一致。P14-02招生复试调剂ec8576e398c88262d8dc2bcafc68296f8e2caea1、P14-03机试面试3b9244c32a8faad5899001c876cbef5a29432eb1、P14-04社区自习室教师50361300695c904cc1c0189a644b05a8b60bc274、P14-05通知客服ded4b74a62ceacfc0d052d5a51a27adfa1823c58与隐私公开引导b66bf2d809c8e03f677fa6b504f28607e7d1d995。实际软件验收均NOT_RUN，原门及A1 BLOCKED保持。P13/P14准备切片11/11；后续P15-01待领取，P16全局收敛，P17最终Muse交接。未启动Muse、未修改main。
+
 # P14-01 服务/通知/隐私及公开引导原件与1430验收追踪已核验
 [输入边界](preparation/P14-01-SERVICE-INPUT-BOUNDARY.md) 1ae2dc192878b4963f4b78460f307ac05fae49af，四组原验收、29专题/交叉合同签核定位、160支持记录。真实验收全NOT_RUN，P14-02招生/复试/调剂。原门保持。
 
