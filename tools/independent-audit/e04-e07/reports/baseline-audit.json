@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "kind": "STATIC_AND_REFERENCE_AUDIT_NOT_SOFTWARE_ACCEPTANCE",
+  "control_sha": "d6b256c5e1abf688c99378def9e182da1c255b13",
+  "development_sha": "21bd8fbdee3b4e8512c91a1fce87bf39b17e832c",
+  "source": {
+    "pages": {
+      "path": "research-archive/product-mainline/OWNER-19-R2-fullstack-R4/original/05-page-family-binding.csv",
+      "git_blob_sha": "868b499e1abc8b40dbf64261ba5b90f145341e1a"
+    },
+    "components": {
+      "path": "research-archive/product-mainline/OWNER-19-R2-fullstack-R4/original/06-user-component-register.csv",
+      "git_blob_sha": "b50d3512e6138bf810e7ed6809f311fc1a88be2b"
+    },
+    "properties": {
+      "path": "research-archive/product-mainline/OWNER-19-R2-fullstack-R4/original/07-component-property-review.csv",
+      "git_blob_sha": "ce63f3bc54536f0ac9d1991dfd9b1b75e090690f"
+    },
+    "visual": {
+      "path": "research-archive/LEARN-CROSS/R2/06-visual-acceptance.csv",
+      "git_blob_sha": "286fe246b4c7682935677422ba3c5a791dcd9d83"
+    },
+    "actions": {
+      "path": "project-management/preparation/P16-04-ACTION-PERMISSION-CANDIDATES.csv",
+      "git_blob_sha": "b6b0c382a61dfc99a8ae6d0214382ee337735d52"
+    },
+    "actionTrace": {
+      "path": "project-management/preparation/P11-04-144-ACTION-CLOSURE-TRACE.csv",
+      "git_blob_sha": "c7ec346315e6c7a6632fa84477c67f83a460e111"
+    },
+    "sources": {
+      "path": "research-archive/LEARN-CROSS/R11/scope/sources.csv",
+      "git_blob_sha": "a6727988b898b8000c575be8f8f59c3f5f63b182"
+    },
+    "scope": {
+      "path": "research-archive/LEARN-CROSS/R11/scope/SHMTU804-2027.csv",
+      "git_blob_sha": "fd0f27c0c53113033ab48610c7b6cbc4f41f1ae2"
+    },
+    "papers": {
+      "path": "research-archive/LEARN-CROSS/R11/papers/408-2019.csv",
+      "git_blob_sha": "dddd1650131568f1513bd29ccb0007e26a20bbc4"
+    },
+    "knowledge": {
+      "path": "research-archive/LEARN-CROSS/R11/knowledge/ledger.csv",
+      "git_blob_sha": "74a5bd79128a0cbdb9d4f79276a657eb9e726ab0"
+    },
+    "quality": {
+      "path": "engineering-spec/product-freeze/reviews/KNOWLEDGE-ASSET-quality-gates.csv",
+      "git_blob_sha": "9d6d77ff584bca89f960ecf0680ae0bfe875a5eb"
+    },
+    "scenes": {
+      "path": "project-management/preparation/P9-03-SCENE-EXECUTION-MATRIX.csv",
+      "git_blob_sha": "e39cb95b02500edd348bb8f8fc3064fbbd17de4e"
+    },
+    "modelVisual": {
+      "path": "project-management/preparation/P9-03-MODEL-VISUAL-TRACE.csv",
+      "git_blob_sha": "de9b826423b74c4e720e63fdeb9fe5163265b99f"
+    },
+    "lru": {
+      "path": "research-archive/LEARN-CROSS/R11/engine/lru-trace.json",
+      "git_blob_sha": "6bb19b2937f58f09001f659c1d58ea79dc6f208b"
+    }
+  },
+  "E04": {
+    "page_bindings": 108,
+    "distinct_pages": 59,
+    "user_pages": 35,
+    "owner_pages": 24,
+    "registered_components": 143,
+    "property_candidates": 437,
+    "property_statuses": {
+      "CANDIDATE_NOT_RUN": 437
+    },
+    "learning_visual_criteria": 22,
+    "actual_browser_coverage": null,
+    "declared_pixel_comparisons": null
+  },
+  "E05": {
+    "action_groups": 144,
+    "trace_groups": 144,
+    "boundaries": {
+      "PREVIEW": 30,
+      "HUMAN": 17,
+      "DIRECT": 3,
+      "READ": 23,
+      "MIXED": 7,
+      "UI": 2,
+      "DRAFT_OR_PREVIEW": 25,
+      "HUMAN_REVIEW": 3,
+      "APPROVAL_PREVIEW": 31,
+      "HUMAN_EMERGENCY": 3
+    },
+    "freeze_states": {
+      "UNFROZEN: per-intent schema+handler+permission+fixture required": 144
+    },
+    "actual_states": {
+      "NOT_RUN": 144
+    },
+    "declared_intent_cases": null,
+    "actual_action_coverage": null
+  },
+  "E06": {
+    "source_registrations": 7,
+    "university_scope_modules": 9,
+    "university_scope_release": {
+      "BLOCKED": 9
+    },
+    "paper_topic_rows": 47,
+    "paper_reference_states": {
+      "PARTIAL_REFERENCE": 19,
+      "TOPIC_ONLY": 28
+    },
+    "knowledge_drafts": 7,
+    "knowledge_states": {
+      "DRAFT_UNREVIEWED": 7
+    },
+    "subjects_in_draft_ledger": [
+      "408",
+      "CT",
+      "MA1",
+      "MA2",
+      "EN1",
+      "EN2",
+      "POL"
+    ],
+    "quality_gates": 12,
+    "formal_syllabus_coverage": null,
+    "full_paper_verified": null,
+    "declared_asset_checks": null
+  },
+  "E07": {
+    "scene_candidates": 43,
+    "model_reference_rows": 15,
+    "visual_trace_rows": 22,
+    "reference_oracles": [
+      "LRU",
+      "FIFO",
+      "DIRECT_CACHE",
+      "SIGNED_ADD",
+      "STACK"
+    ],
+    "reference_lru": {
+      "steps": 12,
+      "matched": 12,
+      "faults": 9,
+      "replacements": 5,
+      "match": true,
+      "capacity": 4,
+      "actual_software_acceptance": "NOT_RUN"
+    },
+    "declared_model_checks": null,
+    "actual_engine_coverage": null
+  },
+  "issues": [],
+  "limitations": [
+    "No browser, screenshots, live AI handlers, published curriculum, real engine or production accessed.",
+    "Raw RGBA comparison is bounded offline input comparison, not browser screenshot capture or full accessibility review.",
+    "Action and asset declarations are evidence-completeness checks, not verified authority, approval, billing or release.",
+    "R11 804 scope is institution-specific; 2019 408 entries are topic/reference rows, not verified complete exam; seven drafts are not complete courses.",
+    "Reference algorithms are bounded educational models; compare real run exports only after provenance review."
+  ],
+  "self_test": {
+    "assertions": 24,
+    "status": "PASS"
+  }
+}
