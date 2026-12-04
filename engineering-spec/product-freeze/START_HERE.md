@@ -1,3 +1,6 @@
+## P12 个人知识管理六族候选交接（工程准备）
+[六切片交接及开放门](../../project-management/preparation/P12-06-KNOW-HANDOFF-AND-OPEN-GATES.md) · [54项源锁](../../project-management/preparation/P12-SOURCE-LOCK.csv)。472原验收实际全NOT_RUN，图谱R2签核及原安全门保留。
+
 ## P11 AI原生系统六族候选交接（工程准备）
 [六切片交接及开放门](../../project-management/preparation/P11-06-AI-HANDOFF-AND-OPEN-GATES.md) · [65项源锁](../../project-management/preparation/P11-SOURCE-LOCK.csv)。482原验收实际全NOT_RUN，144动作未授权未冻结，产品签核与原门保持。
 
