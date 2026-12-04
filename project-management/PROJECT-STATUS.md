@@ -1,3 +1,6 @@
+# P11-02 全局运行时/模型路由/统一计量候选已核验
+[96原矩阵追踪](preparation/P11-02-RUNTIME-ROUTING-TRACE.csv) 2d20ba13531f15a8ae586aebb46879101f5ca934；[工程合同](preparation/P11-02-RUNTIME-ROUTING-BILLING-CONTRACT.md) 494b231c469d98715abbd9c79277ee467d606a24，两文件回读一致。后签默认智能仅本地、核验前仅状态、稳定execution、Owner个人扣0、混合根预算迁移前逐步许可；02C/S5报价路由重叠待统一。P11-03上下文及记忆。真实验收NOT_RUN，原门保持。
+
 # P11-01 AI六族输入与482原验收追踪已核验
 [18源锁](preparation/P11-01-AI-SOURCE-LOCK.csv) f63c02410f0091e55b7fc356fd318c471dff67b7；[482原验收](preparation/P11-01-AI-ACCEPTANCE-TRACE.csv) 397fddc8bc8cd604fbea7ab8cbbba86b876c6676；[权威边界](preparation/P11-01-AI-INPUT-BOUNDARY.md) 5a81901a0675508bf6a6bbbe498fff982ddf1bae。六族原签核/合同/验收来源齐全；族内ID唯一，列宽异常0，全NOT_RUN。P11-02模型与报价/本地执行和流式运行；144原动作未授权未冻结，原门保持。
 
