@@ -1,3 +1,6 @@
+# DEV-01–04 执行增补
+当前任务不变：按[Muse入口](MUSE-START-HERE.md)先A0预检和实际实施。适用[连续执行/恢复](../project-management/development/DEV-01-CONTINUOUS-EXECUTION-AND-RESUME.md)、[证据进度](../project-management/development/DEV-02-PROGRESS-AND-TRACEABILITY.md)、[视觉](../project-management/development/DEV-03-VISUAL-AND-BROWSER-ACCEPTANCE.md)、[测试交付](../project-management/development/DEV-04-TEST-QUALITY-AND-DELIVERY.md)。四份规范不新增全局阻断，不修改授权、队列或原门状态。继续已获准的开发，不开P18。
+
 # 当前下一任务 · Muse 自主连续开发
 新[授权](../project-management/D0-MUSE-CONTINUOUS-DEVELOPMENT-20261204.md)及[队列](../project-management/IMPLEMENTATION-QUEUE.json)生效后，从[Muse入口](MUSE-START-HERE.md)先执行A0预检及实际开发；其余已批准功能均已授权合同收敛和条件实施。真实依赖与独立验收通过后自动进入下一合格切片，不向Owner重复申请；单项阻断不阻无依赖任务。每轮更新开发分支证据、核远端SHA。保留安全/生产门及未批Q7。以下为历史交接。
 
