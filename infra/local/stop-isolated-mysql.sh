@@ -21,7 +21,7 @@ verify_pid() {
   CMDLINE="/proc/$PID/cmdline"
   [ -r "$CMDLINE" ] || return 1
   # cmdline args are NUL-separated; tr to spaces then match both markers.
-  ARGS="$(tr '\0' ' ' < "$CMDLINE"")"
+  ARGS="$(tr '\0' ' ' < "$CMDLINE")"
   case "$ARGS" in
     *mysqld*) ;;
     *) return 1 ;;
