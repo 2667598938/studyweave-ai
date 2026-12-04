@@ -36,9 +36,13 @@ public class AuthController {
     static final String COOKIE = "sw_a1_session";
 
     private final AuthService service;
+    private final boolean cookieSecure;
 
-    public AuthController(AuthService service) {
+    public AuthController(AuthService service,
+                          @org.springframework.beans.factory.annotation.Value(
+                                  "${studyweave.a1.cookie-secure:false}") boolean cookieSecure) {
         this.service = service;
+        this.cookieSecure = cookieSecure;
     }
 
     @GetMapping("/bootstrap")
@@ -80,7 +84,9 @@ public class AuthController {
         if (outcome.cookieSecret() != null) {
             ResponseCookie cookie = ResponseCookie.from(COOKIE, outcome.cookieSecret())
                     .httpOnly(true)
-                    .secure(false) // local isolated run over loopback only; TLS is a deployment concern
+                    // Configurable: false only for the loopback candidate run.
+                    // Any real deployment must set studyweave.a1.cookie-secure=true.
+                    .secure(cookieSecure)
                     .sameSite("Lax")
                     .path("/auth")
                     .maxAge(Duration.ofHours(12))
@@ -106,6 +112,7 @@ public class AuthController {
         A1Dtos.LogoutResponse response = service.logout(secret, request);
         ResponseCookie cleared = ResponseCookie.from(COOKIE, "")
                 .httpOnly(true)
+                .secure(cookieSecure)
                 .sameSite("Lax")
                 .path("/auth")
                 .maxAge(Duration.ZERO)

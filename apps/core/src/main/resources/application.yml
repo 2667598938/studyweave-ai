@@ -77,3 +77,6 @@ spring:
 studyweave:
   a1:
     enabled: true
+    # Loopback candidate only. Set true wherever TLS terminates in front.
+    cookie-secure: false
+    resend-delay-seconds: 60

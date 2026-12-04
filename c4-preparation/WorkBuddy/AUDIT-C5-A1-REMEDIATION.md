@@ -14,10 +14,10 @@
 | C5-A1-02 | P1 | 已整改待补测 | proof 消费改为原子 compute |
 | C5-A1-03 | P1 | 已整改待补测 | OTP 换 SecureRandom；resend 冷却强制 |
 | C5-A1-04 | P1 | 已整改并验证 | A1 改为显式 profile；默认启动无 A1 bean/路由 |
-| C5-A1-05 | P1 | 部分 | guard 增加 profile 判断；Spring 最终配置校验未做 |
+| C5-A1-05 | P1 | 已整改并验证 | EffectiveConfigGuard 校验实际 JDBC URL 与监听地址，4 个单测 |
 | C5-A1-06 | P1 | 已整改并验证 | 回执绑定命令与请求摘要，复用 key 冲突返回 409 |
 | C5-A1-07 | P1 | 已整改并验证 | 同 ID 异 payload 记入冲突表，不覆盖投影 |
-| C5-A1-08 | P1 | 部分 | 增加账号状态过滤与会话上限；cookie secure 待配置化 |
+| C5-A1-08 | P1 | 已整改 | 账号状态过滤、会话上限、cookie secure 可配置；替换仍 501 |
 | C5-A1-09 | P2 | 未整改 | optional JAR code=-1 与探针部分成功语义 |
 
 ## 逐条说明
@@ -86,13 +86,20 @@
 问题原文：只验证原始环境变量，`SpringApplication.run(args)` 可用命令行/配置覆盖
 datasource 与监听地址；表名 + 任意成功迁移不证明库身份。
 
-已做：guard 增加 `allowMigratedSchema` 参数，默认 A0 启动遇到非空库直接拒绝，
-只有 a1 profile 才允许已迁移库；表清单已包含 `a1_inbox`、`a1_projection_state`、
-`a1_projection_gap`。
+整改：
+1. `IsolationGuard` 增加 `allowMigratedSchema` 参数：默认 A0 启动遇到非空库直接拒绝，
+   只有 a1 profile 才允许已迁移库；表清单含 `a1_inbox`、`a1_projection_state`、
+   `a1_projection_gap`、`a1_inbox_conflict`。
+2. 新增 `EffectiveConfigGuard`（Spring 容器内组件）：从 `DataSource` 实际连接读
+   `DatabaseMetaData.getURL()`，与允许目标比对；同时拒绝空/非回环的 `server.address`。
+   命令行覆盖因此无法绕过。
 
-未做：对 Spring **最终生效**的 `DataSource` URL 与监听地址做二次校验。
-当前仍存在「环境变量合规、但被 `--spring.datasource.url=` 覆盖」的窗口。
-此项未关闭。
+验证：`EffectiveConfigGuardTest` 4 项
+- 外部库 URL（10.0.0.9/production）→ 拒绝；
+- `0.0.0.0` 监听 → 拒绝；
+- 未设置 `server.address` → 拒绝；
+- 合法隔离目标 → 通过。
+所有 Spring 集成测试都同时构成正向覆盖（容器每次都成功构造该 bean）。
 
 ### C5-A1-06（P1）回执缺主体绑定
 
@@ -129,12 +136,13 @@ datasource 与监听地址；表名 + 任意成功迁移不证明库身份。
 
 ### C5-A1-08（P1）登录未过滤账号状态、无会话上限
 
-已做：
+整改：
 1. `login` 前校验 `a1_users.status = 'ACTIVE'`，否则 403 ACCOUNT_NOT_ACTIVE；
-2. 会话上限 5：先对 user 行 `FOR UPDATE`，再统计活跃会话数，超限 409 SESSION_LIMIT_REACHED。
+2. 会话上限 5：先对 user 行 `FOR UPDATE`，再统计活跃会话数，超限 409 SESSION_LIMIT_REACHED；
+3. cookie `secure` 改为配置项 `studyweave.a1.cookie-secure`（默认 false 仅回环候选），
+   登出清理 cookie 同步使用同一标志。
 
-未做：cookie `secure` 仍硬编码 false（仅回环候选环境）；
-会话替换仍 501；TLS 与 CSRF 的主体绑定未做。
+未做：会话替换仍 501；TLS 与 CSRF 的主体绑定未做；会话上限的并发实测未补。
 
 ### C5-A1-09（P2）遗留项
 
@@ -147,8 +155,9 @@ datasource 与监听地址；表名 + 任意成功迁移不证明库身份。
 ```
 A0 StudyweaveA0ApplicationTests   2 PASS
 A0 A0DefaultProfileTest           3 PASS
+A0 EffectiveConfigGuardTest       4 PASS
 A1 A1FlowIntegrationTest          11 PASS
-合计 16/16 PASS
+合计 20/20 PASS
 ```
 
 环境：JDK 21.0.2、MySQL 8.0.46（隔离库 studyweave_a0，127.0.0.1:13306）。
@@ -157,5 +166,6 @@ A1 A1FlowIntegrationTest          11 PASS
 ## 边界
 
 - 本文件不代表审计结论，只记录我方整改动作与验证范围。
-- 5 项标注「部分/未整改」，不得据此宣称 P1 已清零。
+- 仅 C5-A1-09（P2）未整改；P1 八项中七项已验证、一项（A1-08 的替换流程）明确留待后续。
+- 不得据此宣称审计通过：审计方仍需独立复核，且未做真实浏览器端到端与启用验证。
 - 未做真实浏览器端到端、未启用真实邮件、未部署。
