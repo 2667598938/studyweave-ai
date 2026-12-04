@@ -7,6 +7,18 @@ ChatGPT保留原27项复杂核心与独立审计，已有核心代码或其他�
 
 ---
 
+# GLM C5-R7 缺陷整改切片（2026-12-05，接在 Kuka-T 责任切换提交之后）
+
+- 开发 HEAD：本切片提交（父提交 `d6bb46f`）；基线 `51fde7a`。仅整改 GLM 原负责的 R7 F01–F11，不覆盖 Kuka-T/ChatGPT 核心文件。
+- F01–F07/F11（计时与证据）：新增 `apps/web/src/stores/focus.ts`，时长由时间戳推导（后台节流/休眠不少计）；番茄钟 25 分钟专注结束自动进入 5 分钟休息，休息结束回到专注；重置/切换立即清零且无旧秒数回发；每段唯一 `segmentId`，成功回执后才消费且仅一次；刷新经 sessionStorage（按 user_id 隔离）恢复，登出清空；倒计时非法值（空/NaN/小数/越界）拒绝启动。`PlanView` 区分计时证据（精确整数秒）与手工申报（整数分钟），3 秒不再被夸大为 60 秒；提交失败保留完成框与证据，可重试。
+- F09（历史回执摘要）：新增 V14，将 `command='login' AND state='REPLACEMENT_REQUIRED' AND CHAR_LENGTH(result_ref)=26` 的历史明文 ref 转为 `SHA2(CONCAT('replacement:', result_ref),256)`；64 位摘要与其他回执（如 SESSION_CREATED）不受影响，长度过滤保证幂等。
+- F10（中断恢复）：V10/V12 每个 DDL 步骤改为基于 information_schema 的条件执行，崩溃后整脚本可安全重跑（ADD/UPDATE/MODIFY/PK/DROP 均有状态守卫；UPDATE 从仍存在的原始列重算，不会二次哈希）。Checksum 说明：尚无正式环境应用旧版 V10/V12（A0/A1 未验收、MySQL8 复验未做）；若一次性开发库记录过旧 checksum，升级前执行 `flyway repair` 同步校验和，最终结构与数据结果不变。
+- 测试证据：`tests/evidence/run-tests-20261204T182403Z/`（后端 61 tests / 0 failures / 0 errors / exit 0；前端 vitest 22/22、`vue-tsc` + vite build exit 0）；`tests/evidence/browser-r7-20261205/`（真实 Chromium + 真实 Core/MariaDB 10 步走查：非法倒计时、3 秒证据、刷新恢复、失败保留重试、成功消费一次、第二任务不可复用；数据库复核 `spent_seconds=3`）。
+- 环境边界：本轮使用 MariaDB 10.11.14 兼容层（批准的隔离端口 13306），**不是 MySQL 8.0.46**；MySQL8 正式复验、独立审计与正式验收仍开放。自测不构成独立验收。
+- 下一步：PLAN-02 前测诊断、PLAN-03 阶段计划（先核对原冻结合同），LEARN-01/02/03；AUTH-A2 剩余能力。若 Kuka-T 已在同一文件上开发，以真实 HEAD 合并为准，不重复实现。
+
+---
+
 # 以下为更换前历史执行与交接原文（现行身份以顶部为准）
 
 # 最新执行记录：C5-R6 切片（GLM，2026-12-04）
