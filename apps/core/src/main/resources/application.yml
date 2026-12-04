@@ -37,6 +37,14 @@ management:
       show-details: never
       probes:
         enabled: true
+      # A0-07 remediation: readiness must reflect real DB availability.
+      # Without the db contributor the readiness group only mirrors the
+      # internal readinessState flag and stays UP while the database is
+      # unreachable, which violates the frozen acceptance requirement
+      # "readiness is really NOT UP after the DB breaks".
+      group:
+        readiness:
+          include: readinessState,db
   health:
     db:
       enabled: true

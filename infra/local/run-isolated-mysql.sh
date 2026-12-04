@@ -17,13 +17,41 @@ SOCK="$DATA/mysql.sock"
 : "${STUDYWEAVE_DB_PASSWORD:?STUDYWEAVE_DB_PASSWORD must be set}"
 : "${STUDYWEAVE_DB_ROOT_PASSWORD:?STUDYWEAVE_DB_ROOT_PASSWORD must be set}"
 
-# Connect as root: with password if already set, otherwise no password
-# (first run after --initialize-insecure).
+# C4-AUD-03 remediation: passwords are ONLY allowed to be alphanumeric
+# (plus a fixed safe symbol set). Anything else (quotes, backslashes,
+# dollar signs, semicolons, whitespace) is rejected BEFORE any SQL or
+# command line is composed, so direct string composition cannot become
+# injection. Passwords are never echoed, logged, or written to disk.
+pw_safe() {
+  case "$1" in
+    *[!A-Za-z0-9!%+_-]*) return 1 ;;
+    '') return 1 ;;
+    *) return 0 ;;
+  esac
+}
+for v in "$STUDYWEAVE_DB_PASSWORD" "$STUDYWEAVE_DB_ROOT_PASSWORD"; do
+  if ! pw_safe "$v"; then
+    echo "ERROR: passwords must match [A-Za-z0-9!%+_-]+ for safe SQL composition (generate with e.g. 'openssl rand -hex 24'); refusing to start" >&2
+    exit 1
+  fi
+done
+
+# Connect as root: with password. Passwordless root is ONLY acceptable
+# immediately after --initialize-insecure on first boot (C4-AUD-03):
+# on an existing datadir we refuse the no-password fallback.
+FIRST_INIT=no
+if [ ! -d "$DATA" ]; then
+  FIRST_INIT=yes
+fi
+
 mysql_root() {
   if sudo mysql --socket="$SOCK" -u root -p"$STUDYWEAVE_DB_ROOT_PASSWORD" -e "SELECT 1;" >/dev/null 2>&1; then
     sudo mysql --socket="$SOCK" -u root -p"$STUDYWEAVE_DB_ROOT_PASSWORD" "$@"
-  else
+  elif [ "$FIRST_INIT" = yes ]; then
     sudo mysql --socket="$SOCK" -u root "$@"
+  else
+    echo "ERROR: root password auth failed on existing datadir; refusing passwordless fallback (C4-AUD-03)" >&2
+    return 1
   fi
 }
 

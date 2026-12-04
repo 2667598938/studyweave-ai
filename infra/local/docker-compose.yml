@@ -16,7 +16,15 @@ name: studyweave-a0
 
 services:
   mysql:
-    image: mysql:8.0.46@sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b
+    # Default is the intended topology: official repo image pinned by digest.
+    # In networks where registry-1.docker.io is unreachable, the SAME
+    # digest-pinned image can be pulled from a mirror and referenced via
+    # STUDYWEAVE_MYSQL_IMAGE (the digest is the integrity control either way).
+    image: ${STUDYWEAVE_MYSQL_IMAGE:-mysql:8.0.46@sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b}
+    # Image is pre-pulled and verified by the digest above (mirrors allowed
+    # in this environment). Never re-resolve against the upstream registry
+    # on `compose up`; the digest pin remains the integrity control.
+    pull_policy: never
     container_name: studyweave-a0-mysql
     restart: "no"
     environment:
@@ -32,7 +40,12 @@ services:
     networks:
       - studyweave-a0-net
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-u", "studyweave_a0", "-p$$STUDYWEAVE_DB_PASSWORD"]
+      # C4-AUD-02 remediation: real authentication probe (SELECT 1 over TCP
+      # with the app credentials), not a bare mysqladmin ping which can
+      # succeed without auth. Uses MYSQL_PASSWORD (the variable this
+      # service actually defines); $$ escapes Compose interpolation so the
+      # variable is expanded inside the container.
+      test: ["CMD-SHELL", "mysql -h 127.0.0.1 -P 3306 -u studyweave_a0 -p\"$$MYSQL_PASSWORD\" -e 'SELECT 1;' >/dev/null 2>&1"]
       interval: 5s
       timeout: 3s
       retries: 12

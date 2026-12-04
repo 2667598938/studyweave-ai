@@ -1,0 +1,83 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] -----------------< com.studyweave:studyweave-core-a0 >------------------
+[INFO] Building StudyWeave Core (AUTH-A0 isolated foundation) 0.1.0-A0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ studyweave-core-a0 ---
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] Copying 1 resource from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.14.1:compile (default-compile) @ studyweave-core-a0 ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 1 source file with javac [debug parameters release 21] to target/classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ studyweave-core-a0 ---
+[INFO] skip non existing resourceDirectory /workspace/studyweave-ai/apps/core/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ studyweave-core-a0 ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 1 source file with javac [debug parameters release 21] to target/test-classes
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ studyweave-core-a0 ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running com.studyweave.a0.StudyweaveA0ApplicationTests
+17:04:31.919 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.studyweave.a0.StudyweaveA0ApplicationTests]: StudyweaveA0ApplicationTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+17:04:31.998 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.studyweave.a0.StudyweaveA0Application for test class com.studyweave.a0.StudyweaveA0ApplicationTests
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-12-04T17:04:32.329+08:00  INFO 32308 --- [studyweave-core-a0] [           main] c.s.a0.StudyweaveA0ApplicationTests      : Starting StudyweaveA0ApplicationTests using Java 21.0.2 with PID 32308 (started by root in /workspace/studyweave-ai/apps/core)
+2026-12-04T17:04:32.330+08:00  INFO 32308 --- [studyweave-core-a0] [           main] c.s.a0.StudyweaveA0ApplicationTests      : No active profile set, falling back to 1 default profile: "default"
+2026-12-04T17:04:33.193+08:00  INFO 32308 --- [studyweave-core-a0] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 0 (http)
+2026-12-04T17:04:33.207+08:00  INFO 32308 --- [studyweave-core-a0] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-04T17:04:33.208+08:00  INFO 32308 --- [studyweave-core-a0] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.55]
+2026-12-04T17:04:33.236+08:00  INFO 32308 --- [studyweave-core-a0] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-04T17:04:33.237+08:00  INFO 32308 --- [studyweave-core-a0] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 891 ms
+2026-12-04T17:04:33.788+08:00  INFO 32308 --- [studyweave-core-a0] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-04T17:04:34.176+08:00  INFO 32308 --- [studyweave-core-a0] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@591e5fd4
+2026-12-04T17:04:34.178+08:00  INFO 32308 --- [studyweave-core-a0] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-04T17:04:34.216+08:00  INFO 32308 --- [studyweave-core-a0] [           main] org.flywaydb.core.FlywayExecutor         : Database: jdbc:mysql://127.0.0.1:13306/studyweave_a0 (MySQL 8.0)
+2026-12-04T17:04:34.411+08:00  INFO 32308 --- [studyweave-core-a0] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Schema history table `studyweave_a0`.`flyway_schema_history` does not exist yet
+2026-12-04T17:04:34.414+08:00  INFO 32308 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbValidate     : Successfully validated 0 migrations (execution time 00:00.013s)
+2026-12-04T17:04:34.415+08:00  WARN 32308 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbValidate     : No migrations found. Are your locations set up correctly?
+2026-12-04T17:04:34.430+08:00  INFO 32308 --- [studyweave-core-a0] [           main] org.flywaydb.core.Flyway                 : All configured schemas are empty; baseline operation skipped. A baseline or migration script with a lower version than the baseline version may execute if available. Check the Schemas parameter if this is not intended.
+2026-12-04T17:04:34.435+08:00  INFO 32308 --- [studyweave-core-a0] [           main] o.f.c.i.s.JdbcTableSchemaHistory         : Creating Schema History table `studyweave_a0`.`flyway_schema_history` ...
+2026-12-04T17:04:34.757+08:00  INFO 32308 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Current version of schema `studyweave_a0`: << Empty Schema >>
+2026-12-04T17:04:34.761+08:00  INFO 32308 --- [studyweave-core-a0] [           main] o.f.core.internal.command.DbMigrate      : Schema `studyweave_a0` is up to date. No migration necessary.
+2026-12-04T17:04:34.857+08:00  INFO 32308 --- [studyweave-core-a0] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-12-04T17:04:34.973+08:00  INFO 32308 --- [studyweave-core-a0] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 38147 (http) with context path '/'
+2026-12-04T17:04:34.985+08:00  INFO 32308 --- [studyweave-core-a0] [           main] c.s.a0.StudyweaveA0ApplicationTests      : Started StudyweaveA0ApplicationTests in 2.893 seconds (process running for 3.542)
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (/root/.m2/repository/net/bytebuddy/byte-buddy-agent/1.17.8/byte-buddy-agent-1.17.8.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+2026-12-04T17:04:35.583+08:00  INFO 32308 --- [studyweave-core-a0] [1-auto-1-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-04T17:04:35.584+08:00  INFO 32308 --- [studyweave-core-a0] [1-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-04T17:04:35.585+08:00  INFO 32308 --- [studyweave-core-a0] [1-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 1 ms
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.996 s -- in com.studyweave.a0.StudyweaveA0ApplicationTests
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  6.471 s
+[INFO] Finished at: 2026-12-04T17:04:36+08:00
+[INFO] ------------------------------------------------------------------------
