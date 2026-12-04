@@ -23,3 +23,6 @@
 
 ## P13 商业系统工程候选（只读，不是实施授权）
 [交接与开放门](../project-management/preparation/P13-05-COMMERCIAL-HANDOFF-AND-OPEN-GATES.md) · [128项源锁](../project-management/preparation/P13-SOURCE-LOCK.csv)。1702原验收实际NOT_RUN；不可领取商业实施，不接支付/真实收费，不扩大A0。
+
+## P14 服务域工程候选（只读，不是实施授权）
+[六切片交接与开放门](../project-management/preparation/P14-06-SERVICE-HANDOFF-AND-OPEN-GATES.md) · [132项综合源锁](../project-management/preparation/P14-SOURCE-LOCK.csv)。1448原验收实际NOT_RUN；自习室补充、教师权限、招生来源、判题隔离、通知及隐私真实门保留；不得领取服务域实施，不扩大A0。
