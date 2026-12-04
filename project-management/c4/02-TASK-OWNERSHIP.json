@@ -1,0 +1,700 @@
+{
+  "source_blob": "8e1255d49280c57c272360340ba784c2d2e637a5",
+  "source_ref": "research/archive-learn-cross-r1-r7-20261202",
+  "semantics": "责任覆盖表，非新任务池；原状态及依赖不变；所有领取待确认",
+  "tasks": [
+    {
+      "id": "AUTH-A0",
+      "original_state": "READY",
+      "lead": "WorkBuddy",
+      "chatgpt": "复杂规则支持及独立审计",
+      "workbuddy": "实施、集成及运行",
+      "claim": "UNCONFIRMED",
+      "scope": "original isolated foundation; actual preflight and twelve checks required; development branch push permitted under new grant"
+    },
+    {
+      "id": "AUTH-A0-REVIEW",
+      "original_state": "WAITING_EVIDENCE",
+      "lead": "ChatGPT",
+      "chatgpt": "独立证据审计",
+      "workbuddy": "提供证据，不自签",
+      "claim": "UNCONFIRMED",
+      "scope": "Independent read-only audit of real A0 evidence; no business code. While waiting Muse may continue independent contract and static test preparation."
+    },
+    {
+      "id": "AUTH-A1",
+      "original_state": "CONDITIONAL",
+      "lead": "WorkBuddy",
+      "chatgpt": "复杂规则支持及独立审计",
+      "workbuddy": "实施、集成及运行",
+      "claim": "UNCONFIRMED",
+      "scope": "Approved email OTP/register/login/BFF; converge P3/P5/P6/P7 contracts; use simulated providers only"
+    },
+    {
+      "id": "AUTH-A2-3-STEPUP",
+      "original_state": "CONDITIONAL",
+      "lead": "ChatGPT",
+      "chatgpt": "核心合同、领域逻辑及测试设计",
+      "workbuddy": "适配、UI、运行与交叉审计",
+      "claim": "UNCONFIRMED",
+      "scope": "Approved original authentication slice only; resolve source and freeze applicable contract, mock external channels and preserve real-use gates"
+    },
+    {
+      "id": "AUTH-A2-1-PASSWORD",
+      "original_state": "CONDITIONAL",
+      "lead": "ChatGPT",
+      "chatgpt": "核心合同、领域逻辑及测试设计",
+      "workbuddy": "适配、UI、运行与交叉审计",
+      "claim": "UNCONFIRMED",
+      "scope": "Approved original authentication slice only; resolve source and freeze applicable contract, mock external channels and preserve real-use gates"
+    },
+    {
+      "id": "AUTH-A2-2-RECOVERY",
+      "original_state": "CONDITIONAL",
+      "lead": "ChatGPT",
+      "chatgpt": "核心合同、领域逻辑及测试设计",
+      "workbuddy": "适配、UI、运行与交叉审计",
+      "claim": "UNCONFIRMED",
+      "scope": "Approved original authentication slice only; resolve source and freeze applicable contract, mock external channels and preserve real-use gates"
+    },
+    {
+      "id": "AUTH-A2-4-REBIND",
+      "original_state": "CONDITIONAL",
+      "lead": "ChatGPT",
+      "chatgpt": "核心合同、领域逻辑及测试设计",
+      "workbuddy": "适配、UI、运行与交叉审计",
+      "claim": "UNCONFIRMED",
+      "scope": "Approved original authentication slice only; resolve source and freeze applicable contract, mock external channels and preserve real-use gates"
+    },
+    {
+      "id": "AUTH-A2-5-HIGH-RISK",
+      "original_state": "CONDITIONAL",
+      "lead": "ChatGPT",
+      "chatgpt": "核心合同、领域逻辑及测试设计",
+      "workbuddy": "适配、UI、运行与交叉审计",
+      "claim": "UNCONFIRMED",
+      "scope": "Approved original authentication slice only; resolve source and freeze applicable contract, mock external channels and preserve real-use gates"
+    },
+    {
+      "id": "AUTH-A3",
+      "original_state": "CONDITIONAL",
+      "lead": "WorkBuddy",
+      "chatgpt": "复杂规则支持及独立审计",
+      "workbuddy": "实施、集成及运行",
+      "claim": "UNCONFIRMED",
+      "scope": "Approved original authentication slice only; resolve source and freeze applicable contract, mock external channels and preserve real-use gates"
+    },
+    {
+      "id": "AUTH-A4",
+      "original_state": "CONDITIONAL",
+      "lead": "ChatGPT",
+      "chatgpt": "核心合同、领域逻辑及测试设计",
+      "workbuddy": "适配、UI、运行与交叉审计",
+      "claim": "UNCONFIRMED",
+      "scope": "Approved original authentication slice only; resolve source and freeze applicable contract, mock external channels and preserve real-use gates"
+    },
+    {
+      "id": "PLAN-01",
+      "original_state": "CONDITIONAL",
+      "lead": "WorkBuddy",
+      "chatgpt": "复杂规则支持及独立审计",
+      "workbuddy": "实施、集成及运行",
+      "claim": "UNCONFIRMED",
+      "scope": "目标建档与考试范围：仅原签核批准部分"
+    },
+    {
+      "id": "PLAN-02",
+      "original_state": "CONDITIONAL",
+      "lead": "ChatGPT",
+      "chatgpt": "核心合同、领域逻辑及测试设计",
+      "workbuddy": "适配、UI、运行与交叉审计",
+      "claim": "UNCONFIRMED",
+      "scope": "前测与先修诊断：仅原签核批准部分"
+    },
+    {
+      "id": "PLAN-03",
+      "original_state": "CONDITIONAL",
+      "lead": "ChatGPT",
+      "chatgpt": "核心合同、领域逻辑及测试设计",
+      "workbuddy": "适配、UI、运行与交叉审计",
+      "claim": "UNCONFIRMED",
+      "scope": "阶段计划与约束：仅原签核批准部分"
+    },
+    {
+      "id": "PLAN-04",
+      "original_state": "CONDITIONAL",
+      "lead": "WorkBuddy",
+      "chatgpt": "复杂规则支持及独立审计",
+      "workbuddy": "实施、集成及运行",
+      "claim": "UNCONFIRMED",
+      "scope": "今日执行与恢复：仅原签核批准部分"
+    },
+    {
+      "id": "PLAN-05",
+      "original_state": "CONDITIONAL",
+      "lead": "WorkBuddy",
+      "chatgpt": "复杂规则支持及独立审计",
+      "workbuddy": "实施、集成及运行",
+      "claim": "UNCONFIRMED",
+      "scope": "专注计时与记录：仅原签核批准部分"
+    },
+    {
+      "id": "PLAN-06",
+      "original_state": "CONDITIONAL",
+      "lead": "WorkBuddy",
+      "chatgpt": "复杂规则支持及独立审计",
+      "workbuddy": "实施、集成及运行",
+      "claim": "UNCONFIRMED",
+      "scope": "提醒与计划反馈：仅原签核批准部分"
+    },
+    {
+      "id": "LEARN-01",
+      "original_state": "CONDITIONAL",
+      "lead": "ChatGPT",
+      "chatgpt": "核心合同、领域逻辑及测试设计",
+      "workbuddy": "适配、UI、运行与交叉审计",
+      "claim": "UNCONFIRMED",
+      "scope": "七科知识中心：仅原签核批准部分"
+    },
+    {
+      "id": "LEARN-02",
+      "original_state": "CONDITIONAL",
+      "lead": "ChatGPT",
+      "chatgpt": "核心合同、领域逻辑及测试设计",
+      "workbuddy": "适配、UI、运行与交叉审计",
+      "claim": "UNCONFIRMED",
+      "scope": "知识详情与分层讲解：仅原签核批准部分"
+    },
+    {
+      "id": "LEARN-03",
+      "original_state": "CONDITIONAL",
+      "lead": "ChatGPT",
+      "chatgpt": "核心合同、领域逻辑及测试设计",
+      "workbuddy": "适配、UI、运行与交叉审计",
+      "claim": "UNCONFIRMED",
+      "scope": "主动学习会话：仅原签核批准部分"
+    },
+    {
+      "id": "LEARN-04",
+      "original_state": "CONDITIONAL",
+      "lead": "ChatGPT",
+      "chatgpt": "核心合同、领域逻辑及测试设计",
+      "workbuddy": "适配、UI、运行与交叉审计",
+      "claim": "UNCONFIRMED",
+      "scope": "动画与真实计算实验：仅原签核批准部分"
+    },
+    {
+      "id": "LEARN-05",
+      "original_state": "CONDITIONAL",
+      "lead": "ChatGPT",
+      "chatgpt": "核心合同、领域逻辑及测试设计",
+      "workbuddy": "适配、UI、运行与交叉审计",
+      "claim": "UNCONFIRMED",
+      "scope": "微课与个性化解释：仅原签核批准部分"
+    },
+    {
+      "id": "LEARN-06",
+      "original_state": "CONDITIONAL",
+      "lead": "WorkBuddy",
+      "chatgpt": "复杂规则支持及独立审计",
+      "workbuddy": "实施、集成及运行",
+      "claim": "UNCONFIRMED",
+      "scope": "学科专用练习入口：仅原签核批准部分"
+    },
+    {
+      "id": "PRACTICE-01",
+      "original_state": "CONDITIONAL",
+      "lead": "WorkBuddy",
+      "chatgpt": "复杂规则支持及独立审计",
+      "workbuddy": "实施、集成及运行",
+      "claim": "UNCONFIRMED",
+      "scope": "题库与专项练习：仅原签核批准部分"
+    },
+    {
+      "id": "PRACTICE-02",
+      "original_state": "CONDITIONAL",
+      "lead": "WorkBuddy",
+      "chatgpt": "复杂规则支持及独立审计",
+      "workbuddy": "实施、集成及运行",
+      "claim": "UNCONFIRMED",
+      "scope": "独立测验：仅原签核批准部分"
+    },
+    {
+      "id": "PRACTICE-03",
+      "original_state": "CONDITIONAL",
+      "lead": "ChatGPT",
+      "chatgpt": "核心合同、领域逻辑及测试设计",
+      "workbuddy": "适配、UI、运行与交叉审计",
+      "claim": "UNCONFIRMED",
+      "scope": "套卷与模考：仅原签核批准部分"
+    },
+    {
+      "id": "PRACTICE-04",
+      "original_state": "CONDITIONAL",
+      "lead": "ChatGPT",
+      "chatgpt": "核心合同、领域逻辑及测试设计",
+      "workbuddy": "适配、UI、运行与交叉审计",
+      "claim": "UNCONFIRMED",
+      "scope": "评分与争议复评：仅原签核批准部分"
+    },
+    {
+      "id": "PRACTICE-05",
+      "original_state": "CONDITIONAL",
+      "lead": "ChatGPT",
+      "chatgpt": "核心合同、领域逻辑及测试设计",
+      "workbuddy": "适配、UI、运行与交叉审计",
+      "claim": "UNCONFIRMED",
+      "scope": "错题、变式与复测：仅原签核批准部分"
+    },
+    {
+      "id": "PRACTICE-06",
+      "original_state": "CONDITIONAL",
+      "lead": "ChatGPT",
+      "chatgpt": "核心合同、领域逻辑及测试设计",
+      "workbuddy": "适配、UI、运行与交叉审计",
+      "claim": "UNCONFIRMED",
+      "scope": "学情与学习证据：仅原签核批准部分"
+    },
+    {
+      "id": "KNOW-01",
+      "original_state": "CONDITIONAL",
+      "lead": "WorkBuddy",
+      "chatgpt": "复杂规则支持及独立审计",
+      "workbuddy": "实施、集成及运行",
+      "claim": "UNCONFIRMED",
+      "scope": "笔记与版本：仅原签核批准部分"
+    },
+    {
+      "id": "KNOW-02",
+      "original_state": "CONDITIONAL",
+      "lead": "WorkBuddy",
+      "chatgpt": "复杂规则支持及独立审计",
+      "workbuddy": "实施、集成及运行",
+      "claim": "UNCONFIRMED",
+      "scope": "私人资料与临时附件：仅原签核批准部分"
+    },
+    {
+      "id": "KNOW-03",
+      "original_state": "CONDITIONAL",
+      "lead": "WorkBuddy",
+      "chatgpt": "复杂规则支持及独立审计",
+      "workbuddy": "实施、集成及运行",
+      "claim": "UNCONFIRMED",
+      "scope": "PDF伴读与引用：仅原签核批准部分"
+    },
+    {
+      "id": "KNOW-04",
+      "original_state": "CONDITIONAL",
+      "lead": "ChatGPT",
+      "chatgpt": "核心合同、领域逻辑及测试设计",
+      "workbuddy": "适配、UI、运行与交叉审计",
+      "claim": "UNCONFIRMED",
+      "scope": "个人图谱与卡片：仅原签核批准部分"
+    },
+    {
+      "id": "KNOW-05",
+      "original_state": "CONDITIONAL",
+      "lead": "ChatGPT",
+      "chatgpt": "核心合同、领域逻辑及测试设计",
+      "workbuddy": "适配、UI、运行与交叉审计",
+      "claim": "UNCONFIRMED",
+      "scope": "删除与导出：仅原签核批准部分"
+    },
+    {
+      "id": "KNOW-06",
+      "original_state": "CONDITIONAL",
+      "lead": "ChatGPT",
+      "chatgpt": "核心合同、领域逻辑及测试设计",
+      "workbuddy": "适配、UI、运行与交叉审计",
+      "claim": "UNCONFIRMED",
+      "scope": "离线与设备同步：仅原签核批准部分"
+    },
+    {
+      "id": "AI-01",
+      "original_state": "CONDITIONAL",
+      "lead": "ChatGPT",
+      "chatgpt": "核心合同、领域逻辑及测试设计",
+      "workbuddy": "适配、UI、运行与交叉审计",
+      "claim": "UNCONFIRMED",
+      "scope": "全局导师与页面Copilot：仅原签核批准部分"
+    },
+    {
+      "id": "AI-02",
+      "original_state": "CONDITIONAL",
+      "lead": "ChatGPT",
+      "chatgpt": "核心合同、领域逻辑及测试设计",
+      "workbuddy": "适配、UI、运行与交叉审计",
+      "claim": "UNCONFIRMED",
+      "scope": "模型广场与选择：仅原签核批准部分"
+    },
+    {
+      "id": "AI-03",
+      "original_state": "CONDITIONAL",
+      "lead": "ChatGPT",
+      "chatgpt": "核心合同、领域逻辑及测试设计",
+      "workbuddy": "适配、UI、运行与交叉审计",
+      "claim": "UNCONFIRMED",
+      "scope": "上下文与记忆控制：仅原签核批准部分"
+    },
+    {
+      "id": "AI-04",
+      "original_state": "CONDITIONAL",
+      "lead": "ChatGPT",
+      "chatgpt": "核心合同、领域逻辑及测试设计",
+      "workbuddy": "适配、UI、运行与交叉审计",
+      "claim": "UNCONFIRMED",
+      "scope": "Agent任务与审批：仅原签核批准部分"
+    },
+    {
+      "id": "AI-05",
+      "original_state": "CONDITIONAL",
+      "lead": "ChatGPT",
+      "chatgpt": "核心合同、领域逻辑及测试设计",
+      "workbuddy": "适配、UI、运行与交叉审计",
+      "claim": "UNCONFIRMED",
+      "scope": "多模态与生成式交互：仅原签核批准部分"
+    },
+    {
+      "id": "AI-06",
+      "original_state": "CONDITIONAL",
+      "lead": "ChatGPT",
+      "chatgpt": "核心合同、领域逻辑及测试设计",
+      "workbuddy": "适配、UI、运行与交叉审计",
+      "claim": "UNCONFIRMED",
+      "scope": "可信答案与问题报告：仅原签核批准部分"
+    },
+    {
+      "id": "SERVICE-01",
+      "original_state": "CONDITIONAL",
+      "lead": "WorkBuddy",
+      "chatgpt": "复杂规则支持及独立审计",
+      "workbuddy": "实施、集成及运行",
+      "claim": "UNCONFIRMED",
+      "scope": "院校与专业比较：仅原签核批准部分"
+    },
+    {
+      "id": "SERVICE-02",
+      "original_state": "CONDITIONAL",
+      "lead": "WorkBuddy",
+      "chatgpt": "复杂规则支持及独立审计",
+      "workbuddy": "实施、集成及运行",
+      "claim": "UNCONFIRMED",
+      "scope": "招生变更与订阅：仅原签核批准部分"
+    },
+    {
+      "id": "SERVICE-03",
+      "original_state": "CONDITIONAL",
+      "lead": "ChatGPT",
+      "chatgpt": "核心合同、领域逻辑及测试设计",
+      "workbuddy": "适配、UI、运行与交叉审计",
+      "claim": "UNCONFIRMED",
+      "scope": "复试计划与规则计算：仅原签核批准部分"
+    },
+    {
+      "id": "SERVICE-04",
+      "original_state": "CONDITIONAL",
+      "lead": "WorkBuddy",
+      "chatgpt": "复杂规则支持及独立审计",
+      "workbuddy": "实施、集成及运行",
+      "claim": "UNCONFIRMED",
+      "scope": "机试与模拟面试：仅原签核批准部分"
+    },
+    {
+      "id": "SERVICE-05",
+      "original_state": "CONDITIONAL",
+      "lead": "WorkBuddy",
+      "chatgpt": "复杂规则支持及独立审计",
+      "workbuddy": "实施、集成及运行",
+      "claim": "UNCONFIRMED",
+      "scope": "调剂与材料准备：仅原签核批准部分"
+    },
+    {
+      "id": "SERVICE-06",
+      "original_state": "CONDITIONAL",
+      "lead": "WorkBuddy",
+      "chatgpt": "复杂规则支持及独立审计",
+      "workbuddy": "实施、集成及运行",
+      "claim": "UNCONFIRMED",
+      "scope": "研友社区与授权分享：仅原签核批准部分"
+    },
+    {
+      "id": "SERVICE-07",
+      "original_state": "CONDITIONAL",
+      "lead": "WorkBuddy",
+      "chatgpt": "复杂规则支持及独立审计",
+      "workbuddy": "实施、集成及运行",
+      "claim": "UNCONFIRMED",
+      "scope": "教师与班组：仅原签核批准部分"
+    },
+    {
+      "id": "ACCOUNT-01",
+      "original_state": "CONDITIONAL",
+      "lead": "WorkBuddy",
+      "chatgpt": "复杂规则支持及独立审计",
+      "workbuddy": "实施、集成及运行",
+      "claim": "UNCONFIRMED",
+      "scope": "身份与恢复：仅原签核批准部分；复用AUTH权威，不重复实现"
+    },
+    {
+      "id": "ACCOUNT-02",
+      "original_state": "CONDITIONAL",
+      "lead": "ChatGPT",
+      "chatgpt": "核心合同、领域逻辑及测试设计",
+      "workbuddy": "适配、UI、运行与交叉审计",
+      "claim": "UNCONFIRMED",
+      "scope": "会员与权益：仅原签核批准部分"
+    },
+    {
+      "id": "ACCOUNT-03",
+      "original_state": "CONDITIONAL",
+      "lead": "ChatGPT",
+      "chatgpt": "核心合同、领域逻辑及测试设计",
+      "workbuddy": "适配、UI、运行与交叉审计",
+      "claim": "UNCONFIRMED",
+      "scope": "额度及支付预案：仅原签核批准部分"
+    },
+    {
+      "id": "ACCOUNT-04",
+      "original_state": "CONDITIONAL",
+      "lead": "ChatGPT",
+      "chatgpt": "核心合同、领域逻辑及测试设计",
+      "workbuddy": "适配、UI、运行与交叉审计",
+      "claim": "UNCONFIRMED",
+      "scope": "用量与账单申诉：仅原签核批准部分"
+    },
+    {
+      "id": "ACCOUNT-05",
+      "original_state": "CONDITIONAL",
+      "lead": "ChatGPT",
+      "chatgpt": "核心合同、领域逻辑及测试设计",
+      "workbuddy": "适配、UI、运行与交叉审计",
+      "claim": "UNCONFIRMED",
+      "scope": "隐私与数据控制：仅原签核批准部分"
+    },
+    {
+      "id": "ACCOUNT-06",
+      "original_state": "CONDITIONAL",
+      "lead": "WorkBuddy",
+      "chatgpt": "复杂规则支持及独立审计",
+      "workbuddy": "实施、集成及运行",
+      "claim": "UNCONFIRMED",
+      "scope": "通知、反馈与帮助：仅原签核批准部分"
+    },
+    {
+      "id": "OWNER-01",
+      "original_state": "CONDITIONAL",
+      "lead": "WorkBuddy",
+      "chatgpt": "复杂规则支持及独立审计",
+      "workbuddy": "实施、集成及运行",
+      "claim": "UNCONFIRMED",
+      "scope": "经营总览：仅原签核批准部分"
+    },
+    {
+      "id": "OWNER-02",
+      "original_state": "CONDITIONAL",
+      "lead": "WorkBuddy",
+      "chatgpt": "复杂规则支持及独立审计",
+      "workbuddy": "实施、集成及运行",
+      "claim": "UNCONFIRMED",
+      "scope": "全局待办与审批：仅原签核批准部分；排除Q7"
+    },
+    {
+      "id": "OWNER-03",
+      "original_state": "CONDITIONAL",
+      "lead": "WorkBuddy",
+      "chatgpt": "复杂规则支持及独立审计",
+      "workbuddy": "实施、集成及运行",
+      "claim": "UNCONFIRMED",
+      "scope": "用户与账号：仅原签核批准部分"
+    },
+    {
+      "id": "OWNER-04",
+      "original_state": "CONDITIONAL",
+      "lead": "WorkBuddy",
+      "chatgpt": "复杂规则支持及独立审计",
+      "workbuddy": "实施、集成及运行",
+      "claim": "UNCONFIRMED",
+      "scope": "客服与申诉：仅原签核批准部分"
+    },
+    {
+      "id": "OWNER-05",
+      "original_state": "CONDITIONAL",
+      "lead": "WorkBuddy",
+      "chatgpt": "复杂规则支持及独立审计",
+      "workbuddy": "实施、集成及运行",
+      "claim": "UNCONFIRMED",
+      "scope": "七科知识CMS：仅原签核批准部分"
+    },
+    {
+      "id": "OWNER-06",
+      "original_state": "CONDITIONAL",
+      "lead": "WorkBuddy",
+      "chatgpt": "复杂规则支持及独立审计",
+      "workbuddy": "实施、集成及运行",
+      "claim": "UNCONFIRMED",
+      "scope": "题库与模考运营：仅原签核批准部分"
+    },
+    {
+      "id": "OWNER-07",
+      "original_state": "CONDITIONAL",
+      "lead": "ChatGPT",
+      "chatgpt": "核心合同、领域逻辑及测试设计",
+      "workbuddy": "适配、UI、运行与交叉审计",
+      "claim": "UNCONFIRMED",
+      "scope": "动画与视觉资产工厂：仅原签核批准部分"
+    },
+    {
+      "id": "OWNER-08",
+      "original_state": "CONDITIONAL",
+      "lead": "ChatGPT",
+      "chatgpt": "核心合同、领域逻辑及测试设计",
+      "workbuddy": "适配、UI、运行与交叉审计",
+      "claim": "UNCONFIRMED",
+      "scope": "教学质量事故：仅原签核批准部分"
+    },
+    {
+      "id": "OWNER-09",
+      "original_state": "CONDITIONAL",
+      "lead": "WorkBuddy",
+      "chatgpt": "复杂规则支持及独立审计",
+      "workbuddy": "实施、集成及运行",
+      "claim": "UNCONFIRMED",
+      "scope": "院校与考纲情报：仅原签核批准部分"
+    },
+    {
+      "id": "OWNER-10",
+      "original_state": "CONDITIONAL",
+      "lead": "WorkBuddy",
+      "chatgpt": "复杂规则支持及独立审计",
+      "workbuddy": "实施、集成及运行",
+      "claim": "UNCONFIRMED",
+      "scope": "社区与教师生态：仅原签核批准部分"
+    },
+    {
+      "id": "OWNER-11",
+      "original_state": "CONDITIONAL",
+      "lead": "WorkBuddy",
+      "chatgpt": "复杂规则支持及独立审计",
+      "workbuddy": "实施、集成及运行",
+      "claim": "UNCONFIRMED",
+      "scope": "模型供应商与密钥：仅原签核批准部分"
+    },
+    {
+      "id": "OWNER-12",
+      "original_state": "CONDITIONAL",
+      "lead": "ChatGPT",
+      "chatgpt": "核心合同、领域逻辑及测试设计",
+      "workbuddy": "适配、UI、运行与交叉审计",
+      "claim": "UNCONFIRMED",
+      "scope": "模型路由与成本：仅原签核批准部分"
+    },
+    {
+      "id": "OWNER-13",
+      "original_state": "CONDITIONAL",
+      "lead": "ChatGPT",
+      "chatgpt": "核心合同、领域逻辑及测试设计",
+      "workbuddy": "适配、UI、运行与交叉审计",
+      "claim": "UNCONFIRMED",
+      "scope": "Agent与任务控制：仅原签核批准部分"
+    },
+    {
+      "id": "OWNER-14",
+      "original_state": "CONDITIONAL",
+      "lead": "ChatGPT",
+      "chatgpt": "核心合同、领域逻辑及测试设计",
+      "workbuddy": "适配、UI、运行与交叉审计",
+      "claim": "UNCONFIRMED",
+      "scope": "RAG与记忆治理：仅原签核批准部分"
+    },
+    {
+      "id": "OWNER-15",
+      "original_state": "CONDITIONAL",
+      "lead": "ChatGPT",
+      "chatgpt": "核心合同、领域逻辑及测试设计",
+      "workbuddy": "适配、UI、运行与交叉审计",
+      "claim": "UNCONFIRMED",
+      "scope": "模型与算法评测：仅原签核批准部分"
+    },
+    {
+      "id": "OWNER-16",
+      "original_state": "CONDITIONAL",
+      "lead": "ChatGPT",
+      "chatgpt": "核心合同、领域逻辑及测试设计",
+      "workbuddy": "适配、UI、运行与交叉审计",
+      "claim": "UNCONFIRMED",
+      "scope": "会员与价格商品：仅原签核批准部分"
+    },
+    {
+      "id": "OWNER-17",
+      "original_state": "CONDITIONAL",
+      "lead": "ChatGPT",
+      "chatgpt": "核心合同、领域逻辑及测试设计",
+      "workbuddy": "适配、UI、运行与交叉审计",
+      "claim": "UNCONFIRMED",
+      "scope": "订单退款与对账：仅原签核批准部分"
+    },
+    {
+      "id": "OWNER-18",
+      "original_state": "CONDITIONAL",
+      "lead": "ChatGPT",
+      "chatgpt": "核心合同、领域逻辑及测试设计",
+      "workbuddy": "适配、UI、运行与交叉审计",
+      "claim": "UNCONFIRMED",
+      "scope": "YC账本与额度：仅原签核批准部分"
+    },
+    {
+      "id": "OWNER-19",
+      "original_state": "CONDITIONAL",
+      "lead": "ChatGPT",
+      "chatgpt": "核心合同、领域逻辑及测试设计",
+      "workbuddy": "适配、UI、运行与交叉审计",
+      "claim": "UNCONFIRMED",
+      "scope": "产品功能与版本：仅原签核批准部分"
+    },
+    {
+      "id": "OWNER-20",
+      "original_state": "CONDITIONAL",
+      "lead": "ChatGPT",
+      "chatgpt": "核心合同、领域逻辑及测试设计",
+      "workbuddy": "适配、UI、运行与交叉审计",
+      "claim": "UNCONFIRMED",
+      "scope": "研发进度与验收：仅原签核批准部分"
+    },
+    {
+      "id": "OWNER-21",
+      "original_state": "CONDITIONAL",
+      "lead": "WorkBuddy",
+      "chatgpt": "复杂规则支持及独立审计",
+      "workbuddy": "实施、集成及运行",
+      "claim": "UNCONFIRMED",
+      "scope": "平台系统监控：仅原签核批准部分"
+    },
+    {
+      "id": "OWNER-22",
+      "original_state": "CONDITIONAL",
+      "lead": "ChatGPT",
+      "chatgpt": "核心合同、领域逻辑及测试设计",
+      "workbuddy": "适配、UI、运行与交叉审计",
+      "claim": "UNCONFIRMED",
+      "scope": "权限与安全审计：仅原签核批准部分"
+    },
+    {
+      "id": "OWNER-23",
+      "original_state": "CONDITIONAL",
+      "lead": "ChatGPT",
+      "chatgpt": "核心合同、领域逻辑及测试设计",
+      "workbuddy": "适配、UI、运行与交叉审计",
+      "claim": "UNCONFIRMED",
+      "scope": "数据治理与隐私：仅原签核批准部分"
+    },
+    {
+      "id": "OWNER-24",
+      "original_state": "CONDITIONAL",
+      "lead": "WorkBuddy",
+      "chatgpt": "复杂规则支持及独立审计",
+      "workbuddy": "实施、集成及运行",
+      "claim": "UNCONFIRMED",
+      "scope": "用户增长与实验：仅原签核批准部分"
+    }
+  ]
+}
