@@ -1,3 +1,6 @@
+# A0 实际执行前输入复核与队列纠错 · 2026-12-04
+已提交[A0独立审计受理清单](development/AUTH-A0-INDEPENDENT-AUDIT-INTAKE.md)（99a7d4df1760141e3e539b47b8c47668c2372817）：本轮19/19远端源锁、5/5原合同、私有ZIP CRC及35/35摘要一致；77任务142条队列内依赖静态无环。PRACTICE-01源路径已实际修复，队列提交1d72747432864de357f7d750d2d81398265697d6，授权及其余任务不变；旧P1源锁和DEV-02历史基线保留。Muse安装与12项实际验收未核，不启动业务代码或新增门禁。
+
 # DEV-01–04 开发执行增补 · 2026-12-04
 已提交并回读四份规范：[DEV-01](development/DEV-01-CONTINUOUS-EXECUTION-AND-RESUME.md) 73c72f7a6577750310c1ca9b4f4a1f1ea4df7ab7；[DEV-02](development/DEV-02-PROGRESS-AND-TRACEABILITY.md) 4782c8f85f966d68a54c5dec57b6815d1171b43a；[DEV-03](development/DEV-03-VISUAL-AND-BROWSER-ACCEPTANCE.md) 836ddc9db8d320df744b5261f72c801643ef17a9；[DEV-04](development/DEV-04-TEST-QUALITY-AND-DELIVERY.md) 606743d8a2dcabd9d2185f55639024ff62b2ffc0；[静态基线](development/DEV-02-BASELINE-SNAPSHOT.json) f37a8437858482468fc07465ed56c58bc78faa14。当前授权不变，队列77项（76实施+1独审），67产品能力族；状态1 READY/75 CONDITIONAL/1 WAITING_EVIDENCE。未运行Muse、浏览器、CI或生产；未建立实际定时恢复/看板服务。所有验收和原门真实状态保留。新增规范仅执行辅助，非P18、非全局阻断。
 
