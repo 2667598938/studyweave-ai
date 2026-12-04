@@ -1,3 +1,6 @@
+# P16-06 全局工程收敛候选交接归档（6/6，正式冻结未完成）
+[交接](preparation/P16-06-GLOBAL-HANDOFF-AND-OPEN-GATES.md) 7585fd3fa7e641a9efb00d5cb4e7d4ccafc3a71d；[34项源锁](preparation/P16-06-SOURCE-LOCK.csv) 59a128b8fda019b209ec14f09f5763f3819ae2a5。429声明/417相对路由键/12组重叠、37 Schema同名组、296候选实体、49事件/144原动作、43局部锁边静态无环、50原冲突仍OPEN。15前序产物再次回读；[S7十门](preparation/P16-06-S7-OPEN-GATE-ROUTING.csv) ffba65b11f4953fad1d27142b12966c500f98e20 全OPEN/NOT_RUN。完整解析与DDL、真实消费者、逐意图权限、全局锁序、逐冲突闭合及实际验收未完成。P15/P16准备切片12/12；P17-01待领取。A0限定隔离预检、A1 BLOCKED保持；未启动Muse、不改main。
+
 # P15-06 Owner全域工程候选交接已归档（6/6）
 [交接](preparation/P15-06-OWNER-HANDOFF-AND-OPEN-GATES.md) 511f420c3fb0e2485dc2e8a9e448de77dc981019；[141项源锁](preparation/P15-06-SOURCE-LOCK.csv) 6b83fa9d95857c4532746b6eed242327a014bd87。1976原R1+727补充登记=2703，1713支持记录、16/16前序产物回读一致。24项OWNER-CROSS整改全部OPEN；23/24专题批准，Q7仍暂缓。软件实际NOT_RUN，未正式冻结；P16-01待领取，A0限定预检、A1 BLOCKED不变。未启动Muse、不改main。
 
