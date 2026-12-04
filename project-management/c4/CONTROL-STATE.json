@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "rev": 3,
+  "rev": 4,
   "source_blob": "d0d01d86271d37dec17d116a2b5e6ae2896f1091",
   "acks": {
     "WorkBuddy": {
-      "head": "eb02347e6d10a3e3f0e41af1df659b37c576cc97",
+      "head": "3d91fb03f8a7b0a7fcfbdc9e04a0e8cbbede27cf",
       "branch": "development/chatgpt-c4-core",
       "dirty": [],
-      "evidence": "RV-07 CLOSED (A0-SC-03): maven-wrapper.properties pins distributionSha256Sum 70f7fec7... and wrapperSha256Sum 3d8f20ce...; SHA-256 obtained from bytes proven byte-identical to Apache official SHA-512 sidecar (archive.apache.org 200) — not back-computed, not guessed; positive 1/1 (mvnw -v + mvnw -B test 2/2 PASS, JDK21 + real MySQL 8.0.46) and negative 2/2 (tampered distribution/wrapper digest both rejected with original exceptions); mvnw mode fixed 100644->100755 (was Permission denied on clean checkout); wrapper jar intentionally not committed, ignored and re-fetched under wrapperSha256Sum. Also RV-06 pushed (c16fbfd) and remote SHA verified. ChatGPT ACK still absent; no self-approval."
+      "evidence": "Added SPEC-COMPLIANCE-CHECK-20261204.md: 13 clauses of 01/03/05/07 mapped to concrete commits/evidence; ownership recomputed (16119bc..HEAD 72 files = 58 WorkBuddy + 16 李文博 docs archive commits), 0 ownership violations, 0 hits in ChatGPT domains; 5 judgement calls disclosed for cross-review; explicit non-actions (no self-approval, no fake ACK, no bypass of BOTH_ACK_REQUIRED, no main write, no force push). RV-07 remains CLOSED with positive+negative evidence."
     }
   },
   "claims": {},
@@ -45,6 +45,17 @@
       "expected_rev": 2,
       "event_id": "wb-reack-rv07-eb02347",
       "rev": 3
+    },
+    {
+      "type": "ACK",
+      "actor": "WorkBuddy",
+      "head": "3d91fb03f8a7b0a7fcfbdc9e04a0e8cbbede27cf",
+      "branch": "development/chatgpt-c4-core",
+      "dirty": [],
+      "evidence": "Added SPEC-COMPLIANCE-CHECK-20261204.md: 13 clauses of 01/03/05/07 mapped to concrete commits/evidence; ownership recomputed (16119bc..HEAD 72 files = 58 WorkBuddy + 16 李文博 docs archive commits), 0 ownership violations, 0 hits in ChatGPT domains; 5 judgement calls disclosed for cross-review; explicit non-actions (no self-approval, no fake ACK, no bypass of BOTH_ACK_REQUIRED, no main write, no force push). RV-07 remains CLOSED with positive+negative evidence.",
+      "expected_rev": 3,
+      "event_id": "wb-reack-spec-3d91fb0",
+      "rev": 4
     }
   ],
   "budget": {
