@@ -1,3 +1,6 @@
+# Muse 当前唯一入口 · 全量已批准功能自主连续开发
+先核[Owner新授权](../project-management/D0-MUSE-CONTINUOUS-DEVELOPMENT-20261204.md)及[机器队列](../project-management/IMPLEMENTATION-QUEUE.json) revision=D0-MUSE-CONTINUOUS-20261204、授权blob匹配、无更新Owner停令；条件不符不得按新模式实施。控制分支 research/archive-learn-cross-r1-r7-20261202；独立开发分支 development/muse-continuous-20261204。先A0真实预检与12项验收；然后按依赖和可测试冻结合同连续开发所有已批准功能，无需重复Owner审批。等待独审时继续不依赖其结果的合同与测试准备，安全门不得自批。每切片真实测试、提交开发分支、远端核验、领取下一合格任务。未决Q7、生产、真实收费及真实外呼仍禁止；main不改。下列P0–P17历史交接只作为合同及证据来源，旧暂停、仅A0和禁止开发分支推送文字由新授权覆盖，技术及验收要求保留。
+
 # P17 最终准入 · 当前唯一执行入口
 [P17最终准入与开放门](../project-management/preparation/P17-01-FINAL-ADMISSION-AND-MUSE-HANDOFF.md)（已回读的准备文档提交 dfe4ad267919080baa071993a9973ede4253a920）。当前唯一获准领取任务 AUTH-A0：先实际本地预检，通过后仅执行隔离底座；原P4、P2及机器队列范围保持。12项实际NOT_RUN，A0-REVIEW等待证据，A1 BLOCKED，其他7项PAUSED。全系统正式冻结与生产准入未通过。以下保留历次交接索引，非新增授权。
 
