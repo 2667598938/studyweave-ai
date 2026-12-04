@@ -1,11 +1,30 @@
 {
   "schema": 1,
-  "rev": 0,
+  "rev": 1,
   "source_blob": "d0d01d86271d37dec17d116a2b5e6ae2896f1091",
-  "acks": {},
+  "acks": {
+    "WorkBuddy": {
+      "head": "16119bc83b253d7aa66d8843be3ed06cfb9f0922",
+      "branch": "development/chatgpt-c4-core",
+      "dirty": [],
+      "evidence": "WorkBuddy takeover 2026-12-04: fetched origin, verified latest verified commit 16119bc, clean worktree on development/chatgpt-c4-core; C4 specs 01/02/03/04/06 read; 77-task table parsed (WorkBuddy lead 32 / ChatGPT lead 45); control.mjs and preflight.mjs selftests executed PASS (24 scenarios / 16 assertions); A0 partial re-verification already executed locally: core build SUCCESS (JDK 21.0.2, Maven 3.10.0, online tencent mirror), web build SUCCESS with artifact hashes identical to archived evidence (index-B6W7PZTf.js / index-CphlysNq.css), A0-07 wrong-config fail confirmed (Flyway Communications link failure, context cancelled), A0-08 missing-config fail-fast message confirmed (refusing to start). MySQL isolated environment provisioning in progress."
+    }
+  },
   "claims": {},
   "cost": [],
-  "events": [],
+  "events": [
+    {
+      "type": "ACK",
+      "actor": "WorkBuddy",
+      "head": "16119bc83b253d7aa66d8843be3ed06cfb9f0922",
+      "branch": "development/chatgpt-c4-core",
+      "dirty": [],
+      "evidence": "WorkBuddy takeover 2026-12-04: fetched origin, verified latest verified commit 16119bc, clean worktree on development/chatgpt-c4-core; C4 specs 01/02/03/04/06 read; 77-task table parsed (WorkBuddy lead 32 / ChatGPT lead 45); control.mjs and preflight.mjs selftests executed PASS (24 scenarios / 16 assertions); A0 partial re-verification already executed locally: core build SUCCESS (JDK 21.0.2, Maven 3.10.0, online tencent mirror), web build SUCCESS with artifact hashes identical to archived evidence (index-B6W7PZTf.js / index-CphlysNq.css), A0-07 wrong-config fail confirmed (Flyway Communications link failure, context cancelled), A0-08 missing-config fail-fast message confirmed (refusing to start). MySQL isolated environment provisioning in progress.",
+      "expected_rev": 0,
+      "event_id": "wb-ack-20261204-001",
+      "rev": 1
+    }
+  ],
   "budget": {
     "planning_points": 40000,
     "actual_opening_balance": null,
