@@ -1,3 +1,6 @@
+# P12-02 笔记、块、版本及冲突候选已核验
+[26转换](preparation/P12-02-NOTE-STATE-TRACE.csv) af9fdb37af660e86be7ec511c77b992f5f68a223；[工程合同](preparation/P12-02-NOTE-VERSION-CONTRACT.md) 65a41e99660d2b4e4962846fb38ce4de3dacf33c。两文件回读一致。原历史字段缺口、版本CAS、合并预览、AI差异及来源血缘已对账。全部实际NOT_RUN。P12-03私人资料/PDF。原门保持。
+
 # P12-01 知识管理六族原来源及472验收追踪已核验
 [18原源锁](preparation/P12-01-KNOW-SOURCE-LOCK.csv) 7724178be8a3e482691d6059c3d6d125292bacc5；[472验收](preparation/P12-01-KNOW-ACCEPTANCE-TRACE.csv) 0bfbb373a8ba6d9a3d1028f61400bf2b7de54a85；[输入边界](preparation/P12-01-KNOW-INPUT-BOUNDARY.md) 8e66a493a27164f216bfce5c70e78fd2eebaee1c。原行及来源、族内唯一ID、列宽0异常，全部NOT_RUN；图谱R2后签获准，原工程和实施阻断不变。P12-02笔记/版本/并发候选；原门保持。
 
