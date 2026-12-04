@@ -1,0 +1,43 @@
+{
+  "scope": "only manually transcribed 02C/02D/02F adjacent order; final writes are placeholders not physical lock nodes; no global lock freeze",
+  "edge_rows": 43,
+  "unique_edges": 28,
+  "node_count": 25,
+  "acyclic": true,
+  "one_topological_order": [
+    "provider_registry",
+    "route_circuit_states",
+    "credentials",
+    "provider_model_bindings",
+    "model_release_controls",
+    "quality_qualifications",
+    "route_policy_heads",
+    "model_price_versions",
+    "cost_versions",
+    "billing_cost_budgets",
+    "billing_wallet_locks",
+    "platform_ai_budget_envelopes",
+    "platform_ai_authorizations",
+    "platform_ai_authorization_targets",
+    "platform_ai_call_permits",
+    "platform_ai_budget_holds",
+    "PLATFORM_FINAL_WRITES",
+    "run_dispatch_controls",
+    "task_budgets",
+    "quota_grants",
+    "quota_reservations",
+    "quota_allocations",
+    "model_dispatch_permits",
+    "billing_cost_holds",
+    "STUDENT_FINAL_WRITES"
+  ],
+  "unresolved": [
+    "refund and membership transactions",
+    "release manifest activation",
+    "03G document membership/source/cleanup",
+    "principal security and exam gates",
+    "cross-domain per-command row locks and implicit FK/index locks",
+    "actual MySQL concurrent execution"
+  ],
+  "actual": "NOT_RUN"
+}
