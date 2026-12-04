@@ -17,8 +17,10 @@ no(){ echo "FAIL: $1"; FAIL=$((FAIL+1)); }
 echo "=== 应用候选 DDL（显式 docker exec -i）==="
 if sql_in < "$DIR/schema.sql" >/dev/null 2>&1; then ok "候选DDL应用成功(真实MySQL 8.0.46)"; else no "候选DDL应用失败"; fi
 # Verify tables really exist before any case (prevents empty-table false negatives).
-TCOUNT=$($MYSQL_BASE -N -e "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='$DB'" 2>/dev/null)
-[ "$TCOUNT" = "4" ] && ok "4张候选表确实存在($TCOUNT)" || { no "候选表数量异常($TCOUNT)"; echo "中止: 表不存在时负例无意义"; exit 1; }
+# Require the 4 G02 tables to exist; do NOT assert an exact total because
+# G03/G04 probes add their own tables to the same isolated probe DB.
+MISSING=$($MYSQL_BASE -N -e "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='$DB' AND table_name IN ('a1_login_identities','a1_auth_sessions','a1_auth_limit_buckets','a1_outbox')" 2>/dev/null)
+[ "$MISSING" = "4" ] && ok "G02必需的4张候选表确实存在($MISSING)" || { no "G02候选表缺失(找到$MISSING/4)"; echo "中止: 表不存在时负例无意义"; exit 1; }
 
 sql_ok(){ local d="$1" s="$2"; if $MYSQL_BASE -e "$s" >/dev/null 2>&1; then ok "$d"; else no "$d"; fi; }
 sql_fail(){ local d="$1" s="$2"; if $MYSQL_BASE -e "$s" >/dev/null 2>&1; then no "$d (本应被拒绝却成功)"; else ok "$d"; fi; }
