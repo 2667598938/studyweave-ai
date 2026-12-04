@@ -78,4 +78,41 @@ class A1ResendCooldownTest {
         assertThat(issue(b).getResponse().getStatus())
                 .as("the cooldown is per address, not global").isEqualTo(202);
     }
+
+    /**
+     * C5-R3-03: the cooldown read and the timestamp write must be one atomic
+     * claim. Ten simultaneous issues for one address may admit exactly one;
+     * the other nine must be rejected inside the same 60s window.
+     */
+    @Test
+    void concurrentIssuesForOneAddressAdmitExactlyOne() throws Exception {
+        String email = "race-cool-" + UUID.randomUUID().toString().substring(0, 10) + "@example.com";
+        int callers = 10;
+        java.util.concurrent.ExecutorService pool = java.util.concurrent.Executors.newFixedThreadPool(callers);
+        java.util.concurrent.CountDownLatch start = new java.util.concurrent.CountDownLatch(1);
+        java.util.List<java.util.concurrent.Future<Integer>> futures = new java.util.ArrayList<>();
+
+        for (int i = 0; i < callers; i++) {
+            futures.add(pool.submit(() -> {
+                start.await();
+                return issue(email).getResponse().getStatus();
+            }));
+        }
+        start.countDown();
+
+        int accepted = 0;
+        int limited = 0;
+        for (java.util.concurrent.Future<Integer> f : futures) {
+            int status = f.get(30, java.util.concurrent.TimeUnit.SECONDS);
+            if (status == 202) {
+                accepted++;
+            } else if (status == 429) {
+                limited++;
+            }
+        }
+        pool.shutdown();
+
+        assertThat(accepted).as("only one concurrent issue may claim the cooldown").isEqualTo(1);
+        assertThat(limited).as("the rest must be rejected").isEqualTo(9);
+    }
 }

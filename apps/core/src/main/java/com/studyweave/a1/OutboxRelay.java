@@ -200,12 +200,17 @@ public class OutboxRelay {
     }
 
     private void touchState(String aggregateType, String aggregateId, long version, Instant now) {
+        // The version must only move forward. A relay that read a stale applied
+        // version must never roll the projection back to an older version.
         jdbc.update("""
                 INSERT INTO a1_projection_state
                   (consumer, aggregate_type, aggregate_id, applied_version, updated_at)
                 VALUES (?,?,?,?,?)
-                ON DUPLICATE KEY UPDATE applied_version = VALUES(applied_version),
-                                        updated_at = VALUES(updated_at)
+                ON DUPLICATE KEY UPDATE
+                  applied_version = IF(VALUES(applied_version) > applied_version,
+                                       VALUES(applied_version), applied_version),
+                  updated_at = IF(VALUES(applied_version) > applied_version,
+                                  VALUES(updated_at), updated_at)
                 """, CONSUMER, aggregateType, aggregateId, version, toDb(now));
     }
 

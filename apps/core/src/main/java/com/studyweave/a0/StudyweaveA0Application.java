@@ -33,12 +33,13 @@ public class StudyweaveA0Application {
         // C4-RV-04: verify the configured datasource is really an approved
         // isolated, empty schema BEFORE Spring/Flyway starts. Configuration
         // overrides to non-isolated hosts/schemas will be rejected here.
-        // A1 is opt-in: either the a1 profile or an explicit system property.
-        // Anything else is treated as a plain A0 start, which must see an empty
-        // schema (audit C5-A1-04 / C5-A1-05).
+        // A1 is opt-in: either the a1 profile or an explicit property. Profile
+        // lists are matched by exact token, not substring, so a profile named
+        // "a1-preview" cannot accidentally enable the A1 slice.
         boolean a1Enabled = "true".equalsIgnoreCase(System.getProperty("studyweave.a1.enabled", "false"))
-                || System.getProperty("spring.profiles.active", "").contains("a1")
-                || System.getenv().getOrDefault("SPRING_PROFILES_ACTIVE", "").contains("a1");
+                || profileActive(System.getProperty("spring.profiles.active"))
+                || profileActive(System.getenv("SPRING_PROFILES_ACTIVE"))
+                || argsEnableA1(args);
         IsolationGuard.verify(
                 System.getenv("STUDYWEAVE_DB_URL"),
                 System.getenv("STUDYWEAVE_DB_USER"),
@@ -46,5 +47,38 @@ public class StudyweaveA0Application {
                 a1Enabled);
 
         SpringApplication.run(StudyweaveA0Application.class, args);
+    }
+
+    private static boolean profileActive(String profiles) {
+        if (profiles == null || profiles.isBlank()) {
+            return false;
+        }
+        for (String token : profiles.split(",")) {
+            if ("a1".equals(token.trim())) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** Recognize --spring.profiles.active=a1 and --studyweave.a1.enabled=true on the CLI. */
+    private static boolean argsEnableA1(String[] args) {
+        if (args == null) {
+            return false;
+        }
+        for (String arg : args) {
+            if (arg == null) {
+                continue;
+            }
+            if (arg.startsWith("--spring.profiles.active=")) {
+                if (profileActive(arg.substring("--spring.profiles.active=".length()))) {
+                    return true;
+                }
+            }
+            if ("--studyweave.a1.enabled=true".equalsIgnoreCase(arg)) {
+                return true;
+            }
+        }
+        return false;
     }
 }

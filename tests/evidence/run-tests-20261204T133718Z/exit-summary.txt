@@ -1,0 +1,7 @@
+exit_code=0
+scope=A0(3+5+4+9+2)+A1(15+3)
+tests_run=41
+failures=0
+errors=0
+note=C5-R3-01/02/03/05/06/07 remediation: atomic attempt+success transitions, no nested REQUIRES_NEW on verify, per-address cooldown guard, strict JDBC target parser + pre-DataSource environment guard, 10-session cap with current read, account status join on session; product rules aligned to AUTH-03/AUTH-A1-R3 (5min OTP, 5/hour+10/day, 24h/2h normal and 30d/7d keep sessions)
+stamp_utc=20261204T133718Z

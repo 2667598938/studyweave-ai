@@ -22,7 +22,11 @@ spring:
     hikari:
       connection-timeout: 5000
       validation-timeout: 3000
-      maximum-pool-size: 2
+      # C5-R3-02: two connections made concurrent auth requests queue and time
+      # out. The transaction boundaries were also restructured (issue/verify no
+      # longer hold a connection for the whole request), but a real service still
+      # needs room for concurrent requests; 10 is a candidate local-dev value.
+      maximum-pool-size: 10
   flyway:
     enabled: true
     # A0 default: only the empty baseline. A1 migrations live in a separate

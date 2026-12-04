@@ -7,8 +7,6 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.LinkedHashSet;
 import java.util.Set;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
 /**
  * AUTH-A0 isolation guard (C4-RV-04 remediation).
@@ -37,12 +35,6 @@ import java.util.regex.Pattern;
  * no external calls, no production access when configured correctly.
  */
 final class IsolationGuard {
-    // Approved isolated targets only. Extend ONLY with explicit authorization.
-    private static final Set<String> ALLOWED_HOSTS = Set.of("127.0.0.1", "localhost");
-    private static final Set<Integer> ALLOWED_PORTS = Set.of(13306);
-    private static final Set<String> ALLOWED_SCHEMAS =
-            Set.of("studyweave_a0", "studyweave_a1_contract_probe");
-
     /**
      * Tables this application is allowed to find in its own schema.
      * Must be kept in sync with db/migration/V*.sql; a table that appears here
@@ -57,35 +49,21 @@ final class IsolationGuard {
             "a1_auth_receipts",
             "a1_outbox",
             "a1_auth_limit_buckets",
+            "a1_auth_resend_guards",
             "a1_inbox",
             "a1_projection_state",
             "a1_projection_gap",
             "a1_inbox_conflict");
 
-    // jdbc:mysql://host:port/schema?params
-    private static final Pattern URL = Pattern.compile(
-            "^jdbc:mysql://([^:/?]+):(\\d+)/([A-Za-z0-9_]+)(?:\\?.*)?$");
-
     private IsolationGuard() {}
 
     static void verify(String url, String user, String password, boolean allowMigratedSchema) {
-        Matcher m = URL.matcher(url == null ? "" : url);
-        if (!m.matches()) {
-            throw new IllegalStateException("AUTH-A0 isolation guard: unrecognized DB URL format; refusing to start");
-        }
-        String host = m.group(1).toLowerCase();
-        int port;
-        String schema = m.group(3);
-        try {
-            port = Integer.parseInt(m.group(2));
-        } catch (NumberFormatException e) {
-            throw new IllegalStateException("AUTH-A0 isolation guard: invalid DB port; refusing to start");
-        }
-        if (!ALLOWED_HOSTS.contains(host) || !ALLOWED_PORTS.contains(port) || !ALLOWED_SCHEMAS.contains(schema)) {
-            throw new IllegalStateException(
-                    "AUTH-A0 isolation guard: target " + host + ":" + port + "/" + schema
-                            + " is not an approved isolated database; refusing to start");
-        }
+        // C5-R3-05: exact host/port/schema and a parameter allowlist, shared
+        // with the in-container guard, so a crafted URL cannot satisfy a
+        // substring check while pointing at a foreign target.
+        JdbcTarget target = JdbcTarget.parse(url);
+        target.requireApproved();
+        String schema = target.schema();
         // Read-only check that the isolated schema has no business tables yet.
         try (Connection c = DriverManager.getConnection(url, user, password)) {
             Set<String> business = new LinkedHashSet<>();

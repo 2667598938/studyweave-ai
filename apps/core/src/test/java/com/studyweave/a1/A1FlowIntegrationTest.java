@@ -387,7 +387,7 @@ class A1FlowIntegrationTest {
                 INSERT INTO a1_outbox
                   (event_key, environment, aggregate_type, aggregate_id,
                    aggregate_version, event_type, payload, created_at)
-                VALUES (?,?,?,?,?,?,CAST(? AS JSON),?)
+                VALUES (?,?,?,?,?,?,?,?)
                 """, Ulid.next(), "local", "TEST_AGGREGATE", aggregateId, version,
                 eventType, "{\"k\":\"v\"}",
                 java.time.LocalDateTime.now(java.time.ZoneOffset.UTC));
@@ -519,7 +519,7 @@ class A1FlowIntegrationTest {
                 INSERT INTO a1_outbox
                   (event_key, environment, aggregate_type, aggregate_id,
                    aggregate_version, event_type, payload, created_at)
-                VALUES (?,?,?,?,?,?,CAST(? AS JSON),?)
+                VALUES (?,?,?,?,?,?,?,?)
                 """, eventKey, "local", "CONFLICT_AGGREGATE", aggregateId, 1L,
                 "CONFLICT_EVENT", "{\"k\":\"tampered\"}",
                 java.time.LocalDateTime.now(java.time.ZoneOffset.UTC));
@@ -618,7 +618,154 @@ class A1FlowIntegrationTest {
         assertThat(status(anon)).isEqualTo(401);
     }
 
+    /**
+     * AUTH-A1-R3 / C5-R3-06: the product limit is ten live sessions, and the
+     * check must use a current read so concurrent logins cannot exceed it.
+     */
+    @Test
+    @Order(13)
+    void sessionCapIsTenAndRejectsEleventh() throws Exception {
+        String email = "cap-" + UUID.randomUUID().toString().substring(0, 10) + "@example.com";
+        String digest = sha256Hex("email:" + email);
+        UserIdentity user = insertUserIdentity(digest, "ACTIVE");
+        for (int i = 0; i < 10; i++) {
+            insertActiveSession(user);
+        }
+
+        String proof = verify(issueChallengeFor(email),
+                mail.latest(email).code(), "LOGIN");
+        MvcResult denied = login(proof);
+        assertThat(status(denied)).isEqualTo(409);
+        assertThat(body(denied).get("code").asText()).isEqualTo("SESSION_LIMIT_REACHED");
+
+        // Freeing one slot must let the next login through.
+        jdbc.update("""
+                UPDATE a1_auth_sessions SET state = 'REVOKED', revoked_at = ?
+                WHERE environment = 'local' AND user_id = ? AND state = 'ACTIVE'
+                LIMIT 1
+                """, java.time.LocalDateTime.now(java.time.ZoneOffset.UTC), user.userId());
+
+        String proof2 = verify(issueChallengeFor(email),
+                mail.latest(email).code(), "LOGIN");
+        MvcResult allowed = login(proof2);
+        assertThat(status(allowed)).as("one revoked session frees a slot").isEqualTo(200);
+    }
+
+    /**
+     * C5-R3-07: disabling an account must invalidate its existing sessions, not
+     * only block new logins.
+     */
+    @Test
+    @Order(14)
+    void disabledAccountLosesExistingSession() throws Exception {
+        String email = "suspended-" + UUID.randomUUID().toString().substring(0, 10) + "@example.com";
+        String digest = sha256Hex("email:" + email);
+        UserIdentity user = insertUserIdentity(digest, "SUSPENDED");
+        String secret = insertActiveSession(user);
+
+        MvcResult session = mvc.perform(get("/auth/session")
+                        .cookie(new Cookie("sw_a1_session", secret)))
+                .andReturn();
+        assertThat(status(session))
+                .as("a disabled account must not keep using its session").isEqualTo(401);
+
+        String proof = verify(issueChallengeFor(email),
+                mail.latest(email).code(), "LOGIN");
+        MvcResult login = login(proof);
+        assertThat(status(login)).isEqualTo(403);
+        assertThat(body(login).get("code").asText()).isEqualTo("ACCOUNT_NOT_ACTIVE");
+    }
+
+    /**
+     * C5-R3-01: concurrent wrong codes must never push the attempt counter past
+     * the cap. Exactly five callers get INVALID_CODE; the rest see the lock.
+     */
+    @Test
+    @Order(15)
+    void concurrentWrongCodesNeverExceedAttemptCap() throws Exception {
+        String email = "race-lock-" + UUID.randomUUID().toString().substring(0, 10) + "@example.com";
+        String challengeId = issueChallengeFor(email);
+        String realCode = mail.latest(email).code();
+        String wrongCode = "000000".equals(realCode) ? "111111" : "000000";
+
+        int callers = 10;
+        ExecutorService pool = Executors.newFixedThreadPool(callers);
+        CountDownLatch start = new CountDownLatch(1);
+        List<Future<Integer>> futures = new ArrayList<>();
+        for (int i = 0; i < callers; i++) {
+            futures.add(pool.submit(() -> {
+                start.await();
+                return verifyRaw(challengeId, wrongCode).getResponse().getStatus();
+            }));
+        }
+        start.countDown();
+
+        int invalid = 0;
+        int locked = 0;
+        for (Future<Integer> f : futures) {
+            int status = f.get(30, TimeUnit.SECONDS);
+            if (status == 401) {
+                invalid++;
+            } else if (status == 400) {
+                locked++;
+            }
+        }
+        pool.shutdown();
+
+        assertThat(invalid).as("exactly five wrong codes are counted").isEqualTo(5);
+        assertThat(locked).as("the rest must see TOO_MANY_ATTEMPTS").isEqualTo(5);
+        Integer attempts = jdbc.queryForObject(
+                "SELECT attempts FROM a1_email_challenges WHERE environment = ? AND id = ?",
+                Integer.class, "local", challengeId);
+        assertThat(attempts).as("the counter may never exceed the cap").isEqualTo(5);
+    }
+
     // ------------------------------------------------------------------ helpers
+
+    private record UserIdentity(long userId, long identityId) {
+    }
+
+    private UserIdentity insertUserIdentity(String emailDigest, String status) {
+        long userId = Ids.next();
+        long identityId = Ids.next();
+        java.time.LocalDateTime now = java.time.LocalDateTime.now(java.time.ZoneOffset.UTC);
+        jdbc.update("""
+                INSERT INTO a1_users (id, environment, public_id, status, created_at)
+                VALUES (?,?,?,?,?)
+                """, userId, "local", Ulid.next(), status, now);
+        jdbc.update("""
+                INSERT INTO a1_login_identities
+                  (id, environment, provider, key_digest, user_id, email_display,
+                   verified_at, created_at)
+                VALUES (?,?,?,?,?,?,?,?)
+                """, identityId, "local", "EMAIL", emailDigest, userId,
+                "cap@example.com", now, now);
+        return new UserIdentity(userId, identityId);
+    }
+
+    private String insertActiveSession(UserIdentity user) {
+        String secret = Ulid.randomHex(32);
+        java.time.LocalDateTime now = java.time.LocalDateTime.now(java.time.ZoneOffset.UTC);
+        jdbc.update("""
+                INSERT INTO a1_auth_sessions
+                  (id, environment, user_id, identity_id, secret_digest, strength, state,
+                   version, idle_expires_at, absolute_expires_at, created_at, revoked_at)
+                VALUES (?,?,?,?,?,'EMAIL_LOW','ACTIVE',0,?,?,?,NULL)
+                """, Ulid.next(), "local", user.userId(), user.identityId(),
+                sha256Hex("session:" + secret), now.plusHours(2), now.plusHours(24), now);
+        return secret;
+    }
+
+    private MvcResult login(String proof) throws Exception {
+        return mvc.perform(post("/auth/login")
+                        .header("X-CSRF-Token", csrf())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json.writeValueAsString(Map.of(
+                                "proof_ref", proof,
+                                "keep_signed_in", false,
+                                "request_key", requestKey()))))
+                .andReturn();
+    }
 
     private String issueChallenge() throws Exception {
         Map<String, Object> req = new LinkedHashMap<>();

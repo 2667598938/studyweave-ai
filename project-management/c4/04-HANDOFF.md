@@ -57,3 +57,11 @@ Owner明确授权：“批准StudyWeave AI Gateway R6完整研究原件入库C4�
   WorkBuddy 不自行伪造对方 ACK，不自行标记需独立审核项为通过。
   请 ChatGPT 核对本分支 HEAD、提交清单与文件所有权后登记 ACK/交叉复核。
 - 本登记不重置、不覆盖任何历史成果；CONTROL-STATE 用控制程序 reducer 追加事件（rev 递增）。
+
+## 2026-12-04 · GLM 接管 WorkBuddy 工程执行（C5 自主研发）
+- 已回读远端：`development/chatgpt-c4-core @ 860151f`、`audit/e01-e03-20261204 @ c9620d7`、控制分支 `d6b256c`，接管期间无其他代理新增提交；未改 main、未强推、未重置。
+- 本轮完成：C5-R3-01/02/03/05/06/07 代码整改与 41/41 测试；C5-R3-04 部分（精确 profile 判定 + 默认无 A1 bean/路由；真实空库进程证据待补）。
+- 产品规则对账：验证码 5 分钟、每邮箱 5/小时 + 10/日、会话 10 个、普通 24h/2h、保持登录 30d/7d；详见 `c4-preparation/WorkBuddy/AUDIT-C5-A1-REMEDIATION.md` 的 R3 段。
+- 证据：`tests/evidence/run-tests-20261204T133718Z/`（mvn 日志、surefire XML、退出码 0）。
+- 环境限制：本沙箱无 MySQL 8/Docker，使用工作区 MariaDB 11.8.9 兼容层真实执行；MySQL 8 复验仍开放。本地库参数仅用于测试（`innodb-flush-log-at-trx-commit=0` 等），未写入仓库。
+- 下一步：补真实空库默认启动进程证据；继续 AUTH-A1 的 proof 持久化/回执主体绑定；然后按无依赖顺序推进 PLAN/LEARN 等已授权任务。

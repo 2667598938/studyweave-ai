@@ -6,7 +6,6 @@ import org.springframework.stereotype.Component;
 import javax.sql.DataSource;
 import java.sql.Connection;
 import java.sql.SQLException;
-import java.util.List;
 
 /**
  * Audit C5-A1-05: IsolationGuard runs in main() and only sees the raw environment
@@ -25,12 +24,6 @@ import java.util.List;
  */
 @Component
 final class EffectiveConfigGuard {
-
-    private static final List<String> ALLOWED_TARGETS = List.of(
-            "127.0.0.1:13306/studyweave_a0",
-            "localhost:13306/studyweave_a0",
-            "127.0.0.1:13306/studyweave_a1_contract_probe",
-            "localhost:13306/studyweave_a1_contract_probe");
 
     EffectiveConfigGuard(DataSource dataSource,
                          @Value("${server.address:}") String serverAddress) {
@@ -64,12 +57,9 @@ final class EffectiveConfigGuard {
             throw new IllegalStateException(
                     "effective config guard: driver reported no URL; refusing to start");
         }
-        boolean allowed = ALLOWED_TARGETS.stream().anyMatch(url::contains);
-        if (!allowed) {
-            throw new IllegalStateException(
-                    "effective config guard: effective JDBC URL " + url
-                            + " is not an approved isolated target; refusing to start"
-                            + " (an override bypassed the startup guard)");
-        }
+        // C5-R3-05: exact host/port/schema plus a parameter allowlist. A
+        // contains() check let a crafted URL with userinfo or a proxy parameter
+        // pass while still pointing at a foreign target.
+        JdbcTarget.parse(url).requireApproved();
     }
 }

@@ -47,14 +47,21 @@ import java.util.concurrent.ConcurrentHashMap;
 @ConditionalOnProperty(prefix = "studyweave.a1", name = "enabled", havingValue = "true")
 public class AuthService {
 
-    private static final Duration CHALLENGE_TTL = Duration.ofMinutes(10);
+    // Product rules (AUTH-03 / AUTH-A1-R3), not implementation defaults:
+    // 6-digit code, 5 minutes valid, 60s resend, 5 wrong attempts per challenge,
+    // 5 issues per email per hour and 10 per day, 10 concurrent sessions,
+    // normal session 24h absolute / 2h idle, keep-signed-in 30d / 7d.
+    private static final Duration CHALLENGE_TTL = Duration.ofMinutes(5);
     private static final Duration RESEND_DELAY = Duration.ofSeconds(60);
     private static final Duration PROOF_TTL = Duration.ofMinutes(10);
-    private static final Duration SESSION_IDLE = Duration.ofMinutes(30);
-    private static final Duration SESSION_ABSOLUTE = Duration.ofHours(12);
+    private static final Duration SESSION_IDLE = Duration.ofHours(2);
+    private static final Duration SESSION_ABSOLUTE = Duration.ofHours(24);
+    private static final Duration SESSION_KEEP_IDLE = Duration.ofDays(7);
+    private static final Duration SESSION_KEEP_ABSOLUTE = Duration.ofDays(30);
     private static final int MAX_ATTEMPTS = 5;
-    private static final int ISSUE_CAP_PER_HOUR = 5;
-    private static final int MAX_ACTIVE_SESSIONS = 5;
+    private static final long ISSUE_CAP_PER_HOUR = 5;
+    private static final long ISSUE_CAP_PER_DAY = 10;
+    private static final int MAX_ACTIVE_SESSIONS = 10;
     private static final String PROVIDER = "EMAIL";
 
     private static final SecureRandom OTP_RANDOM = new SecureRandom();
@@ -119,7 +126,13 @@ public class AuthService {
 
     // ------------------------------------------------------------------ issue
 
-    @Transactional
+    /**
+     * Issue is deliberately NOT @Transactional. Holding one connection for the
+     * whole request made concurrent callers queue on a two-connection pool and
+     * turned a rate-limit rejection into a 500 (audit C5-R3-02). Each statement
+     * below is short and autocommits; the receipt row still records intent before
+     * any side effect, so a crash leaves a truthful UNKNOWN.
+     */
     public A1Dtos.IssueResponse issue(A1Dtos.IssueRequest req) {
         require(req != null, "INVALID_REQUEST", "body is required");
         require(req.email() != null && !req.email().isBlank(), "INVALID_REQUEST", "email is required");
@@ -141,13 +154,18 @@ public class AuthService {
         beginReceipt(req.requestKey(), "issue", binding);
 
         Instant now = Instant.now();
-        enforceResendCooldown(digest, now);
-        consumeBucket("issue:" + digest, now, ISSUE_CAP_PER_HOUR);
+        // C5-R3-03: the cooldown check and the occupancy write run under the
+        // same per-email row lock, so two concurrent requests cannot both pass.
+        claimResendCooldown(digest, now);
+        consumeBucket("issue:hour:" + digest, now.truncatedTo(ChronoUnit.HOURS),
+                Duration.ofHours(1), ISSUE_CAP_PER_HOUR);
+        consumeBucket("issue:day:" + digest, now.truncatedTo(ChronoUnit.DAYS),
+                Duration.ofDays(1), ISSUE_CAP_PER_DAY);
 
         String challengeId = Ulid.next();
         String code = sixDigits();
         Instant expiresAt = now.plus(CHALLENGE_TTL);
-        Instant resendAt = now.plus(RESEND_DELAY);
+        Instant resendAt = now.plus(resendDelay);
 
         // One live challenge per email: a new issue supersedes the previous one.
         jdbc.update("""
@@ -175,27 +193,43 @@ public class AuthService {
     }
 
     /**
-     * C5-A1-03: resend_at was written but never enforced, so a caller could
-     * replace an active challenge immediately and reset the attempt budget.
+     * C5-R3-03: a read-then-write cooldown let concurrent issues for the same
+     * address both pass. The guard row is created idempotently, then locked with
+     * SELECT ... FOR UPDATE; the timestamp check and the update happen inside
+     * that lock, so exactly one caller per address can claim a resend window.
      */
-    private void enforceResendCooldown(String emailDigest, Instant now) {
+    private void claimResendCooldown(String emailDigest, Instant now) {
         if (resendDelay.isZero()) {
             return;
         }
-        List<Map<String, Object>> last = jdbc.queryForList("""
-                SELECT created_at FROM a1_email_challenges
-                WHERE environment = ? AND email_digest = ?
-                ORDER BY created_at DESC LIMIT 1
-                """, environment, emailDigest);
-        if (last.isEmpty()) {
-            return;
-        }
-        Instant createdAt = toInstant(last.get(0).get("created_at"));
-        Instant allowedAt = createdAt.plus(resendDelay);
-        if (now.isBefore(allowedAt)) {
-            throw new A1Exception("RESEND_TOO_SOON",
-                    "a challenge was issued recently; retry after " + allowedAt, 429);
-        }
+        jdbc.update("""
+                INSERT IGNORE INTO a1_auth_resend_guards
+                  (environment, email_digest, purpose, last_issued_at)
+                VALUES (?,?,?,?)
+                """, environment, emailDigest, "IDENTITY_DISCOVERY", toDb(Instant.EPOCH));
+
+        independentTx.executeWithoutResult(status -> {
+            List<Map<String, Object>> rows = jdbc.queryForList("""
+                    SELECT last_issued_at FROM a1_auth_resend_guards
+                    WHERE environment = ? AND email_digest = ? AND purpose = ?
+                    FOR UPDATE
+                    """, environment, emailDigest, "IDENTITY_DISCOVERY");
+            if (rows.isEmpty()) {
+                throw new IllegalStateException("resend guard row disappeared");
+            }
+            Instant last = toInstant(rows.get(0).get("last_issued_at"));
+            // EPOCH marks a never-issued address; it must not be compared as a
+            // real timestamp (1970 + 60s is always in the past anyway).
+            if (last.toEpochMilli() > 0 && now.isBefore(last.plus(resendDelay))) {
+                throw new A1Exception("RESEND_TOO_SOON",
+                        "a challenge was issued recently; retry after "
+                                + last.plus(resendDelay), 429);
+            }
+            jdbc.update("""
+                    UPDATE a1_auth_resend_guards SET last_issued_at = ?
+                    WHERE environment = ? AND email_digest = ? AND purpose = ?
+                    """, toDb(now), environment, emailDigest, "IDENTITY_DISCOVERY");
+        });
     }
 
     private Optional<A1Dtos.IssueResponse> replayIssue(String requestKey) {
@@ -206,7 +240,14 @@ public class AuthService {
 
     // ------------------------------------------------------------------ verify
 
-    @Transactional
+    /**
+     * Verify is deliberately NOT @Transactional. C5-R3-01/02: the old version
+     * held an outer transaction and then opened a REQUIRES_NEW transaction for
+     * the failure counter, so a burst of wrong codes could exhaust the pool and
+     * leave the counter racing the success transition. Both transitions are now
+     * single conditional UPDATEs that arbitrate in the database, and each
+     * statement autocommits.
+     */
     public A1Dtos.VerifyResponse verify(String challengeId, A1Dtos.VerifyRequest req) {
         require(Ulid.isValid(challengeId), "INVALID_REQUEST", "challenge id is invalid");
         require(req != null && req.code() != null && req.code().matches("[0-9]{6}"),
@@ -227,11 +268,6 @@ public class AuthService {
         }
         beginReceipt(req.requestKey(), "verify", binding);
 
-        // Deliberately NOT locked with FOR UPDATE: the failure counter is written
-        // in a separate transaction, and holding a row lock here would make that
-        // write wait on itself until timeout. Concurrency safety comes from two
-        // conditional updates instead: attempts only grows, and the state
-        // transition to VERIFIED can succeed exactly once.
         List<Map<String, Object>> rows = jdbc.queryForList("""
                 SELECT email_digest, email_display, code_hash, attempts, state, expires_at
                 FROM a1_email_challenges WHERE environment = ? AND id = ?
@@ -239,6 +275,8 @@ public class AuthService {
         require(!rows.isEmpty(), "CHALLENGE_NOT_FOUND", "challenge does not exist");
         Map<String, Object> row = rows.get(0);
 
+        // Fast-path validation for a precise error code. The UPDATEs below
+        // re-check every condition, so a concurrent transition cannot be missed.
         String state = String.valueOf(row.get("state"));
         require("ISSUED".equals(state), "CHALLENGE_NOT_ACTIVE", "challenge is not active");
         Instant expiresAt = toInstant(row.get("expires_at"));
@@ -250,22 +288,34 @@ public class AuthService {
         String expected = String.valueOf(row.get("code_hash"));
         String actual = sha256("otp:" + challengeId + ":" + req.code() + ":" + pepper);
         if (!constantTimeEquals(expected, actual)) {
-            // C5-A1-01: this UPDATE must survive the rollback caused by the
-            // exception below, so it runs in its own transaction.
-            independentTx.execute(status -> jdbc.update("""
-                    UPDATE a1_email_challenges SET attempts = attempts + 1
-                    WHERE environment = ? AND id = ?
-                    """, environment, challengeId));
+            // C5-R3-01: the counter is bumped with a condition that also covers
+            // state, attempts and expiry, so a stale snapshot can never push the
+            // counter past the cap or let an expired challenge count as a try.
+            int bumped = jdbc.update("""
+                    UPDATE a1_email_challenges
+                       SET attempts = attempts + 1
+                     WHERE environment = ? AND id = ?
+                       AND state = 'ISSUED' AND attempts < ? AND expires_at > ?
+                    """, environment, challengeId, MAX_ATTEMPTS, toDb(Instant.now()));
+            if (bumped == 0) {
+                // The challenge changed while we were comparing: report why.
+                requireStillActive(challengeId);
+            }
             throw new A1Exception("INVALID_CODE", "code is not correct", 401);
         }
 
-        // Conditional transition: exactly one verify may win.
+        // C5-R3-01: exactly one verify may win, and only while the challenge is
+        // still active, under the attempt cap and unexpired.
         int promoted = jdbc.update("""
                 UPDATE a1_email_challenges SET state = 'VERIFIED'
                 WHERE environment = ? AND id = ? AND state = 'ISSUED'
-                """, environment, challengeId);
-        require(promoted == 1, "CHALLENGE_NOT_ACTIVE",
-                "challenge was already verified", 409);
+                  AND attempts < ? AND expires_at > ?
+                """, environment, challengeId, MAX_ATTEMPTS, toDb(Instant.now()));
+        if (promoted != 1) {
+            requireStillActive(challengeId);
+            throw new A1Exception("CHALLENGE_NOT_ACTIVE",
+                    "challenge was already verified", 409);
+        }
 
         String emailDigest = String.valueOf(row.get("email_digest"));
         String emailDisplay = String.valueOf(row.get("email_display"));
@@ -282,6 +332,31 @@ public class AuthService {
         // is deliberately not persisted in the receipt.
         completeReceipt(req.requestKey(), "VERIFIED", challengeId, next, 200);
         return response;
+    }
+
+    /** Re-read after a lost conditional-update race and report the precise reason. */
+    private void requireStillActive(String challengeId) {
+        List<Map<String, Object>> rows = jdbc.queryForList("""
+                SELECT attempts, state, expires_at FROM a1_email_challenges
+                WHERE environment = ? AND id = ?
+                """, environment, challengeId);
+        if (rows.isEmpty()) {
+            throw new A1Exception("CHALLENGE_NOT_FOUND", "challenge does not exist", 404);
+        }
+        Map<String, Object> row = rows.get(0);
+        String state = String.valueOf(row.get("state"));
+        if (!"ISSUED".equals(state)) {
+            throw new A1Exception("CHALLENGE_NOT_ACTIVE", "challenge is not active", 409);
+        }
+        if (!Instant.now().isBefore(toInstant(row.get("expires_at")))) {
+            throw new A1Exception("CHALLENGE_EXPIRED", "challenge expired", 400);
+        }
+        if (((Number) row.get("attempts")).intValue() >= MAX_ATTEMPTS) {
+            throw new A1Exception("TOO_MANY_ATTEMPTS", "too many attempts", 400);
+        }
+        // Still active but the conditional update lost: a concurrent caller won.
+        throw new A1Exception("CHALLENGE_NOT_ACTIVE",
+                "challenge was already verified", 409);
     }
 
     // ------------------------------------------------------------------ register
@@ -388,9 +463,10 @@ public class AuthService {
         String sessionId = Ulid.next();
         String secret = Ulid.randomHex(32);
         String secretDigest = sha256("session:" + secret);
-        Instant idle = now.plus(SESSION_IDLE);
-        Instant absolute = now.plus(SESSION_ABSOLUTE);
+        // AUTH-A1-R3: normal 24h absolute / 2h idle; keep-signed-in 30d / 7d.
         boolean keep = Boolean.TRUE.equals(req.keepSignedIn());
+        Instant idle = now.plus(keep ? SESSION_KEEP_IDLE : SESSION_IDLE);
+        Instant absolute = now.plus(keep ? SESSION_KEEP_ABSOLUTE : SESSION_ABSOLUTE);
 
         jdbc.update("""
                 INSERT INTO a1_auth_sessions
@@ -421,13 +497,17 @@ public class AuthService {
         require(cookieSecret != null && !cookieSecret.isBlank(),
                 "NOT_AUTHENTICATED", "session cookie is missing", 401);
         String digest = sha256("session:" + cookieSecret);
+        // C5-R3-07: the linked account must still be ACTIVE. Without this join
+        // condition a disabled account kept using its existing session.
         List<Map<String, Object>> rows = jdbc.queryForList("""
                 SELECT s.id, s.absolute_expires_at, s.idle_expires_at, s.strength,
                        s.version, u.public_id
                 FROM a1_auth_sessions s
                 JOIN a1_users u ON u.environment = s.environment AND u.id = s.user_id
                 WHERE s.environment = ? AND s.secret_digest = ? AND s.state = 'ACTIVE'
-                """, environment, digest);
+                  AND u.status = 'ACTIVE'
+                  AND s.absolute_expires_at > ?
+                """, environment, digest, toDb(Instant.now()));
         require(!rows.isEmpty(), "NOT_AUTHENTICATED", "session is not active", 401);
         Map<String, Object> row = rows.get(0);
 
@@ -554,37 +634,42 @@ public class AuthService {
         });
     }
 
-    /** Conditional increment: the row is only bumped while used < cap. */
     /**
-     * C5-A1-08: bound the number of live sessions per account. The user row is
-     * locked first so two concurrent logins cannot both pass the count check.
+     * C5-A1-08 / C5-R3-06: bound the number of live sessions per account. The
+     * user row is locked first, then the active sessions are read with a current
+     * (locking) read. Under REPEATABLE READ a plain COUNT after the user lock can
+     * still use the transaction's old snapshot and admit an extra session; FOR
+     * UPDATE forces the read to see the latest committed rows.
      */
     private void enforceSessionCap(long userId) {
         jdbc.queryForList("""
                 SELECT id FROM a1_users WHERE environment = ? AND id = ? FOR UPDATE
                 """, environment, userId);
-        Integer active = jdbc.queryForObject("""
-                SELECT COUNT(*) FROM a1_auth_sessions
+        List<String> active = jdbc.queryForList("""
+                SELECT id FROM a1_auth_sessions
                 WHERE environment = ? AND user_id = ? AND state = 'ACTIVE'
-                  AND idle_expires_at > ?
-                """, Integer.class, environment, userId,
-                toDb(Instant.now()));
-        if (active != null && active >= MAX_ACTIVE_SESSIONS) {
+                  AND idle_expires_at > ? AND absolute_expires_at > ?
+                FOR UPDATE
+                """, String.class, environment, userId,
+                toDb(Instant.now()), toDb(Instant.now()));
+        if (active.size() >= MAX_ACTIVE_SESSIONS) {
             throw new A1Exception("SESSION_LIMIT_REACHED",
                     "too many active sessions for this account", 409);
         }
     }
 
-    private void consumeBucket(String key, Instant now, int cap) {
+    private void consumeBucket(String key, Instant windowStart, Duration window, long cap) {
         String digest = sha256("bucket:" + key);
-        Instant windowStart = now.truncatedTo(ChronoUnit.HOURS);
-        Instant windowEnd = windowStart.plus(Duration.ofHours(1));
+        Instant windowEnd = windowStart.plus(window);
 
+        // INSERT IGNORE + conditional UPDATE instead of ON DUPLICATE KEY UPDATE:
+        // MariaDB raises "Record has changed since last read" for the upsert when
+        // two callers race, while two short autocommit statements serialize on the
+        // row lock and keep the cap exact on both MySQL and MariaDB.
         jdbc.update("""
-                INSERT INTO a1_auth_limit_buckets
+                INSERT IGNORE INTO a1_auth_limit_buckets
                   (environment, bucket_digest, window_start, window_end, used, held, cap)
                 VALUES (?,?,?,?,0,0,?)
-                ON DUPLICATE KEY UPDATE cap = VALUES(cap)
                 """, environment, digest, toDb(windowStart), toDb(windowEnd), cap);
 
         int bumped = jdbc.update("""
@@ -605,7 +690,7 @@ public class AuthService {
                 INSERT INTO a1_outbox
                   (event_key, environment, aggregate_type, aggregate_id,
                    aggregate_version, event_type, payload, created_at)
-                VALUES (?,?,?,?,?,?,CAST(? AS JSON),?)
+                VALUES (?,?,?,?,?,?,?,?)
                 """, Ulid.next(), environment, aggregateType, aggregateId,
                 version, eventType, json, toDb(Instant.now()));
     }

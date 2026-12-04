@@ -189,3 +189,57 @@ A1 A1ResendCooldownTest            2 PASS
   A1-08 的会话替换（501）明确留待后续。
 - 不得据此宣称审计通过：审计方仍需独立复核，且未做真实浏览器端到端与启用验证。
 - 未做真实浏览器端到端、未启用真实邮件、未部署。
+
+---
+
+# C5-R3 第三轮复审整改（2026-12-04，GLM 接管后）
+
+审计来源：`audit/e01-e03-20261204 @ c9620d7` 的
+`reports/2026-12-04-C5-ae20dd7-auth-remediation-review.md`（C5-R3-01..07）。
+整改基线：`development/chatgpt-c4-core @ 860151f`。
+
+| ID | 级别 | 状态 | 实际整改与验证 |
+|---|---|---|---|
+| C5-R3-01 | P1 | 已整改并验证 | 失败计数与成功迁移改为单条条件 UPDATE（`state='ISSUED' AND attempts<5 AND expires_at>now`），不再用「读快照→独立事务计数」；并发 10 个错码恰好 5 个 401、5 个 400，DB attempts=5。 |
+| C5-R3-02 | P1 | 已整改并验证 | `verify`/`issue` 不再是 `@Transactional`，不再在持有外层连接时开 `REQUIRES_NEW`；每条语句短事务。Hikari 池从 2 调整为 10（本地候选值），10 并发 issue 不再出现连接池等待 500。 |
+| C5-R3-03 | P1 | 已整改并验证 | 新增 V6 `a1_auth_resend_guards`；`INSERT IGNORE` 建行后在 `SELECT ... FOR UPDATE` 内完成「冷却判断 + 时间戳占用」，10 个并发同地址 issue 恰好 1 个 202、9 个 429。 |
+| C5-R3-04 | P1 | 已整改并验证 | `main()` 的 a1 profile 判定改为精确 token 匹配并解析 CLI `--spring.profiles.active=`；默认 A0 仍不注册 A1 bean/路由（A0DefaultProfileTest 3 项）。真实空库默认启动另由启动脚本证据核验。 |
+| C5-R3-05 | P1 | 已整改并验证 | 新增 `JdbcTarget` 严格解析（精确 host/port/schema、拒绝 userinfo、参数白名单）与 `EffectiveConfigEnvironmentPostProcessor`（在 DataSource/Flyway 之前校验最终配置）；`EffectiveConfigGuard` 不再用 `url.contains`。9 项解析单测 + 5 项环境后置处理单测。 |
+| C5-R3-06 | P1 | 已整改并验证 | 会话上限按 AUTH-A1-R3 改为 10；锁用户行后用 `SELECT ... FOR UPDATE` 当前读统计活跃会话，避免 REPEATABLE READ 旧快照。测试：预置 10 个会话后第 11 次登录 409，撤销 1 个后登录成功。 |
+| C5-R3-07 | P1 | 已整改并验证 | `/auth/session` 查询加入 `u.status='ACTIVE'` 与 `absolute_expires_at > now`；禁用账号的既有会话返回 401，登录返回 403 ACCOUNT_NOT_ACTIVE。 |
+
+## 产品规则对账（AUTH-03 / AUTH-A1-R3）
+
+接管复核发现实现参数与已批准产品规则不一致，已按原合同修正（未改变产品规则）：
+
+- 验证码有效期：10 分钟 → **5 分钟**；
+- 每邮箱发送限制：仅每小时 5 次 → **每小时 5 次 + 每日 10 次**；
+- 普通会话：12 小时绝对 / 30 分钟空闲 → **24 小时绝对 / 2 小时空闲**；
+- 保持登录：无 → **30 天绝对 / 7 天空闲**；
+- 并发会话上限：5 → **10**。
+
+## 测试与证据
+
+```
+A0 StudyweaveA0ApplicationTests              2 PASS
+A0 A0DefaultProfileTest                      3 PASS
+A0 EffectiveConfigGuardTest                  4 PASS
+A0 EffectiveConfigEnvironmentPostProcessorTest 5 PASS
+A0 JdbcTargetTest                            9 PASS
+A1 A1FlowIntegrationTest                    15 PASS
+A1 A1ResendCooldownTest                      3 PASS
+合计 41/41 PASS
+```
+
+环境：JDK 21.0.13.1、MariaDB 11.8.9（MySQL 兼容，隔离库 studyweave_a0，127.0.0.1:13306）。
+证据目录：`tests/evidence/run-tests-20261204T133718Z/`（完整日志、surefire XML、退出码）。
+说明：本次环境没有 MySQL 8 与 Docker，使用工作区内 MariaDB 兼容层真实执行；SQL 已去除
+`CAST(? AS JSON)`（MariaDB 不支持，MySQL 隐式转换等价）。这不代表 MySQL 8 环境验收通过。
+
+## 仍未关闭（如实保留）
+
+- C5-R3-04 的「真实空库默认启动」进程级证据尚未在本次环境录制（测试上下文已覆盖 bean/路由隔离）。
+- 会话替换（满额后选择旧会话原子撤销并新建）仍为 501，属 A1 明确范围外。
+- proof 仍为进程内内存态，重启失效；审计要求持久化尚未完成。
+- `GET /auth/receipts/{key}` 的调用主体绑定仍未实现（当前仅命令+摘要绑定）。
+- 未做真实浏览器端到端、未启用真实邮件、未部署、未做 MySQL 8 复验。
