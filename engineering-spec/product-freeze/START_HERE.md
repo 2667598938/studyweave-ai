@@ -1,3 +1,6 @@
+## P13 商业系统工程候选交接
+[交接及开放门](../../project-management/preparation/P13-05-COMMERCIAL-HANDOFF-AND-OPEN-GATES.md) · [128项源锁](../../project-management/preparation/P13-SOURCE-LOCK.csv)。原商业签核及全部真实验收阻断保留。
+
 ## P12 个人知识管理六族候选交接（工程准备）
 [六切片交接及开放门](../../project-management/preparation/P12-06-KNOW-HANDOFF-AND-OPEN-GATES.md) · [54项源锁](../../project-management/preparation/P12-SOURCE-LOCK.csv)。472原验收实际全NOT_RUN，图谱R2签核及原安全门保留。
 
