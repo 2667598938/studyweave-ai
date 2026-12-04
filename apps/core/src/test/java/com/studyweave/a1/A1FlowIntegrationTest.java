@@ -637,7 +637,8 @@ class A1FlowIntegrationTest {
 
         String proof = verify(issueChallengeFor(email),
                 mail.latest(email).code(), "LOGIN");
-        MvcResult full = login(proof);
+        String loginKey = requestKey();
+        MvcResult full = loginWithKey(proof, loginKey);
         assertThat(status(full)).isEqualTo(200);
         assertThat(full.getResponse().getHeader("Set-Cookie"))
                 .as("a full account must not receive a session cookie").isNull();
@@ -662,6 +663,18 @@ class A1FlowIntegrationTest {
         MvcResult reused = replace(replacementRef, selected);
         assertThat(status(reused)).isEqualTo(409);
         assertThat(body(reused).get("code").asText()).isEqualTo("REPLACEMENT_CONSUMED");
+
+        // C5-R5-05: the public receipt lookup must not disclose the redeemable ref.
+        MvcResult receiptLookup = mvc.perform(get("/auth/receipts/" + loginKey)).andReturn();
+        assertThat(status(receiptLookup)).isEqualTo(200);
+        assertThat(body(receiptLookup).get("result_ref").isNull())
+                .as("the replacement credential must not be readable from the receipt").isTrue();
+
+        // C5-R5-05: replaying the login after the intent was consumed must not
+        // return the credential again.
+        MvcResult replay = loginWithKey(proof, loginKey);
+        assertThat(status(replay)).isEqualTo(409);
+        assertThat(body(replay).get("code").asText()).isEqualTo("REPLACEMENT_INVALID");
     }
 
     private MvcResult replace(String replacementRef, String selectedSessionId) throws Exception {
@@ -744,6 +757,105 @@ class A1FlowIntegrationTest {
         assertThat(attempts).as("the counter may never exceed the cap").isEqualTo(5);
     }
 
+    /**
+     * C5-R5-01: an account disabled after the intent was issued must not be able
+     * to redeem it, revoke a session or create a new one.
+     */
+    @Test
+    @Order(16)
+    void disabledAccountCannotRedeemReplacementIntent() throws Exception {
+        String email = "cap-off-" + UUID.randomUUID().toString().substring(0, 10) + "@example.com";
+        String digest = sha256Hex("email:" + email);
+        UserIdentity user = insertUserIdentity(digest, "ACTIVE");
+        for (int i = 0; i < 10; i++) {
+            insertActiveSession(user);
+        }
+
+        String proof = verify(issueChallengeFor(email),
+                mail.latest(email).code(), "LOGIN");
+        MvcResult full = login(proof);
+        assertThat(status(full)).isEqualTo(200);
+        String replacementRef = body(full).get("replacement_ref").asText();
+        String selected = body(full).get("sessions").get(0).get("session_id").asText();
+
+        jdbc.update("UPDATE a1_users SET status = 'SUSPENDED' WHERE environment = 'local' AND id = ?",
+                user.userId());
+
+        MvcResult denied = replace(replacementRef, selected);
+        assertThat(status(denied)).isEqualTo(403);
+        assertThat(body(denied).get("code").asText()).isEqualTo("ACCOUNT_NOT_ACTIVE");
+
+        Integer active = jdbc.queryForObject("""
+                SELECT COUNT(*) FROM a1_auth_sessions
+                WHERE environment = 'local' AND user_id = ? AND state = 'ACTIVE'
+                """, Integer.class, user.userId());
+        assertThat(active).as("nothing may be revoked or created").isEqualTo(10);
+        String intentState = jdbc.queryForObject("""
+                SELECT state FROM a1_auth_replacement_intents
+                WHERE environment = 'local' AND replacement_ref = ?
+                """, String.class, replacementRef);
+        assertThat(intentState).isEqualTo("OPEN");
+    }
+
+    /**
+     * C5-R5-02: a session that expired after the list was shown cannot be
+     * swapped for a fresh active session.
+     */
+    @Test
+    @Order(17)
+    void expiredSessionCannotBeReplaced() throws Exception {
+        String email = "cap-old-" + UUID.randomUUID().toString().substring(0, 10) + "@example.com";
+        String digest = sha256Hex("email:" + email);
+        UserIdentity user = insertUserIdentity(digest, "ACTIVE");
+        for (int i = 0; i < 10; i++) {
+            insertActiveSession(user);
+        }
+
+        String proof = verify(issueChallengeFor(email),
+                mail.latest(email).code(), "LOGIN");
+        MvcResult full = login(proof);
+        String replacementRef = body(full).get("replacement_ref").asText();
+        String selected = body(full).get("sessions").get(0).get("session_id").asText();
+
+        jdbc.update("""
+                UPDATE a1_auth_sessions SET idle_expires_at = ?
+                WHERE environment = 'local' AND id = ?
+                """, java.time.LocalDateTime.now(java.time.ZoneOffset.UTC).minusMinutes(1), selected);
+
+        MvcResult denied = replace(replacementRef, selected);
+        assertThat(status(denied)).isEqualTo(409);
+        assertThat(body(denied).get("code").asText()).isEqualTo("SESSION_NOT_ACTIVE");
+
+        Integer active = jdbc.queryForObject("""
+                SELECT COUNT(*) FROM a1_auth_sessions
+                WHERE environment = 'local' AND user_id = ? AND state = 'ACTIVE'
+                """, Integer.class, user.userId());
+        assertThat(active).as("the expired session is untouched").isEqualTo(10);
+    }
+
+    /**
+     * C5-R5-03: the proof credential is stored only as a digest.
+     */
+    @Test
+    @Order(18)
+    void proofIsStoredOnlyAsDigest() throws Exception {
+        String email = "proof-digest-" + UUID.randomUUID().toString().substring(0, 10) + "@example.com";
+        String challengeId = issueChallengeFor(email);
+        String proof = verify(challengeId, mail.latest(email).code(), "CONFIRM_CREATE_OR_BIND");
+
+        Integer byDigest = jdbc.queryForObject("""
+                SELECT COUNT(*) FROM a1_auth_proofs
+                WHERE environment = 'local' AND proof_digest = ?
+                """, Integer.class, sha256Hex("proof:" + proof));
+        assertThat(byDigest).isEqualTo(1);
+
+        Integer raw = jdbc.queryForObject("""
+                SELECT COUNT(*) FROM a1_auth_proofs
+                WHERE environment = 'local' AND proof_digest = ?
+                """, Integer.class, proof);
+        assertThat(raw).as("the raw credential must never be stored").isZero();
+    }
+
     // ------------------------------------------------------------------ helpers
 
     private record UserIdentity(long userId, long identityId) {
@@ -781,13 +893,17 @@ class A1FlowIntegrationTest {
     }
 
     private MvcResult login(String proof) throws Exception {
+        return loginWithKey(proof, requestKey());
+    }
+
+    private MvcResult loginWithKey(String proof, String requestKey) throws Exception {
         return mvc.perform(post("/auth/login")
                         .header("X-CSRF-Token", csrf())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(json.writeValueAsString(Map.of(
                                 "proof_ref", proof,
                                 "keep_signed_in", false,
-                                "request_key", requestKey()))))
+                                "request_key", requestKey))))
                 .andReturn();
     }
 

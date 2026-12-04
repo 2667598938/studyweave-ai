@@ -257,3 +257,31 @@ A1 A1ResendCooldownTest                      3 PASS
 
 证据：`tests/evidence/run-tests-20261204T133718Z/` 为 R3 主切片；本切片提交前再次执行 41/41 PASS。
 说明：`READ_COMMITTED` 是应用连接级配置，不改变数据库全局设置。
+
+---
+
+# C5-R5 第五轮审计整改（2026-12-04）
+
+审计来源：`audit/e01-e03-20261204 @ 9b9f19b` 的
+`reports/2026-12-04-C5-dfbbe01-proof-session-replacement.md` 与
+`reports/2026-12-04-C5-dfbbe01-replacement-receipt-addendum.md`（C5-R5-01..05）。
+
+| ID | 级别 | 状态 | 实际整改与验证 |
+|---|---|---|---|
+| C5-R5-01 | P1 | 已整改并验证 | 替换兑换前先锁定 `a1_users` 行并重验 `status='ACTIVE'`；签发意图前也在同一事务锁定并重验账号状态。测试：签发后禁用账号，兑换返回 403 ACCOUNT_NOT_ACTIVE，无撤销/新建，意图仍为 OPEN。 |
+| C5-R5-02 | P1 | 已整改并验证 | 兑换在同一用户锁内重新读取有效会话（空闲+绝对期限均有效），所选会话必须仍在列表中，且账号仍处于满额状态。测试：签发后使所选会话过期，兑换返回 409 SESSION_NOT_ACTIVE，原会话未被替换。 |
+| C5-R5-03 | P1 | 已整改并验证 | V10 重建 proof 表，数据库只保存 `SHA-256("proof:"+proof_ref)`；消费在 `SELECT ... FOR UPDATE` 内裁决状态/有效期，唯一账本插入与 proof 状态同步在同一事务。测试：按摘要可查到 1 行，按原始 ref 查询为 0 行。 |
+| C5-R5-04 | P2 | 已整改并验证 | 本切片提交后以固定 SHA 重新执行完整测试，保存 mvn 日志、surefire XML、退出码与迁移结果；见下方证据目录。 |
+| C5-R5-05 | P1 | 已整改并验证 | 公共 `GET /auth/receipts/{key}` 对 `REPLACEMENT_REQUIRED` 回执将 `result_ref` 置空；登录重放只有在意图仍 OPEN、未过期、账号 ACTIVE 时才返回替换引用，否则 409 REPLACEMENT_INVALID。测试：回执查询 result_ref 为 null；意图消费后重放登录 409。 |
+
+## 测试与证据
+
+```
+A0 23 PASS
+A1 21 PASS（含 R5 新增 3 项）
+合计 44/44 PASS
+```
+
+环境：JDK 21.0.13.1、MariaDB 11.8.9（MySQL 兼容，隔离库 studyweave_a0，127.0.0.1:13306）。
+证据目录：`tests/evidence/run-tests-20261204T<stamp>-r5/`（固定开发 SHA、完整日志、surefire XML、退出码、Flyway V10 结果）。
+说明：本轮仍在 MariaDB 兼容层执行，MySQL 8 复验开放；未做真实浏览器端到端（下一前端切片）。
