@@ -30,8 +30,14 @@ class Deployment:
 class RouteScope:
     environment: str
     project_id: str
+    project_revision: str
     task_kind: str
+    stage: str
     risk: str
+
+    def __post_init__(self) -> None:
+        if not all((self.environment, self.project_id, self.project_revision, self.task_kind, self.stage, self.risk)):
+            raise ValueError("A route scope requires a project revision and exact task stage")
 
 
 @dataclass(frozen=True)

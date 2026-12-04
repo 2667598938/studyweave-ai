@@ -11,7 +11,7 @@ from studyweave_ai.routing import (
 class ModelRouterTest(unittest.TestCase):
     def setUp(self):
         self.now = datetime(2026, 12, 5, tzinfo=UTC)
-        self.scope = RouteScope("test", "studyweave", "gateway-architecture", "high")
+        self.scope = RouteScope("test", "studyweave", "r1", "gateway-architecture", "design", "high")
         self.primary = Deployment("provider-a", "channel-a", "architecture-a", "rev-1")
         self.backup = Deployment("provider-b", "channel-b", "architecture-b", "rev-1")
         self.other = Deployment("provider-b", "channel-b", "architecture-c", "rev-1")
@@ -54,7 +54,7 @@ class ModelRouterTest(unittest.TestCase):
         self.assertEqual("quote-architecture-b", decision.selected.price.quote_ref)
 
     def test_project_and_execution_scope_are_exact(self):
-        other_scope = RouteScope("test", "other-project", "gateway-architecture", "high")
+        other_scope = replace(self.scope, project_id="other-project")
         other_request = replace(self.request, scope=other_scope)
         other_policy = RoutePolicy(other_scope, "policy-1", {self.backup}, set(), 8_000, "CNY")
         offers = [
@@ -80,7 +80,10 @@ class ModelRouterTest(unittest.TestCase):
 
     def test_task_kind_and_risk_qualifications_cannot_be_reused(self):
         eligible = self.offer(self.primary)
-        for scope in (replace(self.scope, task_kind="tests"), replace(self.scope, risk="low")):
+        for scope in (
+            replace(self.scope, task_kind="tests"), replace(self.scope, risk="low"),
+            replace(self.scope, stage="review"), replace(self.scope, project_revision="r2"),
+        ):
             with self.subTest(scope=scope):
                 offer = replace(eligible, qualification=replace(eligible.qualification, scope=scope))
                 decision = self.select(offer)
