@@ -1,6 +1,6 @@
 
 import {execFileSync} from "node:child_process";
-import {writeFileSync,mkdirSync,existsSync} from "node:fs";
+import {writeFileSync,mkdirSync,existsSync,readFileSync} from "node:fs";
 import {resolve,join} from "node:path";
 import {createHash} from "node:crypto";
 const paths={
@@ -41,11 +41,11 @@ function audit(input){
   const mapped=new Set(),filesChecked=new Set();let validMapRows=0;
   const manifestOK=declared&&declared.schema_version===1&&declared.implementation_sha===development&&Array.isArray(declared.requirement_links);
   if(declared&&!manifestOK)issue("INVALID_EVIDENCE_MANIFEST","manifest","Version, implementation SHA or requirement_links invalid");
-  function checkFiles(paths,prefix){
+  function checkFiles(paths,prefixes){
     if(!Array.isArray(paths)||!paths.length)return false;
-    return paths.every(p=>{if(typeof p!=="string"||!p.startsWith(prefix)||!verifyPath(p)){issue("MISSING_OR_INVALID_EVIDENCE_PATH",String(p),"No tracked file at evidence commit");return false}filesChecked.add(p);return true})
+    return paths.every(p=>{if(typeof p!=="string"||!prefixes.some(prefix=>p.startsWith(prefix))||!verifyPath(p)){issue("MISSING_OR_INVALID_EVIDENCE_PATH",String(p),"No tracked file at evidence commit");return false}filesChecked.add(p);return true})
   }
-  if(manifestOK)for(const x of declared.requirement_links){const key=x.family_id+"|"+x.requirement_id;if(!expected.has(key)){issue("UNKNOWN_REQUIREMENT_LINK",key,"Not in P1");continue}if(mapped.has(key)){issue("DUPLICATE_REQUIREMENT_LINK",key,"Already counted");continue}const code=checkFiles(x.code_paths,"apps/"),test=checkFiles(x.test_paths,"tests/")||checkFiles(x.test_paths,"apps/");if(code&&test){mapped.add(key);validMapRows++}}
+  if(manifestOK)for(const x of declared.requirement_links){const key=x.family_id+"|"+x.requirement_id;if(!expected.has(key)){issue("UNKNOWN_REQUIREMENT_LINK",key,"Not in P1");continue}if(mapped.has(key)){issue("DUPLICATE_REQUIREMENT_LINK",key,"Already counted");continue}const code=checkFiles(x.code_paths,["apps/"]),test=checkFiles(x.test_paths,["tests/","apps/"]);if(code&&test){mapped.add(key);validMapRows++}}
   const routeGroups=groups(rs,x=>x.normalized_candidate_key), schemaGroups=groups(ss,x=>x.schema_name),entityGroups=groups(es,x=>x.domain+"|"+x.candidate_entity);
   const overlaps=[...routeGroups].filter(([,v])=>v.length>1).map(([key,v])=>({key,operations:v.map(x=>({source:x.source,operation_id:x.original_operation_id}))}));
   const schemaOverlaps=[...schemaGroups].filter(([,v])=>v.length>1).map(([key,v])=>({key,sources:v.map(x=>x.source)}));duplicates(es,x=>x.domain+"|"+x.candidate_entity,"DUPLICATE_ENTITY_ID");
@@ -93,17 +93,18 @@ function selfTest(){
 }
 function main(){
   const args=process.argv.slice(2);if(args.length===1&&args[0]==="--self-test"){console.log(JSON.stringify(selfTest()));return}
-  if(args.length!==8||args[0]!=="--repo"||args[2]!=="--control"||args[4]!=="--development"||args[6]!=="--out")throw Error("Usage: node audit.mjs --repo REPO --control SHA --development SHA --out NEW_DIR; or --self-test");
+  if(![8,10].includes(args.length)||args[0]!=="--repo"||args[2]!=="--control"||args[4]!=="--development"||args[6]!=="--out"||(args.length===10&&args[8]!=="--manifest"))throw Error("Usage: node audit.mjs --repo REPO --control SHA --development SHA --out NEW_DIR [--manifest EXTERNAL_JSON]; or --self-test");
   const repo=resolve(args[1]),control=args[3],development=args[5],out=resolve(args[7]);
   if(!/^[a-f0-9]{40}$/.test(control)||!(/^[a-f0-9]{40}$/).test(development))throw Error("Require full SHA-1 commits");
   if(out===repo||out.startsWith(repo+"/")||out.startsWith(repo+"\\"))throw Error("Output directory must be outside repository");
   if(existsSync(out))throw Error("Output directory already exists; use a new directory");
   function git(...a){return execFileSync("git",["-C",repo,"--no-pager",...a],{maxBuffer:32*1024*1024,encoding:"buffer",env:{...process.env,GIT_OPTIONAL_LOCKS:"0",GIT_NO_REPLACE_OBJECTS:"1",GIT_CONFIG_NOSYSTEM:"1",GIT_CONFIG_GLOBAL:process.platform==="win32"?"NUL":"/dev/null"}})}
-  function read(sha,p){return git("show",sha+":"+p)}
-  function verifyPath(p){if(typeof p!=="string"||!(/^[A-Za-z0-9_./-]+$/).test(p)||p.split("/").some(x=>!x||x===".."||x===".")||p.length>300)return false;try{return git("cat-file","-t",development+":"+p).toString().trim()==="blob"}catch{return false}}
+  function read(sha,p){return git("cat-file","blob",sha+":"+p)}
+  function verifyPath(p){if(typeof p!=="string"||!(/^[A-Za-z0-9_./-]+$/).test(p)||p.split("/").some(x=>!x||x===".."||x===".")||p.length>300)return false;try{return /^100(?:644|755) blob [a-f0-9]{40}\t/.test(git("ls-tree",development,"--",p).toString())}catch{return false}}
   for(const sha of [control,development])if(git("cat-file","-t",sha).toString().trim()!=="commit")throw Error("Not a commit");
   const data={},source={};for(const [k,p] of Object.entries(paths)){const bytes=read(control,p);data[k]=bytes.toString("utf8");source[k]={path:p,git_blob_sha:createHash("sha1").update("blob "+bytes.length+"\0").update(bytes).digest("hex")}}
-  let declared=null;const manifest="delivery/audit-index.json";if(verifyPath(manifest))declared=JSON.parse(read(development,manifest).toString("utf8"));
+  // Explicit external evidence avoids requiring a committed manifest to contain its own commit SHA.
+  let declared=null;if(args.length===10)declared=JSON.parse(readFileSync(resolve(args[9]),"utf8"));
   const report=audit({data,source,control,development,declared,verifyPath});
   mkdirSync(out,{recursive:false});writeFileSync(join(out,"audit.json"),JSON.stringify(report,null,2)+"\n",{flag:"wx"});writeFileSync(join(out,"dashboard.html"),html(report),{flag:"wx"});console.log(JSON.stringify({out,issues:report.issues.length,kind:report.kind}));
 }
