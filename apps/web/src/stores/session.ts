@@ -1,0 +1,110 @@
+import { defineStore } from 'pinia'
+import { computed, ref } from 'vue'
+import { ApiError } from '../api/http'
+import { authApi, type SessionInfo } from '../api/auth'
+
+export type SessionStatus = 'unknown' | 'authenticated' | 'anonymous'
+
+/**
+ * Session state machine.
+ *
+ * 'unknown'    restoring has not finished (or failed on the network) — views
+ *              must not assume either way.
+ * 'authenticated' / 'anonymous' resolved against the real /auth/session probe.
+ *
+ * The CSRF token is single-use on the server, so it is cleared after every
+ * write and fetched again from /auth/bootstrap on the next one. Bootstrap also
+ * carries the terms/privacy versions the registration form must echo back.
+ */
+export const useSessionStore = defineStore('session', () => {
+  const status = ref<SessionStatus>('unknown')
+  const profile = ref<SessionInfo | null>(null)
+  const csrfToken = ref('')
+  const termsVersion = ref('')
+  const privacyNoticeVersion = ref('')
+  const restoreError = ref('')
+  let pendingBootstrap: Promise<string> | null = null
+
+  const authenticated = computed(() => status.value === 'authenticated')
+
+  async function ensureCsrf(): Promise<string> {
+    if (csrfToken.value) return csrfToken.value
+    if (!pendingBootstrap) {
+      pendingBootstrap = authApi
+        .bootstrap()
+        .then((boot) => {
+          csrfToken.value = boot.csrf_token
+          termsVersion.value = boot.terms_version
+          privacyNoticeVersion.value = boot.privacy_notice_version
+          return boot.csrf_token
+        })
+        .finally(() => {
+          pendingBootstrap = null
+        })
+    }
+    return pendingBootstrap
+  }
+
+  /** Call after a write succeeded or failed: the token is consumed either way. */
+  function consumeCsrf() {
+    csrfToken.value = ''
+  }
+
+  async function restore() {
+    status.value = 'unknown'
+    restoreError.value = ''
+    try {
+      profile.value = await authApi.session()
+      status.value = 'authenticated'
+    } catch (error) {
+      if (error instanceof ApiError && error.status === 401) {
+        status.value = 'anonymous'
+        profile.value = null
+        return
+      }
+      status.value = 'unknown'
+      restoreError.value =
+        error instanceof ApiError ? error.message : '会话恢复失败，请稍后重试'
+    }
+  }
+
+  async function acceptSession() {
+    status.value = 'unknown'
+    profile.value = await authApi.session()
+    status.value = 'authenticated'
+  }
+
+  async function signOut(): Promise<void> {
+    const csrf = await ensureCsrf()
+    try {
+      await authApi.logout(csrf)
+    } finally {
+      consumeCsrf()
+    }
+    status.value = 'anonymous'
+    profile.value = null
+  }
+
+  /** The server rejected the session mid-flight: drop local state truthfully. */
+  function expire() {
+    status.value = 'anonymous'
+    profile.value = null
+    csrfToken.value = ''
+  }
+
+  return {
+    status,
+    profile,
+    csrfToken,
+    termsVersion,
+    privacyNoticeVersion,
+    restoreError,
+    authenticated,
+    ensureCsrf,
+    consumeCsrf,
+    restore,
+    acceptSession,
+    signOut,
+    expire,
+  }
+})
