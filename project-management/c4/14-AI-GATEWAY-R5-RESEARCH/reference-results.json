@@ -1,0 +1,239 @@
+{
+  "scope": "Offline synthetic statistical and ranking reference only; no actual model, application, security or production qualification test",
+  "total": 28,
+  "passed": 28,
+  "checks": [
+    {
+      "id": "Q01",
+      "description": "100/100 Wilson lower basis points rounded",
+      "expected": 9630,
+      "actual": 9630,
+      "passed": true
+    },
+    {
+      "id": "Q02",
+      "description": "300/300 Wilson lower basis points rounded",
+      "expected": 9874,
+      "actual": 9874,
+      "passed": true
+    },
+    {
+      "id": "Q03",
+      "description": "zero denominator invalid",
+      "expected": "INVALID",
+      "actual": "INVALID",
+      "passed": true
+    },
+    {
+      "id": "Q04",
+      "description": "exact paired p 30 losses 3 gains < 0.001",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "id": "Q05",
+      "description": "no discordant pairs",
+      "expected": true,
+      "actual": true,
+      "passed": true
+    },
+    {
+      "id": "Q06",
+      "description": "Holm step-down stops after nonreject",
+      "expected": {
+        "a": true,
+        "b": false,
+        "c": false
+      },
+      "actual": {
+        "a": true,
+        "b": false,
+        "c": false
+      },
+      "passed": true
+    },
+    {
+      "id": "Q07",
+      "description": "paired observed loss 9pp and adjusted rejection",
+      "expected": "REGRESSION_SIGNAL",
+      "actual": "REGRESSION_SIGNAL",
+      "passed": true
+    },
+    {
+      "id": "Q08",
+      "description": "large observed loss without significance",
+      "expected": "WATCH",
+      "actual": "WATCH",
+      "passed": true
+    },
+    {
+      "id": "Q09",
+      "description": "insufficient n not passed",
+      "expected": "INSUFFICIENT",
+      "actual": "INSUFFICIENT",
+      "passed": true
+    },
+    {
+      "id": "Q10",
+      "description": "critical case restrict even at low n",
+      "expected": "RESTRICT_CRITICAL",
+      "actual": "RESTRICT_CRITICAL",
+      "passed": true
+    },
+    {
+      "id": "Q11",
+      "description": "changed identity requires requalification",
+      "expected": "REQUALIFICATION_REQUIRED",
+      "actual": "REQUALIFICATION_REQUIRED",
+      "passed": true
+    },
+    {
+      "id": "Q12",
+      "description": "changed task/parameters incomparable",
+      "expected": "INCOMPARABLE",
+      "actual": "INCOMPARABLE",
+      "passed": true
+    },
+    {
+      "id": "Q13",
+      "description": "no signal is not equivalence",
+      "expected": "NO_SIGNAL",
+      "actual": "NO_SIGNAL",
+      "passed": true
+    },
+    {
+      "id": "Q14",
+      "description": "ranking within qualified candidates",
+      "expected": [
+        "B",
+        "A"
+      ],
+      "actual": [
+        "B",
+        "A"
+      ],
+      "passed": true
+    },
+    {
+      "id": "Q15",
+      "description": "cheap but poor quality excluded",
+      "expected": [
+        "A"
+      ],
+      "actual": [
+        "A"
+      ],
+      "passed": true
+    },
+    {
+      "id": "Q16",
+      "description": "no consent excluded",
+      "expected": [
+        "A"
+      ],
+      "actual": [
+        "A"
+      ],
+      "passed": true
+    },
+    {
+      "id": "Q17",
+      "description": "unknown evidence excluded",
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "id": "Q18",
+      "description": "exam lock blocks all candidates",
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "id": "Q19",
+      "description": "unknown price excluded",
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "id": "Q20",
+      "description": "over budget excluded despite low score price",
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "id": "Q21",
+      "description": "different currency not comparable",
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "id": "Q22",
+      "description": "local-only forbids external",
+      "expected": [
+        "L"
+      ],
+      "actual": [
+        "L"
+      ],
+      "passed": true
+    },
+    {
+      "id": "Q23",
+      "description": "selected model constrained",
+      "expected": [
+        "A"
+      ],
+      "actual": [
+        "A"
+      ],
+      "passed": true
+    },
+    {
+      "id": "Q24",
+      "description": "stable tie break",
+      "expected": [
+        "A",
+        "B"
+      ],
+      "actual": [
+        "A",
+        "B"
+      ],
+      "passed": true
+    },
+    {
+      "id": "Q25",
+      "description": "invalid weights rejected",
+      "expected": "INVALID",
+      "actual": "INVALID",
+      "passed": true
+    },
+    {
+      "id": "Q26",
+      "description": "missing metric not zero",
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "id": "Q27",
+      "description": "unknown upstream version excluded",
+      "expected": [],
+      "actual": [],
+      "passed": true
+    },
+    {
+      "id": "Q28",
+      "description": "unhealthy candidate excluded",
+      "expected": [],
+      "actual": [],
+      "passed": true
+    }
+  ]
+}
