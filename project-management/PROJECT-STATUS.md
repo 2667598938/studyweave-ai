@@ -1,3 +1,6 @@
+# P12-05 删除/恢复/导出及离线同步候选已核验
+[114原记录](preparation/P12-05-RIGHTS-OFFLINE-TRACE.csv) de825fc6d102a70771f5573628e235f3e85a6bf8；[工程合同](preparation/P12-05-RIGHTS-OFFLINE-CONTRACT.md) 7fd6703744916e15ea793486277c8bd909725efc，两文件回读一致。原权利屏障、库存、导出、设备许可、同步与冲突及22跨族审查已对账，实际NOT_RUN；P12-06最终验收路由及交接。原门保持。
+
 # P12-04 个人图谱/卡片及R2视觉候选已核验
 [48原记录](preparation/P12-04-GRAPH-CARD-TRACE.csv) 7022b63215ed370d4024d5a90267bcf00be39401；[工程合同](preparation/P12-04-GRAPH-CARD-CONTRACT.md) 4d4084851fcb1463c6e207942f0b2b1dcbf970e4，两文件回读一致。公共/私人图权威隔离、10关系、唯一复习due、三模式视觉及真实性能验收均已登记。P12-05删除/导出/离线同步；实际NOT_RUN，原门保持。
 
