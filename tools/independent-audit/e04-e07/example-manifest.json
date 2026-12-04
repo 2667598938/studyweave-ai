@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "implementation_sha": "REPLACE_WITH_VERIFIED_DEVELOPMENT_SHA",
+  "visual_cases": [
+    {
+      "page_ref": "U03",
+      "browser": "synthetic-fixture",
+      "viewport": "1x1",
+      "baseline_ref": "synthetic:b",
+      "current_ref": "synthetic:c",
+      "baseline": {
+        "width": 1,
+        "height": 1,
+        "rgba": [
+          0,
+          0,
+          0,
+          255
+        ]
+      },
+      "current": {
+        "width": 1,
+        "height": 1,
+        "rgba": [
+          50,
+          0,
+          0,
+          255
+        ]
+      },
+      "allowed_fraction": 0
+    }
+  ],
+  "action_cases": [
+    {
+      "group_id": "S1-ACT-002",
+      "intent_id": "diagnostic.prepare",
+      "execution_mode": "DIRECT_AI_MUTATION"
+    }
+  ],
+  "knowledge_assets": [
+    {
+      "asset_id": "synthetic-draft",
+      "review": "DRAFT",
+      "rights": "UNKNOWN"
+    }
+  ],
+  "model_cases": [
+    {
+      "scene_id": "E10",
+      "oracle": "LRU",
+      "run_ref": "synthetic:trace",
+      "engine_version": "synthetic",
+      "input": {
+        "pages": [
+          1,
+          2,
+          1,
+          3
+        ],
+        "capacity": 2
+      },
+      "observed": []
+    }
+  ]
+}
