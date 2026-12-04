@@ -30,3 +30,9 @@ Owner明确授权：“批准StudyWeave AI Gateway R5完整研究原件及参考
 - [R5研究原件](14-AI-GATEWAY-R5-RESEARCH/StudyWeave-AI-Gateway-R5-Research.md)、[参考程序](14-AI-GATEWAY-R5-RESEARCH/reference_checks.py)、[原始测试结果](14-AI-GATEWAY-R5-RESEARCH/reference-results.json)、[SHA-256清单](14-AI-GATEWAY-R5-RESEARCH/SHA256SUMS.txt)。解包四份原件无损归档，原ZIP SHA-256 475617ec0ff90e50d8dd16977b206577bb35c2f7ff62fde7dd822a84eda06214；不另存ZIP容器。
 - 原件内待授权/未入库为历史状态。28/28仅为合成统计及排序参考验证，24项工程验收候选NOT_RUN；不代表真实模型身份、质量、非劣效、实际应用或安全验收，不与原验收重复累计。任何模型/线路质量、门槛、调度策略、样本及资格须按OWNER-15、02E、RTE-03、OWNER-12及原发布流程独立核验；无显著退化信号不等于等效，不得凭推断指控中转模型替换。实际请求仍须权限、隐私、考试、预算、价格、版本、发布等原硬门。
 - WorkBuddy继续原获准任务；到AI-02、OWNER-11/12/15/18等相关模块先读取R1–R5原件及原冻结合同，按原77项任务归属、领取条件、文件单一写者及交叉审计执行。不得以本归档代替开发、真实调用或生产批准。ChatGPT继续R6纯研究，深化专业化AI Studio及企业后台交互，复用原Owner工作区、动作注册、发布及计量权威，不增加144动作组，不解锁OWNER-02 Q7或其他门禁；新增成果另行授权入库。WorkBuddy实际接收尚未核实，不修改main、不修改业务代码。
+
+## 2026-12-04 · AI Gateway R6 研究原件归档（Owner授权）
+Owner明确授权：“批准StudyWeave AI Gateway R6完整研究原件入库C4独立分支，逐文件核验并更新交接索引，继续R7实际工程对账、历史规范冲突消除及统一开发实施合同研究，不修改main及业务代码，保留全部工程门禁。”
+- [R6研究原件](15-AI-GATEWAY-R6-RESEARCH/StudyWeave-AI-Gateway-R6-Research.md)、[验收候选](15-AI-GATEWAY-R6-RESEARCH/acceptance.csv)、[指标定义](15-AI-GATEWAY-R6-RESEARCH/metric-register.csv)、[参考来源](15-AI-GATEWAY-R6-RESEARCH/source-register.csv)、[SHA-256清单](15-AI-GATEWAY-R6-RESEARCH/SHA256SUMS.txt)。原ZIP解包五份原件无损归档，原ZIP SHA-256 b5ccd4b390964f767af36712438c260237872103f9b717df8f6124c7e9a00efe；不重复存储ZIP容器。
+- 原件待授权/未入库为形成时状态；本次仅研究归档。44项验收候选全部NOT_RUN，18项指标定义及17份来源不构成实际运行证据。R6复用O11/12/13/15/18/19/21、原审批、账本、隐私及发布权威；不增加页面族、144动作、第二网关或生产操作权限，不解除OWNER-02 Q7、LEARN-CROSS、S7及其他门禁。普通浏览器明文Key输入仍不批准；界面模拟不等实际权限、价格、状态或外呼。
+- WorkBuddy继续原获准任务，在相关任务领取前读取R1–R6原件及冻结合同，遵守原77项任务分工、单文件写者与交叉审计，先解决冲突再实现，不把研究候选当冻结接口。ChatGPT继续R7只读工程对账、冲突台账及实施合同候选；新成果另行归档授权。真实接收及本地工作树尚未核实；不修改main或业务代码、不直接调用真实供应商、不扩大已批准实施范围。

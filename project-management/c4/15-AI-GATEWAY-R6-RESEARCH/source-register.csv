@@ -1,0 +1,18 @@
+id,platform,url,verified_observation,limit
+S01,678API,https://doc.678api.com/,统一兼容接口与多Key及额度,公开文档非管理员后台
+S02,678API,https://doc.678api.com/account/billing.html,订阅池与钱包池及分组,不代表研时账户余额或合同
+S03,678API,https://doc.678api.com/guide/quickstart.html,接入步骤及配置,不代表真实接入成功
+S04,678API,https://www.678api.com/,公开介绍上游路由,实现细节未公开
+S05,New API,https://docs.newapi.pro/zh/docs/guide/feature-guide/admin/channel,渠道权重与上游同步,仅参考不自动上架
+S06,New API,https://docs.newapi.pro/zh/docs/guide/feature-guide/admin/model,模型元数据同步,不代表实际能力
+S07,New API,https://docs.newapi.pro/zh/docs/guide/feature-guide/admin/system-info,节点同步状态,不照搬缓存准入
+S08,New API,https://docs.newapi.pro/zh/docs/guide/console/settings/rate-settings,倍率配置,研时使用唯一版本化计量
+S09,LiteLLM,https://docs.litellm.ai/docs/proxy/configuration/ui,模型配置管理及密钥,不引入第二套权限
+S10,LiteLLM,https://docs.litellm.ai/docs/proxy/ui_project_management,项目分组预算,仅参考既有scope
+S11,LiteLLM,https://docs.litellm.ai/docs/proxy/ui_logs,日志内容控制,研时默认脱敏
+S12,LiteLLM,https://docs.litellm.ai/docs/proxy/cost_tracking,消费追踪,不替代原账本
+S13,Alibaba Model Studio,https://help.aliyun.com/zh/model-studio/model-telemetry/,模型监控及空间隔离,不等研时真实指标
+S14,Alibaba Model Studio,https://help.aliyun.com/zh/model-studio/model-log,请求ID与调用日志,不采集私人正文
+S15,Microsoft Foundry,https://learn.microsoft.com/en-us/azure/foundry/foundry-models/quotas-limits,区域及部署共享配额,不泛化所有厂商
+S16,Microsoft Foundry,https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/deploy-foundry-models,模型目录与部署,不自动许可部署
+S17,Microsoft Foundry,https://learn.microsoft.com/en-us/azure/foundry/foundry-models/how-to/monitor-models,部署监控和实际费用,非研时现有证据
