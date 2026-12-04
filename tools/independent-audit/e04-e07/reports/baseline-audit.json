@@ -71,6 +71,16 @@
     "property_statuses": {
       "CANDIDATE_NOT_RUN": 437
     },
+    "property_classes": {
+      "E1_ASSET": 15,
+      "E3_INTERACTION": 21,
+      "E1_COPY": 67,
+      "REVIEW_REQUIRED": 43,
+      "E1_TOKEN": 109,
+      "E2_LAYOUT": 152,
+      "E0_DISPLAY_FORMAT": 30
+    },
+    "property_review_required": 43,
     "learning_visual_criteria": 22,
     "actual_browser_coverage": null,
     "declared_pixel_comparisons": null
@@ -159,8 +169,14 @@
     "R11 804 scope is institution-specific; 2019 408 entries are topic/reference rows, not verified complete exam; seven drafts are not complete courses.",
     "Reference algorithms are bounded educational models; compare real run exports only after provenance review."
   ],
-  "self_test": {
+  "unit_self_test": {
     "assertions": 24,
     "status": "PASS"
-  }
+  },
+  "integration_self_test": {
+    "assertions": 12,
+    "status": "PASS",
+    "kind": "SYNTHETIC_MANIFEST_CHECKS_WITH_REAL_PINNED_SOURCE_INPUTS"
+  },
+  "tool_blob": "a206d280d47efdea0f5e552012dcb45a2ca72f16"
 }
