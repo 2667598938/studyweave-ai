@@ -26,3 +26,6 @@
 
 ## P14 服务域工程候选（只读，不是实施授权）
 [六切片交接与开放门](../project-management/preparation/P14-06-SERVICE-HANDOFF-AND-OPEN-GATES.md) · [132项综合源锁](../project-management/preparation/P14-SOURCE-LOCK.csv)。1448原验收实际NOT_RUN；自习室补充、教师权限、招生来源、判题隔离、通知及隐私真实门保留；不得领取服务域实施，不扩大A0。
+
+## P15 Owner全域工程候选（只读，不是实施授权）
+[六切片交接与开放门](../project-management/preparation/P15-06-OWNER-HANDOFF-AND-OPEN-GATES.md) · [141项源锁](../project-management/preparation/P15-06-SOURCE-LOCK.csv)。2703原登记实际NOT_RUN，24跨域整改OPEN，Q7暂缓，原A0预检范围不扩大。
