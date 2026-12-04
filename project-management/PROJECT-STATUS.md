@@ -1,3 +1,6 @@
+# P12-04 个人图谱/卡片及R2视觉候选已核验
+[48原记录](preparation/P12-04-GRAPH-CARD-TRACE.csv) 7022b63215ed370d4024d5a90267bcf00be39401；[工程合同](preparation/P12-04-GRAPH-CARD-CONTRACT.md) 4d4084851fcb1463c6e207942f0b2b1dcbf970e4，两文件回读一致。公共/私人图权威隔离、10关系、唯一复习due、三模式视觉及真实性能验收均已登记。P12-05删除/导出/离线同步；实际NOT_RUN，原门保持。
+
 # P12-03 私人资料、容量、安全及PDF候选已核验
 [61原转换](preparation/P12-03-DOCUMENT-PDF-STATE-TRACE.csv) 9b62b6ac5b348637a476b45fb70007f04248cf18；[工程合同](preparation/P12-03-DOCUMENT-PDF-CONTRACT.md) a7e9ff20564f8de370f180b98a8a386ca9e70a9a，均回读一致。上传默认仅本人合法阅读、强制安全扫描、独立AI许可、真实容量/版本、精确锚点及后签可信门已对账。P12-04图谱/卡片/R2视觉；实际NOT_RUN，原门保持。
 
