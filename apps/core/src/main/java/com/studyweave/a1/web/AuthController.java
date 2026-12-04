@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
@@ -57,7 +58,9 @@ public class AuthController {
 
     @PostMapping("/register")
     public ResponseEntity<A1Dtos.RegisterResponse> register(
+            @RequestHeader(value = "X-CSRF-Token", required = false) String csrf,
             @RequestBody A1Dtos.RegisterRequest request) {
+        service.requireCsrf(csrf);
         A1Dtos.RegisterResponse response = service.register(request);
         HttpStatus status = "CREATED".equals(response.accountState())
                 ? HttpStatus.CREATED
@@ -67,8 +70,10 @@ public class AuthController {
 
     @PostMapping("/login")
     public ResponseEntity<A1Dtos.LoginResponse> login(
+            @RequestHeader(value = "X-CSRF-Token", required = false) String csrf,
             @RequestBody A1Dtos.LoginRequest request,
             HttpServletResponse httpResponse) {
+        service.requireCsrf(csrf);
         AuthService.LoginOutcome outcome = service.login(request);
         if (outcome.cookieSecret() != null) {
             ResponseCookie cookie = ResponseCookie.from(COOKIE, outcome.cookieSecret())
@@ -92,8 +97,10 @@ public class AuthController {
     @PostMapping("/logout")
     public A1Dtos.LogoutResponse logout(
             @CookieValue(name = COOKIE, required = false) String secret,
+            @RequestHeader(value = "X-CSRF-Token", required = false) String csrf,
             @RequestBody A1Dtos.LogoutRequest request,
             HttpServletResponse httpResponse) {
+        service.requireCsrf(csrf);
         A1Dtos.LogoutResponse response = service.logout(secret, request);
         ResponseCookie cleared = ResponseCookie.from(COOKIE, "")
                 .httpOnly(true)
@@ -111,7 +118,10 @@ public class AuthController {
     }
 
     @PostMapping("/session-replacement")
-    public A1Dtos.ReplaceResponse replace(@RequestBody A1Dtos.ReplaceRequest request) {
+    public A1Dtos.ReplaceResponse replace(
+            @RequestHeader(value = "X-CSRF-Token", required = false) String csrf,
+            @RequestBody A1Dtos.ReplaceRequest request) {
+        service.requireCsrf(csrf);
         return service.replace(request);
     }
 }

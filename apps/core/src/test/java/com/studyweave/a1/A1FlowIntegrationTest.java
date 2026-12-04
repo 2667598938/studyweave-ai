@@ -50,6 +50,12 @@ class A1FlowIntegrationTest {
     private static final String EMAIL =
             "it-" + UUID.randomUUID().toString().substring(0, 12) + "@example.com";
 
+    /** A fresh single-use CSRF token, exactly as a browser would obtain it. */
+    private String csrf() throws Exception {
+        MvcResult boot = mvc.perform(get("/auth/bootstrap")).andReturn();
+        return body(boot).get("csrf_token").asText();
+    }
+
     private static String requestKey() {
         return UUID.randomUUID().toString().replace("-", "");
     }
@@ -124,6 +130,7 @@ class A1FlowIntegrationTest {
         // ---------- login -> 200 SESSION_CREATED + HttpOnly cookie ----------
         String loginKey = requestKey();
         MvcResult login = mvc.perform(post("/auth/login")
+                        .header("X-CSRF-Token", csrf())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(json.writeValueAsString(Map.of(
                                 "proof_ref", proofForLogin,
@@ -151,6 +158,7 @@ class A1FlowIntegrationTest {
 
         // ---------- replayed login key returns the receipt and mints no new secret (A1R9-10) ----------
         MvcResult replayLogin = mvc.perform(post("/auth/login")
+                        .header("X-CSRF-Token", csrf())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(json.writeValueAsString(Map.of(
                                 "proof_ref", proofForLogin,
@@ -173,6 +181,7 @@ class A1FlowIntegrationTest {
 
         // ---------- logout -> REVOKED, repeat -> ALREADY_REVOKED ----------
         MvcResult logout = mvc.perform(post("/auth/logout")
+                        .header("X-CSRF-Token", csrf())
                         .cookie(new Cookie("sw_a1_session", cookieValue))
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(json.writeValueAsString(Map.of("request_key", requestKey()))))
@@ -181,6 +190,7 @@ class A1FlowIntegrationTest {
         assertThat(body(logout).get("state").asText()).isEqualTo("REVOKED");
 
         MvcResult logoutAgain = mvc.perform(post("/auth/logout")
+                        .header("X-CSRF-Token", csrf())
                         .cookie(new Cookie("sw_a1_session", cookieValue))
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(json.writeValueAsString(Map.of("request_key", requestKey()))))
@@ -192,6 +202,20 @@ class A1FlowIntegrationTest {
                         .cookie(new Cookie("sw_a1_session", cookieValue)))
                 .andReturn();
         assertThat(status(afterLogout)).isEqualTo(401);
+    }
+
+    @Test
+    @Order(4)
+    void writeWithoutCsrfIsRejected() throws Exception {
+        MvcResult noCsrf = mvc.perform(post("/auth/login")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json.writeValueAsString(Map.of(
+                                "proof_ref", "p1_whatever",
+                                "keep_signed_in", false,
+                                "request_key", requestKey()))))
+                .andReturn();
+        assertThat(status(noCsrf)).isEqualTo(403);
+        assertThat(body(noCsrf).get("code").asText()).isEqualTo("CSRF_REQUIRED");
     }
 
     @Test
@@ -249,6 +273,7 @@ class A1FlowIntegrationTest {
         req.put("confirm_create", true);
         req.put("request_key", requestKey());
         return mvc.perform(post("/auth/register")
+                        .header("X-CSRF-Token", csrf())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(json.writeValueAsString(req)))
                 .andReturn();

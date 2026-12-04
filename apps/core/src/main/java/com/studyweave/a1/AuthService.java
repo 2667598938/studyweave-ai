@@ -52,6 +52,7 @@ public class AuthService {
 
     private final JdbcTemplate jdbc;
     private final SimulatedEmailSender mail;
+    private final CsrfService csrf;
     private final String environment;
     private final String pepper;
 
@@ -66,10 +67,12 @@ public class AuthService {
 
     public AuthService(JdbcTemplate jdbc,
                        SimulatedEmailSender mail,
+                       CsrfService csrf,
                        @Value("${studyweave.a1.environment:local}") String environment,
                        @Value("${studyweave.a1.otp-pepper:}") String configuredPepper) {
         this.jdbc = jdbc;
         this.mail = mail;
+        this.csrf = csrf;
         this.environment = environment;
         this.pepper = (configuredPepper == null || configuredPepper.isBlank())
                 ? Ulid.randomHex(16)
@@ -81,11 +84,16 @@ public class AuthService {
     public A1Dtos.BootstrapResponse bootstrap() {
         return new A1Dtos.BootstrapResponse(
                 Ulid.next(),
-                Ulid.randomHex(32),
+                csrf.issue(),
                 Ulid.next(),
                 Ulid.next(),
                 "OPEN",
                 Instant.now());
+    }
+
+    /** Enforced on every state-changing endpoint; see CsrfService. */
+    public void requireCsrf(String token) {
+        csrf.consume(token);
     }
 
     // ------------------------------------------------------------------ issue
