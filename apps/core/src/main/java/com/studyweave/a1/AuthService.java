@@ -4,11 +4,16 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.PlatformTransactionManager;
+import org.springframework.transaction.TransactionDefinition;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.support.TransactionTemplate;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
+import java.security.SecureRandom;
 import java.time.Duration;
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
@@ -39,6 +44,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * Everything is CANDIDATE: no acceptance row is marked PASS by this class.
  */
 @Service
+@ConditionalOnProperty(prefix = "studyweave.a1", name = "enabled", havingValue = "true")
 public class AuthService {
 
     private static final Duration CHALLENGE_TTL = Duration.ofMinutes(10);
@@ -48,13 +54,23 @@ public class AuthService {
     private static final Duration SESSION_ABSOLUTE = Duration.ofHours(12);
     private static final int MAX_ATTEMPTS = 5;
     private static final int ISSUE_CAP_PER_HOUR = 5;
+    private static final int MAX_ACTIVE_SESSIONS = 5;
     private static final String PROVIDER = "EMAIL";
+
+    private static final SecureRandom OTP_RANDOM = new SecureRandom();
 
     private final JdbcTemplate jdbc;
     private final SimulatedEmailSender mail;
     private final CsrfService csrf;
     private final String environment;
     private final String pepper;
+    private final Duration resendDelay;
+    /**
+     * Runs a single statement in its own transaction so a failed attempt counter
+     * survives the outer rollback (C5-A1-01). Spring's @Transactional cannot be
+     * used for this from inside the same bean: the self-call bypasses the proxy.
+     */
+    private final TransactionTemplate independentTx;
 
     /** Verification proofs are short-lived and single-use; kept in memory on purpose. */
     private final Map<String, Proof> proofs = new ConcurrentHashMap<>();
@@ -68,8 +84,10 @@ public class AuthService {
     public AuthService(JdbcTemplate jdbc,
                        SimulatedEmailSender mail,
                        CsrfService csrf,
+                       PlatformTransactionManager txManager,
                        @Value("${studyweave.a1.environment:local}") String environment,
-                       @Value("${studyweave.a1.otp-pepper:}") String configuredPepper) {
+                       @Value("${studyweave.a1.otp-pepper:}") String configuredPepper,
+                       @Value("${studyweave.a1.resend-delay-seconds:60}") long resendDelaySeconds) {
         this.jdbc = jdbc;
         this.mail = mail;
         this.csrf = csrf;
@@ -77,6 +95,9 @@ public class AuthService {
         this.pepper = (configuredPepper == null || configuredPepper.isBlank())
                 ? Ulid.randomHex(16)
                 : configuredPepper;
+        this.resendDelay = Duration.ofSeconds(Math.max(0, resendDelaySeconds));
+        this.independentTx = new TransactionTemplate(txManager);
+        this.independentTx.setPropagationBehavior(TransactionDefinition.PROPAGATION_REQUIRES_NEW);
     }
 
     // ------------------------------------------------------------------ bootstrap
@@ -118,6 +139,7 @@ public class AuthService {
         beginReceipt(req.requestKey(), "issue");
 
         Instant now = Instant.now();
+        enforceResendCooldown(digest, now);
         consumeBucket("issue:" + digest, now, ISSUE_CAP_PER_HOUR);
 
         String challengeId = Ulid.next();
@@ -150,6 +172,30 @@ public class AuthService {
         return response;
     }
 
+    /**
+     * C5-A1-03: resend_at was written but never enforced, so a caller could
+     * replace an active challenge immediately and reset the attempt budget.
+     */
+    private void enforceResendCooldown(String emailDigest, Instant now) {
+        if (resendDelay.isZero()) {
+            return;
+        }
+        List<Map<String, Object>> last = jdbc.queryForList("""
+                SELECT created_at FROM a1_email_challenges
+                WHERE environment = ? AND email_digest = ?
+                ORDER BY created_at DESC LIMIT 1
+                """, environment, emailDigest);
+        if (last.isEmpty()) {
+            return;
+        }
+        Instant createdAt = toInstant(last.get(0).get("created_at"));
+        Instant allowedAt = createdAt.plus(resendDelay);
+        if (now.isBefore(allowedAt)) {
+            throw new A1Exception("RESEND_TOO_SOON",
+                    "a challenge was issued recently; retry after " + allowedAt, 429);
+        }
+    }
+
     private Optional<A1Dtos.IssueResponse> replayIssue(String requestKey) {
         return terminalReceipt(requestKey).map(r -> new A1Dtos.IssueResponse(
                 r.requestId(), r.resultRef(), "ACCEPTED",
@@ -176,6 +222,11 @@ public class AuthService {
         }
         beginReceipt(req.requestKey(), "verify");
 
+        // Deliberately NOT locked with FOR UPDATE: the failure counter is written
+        // in a separate transaction, and holding a row lock here would make that
+        // write wait on itself until timeout. Concurrency safety comes from two
+        // conditional updates instead: attempts only grows, and the state
+        // transition to VERIFIED can succeed exactly once.
         List<Map<String, Object>> rows = jdbc.queryForList("""
                 SELECT email_digest, email_display, code_hash, attempts, state, expires_at
                 FROM a1_email_challenges WHERE environment = ? AND id = ?
@@ -194,17 +245,22 @@ public class AuthService {
         String expected = String.valueOf(row.get("code_hash"));
         String actual = sha256("otp:" + challengeId + ":" + req.code() + ":" + pepper);
         if (!constantTimeEquals(expected, actual)) {
-            jdbc.update("""
+            // C5-A1-01: this UPDATE must survive the rollback caused by the
+            // exception below, so it runs in its own transaction.
+            independentTx.execute(status -> jdbc.update("""
                     UPDATE a1_email_challenges SET attempts = attempts + 1
                     WHERE environment = ? AND id = ?
-                    """, environment, challengeId);
+                    """, environment, challengeId));
             throw new A1Exception("INVALID_CODE", "code is not correct", 401);
         }
 
-        jdbc.update("""
+        // Conditional transition: exactly one verify may win.
+        int promoted = jdbc.update("""
                 UPDATE a1_email_challenges SET state = 'VERIFIED'
                 WHERE environment = ? AND id = ? AND state = 'ISSUED'
                 """, environment, challengeId);
+        require(promoted == 1, "CHALLENGE_NOT_ACTIVE",
+                "challenge was already verified", 409);
 
         String emailDigest = String.valueOf(row.get("email_digest"));
         String emailDisplay = String.valueOf(row.get("email_display"));
@@ -311,8 +367,12 @@ public class AuthService {
         Identity identity = identity(proof.emailDigest())
                 .orElseThrow(() -> new A1Exception("IDENTITY_NOT_FOUND",
                         "no account for this identity", 401));
+        // C5-A1-08: a suspended or closed account must not obtain a session.
+        require("ACTIVE".equals(identity.status()), "ACCOUNT_NOT_ACTIVE",
+                "account is not active", 403);
 
         Instant now = Instant.now();
+        enforceSessionCap(identity.userId());
         String sessionId = Ulid.next();
         String secret = Ulid.randomHex(32);
         String secretDigest = sha256("session:" + secret);
@@ -431,7 +491,7 @@ public class AuthService {
 
     // ------------------------------------------------------------------ internals
 
-    private record Identity(long id, long userId, String publicId) {
+    private record Identity(long id, long userId, String publicId, String status) {
     }
 
     private boolean identityExists(String emailDigest) {
@@ -440,7 +500,7 @@ public class AuthService {
 
     private Optional<Identity> identity(String emailDigest) {
         List<Map<String, Object>> rows = jdbc.queryForList("""
-                SELECT i.id, i.user_id, u.public_id
+                SELECT i.id, i.user_id, u.public_id, u.status
                 FROM a1_login_identities i
                 JOIN a1_users u ON u.environment = i.environment AND u.id = i.user_id
                 WHERE i.environment = ? AND i.provider = ? AND i.key_digest = ?
@@ -452,7 +512,8 @@ public class AuthService {
         return Optional.of(new Identity(
                 ((Number) r.get("id")).longValue(),
                 ((Number) r.get("user_id")).longValue(),
-                String.valueOf(r.get("public_id"))));
+                String.valueOf(r.get("public_id")),
+                String.valueOf(r.get("status"))));
     }
 
     /**
@@ -462,17 +523,44 @@ public class AuthService {
     private Proof consumeProof(String proofRef) {
         require(proofRef != null && !proofRef.isBlank(),
                 "PROOF_REQUIRED", "proof_ref is required", 401);
-        Proof current = proofs.get(proofRef);
-        require(current != null, "PROOF_INVALID", "proof is unknown or expired", 401);
-        require(!current.used(), "PROOF_CONSUMED", "proof was already used", 401);
-        require(Instant.now().isBefore(current.expiresAt()),
-                "PROOF_EXPIRED", "proof expired", 401);
-        Proof consumed = current.consume();
-        proofs.put(proofRef, consumed);
-        return consumed;
+        // C5-A1-02: get-then-put let two callers both see used=false.
+        // ConcurrentHashMap.compute runs the whole check-and-set under the
+        // key's bin lock, so exactly one caller can consume the proof.
+        return proofs.compute(proofRef, (key, current) -> {
+            if (current == null) {
+                throw new A1Exception("PROOF_INVALID", "proof is unknown or expired", 401);
+            }
+            if (current.used()) {
+                throw new A1Exception("PROOF_CONSUMED", "proof was already used", 401);
+            }
+            if (!Instant.now().isBefore(current.expiresAt())) {
+                throw new A1Exception("PROOF_EXPIRED", "proof expired", 401);
+            }
+            return current.consume();
+        });
     }
 
     /** Conditional increment: the row is only bumped while used < cap. */
+    /**
+     * C5-A1-08: bound the number of live sessions per account. The user row is
+     * locked first so two concurrent logins cannot both pass the count check.
+     */
+    private void enforceSessionCap(long userId) {
+        jdbc.queryForList("""
+                SELECT id FROM a1_users WHERE environment = ? AND id = ? FOR UPDATE
+                """, environment, userId);
+        Integer active = jdbc.queryForObject("""
+                SELECT COUNT(*) FROM a1_auth_sessions
+                WHERE environment = ? AND user_id = ? AND state = 'ACTIVE'
+                  AND idle_expires_at > ?
+                """, Integer.class, environment, userId,
+                toDb(Instant.now()));
+        if (active != null && active >= MAX_ACTIVE_SESSIONS) {
+            throw new A1Exception("SESSION_LIMIT_REACHED",
+                    "too many active sessions for this account", 409);
+        }
+    }
+
     private void consumeBucket(String key, Instant now, int cap) {
         String digest = sha256("bucket:" + key);
         Instant windowStart = now.truncatedTo(ChronoUnit.HOURS);
@@ -563,8 +651,8 @@ public class AuthService {
     }
 
     private static String sixDigits() {
-        int n = 100000 + (int) (Math.random() * 900000);
-        return Integer.toString(n);
+        // C5-A1-03: Math.random is predictable; OTP must use a CSPRNG.
+        return Integer.toString(100000 + OTP_RANDOM.nextInt(900000));
     }
 
     /**

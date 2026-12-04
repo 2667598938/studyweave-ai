@@ -4,6 +4,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
@@ -39,6 +40,7 @@ import java.util.Map;
  * and the insert is INSERT IGNORE.
  */
 @Service
+@ConditionalOnProperty(prefix = "studyweave.a1", name = "enabled", havingValue = "true")
 public class OutboxRelay {
 
     public static final String CONSUMER = "local-projection";

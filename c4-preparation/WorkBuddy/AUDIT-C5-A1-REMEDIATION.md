@@ -1,0 +1,144 @@
+# C5 AUTH-A1 审计整改记录（2026-12-04）
+
+审计来源：`audit/e01-e03-20261204 @ 95815fb` 的
+`reports/2026-12-04-C5-b2b25da-auth-candidate-review.md`
+审计对象：`development/chatgpt-c4-core @ b2b25da`（本轮整改后 head 见提交）
+
+原则：逐条对应，能测的给测试，没测的写"未测"，不把"改了代码"当"问题已关闭"。
+
+## 总览
+
+| ID | 严重度 | 状态 | 一句话 |
+|---|---|---|---|
+| C5-A1-01 | P1 | 已整改并验证 | 错码计数独立事务持久化；状态迁移条件更新 |
+| C5-A1-02 | P1 | 已整改待补测 | proof 消费改为原子 compute |
+| C5-A1-03 | P1 | 已整改待补测 | OTP 换 SecureRandom；resend 冷却强制 |
+| C5-A1-04 | P1 | 已整改并验证 | A1 改为显式 profile；默认启动无 A1 bean/路由 |
+| C5-A1-05 | P1 | 部分 | guard 增加 profile 判断；Spring 最终配置校验未做 |
+| C5-A1-06 | P1 | 未整改 | 回执缺主体绑定与请求摘要校验 |
+| C5-A1-07 | P1 | 部分 | inbox 与投影同事务；同 ID 异 payload 未检测 |
+| C5-A1-08 | P1 | 部分 | 增加账号状态过滤与会话上限；cookie secure 待配置化 |
+| C5-A1-09 | P2 | 未整改 | optional JAR code=-1 与探针部分成功语义 |
+
+## 逐条说明
+
+### C5-A1-01（P1）错码计数被回滚 + 无锁 + 未检查影响行数
+
+问题原文：`@Transactional` 方法错码后抛异常，默认回滚，attempts 可能不持久化；
+读取无锁；成功条件 UPDATE 未检查影响行数。
+
+整改：
+1. 错码时用 `TransactionTemplate`（`PROPAGATION_REQUIRES_NEW`）单独提交 attempts+1，
+   外层事务回滚不再带走计数；
+2. 状态迁移改为条件更新 `WHERE state='ISSUED'`，并断言影响行数必须为 1，
+   否则返回 409 CHALLENGE_NOT_ACTIVE；
+3. 移除了 `FOR UPDATE`：它与独立事务写同一行会自锁等待（实测 51 秒超时），
+   并发安全改由「计数只增 + 状态只能迁一次」保证。
+
+验证：`failedAttemptsPersistAndLockChallenge`
+- 连续 5 次错码均 401 INVALID_CODE；
+- 第 6 次 400 TOO_MANY_ATTEMPTS；
+- 直接查库 `attempts = 5`，证明计数未被回滚。
+
+### C5-A1-02（P1）proof 消费非原子
+
+问题原文：`get → put` 之间可被两个并发调用同时通过，且内存态与数据库事务不一致。
+
+整改：改为 `ConcurrentHashMap.compute`，把「存在性、已用、未过期、标记已用」
+放在同一个 key 的 bin 锁内完成，只有一个调用能拿到 proof。
+
+未做：并发双消费的实测用例（需两线程同 proof），尚未补。
+持久化 proof 仍未做，重启失效的问题依旧存在。
+
+### C5-A1-03（P1）OTP 非密码学随机 + resend 未强制
+
+整改：
+1. `Math.random()` 改为静态 `SecureRandom.nextInt(900000)`；
+2. `issue` 前置 `enforceResendCooldown`：查最近一次 challenge 的 `created_at`，
+   未到 `created_at + resendDelay` 直接 429 RESEND_TOO_SOON；
+3. 冷却时长可配置 `studyweave.a1.resend-delay-seconds`（默认 60）。
+
+未做：冷却逻辑的独立测试。集成测试为便于多次签发把该值设为 0，
+因此「429 冷却」这条路径当前**没有测试覆盖**，只有代码。
+
+### C5-A1-04（P1）A1 随默认 A0 启动生效
+
+问题原文：`scanBasePackages` 全包 + 普通 `@RestController` + 默认 Flyway 位置，
+使候选路由与 DDL 随 A0 默认启动生效，A0-05/A0-10 边界被污染。
+
+整改：
+1. 三个迁移移到 `db/migration-a1/`，默认 Flyway 位置只有 `db/migration`（A0 空基线）；
+2. 六个 A1 组件（AuthService、CsrfService、SimulatedEmailSender、OutboxRelay、
+   AuthController、A1ErrorHandler）统一加
+   `@ConditionalOnProperty(prefix="studyweave.a1", name="enabled", havingValue="true")`；
+3. `application.yml` 增加 `a1` profile 段，只有激活该 profile 才追加
+   `classpath:db/migration-a1` 并置 `studyweave.a1.enabled=true`；
+4. 默认 profile 配置 `ignore-migration-patterns: "*:missing"`，
+   避免已迁移库在 A0 启动时因找不到 V1–V3 而 validate 失败。
+
+验证：`A0DefaultProfileTest`（3 项）
+- 容器内不存在 `AuthService` bean；
+- `GET /auth/bootstrap` 与 `POST /auth/register` 均 404；
+- `/actuator/health/readiness` 仍 200 UP。
+
+### C5-A1-05（P1）guard 未校验 Spring 最终生效配置
+
+问题原文：只验证原始环境变量，`SpringApplication.run(args)` 可用命令行/配置覆盖
+datasource 与监听地址；表名 + 任意成功迁移不证明库身份。
+
+已做：guard 增加 `allowMigratedSchema` 参数，默认 A0 启动遇到非空库直接拒绝，
+只有 a1 profile 才允许已迁移库；表清单已包含 `a1_inbox`、`a1_projection_state`、
+`a1_projection_gap`。
+
+未做：对 Spring **最终生效**的 `DataSource` URL 与监听地址做二次校验。
+当前仍存在「环境变量合规、但被 `--spring.datasource.url=` 覆盖」的窗口。
+此项未关闭。
+
+### C5-A1-06（P1）回执缺主体绑定
+
+问题原文：`GET /auth/receipts/{requestKey}` 仅凭 key 返回，未校验 command/主体/请求摘要；
+跨命令同 key 可能返回错误结果；issue 重放重算时间而非原值。
+
+现状：未整改。回执表主键仍是 `(environment, request_key)`，没有主体维度，
+查询不校验调用者身份。这是下一批的首要项。
+
+### C5-A1-07（P1）inbox 去重不等于投影原子
+
+已做：inbox 写入与投影状态更新在同一 `@Transactional` 内；重复投递 `INSERT IGNORE`
+返回 0 行即视为已处理。
+
+未做：同一 `event_key` 携带不同 `payload` 时没有冲突检测与隔离，
+目前会静默按首次内容处理。审计要求的「同 ID 异 payload 摘要比对」缺失。
+
+### C5-A1-08（P1）登录未过滤账号状态、无会话上限
+
+已做：
+1. `login` 前校验 `a1_users.status = 'ACTIVE'`，否则 403 ACCOUNT_NOT_ACTIVE；
+2. 会话上限 5：先对 user 行 `FOR UPDATE`，再统计活跃会话数，超限 409 SESSION_LIMIT_REACHED。
+
+未做：cookie `secure` 仍硬编码 false（仅回环候选环境）；
+会话替换仍 501；TLS 与 CSRF 的主体绑定未做。
+
+### C5-A1-09（P2）遗留项
+
+未整改：`install_artifact` 对 optional JAR 的 `code=-1` 仍视作成功；
+`run-all-probes.sh` 在某个 schema 失败后仍继续运行依赖它的探针。
+两项都属 P2，排在 P1 之后。
+
+## 测试与证据
+
+```
+A0 StudyweaveA0ApplicationTests   2 PASS
+A0 A0DefaultProfileTest           3 PASS
+A1 A1FlowIntegrationTest          9 PASS
+合计 14/14 PASS
+```
+
+环境：JDK 21.0.2、MySQL 8.0.46（隔离库 studyweave_a0，127.0.0.1:13306）。
+证据目录：`tests/evidence/run-tests-<stamp>/`（surefire 原始报告 + 完整日志 + 退出码）。
+
+## 边界
+
+- 本文件不代表审计结论，只记录我方整改动作与验证范围。
+- 5 项标注「部分/未整改」，不得据此宣称 P1 已清零。
+- 未做真实浏览器端到端、未启用真实邮件、未部署。

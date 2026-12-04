@@ -33,10 +33,17 @@ public class StudyweaveA0Application {
         // C4-RV-04: verify the configured datasource is really an approved
         // isolated, empty schema BEFORE Spring/Flyway starts. Configuration
         // overrides to non-isolated hosts/schemas will be rejected here.
+        // A1 is opt-in: either the a1 profile or an explicit system property.
+        // Anything else is treated as a plain A0 start, which must see an empty
+        // schema (audit C5-A1-04 / C5-A1-05).
+        boolean a1Enabled = "true".equalsIgnoreCase(System.getProperty("studyweave.a1.enabled", "false"))
+                || System.getProperty("spring.profiles.active", "").contains("a1")
+                || System.getenv().getOrDefault("SPRING_PROFILES_ACTIVE", "").contains("a1");
         IsolationGuard.verify(
                 System.getenv("STUDYWEAVE_DB_URL"),
                 System.getenv("STUDYWEAVE_DB_USER"),
-                System.getenv("STUDYWEAVE_DB_PASSWORD"));
+                System.getenv("STUDYWEAVE_DB_PASSWORD"),
+                a1Enabled);
 
         SpringApplication.run(StudyweaveA0Application.class, args);
     }

@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 
 import jakarta.servlet.http.HttpServletResponse;
 import java.time.Duration;
@@ -28,6 +29,7 @@ import java.time.Duration;
  * anonymous link cannot stand in for a real session (A1R9-11).
  */
 @RestController
+@ConditionalOnProperty(prefix = "studyweave.a1", name = "enabled", havingValue = "true")
 @RequestMapping("/auth")
 public class AuthController {
 

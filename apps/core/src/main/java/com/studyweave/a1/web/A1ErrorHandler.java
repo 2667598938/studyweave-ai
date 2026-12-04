@@ -10,9 +10,11 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.servlet.NoHandlerFoundException;
 import org.springframework.web.servlet.resource.NoResourceFoundException;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 
 /** Maps failures to the contract's Error shape without leaking internals. */
 @RestControllerAdvice
+@ConditionalOnProperty(prefix = "studyweave.a1", name = "enabled", havingValue = "true")
 public class A1ErrorHandler {
 
     private static final Logger log = LoggerFactory.getLogger(A1ErrorHandler.class);

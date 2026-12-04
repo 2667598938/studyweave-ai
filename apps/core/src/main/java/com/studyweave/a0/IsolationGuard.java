@@ -67,7 +67,7 @@ final class IsolationGuard {
 
     private IsolationGuard() {}
 
-    static void verify(String url, String user, String password) {
+    static void verify(String url, String user, String password, boolean allowMigratedSchema) {
         Matcher m = URL.matcher(url == null ? "" : url);
         if (!m.matches()) {
             throw new IllegalStateException("AUTH-A0 isolation guard: unrecognized DB URL format; refusing to start");
@@ -97,6 +97,15 @@ final class IsolationGuard {
                 }
             }
             if (!business.isEmpty()) {
+                // Audit C5-A1-04: a plain A0 start must never accept a schema that
+                // already holds business tables. Only the explicitly activated A1
+                // profile may run against its own migrated schema.
+                if (!allowMigratedSchema) {
+                    throw new IllegalStateException(
+                            "AUTH-A0 isolation guard: schema " + schema + " is not empty ("
+                                    + business + "); a plain A0 start requires an empty schema."
+                                    + " Start with --spring.profiles.active=a1 for the A1 slice");
+                }
                 Set<String> unknown = new LinkedHashSet<>(business);
                 unknown.removeAll(APPLICATION_TABLES);
                 if (!unknown.isEmpty()) {

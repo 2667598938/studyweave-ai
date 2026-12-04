@@ -1,6 +1,7 @@
 package com.studyweave.a1;
 
 import org.springframework.stereotype.Service;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 
 import java.time.Duration;
 import java.time.Instant;
@@ -19,6 +20,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * replacement for it.
  */
 @Service
+@ConditionalOnProperty(prefix = "studyweave.a1", name = "enabled", havingValue = "true")
 public class CsrfService {
 
     private static final Duration TTL = Duration.ofHours(1);

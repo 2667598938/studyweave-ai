@@ -25,12 +25,17 @@ spring:
       maximum-pool-size: 2
   flyway:
     enabled: true
+    # A0 default: only the empty baseline. A1 migrations live in a separate
+    # location and are applied only when the a1 profile is active, so a plain
+    # A0 start can never create business tables (audit C5-A1-04).
     locations: classpath:db/migration
     baseline-on-migrate: true
     baseline-version: "0"
     validate-on-migrate: true
-    # No migrations exist yet on purpose: A0 only rehearses the empty-DB
-    # baseline. Never run historical R2 SQL or create business tables here.
+    # A database that was already migrated by the a1 profile has V1-V3 in its
+    # history; a plain A0 start would otherwise fail validation because those
+    # scripts are not on its path. They are expected to be absent here.
+    ignore-migration-patterns: "*:missing"
 
 management:
   endpoints:
@@ -58,3 +63,17 @@ logging:
   level:
     root: INFO
     com.studyweave: INFO
+
+---
+# AUTH-A1 candidate slice. Activation is explicit: nothing below applies unless
+# the process is started with --spring.profiles.active=a1.
+spring:
+  config:
+    activate:
+      on-profile: a1
+  flyway:
+    locations: classpath:db/migration,classpath:db/migration-a1
+
+studyweave:
+  a1:
+    enabled: true

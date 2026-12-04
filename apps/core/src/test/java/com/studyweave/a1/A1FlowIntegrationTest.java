@@ -40,7 +40,12 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
  * Each assertion names the A1R9 row it speaks to. The test produces evidence;
  * it does not flip any acceptance row to PASS by itself.
  */
-@SpringBootTest(classes = com.studyweave.a0.StudyweaveA0Application.class)
+@SpringBootTest(classes = com.studyweave.a0.StudyweaveA0Application.class,
+        properties = {
+                "studyweave.a1.enabled=true",
+                "spring.flyway.locations=classpath:db/migration,classpath:db/migration-a1",
+                "studyweave.a1.resend-delay-seconds=0"
+        })
 @AutoConfigureMockMvc
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 class A1FlowIntegrationTest {
@@ -394,6 +399,57 @@ class A1FlowIntegrationTest {
                 WHERE consumer = ? AND aggregate_type = 'TEST_AGGREGATE' AND aggregate_id = ?
                 """, Long.class, OutboxRelay.CONSUMER, aggregateId);
         return rows.isEmpty() ? 0L : rows.get(0);
+    }
+
+    /**
+     * Audit C5-A1-01: the failed-attempt counter must survive the rollback caused
+     * by the 401, and the challenge must lock after five wrong codes. If the
+     * counter were rolled back this test would see six 401s instead.
+     */
+    @Test
+    @Order(9)
+    void failedAttemptsPersistAndLockChallenge() throws Exception {
+        String email = "lock-" + UUID.randomUUID().toString().substring(0, 10) + "@example.com";
+        String challengeId = issueChallengeFor(email);
+        String realCode = mail.latest(email).code();
+        String wrongCode = "000000".equals(realCode) ? "111111" : "000000";
+
+        for (int i = 0; i < 5; i++) {
+            MvcResult r = verifyRaw(challengeId, wrongCode);
+            assertThat(status(r)).as("attempt %s must be rejected with 401", i + 1).isEqualTo(401);
+            assertThat(body(r).get("code").asText()).isEqualTo("INVALID_CODE");
+        }
+
+        MvcResult sixth = verifyRaw(challengeId, wrongCode);
+        assertThat(sixth.getResponse().getStatus()).isEqualTo(400);
+        assertThat(body(sixth).get("code").asText()).isEqualTo("TOO_MANY_ATTEMPTS");
+
+        Integer attempts = jdbc.queryForObject(
+                "SELECT attempts FROM a1_email_challenges WHERE environment = ? AND id = ?",
+                Integer.class, "local", challengeId);
+        assertThat(attempts).as("all five failures must be persisted, not rolled back")
+                .isEqualTo(5);
+    }
+
+    private String issueChallengeFor(String email) throws Exception {
+        Map<String, Object> req = new LinkedHashMap<>();
+        req.put("email", email);
+        req.put("purpose", "IDENTITY_DISCOVERY");
+        req.put("request_key", requestKey());
+        MvcResult result = mvc.perform(post("/auth/email/challenges")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json.writeValueAsString(req)))
+                .andReturn();
+        assertThat(status(result)).isEqualTo(202);
+        return body(result).get("challenge_id").asText();
+    }
+
+    private MvcResult verifyRaw(String challengeId, String code) throws Exception {
+        return mvc.perform(post("/auth/email/challenges/" + challengeId + "/verify")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json.writeValueAsString(
+                                Map.of("code", code, "request_key", requestKey()))))
+                .andReturn();
     }
 
     @Test
