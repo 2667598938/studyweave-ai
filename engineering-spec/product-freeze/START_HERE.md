@@ -1,3 +1,6 @@
+## P11 AI原生系统六族候选交接（工程准备）
+[六切片交接及开放门](../../project-management/preparation/P11-06-AI-HANDOFF-AND-OPEN-GATES.md) · [65项源锁](../../project-management/preparation/P11-SOURCE-LOCK.csv)。482原验收实际全NOT_RUN，144动作未授权未冻结，产品签核与原门保持。
+
 ## P10 练测六族候选交接（工程准备）
 [六切片交接及开放门](../../project-management/preparation/P10-06-PRACTICE-HANDOFF-AND-OPEN-GATES.md) · [49项源锁](../../project-management/preparation/P10-SOURCE-LOCK.csv)。378原验收实际全NOT_RUN，产品签核及原门保持。
 
