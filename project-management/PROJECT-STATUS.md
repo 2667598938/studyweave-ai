@@ -1,3 +1,6 @@
+# P11-04 144原动作/Agent审批与运行候选已核验
+[144动作对账](preparation/P11-04-144-ACTION-CLOSURE-TRACE.csv) 391b4c26a32567443c0e8050be01a1e9c72c7f11；[59原矩阵](preparation/P11-04-AGENT-STATE-APPROVAL-TRACE.csv) de4d45e4b8dd1648e7a65424d56a8a688d86bdd8；[工程合同](preparation/P11-04-AGENT-ACTION-EXECUTION-CONTRACT.md) 3508cb987f7b3b656ff9365d8e6d0c65a9600eb6。144/144原动作与S7登记一致，原未授权未冻结状态保留；有界DAG、审批、MCP、回执与根预算候选已对账。P11-05多模态/可信交付；实际NOT_RUN，原门保持。
+
 # P11-03 上下文/记忆/撤权候选已核验
 [50原记录](preparation/P11-03-CONTEXT-MEMORY-TRACE.csv) 67be03b1ea1401c54a1dc56c63fbc1c948a463e4；[工程合同](preparation/P11-03-CONTEXT-MEMORY-CONTRACT.md) d22c6c376451424ce47ac95427bd46c7cb662622，两文件回读一致。C/G/U实际使用、双开关默认关、源权威、外发独立许可、撤权屏障与清理均对账；真实测试NOT_RUN。P11-04原144动作与Agent审批。全部原门保持。
 
