@@ -1,0 +1,16 @@
+# P15-02 O01–04/O22 经营、统一待办、审批、账号及客服候选工程合同
+2026-12-04。原Owner签核、78动作及Q7补充见P15-01，P13账本、P14客服及隐私唯一权威保持；无业务代码/执行权限。02F优先于旧Batch01，AUTH18真实独立管理主体高于旧users外键。
+## 1 现有对象与物理收敛
+旧owner_additive.sql 73cf9d401df8aedb8a5999c7de715f32989347fc、02F core_additive 76e7ec948d7cf7a0b4f451fde7b0e0b6b9f48170、02F INTEGRATION 4f6e0e69e363dd1f62ce8e2b2be519d25d8acd、owner_openapi 08a43670b558e174a6f0f9f2490a7912d0a27527。
+- owner_role_grants(principal_id,role_id,scope,state,expires_at,granted_by,version)旧principal/granted_by均users FK；owner_change_requests(requester_id,idempotency_key)和owner_change_reviews(change_id,reviewer_id)同样。候选独立management principal/person_ref/role_grant/session/env；旧普通身份只保留合法历史，不能凭同名/邮箱映射，迁移待实际来源。真实角色服务端派生；actor、env、person绑定不信请求体。owner_delivery_evidence.verified_by、owner_incidents.assignee_id、owner_support_cases.assignee_id同样待独立主体映射。
+- 02F action_policy_versions唯一(action_key,revision)，请求context固定environment,policy_id/hash,schema_version,target_snapshot_hash；review_context唯一(change_id,principal_binding_hash)，需真实自然人绑定，不以hash不同当独立；mfa方法原允许TOTP等需收敛至AUTH18 Owner当前WebAuthn/UV和明确专用门，历史记录不伪造。原env枚举TEST/STAGING/PRODUCTION与D0本地环境映射待验证。R2 approvals为学生确认，不能复用为Owner审批。
+- 02F owner_change_execution_jobs UQ(change_id)、attempts UQ(job_id,attempt_no)；固定handler/action/schema/target version/payload hash/policy hash；同change仅一个业务义务，旧attempt不得覆盖新fence。原owner_change_requests.state混历史执行；审批PENDING/APPROVED/REJECTED/EXPIRED/CANCELLED，执行NONE/READY/RUNNING/SUCCEEDED/FAILED/UNKNOWN/RECONCILIATION_REQUIRED，传播另轴。历史投影保留，禁止双权威。
+## 2 真实操作与审批
+R16/D25/A34/E3是78历史操作组，非当前可用。R只读；D草稿或真实已批准有界操作，目前D生产白名单未冻结；A独立审批后还需当前资格及固定handler；E仅原02F已授权并实测同步限制，不把冻结账号/撤销会话/withdraw asset等普通A自动降级E。Q7原暂缓，R2十类D/六模板研究不能开生产。单Owner无真人独审则高风险BLOCKED_NO_INDEPENDENT_REVIEWER；本人合法撤回和权利受理不受此阻。真实策略变更由旧有效策略审批，bootstrap依原合同。
+申请冻结target id/version、用途、scope、环境、schema和payload digest、policy、依赖、影响及成本、request key、epoch、expiry、证据；服务端规范化摘要。同键同语义返原回执，异语义409候选。实质更改新申请，不借旧批准。PENDING本人撤回需无job，审批/撤回同锁CAS；批准与达到quorum、唯一job/outbox原子，拒绝无job。真独审不得申请者同人、不同账号/AI/服务身份代替；授权链完整不拼接不同grant，必要未知/deny优先。fresh WebAuthn与一次性票据按原最短期限（候选5min）；绑定会话/用途/目标/version，执行与消费线性化。
+领取前/执行前重验当前策略/资格/版本；Core本地域命令及回执、audit/outbox同事务；跨域只固定typed command及Inbox，外呼不持锁，旧fence不写。UNKNOWN查原，明确无副作用及旧写者闭合才有限重试，补偿新审批。E同步权威屏障+审计，后续排空、传播、供应商撤销及复核独立；未知门禁安全拒新，未实现不得称止损成功。恢复始终A。
+## 3 O01/O03/O04与投影
+O01指标注册稳定ID/version、单位、分子分母、去重粒度、成熟观察窗、时区、水位、覆盖、用途及下钻。VERIFIED 0只完整可信零，PARTIAL/STALE/UNKNOWN/DENIED/SUPPRESSED等不填0；零分母拒算，跨版本/币种不合计。真实净现金流≠利润；Token/YC/成本/时长独立。学习闭环分母成熟实例，H0验证+延迟复测，实验适用性按模板；不将在线/付费/AI聊天计成成效。O01只读并跳原责任域，个人筛选不改全局，环境切换使草稿与缓存失效。
+O02 work item稳定(env,source_kind,source_key,obligation,generation)，原owner_work_items偏研发work_key，不把所有域任务强塞为研发事实；统一投影只引用原义务。认领不扩业务权；多域事故不吞个人工单。O03受控脱敏账号查询与限定安全动作，不能冒充学生/改密码哈希/代授权/改余额；实际登录、会话、身份恢复仍AUTH。O04共同工单、逐事项、必要免费受理、主负责人CAS及真实领域回执见P14-05/P13-05。独立管理员与学生会话隔离，协作者撤岗立即拒读。旧/owner/o01–24只读投影不得以JSON通用写；/owner/changes/{change_id}/review唯一02F权威，旧Batch01 operationId适配，其他/owner/changes/*逐原动作解析固定handler，不把接口存在当授权。
+## 4 安全审计及实际验证
+审计追加真实env/person/principal/role/session/purpose/action/target/revision/decision/receipt/hash/time，秘密/原文/私人内容不入日志；审计访问、最小导出和留存独立，审计员不默认业务读写。服务身份mTLS、audience/scope/env，不能担任真人审核。测试：同人多账号、旧策略与撤权、并发批准/撤回/一次消费、两个reviewer竞争、旧fence/响应丢失、R/D/A/E边界、跨环境/跨主体、列表存在性/差分、必要权利及客服未决、真实审计及恢复。全部NOT_RUN；实际人员/身份及S7 B01/B02/B04/B05/B07/B10未关。
