@@ -15,9 +15,16 @@ import org.springframework.mock.web.MockHttpServletResponse;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+import java.util.concurrent.TimeUnit;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -216,6 +223,53 @@ class A1FlowIntegrationTest {
                 .andReturn();
         assertThat(status(noCsrf)).isEqualTo(403);
         assertThat(body(noCsrf).get("code").asText()).isEqualTo("CSRF_REQUIRED");
+    }
+
+    /**
+     * A1R9-12: the per-identity bucket must not be oversold under concurrency.
+     * Ten simultaneous issues for the same address, cap is 5, so exactly five
+     * may be accepted and the rest must be 429. This exercises the conditional
+     * UPDATE (used < cap) rather than a read-then-write check.
+     */
+    @Test
+    @Order(5)
+    void concurrentIssueRespectsCap() throws Exception {
+        String raceEmail = "race-" + UUID.randomUUID().toString().substring(0, 10) + "@example.com";
+        int callers = 10;
+        ExecutorService pool = Executors.newFixedThreadPool(callers);
+        CountDownLatch start = new CountDownLatch(1);
+        List<Future<Integer>> futures = new ArrayList<>();
+
+        for (int i = 0; i < callers; i++) {
+            futures.add(pool.submit(() -> {
+                Map<String, Object> req = new LinkedHashMap<>();
+                req.put("email", raceEmail);
+                req.put("purpose", "IDENTITY_DISCOVERY");
+                req.put("request_key", requestKey());
+                start.await();
+                MvcResult r = mvc.perform(post("/auth/email/challenges")
+                                .contentType(MediaType.APPLICATION_JSON)
+                                .content(json.writeValueAsString(req)))
+                        .andReturn();
+                return r.getResponse().getStatus();
+            }));
+        }
+        start.countDown();
+
+        int accepted = 0;
+        int limited = 0;
+        for (Future<Integer> f : futures) {
+            int status = f.get(30, TimeUnit.SECONDS);
+            if (status == 202) {
+                accepted++;
+            } else if (status == 429) {
+                limited++;
+            }
+        }
+        pool.shutdown();
+
+        assertThat(accepted).as("accepted issues must equal the cap of 5").isEqualTo(5);
+        assertThat(limited).as("the remaining callers must be rate limited").isEqualTo(5);
     }
 
     @Test
