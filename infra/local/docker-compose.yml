@@ -1,38 +1,31 @@
 # AUTH-A0 isolated local environment (intended topology).
 # Image pinned by digest (mysql:8.0.46).
 #
-# EXECUTION STATUS IN THIS VM — DEVIATION (see docker-deviation.md):
-# Docker containers cannot run on this VM (kernel blocks setns to mount
-# namespaces and session-keyring creation in container init; dockerd itself
-# only starts with --iptables=false --bridge=none --storage-driver=vfs plus
-# a runc --no-new-keyring wrapper, and even then `docker run` fails).
-# Therefore this Compose file was NOT executed here. The executed path is
-# the local isolated mysqld defined by mysql-isolated.cnf and started by
-# run-isolated-mysql.sh, with identical parameters: MySQL 8.0.46, database
-# studyweave_a0, dedicated user studyweave_a0, loopback only, port 13306,
-# separate data directory. Do NOT treat the Compose path as verified.
+# C4-RV-05: the image reference is FIXED (no arbitrary env override). The
+# approved digest is enforced by ./verify-image.sh, which MUST be used to
+# start this stack (it resolves & verifies the digest before compose runs).
+# Credentials come from an uncommitted env_file, never inlined into the
+# container environment diff or the healthcheck argv.
 
 name: studyweave-a0
 
 services:
   mysql:
-    # Default is the intended topology: official repo image pinned by digest.
-    # In networks where registry-1.docker.io is unreachable, the SAME
-    # digest-pinned image can be pulled from a mirror and referenced via
-    # STUDYWEAVE_MYSQL_IMAGE (the digest is the integrity control either way).
-    image: ${STUDYWEAVE_MYSQL_IMAGE:-mysql:8.0.46@sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b}
-    # Image is pre-pulled and verified by the digest above (mirrors allowed
-    # in this environment). Never re-resolve against the upstream registry
-    # on `compose up`; the digest pin remains the integrity control.
+    # Local tag created by verify-image.sh ONLY from the approved digest:
+    #   sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b
+    # (mysql:8.0.46). No STUDYWEAVE_MYSQL_IMAGE override: arbitrary image
+    # references are rejected before compose starts.
+    image: studyweave-a0-mysql:8.0.46-pinned
     pull_policy: never
     container_name: studyweave-a0-mysql
     restart: "no"
+    # C4-RV-05: credentials from an uncommitted env file (.env.db, gitignored),
+    # not inlined via ${...} interpolation.
+    env_file:
+      - ./.env.db
     environment:
       MYSQL_DATABASE: studyweave_a0
       MYSQL_USER: studyweave_a0
-      # Passwords come from a local env file that is NEVER committed.
-      MYSQL_PASSWORD: ${STUDYWEAVE_DB_PASSWORD:?missing STUDYWEAVE_DB_PASSWORD}
-      MYSQL_ROOT_PASSWORD: ${STUDYWEAVE_DB_ROOT_PASSWORD:?missing STUDYWEAVE_DB_ROOT_PASSWORD}
     ports:
       - "127.0.0.1:13306:3306"
     volumes:
@@ -40,12 +33,9 @@ services:
     networks:
       - studyweave-a0-net
     healthcheck:
-      # C4-AUD-02 remediation: real authentication probe (SELECT 1 over TCP
-      # with the app credentials), not a bare mysqladmin ping which can
-      # succeed without auth. Uses MYSQL_PASSWORD (the variable this
-      # service actually defines); $$ escapes Compose interpolation so the
-      # variable is expanded inside the container.
-      test: ["CMD-SHELL", "mysql -h 127.0.0.1 -P 3306 -u studyweave_a0 -p\"$$MYSQL_PASSWORD\" -e 'SELECT 1;' >/dev/null 2>&1"]
+      # C4-AUD-02 + C4-RV-05: real authentication probe; MYSQL_PWD env var
+      # avoids leaking the password into process argv (docker inspect).
+      test: ["CMD-SHELL", "MYSQL_PWD=\"$$MYSQL_PASSWORD\" mysql -h 127.0.0.1 -P 3306 -u studyweave_a0 -e 'SELECT 1;' >/dev/null 2>&1"]
       interval: 5s
       timeout: 3s
       retries: 12

@@ -30,6 +30,14 @@ public class StudyweaveA0Application {
                         + " (no default; refusing to start)");
             }
         }
+        // C4-RV-04: verify the configured datasource is really an approved
+        // isolated, empty schema BEFORE Spring/Flyway starts. Configuration
+        // overrides to non-isolated hosts/schemas will be rejected here.
+        IsolationGuard.verify(
+                System.getenv("STUDYWEAVE_DB_URL"),
+                System.getenv("STUDYWEAVE_DB_USER"),
+                System.getenv("STUDYWEAVE_DB_PASSWORD"));
+
         SpringApplication.run(StudyweaveA0Application.class, args);
     }
 }
