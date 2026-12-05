@@ -1,0 +1,23 @@
+﻿term_id,zh_term,en_term,aliases,definition_zh,related_knowledge_ids,source_ids,status,note
+W11A-TERM-001,指令格式,instruction format,—,操作码+地址码的组织,K-CO04-001,W11A-SRC-001,TEXT_TERM,
+W11A-TERM-002,操作码,opcode,—,指定操作类型,K-CO04-001,W11A-SRC-001,TEXT_TERM,
+W11A-TERM-003,地址码,address code,—,指定操作数地址,K-CO04-001,W11A-SRC-001,TEXT_TERM,
+W11A-TERM-004,操作码扩展,opcode expansion,—,用地址码字段扩展操作码,K-CO04-002,W11A-SRC-001,TEXT_TERM,
+W11A-TERM-005,寻址方式,addressing mode,—,形成操作数有效地址的方法,K-CO04-003,W11A-SRC-001,TEXT_TERM,
+W11A-TERM-006,立即寻址,immediate addressing,—,操作数在指令中,K-CO04-004,W11A-SRC-002,TEXT_TERM,
+W11A-TERM-007,直接寻址,direct addressing,—,地址码即有效地址,K-CO04-005,W11A-SRC-002,TEXT_TERM,
+W11A-TERM-008,间接寻址,indirect addressing,—,地址码指向地址的地址,K-CO04-005,W11A-SRC-002,TEXT_TERM,
+W11A-TERM-009,寄存器寻址,register addressing,—,操作数在寄存器,K-CO04-006,W11A-SRC-002,TEXT_TERM,
+W11A-TERM-010,基址寻址,base addressing,—,基址寄存器+偏移,K-CO04-007,W11A-SRC-002,TEXT_TERM,
+W11A-TERM-011,变址寻址,indexed addressing,—,变址寄存器+偏移,K-CO04-007,W11A-SRC-002,TEXT_TERM,
+W11A-TERM-012,相对寻址,PC-relative addressing,—,PC+偏移,K-CO04-008,W11A-SRC-002,TEXT_TERM,
+W11A-TERM-013,堆栈寻址,stack addressing,—,栈顶指针隐含寻址,K-CO04-009,W11A-SRC-002,TEXT_TERM,
+W11A-TERM-014,RISC,reduced instruction set computer,精简指令集,指令少/定长/LOAD-STORE,K-CO04-010,W11A-SRC-001,TEXT_TERM,
+W11A-TERM-015,CISC,complex instruction set computer,复杂指令集,指令多/变长/寻址复杂,K-CO04-010,W11A-SRC-001,TEXT_TERM,
+W11A-TERM-016,汇编语言,assembly language,—,用助记符表示机器指令,K-CO04-011,W11A-SRC-003,TEXT_TERM,
+W11A-TERM-017,伪指令,pseudoinstruction,—,给汇编器的命令，不生成机器指令,K-CO04-011,W11A-SRC-003,TEXT_TERM,
+W11A-TERM-018,过程调用,procedure call,函数调用,保存返回地址并跳转,K-CO04-014,W11A-SRC-004,TEXT_TERM,
+W11A-TERM-019,栈帧,stack frame,活动记录,过程调用使用的栈区,K-CO04-015,W11A-SRC-004,TEXT_TERM,
+W11A-TERM-020,大端,big-endian,—,高字节在低地址,K-CO04-001,W11A-SRC-001,SYLLABUS_TERM,B04无候选
+W11A-TERM-021,小端,little-endian,—,低字节在低地址,K-CO04-001,W11A-SRC-001,SYLLABUS_TERM,B04无候选
+W11A-TERM-022,边界对齐,alignment,—,数据地址按边界对齐,K-CO04-001,W11A-SRC-001,SYLLABUS_TERM,B04无候选

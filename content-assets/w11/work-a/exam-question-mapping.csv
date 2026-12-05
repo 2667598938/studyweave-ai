@@ -1,0 +1,6 @@
+﻿mapping_id,exam_year,exam_code,question_no,question_type,pdf_page,stem_summary,question_topic,primary_knowledge_ids,secondary_knowledge_ids,relevance,mapping_confidence,exam_source_id,evidence_locator,verification_status,answer_status,scope_flag,note
+W11A-EQM-001,2025,408,15,单选,3,32位计算机按字节编址、小端存放、边界对齐，employee数组起始0000A0B0H，employee[1].id=12345678H，求56H地址,结构体对齐/小端地址,K-CO04-001,,DIRECT,HIGH,W11A-SRC-006,"PDF p.4, Q15",VISUAL_INSPECTED,NOT_OFFICIAL_VERIFIED,IN_2027_SCOPE,B04无候选，挂B01；不写答案。
+W11A-EQM-002,2025,408,16,单选,3,下列选项中，由指令集体系结构（ISA）规定的是,ISA规定内容,K-CO04-010,K-CO04-001,DIRECT,HIGH,W11A-SRC-006,"PDF p.4, Q16",VISUAL_INSPECTED,NOT_OFFICIAL_VERIFIED,IN_2027_SCOPE,不写答案。
+W11A-EQM-003,2025,408,17,单选,3,下列关于RISC的叙述中，错误的是,RISC特征,K-CO04-010,,DIRECT,HIGH,W11A-SRC-006,"PDF p.4, Q17",VISUAL_INSPECTED,NOT_OFFICIAL_VERIFIED,IN_2027_SCOPE,不写答案。
+W11A-EQM-004,2024,408,13,单选,2,汇编程序中伪指令的指令序列；CPU能理解并直接执行的是,伪指令/机器指令,K-CO04-011,K-CO04-012,DIRECT,HIGH,W11A-SRC-007,"PDF p.3, Q13",VISUAL_INSPECTED,NOT_OFFICIAL_VERIFIED,IN_2027_SCOPE,不写答案。
+W11A-EQM-005,2019,408,15,单选,2,大端方式、按字节编址，操作数1234FF00H，基址F0000000H，形式地址FF12H，求LSB地址,大端/基址寻址,K-CO04-001,K-CO04-007,DIRECT,HIGH,W11A-SRC-008,"PDF p.2, Q15",VISUAL_INSPECTED,NOT_OFFICIAL_VERIFIED,IN_2027_SCOPE,不写答案。
