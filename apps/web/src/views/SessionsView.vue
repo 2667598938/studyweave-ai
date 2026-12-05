@@ -2,7 +2,7 @@
 import { computed, onMounted, ref } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
 import StatePanel from '../components/StatePanel.vue'
-import { authApi, type SessionSummary } from '../api/auth'
+import { authApi } from '../api/auth'
 import { ApiError, describeError } from '../api/http'
 import { useSessionStore } from '../stores/session'
 
@@ -24,8 +24,7 @@ const router = useRouter()
 const session = useSessionStore()
 
 const replacing = ref(route.query.replacement === '1')
-const sessions = ref<SessionSummary[]>([])
-const replacementRef = ref('')
+const sessions = computed(() => session.replacementContext?.sessions ?? [])
 const selectedId = ref('')
 const busy = ref(false)
 const error = ref('')
@@ -50,39 +49,28 @@ function remaining(value: string): string {
   return `约 ${Math.round(hours / 24)} 天`
 }
 
-function loadReplacementContext() {
-  const raw = sessionStorage.getItem('sw:replacement')
-  if (!raw) return false
-  try {
-    const parsed = JSON.parse(raw) as { replacementRef: string; sessions: SessionSummary[] }
-    if (!parsed.replacementRef || !Array.isArray(parsed.sessions)) return false
-    replacementRef.value = parsed.replacementRef
-    sessions.value = parsed.sessions
-    return true
-  } catch {
-    return false
-  }
-}
-
 async function confirmReplacement() {
+  const context = session.replacementContext
+  if (!context || !canReplace.value) return
   error.value = ''
   busy.value = true
   try {
     const csrf = await session.ensureCsrf()
     try {
-      await authApi.replace(replacementRef.value, selectedId.value, csrf)
+      await authApi.replace(context.reference, selectedId.value, csrf)
     } finally {
       session.consumeCsrf()
     }
-    sessionStorage.removeItem('sw:replacement')
+    session.clearReplacement()
     replacing.value = false
     await session.acceptSession()
     await router.push('/')
   } catch (err) {
-    if (err instanceof ApiError && err.code === 'REPLACEMENT_INVALID') {
+    if (err instanceof ApiError &&
+        ['REPLACEMENT_INVALID', 'REPLACEMENT_CONSUMED', 'REPLACEMENT_EXPIRED', 'REAUTH_REQUIRED'].includes(err.code)) {
       // The intent expired or was consumed: the only honest way forward is a
       // fresh authentication.
-      sessionStorage.removeItem('sw:replacement')
+      session.clearReplacement()
       error.value = '这次替换授权已失效，请重新登录后再选择要替换的设备。'
       replacing.value = false
       return
@@ -94,7 +82,7 @@ async function confirmReplacement() {
 }
 
 function cancelReplacement() {
-  sessionStorage.removeItem('sw:replacement')
+  session.clearReplacement()
   replacing.value = false
   router.push({ name: 'auth' })
 }
@@ -117,7 +105,8 @@ const needsAuth = computed(() => !replacing.value && !session.authenticated)
 
 onMounted(() => {
   if (replacing.value) {
-    if (!loadReplacementContext()) {
+    if (!session.replacementContext) {
+      session.clearReplacement()
       // A reload without the intent context cannot continue; say so instead of
       // showing an empty selectable list.
       info.value = '没有待处理的替换请求。如果你刚才在登录时看到"设备已满"，请重新登录。'
@@ -189,7 +178,7 @@ onMounted(() => {
 
     <!-- Normal session view -->
     <template v-else-if="needsAuth">
-      <StatePanel state="disabled" title="需要登录后查看" message="登录后可以查看当前会话并退出当前设备。" />
+      <StatePanel state="disabled" title="需要登录后查看" :message="error || info || '登录后可以查看当前会话并退出当前设备。'" />
       <RouterLink :to="{ name: 'auth', query: { next: '/sessions' } }" class="btn btn-primary">
         去登录
       </RouterLink>

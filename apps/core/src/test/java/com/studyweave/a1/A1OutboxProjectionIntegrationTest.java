@@ -169,10 +169,12 @@ class A1OutboxProjectionIntegrationTest {
         String environment = scope();
         String email = "projection-" + Ulid.next() + "@example.com";
         AuthService auth = new AuthService(jdbc, mail, csrf, transactions, environment, null, 0);
-        auth.register(new A1Dtos.RegisterRequest(proof(auth, email), Ulid.next(), Ulid.next(), true, Ulid.next()));
-        AuthService.LoginOutcome login = auth.login(new A1Dtos.LoginRequest(proof(auth, email), false, Ulid.next()));
+        AuthFlowService.Flow flow = new AuthFlowService(jdbc, environment).issue();
+        auth.register(flow, new A1Dtos.RegisterRequest(proof(auth, flow, email), Ulid.next(), Ulid.next(), true, Ulid.next()));
+        AuthService.LoginOutcome login = auth.login(flow,
+                new A1Dtos.LoginRequest(proof(auth, flow, email), false, Ulid.next()));
         String session = login.body().sessions().getFirst().sessionId();
-        auth.logout(login.cookieSecret(), new A1Dtos.LogoutRequest(Ulid.next()));
+        auth.logout(flow, login.cookieSecret(), new A1Dtos.LogoutRequest(Ulid.next()));
         assertThat(jdbc.update("""
                 DELETE FROM a1_outbox WHERE environment = ? AND aggregate_id = ? AND event_type = 'SESSION_CREATED'
                 """, environment, session)).isEqualTo(1);
@@ -193,9 +195,9 @@ class A1OutboxProjectionIntegrationTest {
                 .isInstanceOfSatisfying(A1Exception.class, error -> assertThat(error.httpStatus()).isEqualTo(401));
     }
 
-    private String proof(AuthService auth, String email) {
-        var issued = auth.issue(new A1Dtos.IssueRequest(email, "IDENTITY_DISCOVERY", Ulid.next()));
-        return auth.verify(issued.challengeId(), new A1Dtos.VerifyRequest(mail.latest(email).code(), Ulid.next())).proofRef();
+    private String proof(AuthService auth, AuthFlowService.Flow flow, String email) {
+        var issued = auth.issue(flow, new A1Dtos.IssueRequest(email, "IDENTITY_DISCOVERY", Ulid.next()));
+        return auth.verify(flow, issued.challengeId(), new A1Dtos.VerifyRequest(mail.latest(email).code(), Ulid.next())).proofRef();
     }
 
     private String event(String environment, String type, String aggregate, long version, String kind) {

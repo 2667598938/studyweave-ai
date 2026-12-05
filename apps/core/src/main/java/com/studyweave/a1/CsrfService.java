@@ -25,28 +25,36 @@ public class CsrfService {
 
     private static final Duration TTL = Duration.ofHours(1);
 
-    private final Map<String, Instant> live = new ConcurrentHashMap<>();
+    private record Grant(Instant expiresAt, String flowDigest) {
+    }
 
-    public String issue() {
+    private final Map<String, Grant> live = new ConcurrentHashMap<>();
+
+    public String issue(String flowDigest) {
         purgeExpired();
         String token = Ulid.randomHex(32);
-        live.put(token, Instant.now().plus(TTL));
+        live.put(token, new Grant(Instant.now().plus(TTL), flowDigest));
         return token;
     }
 
     /** Consume the token; a second use of the same token is rejected. */
     public void consume(String token) {
+        consume(token, null);
+    }
+
+    public void consume(String token, String flowDigest) {
         if (token == null || token.isBlank()) {
             throw new A1Exception("CSRF_REQUIRED", "csrf token is missing", 403);
         }
-        Instant expiry = live.remove(token);
-        if (expiry == null || Instant.now().isAfter(expiry)) {
+        Grant grant = live.get(token);
+        if (grant == null || !Instant.now().isBefore(grant.expiresAt())
+                || (flowDigest != null && !flowDigest.equals(grant.flowDigest())) || !live.remove(token, grant)) {
             throw new A1Exception("CSRF_INVALID", "csrf token is invalid or expired", 403);
         }
     }
 
     private void purgeExpired() {
         Instant now = Instant.now();
-        live.entrySet().removeIf(e -> now.isAfter(e.getValue()));
+        live.entrySet().removeIf(e -> !now.isBefore(e.getValue().expiresAt()));
     }
 }

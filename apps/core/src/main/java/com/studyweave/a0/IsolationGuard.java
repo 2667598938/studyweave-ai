@@ -47,6 +47,7 @@ final class IsolationGuard {
             "a1_email_challenges",
             "a1_auth_sessions",
             "a1_auth_receipts",
+            "a1_auth_flows",
             "a1_outbox",
             "a1_auth_limit_buckets",
             "a1_auth_resend_guards",

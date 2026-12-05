@@ -247,6 +247,36 @@ class A1PlanOwnershipMigrationTest {
         }
     }
 
+    @Test
+    void v21ResumesAfterFirstColumnAndNeverAssignsALegacyReceiptToABrowser() throws Exception {
+        try (Schema schema = new Schema()) {
+            schema.migrateTo("20");
+            try (Connection connection = schema.connect(); Statement s = connection.createStatement()) {
+                s.executeUpdate("""
+                        INSERT INTO a1_auth_receipts
+                          (environment, request_key, request_id, command, state, result_code,
+                           original_http_status, created_at)
+                        VALUES ('migtest','legacy-register-key','00000000000000000000000021','register',
+                                'CREATED','CREATED',201,UTC_TIMESTAMP(6))
+                        """);
+            }
+            List<String> migration = statements(resource("db/migration-a1/V21__a1_auth_receipt_flow_scope.sql"));
+            schema.applyPrefix(migration.subList(0, executeBoundaries(migration).getFirst()));
+            schema.migrateHead();
+            try (Connection connection = schema.connect(); Statement s = connection.createStatement()) {
+                assertThat(count(s, """
+                        SELECT COUNT(*) FROM a1_auth_receipts WHERE request_key='legacy-register-key'
+                        AND state='CREATED' AND original_http_status=201 AND auth_flow_digest IS NULL
+                        """)).isEqualTo(1);
+                assertThat(count(s, """
+                        SELECT COUNT(*) FROM information_schema.columns WHERE table_schema=DATABASE()
+                        AND column_name='auth_flow_digest'
+                        """)).isEqualTo(4);
+                assertThat(count(s, "SELECT COUNT(*) FROM a1_auth_flows")).isZero();
+            }
+        }
+    }
+
     // --------------------------------------------------------------- schema
 
     private static final class Schema implements AutoCloseable {

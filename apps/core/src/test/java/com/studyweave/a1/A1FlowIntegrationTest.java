@@ -56,6 +56,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
                 "studyweave.a1.resend-delay-seconds=0"
         })
 @AutoConfigureMockMvc
+@org.springframework.context.annotation.Import(AuthBrowserTestConfiguration.class)
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 class A1FlowIntegrationTest {
 
@@ -76,6 +77,11 @@ class A1FlowIntegrationTest {
 
     @Autowired
     private AuthService auth;
+    @Autowired
+    private AuthBrowserTestConfiguration.Browser browser;
+
+    @Autowired
+    private AuthFlowService authFlows;
 
     @Autowired
     private CsrfService csrfService;
@@ -201,7 +207,8 @@ class A1FlowIntegrationTest {
                                 "keep_signed_in", false,
                                 "request_key", loginKey))))
                 .andReturn();
-        assertThat(status(replayLogin)).isEqualTo(200);
+        assertThat(status(replayLogin)).isEqualTo(409);
+        assertThat(body(replayLogin).get("code").asText()).isEqualTo("REAUTH_REQUIRED");
         assertThat(replayLogin.getResponse().getHeader("Set-Cookie")).isNull();
 
         // ---------- registering an existing identity -> 200 ALREADY_CREATED (A1R9-07) ----------
@@ -216,14 +223,27 @@ class A1FlowIntegrationTest {
         assertThat(again.get("user_id").asText()).isEqualTo(userId);
 
         // ---------- logout -> REVOKED, repeat -> ALREADY_REVOKED ----------
+        String logoutKey = requestKey();
+        Cookie originalSession = new Cookie("sw_a1_session", cookieValue);
         MvcResult logout = mvc.perform(post("/auth/logout")
                         .header("X-CSRF-Token", csrf())
-                        .cookie(new Cookie("sw_a1_session", cookieValue))
+                        .cookie(originalSession)
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content(json.writeValueAsString(Map.of("request_key", requestKey()))))
+                        .content(json.writeValueAsString(Map.of("request_key", logoutKey))))
                 .andReturn();
         assertThat(status(logout)).isEqualTo(200);
         assertThat(body(logout).get("state").asText()).isEqualTo("REVOKED");
+
+        String receiptPath = "/auth/receipts/" + logoutKey;
+        assertThat(status(mvc.perform(get(receiptPath)).andReturn())).isEqualTo(404);
+        assertThat(status(mvc.perform(get(receiptPath).cookie(otherBrowser(), originalSession))
+                .andReturn())).isEqualTo(404);
+        MvcResult receipt = mvc.perform(get(receiptPath).cookie(originalSession)).andReturn();
+        assertThat(status(receipt)).isEqualTo(200);
+        assertThat(body(receipt).get("state").asText()).isEqualTo("COMMITTED");
+        assertThat(body(receipt).get("result_code").asText()).isEqualTo("REVOKED");
+        assertThat(body(receipt).path("result_ref").isNull()).isTrue();
+        assertThat(receipt.getResponse().getHeader("Set-Cookie")).isNull();
 
         MvcResult logoutAgain = mvc.perform(post("/auth/logout")
                         .header("X-CSRF-Token", csrf())
@@ -339,7 +359,7 @@ class A1FlowIntegrationTest {
      */
     @Test
     @Order(7)
-    void unknownReceiptExposesNoOutcome() throws Exception {
+    void historicUnboundReceiptIsNotAuthorizedByItsRequestKey() throws Exception {
         String key = "unknown-" + UUID.randomUUID().toString().replace("-", "");
         jdbc.update("""
                 INSERT INTO a1_auth_receipts
@@ -349,19 +369,15 @@ class A1FlowIntegrationTest {
                 java.time.LocalDateTime.now(java.time.ZoneOffset.UTC));
 
         MvcResult result = mvc.perform(get("/auth/receipts/" + key)).andReturn();
-        assertThat(status(result)).isEqualTo(200);
-        JsonNode body = body(result);
-        assertThat(body.get("state").asText()).isEqualTo("UNKNOWN");
-        assertThat(body.get("result_ref").isNull()).as("no result_ref for UNKNOWN").isTrue();
-        assertThat(body.get("result_code").isNull()).as("no result_code for UNKNOWN").isTrue();
-        assertThat(body.get("original_http_status").isNull())
-                .as("no original status for UNKNOWN").isTrue();
+        assertThat(status(result)).isEqualTo(404);
+        assertThat(body(result).get("code").asText()).isEqualTo("RECEIPT_NOT_FOUND");
         A1Dtos.RegisterRequest sameKey = new A1Dtos.RegisterRequest(
                 "unused-proof", Ulid.next(), Ulid.next(), true, key);
-        assertThatThrownBy(() -> auth.register(sameKey))
+        assertThatThrownBy(() -> auth.register(browser.flow(), sameKey))
                 .isInstanceOfSatisfying(A1Exception.class,
-                        error -> assertThat(error.code()).isEqualTo("REAUTH_REQUIRED"));
-        assertThat(auth.receiptFor(key).state()).isEqualTo("UNKNOWN");
+                        error -> assertThat(error.code()).isEqualTo("RECEIPT_NOT_FOUND"));
+        assertThat(jdbc.queryForObject("SELECT state FROM a1_auth_receipts WHERE environment='local' AND request_key=?",
+                String.class, key)).isEqualTo("UNKNOWN");
     }
 
     /**
@@ -697,7 +713,7 @@ class A1FlowIntegrationTest {
         // return the credential again.
         MvcResult replay = loginWithKey(proof, loginKey);
         assertThat(status(replay)).isEqualTo(409);
-        assertThat(body(replay).get("code").asText()).isEqualTo("REPLACEMENT_INVALID");
+        assertThat(body(replay).get("code").asText()).isEqualTo("REAUTH_REQUIRED");
     }
 
     private MvcResult replace(String replacementRef, String selectedSessionId) throws Exception {
@@ -939,9 +955,8 @@ class A1FlowIntegrationTest {
     }
 
     /**
-     * C5-R6-04 / R5-05: the replacement credential is stored as a digest only,
-     * in the intent table and in the receipt. A replayed login re-arms the same
-     * intent with a fresh ref; the previous ref stops working immediately.
+     * A lost response is resolved by the minimal receipt. A replay never
+     * issues or rotates a replacement credential.
      */
     @Test
     @Order(20)
@@ -978,30 +993,35 @@ class A1FlowIntegrationTest {
                 .isNotEqualTo(rawRef)
                 .isEqualTo(sha256Hex("replacement:" + rawRef));
 
-        // Replaying the login cannot read the old ref back: it re-arms the intent.
         MvcResult replay = loginWithKey(proof, loginKey);
-        assertThat(status(replay)).isEqualTo(200);
-        String rotatedRef = body(replay).get("replacement_ref").asText();
-        assertThat(rotatedRef).isNotEqualTo(rawRef).matches("^[0-7][0-9A-HJKMNP-TV-Z]{25}$");
-        assertThat(body(replay).get("sessions").size()).isEqualTo(10);
+        assertThat(status(replay)).isEqualTo(409);
+        assertThat(body(replay).get("code").asText()).isEqualTo("REAUTH_REQUIRED");
+        assertThat(body(replay).hasNonNull("replacement_ref")).isFalse();
 
-        MvcResult stale = replace(rawRef, selected);
-        assertThat(status(stale)).isEqualTo(401);
-        assertThat(body(stale).get("code").asText()).isEqualTo("REPLACEMENT_INVALID");
+        Cookie other = otherBrowser();
+        MvcResult bootstrap = mvc.perform(get("/auth/bootstrap").cookie(other)).andReturn();
+        String otherCsrf = body(bootstrap).get("csrf_token").asText();
+        MvcResult foreignReplacement = mvc.perform(post("/auth/session-replacement")
+                        .cookie(other)
+                        .header("X-CSRF-Token", otherCsrf)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json.writeValueAsString(Map.of("replacement_ref", rawRef,
+                                "selected_session_id", selected, "request_key", requestKey()))))
+                .andReturn();
+        assertThat(status(foreignReplacement)).isEqualTo(401);
+        assertThat(body(foreignReplacement).get("code").asText()).isEqualTo("REPLACEMENT_INVALID");
 
-        MvcResult redeemed = replace(rotatedRef, selected);
+        MvcResult redeemed = replace(rawRef, selected);
         assertThat(status(redeemed)).isEqualTo(200);
         assertThat(body(redeemed).get("state").asText()).isEqualTo("SESSION_CREATED");
     }
 
     /**
-     * C5-R6-03: the session list returned on a replayed REPLACEMENT_REQUIRED
-     * login uses the same authority as the first issuance. A session whose
-     * window ended while the intent was open is not offered for replacement.
+     * C5-R6-03: the valid-session list is recomputed before redemption.
      */
     @Test
     @Order(21)
-    void replacementReplayListOmitsSessionsThatExpiredMeanwhile() throws Exception {
+    void replacementRejectsASessionThatExpiredMeanwhile() throws Exception {
         String email = "cap-list-" + UUID.randomUUID().toString().substring(0, 10) + "@example.com";
         UserIdentity user = insertUserIdentity(sha256Hex("email:" + email), "ACTIVE");
         for (int i = 0; i < 10; i++) {
@@ -1019,19 +1039,9 @@ class A1FlowIntegrationTest {
                 WHERE environment = 'local' AND id = ?
                 """, java.time.LocalDateTime.now(java.time.ZoneOffset.UTC).minusMinutes(1), expiredId);
 
-        MvcResult replay = loginWithKey(proof, loginKey);
-        assertThat(status(replay)).isEqualTo(200);
-        JsonNode sessions = body(replay).get("sessions");
-        assertThat(sessions.size()).as("the expired session is not offered").isEqualTo(9);
-        for (JsonNode session : sessions) {
-            assertThat(session.get("session_id").asText()).isNotEqualTo(expiredId);
-        }
-
         MvcResult denied = replace(rawRef, expiredId);
-        assertThat(status(denied)).isEqualTo(401);
-        assertThat(body(denied).get("code").asText())
-                .as("the ref was rotated by the replay, so the stale one is refused")
-                .isEqualTo("REPLACEMENT_INVALID");
+        assertThat(status(denied)).isEqualTo(409);
+        assertThat(body(denied).get("code").asText()).isEqualTo("SESSION_NOT_ACTIVE");
     }
 
     /**
@@ -1046,6 +1056,10 @@ class A1FlowIntegrationTest {
     }
 
     // ------------------------------------------------------------------ helpers
+
+    private Cookie otherBrowser() {
+        return new Cookie(AuthFlowService.COOKIE_NAME, authFlows.issue().secret());
+    }
 
     private record UserIdentity(long userId, long identityId) {
     }
@@ -1173,16 +1187,16 @@ class A1FlowIntegrationTest {
             }
         });
 
-        assertThatThrownBy(() -> interrupted.register(request)).isInstanceOf(RuntimeException.class);
+        assertThatThrownBy(() -> interrupted.register(browser.flow(), request)).isInstanceOf(RuntimeException.class);
         assertThat(connectionAborted).isTrue();
-        A1Dtos.ReceiptResponse receipt = auth.receiptFor(request.requestKey());
+        A1Dtos.ReceiptResponse receipt = auth.receiptFor(browser.flow(), null, request.requestKey());
         assertThat(receipt.state()).isEqualTo("UNKNOWN");
         assertThat(receipt.originalHttpStatus()).isNull();
         assertThat(receipt.resultRef()).isNull();
         assertThat(receipt.resultCode()).isNull();
         assertThat(identityCount(email)).isZero();
 
-        A1Dtos.RegisterResponse recovered = auth.register(request);
+        A1Dtos.RegisterResponse recovered = auth.register(browser.flow(), request);
         assertThat(recovered.requestId()).isEqualTo(receipt.requestId());
         assertThat(recovered.accountState()).isEqualTo("CREATED");
         assertOneRegistration(email, recovered.userId());
@@ -1199,10 +1213,10 @@ class A1FlowIntegrationTest {
             }
         });
 
-        assertThatThrownBy(() -> interrupted.register(request)).hasMessage("response lost after commit");
-        A1Dtos.ReceiptResponse receipt = auth.receiptFor(request.requestKey());
+        assertThatThrownBy(() -> interrupted.register(browser.flow(), request)).hasMessage("response lost after commit");
+        A1Dtos.ReceiptResponse receipt = auth.receiptFor(browser.flow(), null, request.requestKey());
         assertThat(receipt.originalHttpStatus()).isEqualTo(201);
-        A1Dtos.RegisterResponse recovered = auth.register(request);
+        A1Dtos.RegisterResponse recovered = auth.register(browser.flow(), request);
         assertThat(recovered.requestId()).isEqualTo(receipt.requestId());
         assertThat(recovered.userId()).isEqualTo(receipt.resultRef());
         assertOneRegistration(email, recovered.userId());
@@ -1229,16 +1243,16 @@ class A1FlowIntegrationTest {
         });
 
         try (ExecutorService executor = Executors.newFixedThreadPool(2)) {
-            Future<A1Dtos.RegisterResponse> original = executor.submit(() -> first.register(request));
+            Future<A1Dtos.RegisterResponse> original = executor.submit(() -> first.register(browser.flow(), request));
             Future<A1Dtos.RegisterResponse> duplicate;
             try {
                 assertThat(firstBeforeCommit.await(10, TimeUnit.SECONDS)).isTrue();
                 duplicate = executor.submit(() -> {
                     secondStarted.countDown();
-                    return auth.register(request);
+                    return auth.register(browser.flow(), request);
                 });
                 assertThat(secondStarted.await(10, TimeUnit.SECONDS)).isTrue();
-                assertThat(auth.receiptFor(request.requestKey()).state()).isEqualTo("UNKNOWN");
+                assertThat(auth.receiptFor(browser.flow(), null, request.requestKey()).state()).isEqualTo("UNKNOWN");
                 assertThat(identityCount(email)).isZero();
             } finally {
                 allowCommit.countDown();
@@ -1252,7 +1266,7 @@ class A1FlowIntegrationTest {
     @Test
     void repeatedRejectedVerificationRecordsOneAttempt() throws Exception {
         String email = "tx-rejected-" + requestKey() + "@example.com";
-        A1Dtos.IssueResponse issue = auth.issue(new A1Dtos.IssueRequest(email, "IDENTITY_DISCOVERY", requestKey()));
+        A1Dtos.IssueResponse issue = auth.issue(browser.flow(), new A1Dtos.IssueRequest(email, "IDENTITY_DISCOVERY", requestKey()));
         String wrongCode = "100000".equals(mail.latest(email).code()) ? "100001" : "100000";
         String key = requestKey();
         String payload = json.writeValueAsString(Map.of("code", wrongCode, "request_key", key));
@@ -1266,7 +1280,7 @@ class A1FlowIntegrationTest {
             responseRequestIds.add(body(rejected).get("request_id").asText());
         }
 
-        A1Dtos.ReceiptResponse receipt = auth.receiptFor(key);
+        A1Dtos.ReceiptResponse receipt = auth.receiptFor(browser.flow(), null, key);
         assertThat(receipt.state()).isEqualTo("REJECTED");
         assertThat(receipt.originalHttpStatus()).isEqualTo(401);
         assertThat(receipt.resultCode()).isEqualTo("INVALID_CODE");
@@ -1277,8 +1291,8 @@ class A1FlowIntegrationTest {
     }
 
     private A1Dtos.RegisterRequest registrationIntent(String email) {
-        A1Dtos.IssueResponse issue = auth.issue(new A1Dtos.IssueRequest(email, "IDENTITY_DISCOVERY", requestKey()));
-        A1Dtos.VerifyResponse proof = auth.verify(issue.challengeId(),
+        A1Dtos.IssueResponse issue = auth.issue(browser.flow(), new A1Dtos.IssueRequest(email, "IDENTITY_DISCOVERY", requestKey()));
+        A1Dtos.VerifyResponse proof = auth.verify(browser.flow(), issue.challengeId(),
                 new A1Dtos.VerifyRequest(mail.latest(email).code(), requestKey()));
         return new A1Dtos.RegisterRequest(proof.proofRef(), Ulid.next(), Ulid.next(), true, requestKey());
     }

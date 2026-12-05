@@ -70,6 +70,7 @@ function explain(err: unknown): string {
       return '验证码不正确，请核对后重试。'
     case 'PROOF_EXPIRED':
     case 'PROOF_CONSUMED':
+    case 'REAUTH_REQUIRED':
       return '这次验证已失效，请重新获取验证码。'
     case 'CSRF_REQUIRED':
     case 'CSRF_INVALID':
@@ -133,10 +134,8 @@ async function verifyCode() {
       await login()
     }
   } catch (err) {
-    if (err instanceof ApiError && (err.code === 'CHALLENGE_EXPIRED' || err.code === 'TOO_MANY_ATTEMPTS')) {
-      step.value = 'email'
-      code.value = ''
-    }
+    if (err instanceof ApiError &&
+        ['CHALLENGE_EXPIRED', 'TOO_MANY_ATTEMPTS', 'REAUTH_REQUIRED'].includes(err.code)) backToEmail()
     error.value = explain(err)
   } finally {
     busy.value = false
@@ -174,6 +173,7 @@ async function submitRegistration() {
       '账号已创建。注册用过的验证凭据不能复用，请等待倒计时结束后点击「重新发送验证码」完成登录。'
   } catch (err) {
     session.consumeCsrf()
+    if (err instanceof ApiError && err.code === 'REAUTH_REQUIRED') backToEmail()
     error.value = explain(err)
   } finally {
     busy.value = false
@@ -197,21 +197,14 @@ async function requestLogin() {
       session.consumeCsrf()
     }
     if (response.state === 'REPLACEMENT_REQUIRED' && response.replacement_ref) {
-      // Ten live sessions already: hand the choice to the session page. The
-      // context is kept in sessionStorage so a reload does not lose it.
-      sessionStorage.setItem(
-        'sw:replacement',
-        JSON.stringify({ replacementRef: response.replacement_ref, sessions: response.sessions }),
-      )
+      session.beginReplacement(response.replacement_ref, response.sessions)
       await router.push({ name: 'sessions', query: { replacement: '1' } })
       return
     }
     await finishSignIn(response.sessions)
   } catch (err) {
+    if (err instanceof ApiError && ['IDENTITY_NOT_FOUND', 'REAUTH_REQUIRED'].includes(err.code)) backToEmail()
     error.value = explain(err)
-    if (err instanceof ApiError && err.code === 'IDENTITY_NOT_FOUND') {
-      step.value = 'email'
-    }
   } finally {
     busy.value = false
   }

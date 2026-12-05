@@ -97,10 +97,10 @@ public class AuthService {
 
     // ------------------------------------------------------------------ bootstrap
 
-    public A1Dtos.BootstrapResponse bootstrap() {
+    public A1Dtos.BootstrapResponse bootstrap(AuthFlowService.Flow flow) {
         return new A1Dtos.BootstrapResponse(
                 Ulid.next(),
-                csrf.issue(),
+                csrf.issue(flow.digest()),
                 Ulid.next(),
                 Ulid.next(),
                 "OPEN",
@@ -112,9 +112,13 @@ public class AuthService {
         csrf.consume(token);
     }
 
+    public void requireCsrf(String token, AuthFlowService.Flow flow) {
+        csrf.consume(token, flow.digest());
+    }
+
     // ------------------------------------------------------------------ issue
 
-    public A1Dtos.IssueResponse issue(A1Dtos.IssueRequest req) {
+    public A1Dtos.IssueResponse issue(AuthFlowService.Flow flow, A1Dtos.IssueRequest req) {
         require(req != null, "INVALID_REQUEST", "body is required");
         require(req.email() != null && !req.email().isBlank(), "INVALID_REQUEST", "email is required");
         require(req.requestKey() != null && req.requestKey().length() >= 16
@@ -126,7 +130,7 @@ public class AuthService {
         String email = normalizeEmail(req.email());
         String digest = sha256("email:" + email);
         String binding = requestDigest(email, req.purpose());
-        return executeRequest(req.requestKey(), "issue", binding,
+        return executeRequest(flow, req.requestKey(), "issue", binding,
                 prior -> issue(req, email, digest, prior));
     }
 
@@ -135,10 +139,10 @@ public class AuthService {
         if (prior.terminal()) {
             return jdbc.queryForObject("""
                     SELECT expires_at, resend_at FROM a1_email_challenges
-                    WHERE environment = ? AND id = ?
+                    WHERE environment = ? AND id = ? AND auth_flow_digest = ?
                     """, (row, number) -> new A1Dtos.IssueResponse(prior.requestId(),
                             prior.resultRef(), "ACCEPTED", toInstant(row.getObject("expires_at")),
-                            toInstant(row.getObject("resend_at"))), environment, prior.resultRef());
+                            toInstant(row.getObject("resend_at"))), environment, prior.resultRef(), prior.flowDigest());
         }
 
         Instant now = Instant.now().truncatedTo(ChronoUnit.MICROS);
@@ -164,12 +168,12 @@ public class AuthService {
         jdbc.update("""
                 INSERT INTO a1_email_challenges
                   (id, environment, email_digest, email_display, purpose, code_hash,
-                   attempts, state, expires_at, resend_at, created_at, request_key)
-                VALUES (?,?,?,?,?,?,0,'ISSUED',?,?,?,?)
+                   attempts, state, expires_at, resend_at, created_at, request_key, auth_flow_digest)
+                VALUES (?,?,?,?,?,?,0,'ISSUED',?,?,?,?,?)
                 """,
                 challengeId, environment, digest, email, req.purpose(),
                 sha256("otp:" + challengeId + ":" + code + ":" + pepper),
-                toDb(expiresAt), toDb(resendAt), toDb(now), req.requestKey());
+                toDb(expiresAt), toDb(resendAt), toDb(now), req.requestKey(), prior.flowDigest());
 
         // Publish the in-memory test delivery only after the challenge is committed.
         TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
@@ -220,29 +224,26 @@ public class AuthService {
 
     // ------------------------------------------------------------------ verify
 
-    public A1Dtos.VerifyResponse verify(String challengeId, A1Dtos.VerifyRequest req) {
+    public A1Dtos.VerifyResponse verify(AuthFlowService.Flow flow, String challengeId, A1Dtos.VerifyRequest req) {
         require(Ulid.isValid(challengeId), "INVALID_REQUEST", "challenge id is invalid");
         require(req != null && req.code() != null && req.code().matches("[0-9]{6}"),
                 "INVALID_REQUEST", "code must be 6 digits");
         require(req.requestKey() != null && req.requestKey().length() >= 16,
                 "INVALID_REQUEST", "request_key is required");
 
-        String binding = requestDigest(challengeId, req.code());
-        return executeRequest(req.requestKey(), "verify", binding, prior -> verify(challengeId, req, prior));
+        String binding = requestDigest(challengeId, sha256("otp:" + challengeId + ":" + req.code() + ":" + pepper));
+        return executeRequest(flow, req.requestKey(), "verify", binding, prior -> verify(challengeId, req, prior));
     }
 
     private A1Dtos.VerifyResponse verify(String challengeId, A1Dtos.VerifyRequest req, ReceiptRow prior) {
         if (prior.terminal()) {
-            // A1R9-10: replaying a verify must not hand out another proof.
-            return new A1Dtos.VerifyResponse(
-                    prior.requestId(), prior.resultCode() == null ? "LOGIN" : prior.resultCode(),
-                    null, Instant.now().plus(PROOF_TTL));
+            throw reauthRequired(prior);
         }
 
         List<Map<String, Object>> rows = jdbc.queryForList("""
                 SELECT email_digest, email_display, code_hash, attempts, state, expires_at
-                FROM a1_email_challenges WHERE environment = ? AND id = ?
-                """, environment, challengeId);
+                FROM a1_email_challenges WHERE environment = ? AND id = ? AND auth_flow_digest = ?
+                """, environment, challengeId, prior.flowDigest());
         require(!rows.isEmpty(), "CHALLENGE_NOT_FOUND", "challenge does not exist");
         Map<String, Object> row = rows.get(0);
 
@@ -265,12 +266,12 @@ public class AuthService {
             int bumped = jdbc.update("""
                     UPDATE a1_email_challenges
                        SET attempts = attempts + 1
-                     WHERE environment = ? AND id = ?
+                     WHERE environment = ? AND id = ? AND auth_flow_digest = ?
                        AND state = 'ISSUED' AND attempts < ? AND expires_at > ?
-                    """, environment, challengeId, MAX_ATTEMPTS, toDb(Instant.now()));
+                    """, environment, challengeId, prior.flowDigest(), MAX_ATTEMPTS, toDb(Instant.now()));
             if (bumped == 0) {
                 // The challenge changed while we were comparing: report why.
-                requireStillActive(challengeId);
+                requireStillActive(challengeId, prior.flowDigest());
             }
             throw new A1Exception("INVALID_CODE", "code is not correct", 401);
         }
@@ -279,11 +280,11 @@ public class AuthService {
         // still active, under the attempt cap and unexpired.
         int promoted = jdbc.update("""
                 UPDATE a1_email_challenges SET state = 'VERIFIED'
-                WHERE environment = ? AND id = ? AND state = 'ISSUED'
+                WHERE environment = ? AND id = ? AND auth_flow_digest = ? AND state = 'ISSUED'
                   AND attempts < ? AND expires_at > ?
-                """, environment, challengeId, MAX_ATTEMPTS, toDb(Instant.now()));
+                """, environment, challengeId, prior.flowDigest(), MAX_ATTEMPTS, toDb(Instant.now()));
         if (promoted != 1) {
-            requireStillActive(challengeId);
+            requireStillActive(challengeId, prior.flowDigest());
             throw new A1Exception("CHALLENGE_NOT_ACTIVE",
                     "challenge was already verified", 409);
         }
@@ -297,10 +298,10 @@ public class AuthService {
         jdbc.update("""
                 INSERT INTO a1_auth_proofs
                   (environment, proof_digest, email_digest, email_display, state,
-                   expires_at, created_at)
-                VALUES (?,?,?,?, 'OPEN', ?, ?)
+                   expires_at, created_at, auth_flow_digest)
+                VALUES (?,?,?,?, 'OPEN', ?, ?, ?)
                 """, environment, sha256("proof:" + proofRef), emailDigest, emailDisplay,
-                toDb(proofExpiry), toDb(Instant.now()));
+                toDb(proofExpiry), toDb(Instant.now()), prior.flowDigest());
 
         boolean existing = identityExists(emailDigest);
         String next = existing ? "LOGIN" : "CONFIRM_CREATE_OR_BIND";
@@ -314,11 +315,11 @@ public class AuthService {
     }
 
     /** Re-read after a lost conditional-update race and report the precise reason. */
-    private void requireStillActive(String challengeId) {
+    private void requireStillActive(String challengeId, String flowDigest) {
         List<Map<String, Object>> rows = jdbc.queryForList("""
                 SELECT attempts, state, expires_at FROM a1_email_challenges
-                WHERE environment = ? AND id = ?
-                """, environment, challengeId);
+                WHERE environment = ? AND id = ? AND auth_flow_digest = ?
+                """, environment, challengeId, flowDigest);
         if (rows.isEmpty()) {
             throw new A1Exception("CHALLENGE_NOT_FOUND", "challenge does not exist", 404);
         }
@@ -340,7 +341,7 @@ public class AuthService {
 
     // ------------------------------------------------------------------ register
 
-    public A1Dtos.RegisterResponse register(A1Dtos.RegisterRequest req) {
+    public A1Dtos.RegisterResponse register(AuthFlowService.Flow flow, A1Dtos.RegisterRequest req) {
         require(req != null, "INVALID_REQUEST", "body is required");
         require(req.requestKey() != null && req.requestKey().length() >= 16,
                 "INVALID_REQUEST", "request_key is required");
@@ -353,7 +354,7 @@ public class AuthService {
 
         String binding = requestDigest(req.proofRef(), req.termsVersion(),
                 req.privacyNoticeVersion(), req.confirmCreate());
-        return executeRequest(req.requestKey(), "register", binding, prior -> register(req, prior));
+        return executeRequest(flow, req.requestKey(), "register", binding, prior -> register(req, prior));
     }
 
     private A1Dtos.RegisterResponse register(A1Dtos.RegisterRequest req, ReceiptRow prior) {
@@ -365,7 +366,7 @@ public class AuthService {
                     created ? null : "reauth");
         }
 
-        Proof proof = consumeProof(req.proofRef());
+        Proof proof = consumeProof(req.proofRef(), prior.flowDigest());
         // C5-R6-02: hold the identity namespace before the existence check, so
         // two different proofs for one address cannot both decide "no account".
         claimIdentityNamespace(proof.emailDigest());
@@ -413,34 +414,20 @@ public class AuthService {
 
     // ------------------------------------------------------------------ login
 
-    public LoginOutcome login(A1Dtos.LoginRequest req) {
+    public LoginOutcome login(AuthFlowService.Flow flow, A1Dtos.LoginRequest req) {
         require(req != null && req.requestKey() != null && req.requestKey().length() >= 16,
                 "INVALID_REQUEST", "request_key is required");
 
         String binding = requestDigest(req.proofRef(), req.keepSignedIn());
-        return executeRequest(req.requestKey(), "login", binding, prior -> login(req, prior));
+        return executeRequest(flow, req.requestKey(), "login", binding, prior -> login(req, prior));
     }
 
     private LoginOutcome login(A1Dtos.LoginRequest req, ReceiptRow prior) {
         if (prior.terminal()) {
-            // A1R9-10: a replay must never mint a new session secret.
-            if ("REPLACEMENT_REQUIRED".equals(prior.state())) {
-                String digest = prior.resultRef();
-                // C5-R5-05 / R6-04: only the digest is stored, so the raw ref
-                // cannot be read back. Re-arm the same intent with a fresh ref
-                // (single use, short lived, same account and identity) instead
-                // of persisting the credential. The previous ref dies here.
-                requireReplacementIntentValid(digest);
-                String ref = rotateReplacementRef(req.requestKey(), digest);
-                return new LoginOutcome(new A1Dtos.LoginResponse(
-                        prior.requestId(), "REPLACEMENT_REQUIRED", ref,
-                        sessionsForReplacement(sha256("replacement:" + ref))), null);
-            }
-            return new LoginOutcome(new A1Dtos.LoginResponse(
-                    prior.requestId(), "SESSION_CREATED", null, List.of()), null);
+            throw reauthRequired(prior);
         }
 
-        Proof proof = consumeProof(req.proofRef());
+        Proof proof = consumeProof(req.proofRef(), prior.flowDigest());
         Identity identity = identity(proof.emailDigest())
                 .orElseThrow(() -> new A1Exception("IDENTITY_NOT_FOUND",
                         "no account for this identity", 401));
@@ -468,10 +455,10 @@ public class AuthService {
             jdbc.update("""
                     INSERT INTO a1_auth_replacement_intents
                       (environment, replacement_digest, user_id, identity_id, keep_signed_in,
-                       state, expires_at, created_at)
-                    VALUES (?,?,?,?,?, 'OPEN', ?, ?)
+                       state, expires_at, created_at, auth_flow_digest)
+                    VALUES (?,?,?,?,?, 'OPEN', ?, ?, ?)
                     """, environment, replacementDigest, identity.userId(), identity.id(),
-                    keep, toDb(now.plus(REPLACEMENT_TTL)), toDb(now));
+                    keep, toDb(now.plus(REPLACEMENT_TTL)), toDb(now), prior.flowDigest());
             completeReceipt(req.requestKey(), "REPLACEMENT_REQUIRED",
                     replacementDigest, "REPLACEMENT_REQUIRED", 200);
             return new LoginOutcome(new A1Dtos.LoginResponse(
@@ -513,7 +500,7 @@ public class AuthService {
      * transaction. The intent is single-use and short-lived; cancelling simply
      * lets it expire and changes nothing.
      */
-    public ReplacementOutcome replace(A1Dtos.ReplaceRequest req) {
+    public ReplacementOutcome replace(AuthFlowService.Flow flow, A1Dtos.ReplaceRequest req) {
         require(req != null, "INVALID_REQUEST", "body is required");
         require(req.replacementRef() != null && !req.replacementRef().isBlank(),
                 "INVALID_REQUEST", "replacement_ref is required");
@@ -523,15 +510,12 @@ public class AuthService {
                 "INVALID_REQUEST", "request_key is required");
 
         String binding = requestDigest(req.replacementRef(), req.selectedSessionId());
-        return executeRequest(req.requestKey(), "replace", binding, prior -> replace(req, prior));
+        return executeRequest(flow, req.requestKey(), "replace", binding, prior -> replace(req, prior));
     }
 
     private ReplacementOutcome replace(A1Dtos.ReplaceRequest req, ReceiptRow prior) {
         if (prior.terminal()) {
-            return new ReplacementOutcome(new A1Dtos.ReplaceResponse(
-                    prior.requestId(),
-                    prior.resultCode() == null ? "SESSION_CREATED" : prior.resultCode()),
-                    null, false);
+            throw reauthRequired(prior);
         }
 
         // C5-R6-04: the presented ref is converted to the stored digest before
@@ -543,8 +527,8 @@ public class AuthService {
         // under the user lock (C5-R5-01).
         List<Map<String, Object>> hint = jdbc.queryForList("""
                 SELECT user_id FROM a1_auth_replacement_intents
-                WHERE environment = ? AND replacement_digest = ?
-                """, environment, replacementDigest);
+                WHERE environment = ? AND replacement_digest = ? AND auth_flow_digest = ?
+                """, environment, replacementDigest, prior.flowDigest());
         require(!hint.isEmpty(), "REPLACEMENT_INVALID",
                 "replacement intent is unknown or expired", 401);
         long userId = ((Number) hint.get(0).get("user_id")).longValue();
@@ -557,9 +541,9 @@ public class AuthService {
                 SELECT r.identity_id, r.keep_signed_in, r.state, r.expires_at, u.public_id
                 FROM a1_auth_replacement_intents r
                 JOIN a1_users u ON u.environment = r.environment AND u.id = r.user_id
-                WHERE r.environment = ? AND r.replacement_digest = ?
+                WHERE r.environment = ? AND r.replacement_digest = ? AND r.auth_flow_digest = ?
                 FOR UPDATE
-                """, environment, replacementDigest);
+                """, environment, replacementDigest, prior.flowDigest());
         require(!rows.isEmpty(), "REPLACEMENT_INVALID",
                 "replacement intent is unknown or expired", 401);
         Map<String, Object> row = rows.get(0);
@@ -680,12 +664,12 @@ public class AuthService {
 
     // ------------------------------------------------------------------ logout
 
-    public A1Dtos.LogoutResponse logout(String cookieSecret, A1Dtos.LogoutRequest req) {
+    public A1Dtos.LogoutResponse logout(AuthFlowService.Flow flow, String cookieSecret, A1Dtos.LogoutRequest req) {
         require(req != null && req.requestKey() != null && req.requestKey().length() >= 16,
                 "INVALID_REQUEST", "request_key is required");
 
         String binding = requestDigest("logout", cookieSecret);
-        return executeRequest(req.requestKey(), "logout", binding, prior -> logout(cookieSecret, req, prior));
+        return executeRequest(flow, req.requestKey(), "logout", binding, prior -> logout(cookieSecret, req, prior));
     }
 
     private A1Dtos.LogoutResponse logout(String cookieSecret, A1Dtos.LogoutRequest req, ReceiptRow prior) {
@@ -725,16 +709,25 @@ public class AuthService {
 
     // ------------------------------------------------------------------ receipt
 
-    public A1Dtos.ReceiptResponse receiptFor(String requestKey) {
-        A1Dtos.ReceiptResponse value = receipt(requestKey).orElseThrow(
-                () -> new A1Exception("RECEIPT_NOT_FOUND", "no receipt for this key", 404));
-        // C5-R5-05: the replacement ref is a redeemable credential. The public
-        // receipt lookup has no subject binding, so it must not disclose it.
-        if ("login".equals(value.command()) && "REPLACEMENT_REQUIRED".equals(value.state())) {
-            return new A1Dtos.ReceiptResponse(value.requestId(), value.command(),
-                    value.state(), null, value.resultCode(), value.originalHttpStatus());
+    public A1Dtos.ReceiptResponse receiptFor(AuthFlowService.Flow flow, String originalSession, String requestKey) {
+        if (flow == null || requestKey == null || requestKey.length() < 16 || requestKey.length() > 128) {
+            throw receiptNotFound();
         }
-        return value;
+        ReceiptRow row = receiptRow(requestKey, false).orElseThrow(AuthService::receiptNotFound);
+        verifyFlowBinding(row, flow);
+        if ("logout".equals(row.command()) && (originalSession == null || originalSession.isBlank()
+                || !constantTimeEquals(row.digest(), requestDigest("logout", originalSession)))) {
+            throw receiptNotFound();
+        }
+        String projection = switch (row.state()) {
+            case "UNKNOWN", "REJECTED", "ACCEPTED" -> row.state();
+            default -> "COMMITTED";
+        };
+        boolean publicResult = ("issue".equals(row.command()) && "ACCEPTED".equals(projection))
+                || ("register".equals(row.command()) && "COMMITTED".equals(projection));
+        String resultRef = publicResult ? row.resultRef() : null;
+        return new A1Dtos.ReceiptResponse(row.requestId(), row.command(), projection, resultRef,
+                row.terminal() ? row.resultCode() : null, row.terminal() ? row.httpStatus() : null);
     }
 
     // ------------------------------------------------------------------ internals
@@ -768,7 +761,7 @@ public class AuthService {
      * Single-use proof. A second use of the same proof is rejected, which is what
      * keeps a captured proof_ref from being replayed into a second account or session.
      */
-    private Proof consumeProof(String proofRef) {
+    private Proof consumeProof(String proofRef, String flowDigest) {
         require(proofRef != null && !proofRef.isBlank(),
                 "PROOF_REQUIRED", "proof_ref is required", 401);
         String proofDigest = sha256("proof:" + proofRef);
@@ -780,9 +773,9 @@ public class AuthService {
         List<Map<String, Object>> rows = jdbc.queryForList("""
                 SELECT email_digest, email_display, state, expires_at
                 FROM a1_auth_proofs
-                WHERE environment = ? AND proof_digest = ?
+                WHERE environment = ? AND proof_digest = ? AND auth_flow_digest = ?
                 FOR UPDATE
-                """, environment, proofDigest);
+                """, environment, proofDigest, flowDigest);
         if (rows.isEmpty()) {
             throw new A1Exception("PROOF_INVALID", "proof is unknown or expired", 401);
         }
@@ -848,27 +841,6 @@ public class AuthService {
         return out;
     }
 
-    /**
-     * The session list for a replacement intent, re-read on a replayed login.
-     *
-     * C5-R6-03: the same authority as a first issuance. Filtering on
-     * state = 'ACTIVE' alone listed sessions whose idle or absolute window had
-     * already ended; the user could pick one and then fail at redemption.
-     */
-    private List<A1Dtos.SessionSummary> sessionsForReplacement(String replacementDigest) {
-        List<Map<String, Object>> rows = jdbc.queryForList("""
-                SELECT s.id, s.created_at, s.idle_expires_at, s.absolute_expires_at
-                FROM a1_auth_replacement_intents r
-                JOIN a1_auth_sessions s
-                  ON s.environment = r.environment AND s.user_id = r.user_id
-                WHERE r.environment = ? AND r.replacement_digest = ? AND s.state = 'ACTIVE'
-                  AND s.idle_expires_at > ? AND s.absolute_expires_at > ?
-                ORDER BY s.created_at
-                """, environment, replacementDigest,
-                toDb(Instant.now()), toDb(Instant.now()));
-        return toSummaries(rows, false);
-    }
-
     /** C5-R6-02: serialize registration per identity namespace. */
     private void claimIdentityNamespace(String emailDigest) {
         jdbc.update("""
@@ -883,31 +855,6 @@ public class AuthService {
                 """, environment, PROVIDER, emailDigest);
     }
 
-    /**
-     * C5-R6-04: re-arm an intent with a fresh credential. The stored value is a
-     * digest, so a replayed login cannot read the original ref back; it mints a
-     * new one for the SAME intent, which keeps the intent single-use and
-     * invalidates the previous ref immediately.
-     */
-    private String rotateReplacementRef(String requestKey, String currentDigest) {
-        String fresh = Ulid.next();
-        String freshDigest = sha256("replacement:" + fresh);
-        int rotated = jdbc.update("""
-                UPDATE a1_auth_replacement_intents
-                   SET replacement_digest = ?
-                 WHERE environment = ? AND replacement_digest = ? AND state = 'OPEN'
-                """, freshDigest, environment, currentDigest);
-        require(rotated == 1, "REPLACEMENT_INVALID",
-                "replacement intent is no longer valid; authenticate again", 409);
-        int receiptUpdated = jdbc.update("""
-                UPDATE a1_auth_receipts SET result_ref = ?
-                 WHERE environment = ? AND request_key = ?
-                   AND state = 'REPLACEMENT_REQUIRED' AND result_ref = ?
-                """, freshDigest, environment, requestKey, currentDigest);
-        if (receiptUpdated != 1) throw new IllegalStateException("replacement receipt changed");
-        return fresh;
-    }
-
     /** C5-R5-01: lock the account row and read its current status. */
     private String lockUserStatus(long userId) {
         List<String> rows = jdbc.queryForList("""
@@ -915,24 +862,6 @@ public class AuthService {
                 """, String.class, environment, userId);
         require(!rows.isEmpty(), "IDENTITY_NOT_FOUND", "no account for this identity", 401);
         return rows.get(0);
-    }
-
-    /** C5-R5-05 / R6-04: an intent returned on replay must still be redeemable. */
-    private void requireReplacementIntentValid(String replacementDigest) {
-        List<Map<String, Object>> rows = jdbc.queryForList("""
-                SELECT r.state, r.expires_at, u.status
-                FROM a1_auth_replacement_intents r
-                JOIN a1_users u ON u.environment = r.environment AND u.id = r.user_id
-                WHERE r.environment = ? AND r.replacement_digest = ?
-                """, environment, replacementDigest);
-        boolean valid = !rows.isEmpty()
-                && "OPEN".equals(String.valueOf(rows.get(0).get("state")))
-                && "ACTIVE".equals(String.valueOf(rows.get(0).get("status")))
-                && Instant.now().isBefore(toInstant(rows.get(0).get("expires_at")));
-        if (!valid) {
-            throw new A1Exception("REPLACEMENT_INVALID",
-                    "replacement intent is no longer valid; authenticate again", 409);
-        }
     }
 
     private void consumeBucket(String key, Instant windowStart, Duration window, long cap) {
@@ -973,7 +902,7 @@ public class AuthService {
 
     private record ReceiptRow(String requestId, String command, String state,
                               String resultRef, String resultCode, Integer httpStatus,
-                              String digest, boolean atomicWork) {
+                              String digest, String flowDigest, boolean atomicWork) {
         boolean terminal() {
             return !"UNKNOWN".equals(state);
         }
@@ -987,7 +916,7 @@ public class AuthService {
      * both business effects and the terminal receipt commit. An available row
      * lock plus an atomic UNKNOWN proves no prior business transaction committed.
      */
-    private <T> T executeRequest(String requestKey, String command, String digest,
+    private <T> T executeRequest(AuthFlowService.Flow flow, String requestKey, String command, String digest,
                                  Function<ReceiptRow, T> work) {
         require(requestKey.length() <= 128, "INVALID_REQUEST", "request_key must be 16..128 chars");
         if (receiptRow(requestKey, false).isEmpty()) {
@@ -995,9 +924,9 @@ public class AuthService {
                 independentTx.executeWithoutResult(status -> jdbc.update("""
                         INSERT INTO a1_auth_receipts
                           (environment, request_key, request_id, command, request_digest,
-                           state, created_at, atomic_work)
-                        VALUES (?,?,?,?,?,'UNKNOWN',?,TRUE)
-                        """, environment, requestKey, Ulid.next(), command, digest, toDb(Instant.now())));
+                           state, created_at, atomic_work, auth_flow_digest)
+                        VALUES (?,?,?,?,?,'UNKNOWN',?,TRUE,?)
+                        """, environment, requestKey, Ulid.next(), command, digest, toDb(Instant.now()), flow.digest()));
             } catch (DuplicateKeyException alreadyClaimed) {
                 // The concurrent insert won. Binding and outcome are read under its row lock.
             }
@@ -1006,6 +935,7 @@ public class AuthService {
         RequestOutcome<T> result = independentTx.execute(status -> {
             ReceiptRow row = receiptRow(requestKey, true).orElseThrow(
                     () -> new IllegalStateException("receipt intent disappeared"));
+            verifyFlowBinding(row, flow);
             verifyBinding(row, command, digest);
             if ("REJECTED".equals(row.state())) {
                 throw new A1Exception(row.resultCode(), "request was rejected", row.httpStatus(), row.requestId());
@@ -1042,14 +972,24 @@ public class AuthService {
      * key for a different command or body must fail loudly instead of returning
      * another request's outcome.
      */
+    private static A1Exception receiptNotFound() {
+        return new A1Exception("RECEIPT_NOT_FOUND", "no receipt for this key", 404);
+    }
+
+    private static A1Exception reauthRequired(ReceiptRow row) {
+        return new A1Exception("REAUTH_REQUIRED", "authenticate again to obtain a new credential", 409, row.requestId());
+    }
+
+    private void verifyFlowBinding(ReceiptRow row, AuthFlowService.Flow flow) {
+        if (!constantTimeEquals(row.flowDigest(), flow.digest())) throw receiptNotFound();
+    }
+
     private void verifyBinding(ReceiptRow row, String command, String digest) {
         if (!command.equals(row.command())) {
             throw new A1Exception("COMMAND_MISMATCH",
                     "request_key was used for a different command", 409);
         }
-        boolean legacyLogout = !row.atomicWork() && "logout".equals(command)
-                && requestDigest("logout").equals(row.digest());
-        if (row.digest() != null && !digest.equals(row.digest()) && !legacyLogout) {
+        if (!constantTimeEquals(row.digest(), digest)) {
             throw new A1Exception("IDEMPOTENCY_KEY_REUSED",
                     "request_key was used with a different payload", 409);
         }
@@ -1058,7 +998,7 @@ public class AuthService {
     private Optional<ReceiptRow> receiptRow(String requestKey, boolean lock) {
         String query = """
                 SELECT request_id, command, state, result_ref, result_code,
-                       original_http_status, request_digest, atomic_work
+                       original_http_status, request_digest, auth_flow_digest, atomic_work
                 FROM a1_auth_receipts WHERE environment = ? AND request_key = ?
                 """;
         if (lock) query += "FOR UPDATE";
@@ -1066,7 +1006,7 @@ public class AuthService {
                 row.getString("request_id"), row.getString("command"), row.getString("state"),
                 row.getString("result_ref"), row.getString("result_code"),
                 row.getObject("original_http_status", Integer.class),
-                row.getString("request_digest"), row.getBoolean("atomic_work")),
+                row.getString("request_digest"), row.getString("auth_flow_digest"), row.getBoolean("atomic_work")),
                 environment, requestKey).stream().findFirst();
     }
 
@@ -1088,12 +1028,6 @@ public class AuthService {
                 WHERE environment = ? AND request_key = ? AND state = 'UNKNOWN' AND atomic_work = TRUE
                 """, state, resultRef, resultCode, httpStatus, environment, requestKey);
         if (changed != 1) throw new IllegalStateException("receipt is no longer eligible for completion");
-    }
-
-    private Optional<A1Dtos.ReceiptResponse> receipt(String requestKey) {
-        return receiptRow(requestKey, false).map(row -> new A1Dtos.ReceiptResponse(
-                row.requestId(), row.command(), row.state(), row.terminal() ? row.resultRef() : null,
-                row.terminal() ? row.resultCode() : null, row.terminal() ? row.httpStatus() : null));
     }
 
     private static String normalizeEmail(String raw) {

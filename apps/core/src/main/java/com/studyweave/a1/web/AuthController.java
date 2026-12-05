@@ -1,7 +1,10 @@
 package com.studyweave.a1.web;
 
 import com.studyweave.a1.A1Dtos;
+import com.studyweave.a1.A1Exception;
+import com.studyweave.a1.AuthFlowService;
 import com.studyweave.a1.AuthService;
+import org.springframework.http.CacheControl;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseCookie;
@@ -24,9 +27,8 @@ import java.time.Duration;
  * AUTH-A1 HTTP surface, matching the frozen OpenAPI candidate paths exactly:
  * bootstrap, issue, verify, register, login, session, logout, receipt, replacement.
  *
- * The session secret lives only in an HttpOnly SameSite=Lax cookie scoped to
- * /auth. It is never accepted from a query parameter or a request body, so an
- * anonymous link cannot stand in for a real session (A1R9-11).
+ * The session secret is sent in an HttpOnly cookie. A separate /auth cookie
+ * carries the browser credential for challenge, write and receipt scope.
  */
 @RestController
 @ConditionalOnProperty(prefix = "studyweave.a1", name = "enabled", havingValue = "true")
@@ -36,38 +38,51 @@ public class AuthController {
     static final String COOKIE = "sw_a1_session";
 
     private final AuthService service;
+    private final AuthFlowService flows;
     private final boolean cookieSecure;
 
-    public AuthController(AuthService service,
+    public AuthController(AuthService service, AuthFlowService flows,
                           @org.springframework.beans.factory.annotation.Value(
                                   "${studyweave.a1.cookie-secure:false}") boolean cookieSecure) {
         this.service = service;
+        this.flows = flows;
         this.cookieSecure = cookieSecure;
     }
 
     @GetMapping("/bootstrap")
-    public A1Dtos.BootstrapResponse bootstrap() {
-        return service.bootstrap();
+    public A1Dtos.BootstrapResponse bootstrap(
+            @CookieValue(name = AuthFlowService.COOKIE_NAME, required = false) String browser,
+            HttpServletResponse response) {
+        response.setHeader(HttpHeaders.CACHE_CONTROL, "no-store");
+        return service.bootstrap(openFlow(browser, response));
     }
 
     @PostMapping("/email/challenges")
     @ResponseStatus(HttpStatus.ACCEPTED)
-    public A1Dtos.IssueResponse issue(@RequestBody A1Dtos.IssueRequest request) {
-        return service.issue(request);
+    public A1Dtos.IssueResponse issue(
+            @CookieValue(name = AuthFlowService.COOKIE_NAME, required = false) String browser,
+            @RequestBody A1Dtos.IssueRequest request, HttpServletResponse response) {
+        response.setHeader(HttpHeaders.CACHE_CONTROL, "no-store");
+        return service.issue(openFlow(browser, response), request);
     }
 
     @PostMapping("/email/challenges/{id}/verify")
-    public A1Dtos.VerifyResponse verify(@PathVariable("id") String challengeId,
-                                        @RequestBody A1Dtos.VerifyRequest request) {
-        return service.verify(challengeId, request);
+    public A1Dtos.VerifyResponse verify(
+            @CookieValue(name = AuthFlowService.COOKIE_NAME, required = false) String browser,
+            @PathVariable("id") String challengeId, @RequestBody A1Dtos.VerifyRequest request,
+            HttpServletResponse response) {
+        response.setHeader(HttpHeaders.CACHE_CONTROL, "no-store");
+        return service.verify(requireFlow(browser), challengeId, request);
     }
 
     @PostMapping("/register")
     public ResponseEntity<A1Dtos.RegisterResponse> register(
+            @CookieValue(name = AuthFlowService.COOKIE_NAME, required = false) String browser,
             @RequestHeader(value = "X-CSRF-Token", required = false) String csrf,
             @RequestBody A1Dtos.RegisterRequest request) {
-        service.requireCsrf(csrf);
-        A1Dtos.RegisterResponse response = service.register(request);
+        AuthFlowService.Flow flow = requireFlow(browser);
+        service.requireCsrf(csrf, flow);
+        A1Dtos.RegisterResponse response = service.register(flow, request);
         HttpStatus status = "CREATED".equals(response.accountState())
                 ? HttpStatus.CREATED
                 : HttpStatus.OK;
@@ -76,11 +91,14 @@ public class AuthController {
 
     @PostMapping("/login")
     public ResponseEntity<A1Dtos.LoginResponse> login(
+            @CookieValue(name = AuthFlowService.COOKIE_NAME, required = false) String browser,
             @RequestHeader(value = "X-CSRF-Token", required = false) String csrf,
             @RequestBody A1Dtos.LoginRequest request,
             HttpServletResponse httpResponse) {
-        service.requireCsrf(csrf);
-        AuthService.LoginOutcome outcome = service.login(request);
+        httpResponse.setHeader(HttpHeaders.CACHE_CONTROL, "no-store");
+        AuthFlowService.Flow flow = requireFlow(browser);
+        service.requireCsrf(csrf, flow);
+        AuthService.LoginOutcome outcome = service.login(flow, request);
         if (outcome.cookieSecret() != null) {
             httpResponse.addHeader(HttpHeaders.SET_COOKIE,
                     sessionCookie(outcome.cookieSecret(),
@@ -117,11 +135,13 @@ public class AuthController {
     @PostMapping("/logout")
     public A1Dtos.LogoutResponse logout(
             @CookieValue(name = COOKIE, required = false) String secret,
+            @CookieValue(name = AuthFlowService.COOKIE_NAME, required = false) String browser,
             @RequestHeader(value = "X-CSRF-Token", required = false) String csrf,
             @RequestBody A1Dtos.LogoutRequest request,
             HttpServletResponse httpResponse) {
-        service.requireCsrf(csrf);
-        A1Dtos.LogoutResponse response = service.logout(secret, request);
+        AuthFlowService.Flow flow = requireFlow(browser);
+        service.requireCsrf(csrf, flow);
+        A1Dtos.LogoutResponse response = service.logout(flow, secret, request);
         ResponseCookie cleared = ResponseCookie.from(COOKIE, "")
                 .httpOnly(true)
                 .secure(cookieSecure)
@@ -134,21 +154,45 @@ public class AuthController {
     }
 
     @GetMapping("/receipts/{requestKey}")
-    public A1Dtos.ReceiptResponse receipt(@PathVariable String requestKey) {
-        return service.receiptFor(requestKey);
+    public ResponseEntity<A1Dtos.ReceiptResponse> receipt(
+            @CookieValue(name = AuthFlowService.COOKIE_NAME, required = false) String browser,
+            @CookieValue(name = COOKIE, required = false) String originalSession,
+            @PathVariable String requestKey, HttpServletResponse response) {
+        response.setHeader(HttpHeaders.CACHE_CONTROL, "no-store");
+        return ResponseEntity.ok().cacheControl(CacheControl.noStore())
+                .body(service.receiptFor(flows.resolve(browser).orElse(null), originalSession, requestKey));
     }
 
     @PostMapping("/session-replacement")
     public ResponseEntity<A1Dtos.ReplaceResponse> replace(
+            @CookieValue(name = AuthFlowService.COOKIE_NAME, required = false) String browser,
             @RequestHeader(value = "X-CSRF-Token", required = false) String csrf,
             @RequestBody A1Dtos.ReplaceRequest request,
             HttpServletResponse httpResponse) {
-        service.requireCsrf(csrf);
-        AuthService.ReplacementOutcome outcome = service.replace(request);
+        httpResponse.setHeader(HttpHeaders.CACHE_CONTROL, "no-store");
+        AuthFlowService.Flow flow = requireFlow(browser);
+        service.requireCsrf(csrf, flow);
+        AuthService.ReplacementOutcome outcome = service.replace(flow, request);
         if (outcome.cookieSecret() != null) {
             httpResponse.addHeader(HttpHeaders.SET_COOKIE,
                     sessionCookie(outcome.cookieSecret(), outcome.keepSignedIn()).toString());
         }
         return ResponseEntity.ok(outcome.body());
+    }
+
+    private AuthFlowService.Flow openFlow(String browser, HttpServletResponse response) {
+        return flows.resolve(browser).orElseGet(() -> {
+            AuthFlowService.Flow issued = flows.issue();
+            ResponseCookie cookie = ResponseCookie.from(AuthFlowService.COOKIE_NAME, issued.secret())
+                    .httpOnly(true).secure(cookieSecure).sameSite("Lax").path("/auth")
+                    .maxAge(AuthFlowService.TTL).build();
+            response.addHeader(HttpHeaders.SET_COOKIE, cookie.toString());
+            return issued;
+        });
+    }
+
+    private AuthFlowService.Flow requireFlow(String browser) {
+        return flows.resolve(browser).orElseThrow(() ->
+                new A1Exception("REAUTH_REQUIRED", "restart authentication in this browser", 409));
     }
 }

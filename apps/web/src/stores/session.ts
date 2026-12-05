@@ -1,7 +1,7 @@
 import { defineStore } from 'pinia'
 import { computed, ref } from 'vue'
 import { ApiError } from '../api/http'
-import { authApi, type SessionInfo } from '../api/auth'
+import { authApi, type SessionInfo, type SessionSummary } from '../api/auth'
 
 export type SessionStatus = 'unknown' | 'authenticated' | 'anonymous'
 
@@ -23,6 +23,7 @@ export const useSessionStore = defineStore('session', () => {
   const termsVersion = ref('')
   const privacyNoticeVersion = ref('')
   const restoreError = ref('')
+  const replacementContext = ref<{ reference: string; sessions: SessionSummary[] } | null>(null)
   let pendingBootstrap: Promise<string> | null = null
 
   const authenticated = computed(() => status.value === 'authenticated')
@@ -69,6 +70,7 @@ export const useSessionStore = defineStore('session', () => {
   }
 
   async function acceptSession() {
+    clearReplacement()
     status.value = 'unknown'
     profile.value = await authApi.session()
     status.value = 'authenticated'
@@ -83,6 +85,7 @@ export const useSessionStore = defineStore('session', () => {
     }
     status.value = 'anonymous'
     profile.value = null
+    clearReplacement()
   }
 
   /** The server rejected the session mid-flight: drop local state truthfully. */
@@ -90,6 +93,21 @@ export const useSessionStore = defineStore('session', () => {
     status.value = 'anonymous'
     profile.value = null
     csrfToken.value = ''
+    clearReplacement()
+  }
+
+  function beginReplacement(reference: string, sessions: SessionSummary[]) {
+    clearReplacement()
+    replacementContext.value = { reference, sessions }
+  }
+
+  function clearReplacement() {
+    replacementContext.value = null
+    try {
+      sessionStorage.removeItem('sw:replacement')
+    } catch {
+      // The pre-upgrade storage slot is optional.
+    }
   }
 
   return {
@@ -100,6 +118,9 @@ export const useSessionStore = defineStore('session', () => {
     privacyNoticeVersion,
     restoreError,
     authenticated,
+    replacementContext,
+    beginReplacement,
+    clearReplacement,
     ensureCsrf,
     consumeCsrf,
     restore,

@@ -39,6 +39,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
                 "studyweave.a1.resend-delay-seconds=0"
         })
 @AutoConfigureMockMvc
+@org.springframework.context.annotation.Import(com.studyweave.a1.AuthBrowserTestConfiguration.class)
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 class PlanFlowIntegrationTest {
 
