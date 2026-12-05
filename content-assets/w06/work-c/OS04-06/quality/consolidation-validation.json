@@ -1,0 +1,81 @@
+{
+ "schema": "w06-consolidation-validation/v1",
+ "total": 12,
+ "pass_": 12,
+ "fail": 0,
+ "checks": [
+  {
+   "check_id": "C01",
+   "description": "6 packages indexed",
+   "result": "PASS",
+   "detail": "6"
+  },
+  {
+   "check_id": "C02",
+   "description": "47 unique knowledge points",
+   "result": "PASS",
+   "detail": "47"
+  },
+  {
+   "check_id": "C03",
+   "description": "no duplicate node IDs",
+   "result": "PASS",
+   "detail": "[]"
+  },
+  {
+   "check_id": "C04",
+   "description": "merged edges endpoint valid",
+   "result": "PASS",
+   "detail": "83"
+  },
+  {
+   "check_id": "C05",
+   "description": "all cross-package pending resolved",
+   "result": "PASS",
+   "detail": "21 resolved"
+  },
+  {
+   "check_id": "C06",
+   "description": "questions total 188",
+   "result": "PASS",
+   "detail": "188"
+  },
+  {
+   "check_id": "C07",
+   "description": "assessment items 188",
+   "result": "PASS",
+   "detail": "188"
+  },
+  {
+   "check_id": "C08",
+   "description": "coverage rows 47",
+   "result": "PASS",
+   "detail": "47"
+  },
+  {
+   "check_id": "C09",
+   "description": "package roots distinct",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "C10",
+   "description": "main base unchanged",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "C11",
+   "description": "consolidated gaps registered",
+   "result": "PASS",
+   "detail": "95"
+  },
+  {
+   "check_id": "C12",
+   "description": "pending file empty",
+   "result": "PASS",
+   "detail": "0 unresolved"
+  }
+ ],
+ "status": "CONSOLIDATION_FORMAT_OK"
+}

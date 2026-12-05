@@ -1,0 +1,96 @@
+﻿gap_id,knowledge_id,asset_type,gap_type,description,impact,severity,proposed_action,owner,dependency,status,source_batch
+W06-GAP-W03A-001,ALL,教学正文,DEPENDENCY,Work B 的 OS04 正文尚未推送；8 个知识点均无 B01–B11 块。,题解/脚本无法绑定 block_id,HIGH,先按 W02A 来源图与提纲预设计；Work B 推送后回填,Work C + Work B,W03-A,OPEN,W03a
+W06-GAP-W03A-002,K-OS04-001,公式,DEPENDENCY,PA=base+VA、地址空间大小无正式公式卡。,数值题只能标 DERIVED,HIGH,Work B 公式推送后对齐,Work B,W03-A,OPEN,W03a
+W06-GAP-W03A-003,K-OS04-002,公式,DEPENDENCY,静态/动态重定位无正式公式卡。,实验/题解只能自推导,HIGH,Work B 公式推送后对齐,Work B,W03-A,OPEN,W03a
+W06-GAP-W03A-004,K-OS04-003,公式,DEPENDENCY,界限检查/保护异常无正式公式卡。,边界题只能标 DERIVED,HIGH,Work B 公式推送后对齐,Work B,W03-A,OPEN,W03a
+W06-GAP-W03A-005,K-OS04-004,公式,DEPENDENCY,连续分配/碎片计算无正式公式卡。,参考用例只能内部复算,HIGH,Work B 公式推送后对齐,Work B,W03-A,OPEN,W03a
+W06-GAP-W03A-006,K-OS04-005,来源,TOC_ONLY,首次适应在 408 教材中的正文未取得，只有目录级证据。,算法细节/教材口径不可声称,HIGH,概念级设计；补教材正文后再复核,Work A,W03-A,OPEN,W03a
+W06-GAP-W03A-007,K-OS04-006,来源,TOC_ONLY,最佳适应在 408 教材中的正文未取得，只有目录级证据。,小碎片代价/教材口径不可声称,HIGH,概念级设计；补教材正文后再复核,Work A,W03-A,OPEN,W03a
+W06-GAP-W03A-008,K-OS04-008,公式,DEPENDENCY,分页地址拆分/页表项数无正式公式卡。,数值题只能自推导,HIGH,Work B 公式推送后对齐,Work B,W03-A,OPEN,W03a
+W06-GAP-W03A-009,K-OS04-001,动画,IMPLEMENTATION,地址变换动画未渲染。,无法验收画面/交互,MEDIUM,按分镜渲染并截图,工程,W03-A,OPEN,W03a
+W06-GAP-W03A-010,K-OS04-004,实验,IMPLEMENTATION,连续分配实验未实现。,4 组用例未跑,MEDIUM,实现参考程序并跑 VR,工程,W03-A,OPEN,W03a
+W06-GAP-W03A-011,K-OS04-008,视频,IMPLEMENTATION,基本分页视频未拍摄。,无成片/配音,MEDIUM,按脚本录制,媒体,W03-A,OPEN,W03a
+W06-GAP-W03A-012,K-OS04-007,题库,EXPERT_REVIEW,碎片题未专家审核，内外碎片边界易混。,可能争议,HIGH,学科专家逐题审,学科专家,W03-A,OPEN,W03a
+W06-GAP-W03A-013,K-OS04-006,评测,PILOT,最佳适应代价题未试测。,难度/区分度未知,MEDIUM,小样本试测,教研,W03-A,OPEN,W03a
+W06-GAP-W03A-014,K-OS04-009,图谱,CROSS_BATCH,K-OS04-008→009 页表关系在 W03b 才成节点，暂标 pending。,W03a 图谱不闭合,MEDIUM,W03b 合并时回填,Work C,W03-B,OPEN,W03a
+W06-GAP-W03A-015,ALL,导入,CONTRACT,无 blocks/scene/API 契约。,NOT_IMPORTABLE,HIGH,等工程冻结,工程,W03-A,OPEN,W03a
+W06-GAP-W03A-016,ALL,版权,RIGHTS,2027 大纲为转载件；汤小丹正文未取得。,不能标官方原件/教材原文,HIGH,只作范围对照与改写,Work A/C,W03-A,OPEN,W03a
+W06-GAP-W03B-001,ALL,教学正文,DEPENDENCY,Work B 的 OS04 正文尚未推送；8 个知识点均无 B01–B11 块。,题解/脚本无法绑定 block_id,HIGH,先按 Work A 来源图预设计；Work B 推送后回填,Work C + Work B,W03-B,OPEN,W03b
+W06-GAP-W03B-002,K-OS04-009,公式,DEPENDENCY,页表/PTE 地址无正式公式卡。,数值题只能标 DERIVED,HIGH,Work B 公式推送后对齐,Work B,W03-B,OPEN,W03b
+W06-GAP-W03B-003,K-OS04-010,公式,DEPENDENCY,两级切位/页表空间无正式公式卡。,数值题只能自推导,HIGH,Work B 公式推送后对齐,Work B,W03-B,OPEN,W03b
+W06-GAP-W03B-004,K-OS04-011,公式,DEPENDENCY,TLB EAT 无正式公式卡。,EAT 题只能自推导,HIGH,Work B 公式推送后对齐,Work B,W03-B,OPEN,W03b
+W06-GAP-W03B-005,K-OS04-012,公式,DEPENDENCY,分段 base+offset/limit 无正式公式卡。,边界题只能标 DERIVED,HIGH,Work B 公式推送后对齐,Work B,W03-B,OPEN,W03b
+W06-GAP-W03B-006,K-OS04-013,来源,PARTIAL,段页式在教材 4.5 只有目录/相邻正文，Work A 标 PARTIAL。,三级地址口径不可声称教材原文,HIGH,补教材正文后再复核,Work A,W03-B,OPEN,W03b
+W06-GAP-W03B-007,K-OS04-014,公式,DEPENDENCY,请求分页 EAT 无正式公式卡。,EAT/缺页率题只能自推导,HIGH,Work B 公式推送后对齐,Work B,W03-B,OPEN,W03b
+W06-GAP-W03B-008,K-OS04-015,公式,DEPENDENCY,缺页服务时间/步骤无正式公式卡。,实验/题解只能自推导,HIGH,Work B 公式推送后对齐,Work B,W03-B,OPEN,W03b
+W06-GAP-W03B-009,K-OS04-016,来源,ADJACENT_TEXT,OPT 只有 OSTEP Ch22 正文，中文教材匹配未确认。,引用串/最优口径不可声称教材原题,MEDIUM,只作概念/自设计算,Work A,W03-B,OPEN,W03b
+W06-GAP-W03B-010,K-OS04-009,动画,IMPLEMENTATION,页表走查动画未渲染。,无法验收画面/交互,MEDIUM,按分镜渲染并截图,工程,W03-B,OPEN,W03b
+W06-GAP-W03B-011,K-OS04-011,实验,IMPLEMENTATION,TLB EAT 实验未实现。,参数/用例未跑,MEDIUM,实现参考程序并跑 VR,工程,W03-B,OPEN,W03b
+W06-GAP-W03B-012,K-OS04-015,视频,IMPLEMENTATION,缺页处理视频未拍摄。,无成片/配音,MEDIUM,按脚本录制,媒体,W03-B,OPEN,W03b
+W06-GAP-W03B-013,K-OS04-016,题库,EXPERT_REVIEW,OPT 引用串题未专家审核，缺页数易算错。,可能争议,HIGH,学科专家逐题审,学科专家,W03-B,OPEN,W03b
+W06-GAP-W03B-014,K-OS04-016,图谱,CROSS_BATCH,K-OS04-016→017 页面置换关系在 W03c 才成节点。,W03b 图谱不闭合,MEDIUM,W03c 合并时回填,Work C,W03-C,OPEN,W03b
+W06-GAP-W03B-015,ALL,导入,CONTRACT,无 blocks/scene/API 契约。,NOT_IMPORTABLE,HIGH,等工程冻结,工程,W03-B,OPEN,W03b
+W06-GAP-W03B-016,ALL,版权,RIGHTS,2027 大纲为转载件；汤小丹正文未取得。,不能标官方原件/教材原文,HIGH,只作范围对照与改写,Work A/C,W03-B,OPEN,W03b
+W06-GAP-W03C-001,ALL,教学正文,DEPENDENCY,Work B 的 OS04 正文尚未推送；7 个知识点均无 B01–B11 块。,题解/脚本无法绑定 block_id,HIGH,先按 Work A 来源图预设计；Work B 推送后回填,Work C + Work B,W03-C,OPEN,W03c
+W06-GAP-W03C-002,K-OS04-017,公式,DEPENDENCY,FIFO 队列/缺页计数无正式公式卡。,模拟题只能自推导,HIGH,Work B 公式推送后对齐,Work B,W03-C,OPEN,W03c
+W06-GAP-W03C-003,K-OS04-018,公式,DEPENDENCY,LRU 栈/时间戳无正式公式卡。,LRU 题只能自推导,HIGH,Work B 公式推送后对齐,Work B,W03-C,OPEN,W03c
+W06-GAP-W03C-004,K-OS04-019,来源,TOC_ONLY,Clock 在教材中只有目录/相邻正文，Work A 标 TOC_ONLY。,不能声称精确教材轨迹,HIGH,只做概念级设计；补正文再复核,Work A,W03-C,OPEN,W03c
+W06-GAP-W03C-005,K-OS04-020,公式,DEPENDENCY,Belady 异常/缺页比较无正式公式卡。,3/4 框对比只能内部复算,HIGH,Work B 公式推送后对齐,Work B,W03-C,OPEN,W03c
+W06-GAP-W03C-006,K-OS04-021,来源,Q27_2025,2025 Q27 为考生回忆，不是官方原题。,工作集题不能称真题原文,HIGH,只作考法参考；题干全部改写,Work A,W03-C,OPEN,W03c
+W06-GAP-W03C-007,K-OS04-021,公式,DEPENDENCY,"W(t,Δ) 无正式公式卡。",工作集计算只能自推导,HIGH,Work B 公式推送后对齐,Work B,W03-C,OPEN,W03c
+W06-GAP-W03C-008,K-OS04-022,公式,DEPENDENCY,抖动判据/CPU 曲线无正式公式卡。,只作定性/示例计算,HIGH,Work B 公式推送后对齐,Work B,W03-C,OPEN,W03c
+W06-GAP-W03C-009,K-OS04-023,来源,Q30_2025,2025 Q30 为考生回忆，不是官方原题。,mmap 题不能称真题原文,HIGH,只作考法参考；题干全部改写,Work A,W03-C,OPEN,W03c
+W06-GAP-W03C-010,K-OS04-017,动画,IMPLEMENTATION,FIFO 队列动画未渲染。,无法验收画面/交互,MEDIUM,按分镜渲染并截图,工程,W03-C,OPEN,W03c
+W06-GAP-W03C-011,K-OS04-019,实验,IMPLEMENTATION,Clock 实验未实现。,R 位/指针用例未跑,MEDIUM,实现参考程序并跑 VR,工程,W03-C,OPEN,W03c
+W06-GAP-W03C-012,K-OS04-023,视频,IMPLEMENTATION,mmap 视频未拍摄。,无成片/配音,MEDIUM,按脚本录制,媒体,W03-C,OPEN,W03c
+W06-GAP-W03C-013,K-OS04-020,题库,EXPERT_REVIEW,Belady 异常题未专家审核，缺页数易错。,可能争议,HIGH,学科专家逐题审,学科专家,W03-C,OPEN,W03c
+W06-GAP-W03C-014,ALL,导入,CONTRACT,无 blocks/scene/API 契约。,NOT_IMPORTABLE,HIGH,等工程冻结,工程,W03-C,OPEN,W03c
+W06-GAP-W03C-015,ALL,版权,RIGHTS,2027 大纲为转载件；汤小丹正文未取得；2025 真题为回忆版。,不能标官方原件/真题原文,HIGH,只作范围对照与改写,Work A/C,W03-C,OPEN,W03c
+W06-GAP-W04A-001,ALL,教学正文,DEPENDENCY,Work B 的 OS05 正文尚未推送；8 个知识点均无 B01–B11 块。,题解/脚本无法绑定 block_id,HIGH,先按 W02A 来源图预设计；Work B 推送后回填,Work C + Work B,W04-A,OPEN,W04a
+W06-GAP-W04A-002,K-OS05-001,公式,DEPENDENCY,记录偏移/索引表无正式公式卡。,偏移题只能标 DERIVED,HIGH,Work B 公式推送后对齐,Work B,W04-A,OPEN,W04a
+W06-GAP-W04A-003,K-OS05-002,公式,DEPENDENCY,块号/跨块计数无正式公式卡。,跨块题只能自推导,HIGH,Work B 公式推送后对齐,Work B,W04-A,OPEN,W04a
+W06-GAP-W04A-004,K-OS05-003,来源,TOC_ONLY,教材 7.3 目录只有章节定位，目录实现主要靠 OSTEP/xv6。,不能称“教材原文”,HIGH,只作概念/实现例证；正文到达再复核,Work A,W04-A,OPEN,W04a
+W06-GAP-W04A-005,K-OS05-004,来源,TOC_ONLY,教材 7.3 FCB 只有章节定位；FCB 与 inode 是否等同未裁决。,不能写“FCB=inode”,HIGH,保留概念对应；学科裁决,Work A,W04-A,OPEN,W04a
+W06-GAP-W04A-006,K-OS05-005,公式,DEPENDENCY,inode 多级指针容量无正式公式卡。,最大文件题只能标 DERIVED,HIGH,Work B 公式推送后对齐,Work B,W04-A,OPEN,W04a
+W06-GAP-W04A-007,K-OS05-006,来源,TOC_ONLY,教材 7.4 硬/软链接只有章节定位。,链接语义主要靠 Linux/OSTEP,HIGH,只作概念/实现例证；正文到达再复核,Work A,W04-A,OPEN,W04a
+W06-GAP-W04A-008,K-OS05-007,来源,TOC_ONLY,教材 7.4–7.5 共享/保护只有章节定位。,权限模型需学科复核,HIGH,保留 rwx/ACL 基础；正文到达再复核,Work A,W04-A,OPEN,W04a
+W06-GAP-W04A-009,K-OS05-008,来源,TOC_ONLY,教材 8.1 文件分配只有章节定位；连续/链接对比缺正文。,不能称教材系统对比,HIGH,只作 OSTEP/xv6 例证；补正文,Work A,W04-A,OPEN,W04a
+W06-GAP-W04A-010,K-OS05-001,动画,IMPLEMENTATION,逻辑结构动画未渲染。,无法验收画面/交互,MEDIUM,按分镜渲染并截图,工程,W04-A,OPEN,W04a
+W06-GAP-W04A-011,K-OS05-005,实验,IMPLEMENTATION,inode 指针实验未实现。,层级用例未跑,MEDIUM,实现参考程序并跑 VR,工程,W04-A,OPEN,W04a
+W06-GAP-W04A-012,K-OS05-008,视频,IMPLEMENTATION,分配方式视频未拍摄。,无成片/配音,MEDIUM,按脚本录制,媒体,W04-A,OPEN,W04a
+W06-GAP-W04A-013,ALL,题库,EXPERT_REVIEW,32 题未专家审核，块数/容量/权限数值易错。,可能争议,HIGH,学科专家逐题审,学科专家,W04-A,OPEN,W04a
+W06-GAP-W04A-014,ALL,导入,CONTRACT,无 blocks/scene/API 契约。,NOT_IMPORTABLE,HIGH,等工程冻结,工程,W04-A,OPEN,W04a
+W06-GAP-W04A-015,ALL,版权,RIGHTS,2027 大纲为转载件；汤小丹正文未取得；2025 真题为回忆版。,不能标官方原件/真题原文,HIGH,只作范围对照与改写,Work A/C,W04-A,OPEN,W04a
+W06-GAP-W04A-016,K-OS05-004,概念,DISCIPLINE,FCB 与 inode 是否可等同需学科裁决。,图谱/题解可能过度简化,HIGH,保留“概念对应、不可无条件等同”,学科专家,W04-A,OPEN,W04a
+W06-GAP-W04B-001,ALL,教学正文,DEPENDENCY,Work B 的 OS05 正文尚未推送；8 个知识点均无 B01–B11 块。,题解/脚本无法绑定 block_id,HIGH,先按 W02A 来源图预设计；Work B 推送后回填,Work C + Work B,W04-B,OPEN,W04b
+W06-GAP-W04B-002,K-OS05-009,公式,DEPENDENCY,位图大小/空闲块数无正式公式卡。,位图题只能标 DERIVED,HIGH,Work B 公式推送后对齐,Work B,W04-B,OPEN,W04b
+W06-GAP-W04B-003,K-OS05-010,公式,DEPENDENCY,inode 表/可用块计算无正式公式卡。,布局题只能自推导,HIGH,Work B 公式推送后对齐,Work B,W04-B,OPEN,W04b
+W06-GAP-W04B-004,K-OS05-011,来源,ADJACENT,VFS 教材正文未取得；主要靠 OSTEP/Linux。,不能称“教材原文”,HIGH,只作概念/实现例证；正文到达再复核,Work A,W04-B,OPEN,W04b
+W06-GAP-W04B-005,K-OS05-012,来源,ADJACENT,挂载教材正文未取得；靠 OSTEP/Linux mount。,不能称“教材原文”,HIGH,只作概念/实现例证,Work A,W04-B,OPEN,W04b
+W06-GAP-W04B-006,K-OS05-013,公式,DEPENDENCY,fd/打开表共享关系无正式公式卡。,共享题只能自推导,HIGH,Work B 公式推送后对齐,Work B,W04-B,OPEN,W04b
+W06-GAP-W04B-007,K-OS05-014,大纲,LEGACY_EXAM_ONLY,2027 大纲未列磁盘管理；2024 Q32/2019 Q20 仍考。,不能称 2027 必考,HIGH,标 LEGACY_EXAM_ONLY，不删除,Work A,W04-B,OPEN,W04b
+W06-GAP-W04B-008,K-OS05-014,公式,DEPENDENCY,总寻道/SCAN 端点规则无正式公式卡。,调度题只能内部复算,HIGH,Work B 公式推送后对齐,Work B,W04-B,OPEN,W04b
+W06-GAP-W04B-009,K-OS05-015,大纲,LEGACY_EXAM_ONLY,2027 大纲未列磁盘管理；2025 Q32/2019 Q20 考格式化。,不能称 2027 必考,HIGH,标 LEGACY_EXAM_ONLY,Work A,W04-B,OPEN,W04b
+W06-GAP-W04B-010,K-OS05-016,大纲,LEGACY_EXAM_ONLY,2027 大纲未列 SSD；2025 Q32 考 SSD 与机械盘共同功能。,不能称 2027 必考,HIGH,标 LEGACY_EXAM_ONLY,Work A,W04-B,OPEN,W04b
+W06-GAP-W04B-011,K-OS05-016,公式,DEPENDENCY,TBW/写放大无正式公式卡。,TBW 题只能标 DERIVED,HIGH,Work B 公式推送后对齐,Work B,W04-B,OPEN,W04b
+W06-GAP-W04B-012,K-OS05-009,动画,IMPLEMENTATION,位图动画未渲染。,无法验收画面/交互,MEDIUM,按分镜渲染并截图,工程,W04-B,OPEN,W04b
+W06-GAP-W04B-013,K-OS05-014,实验,IMPLEMENTATION,调度实验未实现。,四种算法用例未跑,MEDIUM,实现参考程序并跑 VR,工程,W04-B,OPEN,W04b
+W06-GAP-W04B-014,K-OS05-016,视频,IMPLEMENTATION,SSD 视频未拍摄。,无成片/配音,MEDIUM,按脚本录制,媒体,W04-B,OPEN,W04b
+W06-GAP-W04B-015,ALL,题库,EXPERT_REVIEW,32 题未专家审核，位图/布局/调度/SSD 数值易错。,可能争议,HIGH,学科专家逐题审,学科专家,W04-B,OPEN,W04b
+W06-GAP-W04B-016,ALL,导入,CONTRACT,无 blocks/scene/API 契约。,NOT_IMPORTABLE,HIGH,等工程冻结,工程,W04-B,OPEN,W04b
+W06-GAP-W05-001,ALL,教学正文,DEPENDENCY,Work B 的 OS06 正文/公式尚未推送；8 个知识点均无 B01–B11 块。,题解/脚本无法绑定 block_id,HIGH,先按 W02A 来源图预设计；Work B 推送后回填,Work C + Work B,W05,OPEN,W05
+W06-GAP-W05-002,K-OS06-001,来源,TOC_ONLY,教材 6.1/6.3 只有目录定位；轮询/中断/DMA 主要靠 OSTEP/xv6。,不能称“教材原文”,HIGH,只作概念/实现例证；正文到达再复核,Work A,W05,OPEN,W05
+W06-GAP-W05-003,K-OS06-002,来源,ADJACENT,教材 6.4 只有目录级；驱动接口靠 OSTEP §36.7 与 xv6。,不能称“教材原文”,MEDIUM,只作概念/实现例证,Work A,W05,OPEN,W05
+W06-GAP-W05-004,K-OS06-003,来源,TOC_ONLY,教材 6.5 目录级；设备独立层细节未取得正文。,独立性边界只能概括,HIGH,Work A 补正文后再细化,Work A,W05,OPEN,W05
+W06-GAP-W05-005,K-OS06-004,公式,CLUE_ONLY,"单缓冲 T≈max(C,T)+M 来自 Work A 线索，正文未核实。",不得当验收公式/标准答案,HIGH,Work B 公式推送后复核,Work B,W05,OPEN,W05
+W06-GAP-W05-006,K-OS06-005,来源,TOC_ONLY,教材 6.7 只列“缓冲区管理”，未列单/双/循环缓冲；正文未取得。,三种缓冲时序只能示意,HIGH,Work B/学科确认后再给数值结论,Work A,W05,OPEN,W05
+W06-GAP-W05-007,K-OS06-006,来源,TOC_ONLY,SPOOLing 结构、输入井/输出井、守护进程无正文来源。,只能做概念示意，不能画成已实现系统,HIGH,Work B 推送后复核,Work A,W05,OPEN,W05
+W06-GAP-W05-008,K-OS06-007,来源,TOC_ONLY,设备分配数据结构、分配/回收算法无正文来源。,DCT/COCT/CHCT/SDT 字段只能示意,HIGH,Work B/学科确认,Work A,W05,OPEN,W05
+W06-GAP-W05-009,K-OS06-008,来源,ADJACENT,磁盘缓存只有 OSTEP §40.7 邻近文本；教材 6.8 目录级。,命中率/写回细节不能称教材原文,MEDIUM,只作概念/实现例证,Work A,W05,OPEN,W05
+W06-GAP-W05-010,K-OS06-001,公式,DEPENDENCY,中断次数/CPU 介入无正式公式卡。,计算题只能标 DERIVED,HIGH,Work B 公式推送后对齐,Work B,W05,OPEN,W05
+W06-GAP-W05-011,K-OS06-008,公式,DEPENDENCY,平均访问时间无正式公式卡。,缓存题只能标 DERIVED,HIGH,Work B 公式推送后对齐,Work B,W05,OPEN,W05
+W06-GAP-W05-012,K-OS06-001,动画,IMPLEMENTATION,轮询/中断/DMA 动画未渲染。,无法验收画面/交互,MEDIUM,按分镜渲染并截图,工程,W05,OPEN,W05
+W06-GAP-W05-013,K-OS06-008,实验,IMPLEMENTATION,磁盘缓存命中率实验未实现。,参考用例未跑,MEDIUM,实现参考程序并跑 VR,工程,W05,OPEN,W05
+W06-GAP-W05-014,K-OS06-006,视频,IMPLEMENTATION,SPOOLing 视频未拍摄。,无成片/配音,MEDIUM,按脚本录制,媒体,W05,OPEN,W05
+W06-GAP-W05-015,ALL,题库,EXPERT_REVIEW,32 题未专家审核；中断次数/缓冲区时序/命中率数值易错。,可能争议,HIGH,学科专家逐题审,学科专家,W05,OPEN,W05
+W06-GAP-W05-016,ALL,导入,CONTRACT,无 blocks/scene/API 契约。,NOT_IMPORTABLE,HIGH,等工程冻结,工程,W05,OPEN,W05
