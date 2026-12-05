@@ -62,6 +62,7 @@ class TaskCheckpoint:
     context_ref: str
     permission_policy_ref: str
     budget_ref: str
+    authorized_next_phase: str | None = None
 
     def __post_init__(self) -> None:
         if type(self.checkpoint_revision) is not int or self.checkpoint_revision < 1:
@@ -97,6 +98,7 @@ class HandoffStatus(StrEnum):
     CHECKPOINT_NOT_RESUMABLE = "CHECKPOINT_NOT_RESUMABLE"
     TASK_SCOPE_MISMATCH = "TASK_SCOPE_MISMATCH"
     INVALID_FAILOVER = "INVALID_FAILOVER"
+    PHASE_TRANSITION_NOT_AUTHORIZED = "PHASE_TRANSITION_NOT_AUTHORIZED"
     INDEPENDENT_REVIEWER_REQUIRED = "INDEPENDENT_REVIEWER_REQUIRED"
     STALE_CHECKPOINT = "STALE_CHECKPOINT"
     RESTORE_MISMATCH = "RESTORE_MISMATCH"
@@ -143,12 +145,28 @@ def prepare_handoff(
         != (checkpoint.scope.task_id, checkpoint.scope.revision, checkpoint.authorized_actor)
     ):
         return HandoffStatus.TASK_SCOPE_MISMATCH, None
-    if route.reason is Reason.APPROVED_BACKUP_SELECTED and (
-        not route.failure_history or route.failure_history[-1].deployment != checkpoint.current_model
-        or request.execution_id != checkpoint.execution_id or request.scope.stage != checkpoint.phase
-        or request.payload_sha256 != checkpoint.payload_sha256
-    ):
-        return HandoffStatus.INVALID_FAILOVER, None
+    if request.scope.stage != checkpoint.phase:
+        if (
+            checkpoint.status != "STAGE_COMPLETE" or request.scope.stage != checkpoint.authorized_next_phase
+            or request.execution_id == checkpoint.execution_id or route.failure_history
+        ):
+            return HandoffStatus.PHASE_TRANSITION_NOT_AUTHORIZED, None
+    else:
+        if (
+            checkpoint.status == "STAGE_COMPLETE" or request.execution_id != checkpoint.execution_id
+            or request.payload_sha256 != checkpoint.payload_sha256
+        ):
+            return HandoffStatus.INVALID_FAILOVER, None
+        needs_failure_evidence = checkpoint.status in {"INTERRUPTED", "FAILED_CONFIRMED"}
+        if needs_failure_evidence or route.reason is Reason.APPROVED_BACKUP_SELECTED:
+            if (
+                route.reason is not Reason.APPROVED_BACKUP_SELECTED or not route.failure_history
+                or route.failure_history[-1].deployment != checkpoint.current_model
+                or route.failure_history[-1].execution_id != checkpoint.execution_id
+            ):
+                return HandoffStatus.INVALID_FAILOVER, None
+        elif route.selected.deployment != checkpoint.current_model and route.reason is not Reason.EXPLICIT_SELECTION:
+            return HandoffStatus.INVALID_FAILOVER, None
     if require_independent_agent and target_agent == checkpoint.current_agent:
         return HandoffStatus.INDEPENDENT_REVIEWER_REQUIRED, None
     return HandoffStatus.READY_TO_RESTORE, PendingHandoff(handoff_id, checkpoint, target_agent, route)

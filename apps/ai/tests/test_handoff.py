@@ -27,7 +27,7 @@ class HandoffTest(unittest.TestCase):
             contract_refs=("original-contract",), acceptance_criteria_refs=("acceptance-1",),
             completed_steps=("implement",), pending_steps=("review",), test_evidence_refs=("test-1",),
             unresolved_issue_refs=(), context_ref="context-ref", permission_policy_ref="permissions-1",
-            budget_ref="budget-1",
+            budget_ref="budget-1", authorized_next_phase="review",
         )
         self.router = ModelRouter()
 
@@ -97,6 +97,20 @@ class HandoffTest(unittest.TestCase):
         unknown = self.router.failover(prior, replace(failure, outcome=DispatchOutcome.UNKNOWN),
                                        policy, offers, self.now)
         self.assertEqual(HandoffStatus.ROUTE_UNAVAILABLE, self.prepare(unknown, interrupted)[0])
+        fresh = self.router.select(request, policy, [offers[1]], self.now)
+        self.assertEqual(HandoffStatus.INVALID_FAILOVER, self.prepare(fresh, interrupted)[0])
+        substitute = replace(request, execution_id="new", payload_sha256="f" * 64)
+        fresh = self.router.select(substitute, policy, [replace(offers[1], request=substitute)], self.now)
+        self.assertEqual(HandoffStatus.INVALID_FAILOVER, self.prepare(fresh, interrupted)[0])
+
+    def test_phase_change_requires_completion_and_authority_for_that_phase(self):
+        request, policy, offers = self.route_inputs("review")
+        route = self.router.select(request, policy, [offers[1]], self.now)
+        for checkpoint in (
+            replace(self.checkpoint, status="PAUSED"),
+            replace(self.checkpoint, authorized_next_phase="deploy"),
+        ):
+            self.assertEqual(HandoffStatus.PHASE_TRANSITION_NOT_AUTHORIZED, self.prepare(route, checkpoint)[0])
 
     def test_running_checkpoint_and_wrong_task_or_actor_do_not_start_restore(self):
         request, policy, offers = self.route_inputs("review")

@@ -73,6 +73,17 @@ def _reject_constant(_: str) -> None:
     raise ValueError("Invalid JSON numeric constant")
 
 
+def _text_delta(value: object) -> bool:
+    if not isinstance(value, dict) or value.get("role") not in (None, "assistant"):
+        return False
+    for field, item in value.items():
+        if field == "role" or item is None:
+            continue
+        if field not in {"content", "refusal"} or not isinstance(item, str):
+            return False
+    return True
+
+
 def inspect_chat_text_stream(
     chunks: Iterable[bytes], profile: ChatTextUsageProfile, *,
     expected_model: str, max_frame_bytes: int = 1_048_576,
@@ -118,10 +129,11 @@ def inspect_chat_text_stream(
             elif choices:
                 choice = choices[0]
                 if (finish_reason is not None or not isinstance(choice, dict)
-                        or type(choice.get("index")) is not int or choice["index"] != 0):
+                        or type(choice.get("index")) is not int or choice["index"] != 0
+                        or not _text_delta(choice.get("delta"))):
                     raise _StreamFailure(StreamIssue.INVALID_EVENT)
                 reason = choice.get("finish_reason")
-                if reason is not None and (not isinstance(reason, str) or not reason):
+                if reason not in (None, "stop", "length", "content_filter"):
                     raise _StreamFailure(StreamIssue.INVALID_EVENT)
                 finish_reason = reason
     except _StreamFailure as error:

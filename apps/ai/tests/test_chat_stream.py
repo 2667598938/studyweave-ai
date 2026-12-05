@@ -84,6 +84,21 @@ class ChatStreamTest(unittest.TestCase):
         for payload in (b'data: {"id": "a", "id": "b"}\n\n', b'data: {"usage": NaN}\n\n'):
             self.assertEqual(StreamIssue.INVALID_EVENT, self.inspect([payload]).issue)
 
+    def test_only_supported_text_choices_accept_terminal_usage(self):
+        _, _, usage, done = self.frames()
+        for reason in ("stop", "length", "content_filter"):
+            finish = self.frame([{"delta": {}, "index": 0, "finish_reason": reason}])
+            self.assertEqual(UsageStatus.KNOWN, self.inspect([finish, usage, done]).usage.status)
+        for delta, reason in [
+            ({}, "made-up"), ([], "stop"), ({"tool_calls": [{"id": "call"}]}, "stop"),
+            ({}, "tool_calls"), ({"content": ["unexpected"]}, "stop"),
+        ]:
+            with self.subTest(delta=delta, reason=reason):
+                finish = self.frame([{"delta": delta, "index": 0, "finish_reason": reason}])
+                evidence = self.inspect([finish, usage, done])
+                self.assertEqual(StreamIssue.INVALID_EVENT, evidence.issue)
+                self.assertEqual(UsageStatus.UNKNOWN, evidence.usage.status)
+
 
 if __name__ == "__main__":
     unittest.main()
