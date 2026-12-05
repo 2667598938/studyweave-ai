@@ -1,0 +1,5 @@
+pending_id,from_id,target_chapter,target_topic,target_knowledge_id,relation_type,direction,rationale,evidence_ref,status,action
+P-OS03B-001,K-OS03-012,OS03,资源分配图,K-OS03-013,应用,DIRECTED,死锁四条件到资源分配图；目标节点未生产,W01A-OS03-036,TARGET_NOT_PRODUCED,保留引用；W02c 生产后解析，不创建伪造节点
+P-OS03B-002,K-OS03-012,OS03,死锁预防,K-OS03-014,应用,DIRECTED,四条件对应预防策略；目标节点未生产,W01A-OS03-037..038,TARGET_NOT_PRODUCED,保留引用；W02c 生产后解析，不创建伪造节点
+P-OS03B-003,K-OS03-012,OS03,银行家算法,K-OS03-015,应用,DIRECTED,安全状态判定；目标节点未生产,W01A-OS03-039..040,TARGET_NOT_PRODUCED,保留引用；W02c 生产后解析，不创建伪造节点
+P-OS03B-004,K-OS03-012,OS03,安全状态与安全序列,K-OS03-016,应用,DIRECTED,安全序列与银行家同批；目标节点未生产,W01A-OS03-041..042,TARGET_NOT_PRODUCED,保留引用；W02c 生产后解析，不创建伪造节点

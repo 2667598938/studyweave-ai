@@ -1,0 +1,16 @@
+gap_id,knowledge_id,asset_type,gap_type,description,impact,severity,proposed_action,owner,dependency,status
+GAP-W02B-001,ALL,教学正文,DEPENDENCY,Work B 的 OS03 007–012 正文尚未推送；6 个知识点均无 B01–B11 块。,题解/脚本无法绑定 block_id,HIGH,先按 W01A 提纲预设计；Work B 推送后回填,Work C + Work B,W02-B,OPEN
+GAP-W02B-002,K-OS03-007,公式,DEPENDENCY,empty/full 不变式与 PV 顺序无正式公式卡。,实验/动画只能引用 DERIVED,HIGH,Work B 公式推送后逐条对齐,Work B,W02-B,OPEN
+GAP-W02B-003,K-OS03-008,公式,DEPENDENCY,readcount/rw 协议无正式公式卡。,读者-写者题解无法标教材定位,HIGH,Work B 公式推送后对齐,Work B,W02-B,OPEN
+GAP-W02B-004,K-OS03-009,公式,DEPENDENCY,资源有序破环无正式推导卡。,证明只能标 DERIVED,HIGH,Work B 公式推送后对齐,Work B,W02-B,OPEN
+GAP-W02B-005,K-OS03-010,公式,HISTORICAL,管程 wait/signal 的 Hoare/Mesa 语义未统一。,动画/题库口径可能冲突,MEDIUM,统一采用 Mesa 为默认，Hoare 作对照,Work C,W02-B,OPEN
+GAP-W02B-006,K-OS03-011,公式,DEPENDENCY,条件变量丢失唤醒/while 语义无正式定义。,题解只能标 DERIVED,HIGH,Work B 公式推送后对齐,Work B,W02-B,OPEN
+GAP-W02B-007,K-OS03-012,公式,DEPENDENCY,死锁四条件必要/充分边界无正文支撑。,多实例例子只能标自推导,HIGH,Work B/教材正文核对,Work B,W02-B,OPEN
+GAP-W02B-008,K-OS03-007,动画,IMPLEMENTATION,有界缓冲动画未渲染。,无法验收画面/交互,MEDIUM,按分镜渲染并截图,工程,W02-B,OPEN
+GAP-W02B-009,K-OS03-008,实验,IMPLEMENTATION,读者-写者状态机未实现。,4 组用例未跑,MEDIUM,实现参考程序并跑 VR,工程,W02-B,OPEN
+GAP-W02B-010,K-OS03-009,视频,IMPLEMENTATION,哲学家视频未拍摄。,无成片/配音,MEDIUM,按脚本录制,媒体,W02-B,OPEN
+GAP-W02B-011,K-OS03-010,题库,EXPERT_REVIEW,管程题未专家审核，Mesa/Hoare 易混。,可能争议,HIGH,学科专家逐题审,学科专家,W02-B,OPEN
+GAP-W02B-012,K-OS03-011,评测,PILOT,条件变量题未试测。,难度/区分度未知,MEDIUM,小样本试测,教研,W02-B,OPEN
+GAP-W02B-013,K-OS03-012,图谱,CROSS_CHAPTER,012→013/014/015/016 待解析。,图谱不完整,MEDIUM,W02c 生产后解析,Work C,W02-C,OPEN
+GAP-W02B-014,ALL,导入,CONTRACT,无 blocks/scene/API 契约。,NOT_IMPORTABLE,HIGH,等工程冻结,工程,W02-B,OPEN
+GAP-W02B-015,ALL,版权,RIGHTS,2027 大纲为转载件；汤小丹正文未取得。,不能标官方原件/教材原文,HIGH,只作范围对照与改写,Work A/C,W02-B,OPEN
