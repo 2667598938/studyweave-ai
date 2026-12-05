@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS06-016,B01,0,45,45,10 mod7=3 放槽3,slot3=10,slot3=10,10 mod7=3 放槽3,STEPPABLE,DESIGN_TIMING
+AN-DS06-016,B02,45,90,45,17 mod7=3 冲突,i=0,i=0,17 mod7=3 冲突,STEPPABLE,DESIGN_TIMING
+AN-DS06-016,B03,90,135,45,探测槽4 空,i=1,i=1,探测槽4 空,STEPPABLE,DESIGN_TIMING
+AN-DS06-016,B04,135,180,45,17 放槽4,slot4=17,slot4=17,17 放槽4,STEPPABLE,DESIGN_TIMING
+AN-DS06-016,B05,180,225,45,24 mod7=3 冲突,i=0,i=0,24 mod7=3 冲突,STEPPABLE,DESIGN_TIMING
+AN-DS06-016,B6,225,270,45,槽3/4 占用，探到5,i=2,i=2,槽3/4 占用，探到5,STEPPABLE,DESIGN_TIMING
+AN-DS06-016,B07,270,315,45,24 放槽5,slot5=24,slot5=24,24 放槽5,STEPPABLE,DESIGN_TIMING
+AN-DS06-016,B08,315,360,45,删除用墓碑,tombstone,tombstone,删除用墓碑,STEPPABLE,DESIGN_TIMING

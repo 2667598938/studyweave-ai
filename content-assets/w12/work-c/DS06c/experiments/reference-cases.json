@@ -1,0 +1,313 @@
+{
+ "schema": "w12c-ds06-reference-cases/v1",
+ "cases": [
+  {
+   "case_id": "RC-DS06-015-1",
+   "experiment_id": "EX-DS06-015",
+   "knowledge_id": "K-DS06-015",
+   "case_type": "REFERENCE",
+   "inputs": "11,12,1",
+   "expected": "1",
+   "derivation": "h(k)=k mod M; collision detection; prime table size",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS06-015-2",
+   "experiment_id": "EX-DS06-015",
+   "knowledge_id": "K-DS06-015",
+   "case_type": "REFERENCE",
+   "inputs": "11,25,1",
+   "expected": "3",
+   "derivation": "h(k)=k mod M; collision detection; prime table size",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS06-015-3",
+   "experiment_id": "EX-DS06-015",
+   "knowledge_id": "K-DS06-015",
+   "case_type": "REFERENCE",
+   "inputs": "13,38,1",
+   "expected": "12",
+   "derivation": "h(k)=k mod M; collision detection; prime table size",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS06-015-4",
+   "experiment_id": "EX-DS06-015",
+   "knowledge_id": "K-DS06-015",
+   "case_type": "BOUNDARY",
+   "inputs": "M 太小冲突多；key 为负数需统一取模；字符串需先编码。",
+   "expected": "按指导书边界规则拒绝或单独处理",
+   "derivation": "h(k)=k mod M; collision detection; prime table size",
+   "source": "INTERNAL_RECONSTRUCT",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS06-016-1",
+   "experiment_id": "EX-DS06-016",
+   "knowledge_id": "K-DS06-016",
+   "case_type": "REFERENCE",
+   "inputs": "7,10,1",
+   "expected": "槽3",
+   "derivation": "open addressing; h_i=(h(k)+i) mod M; tombstone delete",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS06-016-2",
+   "experiment_id": "EX-DS06-016",
+   "knowledge_id": "K-DS06-016",
+   "case_type": "REFERENCE",
+   "inputs": "7,17,1",
+   "expected": "槽4",
+   "derivation": "open addressing; h_i=(h(k)+i) mod M; tombstone delete",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS06-016-3",
+   "experiment_id": "EX-DS06-016",
+   "knowledge_id": "K-DS06-016",
+   "case_type": "REFERENCE",
+   "inputs": "7,24,1",
+   "expected": "槽5",
+   "derivation": "open addressing; h_i=(h(k)+i) mod M; tombstone delete",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS06-016-4",
+   "experiment_id": "EX-DS06-016",
+   "knowledge_id": "K-DS06-016",
+   "case_type": "BOUNDARY",
+   "inputs": "表满插入失败；α 接近1 探测变长；删除用墓碑。",
+   "expected": "按指导书边界规则拒绝或单独处理",
+   "derivation": "open addressing; h_i=(h(k)+i) mod M; tombstone delete",
+   "source": "INTERNAL_RECONSTRUCT",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS06-017-1",
+   "experiment_id": "EX-DS06-017",
+   "knowledge_id": "K-DS06-017",
+   "case_type": "REFERENCE",
+   "inputs": "7,10,1",
+   "expected": "槽3链",
+   "derivation": "separate chaining; each slot a linked list; alpha=N/M",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS06-017-2",
+   "experiment_id": "EX-DS06-017",
+   "knowledge_id": "K-DS06-017",
+   "case_type": "REFERENCE",
+   "inputs": "7,17,1",
+   "expected": "槽3链长2",
+   "derivation": "separate chaining; each slot a linked list; alpha=N/M",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS06-017-3",
+   "experiment_id": "EX-DS06-017",
+   "knowledge_id": "K-DS06-017",
+   "case_type": "REFERENCE",
+   "inputs": "7,24,1",
+   "expected": "槽3链长3",
+   "derivation": "separate chaining; each slot a linked list; alpha=N/M",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS06-017-4",
+   "experiment_id": "EX-DS06-017",
+   "knowledge_id": "K-DS06-017",
+   "case_type": "BOUNDARY",
+   "inputs": "空槽查找立即失败；链过长可转树；α 可>1。",
+   "expected": "按指导书边界规则拒绝或单独处理",
+   "derivation": "separate chaining; each slot a linked list; alpha=N/M",
+   "source": "INTERNAL_RECONSTRUCT",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS06-018-1",
+   "experiment_id": "EX-DS06-018",
+   "knowledge_id": "K-DS06-018",
+   "case_type": "REFERENCE",
+   "inputs": "16,12,1",
+   "expected": "0.75",
+   "derivation": "alpha=N/M; compare open addressing vs chaining",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS06-018-2",
+   "experiment_id": "EX-DS06-018",
+   "knowledge_id": "K-DS06-018",
+   "case_type": "REFERENCE",
+   "inputs": "10,15,1",
+   "expected": "1.5 拉链",
+   "derivation": "alpha=N/M; compare open addressing vs chaining",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS06-018-3",
+   "experiment_id": "EX-DS06-018",
+   "knowledge_id": "K-DS06-018",
+   "case_type": "REFERENCE",
+   "inputs": "20,5,1",
+   "expected": "0.25",
+   "derivation": "alpha=N/M; compare open addressing vs chaining",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS06-018-4",
+   "experiment_id": "EX-DS06-018",
+   "knowledge_id": "K-DS06-018",
+   "case_type": "BOUNDARY",
+   "inputs": "开放定址 α=1 表满；拉链 α 无上限但链长增加。",
+   "expected": "按指导书边界规则拒绝或单独处理",
+   "derivation": "alpha=N/M; compare open addressing vs chaining",
+   "source": "INTERNAL_RECONSTRUCT",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS06-019-1",
+   "experiment_id": "EX-DS06-019",
+   "knowledge_id": "K-DS06-019",
+   "case_type": "REFERENCE",
+   "inputs": "11,8,1",
+   "expected": "失败≈3.7",
+   "derivation": "success/failure probe counts; linear probing failure approx 1/(1-alpha)",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS06-019-2",
+   "experiment_id": "EX-DS06-019",
+   "knowledge_id": "K-DS06-019",
+   "case_type": "REFERENCE",
+   "inputs": "11,5,1",
+   "expected": "α≈0.45",
+   "derivation": "success/failure probe counts; linear probing failure approx 1/(1-alpha)",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS06-019-3",
+   "experiment_id": "EX-DS06-019",
+   "knowledge_id": "K-DS06-019",
+   "case_type": "REFERENCE",
+   "inputs": "13,10,1",
+   "expected": "按表统计",
+   "derivation": "success/failure probe counts; linear probing failure approx 1/(1-alpha)",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS06-019-4",
+   "experiment_id": "EX-DS06-019",
+   "knowledge_id": "K-DS06-019",
+   "case_type": "BOUNDARY",
+   "inputs": "公式依赖随机排列/探测策略；成功 ASL 不可只用失败公式。",
+   "expected": "按指导书边界规则拒绝或单独处理",
+   "derivation": "success/failure probe counts; linear probing failure approx 1/(1-alpha)",
+   "source": "INTERNAL_RECONSTRUCT",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS06-020-1",
+   "experiment_id": "EX-DS06-020",
+   "knowledge_id": "K-DS06-020",
+   "case_type": "REFERENCE",
+   "inputs": "5,3,1",
+   "expected": "i=3,7次",
+   "derivation": "try every alignment; compare until mismatch; worst Θ(nm)",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS06-020-2",
+   "experiment_id": "EX-DS06-020",
+   "knowledge_id": "K-DS06-020",
+   "case_type": "REFERENCE",
+   "inputs": "8,3,1",
+   "expected": "按串模拟",
+   "derivation": "try every alignment; compare until mismatch; worst Θ(nm)",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS06-020-3",
+   "experiment_id": "EX-DS06-020",
+   "knowledge_id": "K-DS06-020",
+   "case_type": "REFERENCE",
+   "inputs": "6,4,1",
+   "expected": "最坏比较",
+   "derivation": "try every alignment; compare until mismatch; worst Θ(nm)",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS06-020-4",
+   "experiment_id": "EX-DS06-020",
+   "knowledge_id": "K-DS06-020",
+   "case_type": "BOUNDARY",
+   "inputs": "空模式/模式更长需规则；最坏出现在大量部分匹配。",
+   "expected": "按指导书边界规则拒绝或单独处理",
+   "derivation": "try every alignment; compare until mismatch; worst Θ(nm)",
+   "source": "INTERNAL_RECONSTRUCT",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS06-021-1",
+   "experiment_id": "EX-DS06-021",
+   "knowledge_id": "K-DS06-021",
+   "case_type": "REFERENCE",
+   "inputs": "7,1",
+   "expected": "π=0,0,1,2,3,0,1",
+   "derivation": "pi(q)=longest proper prefix equal suffix; preprocess pattern only",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS06-021-2",
+   "experiment_id": "EX-DS06-021",
+   "knowledge_id": "K-DS06-021",
+   "case_type": "REFERENCE",
+   "inputs": "5,1",
+   "expected": "π(5)=3",
+   "derivation": "pi(q)=longest proper prefix equal suffix; preprocess pattern only",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS06-021-3",
+   "experiment_id": "EX-DS06-021",
+   "knowledge_id": "K-DS06-021",
+   "case_type": "REFERENCE",
+   "inputs": "8,1",
+   "expected": "按串计算",
+   "derivation": "pi(q)=longest proper prefix equal suffix; preprocess pattern only",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS06-021-4",
+   "experiment_id": "EX-DS06-021",
+   "knowledge_id": "K-DS06-021",
+   "case_type": "BOUNDARY",
+   "inputs": "π(1)=0；空串/单字符；next/nextval 中文口径待 Work B。",
+   "expected": "按指导书边界规则拒绝或单独处理",
+   "derivation": "pi(q)=longest proper prefix equal suffix; preprocess pattern only",
+   "source": "INTERNAL_RECONSTRUCT",
+   "review": "NOT_REVIEWED"
+  }
+ ]
+}

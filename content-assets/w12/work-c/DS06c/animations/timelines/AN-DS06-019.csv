@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS06-019,B01,0,45,45,α=0.75,alpha,alpha,α=0.75,STEPPABLE,DESIGN_TIMING
+AN-DS06-019,B02,45,90,45,失败期望≈1/(1−α),fail=4,fail=4,失败期望≈1/(1−α),STEPPABLE,DESIGN_TIMING
+AN-DS06-019,B03,90,135,45,成功需逐 key 统计,succ,succ,成功需逐 key 统计,STEPPABLE,DESIGN_TIMING
+AN-DS06-019,B4,135,180,45,α↑ 失败 ASL↑,trend,trend,α↑ 失败 ASL↑,STEPPABLE,DESIGN_TIMING
+AN-DS06-019,B05,180,225,45,拉链公式不同,chain,chain,拉链公式不同,STEPPABLE,DESIGN_TIMING
+AN-DS06-019,B06,225,270,45,随机排列假设,assume,assume,随机排列假设,STEPPABLE,DESIGN_TIMING
+AN-DS06-019,B07,270,315,45,ASL 不是最坏,not worst,not worst,ASL 不是最坏,STEPPABLE,DESIGN_TIMING
+AN-DS06-019,B08,315,360,45,报告需标策略,done,done,报告需标策略,STEPPABLE,DESIGN_TIMING

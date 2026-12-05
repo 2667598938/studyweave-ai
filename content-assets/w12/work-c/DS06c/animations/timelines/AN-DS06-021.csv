@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS06-021,B01,0,45,45,q=1 'a'，π=0,pi[1]=0,pi[1]=0,q=1 'a'，π=0,STEPPABLE,DESIGN_TIMING
+AN-DS06-021,B02,45,90,45,q=2 'ab'，π=0,pi[2]=0,pi[2]=0,q=2 'ab'，π=0,STEPPABLE,DESIGN_TIMING
+AN-DS06-021,B03,90,135,45,q=3 'aba'，π=1,pi[3]=1,pi[3]=1,q=3 'aba'，π=1,STEPPABLE,DESIGN_TIMING
+AN-DS06-021,B04,135,180,45,q=4 'abab'，π=2,pi[4]=2,pi[4]=2,q=4 'abab'，π=2,STEPPABLE,DESIGN_TIMING
+AN-DS06-021,B5,180,225,45,q=5 'ababa'，π=3,pi[5]=3,pi[5]=3,q=5 'ababa'，π=3,STEPPABLE,DESIGN_TIMING
+AN-DS06-021,B06,225,270,45,q=6 'ababac'，π=0,pi[6]=0,pi[6]=0,q=6 'ababac'，π=0,STEPPABLE,DESIGN_TIMING
+AN-DS06-021,B07,270,315,45,q=7 'ababaca'，π=1,pi[7]=1,pi[7]=1,q=7 'ababaca'，π=1,STEPPABLE,DESIGN_TIMING
+AN-DS06-021,B08,315,360,45,失配按π跳，O(n+m),done,done,失配按π跳，O(n+m),STEPPABLE,DESIGN_TIMING

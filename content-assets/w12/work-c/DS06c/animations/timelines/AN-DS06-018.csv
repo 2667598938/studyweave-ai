@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS06-018,B01,0,45,45,16 槽，12 记录,"N=12,M=16","N=12,M=16",16 槽，12 记录,STEPPABLE,DESIGN_TIMING
+AN-DS06-018,B02,45,90,45,α=12/16=0.75,alpha,alpha,α=12/16=0.75,STEPPABLE,DESIGN_TIMING
+AN-DS06-018,B03,90,135,45,空槽 4 个,free=4,free=4,空槽 4 个,STEPPABLE,DESIGN_TIMING
+AN-DS06-018,B04,135,180,45,α↑ 冲突概率↑,trend,trend,α↑ 冲突概率↑,STEPPABLE,DESIGN_TIMING
+AN-DS06-018,B05,180,225,45,开放定址 α<1,bound,bound,开放定址 α<1,STEPPABLE,DESIGN_TIMING
+AN-DS06-018,B06,225,270,45,拉链 α 可>1,chain,chain,拉链 α 可>1,STEPPABLE,DESIGN_TIMING
+AN-DS06-018,B07,270,315,45,α 影响 ASL,perf,perf,α 影响 ASL,STEPPABLE,DESIGN_TIMING
+AN-DS06-018,B08,315,360,45,扩容降 α,resize,resize,扩容降 α,STEPPABLE,DESIGN_TIMING

@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS06-020,B01,0,45,45,i=1 对齐 aba,j=1,j=1,i=1 对齐 aba,STEPPABLE,DESIGN_TIMING
+AN-DS06-020,B02,45,90,45,"a=a,b=b,a≠c",cmp=3,cmp=3,"a=a,b=b,a≠c",STEPPABLE,DESIGN_TIMING
+AN-DS06-020,B03,90,135,45,失配，i=2,i=2,i=2,失配，i=2,STEPPABLE,DESIGN_TIMING
+AN-DS06-020,B04,135,180,45,b≠a，1次失配,cmp=4,cmp=4,b≠a，1次失配,STEPPABLE,DESIGN_TIMING
+AN-DS06-020,B05,180,225,45,i=3 对齐 abc,j=1,j=1,i=3 对齐 abc,STEPPABLE,DESIGN_TIMING
+AN-DS06-020,B06,225,270,45,"a,b,c 全匹配",cmp=7,cmp=7,"a,b,c 全匹配",STEPPABLE,DESIGN_TIMING
+AN-DS06-020,B07,270,315,45,返回 i=3,found,found,返回 i=3,STEPPABLE,DESIGN_TIMING
+AN-DS06-020,B08,315,360,45,最坏 Θ(nm),done,done,最坏 Θ(nm),STEPPABLE,DESIGN_TIMING

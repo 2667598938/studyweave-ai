@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS06-015,B01,0,45,45,M=11，槽 0..10,table,table,M=11，槽 0..10,STEPPABLE,DESIGN_TIMING
+AN-DS06-015,B02,45,90,45,12 mod 11=1,slot1,slot1,12 mod 11=1,STEPPABLE,DESIGN_TIMING
+AN-DS06-015,B03,90,135,45,25 mod 11=3,slot3,slot3,25 mod 11=3,STEPPABLE,DESIGN_TIMING
+AN-DS06-015,B04,135,180,45,38 mod 11=5,slot5,slot5,38 mod 11=5,STEPPABLE,DESIGN_TIMING
+AN-DS06-015,B05,180,225,45,23 mod 11=1 冲突,collision,collision,23 mod 11=1 冲突,STEPPABLE,DESIGN_TIMING
+AN-DS06-015,B06,225,270,45,冲突需冲突处理,resolve,resolve,冲突需冲突处理,STEPPABLE,DESIGN_TIMING
+AN-DS06-015,B07,270,315,45,M 取素数更均匀,prime,prime,M 取素数更均匀,STEPPABLE,DESIGN_TIMING
+AN-DS06-015,B08,315,360,45,散列不是加密,done,done,散列不是加密,STEPPABLE,DESIGN_TIMING

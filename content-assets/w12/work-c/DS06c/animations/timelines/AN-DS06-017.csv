@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS06-017,B01,0,45,45,10 mod7=3，挂槽3,chain=10,chain=10,10 mod7=3，挂槽3,STEPPABLE,DESIGN_TIMING
+AN-DS06-017,B02,45,90,45,17 mod7=3，头插/尾插,"chain=10,17","chain=10,17",17 mod7=3，头插/尾插,STEPPABLE,DESIGN_TIMING
+AN-DS06-017,B03,90,135,45,24 mod7=3，挂链,"chain=10,17,24","chain=10,17,24",24 mod7=3，挂链,STEPPABLE,DESIGN_TIMING
+AN-DS06-017,B04,135,180,45,查24 遍历槽3链,3次,3次,查24 遍历槽3链,STEPPABLE,DESIGN_TIMING
+AN-DS06-017,B05,180,225,45,"N=3,M=7,α=0.43",alpha,alpha,"N=3,M=7,α=0.43",STEPPABLE,DESIGN_TIMING
+AN-DS06-017,B06,225,270,45,α 可大于1,no limit,no limit,α 可大于1,STEPPABLE,DESIGN_TIMING
+AN-DS06-017,B07,270,315,45,平均 O(1+α),avg,avg,平均 O(1+α),STEPPABLE,DESIGN_TIMING
+AN-DS06-017,B08,315,360,45,最坏 O(n),worst,worst,最坏 O(n),STEPPABLE,DESIGN_TIMING
