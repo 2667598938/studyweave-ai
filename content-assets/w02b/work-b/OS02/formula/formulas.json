@@ -1,0 +1,680 @@
+{
+  "schema": "sw.os02.formulas.v1",
+  "chapter_id": "OS02",
+  "chapter_title": "进程、线程与调度（W02b 子集）",
+  "version": "R2",
+  "updated_at": "2026-12-05",
+  "status": "DRAFT",
+  "check_policy": "SELF_CHECK_ONLY_NOT_INDEPENDENT_REVIEW",
+  "scope_note": "仅覆盖 K-OS02-006…010；001…005 见 W02a，011…015 见 W02c，编号延续，不重定义。",
+  "formulas": [
+    {
+      "label": "F-OS02-006",
+      "knowledge_id": "K-OS02-006",
+      "title": "上下文切换开销与处理器利用率",
+      "tex": "U=\\frac{q}{q+c},\\qquad \\eta=\\frac{c}{q+c}=1-U",
+      "variables": [
+        {
+          "symbol": "q",
+          "meaning": "两次切换之间实际执行的 CPU 时间",
+          "unit": "时间单位"
+        },
+        {
+          "symbol": "c",
+          "meaning": "一次上下文切换的内核开销",
+          "unit": "时间单位"
+        },
+        {
+          "symbol": "U",
+          "meaning": "用于有效工作的比例",
+          "unit": "%"
+        },
+        {
+          "symbol": "η",
+          "meaning": "切换开销占比",
+          "unit": "%"
+        }
+      ],
+      "conditions": "单 CPU；q>0；c 为固定开销；忽略缓存污染等间接成本；切换期间不做有效工作。",
+      "derivation_summary": "一个周期由有效执行 q 与切换 c 组成；有效占比 q/(q+c)，开销占比 c/(q+c)，二者互补。",
+      "unit_note": "符号单位见 variables；比例类为无量纲。",
+      "source_refs": [
+        "SRC-001#2.3",
+        "SRC-002#Ch.6"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "代数推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS02-006-01",
+        "E-OS02-006-04"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS02-006b",
+      "knowledge_id": "K-OS02-006",
+      "title": "切换周期与切换频率",
+      "tex": "f=\\frac{1}{q+c},\\qquad T_{\\text{cycle}}=q+c",
+      "variables": [
+        {
+          "symbol": "f",
+          "meaning": "每秒切换次数",
+          "unit": "Hz"
+        },
+        {
+          "symbol": "Tcycle",
+          "meaning": "相邻两次切换的周期",
+          "unit": "时间单位"
+        },
+        {
+          "symbol": "q",
+          "meaning": "有效执行时间",
+          "unit": "时间单位"
+        },
+        {
+          "symbol": "c",
+          "meaning": "切换开销",
+          "unit": "时间单位"
+        }
+      ],
+      "conditions": "固定 q 与 c；忽略切换排队与调度延迟。",
+      "derivation_summary": "周期为 q+c，频率为周期的倒数；q 越小，f 越大，开销占比越高。",
+      "unit_note": "符号单位见 variables；比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "代数推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS02-006-04"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS02-006c",
+      "knowledge_id": "K-OS02-006",
+      "title": "满足开销上限的最小时间片",
+      "tex": "q_{\\min}=\\left\\lceil\\frac{c(1-\\alpha)}{\\alpha}\\right\\rceil",
+      "variables": [
+        {
+          "symbol": "c",
+          "meaning": "切换开销",
+          "unit": "时间单位"
+        },
+        {
+          "symbol": "α",
+          "meaning": "允许的最大开销占比，0<α<1",
+          "unit": "%"
+        },
+        {
+          "symbol": "qmin",
+          "meaning": "最小时间片",
+          "unit": "时间单位"
+        }
+      ],
+      "conditions": "c>0；0<α<1；q 与 c 同单位；向上取整到调度粒度。",
+      "derivation_summary": "由 c/(q+c)≤α 解得 q≥c(1−α)/α；取满足条件的最小可用时间片。",
+      "unit_note": "符号单位见 variables；比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "代数推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS02-006-02"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS02-007",
+      "knowledge_id": "K-OS02-007",
+      "title": "处理器利用率与吞吐量",
+      "tex": "U=\\frac{B}{T}\\times100\\%,\\qquad X=\\frac{N}{T}",
+      "variables": [
+        {
+          "symbol": "B",
+          "meaning": "T 内 CPU 处于忙碌（执行有效工作）的时间",
+          "unit": "时间单位"
+        },
+        {
+          "symbol": "T",
+          "meaning": "统计窗口总时长",
+          "unit": "时间单位"
+        },
+        {
+          "symbol": "N",
+          "meaning": "T 内完成的作业/进程数",
+          "unit": "个"
+        },
+        {
+          "symbol": "U",
+          "meaning": "处理器利用率",
+          "unit": "%"
+        },
+        {
+          "symbol": "X",
+          "meaning": "吞吐量",
+          "unit": "个/时间单位"
+        }
+      ],
+      "conditions": "T>0；B≤T；N 为完成数；不把等待 I/O 的时间计入 B。",
+      "derivation_summary": "利用率是忙碌时间占窗口比例；吞吐量是完成数除以窗口；二者分母相同但分子不同。",
+      "unit_note": "符号单位见 variables；比例类为无量纲。",
+      "source_refs": [
+        "SRC-001#3.1",
+        "SRC-002#Ch.7"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "代数推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS02-007-01"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS02-007b",
+      "knowledge_id": "K-OS02-007",
+      "title": "扣除切换开销后的有效利用率",
+      "tex": "U_{\\text{eff}}=\\frac{B-C_s}{T}=U-\\frac{C_s}{T}",
+      "variables": [
+        {
+          "symbol": "B",
+          "meaning": "忙碌时间",
+          "unit": "时间单位"
+        },
+        {
+          "symbol": "Cs",
+          "meaning": "窗口内切换总开销",
+          "unit": "时间单位"
+        },
+        {
+          "symbol": "T",
+          "meaning": "窗口",
+          "unit": "时间单位"
+        },
+        {
+          "symbol": "Ueff",
+          "meaning": "有效利用率",
+          "unit": "%"
+        }
+      ],
+      "conditions": "Cs≤B；切换开销已包含在 B 内；只做一阶扣除，不含缓存污染。",
+      "derivation_summary": "有效工作时间为 B−Cs；除以 T 得有效利用率，等价于 U 减去开销占比。",
+      "unit_note": "符号单位见 variables；比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "代数推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS02-007-02"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS02-007c",
+      "knowledge_id": "K-OS02-007",
+      "title": "内存约束下的并发增量上界",
+      "tex": "\\Delta N\\le M-N",
+      "variables": [
+        {
+          "symbol": "M",
+          "meaning": "内存可容纳的进程/页框数",
+          "unit": "个"
+        },
+        {
+          "symbol": "N",
+          "meaning": "当前驻留进程数",
+          "unit": "个"
+        },
+        {
+          "symbol": "ΔN",
+          "meaning": "还可增加的驻留进程数",
+          "unit": "个"
+        }
+      ],
+      "conditions": "每进程占用相同且固定的内存；M、N 同口径；不考虑换出与碎片。",
+      "derivation_summary": "总容量 M，已用 N，剩余容量最多再容纳 M−N 个；超过则需挂起或换出。",
+      "unit_note": "符号单位见 variables；比例类为无量纲。",
+      "source_refs": [
+        "SRC-001#3.2",
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "代数推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS02-007-03"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS02-008",
+      "knowledge_id": "K-OS02-008",
+      "title": "FCFS 同时到达的等待与完成时间",
+      "tex": "W_k=\\sum_{i=1}^{k-1}p_i,\\qquad C_k=\\sum_{i=1}^{k}p_i,\\qquad \\overline{W}=\\frac{1}{n}\\sum_{i=1}^{n}(n-i)p_i",
+      "variables": [
+        {
+          "symbol": "p_i",
+          "meaning": "第 i 个进程的运行时间",
+          "unit": "时间单位"
+        },
+        {
+          "symbol": "Wk",
+          "meaning": "第 k 个进程等待时间",
+          "unit": "时间单位"
+        },
+        {
+          "symbol": "Ck",
+          "meaning": "第 k 个进程完成时间",
+          "unit": "时间单位"
+        },
+        {
+          "symbol": "n",
+          "meaning": "进程数",
+          "unit": "个"
+        },
+        {
+          "symbol": "Wbar",
+          "meaning": "平均等待",
+          "unit": "时间单位"
+        }
+      ],
+      "conditions": "同时到达；非抢占；无 I/O；按给定顺序执行；单 CPU。",
+      "derivation_summary": "第 k 个必须等前 k−1 个完成，等待是前缀和；把每个 p_i 被后面 n−i 个进程等待计入，得加权和。",
+      "unit_note": "符号单位见 variables；比例类为无量纲。",
+      "source_refs": [
+        "SRC-001#3.3",
+        "SRC-002#Ch.7"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "代数推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS02-008-01"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS02-008b",
+      "knowledge_id": "K-OS02-008",
+      "title": "FCFS 错峰到达的递推",
+      "tex": "S_k=\\max(A_k,C_{k-1}),\\qquad C_k=S_k+p_k,\\qquad W_k=C_k-A_k-p_k",
+      "variables": [
+        {
+          "symbol": "Ak",
+          "meaning": "第 k 个进程到达时间",
+          "unit": "时间单位"
+        },
+        {
+          "symbol": "Sk",
+          "meaning": "开始时间",
+          "unit": "时间单位"
+        },
+        {
+          "symbol": "Ck",
+          "meaning": "完成时间",
+          "unit": "时间单位"
+        },
+        {
+          "symbol": "pk",
+          "meaning": "运行时间",
+          "unit": "时间单位"
+        },
+        {
+          "symbol": "Wk",
+          "meaning": "等待时间",
+          "unit": "时间单位"
+        }
+      ],
+      "conditions": "非抢占；单 CPU；无 I/O；按到达时间排序；C_0=0。",
+      "derivation_summary": "CPU 只能在“上一进程完成”与“本进程到达”两者较晚时开始本进程；故 S_k=max(A_k,C_{k−1})。",
+      "unit_note": "符号单位见 variables；比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "代数推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS02-008-02"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS02-008c",
+      "knowledge_id": "K-OS02-008",
+      "title": "队首长作业造成的等待下界",
+      "tex": "W_j\\ge p_{\\max},\\qquad j=2,\\dots,m+1",
+      "variables": [
+        {
+          "symbol": "pmax",
+          "meaning": "队首作业运行时间",
+          "unit": "时间单位"
+        },
+        {
+          "symbol": "m",
+          "meaning": "后续作业数",
+          "unit": "个"
+        },
+        {
+          "symbol": "Wj",
+          "meaning": "后续作业等待",
+          "unit": "时间单位"
+        }
+      ],
+      "conditions": "后续 m 个作业同时到达；队首长作业不阻塞；非抢占。",
+      "derivation_summary": "队首长先占用 CPU 至少 p_max，后续每个作业都要等它完成，故等待不小于 p_max。",
+      "unit_note": "符号单位见 variables；比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "代数推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS02-008-03"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS02-009",
+      "knowledge_id": "K-OS02-009",
+      "title": "SJF 最优性结论",
+      "tex": "\\overline{W}_{\\text{SJF}}\\le\\overline{W}_{\\text{any}},\\qquad \\overline{T}_{\\text{SJF}}\\le\\overline{T}_{\\text{any}}",
+      "variables": [
+        {
+          "symbol": "Wbar",
+          "meaning": "平均等待",
+          "unit": "时间单位"
+        },
+        {
+          "symbol": "Tbar",
+          "meaning": "平均周转",
+          "unit": "时间单位"
+        },
+        {
+          "symbol": "SJF",
+          "meaning": "按运行时间升序的调度",
+          "unit": "调度"
+        }
+      ],
+      "conditions": "同时到达；非抢占；运行时间已知；单 CPU；无 I/O；运行时间可比较。",
+      "derivation_summary": "交换论证：相邻逆序交换使等待和严格下降，故最优调度无逆序，升序最优；周转与等待差固定和。",
+      "unit_note": "符号单位见 variables；比例类为无量纲。",
+      "source_refs": [
+        "SRC-001#3.3",
+        "SRC-002#Ch.7"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "代数推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS02-009-01"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS02-009b",
+      "knowledge_id": "K-OS02-009",
+      "title": "运行时间的指数平均预测",
+      "tex": "\\tau_{n+1}=\\alpha t_n+(1-\\alpha)\\tau_n,\\qquad 0\\le\\alpha\\le1",
+      "variables": [
+        {
+          "symbol": "tn",
+          "meaning": "第 n 次实际运行时间",
+          "unit": "时间单位"
+        },
+        {
+          "symbol": "τn",
+          "meaning": "第 n 次预测值",
+          "unit": "时间单位"
+        },
+        {
+          "symbol": "α",
+          "meaning": "近期权重",
+          "unit": "无量纲"
+        },
+        {
+          "symbol": "τn+1",
+          "meaning": "下一次预测",
+          "unit": "时间单位"
+        }
+      ],
+      "conditions": "运行时间序列可观测；α 固定；不含趋势项；初始 τ1 需给定。",
+      "derivation_summary": "递推展开为历史观测的指数衰减加权和，权重和为 1；α 越大越贴近最近一次。",
+      "unit_note": "符号单位见 variables；比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "代数推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS02-009-03"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS02-009c",
+      "knowledge_id": "K-OS02-009",
+      "title": "SRTF 的剩余时间与选择",
+      "tex": "r_i(t)=\\max\\left(0,p_i-(t-S_i)\\right),\\qquad i^*=\\arg\\min_{i\\in\\mathcal{R}(t)}r_i(t)",
+      "variables": [
+        {
+          "symbol": "pi",
+          "meaning": "进程总运行时间",
+          "unit": "时间单位"
+        },
+        {
+          "symbol": "Si",
+          "meaning": "首次开始时刻（被抢占后按累计运行）",
+          "unit": "时间单位"
+        },
+        {
+          "symbol": "ri",
+          "meaning": "剩余时间",
+          "unit": "时间单位"
+        },
+        {
+          "symbol": "R(t)",
+          "meaning": "已到达未完成集合",
+          "unit": "集合"
+        },
+        {
+          "symbol": "i*",
+          "meaning": "被选中进程",
+          "unit": "进程"
+        }
+      ],
+      "conditions": "运行时间已知；单 CPU；可抢占；被抢占后重新入就绪队列。",
+      "derivation_summary": "剩余时间=总运行时间−已运行时间；选最小剩余时间即 SRTF；新到达触发比较。",
+      "unit_note": "符号单位见 variables；比例类为无量纲。",
+      "source_refs": [
+        "SRC-001#3.3",
+        "SRC-002#Ch.7"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "代数推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS02-009-02"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS02-010",
+      "knowledge_id": "K-OS02-010",
+      "title": "响应比及其偏导",
+      "tex": "R(W,S)=\\frac{W+S}{S}=1+\\frac{W}{S},\\qquad \\frac{\\partial R}{\\partial W}=\\frac{1}{S}>0,\\qquad \\frac{\\partial R}{\\partial S}=-\\frac{W}{S^{2}}<0",
+      "variables": [
+        {
+          "symbol": "W",
+          "meaning": "已等待时间",
+          "unit": "时间单位"
+        },
+        {
+          "symbol": "S",
+          "meaning": "运行时间",
+          "unit": "时间单位"
+        },
+        {
+          "symbol": "R",
+          "meaning": "响应比",
+          "unit": "无量纲"
+        }
+      ],
+      "conditions": "S>0；非抢占；候选为已到达未完成；W 口径按题面。",
+      "derivation_summary": "R=W/S+1；对 W 求偏导得 1/S，对 S 求偏导得 −W/S²；符号说明等待越长、运行越短，R 越大。",
+      "unit_note": "符号单位见 variables；比例类为无量纲。",
+      "source_refs": [
+        "SRC-001#3.3",
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "代数推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS02-010-01"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS02-010b",
+      "knowledge_id": "K-OS02-010",
+      "title": "时刻 t 的响应比与选择",
+      "tex": "R_i(t)=1+\\frac{t-A_i}{S_i},\\qquad i^*=\\arg\\max_{i\\in\\mathcal{R}(t)}R_i(t)",
+      "variables": [
+        {
+          "symbol": "Ai",
+          "meaning": "到达时间",
+          "unit": "时间单位"
+        },
+        {
+          "symbol": "t",
+          "meaning": "决策时刻",
+          "unit": "时间单位"
+        },
+        {
+          "symbol": "Si",
+          "meaning": "运行时间",
+          "unit": "时间单位"
+        },
+        {
+          "symbol": "R(t)",
+          "meaning": "候选集合",
+          "unit": "集合"
+        },
+        {
+          "symbol": "i*",
+          "meaning": "被选中进程",
+          "unit": "进程"
+        }
+      ],
+      "conditions": "非抢占；只在 CPU 空闲时计算；S_i>0；阻塞是否计入 W 按题面。",
+      "derivation_summary": "把 W=t−A_i 代入 R=1+W/S；选最大者；并列按 tie-break。",
+      "unit_note": "符号单位见 variables；比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "代数推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS02-010-02"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS02-010c",
+      "knowledge_id": "K-OS02-010",
+      "title": "有限作业集的等待上界",
+      "tex": "W_i\\le P-S_i<\\infty,\\qquad P=\\sum_{j=1}^{n}S_j",
+      "variables": [
+        {
+          "symbol": "P",
+          "meaning": "总工作量",
+          "unit": "时间单位"
+        },
+        {
+          "symbol": "Si",
+          "meaning": "作业 i 的运行时间",
+          "unit": "时间单位"
+        },
+        {
+          "symbol": "Wi",
+          "meaning": "作业 i 的等待",
+          "unit": "时间单位"
+        },
+        {
+          "symbol": "n",
+          "meaning": "作业数",
+          "unit": "个"
+        }
+      ],
+      "conditions": "有限作业集；非抢占；单 CPU；总工作量有限；无无限到达。",
+      "derivation_summary": "任一作业最多等待其他所有作业的总运行时间，即 P−S_i；有限故等待有界，终会被服务。",
+      "unit_note": "符号单位见 variables；比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "代数推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS02-010-03"
+      ],
+      "layer": "E"
+    }
+  ]
+}

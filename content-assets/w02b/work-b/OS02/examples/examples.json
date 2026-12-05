@@ -1,0 +1,466 @@
+{
+  "schema": "sw.os02.examples.v1",
+  "chapter_id": "OS02",
+  "chapter_title": "进程、线程与调度（W02b 子集）",
+  "version": "R2",
+  "updated_at": "2026-12-05",
+  "status": "DRAFT",
+  "source_policy": "ALL_EXAMPLES_ARE_ORIGINAL_NOT_PAST_EXAM_QUESTIONS",
+  "scope_note": "仅 K-OS02-006…010，共 20 题；真题映射另行登记，不混入本题集。",
+  "items": [
+    {
+      "example_id": "E-OS02-006-01",
+      "knowledge_id": "K-OS02-006",
+      "title": "上下文切换开销与利用率",
+      "type": "calculation",
+      "layer": "E",
+      "difficulty": "基础",
+      "stem": "某系统时间片 q=8 ms，一次上下文切换开销 c=2 ms。求处理器有效利用率与切换开销占比；若 q 改为 4 ms 呢？",
+      "answer": "q=8：U=80%，η=20%；q=4：U≈66.7%，η≈33.3%。",
+      "solution_steps": [
+        "U=q/(q+c)=8/10=0.8；η=2/10=0.2。",
+        "q=4：U=4/6≈0.6667；η=2/6≈0.3333。",
+        "结论：q 越小，切换越频繁，开销占比越高；不能无限缩小时间片。"
+      ],
+      "formula_refs": [
+        "F-OS02-006"
+      ],
+      "misconception_targets": [
+        "M-OS02-006-01"
+      ],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 6
+    },
+    {
+      "example_id": "E-OS02-006-02",
+      "knowledge_id": "K-OS02-006",
+      "title": "满足开销上限的最小时间片",
+      "type": "calculation",
+      "layer": "E",
+      "difficulty": "进阶",
+      "stem": "切换开销 c=2 ms，要求切换开销占比不超过 10%。求最小时间片 q。",
+      "answer": "q≥18 ms，取 18 ms（若调度粒度为 1 ms）。",
+      "solution_steps": [
+        "由 c/(q+c)≤0.1 得 2≤0.1(q+2)。",
+        "0.1q≥1.8，q≥18。",
+        "验证：2/(18+2)=10%；q=17 时 2/19≈10.53%>10%。"
+      ],
+      "formula_refs": [
+        "F-OS02-006c"
+      ],
+      "misconception_targets": [
+        "M-OS02-006-02"
+      ],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 6
+    },
+    {
+      "example_id": "E-OS02-006-03",
+      "knowledge_id": "K-OS02-006",
+      "title": "多道程序度与利用率",
+      "type": "calculation",
+      "layer": "E",
+      "difficulty": "基础",
+      "stem": "单道时 CPU 利用率 20%；两道时一道等待 I/O 的概率按独立近似为 0.2×0.2=0.04。求两道利用率；三道呢？",
+      "answer": "两道约 96%；三道约 99.2%。",
+      "solution_steps": [
+        "U_n=1−p^n，p=0.2。",
+        "n=2：1−0.04=0.96。",
+        "n=3：1−0.008=0.992；边际收益递减，且未计内存与切换成本。"
+      ],
+      "formula_refs": [],
+      "misconception_targets": [
+        "M-OS02-006-03"
+      ],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 6
+    },
+    {
+      "example_id": "E-OS02-006-04",
+      "knowledge_id": "K-OS02-006",
+      "title": "切换周期的切换频率",
+      "type": "calculation",
+      "layer": "E",
+      "difficulty": "基础",
+      "stem": "q=5 ms，c=1 ms。求切换周期与每秒切换次数；有效执行占多少？",
+      "answer": "周期 6 ms；约 166.7 次/秒；有效执行占 83.3%。",
+      "solution_steps": [
+        "T=q+c=6 ms。",
+        "f=1/6 ms≈166.7/s。",
+        "U=5/6≈83.3%；每秒有效工作时间约 0.833 秒。"
+      ],
+      "formula_refs": [
+        "F-OS02-006",
+        "F-OS02-006b"
+      ],
+      "misconception_targets": [
+        "M-OS02-006-01"
+      ],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 6
+    },
+    {
+      "example_id": "E-OS02-007-01",
+      "knowledge_id": "K-OS02-007",
+      "title": "利用率与吞吐量",
+      "type": "calculation",
+      "layer": "E",
+      "difficulty": "基础",
+      "stem": "10 秒窗口内 CPU 忙碌 8 秒，完成 40 个进程。求利用率与吞吐量。",
+      "answer": "U=80%；X=4 个/秒。",
+      "solution_steps": [
+        "U=B/T=8/10=0.8。",
+        "X=N/T=40/10=4。",
+        "两者分母相同；利用率看时间，吞吐量看完成数。"
+      ],
+      "formula_refs": [
+        "F-OS02-007"
+      ],
+      "misconception_targets": [
+        "M-OS02-007-01"
+      ],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 6
+    },
+    {
+      "example_id": "E-OS02-007-02",
+      "knowledge_id": "K-OS02-007",
+      "title": "扣除切换开销的有效利用率",
+      "type": "calculation",
+      "layer": "E",
+      "difficulty": "进阶",
+      "stem": "上题中切换总开销 C_s=1.5 秒。求有效利用率；开销占比多少？",
+      "answer": "U_eff=65%；开销占比 15%。",
+      "solution_steps": [
+        "U_eff=(8−1.5)/10=0.65。",
+        "1.5/10=15%。",
+        "若只报 U=80% 会高估有效工作，考试需看题目问“有效”还是“忙碌”。"
+      ],
+      "formula_refs": [
+        "F-OS02-007b"
+      ],
+      "misconception_targets": [
+        "M-OS02-007-02"
+      ],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 6
+    },
+    {
+      "example_id": "E-OS02-007-03",
+      "knowledge_id": "K-OS02-007",
+      "title": "内存约束下的并发增量",
+      "type": "calculation",
+      "layer": "E",
+      "difficulty": "基础",
+      "stem": "内存可容纳 64 个进程，当前驻留 46 个，每进程占用相同。最多还能增加几个？",
+      "answer": "18 个。",
+      "solution_steps": [
+        "ΔN≤M−N=64−46=18。",
+        "若每进程内存不同，需按剩余容量与最大单进程需求另算。",
+        "超过 18 需挂起/换出，否则触发内存紧张。"
+      ],
+      "formula_refs": [
+        "F-OS02-007c"
+      ],
+      "misconception_targets": [
+        "M-OS02-007-03"
+      ],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 6
+    },
+    {
+      "example_id": "E-OS02-007-04",
+      "knowledge_id": "K-OS02-007",
+      "title": "调度层次判断",
+      "type": "classification",
+      "layer": "E",
+      "difficulty": "基础",
+      "stem": "判断属于哪层调度：从外存后备队列选作业进入内存；从就绪队列选进程上 CPU；决定把哪个进程换出到外存。",
+      "answer": "高级（长期）；低级（短期）；中级（中期）。",
+      "solution_steps": [
+        "高级：作业级，进入内存。",
+        "低级：进程级，分配 CPU。",
+        "中级：挂起/激活，控制驻留集。"
+      ],
+      "formula_refs": [],
+      "misconception_targets": [
+        "M-OS02-007-04"
+      ],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 6
+    },
+    {
+      "example_id": "E-OS02-008-01",
+      "knowledge_id": "K-OS02-008",
+      "title": "FCFS 同时到达",
+      "type": "calculation",
+      "layer": "E",
+      "difficulty": "基础",
+      "stem": "P1=8、P2=4、P3=2、P4=1 同时到达，按 FCFS。求完成时刻、平均周转与平均等待。",
+      "answer": "完成 8/12/14/15；平均周转 12.25；平均等待 8.5。",
+      "solution_steps": [
+        "段 [0,8),[8,12),[12,14),[14,15)。",
+        "T=(8,12,14,15)，和 49，平均 12.25。",
+        "W=(0,8,12,14)，和 34，平均 8.5。"
+      ],
+      "formula_refs": [
+        "F-OS02-008"
+      ],
+      "misconception_targets": [
+        "M-OS02-008-02"
+      ],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 6
+    },
+    {
+      "example_id": "E-OS02-008-02",
+      "knowledge_id": "K-OS02-008",
+      "title": "FCFS 错峰到达",
+      "type": "calculation",
+      "layer": "E",
+      "difficulty": "进阶",
+      "stem": "P1(0,7)、P2(2,4)、P3(4,1)、P4(5,4)，FCFS。求平均等待。",
+      "answer": "4.75。",
+      "solution_steps": [
+        "段 P1[0,7),P2[7,11),P3[11,12),P4[12,16)。",
+        "完成 7/11/12/16；等待 0/5/7/7。",
+        "(0+5+7+7)/4=4.75。"
+      ],
+      "formula_refs": [
+        "F-OS02-008b"
+      ],
+      "misconception_targets": [
+        "M-OS02-008-03"
+      ],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 6
+    },
+    {
+      "example_id": "E-OS02-008-03",
+      "knowledge_id": "K-OS02-008",
+      "title": "护航效应量化",
+      "type": "calculation",
+      "layer": "E",
+      "difficulty": "进阶",
+      "stem": "队首 P1 运行 20，后面 5 个短作业各运行 1，同时到达。求后续 5 个的平均等待；SJF 下全体平均等待是多少？",
+      "answer": "FCFS 后续平均 22；SJF 全体平均约 0.83。",
+      "solution_steps": [
+        "FCFS 完成 20,21,22,23,24,25；后续等待 20,21,22,23,24，平均 22。",
+        "SJF 先做 5 个短作业，完成 1..5，长作业完成 25。",
+        "SJF 等待：短作业 0，长作业 5；全体平均 5/6≈0.833。"
+      ],
+      "formula_refs": [
+        "F-OS02-008c"
+      ],
+      "misconception_targets": [
+        "M-OS02-008-01"
+      ],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 6
+    },
+    {
+      "example_id": "E-OS02-008-04",
+      "knowledge_id": "K-OS02-008",
+      "title": "FCFS 非抢占判断",
+      "type": "analysis",
+      "layer": "E",
+      "difficulty": "基础",
+      "stem": "FCFS 系统中 P1 正在运行（还需 5），P2 到达（只需 1）。P2 能否抢占？P2 何时运行？",
+      "answer": "不能；P2 排在队尾，等 P1 终止或阻塞后才可能运行。",
+      "solution_steps": [
+        "FCFS 非抢占，新到达不触发切换。",
+        "P2 插入就绪队列尾部。",
+        "若 P1 阻塞，CPU 取队首；若 P1 终止，同样取队首。"
+      ],
+      "formula_refs": [],
+      "misconception_targets": [
+        "M-OS02-008-04"
+      ],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 6
+    },
+    {
+      "example_id": "E-OS02-009-01",
+      "knowledge_id": "K-OS02-009",
+      "title": "SJF 同时到达",
+      "type": "calculation",
+      "layer": "E",
+      "difficulty": "基础",
+      "stem": "p=(8,4,2,1) 同时到达，SJF。求平均等待与平均周转，并与 FCFS 比较。",
+      "answer": "平均等待 2.75；平均周转 6.5；FCFS 为 8.5 与 12.25。",
+      "solution_steps": [
+        "顺序 P4(1),P3(2),P2(4),P1(8)。",
+        "完成 1,3,7,15；等待 0,1,3,7。",
+        "Wbar=11/4=2.75；Tbar=26/4=6.5。"
+      ],
+      "formula_refs": [
+        "F-OS02-009"
+      ],
+      "misconception_targets": [
+        "M-OS02-009-02"
+      ],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 6
+    },
+    {
+      "example_id": "E-OS02-009-02",
+      "knowledge_id": "K-OS02-009",
+      "title": "SRTF 错峰到达",
+      "type": "calculation",
+      "layer": "E",
+      "difficulty": "进阶",
+      "stem": "P1(0,7)、P2(2,4)、P3(4,1)、P4(5,4)，SRTF。求调度段与平均等待。",
+      "answer": "平均等待 3.0。",
+      "solution_steps": [
+        "P1[0,2)；t=2 P2 剩余 4<P1 剩余 5，抢占，P2[2,4)。",
+        "t=4 P3 剩余 1<P2 剩余 2，P3[4,5)；P2[5,7)；P4[7,11)；P1[11,16)。",
+        "等待 P1=9,P2=1,P3=0,P4=2；平均 12/4=3.0。"
+      ],
+      "formula_refs": [
+        "F-OS02-009c"
+      ],
+      "misconception_targets": [
+        "M-OS02-009-01"
+      ],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 6
+    },
+    {
+      "example_id": "E-OS02-009-03",
+      "knowledge_id": "K-OS02-009",
+      "title": "指数平均预测",
+      "type": "calculation",
+      "layer": "E",
+      "difficulty": "基础",
+      "stem": "τ1=10，t1=6。α=0.5 与 α=0.8 时，τ2 各是多少？",
+      "answer": "8 与 6.8。",
+      "solution_steps": [
+        "τ2=0.5×6+0.5×10=8。",
+        "τ2=0.8×6+0.2×10=6.8。",
+        "α 越大越贴近最近实测，抗噪越差。"
+      ],
+      "formula_refs": [
+        "F-OS02-009b"
+      ],
+      "misconception_targets": [
+        "M-OS02-009-03"
+      ],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 6
+    },
+    {
+      "example_id": "E-OS02-009-04",
+      "knowledge_id": "K-OS02-009",
+      "title": "SRTF 饥饿构造",
+      "type": "analysis",
+      "layer": "E",
+      "difficulty": "进阶",
+      "stem": "长作业 L 运行 100，t=0 到达；此后 t=1,2,3,… 每秒到达一个运行 1 的短作业。SRTF 下 L 何时运行？",
+      "answer": "只要短作业持续到达，L 一直不运行；L 的剩余时间不下降，短作业剩余 1 总更小。",
+      "solution_steps": [
+        "每个短作业剩余 1<L 剩余（从 99 起）。",
+        "SRTF 总选最小剩余；L 不被选中，剩余不降。",
+        "若短作业停止到达，L 最终运行；否则无限等待。"
+      ],
+      "formula_refs": [],
+      "misconception_targets": [
+        "M-OS02-009-04"
+      ],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 6
+    },
+    {
+      "example_id": "E-OS02-010-01",
+      "knowledge_id": "K-OS02-010",
+      "title": "HRRN 的 D4 调度",
+      "type": "calculation",
+      "layer": "E",
+      "difficulty": "基础",
+      "stem": "P1(0,5)、P2(1,4)、P3(5,1)，HRRN。求顺序与平均等待，并与 SJF 比较。",
+      "answer": "HRRN 顺序 P1,P2,P3，平均 2.667；SJF 顺序 P1,P3,P2，平均 1.667。",
+      "solution_steps": [
+        "t=0 P1[0,5)。",
+        "t=5：R2=(4+4)/4=2，R3=(0+1)/1=1，选 P2[5,9)。",
+        "P3[9,10)；等待 0,4,4，平均 8/3≈2.667。",
+        "SJF 等待 0,5,0，平均 5/3≈1.667。"
+      ],
+      "formula_refs": [
+        "F-OS02-010"
+      ],
+      "misconception_targets": [
+        "M-OS02-010-01"
+      ],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 6
+    },
+    {
+      "example_id": "E-OS02-010-02",
+      "knowledge_id": "K-OS02-010",
+      "title": "HRRN 决策点计算",
+      "type": "calculation",
+      "layer": "E",
+      "difficulty": "进阶",
+      "stem": "D2 在 t=7：P2(2,4) 已等 5，P3(4,1) 已等 3，P4(5,4) 已等 2。算 R 并选择。",
+      "answer": "R2=2.25，R3=4.0，R4=1.5；选 P3。",
+      "solution_steps": [
+        "R2=(5+4)/4=2.25。",
+        "R3=(3+1)/1=4.0。",
+        "R4=(2+4)/4=1.5；最大为 P3。"
+      ],
+      "formula_refs": [
+        "F-OS02-010b"
+      ],
+      "misconception_targets": [
+        "M-OS02-010-02"
+      ],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 6
+    },
+    {
+      "example_id": "E-OS02-010-03",
+      "knowledge_id": "K-OS02-010",
+      "title": "有限集无饥饿",
+      "type": "analysis",
+      "layer": "E",
+      "difficulty": "基础",
+      "stem": "三个作业 P1(0,10)、P2(1,2)、P3(2,1)。HRRN 下 P2 会不会永远等不到？",
+      "answer": "不会；P1 先跑 [0,10)，之后 P3 因 R=9 先跑 [10,11)，P2 随后 [11,13)。",
+      "solution_steps": [
+        "t=0 仅 P1。",
+        "t=10：R2=(9+2)/2=5.5，R3=(8+1)/1=9，选 P3。",
+        "t=11 仅 P2；有限集总工作量 13，等待有界。"
+      ],
+      "formula_refs": [
+        "F-OS02-010c"
+      ],
+      "misconception_targets": [
+        "M-OS02-010-03"
+      ],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 6
+    },
+    {
+      "example_id": "E-OS02-010-04",
+      "knowledge_id": "K-OS02-010",
+      "title": "HRRN 与 SJF 的平均等待差异",
+      "type": "comparison",
+      "layer": "E",
+      "difficulty": "进阶",
+      "stem": "用 D4 说明“HRRN 不保证平均等待最小”。HRRN 与 SJF 的差异来自哪个进程？",
+      "answer": "HRRN 让等待 4 的 P2 先跑，平均 2.667；SJF 让短作业 P3 先跑，平均 1.667。差异来自 P2 的等待补偿。",
+      "solution_steps": [
+        "HRRN 的 R2=2>R3=1，P2 先跑。",
+        "SJF 的 P3 更短，P3 先跑。",
+        "HRRN 用平均等待换取长作业公平，不是缺陷而是目标替换。"
+      ],
+      "formula_refs": [
+        "F-OS02-010"
+      ],
+      "misconception_targets": [
+        "M-OS02-010-04"
+      ],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 6
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{"card_id": "FC-OS02-006-01", "knowledge_id": "K-OS02-006", "front": "上下文切换保存和恢复什么？", "back": "保存旧执行流的 PC、PSW、寄存器、栈指针；恢复新执行流的同类状态。", "tags": ["上下文", "高频"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS02-006-02", "knowledge_id": "K-OS02-006", "front": "一次切换的直接开销公式？", "back": "U=q/(q+c)，η=c/(q+c)；q 为有效执行，c 为切换开销。", "tags": ["公式", "计算"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS02-006-03", "knowledge_id": "K-OS02-006", "front": "时间片越小越好吗？", "back": "不。q 越小切换越频繁，c/(q+c) 越大；存在开销上限下的最小 q。", "tags": ["易错", "时间片"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS02-006-04", "knowledge_id": "K-OS02-006", "front": "同进程线程切换省了什么？", "back": "不换页表基址、不换地址空间，TLB 影响小；仍要换寄存器与栈。", "tags": ["线程", "辨析"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS02-006-05", "knowledge_id": "K-OS02-006", "front": "多道程序度越高利用率越高吗？", "back": "边际递减；受内存、切换开销与 I/O 模式限制，且独立概率假设不一定成立。", "tags": ["多道", "辨析"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS02-006-06", "knowledge_id": "K-OS02-006", "front": "切换开销包含哪些间接成本？", "back": "TLB/缓存污染、分支预测器扰动、页表切换；教学模型常只算直接成本。", "tags": ["开销", "扩展"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS02-007-01", "knowledge_id": "K-OS02-007", "front": "三级调度分别是什么？", "back": "高级/作业/长期：外存→内存；中级：挂起/激活；低级/进程/短期：就绪→CPU。", "tags": ["调度层次", "高频"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS02-007-02", "knowledge_id": "K-OS02-007", "front": "利用率与吞吐量的公式？", "back": "U=B/T×100%；X=N/T。分母同为 T，分子分别是忙碌时间与完成数。", "tags": ["公式", "计算"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS02-007-03", "knowledge_id": "K-OS02-007", "front": "长期调度控制什么？", "back": "作业进入系统的速率与多道程序度；不直接分配 CPU。", "tags": ["长期调度", "辨析"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS02-007-04", "knowledge_id": "K-OS02-007", "front": "调度目标为什么会冲突？", "back": "吞吐、周转、响应、公平不可同时最优；需按场景取舍。", "tags": ["目标", "高频"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS02-007-05", "knowledge_id": "K-OS02-007", "front": "有效利用率如何扣除切换？", "back": "U_eff=(B−C_s)/T=U−C_s/T；只做一阶扣除。", "tags": ["公式"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS02-007-06", "knowledge_id": "K-OS02-007", "front": "内存约束下还能增加多少进程？", "back": "ΔN≤M−N（每进程占用相同口径）；超出需挂起/换出。", "tags": ["计算"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS02-008-01", "knowledge_id": "K-OS02-008", "front": "FCFS 的排序依据与抢占性？", "back": "按到达时间；非抢占，只在终止/阻塞时切换。", "tags": ["FCFS", "高频"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS02-008-02", "knowledge_id": "K-OS02-008", "front": "等待时间怎么算？", "back": "W=T−p=C−A−p；不是 C−A。", "tags": ["指标", "易错"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS02-008-03", "knowledge_id": "K-OS02-008", "front": "护航效应的根因？", "back": "不可抢占+按到达排序；队首长作业让后续作业至少等 p_max。", "tags": ["护航", "高频"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS02-008-04", "knowledge_id": "K-OS02-008", "front": "FCFS 同时到达的等待公式？", "back": "W_k=Σ_{i<k}p_i；平均 W=Σ(n−i)p_i/n。", "tags": ["公式", "计算"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS02-008-05", "knowledge_id": "K-OS02-008", "front": "错峰到达的开始时刻？", "back": "S_k=max(A_k,C_{k−1})；不能直接用同时到达前缀和。", "tags": ["公式", "易错"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS02-008-06", "knowledge_id": "K-OS02-008", "front": "FCFS 会饥饿吗？", "back": "有限作业集不会；但短作业可能被长作业拖很久。", "tags": ["辨析"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS02-009-01", "knowledge_id": "K-OS02-009", "front": "SJF 与 SRTF 的区别？", "back": "SJF 非抢占，只在空闲时选 p 最小；SRTF 抢占，比较剩余时间。", "tags": ["SJF", "SRTF", "高频"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS02-009-02", "knowledge_id": "K-OS02-009", "front": "SJF 最优性的条件？", "back": "同时到达、非抢占、运行时间已知、单 CPU、无 I/O；缺一可能失效。", "tags": ["定理", "易错"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS02-009-03", "knowledge_id": "K-OS02-009", "front": "交换论证的核心不等式？", "back": "相邻 i(长)在 j(短)前：交换后等待和减少 p_i−p_j>0。", "tags": ["证明"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS02-009-04", "knowledge_id": "K-OS02-009", "front": "SRTF 的剩余时间公式？", "back": "r_i(t)=max(0,p_i−(t−S_i))；选最小。", "tags": ["公式", "计算"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS02-009-05", "knowledge_id": "K-OS02-009", "front": "指数平均的递推式？", "back": "τ_{n+1}=αt_n+(1−α)τ_n；α 越大越贴近最近实测。", "tags": ["预测", "公式"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS02-009-06", "knowledge_id": "K-OS02-009", "front": "SRTF 为什么会让长作业饥饿？", "back": "长作业剩余时间大且不下降；短作业不断到达时总被优先。", "tags": ["饥饿", "高频"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS02-010-01", "knowledge_id": "K-OS02-010", "front": "HRRN 的响应比公式？", "back": "R=(W+S)/S=1+W/S；选最大者。", "tags": ["HRRN", "公式"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS02-010-02", "knowledge_id": "K-OS02-010", "front": "HRRN 是抢占式吗？", "back": "标准 HRRN 非抢占；只在 CPU 空闲时计算。", "tags": ["易错"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS02-010-03", "knowledge_id": "K-OS02-010", "front": "HRRN 保证平均等待最小吗？", "back": "不保证；D4 中 HRRN 2.667，SJF 1.667。", "tags": ["对比", "易错"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS02-010-04", "knowledge_id": "K-OS02-010", "front": "响应比对 W 和 S 的偏导符号？", "back": "∂R/∂W=1/S>0；∂R/∂S=−W/S²<0。", "tags": ["公式", "推导"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS02-010-05", "knowledge_id": "K-OS02-010", "front": "HRRN 为什么能缓解饥饿？", "back": "等待越久 R 越大；有限集下等待有界，终会被选中。", "tags": ["饥饿", "辨析"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS02-010-06", "knowledge_id": "K-OS02-010", "front": "响应比与响应时间是一回事吗？", "back": "不是。R 无量纲；响应时间是提交到首次响应的时长。", "tags": ["术语", "易错"], "layer": "E", "difficulty": "基础"}
