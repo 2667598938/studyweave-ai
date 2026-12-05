@@ -1,0 +1,69 @@
+{
+ "schema": "w15-os01-os02-bridge/v1",
+ "total": 10,
+ "pass": 10,
+ "fail": 0,
+ "checks": [
+  {
+   "check_id": "N25",
+   "description": "25 个节点唯一",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "OS0110",
+   "description": "OS01 10 点",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "OS0215",
+   "description": "OS02 15 点",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "LINKS17",
+   "description": "17 条跨章链接",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "RESOLVE",
+   "description": "17 条链接两端都可解析",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "UNIQUE",
+   "description": "17 条链接无重复对",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "SOURCE",
+   "description": "链接来源为 Work B OS01 跨章表",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "STATUS",
+   "description": "OS02 不冒充已验收",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "MAIN",
+   "description": "基准 main 未修改",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "INDEX_ONLY",
+   "description": "本包不复制正文/媒体",
+   "result": "PASS",
+   "detail": ""
+  }
+ ],
+ "status": "INDEX_ONLY / NOT_REVIEWED / NOT_IMPORTABLE"
+}

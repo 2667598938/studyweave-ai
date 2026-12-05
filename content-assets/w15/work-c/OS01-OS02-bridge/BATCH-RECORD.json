@@ -1,0 +1,58 @@
+{
+ "schema": "studyweave-batch-record/v1",
+ "batch": "W15",
+ "subject": "OS01-OS02-bridge",
+ "scope": "K-OS01-001..010 + K-OS02-001..015",
+ "producer": "Doubao-Work-C",
+ "base_commit": "08449e5cb1e7a3bd33598e3d66a16cf44fdaaff6",
+ "branch": "content/w15-c-os01-os02-bridge",
+ "delivery_root": "content-assets/w15/work-c/OS01-OS02-bridge",
+ "file_count_manifest": 12,
+ "total_bytes_manifest": 18430,
+ "actual_quantities": {
+  "chapters": 2,
+  "knowledge_points": 25,
+  "os01_points": 10,
+  "os02_points": 15,
+  "cross_chapter_links": 17,
+  "graph_nodes": 25,
+  "graph_edges": 17,
+  "backlog_items": 5,
+  "validation_checks": 10
+ },
+ "completed_tasks": [
+  "25 点跨章索引",
+  "17 条 OS01→OS02 链接",
+  "两包提交/状态定位",
+  "25 节点/17 边图谱",
+  "索引一致性校验"
+ ],
+ "unfinished_tasks": [
+  "OS02 公式来源核验",
+  "OS01/OS02 媒体实现",
+  "100 题审核",
+  "17 条链接运行时解析",
+  "最终 55 批审计/导入"
+ ],
+ "pending_review": [
+  "25 点索引",
+  "17 条跨章链接",
+  "两包状态",
+  "5 项待办"
+ ],
+ "dependency_gaps": [
+  "OS02 WORK_B/A formula source gap",
+  "媒体未实现",
+  "题库未审核",
+  "导入契约未冻结"
+ ],
+ "validation": {
+  "file": "quality/bridge-validation.json",
+  "total": 10,
+  "passed": 10,
+  "failed": 0,
+  "scope": "索引一致性；不含学科验收"
+ },
+ "status": "INDEX_ONLY / NOT_REVIEWED / NOT_IMPORTABLE",
+ "next_batch": "W16：OS02 公式来源桥接与既有资产审计"
+}

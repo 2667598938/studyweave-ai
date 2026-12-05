@@ -1,0 +1,90 @@
+{
+ "schema": "w15-os01-os02-bridge-manifest/v1",
+ "batch": "W15",
+ "producer": "Doubao-Work-C",
+ "branch": "content/w15-c-os01-os02-bridge",
+ "base_commit": "08449e5cb1e7a3bd33598e3d66a16cf44fdaaff6",
+ "generated_at": "2026-12-06T02:41:40+09:00",
+ "root": "content-assets/w15/work-c/OS01-OS02-bridge",
+ "file_count": 12,
+ "total_bytes_manifest": 18430,
+ "excludes": [
+  "manifest.json",
+  "SHA256SUMS.txt"
+ ],
+ "status": "INDEX_ONLY / NOT_REVIEWED / NOT_IMPORTABLE",
+ "files": [
+  {
+   "path": "BATCH-RECORD.json",
+   "category": "root",
+   "bytes": 1484,
+   "sha256": "0cd8f36fc33a0fc4f4fffb5896422a363dd16075fe59453265701e6033a19bee"
+  },
+  {
+   "path": "HANDOFF-TO-CODEX.md",
+   "category": "root",
+   "bytes": 740,
+   "sha256": "6e1afce5119d802f48261fa63cb9d9f6d9aabe034c5fe0caeeac54feaa689719"
+  },
+  {
+   "path": "README.md",
+   "category": "root",
+   "bytes": 961,
+   "sha256": "38177fe67b2143d3ee93eb60e3be0d069bcda445303daf8d0ed70621f65edd27"
+  },
+  {
+   "path": "chapter-index.csv",
+   "category": "root",
+   "bytes": 5411,
+   "sha256": "90ad6eed454e4f145b990771a24ac28cfaefd4b2a5c5291c0c2621ed15875b81"
+  },
+  {
+   "path": "cross-chapter-links.csv",
+   "category": "root",
+   "bytes": 2863,
+   "sha256": "0c78fb7ebbeddd982ea745be7acd5c49a5c86332f9d62ed76b68d0d22edcd490"
+  },
+  {
+   "path": "graph/README.md",
+   "category": "graph",
+   "bytes": 291,
+   "sha256": "7e2e035eb479c48634259f80e96521819c1385c0a86c083f42326897491a5a81"
+  },
+  {
+   "path": "graph/chapter-edges.csv",
+   "category": "graph",
+   "bytes": 1718,
+   "sha256": "ab565cfe0a40615be1a8abe0550f59766ba25b005cbecb126fc61a0ad995a341"
+  },
+  {
+   "path": "graph/chapter-nodes.csv",
+   "category": "graph",
+   "bytes": 1889,
+   "sha256": "180ab793081e3fcd9697a37c594048158103bf484b211b29d8752bcd71dccf84"
+  },
+  {
+   "path": "pack-coverage.csv",
+   "category": "root",
+   "bytes": 327,
+   "sha256": "b163a5a048a36b5f30fd383835a3a9320b3293264cf1204a27bc74571b55b52c"
+  },
+  {
+   "path": "quality/bridge-backlog.csv",
+   "category": "quality",
+   "bytes": 577,
+   "sha256": "0a64b9f1535d2e2b51fb20dedd476a6173d094e470fef4e01fa44e217c70e2e2"
+  },
+  {
+   "path": "quality/bridge-validation.json",
+   "category": "quality",
+   "bytes": 1305,
+   "sha256": "c210b025a1e2a45e65a1cdc8d378d04fe1711be034d91d72e776c12decba358e"
+  },
+  {
+   "path": "quality/quality-report.md",
+   "category": "quality",
+   "bytes": 864,
+   "sha256": "4521b6931ccc3ec3099b5827e434decb2bd8222d495c8658566ec5e997a27ff8"
+  }
+ ]
+}
