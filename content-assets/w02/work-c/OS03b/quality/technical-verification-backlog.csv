@@ -1,0 +1,13 @@
+backlog_id,batch,scope,item,type,severity,blocking,phenomenon,impact,evidence,next_action,owner,status,created_at
+TV-W02B-001,W02b,OS03 007–012,Work B 正文块级对齐,CONTENT,高,是,Work B OS03 正文/公式未推送,题干/脚本无法绑定 block_id,Work A 提纲 + git 缺失,Work B 推送后逐条回填,Work C,DEPENDENCY_OPEN,2026-12-05
+TV-W02B-002,W02b,OS03 6 动画,分镜未渲染,MEDIA,中,否,只有 16 章节分镜与 8 拍时间轴,无法验收画面/交互,animations/storyboards,按分镜渲染并截图,Work C+工程,NOT_STARTED,2026-12-05
+TV-W02B-003,W02b,OS03 6 实验,状态机未实现,RUNTIME,中,否,指导书是手算/状态机推演,30 条 VR 全 NOT_RUN,experiments/validation-requirements.csv,实现参考程序后跑 VR,工程,NOT_STARTED,2026-12-05
+TV-W02B-004,W02b,OS03 6 视频,脚本未拍摄,VIDEO,中,否,只有脚本与设计字幕,无成片/无配音,videos/scripts,按脚本录制并校对字幕,媒体,NOT_STARTED,2026-12-05
+TV-W02B-005,W02b,OS03 24 题,专家审核,CONTENT,高,否,新题未试测/未审,难度/区分度/歧义未知,question-review.csv,学科专家逐题审,学科专家,NOT_REVIEWED,2026-12-05
+TV-W02B-006,W02b,OS03 管程,2027 定位,SOURCE,高,是,2027 转载件未列管程,不能标必考,Work A 提纲,取 2027 原件核对,Work A/C,OPEN,2026-12-05
+TV-W02B-007,W02b,OS03 公式,公式定位,SOURCE,高,是,公式为 DERIVED/章节线索,不能标教材原文,Work A 公式表,取汤小丹正文核对,Work A/C,OPEN,2026-12-05
+TV-W02B-008,W02b,OS03 图谱,跨章关系,GRAPH,中,否,013–016 未生产,4 条 pending,pending-relations.csv,W02c 生产后解析,Work C,OPEN,2026-12-05
+TV-W02B-009,W02b,OS03 导入,批量导入契约,IMPORT,高,是,无 blocks/scene/API,NOT_IMPORTABLE,import/README.md,等工程冻结,工程,BLOCKED,2026-12-05
+TV-W02B-010,W02b,OS03 动画,scene props 子结构,CONTRACT,中,是,layers/state/interaction 未冻结,无法批量导入,import/media-field-mapping.csv,对齐工程 schema,工程,OPEN,2026-12-05
+TV-W02B-011,W02b,OS03 测评,题目统计,ASSESSMENT,中,否,无作答数据,难度/区分度未知,assessment/blueprint.csv,收集 30+ 份作答,教研,NOT_STARTED,2026-12-05
+TV-W02B-012,W02b,OS03 交付,manifest/SHA 自检,REPO,低,否,依赖生成后校验,若有漂移需重算,本批 manifest,提交前重算并远端回读,Work C,OPEN,2026-12-05
