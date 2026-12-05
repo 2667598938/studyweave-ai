@@ -1,0 +1,7 @@
+﻿knowledge_id,title,work_a_rows,source_summary,evidence_level,work_b_body,usage,constraint
+K-DS03-001,顺序栈,W03A-SM-0028;W03A-SM-0029,教材 §3.1.2 目录 p.49 + ODS §2.1 ArrayStack p.16,PRIMARY_TEXT + TOC_ONLY,PENDING,动画/实验/题库,ODS 直接讲末端 push/pop O(1)；教材正文缺口
+K-DS03-002,链栈,W03A-SM-0030;W03A-SM-0031,教材 §3.1.2 目录 p.49 + ODS §3.1 SLList p.43,PRIMARY_TEXT + TOC_ONLY,PENDING,动画/实验/题库,ODS 头部 push/pop 即链栈；教材正文缺口
+K-DS03-003,共享栈,W03A-SM-0032,教材 §3.1.2 目录 p.49（目录未单列共享栈）,TOC_ONLY,PENDING,动画/实验/题库,只有目录；两端增长/满条件为通行推导
+K-DS03-004,括号匹配,W03A-SM-0033;W03A-SM-0034,教材 §3.2.2 目录 p.52 + 2025 Q2 真题,TOC_ONLY + EXAM_QUESTION,PENDING,动画/实验/题库,真题只给题干/无官方答案；参考解法
+K-DS03-005,中缀转后缀,W03A-SM-0035;W03A-SM-0036,教材 §3.2.5 目录 p.57 + 2024 Q2 真题,TOC_ONLY + EXAM_QUESTION,PENDING,动画/实验/题库,真题只给题干/无官方答案；转换规则需复核
+K-DS03-006,后缀求值,W03A-SM-0037,教材 §3.2.5 目录 p.57（后缀求值正文未取得）,TOC_ONLY,PENDING,动画/实验/题库,只有目录；先弹右后弹左为通行规则

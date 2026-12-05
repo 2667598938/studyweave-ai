@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS03-002,B01,0,40,40,初始,n=3,top 指向 N3，N3→N2→N1；栈顶在表头。,栈顶=头。,STEPPABLE,DESIGN_TIMING
+AN-DS03-002,B02,40,80,40,push,S,s->next=top；top=s；S 成为新栈顶。,头插 O(1)。,STEPPABLE,DESIGN_TIMING
+AN-DS03-002,B03,80,120,40,pop,delete,q=top；top=top->next；free(q)。,头删 O(1)。,STEPPABLE,DESIGN_TIMING
+AN-DS03-002,B04,120,160,40,空栈,empty,top 为空即空栈；pop 要判空。,空栈 top=null。,STEPPABLE,DESIGN_TIMING
+AN-DS03-002,B05,160,200,40,无上溢,memory,链栈按需分配，通常无固定上溢；内存耗尽仍失败。,动态但非无限。,STEPPABLE,DESIGN_TIMING
+AN-DS03-002,B06,200,240,40,复杂度,O(1),push/pop O(1)；每个结点多一个 next 指针。,时间省，空间有开销。,STEPPABLE,DESIGN_TIMING
+AN-DS03-002,B07,240,280,40,对比,compare,顺序栈连续、缓存友好；链栈动态、无固定容量。,按场景选。,STEPPABLE,DESIGN_TIMING
+AN-DS03-002,B08,280,320,40,小结,safe,push 头插、pop 头删；top 永远指栈顶。,只动表头。,STEPPABLE,DESIGN_TIMING

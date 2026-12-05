@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS03-003,B01,0,42,42,初始,cap=8,一片数组两个栈：stack1 从左往右，stack2 从右往左。,共享一片空间。,STEPPABLE,DESIGN_TIMING
+AN-DS03-003,B02,42,85,43,push1,top1=0,top1+1 到 0，写入；stack1 向右长。,左栈向右。,STEPPABLE,DESIGN_TIMING
+AN-DS03-003,B03,85,128,43,push2,top2=7,top2-1 到 7，写入；stack2 向左长。,右栈向左。,STEPPABLE,DESIGN_TIMING
+AN-DS03-003,B04,128,170,42,判满,full,top1+1==top2 时两栈顶相遇，没有空位。,差一个就满。,STEPPABLE,DESIGN_TIMING
+AN-DS03-003,B05,170,212,42,push,safe,先判满再写；否则覆盖对方栈顶。,先判后写。,STEPPABLE,DESIGN_TIMING
+AN-DS03-003,B06,212,255,43,pop,pop,stack1 top1-1；stack2 top2+1；各自回退。,反向操作。,STEPPABLE,DESIGN_TIMING
+AN-DS03-003,B07,255,298,43,利用率,tradeoff,比两个独立栈更省空间，但一栈深可能挤压另一栈。,共享有代价。,STEPPABLE,DESIGN_TIMING
+AN-DS03-003,B08,298,340,42,小结,safe,top1=-1、top2=n；满 top1+1==top2；push 相向。,相遇即满。,STEPPABLE,DESIGN_TIMING

@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS03-005,B01,0,48,48,初始,expr,中缀 x+y*(z-u)/v；操作数直接输出，运算符进栈。,两条轨道。,STEPPABLE,DESIGN_TIMING
+AN-DS03-005,B02,48,95,47,x +,"x, +",x 输出；+ 入栈。,操作数先出。,STEPPABLE,DESIGN_TIMING
+AN-DS03-005,B03,95,142,47,y *,"y, *",y 输出；* 优先级高于 +，入栈不弹 +。,高优先级压栈。,STEPPABLE,DESIGN_TIMING
+AN-DS03-005,B04,142,190,48,括号,z-u,( 入栈；z 输出；- 入栈；u 输出。,括号内照常。,STEPPABLE,DESIGN_TIMING
+AN-DS03-005,B05,190,238,48,右括号,z u -,) 弹出 - 输出，直到 (；* 留在栈。,弹到左括号。,STEPPABLE,DESIGN_TIMING
+AN-DS03-005,B06,238,285,47,除号,*,/ 与 * 同级，先弹 * 输出，再入 /。,同级先弹。,STEPPABLE,DESIGN_TIMING
+AN-DS03-005,B07,285,332,47,清栈,v / +,v 输出；扫描完弹 /、+，输出完整。,最后清栈。,STEPPABLE,DESIGN_TIMING
+AN-DS03-005,B08,332,380,48,小结,safe,x y z u - * v / +；操作数直出、运算符按优先级弹。,括号与同级是关键。,STEPPABLE,DESIGN_TIMING

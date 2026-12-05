@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS03-006,B01,0,42,42,初始,5,后缀无括号；操作数入栈，运算符算栈顶两个。,先看栈。,STEPPABLE,DESIGN_TIMING
+AN-DS03-006,B02,42,85,43,入栈,"5,1,2",5、1、2 依次入栈。,操作数直接压。,STEPPABLE,DESIGN_TIMING
+AN-DS03-006,B03,85,128,43,第一个 +,3,弹 2、1，算 1+2=3，压回。,先弹右、后弹左。,STEPPABLE,DESIGN_TIMING
+AN-DS03-006,B04,128,170,42,乘,12,4 入栈；* 弹 4、3，算 3*4=12。,继续压回。,STEPPABLE,DESIGN_TIMING
+AN-DS03-006,B05,170,212,42,加,17,+ 弹 12、5，算 5+12=17。,左 op 右。,STEPPABLE,DESIGN_TIMING
+AN-DS03-006,B06,212,255,43,减,14,3 入栈；- 弹 3、17，算 17-3=14。,减法顺序别反。,STEPPABLE,DESIGN_TIMING
+AN-DS03-006,B07,255,298,43,错误,error,操作数不足、除零、结束多值都要报错。,边界检查。,STEPPABLE,DESIGN_TIMING
+AN-DS03-006,B08,298,340,42,小结,safe,5 1 2 + 4 * + 3 - = 14；先弹右、后弹左。,顺序定结果。,STEPPABLE,DESIGN_TIMING

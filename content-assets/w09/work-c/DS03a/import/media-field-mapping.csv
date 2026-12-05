@@ -1,0 +1,16 @@
+﻿mapping_id,media_type,source_contract,source_field,target_runtime_field,transform,status
+MFM-DS03-001,ANIMATION,W09a 分镜,AN-DS03-0xx,animations/animation-index.csv: animation_id,scene_id,A-DS03→AN-DS03；保留 predesign 标记
+MFM-DS03-002,ANIMATION,W09a 分镜,初始画面,initial_frame,props.initial_frame,文字转图层清单
+MFM-DS03-003,ANIMATION,W09a 分镜,状态变量,state_variables[],props.state[],补 type/init/range
+MFM-DS03-004,ANIMATION,W09a 分镜,逐拍旁白,scenes[].narration,steps[].narration,按拍切分
+MFM-DS03-005,ANIMATION,W09a 分镜,交互节点,interaction_nodes[],steps[].interaction,补 correct/wrong feedback
+MFM-DS03-006,EXPERIMENT,W09a 指导书,参数表,parameters[],props.parameters[],补 unit/range/default
+MFM-DS03-007,EXPERIMENT,W09a 指导书,参考用例,reference_case_id,props.reference_case_id,登记到 reference-cases.json
+MFM-DS03-008,EXPERIMENT,W09a 指导书,验证要求,validation_requirement_id,software_acceptance,登记 VR-*
+MFM-DS03-009,VIDEO,W09a 脚本,分镜/时间码,scenes[],无运行时组件,设计时间，不是实测
+MFM-DS03-010,VIDEO,W09a 字幕,cue,subtitles[],无运行时组件,SRT/VTT 双份
+MFM-DS03-011,QUESTION,W09a 题库,题目 ID,question_id,无运行时组件,24 题新 ID
+MFM-DS03-012,QUESTION,W09a rubric,criteria[],rubric_id,无运行时组件,10 分制
+MFM-DS03-013,GRAPH,W09a 图谱,relation_type,relation_code,无运行时组件,补 direction/strength
+MFM-DS03-014,GRAPH,W09a 图谱,pending,pending-relations.csv,无运行时组件,6 条 W09a 目标
+MFM-DS03-015,IMPORT,W09a 包,status,NOT_IMPORTABLE,无运行时组件,无 blocks/scene/API

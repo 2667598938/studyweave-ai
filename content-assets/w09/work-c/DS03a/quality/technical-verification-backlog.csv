@@ -1,0 +1,12 @@
+﻿backlog_id,knowledge_id,area,issue,severity,owner,status
+TVB-W09A-001,ALL,Work B 正文,DS03 001–006 正文/公式未推送，block_id 全空,HIGH,Work B,OPEN
+TVB-W09A-002,ALL,来源,教材 §3.1.2/§3.2.2/§3.2.5 多处只有目录，不能称教材原文,HIGH,Work A,OPEN
+TVB-W09A-003,K-DS03-001/002,口径,顺序栈 top 初始 -1 与链栈 top=head 的口径需与 Work B 统一,MEDIUM,Work B,OPEN
+TVB-W09A-004,K-DS03-003,推导,共享栈满条件 top1+1==top2 与两端布局教材无正文，需学科确认,HIGH,学科专家,OPEN
+TVB-W09A-005,K-DS03-004,真题,2025 Q2 括号匹配只有题干/无官方答案；栈容量 3 的结论需复核,HIGH,Work B,OPEN
+TVB-W09A-006,K-DS03-005,真题,2024 Q2 中缀转后缀只有题干/无官方答案；x+y*(z-u)/v 结果需复核,HIGH,Work B,OPEN
+TVB-W09A-007,K-DS03-006,来源,后缀求值教材只有目录；先弹右后弹左为通行规则,HIGH,Work B/学科专家,OPEN
+TVB-W09A-008,ALL,题库,24 题未专家审核；括号/表达式/共享栈未独立复算,HIGH,学科专家,OPEN
+TVB-W09A-009,ALL,媒体,6 动画未渲染、6 实验未实现、6 视频未拍摄,MEDIUM,工程/媒体,OPEN
+TVB-W09A-010,ALL,导入,无 blocks/scene/API 契约，NOT_IMPORTABLE,HIGH,工程,OPEN
+TVB-W09A-011,ALL,范围,只覆盖 DS03 001–006；007–017 未生产,HIGH,Work C,OPEN
