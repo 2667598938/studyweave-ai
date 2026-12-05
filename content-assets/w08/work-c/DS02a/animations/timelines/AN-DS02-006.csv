@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS02-006,B01,0,48,48,初始,"p,q,r",p→q→r；插入 s 或删除 q，都只改 next。,先看局部三结点。,STEPPABLE,DESIGN_TIMING
+AN-DS02-006,B02,48,95,47,插入顺序,insert,s->next=q；p->next=s。先接后继，再改前驱。,顺序反会丢 q。,STEPPABLE,DESIGN_TIMING
+AN-DS02-006,B03,95,142,47,反例,wrong,先 p->next=s，再 s->next=p->next 会指向 s 自己/丢链。,用反例记顺序。,STEPPABLE,DESIGN_TIMING
+AN-DS02-006,B04,142,190,48,删除,delete,q=p->next；p->next=q->next；free(q)。,先保存 q 再改链。,STEPPABLE,DESIGN_TIMING
+AN-DS02-006,B05,190,238,48,复杂度,O(1)/O(n),已知 p 改链 O(1)；找第 i 个位置要遍历 O(n)。,改链快，找位慢。,STEPPABLE,DESIGN_TIMING
+AN-DS02-006,B06,238,285,47,边界,head/tail,头插改 head；尾插维护 tail；删除唯一结点后 head 为空。,边界单独处理。,STEPPABLE,DESIGN_TIMING
+AN-DS02-006,B07,285,332,47,内存,free,删除后要释放 q，避免内存泄漏；不能只改指针。,指针+生命周期。,STEPPABLE,DESIGN_TIMING
+AN-DS02-006,B08,332,380,48,小结,safe,插入：先接后改；删除：先存后改；边界看 head/tail。,顺序与边界。,STEPPABLE,DESIGN_TIMING

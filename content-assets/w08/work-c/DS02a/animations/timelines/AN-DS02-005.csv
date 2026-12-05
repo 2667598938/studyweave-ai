@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS02-005,B01,0,48,48,初始,1..5,"同样输入 1,2,3,4,5，头插和尾插得到不同顺序。",先看两种构造。,STEPPABLE,DESIGN_TIMING
+AN-DS02-005,B02,48,95,47,结点,node,单链表结点=数据域+next；尾结点 next 为空。,指针连关系。,STEPPABLE,DESIGN_TIMING
+AN-DS02-005,B03,95,142,47,空表,empty,空表 head 为空；带头结点时 head->next 为空。,空表要能表示。,STEPPABLE,DESIGN_TIMING
+AN-DS02-005,B04,142,190,48,头插,"5,4,3,2,1",新结点 next 指向原首结点，head 指向新结点；顺序反转。,头插 O(1)/结点。,STEPPABLE,DESIGN_TIMING
+AN-DS02-005,B05,190,238,48,尾插,"1,2,3,4,5",tail->next 接新结点，tail 移到新结点；顺序保持。,尾插需 tail。,STEPPABLE,DESIGN_TIMING
+AN-DS02-005,B06,238,285,47,复杂度,O(n),两种构造都是 O(n) 时间、O(n) 空间；单结点 O(1)。,构造整体线性。,STEPPABLE,DESIGN_TIMING
+AN-DS02-005,B07,285,332,47,边界,null,尾插后 tail->next 必须置空；头插要更新 head。,收尾别漏。,STEPPABLE,DESIGN_TIMING
+AN-DS02-005,B08,332,380,48,小结,safe,头插倒序、尾插正序；看需求选。,先定顺序再选法。,STEPPABLE,DESIGN_TIMING

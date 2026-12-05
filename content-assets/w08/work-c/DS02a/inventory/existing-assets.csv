@@ -1,0 +1,61 @@
+﻿knowledge_id,knowledge_title,teach_order,asset_type,legacy_id,path_or_ref,exists,已存在,内容不完整,格式不完整,存在逻辑问题,需要重新设计,需要真实计算验证,不适合动画或实验,需要工程实现,尚未制作,已产生参考实现但未独立验收,primary_status,work_b_dependency,note
+K-DS02-001,线性表定义：有限序列与前后驱,1,教学正文,NONE,content-assets/w08/work-b/DS02a/lessons/K-DS02-001.md（PENDING）,否,否,是,否,否,否,否,否,否,是,否,PENDING,PENDING_WORK_B_DS02_BODY,Work B 尚未推送；本行只登记依赖
+K-DS02-001,线性表定义：有限序列与前后驱,1,公式,NONE,content-assets/w08/work-b/DS02a/formula/formulas.json（PENDING）,否,否,是,否,否,否,是,否,否,是,否,PENDING,PENDING_WORK_B_DS02_BODY,Work B 尚未推送；本行只登记依赖
+K-DS02-001,线性表定义：有限序列与前后驱,1,例题,NONE,content-assets/w08/work-b/DS02a/examples/K-DS02-001.md（PENDING）,否,否,是,否,否,否,是,否,否,是,否,PENDING,PENDING_WORK_B_DS02_BODY,Work B 尚未推送；本行只登记依赖
+K-DS02-001,线性表定义：有限序列与前后驱,1,动画,NONE,animations/storyboards/AN-DS02-001.md,是,是,是,否,否,否,否,否,是,是,是,DESIGN_ONLY,OPTIONAL,W08a 预设计；Work B 尚未推送 DS02 正文/公式
+K-DS02-001,线性表定义：有限序列与前后驱,1,实验,NONE,experiments/guides/EX-DS02-001.md,是,是,是,否,否,否,是,否,是,是,是,DESIGN_ONLY,OPTIONAL,W08a 预设计；Work B 尚未推送 DS02 正文/公式
+K-DS02-001,线性表定义：有限序列与前后驱,1,视频,NONE,videos/scripts/VD-DS02-001.md,是,是,是,否,否,否,否,否,是,是,是,SCRIPT_ONLY,OPTIONAL,W08a 预设计；Work B 尚未推送 DS02 正文/公式
+K-DS02-001,线性表定义：有限序列与前后驱,1,题库,NONE,questions/questions-revised.jsonl（Q-DS02-001-01..04）,是,是,是,否,否,否,是,否,否,否,是,DRAFT_NEW,OPTIONAL,W08a 预设计；Work B 尚未推送 DS02 正文/公式
+K-DS02-001,线性表定义：有限序列与前后驱,1,图谱,NONE,graph/nodes.csv / edges.csv（K-DS02-001）,是,是,否,否,否,否,否,否,是,否,否,DESIGN_PREDRAFT,OPTIONAL,W08a 预设计；Work B 尚未推送 DS02 正文/公式
+K-DS02-001,线性表定义：有限序列与前后驱,1,评测,NONE,assessment/blueprint.csv（K-DS02-001）,是,是,否,否,否,否,是,否,否,否,否,DESIGN,OPTIONAL,W08a 预设计；Work B 尚未推送 DS02 正文/公式
+K-DS02-001,线性表定义：有限序列与前后驱,1,AI教学,NONE,ai-teaching/scaffolded-hints.jsonl（K-DS02-001）,是,是,否,否,否,否,否,否,是,否,是,DRAFT,OPTIONAL,W08a 预设计；Work B 尚未推送 DS02 正文/公式
+K-DS02-002,顺序表插入：后移与最坏 O(n),2,教学正文,NONE,content-assets/w08/work-b/DS02a/lessons/K-DS02-002.md（PENDING）,否,否,是,否,否,否,否,否,否,是,否,PENDING,PENDING_WORK_B_DS02_BODY,Work B 尚未推送；本行只登记依赖
+K-DS02-002,顺序表插入：后移与最坏 O(n),2,公式,NONE,content-assets/w08/work-b/DS02a/formula/formulas.json（PENDING）,否,否,是,否,否,否,是,否,否,是,否,PENDING,PENDING_WORK_B_DS02_BODY,Work B 尚未推送；本行只登记依赖
+K-DS02-002,顺序表插入：后移与最坏 O(n),2,例题,NONE,content-assets/w08/work-b/DS02a/examples/K-DS02-002.md（PENDING）,否,否,是,否,否,否,是,否,否,是,否,PENDING,PENDING_WORK_B_DS02_BODY,Work B 尚未推送；本行只登记依赖
+K-DS02-002,顺序表插入：后移与最坏 O(n),2,动画,NONE,animations/storyboards/AN-DS02-002.md,是,是,是,否,否,否,否,否,是,是,是,DESIGN_ONLY,OPTIONAL,W08a 预设计；Work B 尚未推送 DS02 正文/公式
+K-DS02-002,顺序表插入：后移与最坏 O(n),2,实验,NONE,experiments/guides/EX-DS02-002.md,是,是,是,否,否,否,是,否,是,是,是,DESIGN_ONLY,OPTIONAL,W08a 预设计；Work B 尚未推送 DS02 正文/公式
+K-DS02-002,顺序表插入：后移与最坏 O(n),2,视频,NONE,videos/scripts/VD-DS02-002.md,是,是,是,否,否,否,否,否,是,是,是,SCRIPT_ONLY,OPTIONAL,W08a 预设计；Work B 尚未推送 DS02 正文/公式
+K-DS02-002,顺序表插入：后移与最坏 O(n),2,题库,NONE,questions/questions-revised.jsonl（Q-DS02-002-01..04）,是,是,是,否,否,否,是,否,否,否,是,DRAFT_NEW,OPTIONAL,W08a 预设计；Work B 尚未推送 DS02 正文/公式
+K-DS02-002,顺序表插入：后移与最坏 O(n),2,图谱,NONE,graph/nodes.csv / edges.csv（K-DS02-002）,是,是,否,否,否,否,否,否,是,否,否,DESIGN_PREDRAFT,OPTIONAL,W08a 预设计；Work B 尚未推送 DS02 正文/公式
+K-DS02-002,顺序表插入：后移与最坏 O(n),2,评测,NONE,assessment/blueprint.csv（K-DS02-002）,是,是,否,否,否,否,是,否,否,否,否,DESIGN,OPTIONAL,W08a 预设计；Work B 尚未推送 DS02 正文/公式
+K-DS02-002,顺序表插入：后移与最坏 O(n),2,AI教学,NONE,ai-teaching/scaffolded-hints.jsonl（K-DS02-002）,是,是,否,否,否,否,否,否,是,否,是,DRAFT,OPTIONAL,W08a 预设计；Work B 尚未推送 DS02 正文/公式
+K-DS02-003,顺序表删除：前移与最坏 O(n),3,教学正文,NONE,content-assets/w08/work-b/DS02a/lessons/K-DS02-003.md（PENDING）,否,否,是,否,否,否,否,否,否,是,否,PENDING,PENDING_WORK_B_DS02_BODY,Work B 尚未推送；本行只登记依赖
+K-DS02-003,顺序表删除：前移与最坏 O(n),3,公式,NONE,content-assets/w08/work-b/DS02a/formula/formulas.json（PENDING）,否,否,是,否,否,否,是,否,否,是,否,PENDING,PENDING_WORK_B_DS02_BODY,Work B 尚未推送；本行只登记依赖
+K-DS02-003,顺序表删除：前移与最坏 O(n),3,例题,NONE,content-assets/w08/work-b/DS02a/examples/K-DS02-003.md（PENDING）,否,否,是,否,否,否,是,否,否,是,否,PENDING,PENDING_WORK_B_DS02_BODY,Work B 尚未推送；本行只登记依赖
+K-DS02-003,顺序表删除：前移与最坏 O(n),3,动画,NONE,animations/storyboards/AN-DS02-003.md,是,是,是,否,否,否,否,否,是,是,是,DESIGN_ONLY,OPTIONAL,W08a 预设计；Work B 尚未推送 DS02 正文/公式
+K-DS02-003,顺序表删除：前移与最坏 O(n),3,实验,NONE,experiments/guides/EX-DS02-003.md,是,是,是,否,否,否,是,否,是,是,是,DESIGN_ONLY,OPTIONAL,W08a 预设计；Work B 尚未推送 DS02 正文/公式
+K-DS02-003,顺序表删除：前移与最坏 O(n),3,视频,NONE,videos/scripts/VD-DS02-003.md,是,是,是,否,否,否,否,否,是,是,是,SCRIPT_ONLY,OPTIONAL,W08a 预设计；Work B 尚未推送 DS02 正文/公式
+K-DS02-003,顺序表删除：前移与最坏 O(n),3,题库,NONE,questions/questions-revised.jsonl（Q-DS02-003-01..04）,是,是,是,否,否,否,是,否,否,否,是,DRAFT_NEW,OPTIONAL,W08a 预设计；Work B 尚未推送 DS02 正文/公式
+K-DS02-003,顺序表删除：前移与最坏 O(n),3,图谱,NONE,graph/nodes.csv / edges.csv（K-DS02-003）,是,是,否,否,否,否,否,否,是,否,否,DESIGN_PREDRAFT,OPTIONAL,W08a 预设计；Work B 尚未推送 DS02 正文/公式
+K-DS02-003,顺序表删除：前移与最坏 O(n),3,评测,NONE,assessment/blueprint.csv（K-DS02-003）,是,是,否,否,否,否,是,否,否,否,否,DESIGN,OPTIONAL,W08a 预设计；Work B 尚未推送 DS02 正文/公式
+K-DS02-003,顺序表删除：前移与最坏 O(n),3,AI教学,NONE,ai-teaching/scaffolded-hints.jsonl（K-DS02-003）,是,是,否,否,否,否,否,否,是,否,是,DRAFT,OPTIONAL,W08a 预设计；Work B 尚未推送 DS02 正文/公式
+K-DS02-004,顺序表查找：按位 O(1) 与按值 O(n),4,教学正文,NONE,content-assets/w08/work-b/DS02a/lessons/K-DS02-004.md（PENDING）,否,否,是,否,否,否,否,否,否,是,否,PENDING,PENDING_WORK_B_DS02_BODY,Work B 尚未推送；本行只登记依赖
+K-DS02-004,顺序表查找：按位 O(1) 与按值 O(n),4,公式,NONE,content-assets/w08/work-b/DS02a/formula/formulas.json（PENDING）,否,否,是,否,否,否,是,否,否,是,否,PENDING,PENDING_WORK_B_DS02_BODY,Work B 尚未推送；本行只登记依赖
+K-DS02-004,顺序表查找：按位 O(1) 与按值 O(n),4,例题,NONE,content-assets/w08/work-b/DS02a/examples/K-DS02-004.md（PENDING）,否,否,是,否,否,否,是,否,否,是,否,PENDING,PENDING_WORK_B_DS02_BODY,Work B 尚未推送；本行只登记依赖
+K-DS02-004,顺序表查找：按位 O(1) 与按值 O(n),4,动画,NONE,animations/storyboards/AN-DS02-004.md,是,是,是,否,否,否,否,否,是,是,是,DESIGN_ONLY,OPTIONAL,W08a 预设计；Work B 尚未推送 DS02 正文/公式
+K-DS02-004,顺序表查找：按位 O(1) 与按值 O(n),4,实验,NONE,experiments/guides/EX-DS02-004.md,是,是,是,否,否,否,是,否,是,是,是,DESIGN_ONLY,OPTIONAL,W08a 预设计；Work B 尚未推送 DS02 正文/公式
+K-DS02-004,顺序表查找：按位 O(1) 与按值 O(n),4,视频,NONE,videos/scripts/VD-DS02-004.md,是,是,是,否,否,否,否,否,是,是,是,SCRIPT_ONLY,OPTIONAL,W08a 预设计；Work B 尚未推送 DS02 正文/公式
+K-DS02-004,顺序表查找：按位 O(1) 与按值 O(n),4,题库,NONE,questions/questions-revised.jsonl（Q-DS02-004-01..04）,是,是,是,否,否,否,是,否,否,否,是,DRAFT_NEW,OPTIONAL,W08a 预设计；Work B 尚未推送 DS02 正文/公式
+K-DS02-004,顺序表查找：按位 O(1) 与按值 O(n),4,图谱,NONE,graph/nodes.csv / edges.csv（K-DS02-004）,是,是,否,否,否,否,否,否,是,否,否,DESIGN_PREDRAFT,OPTIONAL,W08a 预设计；Work B 尚未推送 DS02 正文/公式
+K-DS02-004,顺序表查找：按位 O(1) 与按值 O(n),4,评测,NONE,assessment/blueprint.csv（K-DS02-004）,是,是,否,否,否,否,是,否,否,否,否,DESIGN,OPTIONAL,W08a 预设计；Work B 尚未推送 DS02 正文/公式
+K-DS02-004,顺序表查找：按位 O(1) 与按值 O(n),4,AI教学,NONE,ai-teaching/scaffolded-hints.jsonl（K-DS02-004）,是,是,否,否,否,否,否,否,是,否,是,DRAFT,OPTIONAL,W08a 预设计；Work B 尚未推送 DS02 正文/公式
+K-DS02-005,单链表构造：结点、头指针与头插/尾插,5,教学正文,NONE,content-assets/w08/work-b/DS02a/lessons/K-DS02-005.md（PENDING）,否,否,是,否,否,否,否,否,否,是,否,PENDING,PENDING_WORK_B_DS02_BODY,Work B 尚未推送；本行只登记依赖
+K-DS02-005,单链表构造：结点、头指针与头插/尾插,5,公式,NONE,content-assets/w08/work-b/DS02a/formula/formulas.json（PENDING）,否,否,是,否,否,否,是,否,否,是,否,PENDING,PENDING_WORK_B_DS02_BODY,Work B 尚未推送；本行只登记依赖
+K-DS02-005,单链表构造：结点、头指针与头插/尾插,5,例题,NONE,content-assets/w08/work-b/DS02a/examples/K-DS02-005.md（PENDING）,否,否,是,否,否,否,是,否,否,是,否,PENDING,PENDING_WORK_B_DS02_BODY,Work B 尚未推送；本行只登记依赖
+K-DS02-005,单链表构造：结点、头指针与头插/尾插,5,动画,NONE,animations/storyboards/AN-DS02-005.md,是,是,是,否,否,否,否,否,是,是,是,DESIGN_ONLY,OPTIONAL,W08a 预设计；Work B 尚未推送 DS02 正文/公式
+K-DS02-005,单链表构造：结点、头指针与头插/尾插,5,实验,NONE,experiments/guides/EX-DS02-005.md,是,是,是,否,否,否,是,否,是,是,是,DESIGN_ONLY,OPTIONAL,W08a 预设计；Work B 尚未推送 DS02 正文/公式
+K-DS02-005,单链表构造：结点、头指针与头插/尾插,5,视频,NONE,videos/scripts/VD-DS02-005.md,是,是,是,否,否,否,否,否,是,是,是,SCRIPT_ONLY,OPTIONAL,W08a 预设计；Work B 尚未推送 DS02 正文/公式
+K-DS02-005,单链表构造：结点、头指针与头插/尾插,5,题库,NONE,questions/questions-revised.jsonl（Q-DS02-005-01..04）,是,是,是,否,否,否,是,否,否,否,是,DRAFT_NEW,OPTIONAL,W08a 预设计；Work B 尚未推送 DS02 正文/公式
+K-DS02-005,单链表构造：结点、头指针与头插/尾插,5,图谱,NONE,graph/nodes.csv / edges.csv（K-DS02-005）,是,是,否,否,否,否,否,否,是,否,否,DESIGN_PREDRAFT,OPTIONAL,W08a 预设计；Work B 尚未推送 DS02 正文/公式
+K-DS02-005,单链表构造：结点、头指针与头插/尾插,5,评测,NONE,assessment/blueprint.csv（K-DS02-005）,是,是,否,否,否,否,是,否,否,否,否,DESIGN,OPTIONAL,W08a 预设计；Work B 尚未推送 DS02 正文/公式
+K-DS02-005,单链表构造：结点、头指针与头插/尾插,5,AI教学,NONE,ai-teaching/scaffolded-hints.jsonl（K-DS02-005）,是,是,否,否,否,否,否,否,是,否,是,DRAFT,OPTIONAL,W08a 预设计；Work B 尚未推送 DS02 正文/公式
+K-DS02-006,单链表插入删除：改链顺序与边界,6,教学正文,NONE,content-assets/w08/work-b/DS02a/lessons/K-DS02-006.md（PENDING）,否,否,是,否,否,否,否,否,否,是,否,PENDING,PENDING_WORK_B_DS02_BODY,Work B 尚未推送；本行只登记依赖
+K-DS02-006,单链表插入删除：改链顺序与边界,6,公式,NONE,content-assets/w08/work-b/DS02a/formula/formulas.json（PENDING）,否,否,是,否,否,否,是,否,否,是,否,PENDING,PENDING_WORK_B_DS02_BODY,Work B 尚未推送；本行只登记依赖
+K-DS02-006,单链表插入删除：改链顺序与边界,6,例题,NONE,content-assets/w08/work-b/DS02a/examples/K-DS02-006.md（PENDING）,否,否,是,否,否,否,是,否,否,是,否,PENDING,PENDING_WORK_B_DS02_BODY,Work B 尚未推送；本行只登记依赖
+K-DS02-006,单链表插入删除：改链顺序与边界,6,动画,NONE,animations/storyboards/AN-DS02-006.md,是,是,是,否,否,否,否,否,是,是,是,DESIGN_ONLY,OPTIONAL,W08a 预设计；Work B 尚未推送 DS02 正文/公式
+K-DS02-006,单链表插入删除：改链顺序与边界,6,实验,NONE,experiments/guides/EX-DS02-006.md,是,是,是,否,否,否,是,否,是,是,是,DESIGN_ONLY,OPTIONAL,W08a 预设计；Work B 尚未推送 DS02 正文/公式
+K-DS02-006,单链表插入删除：改链顺序与边界,6,视频,NONE,videos/scripts/VD-DS02-006.md,是,是,是,否,否,否,否,否,是,是,是,SCRIPT_ONLY,OPTIONAL,W08a 预设计；Work B 尚未推送 DS02 正文/公式
+K-DS02-006,单链表插入删除：改链顺序与边界,6,题库,NONE,questions/questions-revised.jsonl（Q-DS02-006-01..04）,是,是,是,否,否,否,是,否,否,否,是,DRAFT_NEW,OPTIONAL,W08a 预设计；Work B 尚未推送 DS02 正文/公式
+K-DS02-006,单链表插入删除：改链顺序与边界,6,图谱,NONE,graph/nodes.csv / edges.csv（K-DS02-006）,是,是,否,否,否,否,否,否,是,否,否,DESIGN_PREDRAFT,OPTIONAL,W08a 预设计；Work B 尚未推送 DS02 正文/公式
+K-DS02-006,单链表插入删除：改链顺序与边界,6,评测,NONE,assessment/blueprint.csv（K-DS02-006）,是,是,否,否,否,否,是,否,否,否,否,DESIGN,OPTIONAL,W08a 预设计；Work B 尚未推送 DS02 正文/公式
+K-DS02-006,单链表插入删除：改链顺序与边界,6,AI教学,NONE,ai-teaching/scaffolded-hints.jsonl（K-DS02-006）,是,是,否,否,否,否,否,否,是,否,是,DRAFT,OPTIONAL,W08a 预设计；Work B 尚未推送 DS02 正文/公式

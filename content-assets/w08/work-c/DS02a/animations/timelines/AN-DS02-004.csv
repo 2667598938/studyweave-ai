@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS02-004,B01,0,45,45,初始,n=6,同一个顺序表，按位查和按值查是两条路径。,先分两种查找。,STEPPABLE,DESIGN_TIMING
+AN-DS02-004,B02,45,90,45,按位,O(1),Get(4) 用首地址 +(4−1)×L 直接定位，O(1)。,随机存取。,STEPPABLE,DESIGN_TIMING
+AN-DS02-004,B03,90,135,45,按值,a5,Locate(a5) 从 a1 开始逐个比较，直到命中。,线性扫描。,STEPPABLE,DESIGN_TIMING
+AN-DS02-004,B04,135,180,45,计数,5,目标在位置 5，成功比较 5 次；最坏 n 次。,最好/最坏。,STEPPABLE,DESIGN_TIMING
+AN-DS02-004,B05,180,225,45,平均,3.5,等概率、必存在时成功平均 ≈(n+1)/2=3.5 次。,平均不是最坏。,STEPPABLE,DESIGN_TIMING
+AN-DS02-004,B06,225,270,45,失败,fail,找不到也要比较 n 次，返回 0/None。,失败也有代价。,STEPPABLE,DESIGN_TIMING
+AN-DS02-004,B07,270,315,45,有序,binary,有序顺序表才可用二分 O(log n)；无序不能直接二分。,前提要讲。,STEPPABLE,DESIGN_TIMING
+AN-DS02-004,B08,315,360,45,小结,safe,按位 O(1)，按值 O(n)；先问“按什么查”。,方法取决于键。,STEPPABLE,DESIGN_TIMING

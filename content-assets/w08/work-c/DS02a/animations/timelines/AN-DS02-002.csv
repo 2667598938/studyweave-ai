@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS02-002,B01,0,45,45,初始,"n=6,i=3",n=6，槽 0..5 有元素；要在第 3 个位置插入 x。,先看空位。,STEPPABLE,DESIGN_TIMING
+AN-DS02-002,B02,45,90,45,合法位置,1..7,1≤i≤n+1；i=3 合法，表尾插入 i=7。,位置先校验。,STEPPABLE,DESIGN_TIMING
+AN-DS02-002,B03,90,135,45,后移,4 moves,从 a6 开始，a6→槽6，a5→槽5，a4→槽4，a3→槽3。,从后往前挪，避免覆盖。,STEPPABLE,DESIGN_TIMING
+AN-DS02-002,B04,135,180,45,计数,4,后移个数 n−i+1=6−3+1=4。,含第 i 个本身。,STEPPABLE,DESIGN_TIMING
+AN-DS02-002,B05,180,225,45,放入,x@2,把 x 放到槽 2（第 3 个位置），n 变为 7。,空位由 x 填。,STEPPABLE,DESIGN_TIMING
+AN-DS02-002,B06,225,270,45,复杂度,O(1)/O(n),表尾 i=n+1 移动 0 个 O(1)；表头 i=1 移动 n 个 O(n)。,最好/最坏分开。,STEPPABLE,DESIGN_TIMING
+AN-DS02-002,B07,270,315,45,边界,full,表满必须先扩容或拒绝；i 越界拒绝。,不能越界写。,STEPPABLE,DESIGN_TIMING
+AN-DS02-002,B08,315,360,45,小结,safe,先校验，再从尾往头挪，最后放 x、n+1。,顺序不能反。,STEPPABLE,DESIGN_TIMING

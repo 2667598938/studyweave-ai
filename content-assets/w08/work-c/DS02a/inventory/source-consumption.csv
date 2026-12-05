@@ -1,0 +1,7 @@
+﻿knowledge_id,title,work_a_rows,source_summary,evidence_level,work_b_body,usage,constraint
+K-DS02-001,线性表定义,W03A-SM-0009;W03A-SM-0010,教材 §2.1 目录 p.22 + ODS §1.1.2 List 接口 p.2,PRIMARY_TEXT + TOC_ONLY,PENDING,概念/题库,List 接口直接支持抽象；教材正文缺口
+K-DS02-002,顺序表插入,W03A-SM-0011;W03A-SM-0012,教材 §2.2 目录 p.25 + ODS §2.1 ArrayStack add p.16,PRIMARY_TEXT + TOC_ONLY,PENDING,动画/实验/题库,ODS 直接讲移动 n−i；教材正文缺口
+K-DS02-003,顺序表删除,W03A-SM-0013;W03A-SM-0014,教材 §2.2 目录 p.25 + ODS remove p.16,PRIMARY_TEXT + TOC_ONLY,PENDING,动画/实验/题库,ODS 直接讲左移；教材正文缺口
+K-DS02-004,顺序表查找,W03A-SM-0015;W03A-SM-0016,教材 §2.2 目录 p.25 + ODS get/set O(1),ADJACENT_TEXT,PENDING,动画/题库,按位有旁证；按值平均为推导
+K-DS02-005,单链表构造,W03A-SM-0017;W03A-SM-0018,教材 §2.3.1 目录 p.34 + ODS §3.1 SLList p.43,PRIMARY_TEXT + TOC_ONLY,PENDING,动画/实验/题库,构造有直接支持；任意位置细节缺口
+K-DS02-006,单链表插入删除,W03A-SM-0019;W03A-SM-0020,教材 §2.3.1 目录 p.34 + ODS SLList 头尾 push/pop 旁证,ADJACENT_TEXT,PENDING,动画/实验/题库,任意位置/边界为主要缺口

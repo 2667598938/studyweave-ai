@@ -1,0 +1,37 @@
+﻿requirement_id,experiment_id,requirement,method,expected,status,owner
+VR-DS02-001-01,EX-DS02-001,参数 n 的类型/单位/范围/默认值校验,边界值 + 非法值 + 默认值,int/个/0–20/4,NOT_RUN,Codex
+VR-DS02-001-02,EX-DS02-001,参数 i 的类型/单位/范围/默认值校验,边界值 + 非法值 + 默认值,int/位/1–20/1,NOT_RUN,Codex
+VR-DS02-001-03,EX-DS02-001,参数 op 的类型/单位/范围/默认值校验,边界值 + 非法值 + 默认值,enum/—/—–—/get,NOT_RUN,Codex
+VR-DS02-001-04,EX-DS02-001,参数 empty 的类型/单位/范围/默认值校验,边界值 + 非法值 + 默认值,bool/—/—–—/false,NOT_RUN,Codex
+VR-DS02-001-05,EX-DS02-001,4 组参考用例误差在容差内,逐用例比对,4/4 一致,NOT_RUN,Codex
+VR-DS02-001-06,EX-DS02-001,重复运行结果确定,同输入运行 10 次,状态/数值完全一致,NOT_RUN,Codex
+VR-DS02-002-01,EX-DS02-002,参数 n 的类型/单位/范围/默认值校验,边界值 + 非法值 + 默认值,int/个/0–16/6,NOT_RUN,Codex
+VR-DS02-002-02,EX-DS02-002,参数 i 的类型/单位/范围/默认值校验,边界值 + 非法值 + 默认值,int/位/1–17/3,NOT_RUN,Codex
+VR-DS02-002-03,EX-DS02-002,参数 full 的类型/单位/范围/默认值校验,边界值 + 非法值 + 默认值,bool/—/—–—/false,NOT_RUN,Codex
+VR-DS02-002-04,EX-DS02-002,参数 cap 的类型/单位/范围/默认值校验,边界值 + 非法值 + 默认值,int/个/1–20/8,NOT_RUN,Codex
+VR-DS02-002-05,EX-DS02-002,4 组参考用例误差在容差内,逐用例比对,4/4 一致,NOT_RUN,Codex
+VR-DS02-002-06,EX-DS02-002,重复运行结果确定,同输入运行 10 次,状态/数值完全一致,NOT_RUN,Codex
+VR-DS02-003-01,EX-DS02-003,参数 n 的类型/单位/范围/默认值校验,边界值 + 非法值 + 默认值,int/个/0–16/6,NOT_RUN,Codex
+VR-DS02-003-02,EX-DS02-003,参数 i 的类型/单位/范围/默认值校验,边界值 + 非法值 + 默认值,int/位/1–16/3,NOT_RUN,Codex
+VR-DS02-003-03,EX-DS02-003,参数 empty 的类型/单位/范围/默认值校验,边界值 + 非法值 + 默认值,bool/—/—–—/false,NOT_RUN,Codex
+VR-DS02-003-04,EX-DS02-003,参数 save 的类型/单位/范围/默认值校验,边界值 + 非法值 + 默认值,bool/—/—–—/true,NOT_RUN,Codex
+VR-DS02-003-05,EX-DS02-003,4 组参考用例误差在容差内,逐用例比对,4/4 一致,NOT_RUN,Codex
+VR-DS02-003-06,EX-DS02-003,重复运行结果确定,同输入运行 10 次,状态/数值完全一致,NOT_RUN,Codex
+VR-DS02-004-01,EX-DS02-004,参数 n 的类型/单位/范围/默认值校验,边界值 + 非法值 + 默认值,int/个/1–16/6,NOT_RUN,Codex
+VR-DS02-004-02,EX-DS02-004,参数 mode 的类型/单位/范围/默认值校验,边界值 + 非法值 + 默认值,enum/—/—–—/byvalue,NOT_RUN,Codex
+VR-DS02-004-03,EX-DS02-004,参数 target_pos 的类型/单位/范围/默认值校验,边界值 + 非法值 + 默认值,int/位/1–16/5,NOT_RUN,Codex
+VR-DS02-004-04,EX-DS02-004,参数 exists 的类型/单位/范围/默认值校验,边界值 + 非法值 + 默认值,bool/—/—–—/true,NOT_RUN,Codex
+VR-DS02-004-05,EX-DS02-004,4 组参考用例误差在容差内,逐用例比对,4/4 一致,NOT_RUN,Codex
+VR-DS02-004-06,EX-DS02-004,重复运行结果确定,同输入运行 10 次,状态/数值完全一致,NOT_RUN,Codex
+VR-DS02-005-01,EX-DS02-005,参数 n 的类型/单位/范围/默认值校验,边界值 + 非法值 + 默认值,int/个/0–16/5,NOT_RUN,Codex
+VR-DS02-005-02,EX-DS02-005,参数 mode 的类型/单位/范围/默认值校验,边界值 + 非法值 + 默认值,enum/—/—–—/head,NOT_RUN,Codex
+VR-DS02-005-03,EX-DS02-005,参数 head 的类型/单位/范围/默认值校验,边界值 + 非法值 + 默认值,str/—/—–—/null,NOT_RUN,Codex
+VR-DS02-005-04,EX-DS02-005,参数 tail 的类型/单位/范围/默认值校验,边界值 + 非法值 + 默认值,str/—/—–—/null,NOT_RUN,Codex
+VR-DS02-005-05,EX-DS02-005,4 组参考用例误差在容差内,逐用例比对,4/4 一致,NOT_RUN,Codex
+VR-DS02-005-06,EX-DS02-005,重复运行结果确定,同输入运行 10 次,状态/数值完全一致,NOT_RUN,Codex
+VR-DS02-006-01,EX-DS02-006,参数 n 的类型/单位/范围/默认值校验,边界值 + 非法值 + 默认值,int/个/1–12/4,NOT_RUN,Codex
+VR-DS02-006-02,EX-DS02-006,参数 pos 的类型/单位/范围/默认值校验,边界值 + 非法值 + 默认值,int/位/1–12/2,NOT_RUN,Codex
+VR-DS02-006-03,EX-DS02-006,参数 op 的类型/单位/范围/默认值校验,边界值 + 非法值 + 默认值,enum/—/—–—/insert,NOT_RUN,Codex
+VR-DS02-006-04,EX-DS02-006,参数 known_p 的类型/单位/范围/默认值校验,边界值 + 非法值 + 默认值,bool/—/—–—/true,NOT_RUN,Codex
+VR-DS02-006-05,EX-DS02-006,4 组参考用例误差在容差内,逐用例比对,4/4 一致,NOT_RUN,Codex
+VR-DS02-006-06,EX-DS02-006,重复运行结果确定,同输入运行 10 次,状态/数值完全一致,NOT_RUN,Codex

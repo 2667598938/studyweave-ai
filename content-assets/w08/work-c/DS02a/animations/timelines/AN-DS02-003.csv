@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS02-003,B01,0,42,42,初始,"n=6,i=3",n=6，删除第 3 个元素 a3；后面的元素要补位。,先标记被删。,STEPPABLE,DESIGN_TIMING
+AN-DS02-003,B02,42,85,43,合法位置,1..6,1≤i≤n；空表 n=0 时无合法位置。,先校验。,STEPPABLE,DESIGN_TIMING
+AN-DS02-003,B03,85,128,43,保存,save,先保存被删元素 a3，便于返回。,别先覆盖。,STEPPABLE,DESIGN_TIMING
+AN-DS02-003,B04,128,170,42,前移,3 moves,a4→槽2，a5→槽3，a6→槽4；从被删位置开始往前移。,从前往后挪。,STEPPABLE,DESIGN_TIMING
+AN-DS02-003,B05,170,212,42,计数,3,前移个数 n−i=6−3=3。,不含被删元素。,STEPPABLE,DESIGN_TIMING
+AN-DS02-003,B06,212,255,43,更新,n=5,表长 n 变为 5；原槽 5 视为无效。,长度要减 1。,STEPPABLE,DESIGN_TIMING
+AN-DS02-003,B07,255,298,43,复杂度,O(1)/O(n),删除表尾 i=n 移动 0 个 O(1)；删除表头 i=1 移动 n−1 个 O(n)。,最好/最坏分开。,STEPPABLE,DESIGN_TIMING
+AN-DS02-003,B08,298,340,42,小结,safe,校验→保存→前移→n−1；空表/越界要拒绝。,先保存再覆盖。,STEPPABLE,DESIGN_TIMING

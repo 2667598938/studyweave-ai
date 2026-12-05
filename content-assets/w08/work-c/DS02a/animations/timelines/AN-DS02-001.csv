@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS02-001,B01,0,40,40,初始,n=4,a1→a2→a3→a4，n=4；先看首尾与中间元素的差别。,先定边界。,STEPPABLE,DESIGN_TIMING
+AN-DS02-001,B02,40,80,40,定义,definition,线性表是 n≥0 个同类型元素的有限序列。,有限+同类型。,STEPPABLE,DESIGN_TIMING
+AN-DS02-001,B03,80,120,40,前驱后继,a2,a2 的前驱 a1、后继 a3；中间元素各一个。,中间元素成对。,STEPPABLE,DESIGN_TIMING
+AN-DS02-001,B04,120,160,40,首尾,boundary,a1 无前驱，a4 无后继；边界不能硬套。,首尾各缺一个。,STEPPABLE,DESIGN_TIMING
+AN-DS02-001,B05,160,200,40,空表,n=0,n=0 是空表，不是“没有线性表”。,空表合法。,STEPPABLE,DESIGN_TIMING
+AN-DS02-001,B06,200,240,40,存储,impl,顺序表和链表都能实现同一线性关系。,逻辑≠存储。,STEPPABLE,DESIGN_TIMING
+AN-DS02-001,B07,240,280,40,操作,ops,Init/Length/Get/Insert/Delete/Locate 是常见操作。,操作围绕序列。,STEPPABLE,DESIGN_TIMING
+AN-DS02-001,B08,280,320,40,小结,safe,先看 n、首尾、前驱后继，再谈实现。,边界先画清。,STEPPABLE,DESIGN_TIMING
