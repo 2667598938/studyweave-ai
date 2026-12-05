@@ -20,6 +20,7 @@
 - [AUTH-A1 验证码发送与验证断线恢复](../project-management/c6/14-A1-OTP-RECOVERY.md)
 - [AUTH-A1 退出与设备替换断线恢复](../project-management/c6/15-A1-DEVICE-RECOVERY.md)
 - [C03 Java Core 一次性发送许可与预算预占](../project-management/c6/16-C03-CORE-SEND-ADMISSION.md)
+- [C03 Java Core 用量证据与平台成本结算](../project-management/c6/17-C03-CORE-USAGE-SETTLEMENT.md)
 
 ## 继承基线
 
@@ -34,4 +35,4 @@
 
 双亲合并 `a76eac6a0c911a07b57c2a40aa23083f2f2e70e5`，共同基线 `51fde7a0009908ce09ba416e2bf492981c486b8b`。源分支远端和本任务目录可验证。其它执行方未发布的本地工作树未暴露给本会话。当前由 Codex 在独立工作树写入统一分支，原分支成果不被覆盖。
 
-R11 已完成隔离回执恢复。C03 的 FastAPI 已接入隔离 Java Core/MySQL 原子发送许可与平台预算预占，真实结算及 YC 仍开放。R10 跨午夜与分周容量已通过开发者实测，PLAN-03 整项仍待交付。C5-TX 与 C5-EV 已完成隔离 MySQL 开发者实测，尚待独立复验。R8-07、R8-13 与 R8-03 已通过真实浏览器开发者验证。AUTH-A1 的回执、认证证明及设备替换凭据已绑定到原浏览器，注册、登录、验证码、退出和设备替换中断均已实测原回执恢复。下一切片接入 Java Core 用量证据及权威结算，并按 OWNER-18 与 ACCOUNT-03 原合同建设或对接唯一 YC 权威。每次实施前重核当前独立报告和授权边界。
+R11 和 C03 已实测 FastAPI 接入隔离 Java Core/MySQL 的一次性发送、平台预占、用量结算及原回执恢复。真实供应商及 YC 仍开放。R10 跨午夜与分周容量已通过开发者实测，PLAN-03 整项仍待交付。C5-TX 与 C5-EV 已完成隔离 MySQL 开发者实测，尚待独立复验。R8-07、R8-13 与 R8-03 已通过真实浏览器开发者验证。AUTH-A1 的回执、认证证明及设备替换凭据已绑定到原浏览器，注册、登录、验证码、退出和设备替换中断均已实测原回执恢复。下一切片按 OWNER-18 与 ACCOUNT-03 原合同建立唯一 YC 批次账本及发送事务的正额预占，保留资格、配额、独立验收与真实消费门。每次实施前重核当前独立报告和授权边界。

@@ -889,6 +889,7 @@
         "apps/ai/studyweave_ai/gateway_http.py",
         "apps/ai/studyweave_ai/core_admission_http.py",
         "apps/core/src/main/java/com/studyweave/gateway/GatewayAdmissionController.java",
+        "apps/core/src/main/java/com/studyweave/gateway/GatewayUsageSettlement.java",
         "apps/ai/studyweave_ai/discovery.py"
       ],
       "test_sources": [
@@ -896,10 +897,10 @@
         "apps/ai/tests/test_core_admission_http.py",
         "apps/ai/tests/test_discovery.py"
       ],
-      "evidence_commit": "e6c949c13255e0218fe8325339eb356e8a8055f9",
+      "evidence_commit": "6dd1b420820e233ed022f9c56937e5da76ba2759",
       "whole_task_tests": "PARTIAL",
       "independent_acceptance": "NOT_RUN",
-      "remaining": "FastAPI 已在隔离环境接通 Java Core 一次性发送许可。正式权威目录、模型广场、价格、外部授权及实际结算仍待接通。详见 project-management/c6/16-C03-CORE-SEND-ADMISSION.md。"
+      "remaining": "FastAPI 已在隔离环境接通 Java Core 发送许可、平台预算预占和原证据结算。正式目录、模型广场、费率发布、外部授权、YC 和独立验收仍待完成。详见 project-management/c6/17-C03-CORE-USAGE-SETTLEMENT.md。"
     },
     {
       "task_id": "AI-03",
@@ -1564,7 +1565,9 @@
         "apps/ai/studyweave_ai/budget.py",
         "apps/ai/studyweave_ai/gateway_request.py",
         "apps/core/src/main/java/com/studyweave/gateway/GatewaySendAdmission.java",
+        "apps/core/src/main/java/com/studyweave/gateway/GatewayUsageSettlement.java",
         "apps/core/src/main/resources/db/migration-a1/V22__gateway_send_admission.sql",
+        "apps/core/src/main/resources/db/migration-a1/V23__gateway_usage_evidence.sql",
         "apps/ai/studyweave_ai/attempt_outbox.py"
       ],
       "test_sources": [
@@ -1573,10 +1576,10 @@
         "apps/ai/tests/test_gateway_request.py",
         "apps/core/src/test/java/com/studyweave/gateway/GatewaySendAdmissionTest.java"
       ],
-      "evidence_commit": "e6c949c13255e0218fe8325339eb356e8a8055f9",
+      "evidence_commit": "6dd1b420820e233ed022f9c56937e5da76ba2759",
       "whole_task_tests": "PARTIAL",
       "independent_acceptance": "NOT_RUN",
-      "remaining": "R11-01 隔离回执恢复和 C03 Java Core 原子发送许可与平台预算预占已实测。权威预算配置、实际采购成本结算、YC 及独立验收待完成。详见 project-management/c6/16-C03-CORE-SEND-ADMISSION.md。"
+      "remaining": "隔离 Java Core 已实测原子许可、平台预占、持久结算、回执恢复与超额冻结。权威预算及费率配置、实际供应商成本和独立复核恢复、YC 与独立验收待完成。详见 project-management/c6/17-C03-CORE-USAGE-SETTLEMENT.md。"
     },
     {
       "task_id": "OWNER-13",
@@ -1736,7 +1739,7 @@
       "evidence_commit": "b1de572a1ac2eca76dae15f5b4d52ed014a05107",
       "whole_task_tests": "PARTIAL",
       "independent_acceptance": "NOT_RUN",
-      "remaining": "隔离测试已验证原回执重提。Java Core 的发送许可拒绝依赖正额 YC 的请求，直至唯一 YC 总账与预占、结算接线具备。正式账本、真实账务闭环和独立验收仍待完成。"
+      "remaining": "隔离 Java Core 已实测平台成本同证据重放，正额 YC 请求仍在发送前拒绝。唯一 YC 总账、合格批次预占、用户结算及独立验收仍待完成。详见 project-management/c6/17-C03-CORE-USAGE-SETTLEMENT.md。"
     },
     {
       "task_id": "OWNER-19",
