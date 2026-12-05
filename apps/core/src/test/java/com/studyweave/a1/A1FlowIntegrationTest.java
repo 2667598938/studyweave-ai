@@ -532,8 +532,8 @@ class A1FlowIntegrationTest {
         String eventKey = Ulid.next();
         String aggregateId = Ulid.next();
         jdbc.update("""
-                INSERT INTO a1_inbox (consumer, event_key, payload_digest, processed_at)
-                VALUES (?,?,?,?)
+                INSERT INTO a1_inbox (environment, consumer, event_key, payload_digest, processed_at, outcome)
+                VALUES ('local',?,?,?,?,'APPLIED')
                 """, OutboxRelay.CONSUMER, eventKey,
                 sha256Hex("{\"k\":\"original\"}"),
                 java.time.LocalDateTime.now(java.time.ZoneOffset.UTC));

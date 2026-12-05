@@ -57,6 +57,7 @@ final class IsolationGuard {
             "a1_inbox",
             "a1_projection_state",
             "a1_projection_gap",
+            "a1_projection_relay_lock",
             "a1_inbox_conflict",
             "plan_goals",
             "plan_tasks",

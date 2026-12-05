@@ -383,8 +383,8 @@ public class AuthService {
         String publicId = Ulid.next();
 
         jdbc.update("""
-                INSERT INTO a1_users (id, environment, public_id, status, created_at)
-                VALUES (?,?,?,'ACTIVE',?)
+                INSERT INTO a1_users (id, environment, public_id, status, created_at, projection_event_version)
+                VALUES (?,?,?,'ACTIVE',?,1)
                 """, userId, environment, publicId, toDb(now));
 
         try {
@@ -489,8 +489,8 @@ public class AuthService {
         jdbc.update("""
                 INSERT INTO a1_auth_sessions
                   (id, environment, user_id, identity_id, secret_digest, strength, state,
-                   version, idle_expires_at, absolute_expires_at, created_at, revoked_at)
-                VALUES (?,?,?,?,?,'EMAIL_LOW','ACTIVE',0,?,?,?,NULL)
+                   version, idle_expires_at, absolute_expires_at, created_at, revoked_at, projection_event_version)
+                VALUES (?,?,?,?,?,'EMAIL_LOW','ACTIVE',0,?,?,?,NULL,1)
                 """, sessionId, environment, identity.userId(), identity.id(),
                 secretDigest, toDb(idle), toDb(absolute), toDb(now));
 
@@ -587,7 +587,7 @@ public class AuthService {
                 "this account no longer needs a session replacement; authenticate again", 409);
 
         int revoked = jdbc.update("""
-                UPDATE a1_auth_sessions SET state = 'REVOKED', revoked_at = ?
+                UPDATE a1_auth_sessions SET state = 'REVOKED', revoked_at = ?, projection_event_version = 2
                 WHERE environment = ? AND id = ? AND user_id = ? AND state = 'ACTIVE'
                 """, toDb(now), environment, req.selectedSessionId(), userId);
         require(revoked == 1, "SESSION_NOT_ACTIVE",
@@ -600,8 +600,8 @@ public class AuthService {
         jdbc.update("""
                 INSERT INTO a1_auth_sessions
                   (id, environment, user_id, identity_id, secret_digest, strength, state,
-                   version, idle_expires_at, absolute_expires_at, created_at, revoked_at)
-                VALUES (?,?,?,?,?,'EMAIL_LOW','ACTIVE',0,?,?,?,NULL)
+                   version, idle_expires_at, absolute_expires_at, created_at, revoked_at, projection_event_version)
+                VALUES (?,?,?,?,?,'EMAIL_LOW','ACTIVE',0,?,?,?,NULL,1)
                 """, sessionId, environment, userId, identityId,
                 sha256("session:" + secret), toDb(idle), toDb(absolute), toDb(now));
 
@@ -710,7 +710,7 @@ public class AuthService {
         String sessionId = existing.isEmpty() ? null : String.valueOf(existing.get(0).get("id"));
 
         int changed = jdbc.update("""
-                UPDATE a1_auth_sessions SET state = 'REVOKED', revoked_at = ?
+                UPDATE a1_auth_sessions SET state = 'REVOKED', revoked_at = ?, projection_event_version = 2
                 WHERE environment = ? AND secret_digest = ? AND state = 'ACTIVE'
                 """, toDb(Instant.now()), environment, digest);
 

@@ -137,6 +137,55 @@ class A1PlanOwnershipMigrationTest {
         }
     }
 
+    @Test
+    void v18RetainsUnmappedCursorsAndBackfillsOnlyCorroboratedInboxScope() throws Exception {
+        try (Schema schema = new Schema()) {
+            schema.migrateTo("17");
+            try (Connection connection = schema.connect(); Statement s = connection.createStatement()) {
+                s.executeUpdate("""
+                        INSERT INTO a1_outbox (event_key,environment,aggregate_type,aggregate_id,aggregate_version,
+                                               event_type,payload,created_at)
+                        VALUES ('00000000000000000000000001','first','SESSION','00000000000000000000000100',
+                                1,'SESSION_CREATED','{}',UTC_TIMESTAMP(6)),
+                               ('00000000000000000000000002','second','SESSION','00000000000000000000000100',
+                                2,'SESSION_REVOKED','{}',UTC_TIMESTAMP(6))
+                        """);
+                s.executeUpdate("""
+                        INSERT INTO a1_inbox (consumer,event_key,payload_digest,processed_at)
+                        VALUES ('local-projection','00000000000000000000000001',SHA2('{}',256),UTC_TIMESTAMP(6)),
+                               ('local-projection','00000000000000000000000003',SHA2('{}',256),UTC_TIMESTAMP(6))
+                        """);
+                s.executeUpdate("""
+                        INSERT INTO a1_projection_state
+                          (consumer,aggregate_type,aggregate_id,applied_version,updated_at)
+                        VALUES ('local-projection','SESSION','00000000000000000000000100',2,UTC_TIMESTAMP(6))
+                        """);
+            }
+
+            List<String> migration = statements(resource("db/migration-a1/V18__a1_scoped_event_projection.sql"));
+            // Resume after creating the lock and changing the first inbox table.
+            int firstAlter = executeBoundaries(migration).get(1);
+            schema.applyPrefix(migration.subList(0, firstAlter));
+            schema.migrateHead();
+
+            try (Connection connection = schema.connect(); Statement s = connection.createStatement()) {
+                assertThat(count(s, """
+                        SELECT COUNT(*) FROM a1_inbox WHERE environment='first' AND outcome='LEGACY'
+                        AND event_key='00000000000000000000000001'
+                        """)).isEqualTo(1);
+                assertThat(count(s, """
+                        SELECT COUNT(*) FROM a1_inbox WHERE environment='' AND outcome='LEGACY'
+                        AND event_key='00000000000000000000000003'
+                        """)).isEqualTo(1);
+                assertThat(count(s, """
+                        SELECT COUNT(*) FROM a1_projection_state WHERE environment='' AND applied_version=2
+                        AND aggregate_id='00000000000000000000000100'
+                        """)).isEqualTo(1);
+                assertThat(count(s, "SELECT COUNT(*) FROM a1_projection_state WHERE environment<>''")).isZero();
+            }
+        }
+    }
+
     // --------------------------------------------------------------- schema
 
     private static final class Schema implements AutoCloseable {
