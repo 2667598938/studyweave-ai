@@ -1,0 +1,105 @@
+{
+ "schema": "w13d-ds07-consolidation/v1",
+ "total": 16,
+ "pass": 16,
+ "fail": 0,
+ "checks": [
+  {
+   "check_id": "CATALOG17",
+   "description": "17 条目录登记（含 012 OUT_OF_SCOPE）",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "K16",
+   "description": "16 个在生产知识点唯一",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "PACK3",
+   "description": "3 个 pack 覆盖 6/5/5",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "OUT1",
+   "description": "012 标记 OUT_OF_SCOPE 且不生产",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "COMMITS",
+   "description": "3 个分支/提交已记录",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "FILES",
+   "description": "三包文件合计 205",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "BYTES",
+   "description": "三包 manifest 字节合计 501874",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "VAL",
+   "description": "三包格式校验 20/19/19",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "EDGES",
+   "description": "15 条顺序先修边",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "BOUNDARY",
+   "description": "2 条跨包边界边",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "Q64",
+   "description": "64 个题目 ID 不重复",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "PENDING3",
+   "description": "3 条 Work B 待补登记",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "GITHUB6",
+   "description": "W13a GitHub 外部开源调研 6 仓库",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "STATUS",
+   "description": "全章未审核/不可导入",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "MAIN",
+   "description": "基准 main 未修改",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "INDEX_ONLY",
+   "description": "本包不复制正文/媒体",
+   "result": "PASS",
+   "detail": ""
+  }
+ ],
+ "status": "INDEX_ONLY / NOT_REVIEWED / NOT_IMPORTABLE"
+}

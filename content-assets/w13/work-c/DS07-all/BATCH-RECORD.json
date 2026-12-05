@@ -1,0 +1,66 @@
+{
+ "schema": "studyweave-batch-record/v1",
+ "batch": "W13d",
+ "subject": "DS07-all",
+ "scope": "K-DS07-001..K-DS07-017（012 OUT_OF_SCOPE）",
+ "producer": "Doubao-Work-C",
+ "base_commit": "08449e5cb1e7a3bd33598e3d66a16cf44fdaaff6",
+ "branch": "content/w13d-c-ds07-chapter-index",
+ "delivery_root": "content-assets/w13/work-c/DS07-all",
+ "file_count_manifest": 13,
+ "total_bytes_manifest": 19570,
+ "actual_quantities": {
+  "catalog_points": 17,
+  "knowledge_points": 16,
+  "out_of_scope": 1,
+  "packs": 3,
+  "chapter_index_rows": 17,
+  "coverage_rows": 16,
+  "pack_rows": 3,
+  "cross_pack_links": 2,
+  "graph_nodes": 16,
+  "graph_edges": 15,
+  "question_ids": 64,
+  "pending_relations": 3,
+  "external_open_source_repos": 6,
+  "backlog_items": 5,
+  "validation_checks": 16
+ },
+ "completed_tasks": [
+  "17 条目录登记/16 点章节索引",
+  "三包覆盖/提交定位",
+  "2 条包边界",
+  "16 节点/15 边图谱",
+  "章节一致性校验",
+  "012 OUT_OF_SCOPE 显式登记"
+ ],
+ "unfinished_tasks": [
+  "Work B DS07 正文/公式",
+  "媒体实现",
+  "64 题专家审核",
+  "012 范围复核",
+  "最终 55 批审计/导入"
+ ],
+ "pending_review": [
+  "16 点索引",
+  "三包提交 SHA",
+  "15 条先修边",
+  "2 条跨包链接",
+  "5 项章节待办"
+ ],
+ "dependency_gaps": [
+  "Work B DS07 body pending（003/008/016）",
+  "媒体未实现",
+  "题库未审核",
+  "导入契约未冻结"
+ ],
+ "validation": {
+  "file": "quality/consolidation-validation.json",
+  "total": 16,
+  "passed": 16,
+  "failed": 0,
+  "scope": "章节索引一致性；不含学科验收"
+ },
+ "status": "MERGED_INDEX_ONLY / NOT_REVIEWED / NOT_IMPORTABLE",
+ "next_batch": "W14：下一章起点确认（等待 Work A 交接）"
+}
