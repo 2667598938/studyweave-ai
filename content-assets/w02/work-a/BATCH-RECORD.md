@@ -16,8 +16,8 @@
 | 基准提交 | `607414ec4f7b90748fac10b6479162062aa9559c`（W01-A HEAD） |
 | 产出目录 | `content-assets/w02/work-a/` |
 | 批次状态 | DRAFT / NOT_REVIEWED / NOT_IMPORTABLE |
-| 内容提交 SHA | `PENDING_CONTENT_COMMIT`（提交后回填） |
-| 记录提交 SHA | `PENDING_RECORD_COMMIT`（回读后回填） |
+| 内容提交 SHA | `18da085acab5a10f6139de94e448dda392951ff4` |
+| 记录提交 SHA | `PENDING_RECORD_COMMIT`（本记录提交后回填） |
 
 ## 二、交付文件与实际数量
 
