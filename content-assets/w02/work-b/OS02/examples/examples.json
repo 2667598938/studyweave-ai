@@ -1,0 +1,502 @@
+{
+  "schema": "sw.os02.examples.v1",
+  "chapter_id": "OS02",
+  "chapter_title": "进程、线程与调度（W02a 子集）",
+  "version": "R2",
+  "updated_at": "2026-12-05",
+  "status": "DRAFT",
+  "source_policy": "ALL_EXAMPLES_ARE_ORIGINAL_NOT_PAST_EXAM_QUESTIONS",
+  "scope_note": "仅 K-OS02-001…005，共 20 题；真题映射另行登记，不混入本题集。",
+  "items": [
+    {
+      "example_id": "E-OS02-001-01",
+      "knowledge_id": "K-OS02-001",
+      "title": "PCB 与内核栈容量估算",
+      "type": "calculation",
+      "layer": "E",
+      "difficulty": "基础",
+      "stem": "某内核为 PCB 与内核栈预留 32 MiB；PCB 每进程 1.5 KiB，内核栈 8 KiB，页表另占每进程 2 KiB。求并发进程上界。",
+      "answer": "约 2849 个进程。",
+      "solution_steps": [
+        "单进程开销 1.5+8+2=11.5 KiB；K=32768 KiB。",
+        "N=floor(32768/11.5)=2849；回乘 2849×11.5=32763.5 KiB，余 4.5 KiB 不足一个进程。",
+        "若漏算页表，会得到偏大的 3480，属于典型口径错误。"
+      ],
+      "formula_refs": [
+        "F-OS02-001"
+      ],
+      "misconception_targets": [
+        "M-OS02-001-05"
+      ],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 6
+    },
+    {
+      "example_id": "E-OS02-001-02",
+      "knowledge_id": "K-OS02-001",
+      "title": "PCB 字段归类",
+      "type": "classification",
+      "layer": "E",
+      "difficulty": "基础",
+      "stem": "把字段归入 PCB 五类信息：优先级、页表基址、程序计数器、父进程 PID、退出码、打开文件表指针。",
+      "answer": "调度；资源与管理；上下文；标识；状态；资源与管理。",
+      "solution_steps": [
+        "优先级决定下一个选谁→调度信息。",
+        "页表基址与文件表指针是资源→资源与管理信息。",
+        "PC 是恢复执行所需→上下文信息。",
+        "PPID 标识父子关系→标识信息。",
+        "退出码在终止态保留→状态信息。"
+      ],
+      "formula_refs": [],
+      "misconception_targets": [
+        "M-OS02-001-01"
+      ],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 6
+    },
+    {
+      "example_id": "E-OS02-001-03",
+      "knowledge_id": "K-OS02-001",
+      "title": "PCB 开销占比",
+      "type": "calculation",
+      "layer": "E",
+      "difficulty": "基础",
+      "stem": "系统常驻内存 512 MiB，PCB 与内核栈合计 48 MiB。求占比；若进程数翻倍、其它不变，占比变为多少？",
+      "answer": "9.375%；18.75%。",
+      "solution_steps": [
+        "η=48/512=0.09375=9.375%。",
+        "翻倍后 96/512=18.75%。",
+        "结论：PCB 开销随进程数线性增长，不能忽略。"
+      ],
+      "formula_refs": [
+        "F-OS02-001c"
+      ],
+      "misconception_targets": [],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 6
+    },
+    {
+      "example_id": "E-OS02-001-04",
+      "knowledge_id": "K-OS02-001",
+      "title": "PID 位宽与驻留约束",
+      "type": "calculation",
+      "layer": "E",
+      "difficulty": "进阶",
+      "stem": "PID 位宽 15 位、保留 1 个编号；系统稳态驻留 10000 个进程。问 PID 是否够用？若创建率提高 4 倍呢？",
+      "answer": "当前够用（32767 个编号）；提高 4 倍后驻留约 40000，编号不够。",
+      "solution_steps": [
+        "可用编号 2^15−1=32767。",
+        "当前 10000<32767，余量约 3.2 倍。",
+        "创建率×4、寿命不变→驻留约 40000>32767，必须先回收或加宽位宽。"
+      ],
+      "formula_refs": [
+        "F-OS02-001b"
+      ],
+      "misconception_targets": [
+        "M-OS02-001-04"
+      ],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 6
+    },
+    {
+      "example_id": "E-OS02-002-01",
+      "knowledge_id": "K-OS02-002",
+      "title": "迁移序列纠错",
+      "type": "analysis",
+      "layer": "E",
+      "difficulty": "基础",
+      "stem": "判断序列：new→ready→running→blocked→running→ready→running→terminated，指出第一处非法边。",
+      "answer": "第 4 步 blocked→running 非法；应先 blocked→ready，再 ready→running。",
+      "solution_steps": [
+        "逐边对照五态合法集合。",
+        "阻塞进程不在就绪队列，不能被调度。",
+        "正确序列：new→ready→running→blocked→ready→running→ready→running→terminated。"
+      ],
+      "formula_refs": [
+        "F-OS02-002"
+      ],
+      "misconception_targets": [
+        "M-OS02-002-01"
+      ],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 6
+    },
+    {
+      "example_id": "E-OS02-002-02",
+      "knowledge_id": "K-OS02-002",
+      "title": "事件到迁移的映射",
+      "type": "classification",
+      "layer": "E",
+      "difficulty": "基础",
+      "stem": "标注迁移：时间片用完、请求键盘输入、键盘输入完成、调用 exit、内存紧张被换出、被换出进程被激活。",
+      "answer": "running→ready；running→blocked；blocked→ready；running→terminated；ready→ready-susp（或 blocked→blocked-susp）；ready-susp→ready。",
+      "solution_steps": [
+        "先判断事件由谁发起：时钟/中断/进程/内核中级调度。",
+        "抢占只到就绪；阻塞必须等事件；唤醒只到就绪；激活只到就绪。"
+      ],
+      "formula_refs": [],
+      "misconception_targets": [
+        "M-OS02-002-02",
+        "M-OS02-002-04"
+      ],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 6
+    },
+    {
+      "example_id": "E-OS02-002-03",
+      "knowledge_id": "K-OS02-002",
+      "title": "状态计数自洽性",
+      "type": "calculation",
+      "layer": "E",
+      "difficulty": "基础",
+      "stem": "单 CPU 系统共 10 个进程：运行 2、就绪 5、阻塞 3。判断是否可能；若不可能，给出一个自洽分布。",
+      "answer": "不可能：单 CPU 运行至多 1。自洽例：运行 1、就绪 6、阻塞 3。",
+      "solution_steps": [
+        "单 CPU 不变量 |running|≤1。",
+        "状态计数和必须等于 N=10。",
+        "改为运行 1、就绪 6、阻塞 3：和=10，且运行唯一。"
+      ],
+      "formula_refs": [
+        "F-OS02-002b"
+      ],
+      "misconception_targets": [
+        "M-OS02-002-06"
+      ],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 6
+    },
+    {
+      "example_id": "E-OS02-002-04",
+      "knowledge_id": "K-OS02-002",
+      "title": "挂起数量与状态变化",
+      "type": "calculation",
+      "layer": "E",
+      "difficulty": "进阶",
+      "stem": "内存最多容纳 8 个进程，现有 12 个，其中 5 个阻塞。至少挂起几个？挂起阻塞进程后状态如何变化？",
+      "answer": "至少 4 个；阻塞进程变为 blocked-susp，事件完成后转 ready-susp，激活后转 ready。",
+      "solution_steps": [
+        "N−M=12−8=4。",
+        "挂起不改变等待原因，只改变驻留性。",
+        "blocked→blocked-susp；事件完成→ready-susp；激活→ready。"
+      ],
+      "formula_refs": [
+        "F-OS02-002c"
+      ],
+      "misconception_targets": [
+        "M-OS02-002-04"
+      ],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 6
+    },
+    {
+      "example_id": "E-OS02-003-01",
+      "knowledge_id": "K-OS02-003",
+      "title": "连续 fork 计数",
+      "type": "calculation",
+      "layer": "E",
+      "difficulty": "基础",
+      "stem": "一个进程连续 fork 5 次，父子都继续。最终进程总数与新建数各是多少？",
+      "answer": "总数 32，新建 31。",
+      "solution_steps": [
+        "每次 fork 翻倍：1→2→4→8→16→32。",
+        "新建数=总数−初始 1=31。",
+        "若某分支提前 exit，则该分支不再分叉，不能直接用 2^n。"
+      ],
+      "formula_refs": [
+        "F-OS02-003"
+      ],
+      "misconception_targets": [
+        "M-OS02-003-03"
+      ],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 6
+    },
+    {
+      "example_id": "E-OS02-003-02",
+      "knowledge_id": "K-OS02-003",
+      "title": "printf 调用与缓冲输出",
+      "type": "calculation",
+      "layer": "E",
+      "difficulty": "进阶",
+      "stem": "循环 4 轮，每轮先 printf(\"A\") 再 fork，父子都继续。问 printf 调用次数；若从不 fflush，最终输出多少个 A？",
+      "answer": "调用 15 次；输出 64 个 A。",
+      "solution_steps": [
+        "第 i 轮有 2^{i-1} 个进程各调用一次，和=2^4−1=15。",
+        "不刷新时缓冲随 fork 复制；最终 16 个进程各持有 4 个 A，共 64。",
+        "若每轮 fflush，输出等于调用次数 15；若行缓冲且输出换行，也等于 15。"
+      ],
+      "formula_refs": [
+        "F-OS02-003b"
+      ],
+      "misconception_targets": [
+        "M-OS02-003-04"
+      ],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 6
+    },
+    {
+      "example_id": "E-OS02-003-03",
+      "knowledge_id": "K-OS02-003",
+      "title": "fork 返回值与失败分支",
+      "type": "code_analysis",
+      "layer": "E",
+      "difficulty": "基础",
+      "stem": "代码：p=fork(); if(p==0) printf(\"child\"); else printf(\"parent\"); 正常与失败时分别输出什么？",
+      "answer": "正常：子输出 child，父输出 parent；失败：只输出 parent，且没有子进程。",
+      "solution_steps": [
+        "父返回子 PID>0→else。",
+        "子返回 0→if。",
+        "失败返回 −1<0→也进入 else，需单独判断 errno。"
+      ],
+      "formula_refs": [],
+      "misconception_targets": [
+        "M-OS02-003-02"
+      ],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 6
+    },
+    {
+      "example_id": "E-OS02-003-04",
+      "knowledge_id": "K-OS02-003",
+      "title": "僵尸耗尽 PID 的时间",
+      "type": "calculation",
+      "layer": "E",
+      "difficulty": "进阶",
+      "stem": "服务每秒创建 100 个子进程，子进程立即 exit，父进程从不 wait；PID 空间 32768。约多久后无法创建？",
+      "answer": "约 328 秒（约 5.5 分钟）。",
+      "solution_steps": [
+        "每个子进程留下一个僵尸，占 1 个 PID。",
+        "32768/100=327.68 秒。",
+        "修复：父进程 wait/waitpid，或 SIGCHLD 处理；双 fork 也可。"
+      ],
+      "formula_refs": [
+        "F-OS02-003c"
+      ],
+      "misconception_targets": [
+        "M-OS02-003-04"
+      ],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 6
+    },
+    {
+      "example_id": "E-OS02-004-01",
+      "knowledge_id": "K-OS02-004",
+      "title": "有界缓冲的阻塞判断",
+      "type": "analysis",
+      "layer": "E",
+      "difficulty": "基础",
+      "stem": "容量 k=8，当前 n=8。生产者与消费者分别在 P 哪个信号量时阻塞？取走一条后谁被唤醒？",
+      "answer": "生产者 P(empty) 阻塞；消费者 P(full) 可成功。取走后 n=7，V(empty) 唤醒一个生产者。",
+      "solution_steps": [
+        "empty=k−n=0，full=n=8。",
+        "P(empty) 减到负→阻塞；P(full) 成功→取一条。",
+        "取走后 V(empty) 增 1，唤醒等待的生产者。"
+      ],
+      "formula_refs": [
+        "F-OS02-004"
+      ],
+      "misconception_targets": [
+        "M-OS02-004-01"
+      ],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 6
+    },
+    {
+      "example_id": "E-OS02-004-02",
+      "knowledge_id": "K-OS02-004",
+      "title": "管道 EOF 条件",
+      "type": "analysis",
+      "layer": "E",
+      "difficulty": "进阶",
+      "stem": "父 pipe 后 fork，父子都保留读端和写端；父写一条后不关闭写端。子进程能读到 EOF 吗？如何修正？",
+      "answer": "不能。必须关闭所有多余写端：父关读端、子关写端，父写完关闭自己的写端，子才读到 EOF。",
+      "solution_steps": [
+        "EOF 条件是所有写端关闭。",
+        "父子各持一份写端，任一份未关都不会 EOF。",
+        "正确做法：父 close(fd[0])，子 close(fd[1])；父写完 close(fd[1])。"
+      ],
+      "formula_refs": [
+        "F-OS02-004b"
+      ],
+      "misconception_targets": [
+        "M-OS02-004-02"
+      ],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 6
+    },
+    {
+      "example_id": "E-OS02-004-03",
+      "knowledge_id": "K-OS02-004",
+      "title": "标准信号合并",
+      "type": "analysis",
+      "layer": "E",
+      "difficulty": "基础",
+      "stem": "进程一秒内收到 100 次 SIGUSR1，handler 只执行 1 次，是否异常？如何可靠计数？",
+      "answer": "正常：标准信号不排队，pending 只有一位。可靠计数需实时信号排队或改用其它 IPC。",
+      "solution_steps": [
+        "标准信号同编号多次只置一个 pending 位。",
+        "递送一次后位清零，后续同编号再置位。",
+        "实时信号（SIGRTMIN 起）可排队，配 SA_SIGINFO 可计数。"
+      ],
+      "formula_refs": [
+        "F-OS02-004c"
+      ],
+      "misconception_targets": [
+        "M-OS02-004-03"
+      ],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 6
+    },
+    {
+      "example_id": "E-OS02-004-04",
+      "knowledge_id": "K-OS02-004",
+      "title": "共享内存的同步缺陷",
+      "type": "analysis",
+      "layer": "E",
+      "difficulty": "进阶",
+      "stem": "两进程共享一个结构体，A 写、B 轮询标志位读取，未用锁与内存屏障。可能出什么问题？如何修？",
+      "answer": "可能先看到标志再看到数据（重排），读到半更新；忙等浪费 CPU。应加互斥锁+条件变量，或原子标志+内存序。",
+      "solution_steps": [
+        "编译器和 CPU 可重排普通读写。",
+        "标志与数据不是原子整体。",
+        "用 pthread_mutex/cond 或 C11 atomic 的 release/acquire。"
+      ],
+      "formula_refs": [],
+      "misconception_targets": [
+        "M-OS02-004-01"
+      ],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 6
+    },
+    {
+      "example_id": "E-OS02-005-01",
+      "knowledge_id": "K-OS02-005",
+      "title": "线程资源共享判断",
+      "type": "classification",
+      "layer": "E",
+      "difficulty": "基础",
+      "stem": "判断私有/共享：PC、堆、栈、全局变量、打开文件表、errno、信号处理函数。",
+      "answer": "私有：PC、栈、errno；共享：堆、全局变量、打开文件表、信号处理函数。",
+      "solution_steps": [
+        "执行上下文（PC/栈/TLS）私有。",
+        "地址空间与进程级资源（堆/全局/fd/handler）共享。",
+        "信号掩码可线程私有，但 handler 表是进程级。"
+      ],
+      "formula_refs": [],
+      "misconception_targets": [
+        "M-OS02-005-02"
+      ],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 6
+    },
+    {
+      "example_id": "E-OS02-005-02",
+      "knowledge_id": "K-OS02-005",
+      "title": "线程栈总量估算",
+      "type": "calculation",
+      "layer": "E",
+      "difficulty": "基础",
+      "stem": "200 个线程，每线程栈 8 MiB，保护页 4 KiB，共享区 100 MiB。求虚拟地址需求。",
+      "answer": "约 1700.78 MiB（约 1.66 GiB）。",
+      "solution_steps": [
+        "每线程 8 MiB+4 KiB=8.00390625 MiB。",
+        "200×8.00390625=1600.78125 MiB。",
+        "加共享区 100 MiB=1700.78125 MiB；物理页按需分配，不等于实际占用。"
+      ],
+      "formula_refs": [
+        "F-OS02-005"
+      ],
+      "misconception_targets": [
+        "M-OS02-005-06"
+      ],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 6
+    },
+    {
+      "example_id": "E-OS02-005-03",
+      "knowledge_id": "K-OS02-005",
+      "title": "一对一模型的线程上界",
+      "type": "calculation",
+      "layer": "E",
+      "difficulty": "进阶",
+      "stem": "内核为线程栈与 TCB 预留 64 MiB，单线程内核开销 16 KiB。求线程数上界；用户栈是否受此式约束？",
+      "answer": "4096 个线程；用户栈不受此式约束，受进程虚拟地址空间约束。",
+      "solution_steps": [
+        "64 MiB=65536 KiB；65536/16=4096。",
+        "该式只算内核侧开销。",
+        "每线程用户栈 8 MiB 时，4096 线程需 32 GiB 虚拟地址，通常先触顶。"
+      ],
+      "formula_refs": [
+        "F-OS02-005b"
+      ],
+      "misconception_targets": [
+        "M-OS02-005-03"
+      ],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 6
+    },
+    {
+      "example_id": "E-OS02-005-04",
+      "knowledge_id": "K-OS02-005",
+      "title": "模型选择",
+      "type": "design",
+      "layer": "E",
+      "difficulty": "进阶",
+      "stem": "进程要同时处理 4 个阻塞式网络连接，要求一个连接慢不影响其它连接，并利用 4 核。选哪种线程模型？",
+      "answer": "一对一（或至少 4 个内核线程的多对多）。",
+      "solution_steps": [
+        "多对一：一个阻塞系统调用卡住整个进程，且不能多核并行。",
+        "一对一：每连接一线程，阻塞互不影响，可并行；代价是内核资源。",
+        "连接数极大时改用事件循环+少量线程，避免栈耗尽。"
+      ],
+      "formula_refs": [
+        "F-OS02-005c"
+      ],
+      "misconception_targets": [
+        "M-OS02-005-04"
+      ],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 6
+    },
+    {
+      "example_id": "E-OS02-005-05",
+      "knowledge_id": "K-OS02-005",
+      "title": "多线程 fork 的线程数",
+      "type": "analysis",
+      "layer": "E",
+      "difficulty": "基础",
+      "stem": "8 线程进程调用 fork，子进程有几个线程？子进程到 exec 前有什么调用约束？",
+      "answer": "1 个线程；只能调用 async-signal-safe 函数。",
+      "solution_steps": [
+        "POSIX：fork 只复制调用线程。",
+        "其它线程持有的锁在子进程中可能无人解锁。",
+        "子进程应立即 exec，或只用 async-signal-safe 函数。"
+      ],
+      "formula_refs": [],
+      "misconception_targets": [
+        "M-OS02-005-05"
+      ],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 6
+    },
+    {
+      "example_id": "E-OS02-005-06",
+      "knowledge_id": "K-OS02-005",
+      "title": "同进程与跨进程切换",
+      "type": "comparison",
+      "layer": "E",
+      "difficulty": "进阶",
+      "stem": "比较同进程两线程切换与跨进程切换，指出哪些动作前者可省。",
+      "answer": "前者不换页表基址、不切换地址空间、TLB 影响小；仍需保存/恢复寄存器与栈。",
+      "solution_steps": [
+        "切换本质是保存旧上下文、恢复新上下文。",
+        "地址空间相同→页表基址不变。",
+        "跨进程还需换页表、可能冲刷 TLB、切换内核栈。"
+      ],
+      "formula_refs": [],
+      "misconception_targets": [],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 6
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{"card_id": "FC-OS02-001-01", "knowledge_id": "K-OS02-001", "front": "PCB 的五类信息是什么？", "back": "标识、状态、上下文、调度、资源与管理。", "tags": ["PCB", "高频"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS02-001-02", "knowledge_id": "K-OS02-001", "front": "PCB 为什么必须常驻内核空间？", "back": "PCB 决定谁能运行、以何权限运行、访问哪些页；用户可写会破坏隔离。", "tags": ["保护", "辨析"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS02-001-03", "knowledge_id": "K-OS02-001", "front": "僵尸进程是否还有 PCB？", "back": "有。终止后 PCB 保留退出码，等待父进程 wait 回收。", "tags": ["僵尸", "高频"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS02-001-04", "knowledge_id": "K-OS02-001", "front": "并发进程上界的容量公式？", "back": "N_max=⌊K/(s+k)⌋；K 为 PCB 与内核栈可用内存，s/k 为单进程开销。", "tags": ["计算", "公式"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS02-001-05", "knowledge_id": "K-OS02-001", "front": "PCB 与 TCB 的分工？", "back": "PCB 管进程资源与状态，TCB 管线程 PC/寄存器/栈。", "tags": ["辨析"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS02-001-06", "knowledge_id": "K-OS02-001", "front": "PCB 与进程映像的区别？", "back": "映像是内容（地址空间+内核结构），PCB 是其中的控制信息；映像可换出，PCB 常驻。", "tags": ["辨析"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS02-002-01", "knowledge_id": "K-OS02-002", "front": "五态模型的六条合法边？", "back": "new→ready、ready→running、running→ready、running→blocked、blocked→ready、running→terminated。", "tags": ["状态", "高频"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS02-002-02", "knowledge_id": "K-OS02-002", "front": "被唤醒后进程直接运行吗？", "back": "不。blocked→ready，需调度器选中才 ready→running。", "tags": ["唤醒", "易错"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS02-002-03", "knowledge_id": "K-OS02-002", "front": "时间片到期属于哪种迁移？", "back": "running→ready（抢占），不是阻塞。", "tags": ["抢占", "易错"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS02-002-04", "knowledge_id": "K-OS02-002", "front": "阻塞与挂起有何区别？", "back": "阻塞=等待事件；挂起=映像不在主存。二者正交，可同时成立。", "tags": ["挂起", "辨析"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS02-002-05", "knowledge_id": "K-OS02-002", "front": "七态比五态多了哪两个状态与哪些边？", "back": "挂起就绪、挂起阻塞；ready↔ready-susp、blocked↔blocked-susp、blocked-susp→ready-susp、激活回 ready/blocked。", "tags": ["七态"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS02-002-06", "knowledge_id": "K-OS02-002", "front": "单 CPU 的运行为何至多一个？", "back": "一个核同一时刻只能执行一个上下文；多核则每核至多一个。", "tags": ["不变量"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS02-003-01", "knowledge_id": "K-OS02-003", "front": "fork 的返回值如何分工？", "back": "父返回子 PID（>0），子返回 0，失败返回 −1。", "tags": ["fork", "高频"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS02-003-02", "knowledge_id": "K-OS02-003", "front": "n 次连续 fork 后有多少进程？", "back": "2^n 个；新建 2^n−1 个。", "tags": ["计算", "高频"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS02-003-03", "knowledge_id": "K-OS02-003", "front": "exec 会改变 PID 吗？", "back": "不会。exec 替换映像，PID 与父子关系保留。", "tags": ["exec", "易错"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS02-003-04", "knowledge_id": "K-OS02-003", "front": "僵尸与孤儿的区别？", "back": "僵尸=子死父未 wait；孤儿=父先死，子被 init 收养。", "tags": ["辨析"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS02-003-05", "knowledge_id": "K-OS02-003", "front": "为什么 printf 调用次数可能不等于输出份数？", "back": "stdio 缓冲随 fork 复制，未刷新时同一内容被多个进程各输出一次。", "tags": ["fork", "缓冲"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS02-003-06", "knowledge_id": "K-OS02-003", "front": "父进程不 wait 会怎样？", "back": "子进程成僵尸，累积占用 PID/PCB，最终无法创建新进程。", "tags": ["僵尸"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS02-004-01", "knowledge_id": "K-OS02-004", "front": "共享存储为什么必须自带同步？", "back": "内核不介入每次读写，并发写会产生数据竞争。", "tags": ["共享存储", "易错"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS02-004-02", "knowledge_id": "K-OS02-004", "front": "管道何时读到 EOF？", "back": "所有写端关闭后；只要还有一个写端未关就不会 EOF。", "tags": ["管道", "高频"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS02-004-03", "knowledge_id": "K-OS02-004", "front": "写端向已关闭读端的管道写会怎样？", "back": "收到 SIGPIPE（默认终止），或 write 返回 EPIPE。", "tags": ["管道"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS02-004-04", "knowledge_id": "K-OS02-004", "front": "标准信号为何会丢失？", "back": "pending 是位图，同一编号多次产生合并为一位；实时信号可排队。", "tags": ["信号", "高频"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS02-004-05", "knowledge_id": "K-OS02-004", "front": "信号处理函数为什么不能 printf？", "back": "printf 非异步信号安全，可能死锁/崩溃；应只用 write/_exit 等。", "tags": ["信号", "易错"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS02-004-06", "knowledge_id": "K-OS02-004", "front": "有界缓冲的两个阻塞边界？", "back": "n=k 时生产者 P(empty) 阻塞；n=0 时消费者 P(full) 阻塞。", "tags": ["同步", "计算"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS02-005-01", "knowledge_id": "K-OS02-005", "front": "线程私有与共享的资源各有哪些？", "back": "私有：PC、寄存器、栈、TLS；共享：地址空间、堆、全局、fd、handler。", "tags": ["线程", "高频"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS02-005-02", "knowledge_id": "K-OS02-005", "front": "三种线程映射模型？", "back": "多对一、一对一、多对多（含两级模型）。", "tags": ["模型"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS02-005-03", "knowledge_id": "K-OS02-005", "front": "多对一为何不能多核并行？", "back": "内核只见一个调度实体，同一时刻只能在一个核上运行。", "tags": ["模型", "易错"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS02-005-04", "knowledge_id": "K-OS02-005", "front": "同进程线程切换省了什么？", "back": "不换页表基址、不换地址空间，TLB 影响小；仍要换寄存器与栈。", "tags": ["切换", "辨析"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS02-005-05", "knowledge_id": "K-OS02-005", "front": "多线程进程 fork 后有几个线程？", "back": "1 个（调用 fork 的线程副本）；到 exec 前只能 async-signal-safe。", "tags": ["fork", "线程"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS02-005-06", "knowledge_id": "K-OS02-005", "front": "并发与并行的区别？", "back": "并发可单核交替；并行需多核同时执行。", "tags": ["概念"], "layer": "E", "difficulty": "基础"}

@@ -1,0 +1,603 @@
+{
+  "schema": "sw.os02.formulas.v1",
+  "chapter_id": "OS02",
+  "chapter_title": "进程、线程与调度（W02a 子集）",
+  "version": "R2",
+  "updated_at": "2026-12-05",
+  "status": "DRAFT",
+  "check_policy": "SELF_CHECK_ONLY_NOT_INDEPENDENT_REVIEW",
+  "scope_note": "仅覆盖 K-OS02-001…005；006…015 的公式在 W02b/W02c 生产，编号延续，不重定义。",
+  "formulas": [
+    {
+      "label": "F-OS02-001",
+      "knowledge_id": "K-OS02-001",
+      "title": "PCB 常驻内存约束下的并发进程上界",
+      "tex": "N_{\\max}=\\left\\lfloor\\frac{K}{s+k}\\right\\rfloor",
+      "variables": [
+        {
+          "symbol": "K",
+          "meaning": "可用于 PCB 与内核栈的常驻内存",
+          "unit": "B"
+        },
+        {
+          "symbol": "s",
+          "meaning": "单进程 PCB 大小",
+          "unit": "B"
+        },
+        {
+          "symbol": "k",
+          "meaning": "单进程内核栈大小",
+          "unit": "B"
+        },
+        {
+          "symbol": "Nmax",
+          "meaning": "驻留进程数上界",
+          "unit": "个"
+        }
+      ],
+      "conditions": "PCB 与内核栈常驻；大小固定；无交换；忽略页表等其它每进程开销。",
+      "derivation_summary": "N 个进程占用 N(s+k) 字节，由 N(s+k)≤K 取整得上界；余量小于 s+k，故在模型内是紧的。",
+      "unit_note": "符号单位见 variables；比例类为无量纲。",
+      "source_refs": [
+        "SRC-001#2.2",
+        "SRC-002#Ch.4"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "代数推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS02-001-01"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS02-001b",
+      "knowledge_id": "K-OS02-001",
+      "title": "PID 编号空间上界",
+      "tex": "N_{\\text{pid}}=2^{b}-r",
+      "variables": [
+        {
+          "symbol": "b",
+          "meaning": "PID 位宽",
+          "unit": "bit"
+        },
+        {
+          "symbol": "r",
+          "meaning": "保留编号数",
+          "unit": "个"
+        },
+        {
+          "symbol": "Npid",
+          "meaning": "可分配编号数",
+          "unit": "个"
+        }
+      ],
+      "conditions": "PID 为 b 位无符号编号；保留 r 个编号不可分配；不考虑命名空间。",
+      "derivation_summary": "位宽 b 可表示 2^b 个编号，扣除保留编号得可用数；只约束编号，不约束驻留。",
+      "unit_note": "符号单位见 variables；比例类为无量纲。",
+      "source_refs": [
+        "SRC-001#2.2"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "代数推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS02-001-04"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS02-001c",
+      "knowledge_id": "K-OS02-001",
+      "title": "PCB 与内核栈的内存占比",
+      "tex": "\\eta=\\frac{K}{M}\\times100\\%",
+      "variables": [
+        {
+          "symbol": "M",
+          "meaning": "系统常驻内存总量",
+          "unit": "B"
+        },
+        {
+          "symbol": "K",
+          "meaning": "PCB 与内核栈总占用",
+          "unit": "B"
+        },
+        {
+          "symbol": "η",
+          "meaning": "占比",
+          "unit": "%"
+        }
+      ],
+      "conditions": "K 与 M 单位一致；只统计 PCB 与内核栈，不含页表与文件表。",
+      "derivation_summary": "占比定义为部分除以总量；用于评估进程规模对内存的压力。",
+      "unit_note": "符号单位见 variables；比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "代数推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS02-001-03"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS02-002",
+      "knowledge_id": "K-OS02-002",
+      "title": "五态模型合法迁移集合",
+      "tex": "E_5=\\{(\\text{new},\\text{ready}),(\\text{ready},\\text{running}),(\\text{running},\\text{ready}),(\\text{running},\\text{blocked}),(\\text{blocked},\\text{ready}),(\\text{running},\\text{terminated})\\}",
+      "variables": [
+        {
+          "symbol": "E5",
+          "meaning": "合法有向边集合",
+          "unit": "集合"
+        },
+        {
+          "symbol": "S",
+          "meaning": "五态状态集合",
+          "unit": "集合"
+        }
+      ],
+      "conditions": "单 CPU；五态模型；不考虑挂起；每次迁移只走一条边。",
+      "derivation_summary": "由创建、调度、抢占、阻塞、唤醒、终止六类事件穷举得到；阻塞不可直达运行。",
+      "unit_note": "符号单位见 variables；比例类为无量纲。",
+      "source_refs": [
+        "SRC-001#2.2"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "代数推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS02-002-01"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS02-002b",
+      "knowledge_id": "K-OS02-002",
+      "title": "状态计数守恒",
+      "tex": "\\sum_{s\\in S} n_s=N,\\qquad n_s\\ge0",
+      "variables": [
+        {
+          "symbol": "N",
+          "meaning": "进程总数",
+          "unit": "个"
+        },
+        {
+          "symbol": "ns",
+          "meaning": "处于状态 s 的进程数",
+          "unit": "个"
+        },
+        {
+          "symbol": "S",
+          "meaning": "所用状态集合",
+          "unit": "集合"
+        }
+      ],
+      "conditions": "每个进程恰处于一个状态；状态互斥；不重复计数。",
+      "derivation_summary": "状态是 PCB 的单值字段，进程集合被状态划分，故各状态计数之和等于总数。",
+      "unit_note": "符号单位见 variables；比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "代数推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS02-002-03"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS02-002c",
+      "knowledge_id": "K-OS02-002",
+      "title": "挂起数量下界",
+      "tex": "N_{\\text{susp}}\\ge N-M",
+      "variables": [
+        {
+          "symbol": "N",
+          "meaning": "进程总数",
+          "unit": "个"
+        },
+        {
+          "symbol": "M",
+          "meaning": "可驻留进程数",
+          "unit": "个"
+        },
+        {
+          "symbol": "Nsusp",
+          "meaning": "至少挂起数",
+          "unit": "个"
+        }
+      ],
+      "conditions": "N>M；挂起只改变驻留性；不考虑换出失败。",
+      "derivation_summary": "主存最多容纳 M 个进程，超出部分必须挂起，故挂起数不少于 N−M。",
+      "unit_note": "符号单位见 variables；比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "代数推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS02-002-04"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS02-003",
+      "knowledge_id": "K-OS02-003",
+      "title": "连续 fork 的进程总数与新建数",
+      "tex": "N_n=2^{n},\\qquad N_{\\text{new}}=2^{n}-1",
+      "variables": [
+        {
+          "symbol": "n",
+          "meaning": "连续 fork 次数",
+          "unit": "次"
+        },
+        {
+          "symbol": "Nn",
+          "meaning": "第 n 次后的进程总数",
+          "unit": "个"
+        },
+        {
+          "symbol": "Nnew",
+          "meaning": "新建进程数",
+          "unit": "个"
+        }
+      ],
+      "conditions": "每次 fork 后父子都继续执行到下一次；无提前退出；无 fork 失败。",
+      "derivation_summary": "每次 fork 使进程数翻倍，由 N0=1 递推得 2^n；扣除初始进程得新建数。",
+      "unit_note": "符号单位见 variables；比例类为无量纲。",
+      "source_refs": [
+        "SRC-002#Ch.5"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "代数推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS02-003-01"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS02-003b",
+      "knowledge_id": "K-OS02-003",
+      "title": "循环内 printf 的调用次数",
+      "tex": "C_n=\\sum_{i=1}^{n}2^{i-1}=2^{n}-1",
+      "variables": [
+        {
+          "symbol": "n",
+          "meaning": "循环轮数",
+          "unit": "轮"
+        },
+        {
+          "symbol": "Cn",
+          "meaning": "printf 总调用次数",
+          "unit": "次"
+        }
+      ],
+      "conditions": "每轮先 printf 再 fork；父子都继续；不计缓冲导致的重复输出。",
+      "derivation_summary": "第 i 轮有 2^{i-1} 个进程各调用一次，等比数列求和得 2^n−1。",
+      "unit_note": "符号单位见 variables；比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "代数推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS02-003-02"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS02-003c",
+      "knowledge_id": "K-OS02-003",
+      "title": "僵尸占用下的可用 PID 约束",
+      "tex": "N_{\\text{live}}\\le N_{\\text{pid}}-N",
+      "variables": [
+        {
+          "symbol": "Npid",
+          "meaning": "可用 PID 总数",
+          "unit": "个"
+        },
+        {
+          "symbol": "N",
+          "meaning": "已占用 PID 数（含僵尸）",
+          "unit": "个"
+        },
+        {
+          "symbol": "Nlive",
+          "meaning": "可再创建进程数",
+          "unit": "个"
+        }
+      ],
+      "conditions": "僵尸保留 PID；无 PID 回收；单命名空间。",
+      "derivation_summary": "已占用编号不能再分配，故可新建数不超过剩余编号数。",
+      "unit_note": "符号单位见 variables；比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "代数推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS02-003-04"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS02-004",
+      "knowledge_id": "K-OS02-004",
+      "title": "有界缓冲的占用与信号量关系",
+      "tex": "0\\le n\\le k,\\qquad \\text{empty}=k-n,\\qquad \\text{full}=n",
+      "variables": [
+        {
+          "symbol": "k",
+          "meaning": "缓冲区容量",
+          "unit": "槽"
+        },
+        {
+          "symbol": "n",
+          "meaning": "已占用槽数",
+          "unit": "槽"
+        },
+        {
+          "symbol": "empty",
+          "meaning": "空槽计数",
+          "unit": "个"
+        },
+        {
+          "symbol": "full",
+          "meaning": "满槽计数",
+          "unit": "个"
+        }
+      ],
+      "conditions": "每槽一条消息；无消息合并；无优先级；信号量初值 empty=k、full=0。",
+      "derivation_summary": "占用数受容量约束；空槽与满槽互补，二者之和为 k。",
+      "unit_note": "符号单位见 variables；比例类为无量纲。",
+      "source_refs": [
+        "SRC-002#Ch.30"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "代数推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS02-004-01"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS02-004b",
+      "knowledge_id": "K-OS02-004",
+      "title": "管道容量与阻塞边界",
+      "tex": "0\\le q\\le C",
+      "variables": [
+        {
+          "symbol": "C",
+          "meaning": "管道容量",
+          "unit": "B"
+        },
+        {
+          "symbol": "q",
+          "meaning": "当前字节数",
+          "unit": "B"
+        },
+        {
+          "symbol": "w",
+          "meaning": "一次写入字节数",
+          "unit": "B"
+        }
+      ],
+      "conditions": "管道字节流；写端/读端状态会影响阻塞；超过 PIPE_BUF 的写不保证原子。",
+      "derivation_summary": "q=C 时写阻塞；q=0 且写端全开时读阻塞；写端全关时读返回 0。",
+      "unit_note": "符号单位见 variables；比例类为无量纲。",
+      "source_refs": [
+        "SRC-005#pipe(7)"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "代数推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS02-004-02"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS02-004c",
+      "knowledge_id": "K-OS02-004",
+      "title": "标准信号 pending 位上限",
+      "tex": "|\\text{pending}|\\le|\\mathcal{S}|",
+      "variables": [
+        {
+          "symbol": "S",
+          "meaning": "标准信号编号集合",
+          "unit": "集合"
+        },
+        {
+          "symbol": "pending",
+          "meaning": "待处理位图",
+          "unit": "位"
+        }
+      ],
+      "conditions": "仅标准信号；同一编号多次产生合并；实时信号不适用。",
+      "derivation_summary": "pending 是每个编号一位的位图，故不同编号数不超过集合大小。",
+      "unit_note": "符号单位见 variables；比例类为无量纲。",
+      "source_refs": [
+        "SRC-005#signal(7)"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "代数推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS02-004-03"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS02-005",
+      "knowledge_id": "K-OS02-005",
+      "title": "多线程进程的虚拟地址需求",
+      "tex": "M_{\\text{th}}=n\\left(s_{\\text{stack}}+g\\right)+M_{\\text{shared}}",
+      "variables": [
+        {
+          "symbol": "n",
+          "meaning": "线程数",
+          "unit": "个"
+        },
+        {
+          "symbol": "s_stack",
+          "meaning": "单线程栈大小",
+          "unit": "B"
+        },
+        {
+          "symbol": "g",
+          "meaning": "栈保护页",
+          "unit": "B"
+        },
+        {
+          "symbol": "Mshared",
+          "meaning": "共享区大小",
+          "unit": "B"
+        },
+        {
+          "symbol": "Mth",
+          "meaning": "总虚拟地址需求",
+          "unit": "B"
+        }
+      ],
+      "conditions": "每线程独立栈；无栈复用；忽略 TCB/TLS 少量开销；虚拟保留不等于物理占用。",
+      "derivation_summary": "n 份栈加保护页，再加一份共享区；共享区只分配一次。",
+      "unit_note": "符号单位见 variables；比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "代数推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS02-005-02"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS02-005b",
+      "knowledge_id": "K-OS02-005",
+      "title": "一对一模型的线程数上界",
+      "tex": "n_{\\max}=\\left\\lfloor\\frac{K_t}{u}\\right\\rfloor",
+      "variables": [
+        {
+          "symbol": "Kt",
+          "meaning": "内核可用于线程栈与 TCB 的内存",
+          "unit": "B"
+        },
+        {
+          "symbol": "u",
+          "meaning": "单线程内核开销",
+          "unit": "B"
+        },
+        {
+          "symbol": "nmax",
+          "meaning": "线程数上界",
+          "unit": "个"
+        }
+      ],
+      "conditions": "一对一模型；内核开销固定；用户栈受进程地址空间另行约束。",
+      "derivation_summary": "每线程至少占 u 字节内核内存，由 n·u≤Kt 取整得上界。",
+      "unit_note": "符号单位见 variables；比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "代数推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS02-005-03"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS02-005c",
+      "knowledge_id": "K-OS02-005",
+      "title": "完美并行下的加速比上界",
+      "tex": "S\\le\\min(n,p)",
+      "variables": [
+        {
+          "symbol": "n",
+          "meaning": "可运行线程数",
+          "unit": "个"
+        },
+        {
+          "symbol": "p",
+          "meaning": "物理核数",
+          "unit": "个"
+        },
+        {
+          "symbol": "S",
+          "meaning": "加速比",
+          "unit": "倍"
+        }
+      ],
+      "conditions": "工作可完美并行；无线程创建/同步/调度开销；单核性能相同。",
+      "derivation_summary": "同时运行的线程数不超过线程数与核数，故加速比不超过二者较小值；含串行部分用 Amdahl 定律。",
+      "unit_note": "符号单位见 variables；比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "代数推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS02-005-04"
+      ],
+      "layer": "E"
+    }
+  ]
+}
