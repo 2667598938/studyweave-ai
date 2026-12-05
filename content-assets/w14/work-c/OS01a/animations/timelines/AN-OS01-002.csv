@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-OS01-002,B01,0,45,45,批处理：作业排队、吞吐优先,batch,batch,批处理：作业排队、吞吐优先,STEPPABLE,DESIGN_TIMING
+AN-OS01-002,B02,45,90,45,多道：CPU与I/O重叠,overlap,overlap,多道：CPU与I/O重叠,STEPPABLE,DESIGN_TIMING
+AN-OS01-002,B03,90,135,45,U=1-p^n,formula,formula,U=1-p^n,STEPPABLE,DESIGN_TIMING
+AN-OS01-002,B04,135,180,45,分时：时间片轮转,timeslice,timeslice,分时：时间片轮转,STEPPABLE,DESIGN_TIMING
+AN-OS01-002,B05,180,225,45,Rmax=nq+(n-1)c,response,response,Rmax=nq+(n-1)c,STEPPABLE,DESIGN_TIMING
+AN-OS01-002,B06,225,270,45,实时：硬/软期限,deadline,deadline,实时：硬/软期限,STEPPABLE,DESIGN_TIMING
+AN-OS01-002,B07,270,315,45,三类不是速度排序,compare,compare,三类不是速度排序,STEPPABLE,DESIGN_TIMING
+AN-OS01-002,B08,315,360,45,看目标与约束,choice,choice,看目标与约束,STEPPABLE,DESIGN_TIMING

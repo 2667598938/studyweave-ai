@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-OS01-005,B01,0,45,45,用户调用 read,user,user,用户调用 read,STEPPABLE,DESIGN_TIMING
+AN-OS01-005,B02,45,90,45,libc 准备 syscall 号,libc,libc,libc 准备 syscall 号,STEPPABLE,DESIGN_TIMING
+AN-OS01-005,B03,90,135,45,参数放寄存器,args,args,参数放寄存器,STEPPABLE,DESIGN_TIMING
+AN-OS01-005,B04,135,180,45,执行 trap,trap,trap,执行 trap,STEPPABLE,DESIGN_TIMING
+AN-OS01-005,B05,180,225,45,内核查 syscall 表,table,table,内核查 syscall 表,STEPPABLE,DESIGN_TIMING
+AN-OS01-005,B06,225,270,45,校验用户指针,check,check,校验用户指针,STEPPABLE,DESIGN_TIMING
+AN-OS01-005,B07,270,315,45,服务并返回,return,return,服务并返回,STEPPABLE,DESIGN_TIMING
+AN-OS01-005,B08,315,360,45,库函数≠系统调用,distinguish,distinguish,库函数≠系统调用,STEPPABLE,DESIGN_TIMING

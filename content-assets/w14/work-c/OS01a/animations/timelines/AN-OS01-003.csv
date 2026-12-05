@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-OS01-003,B01,0,45,45,用户态 CPL=3,user,user,用户态 CPL=3,STEPPABLE,DESIGN_TIMING
+AN-OS01-003,B02,45,90,45,普通指令可执行,normal,normal,普通指令可执行,STEPPABLE,DESIGN_TIMING
+AN-OS01-003,B03,90,135,45,cli 特权指令被拒,privileged,privileged,cli 特权指令被拒,STEPPABLE,DESIGN_TIMING
+AN-OS01-003,B04,135,180,45,write 触发 trap,trap,trap,write 触发 trap,STEPPABLE,DESIGN_TIMING
+AN-OS01-003,B05,180,225,45,切换到内核态 CPL=0,kernel,kernel,切换到内核态 CPL=0,STEPPABLE,DESIGN_TIMING
+AN-OS01-003,B06,225,270,45,内核服务后 return,return,return,内核服务后 return,STEPPABLE,DESIGN_TIMING
+AN-OS01-003,B07,270,315,45,模式切换≠进程切换,distinguish,distinguish,模式切换≠进程切换,STEPPABLE,DESIGN_TIMING
+AN-OS01-003,B08,315,360,45,地址空间未必换,address,address,地址空间未必换,STEPPABLE,DESIGN_TIMING

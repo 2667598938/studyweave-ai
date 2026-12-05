@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-OS01-001,B01,0,45,45,用户发起打开文件,request,request,用户发起打开文件,STEPPABLE,DESIGN_TIMING
+AN-OS01-001,B02,45,90,45,用户接口接收命令,UI,UI,用户接口接收命令,STEPPABLE,DESIGN_TIMING
+AN-OS01-001,B03,90,135,45,文件管理定位文件,file,file,文件管理定位文件,STEPPABLE,DESIGN_TIMING
+AN-OS01-001,B04,135,180,45,设备管理启动磁盘,device,device,设备管理启动磁盘,STEPPABLE,DESIGN_TIMING
+AN-OS01-001,B05,180,225,45,存储器管理装入页,memory,memory,存储器管理装入页,STEPPABLE,DESIGN_TIMING
+AN-OS01-001,B06,225,270,45,处理机管理调度,cpu,cpu,处理机管理调度,STEPPABLE,DESIGN_TIMING
+AN-OS01-001,B07,270,315,45,功能≠服务≠特征,terms,terms,功能≠服务≠特征,STEPPABLE,DESIGN_TIMING
+AN-OS01-001,B08,315,360,45,OS≠内核,boundary,boundary,OS≠内核,STEPPABLE,DESIGN_TIMING

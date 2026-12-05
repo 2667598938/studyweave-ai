@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-OS01-004,B01,0,45,45,外中断到达,IRQ,IRQ,外中断到达,STEPPABLE,DESIGN_TIMING
+AN-OS01-004,B02,45,90,45,保存 PC/现场,save,save,保存 PC/现场,STEPPABLE,DESIGN_TIMING
+AN-OS01-004,B03,90,135,45,查中断向量,vector,vector,查中断向量,STEPPABLE,DESIGN_TIMING
+AN-OS01-004,B04,135,180,45,进入 ISR,isr,isr,进入 ISR,STEPPABLE,DESIGN_TIMING
+AN-OS01-004,B05,180,225,45,fault 返回当前指令,fault,fault,fault 返回当前指令,STEPPABLE,DESIGN_TIMING
+AN-OS01-004,B06,225,270,45,trap 返回下一条,trap,trap,trap 返回下一条,STEPPABLE,DESIGN_TIMING
+AN-OS01-004,B07,270,315,45,高优先级可嵌套,nest,nest,高优先级可嵌套,STEPPABLE,DESIGN_TIMING
+AN-OS01-004,B08,315,360,45,响应≠服务时间,time,time,响应≠服务时间,STEPPABLE,DESIGN_TIMING

@@ -1,0 +1,225 @@
+{
+ "schema": "w14a-os01-reference-cases/v1",
+ "cases": [
+  {
+   "case_id": "RC-OS01-001-1",
+   "experiment_id": "EX-OS01-001",
+   "knowledge_id": "K-OS01-001",
+   "case_type": "REFERENCE",
+   "inputs": "1",
+   "expected": "打开文件",
+   "derivation": "object + action -> function category; service/feature/target separate",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-OS01-001-2",
+   "experiment_id": "EX-OS01-001",
+   "knowledge_id": "K-OS01-001",
+   "case_type": "REFERENCE",
+   "inputs": "2",
+   "expected": "分配CPU",
+   "derivation": "object + action -> function category; service/feature/target separate",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-OS01-001-3",
+   "experiment_id": "EX-OS01-001",
+   "knowledge_id": "K-OS01-001",
+   "case_type": "REFERENCE",
+   "inputs": "3",
+   "expected": "输出到打印机",
+   "derivation": "object + action -> function category; service/feature/target separate",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-OS01-001-4",
+   "experiment_id": "EX-OS01-001",
+   "knowledge_id": "K-OS01-001",
+   "case_type": "BOUNDARY",
+   "inputs": "同一动作可跨多类功能；功能可在用户态服务实现。",
+   "expected": "按指导书边界规则拒绝或单独处理",
+   "derivation": "object + action -> function category; service/feature/target separate",
+   "source": "INTERNAL_RECONSTRUCT",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-OS01-002-1",
+   "experiment_id": "EX-OS01-002",
+   "knowledge_id": "K-OS01-002",
+   "case_type": "REFERENCE",
+   "inputs": "0.8,4",
+   "expected": "U=.5904",
+   "derivation": "batch U=1-p^n; turnaround; throughput; timesharing Rmax=nq+(n-1)c",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-OS01-002-2",
+   "experiment_id": "EX-OS01-002",
+   "knowledge_id": "K-OS01-002",
+   "case_type": "REFERENCE",
+   "inputs": "3,10,1",
+   "expected": "Rmax=32",
+   "derivation": "batch U=1-p^n; turnaround; throughput; timesharing Rmax=nq+(n-1)c",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-OS01-002-3",
+   "experiment_id": "EX-OS01-002",
+   "knowledge_id": "K-OS01-002",
+   "case_type": "REFERENCE",
+   "inputs": "0.9,8",
+   "expected": "U=.5695",
+   "derivation": "batch U=1-p^n; turnaround; throughput; timesharing Rmax=nq+(n-1)c",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-OS01-002-4",
+   "experiment_id": "EX-OS01-002",
+   "knowledge_id": "K-OS01-002",
+   "case_type": "BOUNDARY",
+   "inputs": "U≥1 不成立；Rmax 不含 I/O；硬实时看最坏而非平均。",
+   "expected": "按指导书边界规则拒绝或单独处理",
+   "derivation": "batch U=1-p^n; turnaround; throughput; timesharing Rmax=nq+(n-1)c",
+   "source": "INTERNAL_RECONSTRUCT",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-OS01-003-1",
+   "experiment_id": "EX-OS01-003",
+   "knowledge_id": "K-OS01-003",
+   "case_type": "REFERENCE",
+   "inputs": "1",
+   "expected": "cli",
+   "derivation": "CPL/DPL; privileged instruction; trap; mode switch vs process switch",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-OS01-003-2",
+   "experiment_id": "EX-OS01-003",
+   "knowledge_id": "K-OS01-003",
+   "case_type": "REFERENCE",
+   "inputs": "2",
+   "expected": "write",
+   "derivation": "CPL/DPL; privileged instruction; trap; mode switch vs process switch",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-OS01-003-3",
+   "experiment_id": "EX-OS01-003",
+   "knowledge_id": "K-OS01-003",
+   "case_type": "REFERENCE",
+   "inputs": "3",
+   "expected": "时钟中断",
+   "derivation": "CPL/DPL; privileged instruction; trap; mode switch vs process switch",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-OS01-003-4",
+   "experiment_id": "EX-OS01-003",
+   "knowledge_id": "K-OS01-003",
+   "case_type": "BOUNDARY",
+   "inputs": "x86 ring 与 ARM/RISC-V 特权级不完全同构；模式切换保存最小现场。",
+   "expected": "按指导书边界规则拒绝或单独处理",
+   "derivation": "CPL/DPL; privileged instruction; trap; mode switch vs process switch",
+   "source": "INTERNAL_RECONSTRUCT",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-OS01-004-1",
+   "experiment_id": "EX-OS01-004",
+   "knowledge_id": "K-OS01-004",
+   "case_type": "REFERENCE",
+   "inputs": "fault",
+   "expected": "当前指令",
+   "derivation": "classify source; save PC; vector; priority nesting; response time",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-OS01-004-2",
+   "experiment_id": "EX-OS01-004",
+   "knowledge_id": "K-OS01-004",
+   "case_type": "REFERENCE",
+   "inputs": "trap",
+   "expected": "下一条",
+   "derivation": "classify source; save PC; vector; priority nesting; response time",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-OS01-004-3",
+   "experiment_id": "EX-OS01-004",
+   "knowledge_id": "K-OS01-004",
+   "case_type": "REFERENCE",
+   "inputs": "嵌套",
+   "expected": "高优先级先",
+   "derivation": "classify source; save PC; vector; priority nesting; response time",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-OS01-004-4",
+   "experiment_id": "EX-OS01-004",
+   "knowledge_id": "K-OS01-004",
+   "case_type": "BOUNDARY",
+   "inputs": "中断响应时间不含 ISR 服务时间；中断风暴 Uint≥1。",
+   "expected": "按指导书边界规则拒绝或单独处理",
+   "derivation": "classify source; save PC; vector; priority nesting; response time",
+   "source": "INTERNAL_RECONSTRUCT",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-OS01-005-1",
+   "experiment_id": "EX-OS01-005",
+   "knowledge_id": "K-OS01-005",
+   "case_type": "REFERENCE",
+   "inputs": "100,512,64",
+   "expected": "N'=13",
+   "derivation": "trap+dispatch+service+return; batch reduce overhead",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-OS01-005-2",
+   "experiment_id": "EX-OS01-005",
+   "knowledge_id": "K-OS01-005",
+   "case_type": "REFERENCE",
+   "inputs": "10,512,64",
+   "expected": "N'=2",
+   "derivation": "trap+dispatch+service+return; batch reduce overhead",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-OS01-005-3",
+   "experiment_id": "EX-OS01-005",
+   "knowledge_id": "K-OS01-005",
+   "case_type": "REFERENCE",
+   "inputs": "1,512,64",
+   "expected": "N'=1",
+   "derivation": "trap+dispatch+service+return; batch reduce overhead",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-OS01-005-4",
+   "experiment_id": "EX-OS01-005",
+   "knowledge_id": "K-OS01-005",
+   "case_type": "BOUNDARY",
+   "inputs": "开销不含阻塞等待；批量增加延迟；用户指针必须校验。",
+   "expected": "按指导书边界规则拒绝或单独处理",
+   "derivation": "trap+dispatch+service+return; batch reduce overhead",
+   "source": "INTERNAL_RECONSTRUCT",
+   "review": "NOT_REVIEWED"
+  }
+ ]
+}

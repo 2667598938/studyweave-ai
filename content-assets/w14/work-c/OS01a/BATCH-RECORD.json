@@ -1,0 +1,76 @@
+{
+ "schema": "studyweave-batch-record/v1",
+ "batch": "W14a",
+ "subject": "OS01a",
+ "scope": "K-OS01-001..K-OS01-005",
+ "producer": "Doubao-Work-C",
+ "base_commit": "08449e5cb1e7a3bd33598e3d66a16cf44fdaaff6",
+ "work_a_commit": "W07A / content/w07-a-os01-research",
+ "branch": "content/w14a-c-os01a-teaching-assets",
+ "delivery_root": "content-assets/w14/work-c/OS01a",
+ "file_count_manifest": 64,
+ "total_bytes_manifest": 159950,
+ "actual_quantities": {
+  "knowledge_points": 5,
+  "existing_asset_rows": 50,
+  "gaps": 10,
+  "animations": 5,
+  "experiments": 5,
+  "reference_cases": 20,
+  "validation_requirements": 30,
+  "videos": 5,
+  "subtitles": 10,
+  "questions": 20,
+  "answers": 20,
+  "rubrics": 20,
+  "hints": 20,
+  "assessment_items": 20,
+  "graph_nodes": 5,
+  "graph_edges": 24,
+  "pending_relations": 2,
+  "ai_hints": 5,
+  "diagnoses": 10,
+  "import_mappings": 15
+ },
+ "completed_tasks": [
+  "C01 5 点清点/缺口/来源",
+  "C02 5 分镜+时间轴",
+  "C03 5 指导书+20 用例+30 VR",
+  "C04 5 脚本+10 字幕",
+  "C05 20 题+答案+rubric+提示+测评",
+  "C06 5 节点/24 边/1 pending+AI+导入映射",
+  "结构校验"
+ ],
+ "unfinished_tasks": [
+  "Work B OS01 独立审核",
+  "媒体/实验/视频实现",
+  "题库专家审核",
+  "OS01 001–005",
+  "最终 55 批审计/导入"
+ ],
+ "pending_review": [
+  "20 题答案/解析",
+  "5 分镜状态/交互",
+  "20 用例/30 VR",
+  "5 脚本/字幕",
+  "5 节点/24 边",
+  "5 组提示/10 诊断",
+  "15 条映射"
+ ],
+ "dependency_gaps": [
+  "Work B OS01 DRAFT not independently reviewed",
+  "scene 子结构未冻结",
+  "媒体未实现",
+  "题库未审核",
+  "导入契约未冻结"
+ ],
+ "validation": {
+  "file": "quality/format-validation-w14a.json",
+  "total": 19,
+  "passed": 19,
+  "failed": 0,
+  "scope": "结构校验；不含学科验收"
+ },
+ "status": "FORMAT_OK / PREDESIGN / WORK_B_DRAFT_AVAILABLE / NOT_REVIEWED / NOT_IMPORTABLE",
+ "next_batch": "W14b：OS01 006–010"
+}
