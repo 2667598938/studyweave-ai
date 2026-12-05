@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-OS05-002,B01,0,30,30,初始,off=4000,"read(fd, buf, 200)；当前偏移 4000。",先看请求落在哪个块。,STEPPABLE,DESIGN_TIMING
+AN-OS05-002,B02,30,60,30,算块号,"block=0,off=4000",block=4000//4096=0；块内=4000%4096=4000。,块内偏移从块首算。,STEPPABLE,DESIGN_TIMING
+AN-OS05-002,B03,60,90,30,跨边界,blocks=2,4000+200=4200>4096，后 104B 落在块 1。,一次 read 可跨两个块。,STEPPABLE,DESIGN_TIMING
+AN-OS05-002,B04,90,120,30,顺序访问,5 blocks,若从记录 0 顺序读 100 条=20000B，约 5 个块。,批量顺序读块数少、预取友好。,STEPPABLE,DESIGN_TIMING
+AN-OS05-002,B05,120,150,30,直接访问,no io,lseek 到 4000 只改偏移，不读盘；再 read 才读块 0/1。,lseek 不是 I/O。,STEPPABLE,DESIGN_TIMING
+AN-OS05-002,B06,150,180,30,索引访问,index,先查索引表得块号，再读目标块。,索引多一次表访问。,STEPPABLE,DESIGN_TIMING
+AN-OS05-002,B07,180,210,30,对比,compare,顺序 5 块 vs 直接 2 块（单次 200B）。,访问模式决定块数。,STEPPABLE,DESIGN_TIMING
+AN-OS05-002,B08,210,240,30,小结,safe,偏移→块号→块内偏移；跨块数用首尾块公式。,先算边界再读。,STEPPABLE,DESIGN_TIMING

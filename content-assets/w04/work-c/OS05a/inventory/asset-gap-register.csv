@@ -1,0 +1,17 @@
+﻿gap_id,knowledge_id,asset_type,gap_type,description,impact,severity,proposed_action,owner,dependency,status
+GAP-W04A-001,ALL,教学正文,DEPENDENCY,Work B 的 OS05 正文尚未推送；8 个知识点均无 B01–B11 块。,题解/脚本无法绑定 block_id,HIGH,先按 W02A 来源图预设计；Work B 推送后回填,Work C + Work B,W04-A,OPEN
+GAP-W04A-002,K-OS05-001,公式,DEPENDENCY,记录偏移/索引表无正式公式卡。,偏移题只能标 DERIVED,HIGH,Work B 公式推送后对齐,Work B,W04-A,OPEN
+GAP-W04A-003,K-OS05-002,公式,DEPENDENCY,块号/跨块计数无正式公式卡。,跨块题只能自推导,HIGH,Work B 公式推送后对齐,Work B,W04-A,OPEN
+GAP-W04A-004,K-OS05-003,来源,TOC_ONLY,教材 7.3 目录只有章节定位，目录实现主要靠 OSTEP/xv6。,不能称“教材原文”,HIGH,只作概念/实现例证；正文到达再复核,Work A,W04-A,OPEN
+GAP-W04A-005,K-OS05-004,来源,TOC_ONLY,教材 7.3 FCB 只有章节定位；FCB 与 inode 是否等同未裁决。,不能写“FCB=inode”,HIGH,保留概念对应；学科裁决,Work A,W04-A,OPEN
+GAP-W04A-006,K-OS05-005,公式,DEPENDENCY,inode 多级指针容量无正式公式卡。,最大文件题只能标 DERIVED,HIGH,Work B 公式推送后对齐,Work B,W04-A,OPEN
+GAP-W04A-007,K-OS05-006,来源,TOC_ONLY,教材 7.4 硬/软链接只有章节定位。,链接语义主要靠 Linux/OSTEP,HIGH,只作概念/实现例证；正文到达再复核,Work A,W04-A,OPEN
+GAP-W04A-008,K-OS05-007,来源,TOC_ONLY,教材 7.4–7.5 共享/保护只有章节定位。,权限模型需学科复核,HIGH,保留 rwx/ACL 基础；正文到达再复核,Work A,W04-A,OPEN
+GAP-W04A-009,K-OS05-008,来源,TOC_ONLY,教材 8.1 文件分配只有章节定位；连续/链接对比缺正文。,不能称教材系统对比,HIGH,只作 OSTEP/xv6 例证；补正文,Work A,W04-A,OPEN
+GAP-W04A-010,K-OS05-001,动画,IMPLEMENTATION,逻辑结构动画未渲染。,无法验收画面/交互,MEDIUM,按分镜渲染并截图,工程,W04-A,OPEN
+GAP-W04A-011,K-OS05-005,实验,IMPLEMENTATION,inode 指针实验未实现。,层级用例未跑,MEDIUM,实现参考程序并跑 VR,工程,W04-A,OPEN
+GAP-W04A-012,K-OS05-008,视频,IMPLEMENTATION,分配方式视频未拍摄。,无成片/配音,MEDIUM,按脚本录制,媒体,W04-A,OPEN
+GAP-W04A-013,ALL,题库,EXPERT_REVIEW,32 题未专家审核，块数/容量/权限数值易错。,可能争议,HIGH,学科专家逐题审,学科专家,W04-A,OPEN
+GAP-W04A-014,ALL,导入,CONTRACT,无 blocks/scene/API 契约。,NOT_IMPORTABLE,HIGH,等工程冻结,工程,W04-A,OPEN
+GAP-W04A-015,ALL,版权,RIGHTS,2027 大纲为转载件；汤小丹正文未取得；2025 真题为回忆版。,不能标官方原件/真题原文,HIGH,只作范围对照与改写,Work A/C,W04-A,OPEN
+GAP-W04A-016,K-OS05-004,概念,DISCIPLINE,FCB 与 inode 是否可等同需学科裁决。,图谱/题解可能过度简化,HIGH,保留“概念对应、不可无条件等同”,学科专家,W04-A,OPEN

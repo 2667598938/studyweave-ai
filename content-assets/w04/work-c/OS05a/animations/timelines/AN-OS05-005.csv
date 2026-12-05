@@ -1,0 +1,10 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-OS05-005,B01,0,30,30,初始,inode,inode 存元数据+数据块指针；目录项存名字→inode 号。,inode 不存文件名。,STEPPABLE,DESIGN_TIMING
+AN-OS05-005,B02,30,60,30,直接,48KB,前 12 个指针直接指数据块，覆盖 12×4KB=48KB。,小文件只用直接指针。,STEPPABLE,DESIGN_TIMING
+AN-OS05-005,B03,60,90,30,一级,4MB,一级间接块存 1024 个指针，覆盖 1024×4KB=4MB。,多一次指针块访问。,STEPPABLE,DESIGN_TIMING
+AN-OS05-005,B04,90,120,30,二级,4GB,二级间接→1024 个一级块→1024² 数据块=4GB。,两级指针，随机访问代价更高。,STEPPABLE,DESIGN_TIMING
+AN-OS05-005,B05,120,150,30,三级,4TB,三级=1024³×4KB=4TB。,支持超大文件但访问链更长。,STEPPABLE,DESIGN_TIMING
+AN-OS05-005,B06,150,180,30,总容量,max,最大=48KB+4MB+4GB+4TB≈4.0004TB。,相加不是相乘。,STEPPABLE,DESIGN_TIMING
+AN-OS05-005,B07,180,210,30,访问链,chain,目录项→inode→（间接块）→数据块。,每级间接都是一次块读。,STEPPABLE,DESIGN_TIMING
+AN-OS05-005,B08,210,240,30,阈值,100KB,100KB 文件：12 直接+13 个一级指针即可，需 1 个一级间接块。,按块数判断用到哪级。,STEPPABLE,DESIGN_TIMING
+AN-OS05-005,B09,240,300,60,小结,safe,直接/一级/二级/三级按文件大小逐级启用。,先算数据块数，再选指针层级。,STEPPABLE,DESIGN_TIMING

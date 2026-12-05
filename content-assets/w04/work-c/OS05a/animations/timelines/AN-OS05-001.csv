@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-OS05-001,B01,0,30,30,初始,"n=100,L=200",文件是命名字节序列；逻辑结构决定记录如何组织。,先分清逻辑结构与物理块分配。,STEPPABLE,DESIGN_TIMING
+AN-OS05-001,B02,30,60,30,顺序文件,offset=i*200,记录 0..99 连续存放，第 i 条偏移=i×200。,定长顺序文件可按公式直接定位。,STEPPABLE,DESIGN_TIMING
+AN-OS05-001,B03,60,90,30,取第 50 条,offset=9800,i=49，offset=49×200=9800，读到 9800..9999。,0 起编号，第 50 条是 i=49。,STEPPABLE,DESIGN_TIMING
+AN-OS05-001,B04,90,120,30,索引文件,index=100*4,索引表第 i 项存第 i 条记录的块号/偏移。,索引把“找记录”变成“查表+一次访问”。,STEPPABLE,DESIGN_TIMING
+AN-OS05-001,B05,120,150,30,索引开销,400B,100 项×4B=400B；索引表本身也占空间。,索引不是免费的，换取随机访问。,STEPPABLE,DESIGN_TIMING
+AN-OS05-001,B06,150,180,30,索引顺序,group index,记录分块，块索引+块内顺序查找。,兼顾顺序扫描与块级随机。,STEPPABLE,DESIGN_TIMING
+AN-OS05-001,B07,180,210,30,对比,compare,顺序扫描 100 条 vs 索引直接取第 50 条。,按访问模式选结构，不按“高级”选。,STEPPABLE,DESIGN_TIMING
+AN-OS05-001,B08,210,240,30,小结,summary,逻辑结构=记录组织；物理结构=块分配。,两者不能混为一谈。,STEPPABLE,DESIGN_TIMING

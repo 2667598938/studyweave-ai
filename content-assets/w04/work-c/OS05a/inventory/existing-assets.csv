@@ -1,0 +1,81 @@
+﻿knowledge_id,knowledge_title,teach_order,asset_type,legacy_id,path_or_ref,exists,已存在,内容不完整,格式不完整,存在逻辑问题,需要重新设计,需要真实计算验证,不适合动画或实验,需要工程实现,尚未制作,已产生参考实现但未独立验收,primary_status,work_b_dependency,note
+K-OS05-001,文件逻辑结构,1,教学正文,NONE,content-assets/w04/work-b/OS05/lessons/K-OS05-001.md（PENDING）,否,否,是,否,否,否,否,否,否,是,否,PENDING,PENDING_WORK_B_OS05_BODY,Work B 尚未推送；本行只登记依赖
+K-OS05-001,文件逻辑结构,1,公式,NONE,content-assets/w04/work-b/OS05/formula/formulas.json（PENDING）,否,否,是,否,否,否,是,否,否,是,否,PENDING,PENDING_WORK_B_OS05_BODY,Work B 尚未推送；本行只登记依赖
+K-OS05-001,文件逻辑结构,1,例题,NONE,content-assets/w04/work-b/OS05/examples/K-OS05-001.md（PENDING）,否,否,是,否,否,否,是,否,否,是,否,PENDING,PENDING_WORK_B_OS05_BODY,Work B 尚未推送；本行只登记依赖
+K-OS05-001,文件逻辑结构,1,动画,NONE,animations/storyboards/AN-OS05-001.md,是,是,是,否,否,否,否,否,是,是,是,DESIGN_ONLY,OPTIONAL,W04a 预设计；Work B 尚未推送 OS05 正文/公式
+K-OS05-001,文件逻辑结构,1,实验,NONE,experiments/guides/EX-OS05-001.md,是,是,是,否,否,否,是,否,是,是,是,DESIGN_ONLY,OPTIONAL,W04a 预设计；Work B 尚未推送 OS05 正文/公式
+K-OS05-001,文件逻辑结构,1,视频,NONE,videos/scripts/VD-OS05-001.md,是,是,是,否,否,否,否,否,是,是,是,SCRIPT_ONLY,OPTIONAL,W04a 预设计；Work B 尚未推送 OS05 正文/公式
+K-OS05-001,文件逻辑结构,1,题库,NONE,questions/questions-revised.jsonl（Q-OS05-001-01..04）,是,是,是,否,否,否,是,否,否,否,是,DRAFT_NEW,OPTIONAL,W04a 预设计；Work B 尚未推送 OS05 正文/公式
+K-OS05-001,文件逻辑结构,1,图谱,NONE,graph/nodes.csv / edges.csv（K-OS05-001）,是,是,否,否,否,否,否,否,是,否,否,DESIGN_PREDRAFT,OPTIONAL,W04a 预设计；Work B 尚未推送 OS05 正文/公式
+K-OS05-001,文件逻辑结构,1,评测,NONE,assessment/blueprint.csv（K-OS05-001）,是,是,否,否,否,否,是,否,否,否,否,DESIGN,OPTIONAL,W04a 预设计；Work B 尚未推送 OS05 正文/公式
+K-OS05-001,文件逻辑结构,1,AI教学,NONE,ai-teaching/scaffolded-hints.jsonl（K-OS05-001）,是,是,否,否,否,否,否,否,是,否,是,DRAFT,OPTIONAL,W04a 预设计；Work B 尚未推送 OS05 正文/公式
+K-OS05-002,顺序、直接与索引访问,2,教学正文,NONE,content-assets/w04/work-b/OS05/lessons/K-OS05-002.md（PENDING）,否,否,是,否,否,否,否,否,否,是,否,PENDING,PENDING_WORK_B_OS05_BODY,Work B 尚未推送；本行只登记依赖
+K-OS05-002,顺序、直接与索引访问,2,公式,NONE,content-assets/w04/work-b/OS05/formula/formulas.json（PENDING）,否,否,是,否,否,否,是,否,否,是,否,PENDING,PENDING_WORK_B_OS05_BODY,Work B 尚未推送；本行只登记依赖
+K-OS05-002,顺序、直接与索引访问,2,例题,NONE,content-assets/w04/work-b/OS05/examples/K-OS05-002.md（PENDING）,否,否,是,否,否,否,是,否,否,是,否,PENDING,PENDING_WORK_B_OS05_BODY,Work B 尚未推送；本行只登记依赖
+K-OS05-002,顺序、直接与索引访问,2,动画,NONE,animations/storyboards/AN-OS05-002.md,是,是,是,否,否,否,否,否,是,是,是,DESIGN_ONLY,OPTIONAL,W04a 预设计；Work B 尚未推送 OS05 正文/公式
+K-OS05-002,顺序、直接与索引访问,2,实验,NONE,experiments/guides/EX-OS05-002.md,是,是,是,否,否,否,是,否,是,是,是,DESIGN_ONLY,OPTIONAL,W04a 预设计；Work B 尚未推送 OS05 正文/公式
+K-OS05-002,顺序、直接与索引访问,2,视频,NONE,videos/scripts/VD-OS05-002.md,是,是,是,否,否,否,否,否,是,是,是,SCRIPT_ONLY,OPTIONAL,W04a 预设计；Work B 尚未推送 OS05 正文/公式
+K-OS05-002,顺序、直接与索引访问,2,题库,NONE,questions/questions-revised.jsonl（Q-OS05-002-01..04）,是,是,是,否,否,否,是,否,否,否,是,DRAFT_NEW,OPTIONAL,W04a 预设计；Work B 尚未推送 OS05 正文/公式
+K-OS05-002,顺序、直接与索引访问,2,图谱,NONE,graph/nodes.csv / edges.csv（K-OS05-002）,是,是,否,否,否,否,否,否,是,否,否,DESIGN_PREDRAFT,OPTIONAL,W04a 预设计；Work B 尚未推送 OS05 正文/公式
+K-OS05-002,顺序、直接与索引访问,2,评测,NONE,assessment/blueprint.csv（K-OS05-002）,是,是,否,否,否,否,是,否,否,否,否,DESIGN,OPTIONAL,W04a 预设计；Work B 尚未推送 OS05 正文/公式
+K-OS05-002,顺序、直接与索引访问,2,AI教学,NONE,ai-teaching/scaffolded-hints.jsonl（K-OS05-002）,是,是,否,否,否,否,否,否,是,否,是,DRAFT,OPTIONAL,W04a 预设计；Work B 尚未推送 OS05 正文/公式
+K-OS05-003,目录结构,3,教学正文,NONE,content-assets/w04/work-b/OS05/lessons/K-OS05-003.md（PENDING）,否,否,是,否,否,否,否,否,否,是,否,PENDING,PENDING_WORK_B_OS05_BODY,Work B 尚未推送；本行只登记依赖
+K-OS05-003,目录结构,3,公式,NONE,content-assets/w04/work-b/OS05/formula/formulas.json（PENDING）,否,否,是,否,否,否,是,否,否,是,否,PENDING,PENDING_WORK_B_OS05_BODY,Work B 尚未推送；本行只登记依赖
+K-OS05-003,目录结构,3,例题,NONE,content-assets/w04/work-b/OS05/examples/K-OS05-003.md（PENDING）,否,否,是,否,否,否,是,否,否,是,否,PENDING,PENDING_WORK_B_OS05_BODY,Work B 尚未推送；本行只登记依赖
+K-OS05-003,目录结构,3,动画,NONE,animations/storyboards/AN-OS05-003.md,是,是,是,否,否,否,否,否,是,是,是,DESIGN_ONLY,OPTIONAL,W04a 预设计；Work B 尚未推送 OS05 正文/公式
+K-OS05-003,目录结构,3,实验,NONE,experiments/guides/EX-OS05-003.md,是,是,是,否,否,否,是,否,是,是,是,DESIGN_ONLY,OPTIONAL,W04a 预设计；Work B 尚未推送 OS05 正文/公式
+K-OS05-003,目录结构,3,视频,NONE,videos/scripts/VD-OS05-003.md,是,是,是,否,否,否,否,否,是,是,是,SCRIPT_ONLY,OPTIONAL,W04a 预设计；Work B 尚未推送 OS05 正文/公式
+K-OS05-003,目录结构,3,题库,NONE,questions/questions-revised.jsonl（Q-OS05-003-01..04）,是,是,是,否,否,否,是,否,否,否,是,DRAFT_NEW,OPTIONAL,W04a 预设计；Work B 尚未推送 OS05 正文/公式
+K-OS05-003,目录结构,3,图谱,NONE,graph/nodes.csv / edges.csv（K-OS05-003）,是,是,否,否,否,否,否,否,是,否,否,DESIGN_PREDRAFT,OPTIONAL,W04a 预设计；Work B 尚未推送 OS05 正文/公式
+K-OS05-003,目录结构,3,评测,NONE,assessment/blueprint.csv（K-OS05-003）,是,是,否,否,否,否,是,否,否,否,否,DESIGN,OPTIONAL,W04a 预设计；Work B 尚未推送 OS05 正文/公式
+K-OS05-003,目录结构,3,AI教学,NONE,ai-teaching/scaffolded-hints.jsonl（K-OS05-003）,是,是,否,否,否,否,否,否,是,否,是,DRAFT,OPTIONAL,W04a 预设计；Work B 尚未推送 OS05 正文/公式
+K-OS05-004,文件控制块 FCB,4,教学正文,NONE,content-assets/w04/work-b/OS05/lessons/K-OS05-004.md（PENDING）,否,否,是,否,否,否,否,否,否,是,否,PENDING,PENDING_WORK_B_OS05_BODY,Work B 尚未推送；本行只登记依赖
+K-OS05-004,文件控制块 FCB,4,公式,NONE,content-assets/w04/work-b/OS05/formula/formulas.json（PENDING）,否,否,是,否,否,否,是,否,否,是,否,PENDING,PENDING_WORK_B_OS05_BODY,Work B 尚未推送；本行只登记依赖
+K-OS05-004,文件控制块 FCB,4,例题,NONE,content-assets/w04/work-b/OS05/examples/K-OS05-004.md（PENDING）,否,否,是,否,否,否,是,否,否,是,否,PENDING,PENDING_WORK_B_OS05_BODY,Work B 尚未推送；本行只登记依赖
+K-OS05-004,文件控制块 FCB,4,动画,NONE,animations/storyboards/AN-OS05-004.md,是,是,是,否,否,否,否,否,是,是,是,DESIGN_ONLY,OPTIONAL,W04a 预设计；Work B 尚未推送 OS05 正文/公式
+K-OS05-004,文件控制块 FCB,4,实验,NONE,experiments/guides/EX-OS05-004.md,是,是,是,否,否,否,是,否,是,是,是,DESIGN_ONLY,OPTIONAL,W04a 预设计；Work B 尚未推送 OS05 正文/公式
+K-OS05-004,文件控制块 FCB,4,视频,NONE,videos/scripts/VD-OS05-004.md,是,是,是,否,否,否,否,否,是,是,是,SCRIPT_ONLY,OPTIONAL,W04a 预设计；Work B 尚未推送 OS05 正文/公式
+K-OS05-004,文件控制块 FCB,4,题库,NONE,questions/questions-revised.jsonl（Q-OS05-004-01..04）,是,是,是,否,否,否,是,否,否,否,是,DRAFT_NEW,OPTIONAL,W04a 预设计；Work B 尚未推送 OS05 正文/公式
+K-OS05-004,文件控制块 FCB,4,图谱,NONE,graph/nodes.csv / edges.csv（K-OS05-004）,是,是,否,否,否,否,否,否,是,否,否,DESIGN_PREDRAFT,OPTIONAL,W04a 预设计；Work B 尚未推送 OS05 正文/公式
+K-OS05-004,文件控制块 FCB,4,评测,NONE,assessment/blueprint.csv（K-OS05-004）,是,是,否,否,否,否,是,否,否,否,否,DESIGN,OPTIONAL,W04a 预设计；Work B 尚未推送 OS05 正文/公式
+K-OS05-004,文件控制块 FCB,4,AI教学,NONE,ai-teaching/scaffolded-hints.jsonl（K-OS05-004）,是,是,否,否,否,否,否,否,是,否,是,DRAFT,OPTIONAL,W04a 预设计；Work B 尚未推送 OS05 正文/公式
+K-OS05-005,索引节点 inode,5,教学正文,NONE,content-assets/w04/work-b/OS05/lessons/K-OS05-005.md（PENDING）,否,否,是,否,否,否,否,否,否,是,否,PENDING,PENDING_WORK_B_OS05_BODY,Work B 尚未推送；本行只登记依赖
+K-OS05-005,索引节点 inode,5,公式,NONE,content-assets/w04/work-b/OS05/formula/formulas.json（PENDING）,否,否,是,否,否,否,是,否,否,是,否,PENDING,PENDING_WORK_B_OS05_BODY,Work B 尚未推送；本行只登记依赖
+K-OS05-005,索引节点 inode,5,例题,NONE,content-assets/w04/work-b/OS05/examples/K-OS05-005.md（PENDING）,否,否,是,否,否,否,是,否,否,是,否,PENDING,PENDING_WORK_B_OS05_BODY,Work B 尚未推送；本行只登记依赖
+K-OS05-005,索引节点 inode,5,动画,NONE,animations/storyboards/AN-OS05-005.md,是,是,是,否,否,否,否,否,是,是,是,DESIGN_ONLY,OPTIONAL,W04a 预设计；Work B 尚未推送 OS05 正文/公式
+K-OS05-005,索引节点 inode,5,实验,NONE,experiments/guides/EX-OS05-005.md,是,是,是,否,否,否,是,否,是,是,是,DESIGN_ONLY,OPTIONAL,W04a 预设计；Work B 尚未推送 OS05 正文/公式
+K-OS05-005,索引节点 inode,5,视频,NONE,videos/scripts/VD-OS05-005.md,是,是,是,否,否,否,否,否,是,是,是,SCRIPT_ONLY,OPTIONAL,W04a 预设计；Work B 尚未推送 OS05 正文/公式
+K-OS05-005,索引节点 inode,5,题库,NONE,questions/questions-revised.jsonl（Q-OS05-005-01..04）,是,是,是,否,否,否,是,否,否,否,是,DRAFT_NEW,OPTIONAL,W04a 预设计；Work B 尚未推送 OS05 正文/公式
+K-OS05-005,索引节点 inode,5,图谱,NONE,graph/nodes.csv / edges.csv（K-OS05-005）,是,是,否,否,否,否,否,否,是,否,否,DESIGN_PREDRAFT,OPTIONAL,W04a 预设计；Work B 尚未推送 OS05 正文/公式
+K-OS05-005,索引节点 inode,5,评测,NONE,assessment/blueprint.csv（K-OS05-005）,是,是,否,否,否,否,是,否,否,否,否,DESIGN,OPTIONAL,W04a 预设计；Work B 尚未推送 OS05 正文/公式
+K-OS05-005,索引节点 inode,5,AI教学,NONE,ai-teaching/scaffolded-hints.jsonl（K-OS05-005）,是,是,否,否,否,否,否,否,是,否,是,DRAFT,OPTIONAL,W04a 预设计；Work B 尚未推送 OS05 正文/公式
+K-OS05-006,硬链接与软链接,6,教学正文,NONE,content-assets/w04/work-b/OS05/lessons/K-OS05-006.md（PENDING）,否,否,是,否,否,否,否,否,否,是,否,PENDING,PENDING_WORK_B_OS05_BODY,Work B 尚未推送；本行只登记依赖
+K-OS05-006,硬链接与软链接,6,公式,NONE,content-assets/w04/work-b/OS05/formula/formulas.json（PENDING）,否,否,是,否,否,否,是,否,否,是,否,PENDING,PENDING_WORK_B_OS05_BODY,Work B 尚未推送；本行只登记依赖
+K-OS05-006,硬链接与软链接,6,例题,NONE,content-assets/w04/work-b/OS05/examples/K-OS05-006.md（PENDING）,否,否,是,否,否,否,是,否,否,是,否,PENDING,PENDING_WORK_B_OS05_BODY,Work B 尚未推送；本行只登记依赖
+K-OS05-006,硬链接与软链接,6,动画,NONE,animations/storyboards/AN-OS05-006.md,是,是,是,否,否,否,否,否,是,是,是,DESIGN_ONLY,OPTIONAL,W04a 预设计；Work B 尚未推送 OS05 正文/公式
+K-OS05-006,硬链接与软链接,6,实验,NONE,experiments/guides/EX-OS05-006.md,是,是,是,否,否,否,是,否,是,是,是,DESIGN_ONLY,OPTIONAL,W04a 预设计；Work B 尚未推送 OS05 正文/公式
+K-OS05-006,硬链接与软链接,6,视频,NONE,videos/scripts/VD-OS05-006.md,是,是,是,否,否,否,否,否,是,是,是,SCRIPT_ONLY,OPTIONAL,W04a 预设计；Work B 尚未推送 OS05 正文/公式
+K-OS05-006,硬链接与软链接,6,题库,NONE,questions/questions-revised.jsonl（Q-OS05-006-01..04）,是,是,是,否,否,否,是,否,否,否,是,DRAFT_NEW,OPTIONAL,W04a 预设计；Work B 尚未推送 OS05 正文/公式
+K-OS05-006,硬链接与软链接,6,图谱,NONE,graph/nodes.csv / edges.csv（K-OS05-006）,是,是,否,否,否,否,否,否,是,否,否,DESIGN_PREDRAFT,OPTIONAL,W04a 预设计；Work B 尚未推送 OS05 正文/公式
+K-OS05-006,硬链接与软链接,6,评测,NONE,assessment/blueprint.csv（K-OS05-006）,是,是,否,否,否,否,是,否,否,否,否,DESIGN,OPTIONAL,W04a 预设计；Work B 尚未推送 OS05 正文/公式
+K-OS05-006,硬链接与软链接,6,AI教学,NONE,ai-teaching/scaffolded-hints.jsonl（K-OS05-006）,是,是,否,否,否,否,否,否,是,否,是,DRAFT,OPTIONAL,W04a 预设计；Work B 尚未推送 OS05 正文/公式
+K-OS05-007,文件共享与保护,7,教学正文,NONE,content-assets/w04/work-b/OS05/lessons/K-OS05-007.md（PENDING）,否,否,是,否,否,否,否,否,否,是,否,PENDING,PENDING_WORK_B_OS05_BODY,Work B 尚未推送；本行只登记依赖
+K-OS05-007,文件共享与保护,7,公式,NONE,content-assets/w04/work-b/OS05/formula/formulas.json（PENDING）,否,否,是,否,否,否,是,否,否,是,否,PENDING,PENDING_WORK_B_OS05_BODY,Work B 尚未推送；本行只登记依赖
+K-OS05-007,文件共享与保护,7,例题,NONE,content-assets/w04/work-b/OS05/examples/K-OS05-007.md（PENDING）,否,否,是,否,否,否,是,否,否,是,否,PENDING,PENDING_WORK_B_OS05_BODY,Work B 尚未推送；本行只登记依赖
+K-OS05-007,文件共享与保护,7,动画,NONE,animations/storyboards/AN-OS05-007.md,是,是,是,否,否,否,否,否,是,是,是,DESIGN_ONLY,OPTIONAL,W04a 预设计；Work B 尚未推送 OS05 正文/公式
+K-OS05-007,文件共享与保护,7,实验,NONE,experiments/guides/EX-OS05-007.md,是,是,是,否,否,否,是,否,是,是,是,DESIGN_ONLY,OPTIONAL,W04a 预设计；Work B 尚未推送 OS05 正文/公式
+K-OS05-007,文件共享与保护,7,视频,NONE,videos/scripts/VD-OS05-007.md,是,是,是,否,否,否,否,否,是,是,是,SCRIPT_ONLY,OPTIONAL,W04a 预设计；Work B 尚未推送 OS05 正文/公式
+K-OS05-007,文件共享与保护,7,题库,NONE,questions/questions-revised.jsonl（Q-OS05-007-01..04）,是,是,是,否,否,否,是,否,否,否,是,DRAFT_NEW,OPTIONAL,W04a 预设计；Work B 尚未推送 OS05 正文/公式
+K-OS05-007,文件共享与保护,7,图谱,NONE,graph/nodes.csv / edges.csv（K-OS05-007）,是,是,否,否,否,否,否,否,是,否,否,DESIGN_PREDRAFT,OPTIONAL,W04a 预设计；Work B 尚未推送 OS05 正文/公式
+K-OS05-007,文件共享与保护,7,评测,NONE,assessment/blueprint.csv（K-OS05-007）,是,是,否,否,否,否,是,否,否,否,否,DESIGN,OPTIONAL,W04a 预设计；Work B 尚未推送 OS05 正文/公式
+K-OS05-007,文件共享与保护,7,AI教学,NONE,ai-teaching/scaffolded-hints.jsonl（K-OS05-007）,是,是,否,否,否,否,否,否,是,否,是,DRAFT,OPTIONAL,W04a 预设计；Work B 尚未推送 OS05 正文/公式
+K-OS05-008,连续、链接与索引分配,8,教学正文,NONE,content-assets/w04/work-b/OS05/lessons/K-OS05-008.md（PENDING）,否,否,是,否,否,否,否,否,否,是,否,PENDING,PENDING_WORK_B_OS05_BODY,Work B 尚未推送；本行只登记依赖
+K-OS05-008,连续、链接与索引分配,8,公式,NONE,content-assets/w04/work-b/OS05/formula/formulas.json（PENDING）,否,否,是,否,否,否,是,否,否,是,否,PENDING,PENDING_WORK_B_OS05_BODY,Work B 尚未推送；本行只登记依赖
+K-OS05-008,连续、链接与索引分配,8,例题,NONE,content-assets/w04/work-b/OS05/examples/K-OS05-008.md（PENDING）,否,否,是,否,否,否,是,否,否,是,否,PENDING,PENDING_WORK_B_OS05_BODY,Work B 尚未推送；本行只登记依赖
+K-OS05-008,连续、链接与索引分配,8,动画,NONE,animations/storyboards/AN-OS05-008.md,是,是,是,否,否,否,否,否,是,是,是,DESIGN_ONLY,OPTIONAL,W04a 预设计；Work B 尚未推送 OS05 正文/公式
+K-OS05-008,连续、链接与索引分配,8,实验,NONE,experiments/guides/EX-OS05-008.md,是,是,是,否,否,否,是,否,是,是,是,DESIGN_ONLY,OPTIONAL,W04a 预设计；Work B 尚未推送 OS05 正文/公式
+K-OS05-008,连续、链接与索引分配,8,视频,NONE,videos/scripts/VD-OS05-008.md,是,是,是,否,否,否,否,否,是,是,是,SCRIPT_ONLY,OPTIONAL,W04a 预设计；Work B 尚未推送 OS05 正文/公式
+K-OS05-008,连续、链接与索引分配,8,题库,NONE,questions/questions-revised.jsonl（Q-OS05-008-01..04）,是,是,是,否,否,否,是,否,否,否,是,DRAFT_NEW,OPTIONAL,W04a 预设计；Work B 尚未推送 OS05 正文/公式
+K-OS05-008,连续、链接与索引分配,8,图谱,NONE,graph/nodes.csv / edges.csv（K-OS05-008）,是,是,否,否,否,否,否,否,是,否,否,DESIGN_PREDRAFT,OPTIONAL,W04a 预设计；Work B 尚未推送 OS05 正文/公式
+K-OS05-008,连续、链接与索引分配,8,评测,NONE,assessment/blueprint.csv（K-OS05-008）,是,是,否,否,否,否,是,否,否,否,否,DESIGN,OPTIONAL,W04a 预设计；Work B 尚未推送 OS05 正文/公式
+K-OS05-008,连续、链接与索引分配,8,AI教学,NONE,ai-teaching/scaffolded-hints.jsonl（K-OS05-008）,是,是,否,否,否,否,否,否,是,否,是,DRAFT,OPTIONAL,W04a 预设计；Work B 尚未推送 OS05 正文/公式

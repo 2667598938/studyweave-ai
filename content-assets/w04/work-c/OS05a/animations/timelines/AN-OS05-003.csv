@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-OS05-003,B01,0,30,30,初始,entry=32B,目录是特殊文件：目录项存 名字→inode 号。,目录不是数据文件。,STEPPABLE,DESIGN_TIMING
+AN-OS05-003,B02,30,60,30,单级,single,所有文件平铺在一个目录，重名冲突、难分组。,单级目录的局限。,STEPPABLE,DESIGN_TIMING
+AN-OS05-003,B03,60,90,30,树形,tree,/home/alice/notes.txt 逐级解析。,每级查一个目录项。,STEPPABLE,DESIGN_TIMING
+AN-OS05-003,B04,90,120,30,容量,8 blocks,每块 4096/32=128 项；1000 项需 ceil(1000/128)=8 块。,目录本身也占块。,STEPPABLE,DESIGN_TIMING
+AN-OS05-003,B05,120,150,30,路径解析,3 lookups,根 inode 已知；查 home、alice、notes 三个目录项。,路径分量数对应查找次数。,STEPPABLE,DESIGN_TIMING
+AN-OS05-003,B06,150,180,30,相对路径,cwd,从当前目录开始，少查若干级。,绝对/相对路径起点不同。,STEPPABLE,DESIGN_TIMING
+AN-OS05-003,B07,180,210,30,目录项内容,name→ino,名字+inode 号，不存完整 FCB。,目录小、inode 集中。,STEPPABLE,DESIGN_TIMING
+AN-OS05-003,B08,210,240,30,小结,safe,目录项映射名字到 inode；路径逐级查。,先看目录项大小与路径分量。,STEPPABLE,DESIGN_TIMING

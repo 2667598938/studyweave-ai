@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-OS05-004,B01,0,30,30,初始,fcb=128B,FCB 保存文件元数据：名字、大小、位置、时间、权限、指针。,FCB 不是文件内容。,STEPPABLE,DESIGN_TIMING
+AN-OS05-004,B02,30,60,30,字段,fields,目录项可只存名字+inode 号；FCB 存其余元数据。,目录项≠FCB。,STEPPABLE,DESIGN_TIMING
+AN-OS05-004,B03,60,90,30,容量,32768,4MB/128B=32768 个 FCB。,inode 数上限由表大小决定。,STEPPABLE,DESIGN_TIMING
+AN-OS05-004,B04,90,120,30,打开,open table,open 把 inode 读入内存，打开文件表项记录偏移/模式。,打开表项≠inode 本体。,STEPPABLE,DESIGN_TIMING
+AN-OS05-004,B05,120,150,30,fd,fd,进程 fd 表指向打开文件表项；多个 fd 可共享一项。,fd 是进程级索引。,STEPPABLE,DESIGN_TIMING
+AN-OS05-004,B06,150,180,30,共享,shared offset,fork/dup 可共享打开文件表项，偏移共享。,共享层级要分清。,STEPPABLE,DESIGN_TIMING
+AN-OS05-004,B07,180,210,30,关闭,close,close 减引用；最后一个引用关闭才释放打开表项。,关闭不等于删除文件。,STEPPABLE,DESIGN_TIMING
+AN-OS05-004,B08,210,240,30,小结,safe,FCB=磁盘元数据；打开表=内存运行时状态。,三层：目录→inode→打开表。,STEPPABLE,DESIGN_TIMING

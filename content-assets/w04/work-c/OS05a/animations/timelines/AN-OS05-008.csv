@@ -1,0 +1,10 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-OS05-008,B01,0,30,30,初始,n=25,文件 100KB，块 4KB → 25 个数据块。,先算块数。,STEPPABLE,DESIGN_TIMING
+AN-OS05-008,B02,30,60,30,连续,100..124,占 100..124；start+length 即可定位。,顺序访问最快，但需连续空间。,STEPPABLE,DESIGN_TIMING
+AN-OS05-008,B03,60,90,30,连续缺点,frag,文件增长需预留/搬移；释放后形成外部碎片。,连续分配怕增长与碎片。,STEPPABLE,DESIGN_TIMING
+AN-OS05-008,B04,90,120,30,链接,100B,每块存下一块指针；25 块指针开销 25×4=100B。,无外部碎片，但随机访问要沿链。,STEPPABLE,DESIGN_TIMING
+AN-OS05-008,B05,120,150,30,FAT,1GB,FAT 集中存链接指针；1TB 盘/4KB 块=2^28 项，表 1GB。,FAT 用空间换随机访问便利。,STEPPABLE,DESIGN_TIMING
+AN-OS05-008,B06,150,180,30,索引,1 block,索引块存 25 个块号；一块 4KB 可存 1024 项，25 项只需 1 块。,随机访问快，多索引块开销。,STEPPABLE,DESIGN_TIMING
+AN-OS05-008,B07,180,210,30,对比,compare,连续：0 索引开销、怕碎片；链接：100B 指针、怕断链；索引：4KB 索引块、支持随机。,没有免费午餐。,STEPPABLE,DESIGN_TIMING
+AN-OS05-008,B08,210,240,30,适用,fit,连续适合只读/预分配；链接适合顺序日志；索引适合通用文件系统。,按访问模式与增长模式选。,STEPPABLE,DESIGN_TIMING
+AN-OS05-008,B09,240,300,60,小结,safe,块数→布局→开销→碎片。,先算 n 再比较。,STEPPABLE,DESIGN_TIMING

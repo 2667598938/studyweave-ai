@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-OS05-006,B01,0,30,30,初始,nlink=3,A 有 3 个目录项指向 inode 10，nlink=3。,硬链接共享同一 inode。,STEPPABLE,DESIGN_TIMING
+AN-OS05-006,B02,30,60,30,建硬链接,nlink=4,ln A B：新目录项 B→inode 10，nlink=4。,硬链接不复制数据。,STEPPABLE,DESIGN_TIMING
+AN-OS05-006,B03,60,90,30,删一个,nlink=3,unlink A：nlink=3，数据仍可访问。,删目录项≠删数据。,STEPPABLE,DESIGN_TIMING
+AN-OS05-006,B04,90,120,30,删到零,open=1,再删 B、C：nlink=0；但仍有打开 fd，数据保留到 close。,nlink=0 且 open=0 才释放。,STEPPABLE,DESIGN_TIMING
+AN-OS05-006,B05,120,150,30,软链接,symlink,ln -s：新 inode 20，内容是路径字符串。,软链接有自己的 inode。,STEPPABLE,DESIGN_TIMING
+AN-OS05-006,B06,150,180,30,悬空,dangling,删除目标 A 后，S 仍存在但指向不存在路径→悬空。,软链接不增加目标 nlink。,STEPPABLE,DESIGN_TIMING
+AN-OS05-006,B07,180,210,30,跨文件系统,cross fs,硬链接不能跨 FS（inode 号只在 FS 内唯一）；软链接可。,硬链接受 inode 命名空间限制。,STEPPABLE,DESIGN_TIMING
+AN-OS05-006,B08,210,240,30,小结,safe,硬链接=多目录项同一 inode；软链接=路径便签。,先看 nlink 与 open_count。,STEPPABLE,DESIGN_TIMING

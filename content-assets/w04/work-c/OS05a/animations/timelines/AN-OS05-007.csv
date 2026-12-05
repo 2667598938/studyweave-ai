@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-OS05-007,B01,0,30,30,初始,754,mode=754：owner=7，group=5，other=4。,先拆三位八进制。,STEPPABLE,DESIGN_TIMING
+AN-OS05-007,B02,30,60,30,译权限,rwx/r-x/r--,7=rwx，5=r-x，4=r--。,5 没有 w。,STEPPABLE,DESIGN_TIMING
+AN-OS05-007,B03,60,90,30,判身份,deny,P 属于 staff → 用 group 位 r-x；请求 write → 拒绝。,按最具体身份匹配，不落到 other。,STEPPABLE,DESIGN_TIMING
+AN-OS05-007,B04,90,120,30,换身份,other,若 P 是 other，权限 r--，写也拒绝；读允许。,权限判定先定身份。,STEPPABLE,DESIGN_TIMING
+AN-OS05-007,B05,120,150,30,ACL,acl,ACL 可额外授权某用户读写，不受 group 位限制。,ACL 是细粒度补充。,STEPPABLE,DESIGN_TIMING
+AN-OS05-007,B06,150,180,30,共享,share,硬链接共享 inode/权限；不同文件即使内容相同也各自权限。,共享看 inode，不看内容。,STEPPABLE,DESIGN_TIMING
+AN-OS05-007,B07,180,210,30,open 模式,open,open(O_RDWR) 在打开时检查；后续 read/write 受打开模式约束。,打开模式也是保护一环。,STEPPABLE,DESIGN_TIMING
+AN-OS05-007,B08,210,240,30,小结,safe,八进制→身份→操作集合；ACL 补充。,先拆 mode 再判。,STEPPABLE,DESIGN_TIMING

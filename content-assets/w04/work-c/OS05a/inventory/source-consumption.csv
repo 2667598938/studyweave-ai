@@ -1,0 +1,9 @@
+﻿knowledge_id,title,work_a_rows,source_summary,evidence_level,work_b_body,usage,constraint
+K-OS05-001,文件逻辑结构,W02A-SM-0055..0056,教材 7.1–7.2 目录 + OSTEP Ch39,SECTION_TOC_ONLY + ADJACENT_TEXT,PENDING,媒体预设计/模拟题,教材正文缺失；顺序/索引分类主要靠教学约定
+K-OS05-002,顺序直接索引访问,W02A-SM-0057..0058,教材 7.2 目录 + OSTEP Ch39 §39.4–39.5,SECTION_TOC_ONLY + ADJACENT_TEXT,PENDING,媒体预设计/模拟题,lseek 语义有 OSTEP 直接支持；索引结构无专节
+K-OS05-003,目录结构,W02A-SM-0059..0061,教材 7.3 目录 + OSTEP Ch39/40,SECTION_TOC_ONLY + PRIMARY_TEXT,PENDING,媒体预设计/模拟题,目录项→inode 有直接支持
+K-OS05-004,文件控制块 FCB,W02A-SM-0062..0064,教材 7.3 目录 + OSTEP Ch40/xv6,SECTION_TOC_ONLY + ADJACENT_TEXT,PENDING,媒体预设计/模拟题,FCB 与 inode 不能无条件等同
+K-OS05-005,索引节点 inode,W02A-SM-0065..0067,教材 7.3 目录 + OSTEP Ch40/xv6,SECTION_TOC_ONLY + PRIMARY_TEXT,PENDING,媒体预设计/模拟题,inode 多级指针有直接实现例证
+K-OS05-006,硬链接与软链接,W02A-SM-0068..0070,教材 7.4 目录 + OSTEP Ch39/Linux,SECTION_TOC_ONLY + PRIMARY_TEXT,PENDING,媒体预设计/模拟题,硬链接 nlink/软链接路径语义明确
+K-OS05-007,文件共享与保护,W02A-SM-0071..0073,教材 7.4–7.5 目录 + OSTEP Ch39/Linux,SECTION_TOC_ONLY + PRIMARY_TEXT,PENDING,媒体预设计/模拟题,rwx/ACL 有 Linux 直接支持；教材正文缺失
+K-OS05-008,连续、链接与索引分配,W02A-SM-0074..0076,教材 8.1 目录 + OSTEP Ch40/xv6,SECTION_TOC_ONLY + ADJACENT_TEXT,PENDING,媒体预设计/模拟题,三种分配的中文教材系统对比缺正文
