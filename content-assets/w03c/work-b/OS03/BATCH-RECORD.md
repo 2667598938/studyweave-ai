@@ -30,9 +30,9 @@
 ## 4. 提交
 
 - 内容提交：`0247717622a5c520b9939433f90b1f03b63c1842`（content(w03c): add OS03 011-014 deadlock basics pack）。
-- 记录提交：待回填。
-- 远程 HEAD 回读：待回填。
-- 回读结果：待核验；目标文件 blob 与本地一致。
+- 记录提交：`3873cfe99c45622b217766293719933bcac4c1b0`（docs(w03c): record content commit and counts）。
+- 远程 HEAD 回读：`3873cfe99c45622b217766293719933bcac4c1b0`。
+- 回读结果：35/35 文件 blob 与本地一致（含 manifest/SHA/format-validation 三件导出/自引用文件）。
 
 ## 5. 边界
 
