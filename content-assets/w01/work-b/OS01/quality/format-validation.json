@@ -1,0 +1,186 @@
+{
+  "schema": "sw.format-validation.v1",
+  "chapter_id": "OS01",
+  "generated_at": "2026-12-05",
+  "status": "FORMAT_VALID",
+  "checks": 29,
+  "errors": 0,
+  "warnings": 0,
+  "note": "仅机器可判定项；教学正确性、原创性、版权与独立审稿不在本文件结论内。",
+  "results": [
+    {
+      "check": "ENC-01 UTF-8 / 无 BOM / 无替换字符",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "全部通过"
+    },
+    {
+      "check": "JSON-formula/formulas.json",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "可解析"
+    },
+    {
+      "check": "JSON-examples/examples.json",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "可解析"
+    },
+    {
+      "check": "JSON-manifest.json",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "可解析"
+    },
+    {
+      "check": "JSONL-knowledge/structured-blocks.jsonl",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "210 行可解析"
+    },
+    {
+      "check": "JSONL-knowledge/retrieval-chunks.jsonl",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "303 行可解析"
+    },
+    {
+      "check": "JSONL-review/flashcards.jsonl",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "54 行可解析"
+    },
+    {
+      "check": "CSV-knowledge/knowledge-points.csv",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "10 行 / 24 列"
+    },
+    {
+      "check": "CSV-terminology/terms.csv",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "122 行 / 10 列"
+    },
+    {
+      "check": "CSV-review/misconceptions.csv",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "79 行 / 9 列"
+    },
+    {
+      "check": "CSV-sources/source-references.csv",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "5 行 / 18 列"
+    },
+    {
+      "check": "CSV-relations/prerequisites.csv",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "20 行 / 9 列"
+    },
+    {
+      "check": "CSV-relations/cross-chapter-links.csv",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "40 行 / 11 列"
+    },
+    {
+      "check": "CSV-media/teaching-requirements.csv",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "40 行 / 9 列"
+    },
+    {
+      "check": "CSV-import/field-mapping.csv",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "32 行 / 11 列"
+    },
+    {
+      "check": "CSV-quality/editorial-checklist.csv",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "106 行 / 9 列"
+    },
+    {
+      "check": "LESSON-K-OS01-001",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "块 21/21"
+    },
+    {
+      "check": "LESSON-K-OS01-002",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "块 21/21"
+    },
+    {
+      "check": "LESSON-K-OS01-003",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "块 21/21"
+    },
+    {
+      "check": "LESSON-K-OS01-004",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "块 21/21"
+    },
+    {
+      "check": "LESSON-K-OS01-005",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "块 21/21"
+    },
+    {
+      "check": "LESSON-K-OS01-006",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "块 21/21"
+    },
+    {
+      "check": "LESSON-K-OS01-007",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "块 21/21"
+    },
+    {
+      "check": "LESSON-K-OS01-008",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "块 21/21"
+    },
+    {
+      "check": "LESSON-K-OS01-009",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "块 21/21"
+    },
+    {
+      "check": "LESSON-K-OS01-010",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "块 21/21"
+    },
+    {
+      "check": "ID-CLOSURE",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "全部闭合"
+    },
+    {
+      "check": "FORMULA-TEX",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "28 条通过结构检查"
+    },
+    {
+      "check": "SHA-02 逐文件摘要与清单",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "35 条；全部匹配"
+    }
+  ]
+}

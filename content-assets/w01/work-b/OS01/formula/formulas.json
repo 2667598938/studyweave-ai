@@ -1,0 +1,532 @@
+{
+  "schema": "sw.os01.formulas.v1",
+  "chapter_id": "OS01",
+  "chapter_title": "操作系统概述",
+  "version": "R1",
+  "updated_at": "2026-12-05",
+  "status": "DRAFT",
+  "check_policy": "SELF_CHECK_ONLY_NOT_INDEPENDENT_REVIEW",
+  "not_applicable": [
+    {
+      "knowledge_id": "K-OS01-001",
+      "reason": "操作系统功能是能力分类框架，描述职责与管辖对象，不产生可计算的函数关系；量化指标分属调度、内存、I/O 章节。强行设公式会制造无解释力的伪关系。"
+    }
+  ],
+  "formulas": [
+    {
+      "label": "F-OS01-001",
+      "knowledge_id": "K-OS01-002",
+      "title": "多道批处理 CPU 利用率（概率模型）",
+      "tex": "U=1-p^{n}",
+      "variables": [
+        {"symbol": "p", "meaning": "单道作业处于 I/O 等待状态的时间比例", "unit": "无量纲"},
+        {"symbol": "n", "meaning": "内存中同时驻留的作业道数", "unit": "道"},
+        {"symbol": "U", "meaning": "CPU 处于忙碌状态的概率（利用率）", "unit": "无量纲"}
+      ],
+      "conditions": "作业相互独立；各作业 I/O 等待比例近似稳定；内存可容纳 n 道；忽略调度与切换开销；I/O 带宽未饱和。",
+      "derivation_summary": "n 道作业同时等待的概率为 p^n；CPU 忙碌概率为 1-p^n。",
+      "unit_note": "U、p 为比例；n 为正整数。",
+      "check": {"method": "代数推导 + 数值复算（p=0.8, n=4/8）", "status": "SELF_CHECKED", "independent_review": "NOT_ASSIGNED"},
+      "related_examples": ["E-OS01-002-01"],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS01-002",
+      "knowledge_id": "K-OS01-002",
+      "title": "平均周转时间",
+      "tex": "T_i=C_i-A_i,\\qquad \\bar T=\\frac{1}{N}\\sum_{i=1}^{N}T_i",
+      "variables": [
+        {"symbol": "A_i", "meaning": "第 i 个作业的到达时刻", "unit": "ms 或 s"},
+        {"symbol": "C_i", "meaning": "第 i 个作业的完成时刻", "unit": "ms 或 s"},
+        {"symbol": "T_i", "meaning": "第 i 个作业的周转时间", "unit": "ms 或 s"},
+        {"symbol": "N", "meaning": "统计的作业数", "unit": "个"},
+        {"symbol": "\\bar T", "meaning": "平均周转时间", "unit": "ms 或 s"}
+      ],
+      "conditions": "到达/完成时刻口径一致；统计区间包含所有作业的完成；不用于硬实时最坏情况分析。",
+      "derivation_summary": "周转时间为完成时刻减到达时刻；平均为算术平均。",
+      "unit_note": "所有时间量同单位。",
+      "check": {"method": "定义核对 + 例 2 复算（6/9/10 → 25/3）", "status": "SELF_CHECKED", "independent_review": "NOT_ASSIGNED"},
+      "related_examples": ["E-OS01-002-02"],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS01-003",
+      "knowledge_id": "K-OS01-002",
+      "title": "吞吐量",
+      "tex": "X=\\frac{N}{T_{span}}",
+      "variables": [
+        {"symbol": "N", "meaning": "统计区间内完成的作业数", "unit": "个"},
+        {"symbol": "T_{span}", "meaning": "统计时长", "unit": "s"},
+        {"symbol": "X", "meaning": "吞吐量", "unit": "个/秒"}
+      ],
+      "conditions": "统计区间与作业完成口径一致；跨区间作业需说明归属；不能与响应时间互为倒数。",
+      "derivation_summary": "单位时间完成数 = 完成数 / 统计时长。",
+      "unit_note": "N 个，T_span 秒，X 个/秒。",
+      "check": {"method": "量纲核对 + 例 2 复算（3/12=0.25）", "status": "SELF_CHECKED", "independent_review": "NOT_ASSIGNED"},
+      "related_examples": ["E-OS01-002-02"],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS01-004",
+      "knowledge_id": "K-OS01-002",
+      "title": "分时系统最坏响应时间",
+      "tex": "R_{\\max}=nq+(n-1)c",
+      "variables": [
+        {"symbol": "n", "meaning": "活跃用户/就绪进程数", "unit": "个"},
+        {"symbol": "q", "meaning": "时间片长度", "unit": "ms"},
+        {"symbol": "c", "meaning": "每次切换开销", "unit": "ms"},
+        {"symbol": "R_{\\max}", "meaning": "从就绪到首次获得 CPU 的最坏等待", "unit": "ms"}
+      ],
+      "conditions": "单 CPU；纯时间片轮转；无 I/O 阻塞；无新进程到达；切换开销固定；按最坏相位（刚用完时间片后再次就绪）计算。",
+      "derivation_summary": "等待当前时间片剩余（≤q）+ 其余 n-1 个进程各一个时间片与一次切换（(n-1)(q+c)），合计 nq+(n-1)c。",
+      "unit_note": "q、c、R_max 同单位。",
+      "check": {"method": "分段推导 + 例 3 复算（n=10,q=20,c=1 → 209 ms）", "status": "SELF_CHECKED", "independent_review": "NOT_ASSIGNED"},
+      "related_examples": ["E-OS01-002-03"],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS01-005",
+      "knowledge_id": "K-OS01-003",
+      "title": "特权级检查（x86 简化模型）",
+      "tex": "\\text{exec}(I)=\\text{true}\\iff \\text{CPL}\\le \\text{DPL}(I)",
+      "variables": [
+        {"symbol": "\\text{CPL}", "meaning": "当前特权级（0 最高，3 最低）", "unit": "等级 0–3"},
+        {"symbol": "\\text{DPL}(I)", "meaning": "指令 I 所在代码段描述符的特权级", "unit": "等级 0–3"},
+        {"symbol": "\\text{exec}(I)", "meaning": "是否允许执行指令 I", "unit": "布尔"}
+      ],
+      "conditions": "仅 x86 代码段检查的简化模型；不含 RPL、数据段、门描述符的完整规则；不适用于 ARM/RISC-V。",
+      "derivation_summary": "x86 在取指/执行时比较 CPL 与目标代码段 DPL，CPL 数值大于 DPL 则触发保护异常。",
+      "unit_note": "特权级为离散等级，无数值单位。",
+      "check": {"method": "规则核对（x86 保护模型）", "status": "SELF_CHECKED_AS_IMPLEMENTATION_MODEL", "independent_review": "NOT_ASSIGNED"},
+      "related_examples": ["E-OS01-003-01"],
+      "layer": "X"
+    },
+    {
+      "label": "F-OS01-006",
+      "knowledge_id": "K-OS01-003",
+      "title": "模式切换代价分解",
+      "tex": "T_{mode}=T_{trap}+T_{save}+T_{dispatch}+T_{restore}+T_{return}",
+      "variables": [
+        {"symbol": "T_{trap}", "meaning": "陷入/中断识别与向量跳转时间", "unit": "ns 或周期"},
+        {"symbol": "T_{save}", "meaning": "保存用户现场时间", "unit": "ns 或周期"},
+        {"symbol": "T_{dispatch}", "meaning": "内核入口分派时间", "unit": "ns 或周期"},
+        {"symbol": "T_{restore}", "meaning": "恢复现场时间", "unit": "ns 或周期"},
+        {"symbol": "T_{return}", "meaning": "返回指令与模式恢复时间", "unit": "ns 或周期"},
+        {"symbol": "T_{mode}", "meaning": "一次用户态→内核态→用户态往返代价", "unit": "ns 或周期"}
+      ],
+      "conditions": "单次往返；不含服务本身的执行时间；不含调度/换页表；不同架构的硬件保存范围不同。",
+      "derivation_summary": "五段串联相加。",
+      "unit_note": "各项同单位；不可把周期与 ns 混算。",
+      "check": {"method": "路径分解核对", "status": "SELF_CHECKED", "independent_review": "NOT_ASSIGNED"},
+      "related_examples": ["E-OS01-003-03"],
+      "layer": "T"
+    },
+    {
+      "label": "F-OS01-007",
+      "knowledge_id": "K-OS01-003",
+      "title": "保护域不变量",
+      "tex": "\\mathcal{W}_{u}\\cap\\mathcal{W}_{k}=\\varnothing",
+      "variables": [
+        {"symbol": "\\mathcal{W}_{u}", "meaning": "用户态可写资源集合", "unit": "集合"},
+        {"symbol": "\\mathcal{W}_{k}", "meaning": "内核态专有可写资源集合（模式位、页表基址、IDT 基址、设备寄存器、内核代码/栈等）", "unit": "集合"}
+      ],
+      "conditions": "作为保护设计的约束式，不是数值计算式；允许内核通过受控映射把个别资源授予用户态（如用户态驱动），此时该资源从 W_k 移入受控子集。",
+      "derivation_summary": "若交集非空，用户可改写模式位/页表/设备状态，隔离失效；故必须为空。",
+      "unit_note": "集合关系，无量纲。",
+      "check": {"method": "反证法论证（见 K-OS01-003 B08）", "status": "SELF_CHECKED", "independent_review": "NOT_ASSIGNED"},
+      "related_examples": ["E-OS01-003-04"],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS01-008",
+      "knowledge_id": "K-OS01-004",
+      "title": "中断响应时间",
+      "tex": "T_{resp}=T_{detect}+T_{save}+T_{vector},\\qquad T_{resp}^{\\max}=T_{mask}+T_{detect}+T_{save}+T_{vector}",
+      "variables": [
+        {"symbol": "T_{detect}", "meaning": "CPU 检测到中断请求的时间（最坏为一条指令执行时间）", "unit": "ns 或周期"},
+        {"symbol": "T_{save}", "meaning": "硬件保存断点/PSW 的时间", "unit": "ns 或周期"},
+        {"symbol": "T_{vector}", "meaning": "取向量并跳转到 ISR 第一条指令的时间", "unit": "ns 或周期"},
+        {"symbol": "T_{mask}", "meaning": "等待中断屏蔽解除的时间", "unit": "ns 或周期"},
+        {"symbol": "T_{resp}", "meaning": "平均/无屏蔽响应时间", "unit": "ns 或周期"},
+        {"symbol": "T_{resp}^{\\max}", "meaning": "最坏响应时间", "unit": "ns 或周期"}
+      ],
+      "conditions": "可屏蔽中断；中断未被更高优先级抢占；T_mask 取最长关中断临界区；不含 ISR 服务时间。",
+      "derivation_summary": "响应 = 检测 + 保存断点 + 取向量；被屏蔽时加等待时间。",
+      "unit_note": "各项同单位。",
+      "check": {"method": "分段推导 + 例 2 复算（0.2+0.4+0.3=0.9 μs；+15=15.9 μs）", "status": "SELF_CHECKED", "independent_review": "NOT_ASSIGNED"},
+      "related_examples": ["E-OS01-004-02"],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS01-009",
+      "knowledge_id": "K-OS01-004",
+      "title": "中断处理负载",
+      "tex": "U_{int}=\\lambda\\bar S",
+      "variables": [
+        {"symbol": "\\lambda", "meaning": "中断到达率", "unit": "次/秒"},
+        {"symbol": "\\bar S", "meaning": "平均每次中断服务时间", "unit": "秒/次"},
+        {"symbol": "U_{int}", "meaning": "中断处理占用 CPU 的比例", "unit": "无量纲"}
+      ],
+      "conditions": "到达过程近似平稳；服务时间均值稳定；单 CPU；忽略优先级抢占与嵌套；U_int≥1 表示不稳定（中断风暴）。",
+      "derivation_summary": "单位时间工作量 = 到达次数 × 单次服务时间；占比 = 工作量/单位时间。",
+      "unit_note": "λ 次/秒，S 秒/次，乘积无量纲。",
+      "check": {"method": "量纲核对 + 例 3 复算（8000×80μs=0.64）", "status": "SELF_CHECKED", "independent_review": "NOT_ASSIGNED"},
+      "related_examples": ["E-OS01-004-03"],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS01-010",
+      "knowledge_id": "K-OS01-004",
+      "title": "多重中断嵌套深度上界",
+      "tex": "D_{\\max}\\le L",
+      "variables": [
+        {"symbol": "D_{\\max}", "meaning": "最大嵌套深度", "unit": "层"},
+        {"symbol": "L", "meaning": "允许相互嵌套的优先级级数", "unit": "层"}
+      ],
+      "conditions": "严格优先级嵌套模型；同级中断不允许嵌套；实际还受中断栈大小限制。",
+      "derivation_summary": "每层嵌套至少对应一个更高优先级；可用优先级级数有限，故嵌套深度有上界。",
+      "unit_note": "层数，无量纲（计数）。",
+      "check": {"method": "结构约束核对", "status": "SELF_CHECKED", "independent_review": "NOT_ASSIGNED"},
+      "related_examples": ["E-OS01-004-04"],
+      "layer": "T"
+    },
+    {
+      "label": "F-OS01-011",
+      "knowledge_id": "K-OS01-005",
+      "title": "系统调用开销分解",
+      "tex": "T_{sys}=T_{trap}+T_{dispatch}+T_{service}+T_{return}",
+      "variables": [
+        {"symbol": "T_{trap}", "meaning": "陷入指令与硬件切换时间", "unit": "ns 或 μs"},
+        {"symbol": "T_{dispatch}", "meaning": "入口保存、调用号检查与分派时间", "unit": "ns 或 μs"},
+        {"symbol": "T_{service}", "meaning": "内核服务执行时间（可含 I/O 等待）", "unit": "ns 或 μs"},
+        {"symbol": "T_{return}", "meaning": "恢复现场与返回指令时间", "unit": "ns 或 μs"},
+        {"symbol": "T_{sys}", "meaning": "单次系统调用总时间", "unit": "ns 或 μs"}
+      ],
+      "conditions": "单次调用；不含调度到其它进程的等待；若 T_service 含阻塞，CPU 占比需单列；vDSO/微内核路径需增删项。",
+      "derivation_summary": "四段串联相加。",
+      "unit_note": "各项同单位。",
+      "check": {"method": "路径分解 + 例 2 复算（1.2+0.8=2.0 μs）", "status": "SELF_CHECKED", "independent_review": "NOT_ASSIGNED"},
+      "related_examples": ["E-OS01-005-02"],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS01-012",
+      "knowledge_id": "K-OS01-005",
+      "title": "批量/缓冲的陷入收益",
+      "tex": "N'=\\left\\lceil \\frac{N}{\\lceil B/s\\rceil}\\right\\rceil,\\qquad \\Delta T=(N-N')\\,T_{overhead}",
+      "variables": [
+        {"symbol": "N", "meaning": "原始单条操作次数", "unit": "次"},
+        {"symbol": "s", "meaning": "单次操作数据量", "unit": "字节"},
+        {"symbol": "B", "meaning": "缓冲区大小", "unit": "字节"},
+        {"symbol": "N'", "meaning": "批量后的调用次数", "unit": "次"},
+        {"symbol": "T_{overhead}", "meaning": "单次陷入开销（trap+dispatch+return）", "unit": "μs"},
+        {"symbol": "\\Delta T", "meaning": "节省的陷入开销", "unit": "μs"}
+      ],
+      "conditions": "每次操作数据量相同；缓冲区可装满；忽略缓冲区管理与延迟成本；不适用于必须实时逐条处理的场景。",
+      "derivation_summary": "每批最多装 ceil(B/s) 次操作的数据，批数为 ceil(N/ceil(B/s))；节省 (N-N') 次陷入开销。",
+      "unit_note": "N、N' 次；s、B 字节；T μs；ΔT μs。",
+      "check": {"method": "取整边界核对 + 例 2 复算（1024→16 次）", "status": "SELF_CHECKED", "independent_review": "NOT_ASSIGNED"},
+      "related_examples": ["E-OS01-005-02"],
+      "layer": "T"
+    },
+    {
+      "label": "F-OS01-013",
+      "knowledge_id": "K-OS01-005",
+      "title": "系统调用时间占比",
+      "tex": "r=\\frac{N_{sys}T_{sys}}{T_{total}}",
+      "variables": [
+        {"symbol": "N_{sys}", "meaning": "统计区间内系统调用次数", "unit": "次"},
+        {"symbol": "T_{sys}", "meaning": "单次系统调用的 CPU 时间", "unit": "μs"},
+        {"symbol": "T_{total}", "meaning": "统计区间总时长", "unit": "μs"},
+        {"symbol": "r", "meaning": "系统调用占用 CPU 时间的比例", "unit": "无量纲"}
+      ],
+      "conditions": "T_sys 只计 CPU 执行段，不含阻塞等待；若含等待，需拆分为 CPU 段与等待段。",
+      "derivation_summary": "部分/整体：N_sys 次 × 单次 CPU 时间 / 总时长。",
+      "unit_note": "N_sys 次；T 同单位；r 比例。",
+      "check": {"method": "量纲核对", "status": "SELF_CHECKED", "independent_review": "NOT_ASSIGNED"},
+      "related_examples": [],
+      "layer": "T"
+    },
+    {
+      "label": "F-OS01-014",
+      "knowledge_id": "K-OS01-006",
+      "title": "宏内核与微内核的服务路径时间",
+      "tex": "T_{mono}=T_{trap}+T_{call}+T_{service}+T_{return},\\qquad T_{micro}=T_{trap}+T_{ipc}^{(1)}+T_{service}+T_{ipc}^{(2)}+T_{return}",
+      "variables": [
+        {"symbol": "T_{trap}", "meaning": "进入内核的陷入/切换时间", "unit": "μs"},
+        {"symbol": "T_{call}", "meaning": "内核内直接函数调用时间", "unit": "μs"},
+        {"symbol": "T_{ipc}^{(i)}", "meaning": "第 i 次 IPC 时间", "unit": "μs"},
+        {"symbol": "T_{service}", "meaning": "服务执行时间", "unit": "μs"},
+        {"symbol": "T_{return}", "meaning": "返回用户态时间", "unit": "μs"},
+        {"symbol": "T_{mono}", "meaning": "宏内核路径总时间", "unit": "μs"},
+        {"symbol": "T_{micro}", "meaning": "微内核路径总时间", "unit": "μs"}
+      ],
+      "conditions": "服务在用户态；需要两次 IPC；不含缓存/批处理优化；服务执行时间相同；不含调度排队。",
+      "derivation_summary": "两条路径按阶段串联相加；微内核多出两次 IPC。",
+      "unit_note": "各项同单位。",
+      "check": {"method": "路径分解 + 例 2 复算（3.05 / 5.4 μs）", "status": "SELF_CHECKED", "independent_review": "NOT_ASSIGNED"},
+      "related_examples": ["E-OS01-006-02"],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS01-015",
+      "knowledge_id": "K-OS01-006",
+      "title": "IPC 时间分解",
+      "tex": "T_{ipc}=T_{send}+T_{switch}+T_{recv}+2T_{copy}",
+      "variables": [
+        {"symbol": "T_{send}", "meaning": "发送方构造消息/陷入时间", "unit": "μs"},
+        {"symbol": "T_{switch}", "meaning": "切换到接收方的时间", "unit": "μs"},
+        {"symbol": "T_{recv}", "meaning": "接收方取消息时间", "unit": "μs"},
+        {"symbol": "T_{copy}", "meaning": "单次消息拷贝时间", "unit": "μs"},
+        {"symbol": "T_{ipc}", "meaning": "一次 IPC 总时间", "unit": "μs"}
+      ],
+      "conditions": "消息传递 IPC；两次拷贝（发送方→内核、内核→接收方）；共享内存零拷贝时 T_copy≈0，但需同步开销。",
+      "derivation_summary": "发送 + 切换 + 接收 + 两次拷贝。",
+      "unit_note": "各项同单位。",
+      "check": {"method": "路径分解核对", "status": "SELF_CHECKED", "independent_review": "NOT_ASSIGNED"},
+      "related_examples": ["E-OS01-006-02"],
+      "layer": "T"
+    },
+    {
+      "label": "F-OS01-016",
+      "knowledge_id": "K-OS01-006",
+      "title": "微内核相对开销比",
+      "tex": "r=\\frac{T_{micro}}{T_{mono}}",
+      "variables": [
+        {"symbol": "T_{mono}", "meaning": "宏内核路径时间", "unit": "μs"},
+        {"symbol": "T_{micro}", "meaning": "微内核路径时间", "unit": "μs"},
+        {"symbol": "r", "meaning": "相对开销比", "unit": "无量纲"}
+      ],
+      "conditions": "同一服务、同一硬件、同一负载；不含缓存差异；r>1 表示微内核路径更长。",
+      "derivation_summary": "两个路径时间之比。",
+      "unit_note": "无量纲。",
+      "check": {"method": "比值复算（5.4/3.05≈1.77）", "status": "SELF_CHECKED", "independent_review": "NOT_ASSIGNED"},
+      "related_examples": ["E-OS01-006-02"],
+      "layer": "T"
+    },
+    {
+      "label": "F-OS01-017",
+      "knowledge_id": "K-OS01-007",
+      "title": "启动时间分解",
+      "tex": "T_{boot}=T_{fw}+T_{loader}+T_{kernel}+T_{init}",
+      "variables": [
+        {"symbol": "T_{fw}", "meaning": "固件 POST 与设备枚举时间", "unit": "s"},
+        {"symbol": "T_{loader}", "meaning": "引导器定位/装入/解压时间", "unit": "s"},
+        {"symbol": "T_{kernel}", "meaning": "内核初始化时间", "unit": "s"},
+        {"symbol": "T_{init}", "meaning": "init 启动服务到可登录时间", "unit": "s"},
+        {"symbol": "T_{boot}", "meaning": "总启动时间", "unit": "s"}
+      ],
+      "conditions": "四阶段串联；不含安装/首次配置；fast boot/休眠恢复需另算；多阶段引导器内部可再细分。",
+      "derivation_summary": "四段串联相加。",
+      "unit_note": "各项同单位（建议统一为秒）。",
+      "check": {"method": "分解核对 + 例 1 复算（3+1+2+4=10 s）", "status": "SELF_CHECKED", "independent_review": "NOT_ASSIGNED"},
+      "related_examples": ["E-OS01-007-01"],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS01-018",
+      "knowledge_id": "K-OS01-007",
+      "title": "并行初始化的 Amdahl 加速上限",
+      "tex": "S(k)=\\frac{1}{(1-p)+\\frac{p}{k}},\\qquad S_{\\max}=\\frac{1}{1-p}",
+      "variables": [
+        {"symbol": "p", "meaning": "启动中可并行化的比例", "unit": "无量纲"},
+        {"symbol": "k", "meaning": "并行度（并行执行单元数）", "unit": "个"},
+        {"symbol": "S(k)", "meaning": "相对串行的加速比", "unit": "无量纲"},
+        {"symbol": "S_{\\max}", "meaning": "k→∞ 时的加速比上限", "unit": "无量纲"}
+      ],
+      "conditions": "固定工作量；可并行部分能完美分割；忽略并行协调/同步开销；0≤p<1，k≥1。",
+      "derivation_summary": "串行部分 1-p，并行部分 p/k，总时间 (1-p)+p/k；加速比为其倒数。",
+      "unit_note": "无量纲。",
+      "check": {"method": "代数推导 + 例 2 复算（p=0.6,k=4 → 1.818）", "status": "SELF_CHECKED", "independent_review": "NOT_ASSIGNED"},
+      "related_examples": ["E-OS01-007-02"],
+      "layer": "T"
+    },
+    {
+      "label": "F-OS01-019",
+      "knowledge_id": "K-OS01-007",
+      "title": "启动阶段占比",
+      "tex": "r_i=\\frac{T_i}{T_{boot}},\\qquad \\sum_i r_i=1",
+      "variables": [
+        {"symbol": "T_i", "meaning": "第 i 阶段耗时", "unit": "s"},
+        {"symbol": "T_{boot}", "meaning": "总启动时间", "unit": "s"},
+        {"symbol": "r_i", "meaning": "第 i 阶段占比", "unit": "无量纲"}
+      ],
+      "conditions": "四阶段分解口径一致；占比之和为 1（舍入误差另计）。",
+      "derivation_summary": "部分/整体。",
+      "unit_note": "无量纲。",
+      "check": {"method": "例 1 复算（30%/10%/20%/40%）", "status": "SELF_CHECKED", "independent_review": "NOT_ASSIGNED"},
+      "related_examples": ["E-OS01-007-01"],
+      "layer": "T"
+    },
+    {
+      "label": "F-OS01-020",
+      "knowledge_id": "K-OS01-008",
+      "title": "虚拟机执行时间",
+      "tex": "T_{vm}=T_{native}+N_{exit}\\,(T_{exit}+T_{emu})",
+      "variables": [
+        {"symbol": "T_{native}", "meaning": "Guest 指令直接执行时间", "unit": "s"},
+        {"symbol": "N_{exit}", "meaning": "VM exit 次数", "unit": "次"},
+        {"symbol": "T_{exit}", "meaning": "单次 exit 硬件/切换开销", "unit": "μs"},
+        {"symbol": "T_{emu}", "meaning": "单次模拟时间", "unit": "μs"},
+        {"symbol": "T_{vm}", "meaning": "Guest 总执行时间", "unit": "s"}
+      ],
+      "conditions": "硬件辅助或等价机制；exit 开销固定；忽略缓存污染与排队；不含 I/O 等待。",
+      "derivation_summary": "直接执行时间 + exit 次数 × 单次 exit+模拟时间。",
+      "unit_note": "T_native、T_vm 秒；T_exit、T_emu 微秒（换算后相加）。",
+      "check": {"method": "分解核对 + 例 2 复算（0.8+0.1=0.9 s）", "status": "SELF_CHECKED", "independent_review": "NOT_ASSIGNED"},
+      "related_examples": ["E-OS01-008-02"],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS01-021",
+      "knowledge_id": "K-OS01-008",
+      "title": "虚拟化开销率",
+      "tex": "\\eta=\\frac{N_{exit}(T_{exit}+T_{emu})}{T_{vm}}=1-\\frac{T_{native}}{T_{vm}}",
+      "variables": [
+        {"symbol": "\\eta", "meaning": "虚拟化额外时间占比", "unit": "无量纲"},
+        {"symbol": "N_{exit}", "meaning": "VM exit 次数", "unit": "次"},
+        {"symbol": "T_{exit}", "meaning": "单次 exit 开销", "unit": "μs"},
+        {"symbol": "T_{emu}", "meaning": "单次模拟时间", "unit": "μs"},
+        {"symbol": "T_{vm}", "meaning": "Guest 总执行时间", "unit": "s"}
+      ],
+      "conditions": "同 F-OS01-020；η 不含 I/O 排队与应用层开销。",
+      "derivation_summary": "额外时间/总时间；等价于 1-直接执行占比。",
+      "unit_note": "无量纲。",
+      "check": {"method": "代数等价 + 例 2 复算（0.1/0.9≈11.1%）", "status": "SELF_CHECKED", "independent_review": "NOT_ASSIGNED"},
+      "related_examples": ["E-OS01-008-02"],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS01-022",
+      "knowledge_id": "K-OS01-008",
+      "title": "内存整合比（简化模型）",
+      "tex": "N_{\\max}=\\left\\lfloor\\frac{M_{host}-M_{res}}{M_{vm}}\\right\\rfloor",
+      "variables": [
+        {"symbol": "M_{host}", "meaning": "宿主可用于 VM 的物理内存", "unit": "MiB"},
+        {"symbol": "M_{res}", "meaning": "宿主预留内存", "unit": "MiB"},
+        {"symbol": "M_{vm}", "meaning": "每个 VM 配置内存", "unit": "MiB"},
+        {"symbol": "N_{\\max}", "meaning": "内存维度可容纳的 VM 数", "unit": "个"}
+      ],
+      "conditions": "无内存超分/气球驱动；各 VM 配置相同；忽略页表/设备内存开销；实际取 CPU/I/O/SLA 约束的最小值。",
+      "derivation_summary": "可用内存除以单 VM 内存，向下取整。",
+      "unit_note": "MiB；结果为个。",
+      "check": {"method": "取整方向核对", "status": "SELF_CHECKED", "independent_review": "NOT_ASSIGNED"},
+      "related_examples": [],
+      "layer": "T"
+    },
+    {
+      "label": "F-OS01-023",
+      "knowledge_id": "K-OS01-009",
+      "title": "静态重定位",
+      "tex": "PA=LA+\\Delta",
+      "variables": [
+        {"symbol": "LA", "meaning": "程序中的逻辑地址（相对地址）", "unit": "字节"},
+        {"symbol": "\\Delta", "meaning": "装入基址差（实际基址-链接假定基址）", "unit": "字节"},
+        {"symbol": "PA", "meaning": "物理地址", "unit": "字节"}
+      ],
+      "conditions": "可重定位装入；程序中的地址为绝对/可重定位地址；装入后不移动；无 MMU 运行时翻译。",
+      "derivation_summary": "整体平移 Δ，所有绝对地址加同一基址差。",
+      "unit_note": "字节地址；十六进制计算时注意对齐。",
+      "check": {"method": "例 1 复算（0x00401100+0x10000000=0x10401100）", "status": "SELF_CHECKED", "independent_review": "NOT_ASSIGNED"},
+      "related_examples": ["E-OS01-009-01"],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS01-024",
+      "knowledge_id": "K-OS01-009",
+      "title": "分页地址变换",
+      "tex": "p=\\left\\lfloor\\frac{LA}{2^{k}}\\right\\rfloor,\\quad d=LA\\bmod 2^{k},\\quad PA=f\\cdot 2^{k}+d",
+      "variables": [
+        {"symbol": "LA", "meaning": "逻辑/虚拟地址", "unit": "字节"},
+        {"symbol": "k", "meaning": "页内偏移位数（页大小=2^k）", "unit": "位"},
+        {"symbol": "p", "meaning": "页号", "unit": "页"},
+        {"symbol": "d", "meaning": "页内偏移", "unit": "字节"},
+        {"symbol": "f", "meaning": "页帧号", "unit": "帧"},
+        {"symbol": "PA", "meaning": "物理地址", "unit": "字节"}
+      ],
+      "conditions": "单级页表；页大小固定；无段式叠加；页表项包含有效位与权限位（本例只算地址）。",
+      "derivation_summary": "低位为偏移，高位为页号；页帧号×页大小+偏移。",
+      "unit_note": "字节；k 为位数。",
+      "check": {"method": "例 2 复算（0x1234 → p=1,d=0x234,PA=0x7234）", "status": "SELF_CHECKED", "independent_review": "NOT_ASSIGNED"},
+      "related_examples": ["E-OS01-009-02"],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS01-025",
+      "knowledge_id": "K-OS01-009",
+      "title": "共享库的内存节省",
+      "tex": "M_{static}=n\\,(S_{lib}+S_{priv}),\\qquad M_{dyn}=S_{lib}+n\\,S_{priv},\\qquad \\Delta M=(n-1)S_{lib}",
+      "variables": [
+        {"symbol": "S_{lib}", "meaning": "共享库代码大小", "unit": "MiB"},
+        {"symbol": "S_{priv}", "meaning": "每进程私有数据大小", "unit": "MiB"},
+        {"symbol": "n", "meaning": "进程数", "unit": "个"},
+        {"symbol": "M_{static}", "meaning": "静态链接时库相关内存", "unit": "MiB"},
+        {"symbol": "M_{dyn}", "meaning": "动态链接时库相关内存", "unit": "MiB"},
+        {"symbol": "\\Delta M", "meaning": "节省量", "unit": "MiB"}
+      ],
+      "conditions": "库代码段可共享且只读；数据段每进程私有；忽略页对齐/TLB/换页；所有进程映射同一库版本。",
+      "derivation_summary": "静态每进程一份；动态代码一份+数据每进程一份；差值 (n-1)S_lib。",
+      "unit_note": "MiB；n 个。",
+      "check": {"method": "例 3 复算（21 vs 3 MiB）", "status": "SELF_CHECKED", "independent_review": "NOT_ASSIGNED"},
+      "related_examples": ["E-OS01-009-03"],
+      "layer": "T"
+    },
+    {
+      "label": "F-OS01-026",
+      "knowledge_id": "K-OS01-010",
+      "title": "进程映像的虚拟大小",
+      "tex": "S_{img}=S_{text}+S_{rodata}+S_{data}+S_{bss}+S_{heap}+S_{stack}+S_{mmap}",
+      "variables": [
+        {"symbol": "S_{text}", "meaning": "代码段虚拟大小", "unit": "MiB"},
+        {"symbol": "S_{rodata}", "meaning": "只读数据段虚拟大小", "unit": "MiB"},
+        {"symbol": "S_{data}", "meaning": "已初始化数据段虚拟大小", "unit": "MiB"},
+        {"symbol": "S_{bss}", "meaning": "未初始化数据段虚拟大小", "unit": "MiB"},
+        {"symbol": "S_{heap}", "meaning": "堆虚拟大小", "unit": "MiB"},
+        {"symbol": "S_{stack}", "meaning": "栈虚拟大小", "unit": "MiB"},
+        {"symbol": "S_{mmap}", "meaning": "文件映射/共享库虚拟大小", "unit": "MiB"},
+        {"symbol": "S_{img}", "meaning": "映像虚拟大小", "unit": "MiB"}
+      ],
+      "conditions": "各区域虚拟大小口径一致；不重复计算同一映射；空洞不计；不等于 RSS 或文件大小。",
+      "derivation_summary": "各区域虚拟大小求和。",
+      "unit_note": "建议统一为 MiB。",
+      "check": {"method": "例 2 复算（1+0.2+0.5+1+2+0.5+3=7.2 MiB）", "status": "SELF_CHECKED", "independent_review": "NOT_ASSIGNED"},
+      "related_examples": ["E-OS01-010-02"],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS01-027",
+      "knowledge_id": "K-OS01-010",
+      "title": "虚拟地址空间大小",
+      "tex": "S_{AS}=2^{n}",
+      "variables": [
+        {"symbol": "n", "meaning": "有效虚拟地址位数", "unit": "位"},
+        {"symbol": "S_{AS}", "meaning": "地址空间大小", "unit": "字节"}
+      ],
+      "conditions": "按有效地址位数计算；实际可用地址可能因内核分割/保留区减少；不适用于分段系统的逻辑地址空间。",
+      "derivation_summary": "n 位地址可表示 2^n 个字节地址。",
+      "unit_note": "字节；常用 GiB/TiB 换算。",
+      "check": {"method": "幂次复算（2^32=4 GiB；2^48=256 TiB）", "status": "SELF_CHECKED", "independent_review": "NOT_ASSIGNED"},
+      "related_examples": ["E-OS01-010-03"],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS01-028",
+      "knowledge_id": "K-OS01-010",
+      "title": "单级页表大小",
+      "tex": "N_{PTE}=2^{\\,n-k},\\qquad S_{PT}=N_{PTE}\\,e=2^{\\,n-k}\\,e",
+      "variables": [
+        {"symbol": "n", "meaning": "虚拟地址位数", "unit": "位"},
+        {"symbol": "k", "meaning": "页内偏移位数", "unit": "位"},
+        {"symbol": "e", "meaning": "每个页表项字节数", "unit": "字节"},
+        {"symbol": "N_{PTE}", "meaning": "页表项数", "unit": "项"},
+        {"symbol": "S_{PT}", "meaning": "单级页表大小", "unit": "字节"}
+      ],
+      "conditions": "单级页表；每进程完整页表常驻；页大小=2^k；不含页目录/多级结构。",
+      "derivation_summary": "页号位数 n-k，页表项数 2^(n-k)，乘以项大小。",
+      "unit_note": "字节；n、k 为位数。",
+      "check": {"method": "例 3 复算（32位4 MiB；64位512 GiB）", "status": "SELF_CHECKED", "independent_review": "NOT_ASSIGNED"},
+      "related_examples": ["E-OS01-010-03"],
+      "layer": "E"
+    }
+  ]
+}

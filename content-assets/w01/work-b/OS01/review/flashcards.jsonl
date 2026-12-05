@@ -1,0 +1,54 @@
+{"card_id":"FC-OS01-001-01","knowledge_id":"K-OS01-001","front":"OS 的五类功能是什么？","back":"处理机管理、存储器管理、设备管理、文件管理、用户接口。","tags":["功能","高频"],"layer":"E","difficulty":"基础"}
+{"card_id":"FC-OS01-001-02","knowledge_id":"K-OS01-001","front":"OS 的四个基本特征是什么？它们与五类功能是什么关系？","back":"并发、共享、虚拟、异步。特征是运行性质，功能是管理职责；两套词不能互相替代。","tags":["特征","辨析"],"layer":"E","difficulty":"基础"}
+{"card_id":"FC-OS01-001-03","knowledge_id":"K-OS01-001","front":"为什么说 OS 既是资源管理器又是扩展机器？","back":"资源管理器解释它对 CPU/内存/设备/信息的管理；扩展机器解释它向上提供进程、地址空间、文件等抽象。二者是同一实体的两个观察面。","tags":["视角","理解"],"layer":"T","difficulty":"中"}
+{"card_id":"FC-OS01-001-04","knowledge_id":"K-OS01-001","front":"用户接口包含哪三类？","back":"命令接口（联机/脱机）、程序接口（系统调用）、图形用户界面。","tags":["接口","分类"],"layer":"E","difficulty":"基础"}
+{"card_id":"FC-OS01-001-05","knowledge_id":"K-OS01-001","front":"OS 功能是否必须由内核实现？","back":"不必。功能归属与实现位置可分离：微内核把服务放用户态，外核把抽象交给库，用户态驱动也承担设备功能。","tags":["实现","辨析"],"layer":"T","difficulty":"中"}
+{"card_id":"FC-OS01-002-01","knowledge_id":"K-OS01-002","front":"单道批处理与多道批处理的核心区别？","back":"单道内存只驻留一道作业，CPU 与 I/O 串行；多道同时驻留多道，I/O 等待时切换，提高利用率。","tags":["批处理","对比"],"layer":"E","difficulty":"基础"}
+{"card_id":"FC-OS01-002-02","knowledge_id":"K-OS01-002","front":"多道批处理 CPU 利用率的概率模型公式与条件？","back":"U=1-p^n；p 为单道等待 I/O 的概率，n 为可同时驻留道数；假设各道独立、I/O 行为稳定。","tags":["公式","利用率"],"layer":"E","difficulty":"中"}
+{"card_id":"FC-OS01-002-03","knowledge_id":"K-OS01-002","front":"分时系统最坏响应时间的组成？","back":"R_max=nq+(n-1)c；n 个活跃用户、时间片 q、切换开销 c。忽略 I/O 阻塞与优先级影响。","tags":["公式","分时"],"layer":"E","difficulty":"中"}
+{"card_id":"FC-OS01-002-04","knowledge_id":"K-OS01-002","front":"硬实时与软实时的判定差别？","back":"硬实时要求所有任务满足截止期；软实时允许有限超时，但超时率/后果必须受限。都不能只看平均值。","tags":["实时","判定"],"layer":"E","difficulty":"基础"}
+{"card_id":"FC-OS01-002-05","knowledge_id":"K-OS01-002","front":"吞吐量、周转时间、响应时间分别回答什么问题？","back":"吞吐量=单位时间完成多少；周转=单个作业从到达至完成多久；响应=提交到首次响应多久。三者可能冲突。","tags":["指标","辨析"],"layer":"T","difficulty":"中"}
+{"card_id":"FC-OS01-003-01","knowledge_id":"K-OS01-003","front":"用户态与内核态的根本区别是什么？","back":"不是代码位置，而是 CPU 特权级：可执行指令集合与可访问资源集合不同。","tags":["模式","核心"],"layer":"E","difficulty":"基础"}
+{"card_id":"FC-OS01-003-02","knowledge_id":"K-OS01-003","front":"特权指令与非特权指令的判别标准？","back":"是否只有内核态能执行。特权指令如 cli、hlt、改页表基址；非特权指令如整数加法、普通访存。","tags":["指令","分类"],"layer":"E","difficulty":"基础"}
+{"card_id":"FC-OS01-003-03","knowledge_id":"K-OS01-003","front":"有哪四条常见路径会从用户态进入内核态？","back":"中断、异常、系统调用（trap）、复位/启动。前三者是运行中常见路径。","tags":["切换","入口"],"layer":"E","difficulty":"基础"}
+{"card_id":"FC-OS01-003-04","knowledge_id":"K-OS01-003","front":"模式切换与进程切换的三个判断差异？","back":"是否换执行流、是否换页表、保存上下文范围。模式切换不必然换进程；进程切换通常先做模式切换。","tags":["切换","高频"],"layer":"E","difficulty":"中"}
+{"card_id":"FC-OS01-003-05","knowledge_id":"K-OS01-003","front":"为什么系统调用指令本身在用户态执行？","back":"它是非特权指令，作用是“主动请求陷入”；执行时硬件记录返回点并切到内核态，服务代码才在内核态运行。","tags":["系统调用","细节"],"layer":"T","difficulty":"中"}
+{"card_id":"FC-OS01-003-06","knowledge_id":"K-OS01-003","front":"硬件如何防止用户态直接改页表？","back":"页表页通常映射为内核只读；页表基址寄存器为特权状态；MMU 检查页表项 U/S 与 W 位；改映射须经系统调用。","tags":["保护","机制"],"layer":"T","difficulty":"中"}
+{"card_id":"FC-OS01-004-01","knowledge_id":"K-OS01-004","front":"中断与异常的根本区别？","back":"中断来自 CPU 外部、异步；异常由当前指令引起、同步。二者都导致控制转移到内核。","tags":["分类","核心"],"layer":"E","difficulty":"基础"}
+{"card_id":"FC-OS01-004-02","knowledge_id":"K-OS01-004","front":"异常分哪三类？返回地址分别是什么？","back":"fault 返回当前指令（可修复后重执行）；trap 返回下一条；abort 通常不返回。","tags":["异常","返回"],"layer":"E","difficulty":"中"}
+{"card_id":"FC-OS01-004-03","knowledge_id":"K-OS01-004","front":"中断响应时间由哪三部分组成？","back":"中断检测、上下文保存、取中断向量/入口。不含 ISR 服务时间。","tags":["响应","公式"],"layer":"E","difficulty":"基础"}
+{"card_id":"FC-OS01-004-04","knowledge_id":"K-OS01-004","front":"中断屏蔽字 1 和 0 各表示什么？","back":"常见约定 1=屏蔽、0=允许，但不同教材可能相反；答题必须按题目定义并注明。","tags":["屏蔽","陷阱"],"layer":"E","difficulty":"中"}
+{"card_id":"FC-OS01-004-05","knowledge_id":"K-OS01-004","front":"中断嵌套的发生条件？","back":"新中断优先级高于当前 ISR，且未被当前屏蔽字屏蔽；处理完后按优先级恢复。","tags":["嵌套","机制"],"layer":"T","difficulty":"中"}
+{"card_id":"FC-OS01-004-06","knowledge_id":"K-OS01-004","front":"为什么 ISR 应短小、不能睡眠？","back":"ISR 在中断上下文运行，常屏蔽同级/低级中断；睡眠会导致无法调度/死锁，长任务应下沉到下半部或线程。","tags":["ISR","约束"],"layer":"T","difficulty":"中"}
+{"card_id":"FC-OS01-005-01","knowledge_id":"K-OS01-005","front":"系统调用与库函数的关系？","back":"系统调用是内核服务接口；库函数是用户态封装，可能调用系统调用，也可能纯用户态计算。","tags":["系统调用","辨析"],"layer":"E","difficulty":"基础"}
+{"card_id":"FC-OS01-005-02","knowledge_id":"K-OS01-005","front":"一次系统调用的典型执行流程？","back":"准备调用号与参数→执行 syscall/trap→硬件切内核态→保存现场→查表分派→服务执行→返回用户态并恢复现场。","tags":["流程","高频"],"layer":"E","difficulty":"中"}
+{"card_id":"FC-OS01-005-03","knowledge_id":"K-OS01-005","front":"系统调用传递参数有哪三种常见方式？","back":"寄存器传参、参数块指针、栈传参（依 ABI）。指针方式必须做安全拷贝与范围检查。","tags":["参数","ABI"],"layer":"E","difficulty":"中"}
+{"card_id":"FC-OS01-005-04","knowledge_id":"K-OS01-005","front":"系统调用号与中断向量号的区别？","back":"调用号索引系统调用表、标识“哪个服务”；向量号索引中断/异常入口、标识“哪个事件”。","tags":["编号","辨析"],"layer":"E","difficulty":"基础"}
+{"card_id":"FC-OS01-005-05","knowledge_id":"K-OS01-005","front":"内核为什么不能直接解引用用户指针？","back":"用户指针可指向内核、未映射页或其它进程；必须 access_ok/range check + copy_from_user + 长度上界，防越权与溢出。","tags":["安全","机制"],"layer":"T","difficulty":"中"}
+{"card_id":"FC-OS01-005-06","knowledge_id":"K-OS01-005","front":"批量 I/O 为什么能降低系统调用开销？代价是什么？","back":"陷入/分派/返回是固定开销，批量摊薄单字节成本；代价是缓冲内存、首字节延迟与数据过期风险。","tags":["性能","权衡"],"layer":"T","difficulty":"中"}
+{"card_id":"FC-OS01-006-01","knowledge_id":"K-OS01-006","front":"宏内核、微内核、外核的核心区别？","back":"宏内核：多数功能在内核态同一地址空间直接调用；微内核：只留最小机制，服务在用户态经 IPC；外核：只做安全资源分配，抽象由库实现。","tags":["内核结构","对比"],"layer":"E","difficulty":"中"}
+{"card_id":"FC-OS01-006-02","knowledge_id":"K-OS01-006","front":"分层结构与模块化结构的区别？","back":"分层按依赖层次组织、每层只调下层；模块化是核心+可加载模块、模块间可直接调用。前者难跨层，后者灵活但依赖复杂。","tags":["结构","辨析"],"layer":"E","difficulty":"中"}
+{"card_id":"FC-OS01-006-03","knowledge_id":"K-OS01-006","front":"微内核的主要代价是什么？","back":"IPC 与模式切换开销、服务间依赖复杂、性能可预测性下降；换来隔离与可验证性。","tags":["微内核","权衡"],"layer":"T","difficulty":"中"}
+{"card_id":"FC-OS01-006-04","knowledge_id":"K-OS01-006","front":"机制与策略分离的含义？","back":"机制提供“能做”（上下文切换、映射建立）；策略决定“何时/对谁做”（调度算法、替换算法）。机制稳定，策略可替换。","tags":["机制策略","原则"],"layer":"E","difficulty":"基础"}
+{"card_id":"FC-OS01-006-05","knowledge_id":"K-OS01-006","front":"为什么驱动崩溃在宏内核中更危险？","back":"驱动与内核共享地址空间与特权级，空指针/越界可破坏内核数据，导致 panic/整机不可用。","tags":["故障域","案例"],"layer":"T","difficulty":"中"}
+{"card_id":"FC-OS01-007-01","knowledge_id":"K-OS01-007","front":"系统引导的四个典型阶段？","back":"固件（POST/初始化）→引导加载程序→内核初始化→init/用户态服务。","tags":["引导","流程"],"layer":"E","difficulty":"基础"}
+{"card_id":"FC-OS01-007-02","knowledge_id":"K-OS01-007","front":"BIOS 与 UEFI 的四个主要差异？","back":"位宽（16 位实模式 vs 32/64 位）、分区表（MBR vs GPT）、引导文件（引导扇区 vs ESP 中的 .efi）、Secure Boot（无 vs 可选）。","tags":["固件","对比"],"layer":"E","difficulty":"中"}
+{"card_id":"FC-OS01-007-03","knowledge_id":"K-OS01-007","front":"bootloader 的三项核心职责？","back":"定位/读取内核、把内核装入内存并传参、切换运行环境（如保护模式/长模式）后跳转。","tags":["bootloader","职责"],"layer":"E","difficulty":"基础"}
+{"card_id":"FC-OS01-007-04","knowledge_id":"K-OS01-007","front":"initramfs 的作用与生命周期？","back":"内核早期使用的临时根文件系统，提供挂载真实根所需的驱动/脚本；切换到真实根后释放。","tags":["initramfs","机制"],"layer":"T","difficulty":"中"}
+{"card_id":"FC-OS01-007-05","knowledge_id":"K-OS01-007","front":"启动时间分解与优化的基本方法？","back":"T_boot=ΣT_stage；先测量各段占比，再优化最大段；并行化受 Amdahl 上限 1/(1-p) 约束。","tags":["性能","公式"],"layer":"T","difficulty":"中"}
+{"card_id":"FC-OS01-008-01","knowledge_id":"K-OS01-008","front":"Type-1 与 Type-2 VMM 的区别？","back":"Type-1 直接运行在硬件上（ESXi/Xen）；Type-2 作为宿主 OS 的应用/模块运行（VirtualBox/Workstation）。","tags":["VMM","分类"],"layer":"E","difficulty":"基础"}
+{"card_id":"FC-OS01-008-02","knowledge_id":"K-OS01-008","front":"全虚拟化、半虚拟化、硬件辅助的核心差异？","back":"全虚拟化不改 Guest、靠翻译/陷入；半虚拟化改 Guest、用 hypercall；硬件辅助用 root/non-root 与 VM exit。","tags":["虚拟化","对比"],"layer":"E","difficulty":"中"}
+{"card_id":"FC-OS01-008-03","knowledge_id":"K-OS01-008","front":"trap-and-emulate 的基本思想？","back":"让敏感指令在 Guest 中触发陷入，VMM 截获后模拟其效果并返回，使 Guest 以为自己成功执行。","tags":["机制","虚拟化"],"layer":"T","difficulty":"中"}
+{"card_id":"FC-OS01-008-04","knowledge_id":"K-OS01-008","front":"VM exit 开销如何估算？","back":"T_vm=T_direct+N(T_exit+T_emu)；开销率 η=N(T_exit+T_emu)/T_vm。N 为每秒 exit 次数。","tags":["公式","性能"],"layer":"E","difficulty":"中"}
+{"card_id":"FC-OS01-008-05","knowledge_id":"K-OS01-008","front":"容器与虚拟机的本质区别？","back":"VM 有独立 Guest 内核、硬件级隔离；容器共享宿主内核、靠命名空间/cgroups 隔离，启动快、密度高。","tags":["容器","对比"],"layer":"E","difficulty":"中"}
+{"card_id":"FC-OS01-009-01","knowledge_id":"K-OS01-009","front":"编译、汇编、链接、装入各做什么？","back":"编译：高级语言→汇编；汇编：汇编→目标文件；链接：合并目标文件/库、符号解析与重定位；装入：读入内存、建地址空间、跳转。","tags":["流程","基础"],"layer":"E","difficulty":"基础"}
+{"card_id":"FC-OS01-009-02","knowledge_id":"K-OS01-009","front":"符号解析与重定位的区别？","back":"符号解析把引用绑定到唯一定义；重定位把目标文件中的地址调整为最终地址。解析解决“找谁”，重定位解决“放哪”。","tags":["链接","辨析"],"layer":"E","difficulty":"中"}
+{"card_id":"FC-OS01-009-03","knowledge_id":"K-OS01-009","front":"三种装入方式的核心差异？","back":"绝对装入：固定地址、装入不改；可重定位装入：装入时加基址 Δ、之后不可移动；动态运行时装入：运行时 MMU 翻译、可移动。","tags":["装入","对比"],"layer":"E","difficulty":"中"}
+{"card_id":"FC-OS01-009-04","knowledge_id":"K-OS01-009","front":"分页地址变换公式？","back":"p=LA/2^d，d=LA mod 2^d，PA=页帧号×2^d+d；页帧号来自页表。","tags":["公式","分页"],"layer":"E","difficulty":"中"}
+{"card_id":"FC-OS01-009-05","knowledge_id":"K-OS01-009","front":"静态链接与动态链接的取舍？","back":"静态：文件大、无依赖、启动快；动态：文件小、代码段可共享、库可升级，但需动态链接器、可能版本冲突。","tags":["链接","权衡"],"layer":"T","difficulty":"中"}
+{"card_id":"FC-OS01-010-01","knowledge_id":"K-OS01-010","front":"进程内存映像的典型区域有哪些？","back":"text、rodata、data、bss、heap、stack、mmap 区，以及内核空间（用户不可直接访问）。","tags":["映像","组成"],"layer":"E","difficulty":"基础"}
+{"card_id":"FC-OS01-010-02","knowledge_id":"K-OS01-010","front":"data、bss、heap、stack 的区别？","back":"data 已初始化非零全局；bss 未初始化/零全局（不占文件）；heap 动态分配；stack 调用帧。","tags":["区域","对比"],"layer":"E","difficulty":"中"}
+{"card_id":"FC-OS01-010-03","knowledge_id":"K-OS01-010","front":"为什么 bss 不占文件却占内存？","back":"文件只记录 bss 大小；装入时为 bss 分配虚拟页并清零（常用零页映射），写入后才占物理页。","tags":["bss","机制"],"layer":"E","difficulty":"中"}
+{"card_id":"FC-OS01-010-04","knowledge_id":"K-OS01-010","front":"虚拟地址空间大小与 RSS 的关系？","back":"RSS 是当前驻留物理页集合，RSS≤虚拟大小；未访问页可不驻留，共享页按口径计一次。","tags":["RSS","辨析"],"layer":"E","difficulty":"中"}
+{"card_id":"FC-OS01-010-05","knowledge_id":"K-OS01-010","front":"单级页表规模公式？为什么 64 位不可行？","back":"大小=2^(VA位-页内位)×页表项大小；48 位/4 KiB/8 B 项为 512 GiB，必须多级或倒排。","tags":["公式","页表"],"layer":"T","difficulty":"中"}
+{"card_id":"FC-OS01-010-06","knowledge_id":"K-OS01-010","front":"ASLR 与 COW 各解决什么问题？","back":"ASLR 随机化布局，提高地址猜测难度；COW 让 fork 后共享只读页、写入时复制，降低创建开销。","tags":["机制","扩展"],"layer":"T","difficulty":"中"}

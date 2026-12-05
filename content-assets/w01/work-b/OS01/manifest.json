@@ -1,0 +1,251 @@
+{
+  "schema": "sw.offline.manifest.v1",
+  "pack_id": "W01-408-OS01",
+  "title": "StudyWeave W01 Work-B：408 操作系统 OS01 操作系统概述 知识正文包",
+  "produced_at": "2026-12-05",
+  "baseline": {
+    "repository": "2667598938/studyweave-ai",
+    "branch": "content/w01-b-os01-editorial",
+    "verified_commit": "8e2c287b5f8030af5877b30715879ce5009125f7",
+    "base_content_branch": "content/b01-408-os02-20261205",
+    "read_mode": "WORKTREE_WRITE_SCOPED_TO_THIS_PACK",
+    "main_modified": false,
+    "os02_package_modified": false
+  },
+  "producer": {
+    "role": "AI_CONTENT_PRODUCTION_AGENT",
+    "work": "Work B",
+    "batch": "W01",
+    "human_reviewer": null,
+    "subject_expert_review": "NOT_ASSIGNED",
+    "owner_publication_approval": "NOT_OBTAINED"
+  },
+  "status": {
+    "content": "DRAFT",
+    "source": "PARTIAL",
+    "review": "NOT_REVIEWED",
+    "import": "NOT_IMPORTABLE",
+    "publication": "NOT_PUBLISHED",
+    "acceptance": "NOT_ACCEPTED"
+  },
+  "counts": {
+    "knowledge_points": 10,
+    "lesson_files": 10,
+    "lesson_characters": 128786,
+    "structured_blocks": 210,
+    "retrieval_chunks": 303,
+    "formulas": 28,
+    "formulas_not_applicable": 1,
+    "examples": 39,
+    "terms": 122,
+    "misconceptions": 79,
+    "flashcards": 54,
+    "prerequisite_edges": 20,
+    "cross_chapter_links": 40,
+    "media_requirements": 40,
+    "sources": 5,
+    "field_mappings": 32,
+    "editorial_checks": 106,
+    "exam_mapping_slots": 10,
+    "verified_exam_questions": 0,
+    "files": 34,
+    "total_bytes": 1362784
+  },
+  "quality": {
+    "format_validation": "quality/format-validation.json",
+    "format_status": "SEE_QUALITY_REPORT",
+    "gates": {
+      "G0_SOURCE": "PARTIAL_BIBLIO_ONLY",
+      "G1_GRANULARITY": "SELF_CHECKED",
+      "G2_CORE_FACTS": "SELF_CHECKED",
+      "G3_COMPUTATION": "SELF_CHECKED",
+      "G4_FORMAT_MEDIA": "PARTIAL_MACHINE",
+      "G5_QUESTIONS": "NOT_APPLICABLE_WORK_C",
+      "G6_PACK_COMPLETENESS": "PASS_MACHINE",
+      "G7_RIGHTS_INDEPENDENT_REVIEW": "NOT_RUN",
+      "G8_IMPORT_ROUNDTRIP": "NOT_RUN_BLOCKED"
+    }
+  },
+  "blockers": [
+    "GAP-01 blocks 无结构契约（OPEN）",
+    "GAP-03 scene/媒体无 schema（PARTIAL，对导入仍 OPEN）",
+    "GAP-07 跨章外键（PARTIAL）",
+    "GAP-09 无批量导入 API（OPEN）"
+  ],
+  "generated_reports_excluded_from_hash": [
+    "quality/format-validation.json"
+  ],
+  "contract_note": "structured-blocks.jsonl / retrieval-chunks.jsonl 的字段为候选（CANDIDATE_UNPUBLISHED），不是获批导入协议。",
+  "files": [
+    {
+      "path": "HANDOFF-TO-WORK-C.md",
+      "bytes": 10388,
+      "sha256": "3fa78160371fb8137312779469b22a2ce232c93475ce8f7beb5c0709c274fef1"
+    },
+    {
+      "path": "README.md",
+      "bytes": 5107,
+      "sha256": "9015f5d52f4857c33c04579b041367e0a7384d484b2569f96729aad654be5e13"
+    },
+    {
+      "path": "comparison/concept-comparisons.md",
+      "bytes": 16939,
+      "sha256": "e4a10016d9d40e292f2f6e636215dd8579a583045d4b1abeb893297435006383"
+    },
+    {
+      "path": "examples/examples.json",
+      "bytes": 31429,
+      "sha256": "d51153f6d1e82b17d682231c650c45ab6529d1cfb7e18d77a9862085df3d35e6"
+    },
+    {
+      "path": "formula/formulas.json",
+      "bytes": 31508,
+      "sha256": "650604b3c9bbea12e8b06c12fa85f40ea7b3535200e2316fb22050444a50e176"
+    },
+    {
+      "path": "import/field-mapping.csv",
+      "bytes": 7527,
+      "sha256": "f68317a3ffc1144f16c399c3efd4b1fbb0172af85aa87bee633ee7b7de4e410b"
+    },
+    {
+      "path": "import/open-issues.md",
+      "bytes": 5342,
+      "sha256": "4f1594b100f12186f34e3604498f5dfdda417e1609057fe7d82c8379bc74572d"
+    },
+    {
+      "path": "knowledge/knowledge-points.csv",
+      "bytes": 6214,
+      "sha256": "cbc53938b34ff553d3d4be6b0946387c960db2f462ea895a7bb3088fc072b5c2"
+    },
+    {
+      "path": "knowledge/retrieval-chunks.jsonl",
+      "bytes": 415456,
+      "sha256": "1bb3f285a60e92fb6702c61016e9be1da362ea6d8436a2fdad9baab213374439"
+    },
+    {
+      "path": "knowledge/structured-blocks.jsonl",
+      "bytes": 401221,
+      "sha256": "6f68e0511e78f32cdf72a42fb81555b9e0eb0b4e11a63e3793d289d8d8a7e43e"
+    },
+    {
+      "path": "lessons/K-OS01-001.md",
+      "bytes": 28854,
+      "sha256": "0c62a61f1311b7ed9daf58d09e6eff0b6d55985f7f99938391183129e62ab68c"
+    },
+    {
+      "path": "lessons/K-OS01-002.md",
+      "bytes": 26911,
+      "sha256": "58d0e37d8e10cf08d7337d6b5a7a03a0b4879e0c44af11d4c163f01e279ea919"
+    },
+    {
+      "path": "lessons/K-OS01-003.md",
+      "bytes": 33717,
+      "sha256": "78835bf8890d599263244899af6e4ffb90f309d29efa307cd3cf1b93c74318b4"
+    },
+    {
+      "path": "lessons/K-OS01-004.md",
+      "bytes": 29160,
+      "sha256": "6376460a789229299d022b915f929ffef59df83fac032ee580b823eb1a89105b"
+    },
+    {
+      "path": "lessons/K-OS01-005.md",
+      "bytes": 26444,
+      "sha256": "1f8b78181b3a14bebe87fc25b6a665ffce5f584d344a1c389b7740198b3ec539"
+    },
+    {
+      "path": "lessons/K-OS01-006.md",
+      "bytes": 27486,
+      "sha256": "b478331c2643fe5377c3ece361256dd844431313dfa7a062cdc1ee601be345d1"
+    },
+    {
+      "path": "lessons/K-OS01-007.md",
+      "bytes": 25062,
+      "sha256": "a3971eed7e75891429471b893c49b5746410c6180febbda1f6d445a9e1be757d"
+    },
+    {
+      "path": "lessons/K-OS01-008.md",
+      "bytes": 26895,
+      "sha256": "8de7657b5382403703937985aa20d92c23f232ac79fc9552f1d66822ae37b9a0"
+    },
+    {
+      "path": "lessons/K-OS01-009.md",
+      "bytes": 26749,
+      "sha256": "87d33f9869b460c41ca8093c6429ed38b9a51e35d32a9f8e3a2e16f67df64e60"
+    },
+    {
+      "path": "lessons/K-OS01-010.md",
+      "bytes": 24916,
+      "sha256": "0f66b8e940dc6e8e9924315f3ce3f33164c83cd78519ea65a7c358fa8ede64b7"
+    },
+    {
+      "path": "media/teaching-requirements.csv",
+      "bytes": 9836,
+      "sha256": "88e11250eb6c8d033b43a46660b71b98554dadbbc04ec9ffacf366e54eae290d"
+    },
+    {
+      "path": "quality/editorial-checklist.csv",
+      "bytes": 25592,
+      "sha256": "42e34c987ad623771d37a3e75491a5df30bf3af7494212635a562e5003bde692"
+    },
+    {
+      "path": "quality/quality-report.md",
+      "bytes": 6192,
+      "sha256": "d7b1b85dc08b1ac3010de705676d40459ae5e8f05e58a152a25d276eb9003760"
+    },
+    {
+      "path": "relations/cross-chapter-links.csv",
+      "bytes": 9184,
+      "sha256": "a23838f441ea021c17fa22676230218347f5f24b353fa197b017d8e48428dfc3"
+    },
+    {
+      "path": "relations/prerequisites.csv",
+      "bytes": 3808,
+      "sha256": "b6ac314f1fd9949f293324dd6d7eeae4000aa26e56346a0170fcdbdb1193a955"
+    },
+    {
+      "path": "review/chapter-summary.md",
+      "bytes": 5224,
+      "sha256": "1a3367fd36da733cfcea5ab17e334a0f2239e8963b592d7ed6a21e069a11c179"
+    },
+    {
+      "path": "review/flashcards.jsonl",
+      "bytes": 16555,
+      "sha256": "76e6181831f3ce8e7481e078d75801b638426ecbce8cd3dfb9f594934d87f9f4"
+    },
+    {
+      "path": "review/misconceptions.csv",
+      "bytes": 17636,
+      "sha256": "dac292cecc97efd3554a6a93de7e143b1c5a276297af6cc52b57e6a4a441d342"
+    },
+    {
+      "path": "review/study-route.md",
+      "bytes": 6802,
+      "sha256": "40113f11f700ac710c0f52bf571dc189edda125f5bd87ea4a4fe6947352e1018"
+    },
+    {
+      "path": "sources/source-references.csv",
+      "bytes": 4068,
+      "sha256": "f1df3a6603ae6a971f780039ab67d86cfd48366d886697018df2afc5348f17da"
+    },
+    {
+      "path": "terminology/terms.csv",
+      "bytes": 26289,
+      "sha256": "26712782e2df0e1bfc35f656f229293729c70b0f85e5777088f77244f770b93e"
+    },
+    {
+      "path": "tools/build_blocks.py",
+      "bytes": 7850,
+      "sha256": "c751b1f2523d6a0cfae3e102b0c2b63c4494b24b9ecd04872c1e92657c876aba"
+    },
+    {
+      "path": "tools/build_manifest.py",
+      "bytes": 5882,
+      "sha256": "974517c03613c46cfd435cfb09f840c0e1e8b82faf35a771d8688ee5a2df1144"
+    },
+    {
+      "path": "tools/validate_pack.py",
+      "bytes": 10541,
+      "sha256": "d9dc4dfe828a5835430a8b0ad67d485a58887a42286f4d6d097089a464094a7e"
+    }
+  ]
+}

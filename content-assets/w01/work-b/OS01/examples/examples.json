@@ -1,0 +1,755 @@
+{
+  "schema": "sw.os01.examples.v1",
+  "chapter_id": "OS01",
+  "version": "R1",
+  "updated_at": "2026-12-05",
+  "status": "DRAFT",
+  "source_policy": "ALL_EXAMPLES_ARE_ORIGINAL_NOT_PAST_EXAM_QUESTIONS",
+  "items": [
+    {
+      "example_id": "E-OS01-001-01",
+      "knowledge_id": "K-OS01-001",
+      "title": "五项能力的归属判断",
+      "type": "classification",
+      "layer": "E",
+      "difficulty": "基础",
+      "stem": "某系统提供：(a) 按时间片轮转选择下一个可运行任务；(b) 把逻辑地址 0x1000 映射到物理页帧 7；(c) 把打印任务排队，待打印机空闲时输出；(d) 按路径 /home/a.txt 找到文件并检查读权限；(e) 接收命令 ls -l 并创建子进程执行。分别属于哪类功能？",
+      "answer": "(a) 处理机管理；(b) 存储器管理；(c) 设备管理；(d) 文件管理；(e) 用户接口。",
+      "solution_steps": [
+        "识别每项操作管辖的资源对象：CPU 时间、内存、设备、文件信息、人机请求。",
+        "把对象与管理动作映射到五类功能。",
+        "检查是否跨类：SPOOLing 主要是设备管理；命令解释器属于用户接口。"
+      ],
+      "formula_refs": [],
+      "misconception_targets": ["M-OS01-001-01", "M-OS01-001-02"],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 5
+    },
+    {
+      "example_id": "E-OS01-001-02",
+      "knowledge_id": "K-OS01-001",
+      "title": "资源管理器与用户接口是否矛盾",
+      "type": "argument",
+      "layer": "E",
+      "difficulty": "基础",
+      "stem": "有人说：OS 是资源管理器，所以用户接口不算 OS 功能。这句话错在哪里？",
+      "answer": "错在把两个观察面当成互斥。资源管理解释 OS 为什么存在，用户接口是资源管理能力的使用入口；没有接口层，资源管理无法被用户和程序使用。",
+      "solution_steps": [
+        "给出资源管理器视角的含义。",
+        "给出扩展机器/用户接口视角的含义。",
+        "用 Shell 或页表说明同一机制如何同时服务两个视角。"
+      ],
+      "formula_refs": [],
+      "misconception_targets": ["M-OS01-001-03"],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 6
+    },
+    {
+      "example_id": "E-OS01-001-03",
+      "knowledge_id": "K-OS01-001",
+      "title": "缺失虚拟内存与设备抽象的后果",
+      "type": "design_analysis",
+      "layer": "T",
+      "difficulty": "综合",
+      "stem": "某 OS 只提供进程与文件，没有虚拟内存，应用直接操作设备寄存器。指出缺失的功能与三个可预期后果。",
+      "answer": "缺失存储器管理中的虚拟地址空间与保护、设备管理中的统一接口与缓冲；后果包括进程无法隔离、设备无法并发共享、CPU 与设备速度不匹配导致吞吐下降。",
+      "solution_steps": [
+        "从五类功能表找缺口：存储器管理、设备管理。",
+        "分别说明隔离、共享、缓冲三个机制的作用。",
+        "把后果落到具体场景（越界访问、驱动重复、忙等）。"
+      ],
+      "formula_refs": [],
+      "misconception_targets": ["M-OS01-001-04"],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 8
+    },
+    {
+      "example_id": "E-OS01-002-01",
+      "knowledge_id": "K-OS01-002",
+      "title": "多道批处理利用率",
+      "type": "calculation",
+      "layer": "E",
+      "difficulty": "基础",
+      "stem": "内存可容纳 4 道作业，每道约 80% 时间等待 I/O。求 CPU 利用率；扩展到 8 道呢？",
+      "answer": "4 道约 59.04%；8 道约 83.22%；边际收益递减。",
+      "solution_steps": [
+        "代入 U=1-p^n。",
+        "p=0.8，n=4：1-0.4096=0.5904。",
+        "n=8：1-0.16777216=0.8322。",
+        "说明受内存/I/O 带宽限制，不能无限增加 n。"
+      ],
+      "formula_refs": ["F-OS01-001"],
+      "misconception_targets": ["M-OS01-002-01"],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 5
+    },
+    {
+      "example_id": "E-OS01-002-02",
+      "knowledge_id": "K-OS01-002",
+      "title": "平均周转与吞吐量",
+      "type": "calculation",
+      "layer": "E",
+      "difficulty": "基础",
+      "stem": "J1(0,6)、J2(1,4)、J3(2,2) 按到达顺序执行，求平均周转时间与吞吐量。",
+      "answer": "平均周转 25/3≈8.33；吞吐量 0.25 个/单位时间。",
+      "solution_steps": [
+        "画时间轴：J1 0-6，J2 6-10，J3 10-12。",
+        "周转：6、9、10。",
+        "平均 = 25/3；吞吐 = 3/12。"
+      ],
+      "formula_refs": ["F-OS01-002", "F-OS01-003"],
+      "misconception_targets": ["M-OS01-002-02"],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 6
+    },
+    {
+      "example_id": "E-OS01-002-03",
+      "knowledge_id": "K-OS01-002",
+      "title": "分时响应上界",
+      "type": "calculation",
+      "layer": "E",
+      "difficulty": "基础",
+      "stem": "10 个活跃用户，时间片 20 ms，切换 1 ms。求最坏响应时间；时间片改为 10 ms 呢？",
+      "answer": "209 ms；109 ms。",
+      "solution_steps": [
+        "代入 R_max=nq+(n-1)c。",
+        "10×20+9×1=209。",
+        "10×10+9×1=109。",
+        "说明时间片减半降低响应但增加切换占比。"
+      ],
+      "formula_refs": ["F-OS01-004"],
+      "misconception_targets": ["M-OS01-002-03"],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 6
+    },
+    {
+      "example_id": "E-OS01-002-04",
+      "knowledge_id": "K-OS01-002",
+      "title": "硬实时合格判定",
+      "type": "judgment",
+      "layer": "T",
+      "difficulty": "综合",
+      "stem": "200 个事件中 6 个超过截止期。标称硬实时是否合格？软实时呢？",
+      "answer": "硬实时不合格（要求全部满足）；软实时取决于规定的超时率上限，本例 3%。",
+      "solution_steps": [
+        "硬实时定义：所有任务满足截止期。",
+        "软实时允许有限超时，但要有上限与后果评估。",
+        "计算超时率 6/200=3%，不能只看平均值。"
+      ],
+      "formula_refs": [],
+      "misconception_targets": ["M-OS01-002-04"],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 6
+    },
+    {
+      "example_id": "E-OS01-003-01",
+      "knowledge_id": "K-OS01-003",
+      "title": "八项操作的运行模式判断",
+      "type": "classification",
+      "layer": "E",
+      "difficulty": "基础",
+      "stem": "判断 (a) 关时钟中断、(b) 整数加法、(c) 修改页表基址、(d) 读局部变量、(e) 执行 syscall、(f) 直接写网卡寄存器、(g) 缺页处理、(h) 调用 printf 的模式。",
+      "answer": "(a) 内核；(b) 用户；(c) 内核；(d) 用户；(e) 用户发起、硬件切内核；(f) 内核（除非受控映射）；(g) 内核；(h) 用户态库函数，内部可能陷入。",
+      "solution_steps": [
+        "按“是否触碰特权资源”判断。",
+        "syscall 指令本身在用户态执行，执行后进入内核。",
+        "printf 是库函数，不是系统调用。"
+      ],
+      "formula_refs": ["F-OS01-005"],
+      "misconception_targets": ["M-OS01-003-01", "M-OS01-003-05"],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 8
+    },
+    {
+      "example_id": "E-OS01-003-02",
+      "knowledge_id": "K-OS01-003",
+      "title": "时钟中断是否换进程",
+      "type": "judgment",
+      "layer": "E",
+      "difficulty": "基础",
+      "stem": "时间片还剩一半且无更高优先级就绪任务；与时间片用完且有另一就绪进程。分别发生什么切换？",
+      "answer": "前者仅模式切换；后者模式切换+进程切换。",
+      "solution_steps": [
+        "判断是否换了执行流。",
+        "前者返回原进程，不换页表/不更新其它 PCB。",
+        "后者由调度器选择新进程，保存/恢复上下文。"
+      ],
+      "formula_refs": [],
+      "misconception_targets": ["M-OS01-003-02"],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 5
+    },
+    {
+      "example_id": "E-OS01-003-03",
+      "knowledge_id": "K-OS01-003",
+      "title": "批量读取降低模式切换开销",
+      "type": "calculation",
+      "layer": "T",
+      "difficulty": "综合",
+      "stem": "模式切换往返 1200 周期，进程切换 8000 周期。1000 次读 1 字节 vs 100 次读 1000 字节，系统调用开销降低多少？",
+      "answer": "从 1.2×10^6 周期降到 1.2×10^5，降低 1.08×10^6，约 1/10。",
+      "solution_steps": [
+        "只算模式切换/系统调用开销，不含 I/O。",
+        "1000×1200=1.2e6；100×1200=1.2e5。",
+        "差值 1.08e6；说明批量收益与缓冲成本。"
+      ],
+      "formula_refs": ["F-OS01-006", "F-OS01-012"],
+      "misconception_targets": ["M-OS01-005-06"],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 6
+    },
+    {
+      "example_id": "E-OS01-003-04",
+      "knowledge_id": "K-OS01-003",
+      "title": "用户态改页表项在哪一步失败",
+      "type": "argument",
+      "layer": "T",
+      "difficulty": "综合",
+      "stem": "用户态程序试图把内核代码页改成用户可写，再改内核变量。会在哪一步失败？",
+      "answer": "在硬件地址保护与特权指令检查处失败：页表页不可写，页表基址寄存器为特权；系统调用代改也会被内核校验拒绝。",
+      "solution_steps": [
+        "指出页表位于内核页，MMU 检查 U/S 位。",
+        "指出页表基址寄存器是特权状态，用户态不能改。",
+        "指出即使走系统调用，内核仍会检查请求合法性。"
+      ],
+      "formula_refs": ["F-OS01-007"],
+      "misconception_targets": ["M-OS01-003-06"],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 7
+    },
+    {
+      "example_id": "E-OS01-004-01",
+      "knowledge_id": "K-OS01-004",
+      "title": "九类事件的中断/异常分类",
+      "type": "classification",
+      "layer": "E",
+      "difficulty": "基础",
+      "stem": "分类：(a) 时钟；(b) 键盘；(c) 除零；(d) 缺页；(e) read 请求；(f) 断点；(g) 非法操作码；(h) 网卡完成；(i) 电源故障。",
+      "answer": "(a)(b)(h) 中断；(c)(d)(g) 异常/fault；(e) 系统调用（trap）；(f) 异常/trap；(i) NMI/机器检查。",
+      "solution_steps": [
+        "先判来源：外部/指令/主动。",
+        "再判返回地址：下一条/当前/不返回。",
+        "电源故障属不可屏蔽紧急事件。"
+      ],
+      "formula_refs": [],
+      "misconception_targets": ["M-OS01-004-01", "M-OS01-004-05"],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 8
+    },
+    {
+      "example_id": "E-OS01-004-02",
+      "knowledge_id": "K-OS01-004",
+      "title": "中断响应时间与最坏响应",
+      "type": "calculation",
+      "layer": "E",
+      "difficulty": "基础",
+      "stem": "检测 0.2 μs、保存 0.4 μs、取向量 0.3 μs；最长关中断 15 μs。求平均与最坏响应。",
+      "answer": "0.9 μs；15.9 μs。",
+      "solution_steps": [
+        "三段相加得平均响应。",
+        "加 T_mask 得最坏响应。",
+        "若要求 10 μs，临界区须 ≤9.1 μs。"
+      ],
+      "formula_refs": ["F-OS01-008"],
+      "misconception_targets": ["M-OS01-004-03"],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 5
+    },
+    {
+      "example_id": "E-OS01-004-03",
+      "knowledge_id": "K-OS01-004",
+      "title": "中断负载与中断风暴",
+      "type": "calculation",
+      "layer": "E",
+      "difficulty": "基础",
+      "stem": "网卡 8000 次/秒，每次 80 μs。求 U_int；合并到 2000 次/秒呢？",
+      "answer": "64%；16%；12500 次/秒时 U_int=1，进入风暴。",
+      "solution_steps": [
+        "U_int=λS。",
+        "8000×80e-6=0.64；2000×80e-6=0.16。",
+        "令 λS=1 求临界到达率。"
+      ],
+      "formula_refs": ["F-OS01-009"],
+      "misconception_targets": ["M-OS01-004-04"],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 5
+    },
+    {
+      "example_id": "E-OS01-004-04",
+      "knowledge_id": "K-OS01-004",
+      "title": "多重中断嵌套次序",
+      "type": "simulation",
+      "layer": "T",
+      "difficulty": "综合",
+      "stem": "A>B>C，处理 i 时屏蔽 ≤i。t=0 A(10)、t=2 B(4)、t=3 C(2)。求完成时刻。",
+      "answer": "A 在 10 完成，B 在 14，C 在 16。",
+      "solution_steps": [
+        "A 运行期间屏蔽 B、C，二者挂起。",
+        "A 完成后按优先级先 B 后 C。",
+        "B 10-14，C 14-16。"
+      ],
+      "formula_refs": ["F-OS01-010"],
+      "misconception_targets": ["M-OS01-004-07"],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 8
+    },
+    {
+      "example_id": "E-OS01-005-01",
+      "knowledge_id": "K-OS01-005",
+      "title": "六项需求的系统调用类别",
+      "type": "classification",
+      "layer": "E",
+      "difficulty": "基础",
+      "stem": "为 (a) 创建进程执行程序、(b) 读文件 100 字节、(c) 取 PID、(d) 传消息、(e) 扩堆、(f) 设网卡混杂模式 选择系统调用类别。",
+      "answer": "(a) 进程控制；(b) 文件管理；(c) 信息维护；(d) 通信；(e) 内存管理；(f) 设备管理。",
+      "solution_steps": [
+        "按资源对象分类。",
+        "fork+execve 属进程控制；open+read 属文件。",
+        "ioctl 属设备管理。"
+      ],
+      "formula_refs": [],
+      "misconception_targets": ["M-OS01-005-01"],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 6
+    },
+    {
+      "example_id": "E-OS01-005-02",
+      "knowledge_id": "K-OS01-005",
+      "title": "系统调用开销与批量收益",
+      "type": "calculation",
+      "layer": "E",
+      "difficulty": "基础",
+      "stem": "陷入+分派+返回 1.2 μs，服务 0.8 μs。读 1 MiB：1 KiB/次 1024 次 vs 64 KiB/次 16 次。总时间？",
+      "answer": "2048 μs vs 32 μs，节省约 98.4%。",
+      "solution_steps": [
+        "单次 T_sys=2.0 μs。",
+        "1024×2=2048；16×2=32。",
+        "说明批量收益与缓冲/延迟成本。"
+      ],
+      "formula_refs": ["F-OS01-011", "F-OS01-012"],
+      "misconception_targets": ["M-OS01-005-06"],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 6
+    },
+    {
+      "example_id": "E-OS01-005-03",
+      "knowledge_id": "K-OS01-005",
+      "title": "库函数与系统调用辨析",
+      "type": "judgment",
+      "layer": "E",
+      "difficulty": "基础",
+      "stem": "判断：(a) printf 是系统调用；(b) strlen 是系统调用；(c) malloc 可能调用系统调用；(d) 所有系统调用都有同名库函数。",
+      "answer": "(a) 错；(b) 错；(c) 对；(d) 错。",
+      "solution_steps": [
+        "printf 是库函数，内部可能 write。",
+        "strlen 纯用户态。",
+        "malloc 扩堆时可能 brk/mmap。",
+        "部分系统调用无同名包装。"
+      ],
+      "formula_refs": [],
+      "misconception_targets": ["M-OS01-005-01", "M-OS01-005-02"],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 5
+    },
+    {
+      "example_id": "E-OS01-005-04",
+      "knowledge_id": "K-OS01-005",
+      "title": "内核直接解引用用户指针的风险",
+      "type": "security_analysis",
+      "layer": "T",
+      "difficulty": "综合",
+      "stem": "系统调用直接把用户指针 p、长度 n 传给 memcpy。有什么安全问题？如何修正？",
+      "answer": "用户可借内核读/写内核内存或其它进程内存；应做 access_ok 范围检查、copy_from_user、限制 n 上界、防整数溢出。",
+      "solution_steps": [
+        "指出 p 可能指向内核/其它进程/未映射页。",
+        "指出 n 可越界/溢出。",
+        "给出范围检查 + 安全拷贝 + 上界限制。"
+      ],
+      "formula_refs": [],
+      "misconception_targets": ["M-OS01-005-08"],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 8
+    },
+    {
+      "example_id": "E-OS01-006-01",
+      "knowledge_id": "K-OS01-006",
+      "title": "五种内核结构的判断",
+      "type": "classification",
+      "layer": "E",
+      "difficulty": "基础",
+      "stem": "判断：(a) 只保留 IPC/调度/地址空间，文件系统用户态；(b) 所有驱动编译进内核、直接函数调用；(c) 每层只调用下一层；(d) 核心+运行时插入模块；(e) 只做资源安全分配、库 OS 实现抽象。",
+      "answer": "(a) 微内核；(b) 宏内核；(c) 分层；(d) 模块化；(e) 外核。",
+      "solution_steps": [
+        "看功能位置：内核态 vs 用户态。",
+        "看交互方式：函数调用 vs IPC。",
+        "看扩展方式：模块 vs 服务 vs 库。"
+      ],
+      "formula_refs": [],
+      "misconception_targets": ["M-OS01-006-02", "M-OS01-006-03"],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 6
+    },
+    {
+      "example_id": "E-OS01-006-02",
+      "knowledge_id": "K-OS01-006",
+      "title": "宏内核与微内核路径开销",
+      "type": "calculation",
+      "layer": "E",
+      "difficulty": "基础",
+      "stem": "T_trap=0.5、T_call=0.05、T_service=2、T_return=0.5；IPC 每次 1.2（两次）。求 T_mono、T_micro、r。",
+      "answer": "3.05 μs、5.4 μs、r≈1.77。",
+      "solution_steps": [
+        "T_mono=0.5+0.05+2+0.5。",
+        "T_micro=0.5+1.2+2+1.2+0.5。",
+        "r=5.4/3.05≈1.77；说明高频调用时差额被放大。"
+      ],
+      "formula_refs": ["F-OS01-014", "F-OS01-015", "F-OS01-016"],
+      "misconception_targets": ["M-OS01-006-04"],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 6
+    },
+    {
+      "example_id": "E-OS01-006-03",
+      "knowledge_id": "K-OS01-006",
+      "title": "驱动崩溃的故障域",
+      "type": "case_analysis",
+      "layer": "T",
+      "difficulty": "综合",
+      "stem": "宏内核与微内核中网卡驱动空指针解引用，后果有何不同？",
+      "answer": "宏内核可能内核 panic、整机不可用；微内核驱动服务通常只崩溃该服务，可被重启，其它服务不受直接影响。",
+      "solution_steps": [
+        "宏内核：共享地址空间与特权级，缺陷可破坏内核数据。",
+        "微内核：服务在用户态，故障域限于该服务。",
+        "代价是 IPC 开销与复杂度转移。"
+      ],
+      "formula_refs": ["F-OS01-014"],
+      "misconception_targets": ["M-OS01-006-05"],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 7
+    },
+    {
+      "example_id": "E-OS01-006-04",
+      "knowledge_id": "K-OS01-006",
+      "title": "机制与策略判断",
+      "type": "classification",
+      "layer": "T",
+      "difficulty": "基础",
+      "stem": "判断：(a) 保存/恢复线程上下文；(b) 选最高优先级线程；(c) 建立/撤销页映射；(d) LRU 替换；(e) 向进程发信号。",
+      "answer": "(a) 机制；(b) 策略；(c) 机制；(d) 策略；(e) 机制。",
+      "solution_steps": [
+        "机制回答“能做”，策略回答“何时/对谁做”。",
+        "调度选择、页面替换属策略。",
+        "上下文切换、映射、信号属机制。"
+      ],
+      "formula_refs": [],
+      "misconception_targets": ["M-OS01-006-06"],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 5
+    },
+    {
+      "example_id": "E-OS01-007-01",
+      "knowledge_id": "K-OS01-007",
+      "title": "启动时间分解与优化",
+      "type": "calculation",
+      "layer": "E",
+      "difficulty": "基础",
+      "stem": "固件 3 s、引导器 1 s、内核 2 s、init 4 s。求总时间与占比；init 优化到 2 s 后总时间与提升？",
+      "answer": "10 s；30%/10%/20%/40%；8 s，提升 20%。",
+      "solution_steps": [
+        "四段相加。",
+        "各段除以总时间。",
+        "优化后 3+1+2+2=8 s，(10-8)/10=20%。"
+      ],
+      "formula_refs": ["F-OS01-017", "F-OS01-019"],
+      "misconception_targets": ["M-OS01-007-08"],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 6
+    },
+    {
+      "example_id": "E-OS01-007-02",
+      "knowledge_id": "K-OS01-007",
+      "title": "启动并行化的 Amdahl 上限",
+      "type": "calculation",
+      "layer": "E",
+      "difficulty": "综合",
+      "stem": "启动 60% 可并行，4 路并行加速比？无限并行上限？",
+      "answer": "≈1.818；上限 2.5。",
+      "solution_steps": [
+        "S=1/((1-p)+p/k)。",
+        "p=0.6,k=4：1/(0.4+0.15)=1.818。",
+        "上限 1/(1-0.6)=2.5。"
+      ],
+      "formula_refs": ["F-OS01-018"],
+      "misconception_targets": ["M-OS01-007-09"],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 6
+    },
+    {
+      "example_id": "E-OS01-007-03",
+      "knowledge_id": "K-OS01-007",
+      "title": "启动故障的阶段定位",
+      "type": "diagnosis",
+      "layer": "T",
+      "difficulty": "综合",
+      "stem": "显示 Reboot and select proper boot device；或内核日志停在 VFS: Unable to mount root fs。分别最可能在哪阶段？",
+      "answer": "前者固件/启动设备阶段；后者内核初始化阶段（根文件系统/驱动/参数）。",
+      "solution_steps": [
+        "看最后成功的阶段。",
+        "前者固件未找到可引导设备。",
+        "后者内核已运行，卡在根文件系统挂载。"
+      ],
+      "formula_refs": [],
+      "misconception_targets": ["M-OS01-007-04"],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 6
+    },
+    {
+      "example_id": "E-OS01-007-04",
+      "knowledge_id": "K-OS01-007",
+      "title": "BIOS/UEFI 四句判断",
+      "type": "judgment",
+      "layer": "E",
+      "difficulty": "基础",
+      "stem": "判断：(a) UEFI 一定开启 Secure Boot；(b) MBR 约 2 TiB 限制；(c) UEFI 从 ESP 加载 .efi；(d) BIOS 运行在 32 位保护模式。",
+      "answer": "(a) 错；(b) 对；(c) 对；(d) 错。",
+      "solution_steps": [
+        "Secure Boot 是可选特性。",
+        "MBR 32 位 LBA 约 2 TiB。",
+        "UEFI 从 ESP 加载 PE/COFF。",
+        "传统 BIOS 主要 16 位实模式。"
+      ],
+      "formula_refs": [],
+      "misconception_targets": ["M-OS01-007-03", "M-OS01-007-06"],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 5
+    },
+    {
+      "example_id": "E-OS01-008-01",
+      "knowledge_id": "K-OS01-008",
+      "title": "虚拟化技术分类",
+      "type": "classification",
+      "layer": "E",
+      "difficulty": "基础",
+      "stem": "判断：(a) VMM 直接在硬件；(b) VMM 在宿主 OS 上；(c) 二进制翻译敏感指令；(d) Guest 修改后 hypercall；(e) root/non-root + VM exit。",
+      "answer": "(a) Type-1；(b) Type-2；(c) 全虚拟化；(d) 半虚拟化；(e) 硬件辅助。",
+      "solution_steps": [
+        "先分 Type-1/Type-2：VMM 位置。",
+        "再分全/半/硬件：Guest 是否修改、敏感指令如何处理。",
+        "三者可组合。"
+      ],
+      "formula_refs": [],
+      "misconception_targets": ["M-OS01-008-01", "M-OS01-008-03"],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 6
+    },
+    {
+      "example_id": "E-OS01-008-02",
+      "knowledge_id": "K-OS01-008",
+      "title": "VM exit 开销率",
+      "type": "calculation",
+      "layer": "E",
+      "difficulty": "基础",
+      "stem": "每秒 50,000 次 exit，每次 1.5 μs + 模拟 0.5 μs；直接执行 0.8 s/s。求 T_vm 与 η。",
+      "answer": "0.9 s；约 11.1%。",
+      "solution_steps": [
+        "N(T_exit+T_emu)=50000×2 μs=0.1 s。",
+        "T_vm=0.8+0.1=0.9 s。",
+        "η=0.1/0.9≈11.1%。"
+      ],
+      "formula_refs": ["F-OS01-020", "F-OS01-021"],
+      "misconception_targets": ["M-OS01-008-05"],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 6
+    },
+    {
+      "example_id": "E-OS01-008-03",
+      "knowledge_id": "K-OS01-008",
+      "title": "VM 与容器选型",
+      "type": "design_analysis",
+      "layer": "T",
+      "difficulty": "综合",
+      "stem": "20 个互不信任且内核版本不同的服务；60 个同版本轻量快速启动任务。分别选 VM 还是容器？",
+      "answer": "前者 VM（强隔离+独立内核）；后者容器（轻量+高密度+快启动）。",
+      "solution_steps": [
+        "按隔离需求与内核版本判断。",
+        "VM 硬件级隔离、独立 Guest 内核。",
+        "容器共享内核、启动快、密度高。"
+      ],
+      "formula_refs": [],
+      "misconception_targets": ["M-OS01-008-02"],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 7
+    },
+    {
+      "example_id": "E-OS01-008-04",
+      "knowledge_id": "K-OS01-008",
+      "title": "Guest 关中断的两种处理",
+      "type": "mechanism_analysis",
+      "layer": "T",
+      "difficulty": "综合",
+      "stem": "Guest 执行关中断：无硬件辅助+特权级压缩时？有 VT-x 时？",
+      "answer": "前者因 ring 不足触发保护异常，VMM 截获并模拟；后者触发 VM exit，VMM 记录 Guest 中断状态并返回。",
+      "solution_steps": [
+        "无硬件辅助：Guest 内核降权，特权指令触发异常。",
+        "VMM 模拟“Guest 认为关了中断”，物理中断仍归 VMM。",
+        "VT-x：非根模式执行触发 VM exit。"
+      ],
+      "formula_refs": [],
+      "misconception_targets": ["M-OS01-008-07"],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 8
+    },
+    {
+      "example_id": "E-OS01-009-01",
+      "knowledge_id": "K-OS01-009",
+      "title": "链接地址与静态重定位",
+      "type": "calculation",
+      "layer": "E",
+      "difficulty": "基础",
+      "stem": ".data 基址 0x00401000，变量偏移 0x100；静态重定位到 0x10000000（链接假定基址 0）。求 VA 与 PA。",
+      "answer": "VA=0x00401100；PA=0x10401100。",
+      "solution_steps": [
+        "VA=段基址+偏移。",
+        "Δ=0x10000000-0=0x10000000。",
+        "PA=VA+Δ。"
+      ],
+      "formula_refs": ["F-OS01-023"],
+      "misconception_targets": ["M-OS01-009-05"],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 5
+    },
+    {
+      "example_id": "E-OS01-009-02",
+      "knowledge_id": "K-OS01-009",
+      "title": "分页地址变换",
+      "type": "calculation",
+      "layer": "E",
+      "difficulty": "基础",
+      "stem": "页大小 4 KiB，LA=0x1234，页帧号 7。求页号、偏移、PA。",
+      "answer": "p=1，d=0x234，PA=0x7234。",
+      "solution_steps": [
+        "低 12 位为偏移，高为页号。",
+        "p=1，d=0x234。",
+        "PA=7×0x1000+0x234。"
+      ],
+      "formula_refs": ["F-OS01-024"],
+      "misconception_targets": ["M-OS01-009-04"],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 5
+    },
+    {
+      "example_id": "E-OS01-009-03",
+      "knowledge_id": "K-OS01-009",
+      "title": "共享库内存节省",
+      "type": "calculation",
+      "layer": "E",
+      "difficulty": "基础",
+      "stem": "库代码 2 MiB，私有数据 0.1 MiB，10 进程。静态 vs 动态库内存？",
+      "answer": "21 MiB vs 3 MiB，节省 18 MiB。",
+      "solution_steps": [
+        "静态：10×(2+0.1)=21。",
+        "动态：2+10×0.1=3。",
+        "差值 18 MiB（理想化）。"
+      ],
+      "formula_refs": ["F-OS01-025"],
+      "misconception_targets": ["M-OS01-009-06"],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 5
+    },
+    {
+      "example_id": "E-OS01-009-04",
+      "knowledge_id": "K-OS01-009",
+      "title": "装入方式选择",
+      "type": "design_analysis",
+      "layer": "T",
+      "difficulty": "综合",
+      "stem": "无 MMU、固定地址 0x0000 的嵌入式系统；支持虚拟内存与多道程序的通用 OS。分别选哪种装入？",
+      "answer": "前者绝对装入（或可重定位装入，若允许任意地址但不可移动）；后者动态运行时装入。",
+      "solution_steps": [
+        "看有无 MMU 与地址约束。",
+        "固定地址→绝对装入；可任意地址但不可移动→静态重定位。",
+        "虚拟内存/多道→动态重定位。"
+      ],
+      "formula_refs": ["F-OS01-023", "F-OS01-024"],
+      "misconception_targets": ["M-OS01-009-07"],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 6
+    },
+    {
+      "example_id": "E-OS01-010-01",
+      "knowledge_id": "K-OS01-010",
+      "title": "八类对象的区域归属",
+      "type": "classification",
+      "layer": "E",
+      "difficulty": "基础",
+      "stem": "判断：全局 int g=42；全局 int h；局部 int x=3；malloc(100)；字符串 hello；函数内 static int s=1；argv[0]；printf 代码。",
+      "answer": "g:data；h:bss；x:stack；malloc:heap；hello:rodata；s:data；argv:stack；printf:共享库 text/可执行 text。",
+      "solution_steps": [
+        "按存储期与初始化判断。",
+        "函数内 static 存储期全程，按初始化放 data。",
+        "字符串字面量只读，放 rodata。"
+      ],
+      "formula_refs": [],
+      "misconception_targets": ["M-OS01-010-01", "M-OS01-010-06", "M-OS01-010-07"],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 8
+    },
+    {
+      "example_id": "E-OS01-010-02",
+      "knowledge_id": "K-OS01-010",
+      "title": "映像大小与 RSS",
+      "type": "calculation",
+      "layer": "E",
+      "difficulty": "基础",
+      "stem": "text 1、rodata 0.2、data 0.5、bss 1、heap 2、stack 0.5、mmap 3（MiB）。求映像大小；RSS 60% 时多少？",
+      "answer": "7.2 MiB；4.32 MiB。",
+      "solution_steps": [
+        "七项相加。",
+        "7.2×0.6=4.32。",
+        "说明 RSS ≤ 虚拟大小。"
+      ],
+      "formula_refs": ["F-OS01-026"],
+      "misconception_targets": ["M-OS01-010-09"],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 5
+    },
+    {
+      "example_id": "E-OS01-010-03",
+      "knowledge_id": "K-OS01-010",
+      "title": "单级页表规模",
+      "type": "calculation",
+      "layer": "E",
+      "difficulty": "综合",
+      "stem": "32 位/4 KiB 页/4 B 项；64 位/48 位 VA/8 B 项。分别求单级页表大小。",
+      "answer": "4 MiB；512 GiB。64 位必须多级页表。",
+      "solution_steps": [
+        "32 位：2^(32-12)×4=4 MiB。",
+        "64 位：2^(48-12)×8=512 GiB。",
+        "结论：单级不可行，需多级/倒排。"
+      ],
+      "formula_refs": ["F-OS01-028", "F-OS01-027"],
+      "misconception_targets": ["M-OS01-010-08"],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 6
+    },
+    {
+      "example_id": "E-OS01-010-04",
+      "knowledge_id": "K-OS01-010",
+      "title": "bss 对文件与内存的影响",
+      "type": "judgment",
+      "layer": "T",
+      "difficulty": "基础",
+      "stem": "10 MiB 未初始化全局数组：可执行文件会增加 10 MiB 吗？运行时内存会增加吗？",
+      "answer": "文件不会增加（bss 只记大小）；虚拟内存增加 10 MiB，RSS 取决于是否触碰。",
+      "solution_steps": [
+        "bss 不写入文件。",
+        "运行时分配虚拟页，装入时清零/零页映射。",
+        "写入后 RSS 增加。"
+      ],
+      "formula_refs": ["F-OS01-026"],
+      "misconception_targets": ["M-OS01-010-01"],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 5
+    }
+  ]
+}
