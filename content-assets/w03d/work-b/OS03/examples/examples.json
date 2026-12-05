@@ -1,0 +1,208 @@
+{
+  "schema": "sw.examples.v1",
+  "pack_id": "W03d-408-OS03",
+  "items": [
+    {
+      "example_id": "E-OS03-015-01",
+      "knowledge_id": "K-OS03-015",
+      "title": "K-OS03-015 资源守恒例题",
+      "prompt": "Total=(10,5,7)，Allocation 合计=(7,2,5)，Available 应为多少？",
+      "answer": "Available=(3,3,2)；逐类做减法，验证总和守恒。",
+      "solution_steps": [
+        "Available=(3,3,2)",
+        "逐类做减法，验证总和守恒"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS03-015-02",
+      "knowledge_id": "K-OS03-015",
+      "title": "K-OS03-015 安全序列例题",
+      "prompt": "经典 5 进程 3 资源，Available=(3,3,2)，求一个安全序列。",
+      "answer": "P1→P3→P4→P0→P2；每步 Need≤Work，完成后加 Allocation。",
+      "solution_steps": [
+        "P1→P3→P4→P0→P2",
+        "每步 Need≤Work，完成后加 Allocation"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS03-015-03",
+      "knowledge_id": "K-OS03-015",
+      "title": "K-OS03-015 请求检查例题",
+      "prompt": "P1 请求 (1,0,2)，Need=(1,2,2)，Available=(3,3,2)；能否试分配？",
+      "answer": "请求≤Need 且≤Available；试分配后 Available=(2,3,0)，再判安全。",
+      "solution_steps": [
+        "请求≤Need 且≤Available",
+        "试分配后 Available=(2,3,0)，再判安全"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS03-015-04",
+      "knowledge_id": "K-OS03-015",
+      "title": "K-OS03-015 拒绝例题",
+      "prompt": "P4 请求 (3,3,0) 为什么被拒？",
+      "answer": "虽≤Need=(3,3,2) 且≤Available=(3,3,2)，但试分配后无安全序列，拒绝并回滚。",
+      "solution_steps": [
+        "虽≤Need=(3,3,2) 且≤Available=(3,3,2)，但试分配后无安全序列，拒绝并回滚"
+      ],
+      "difficulty": "HARD",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS03-016-01",
+      "knowledge_id": "K-OS03-016",
+      "title": "K-OS03-016 定义例题",
+      "prompt": "安全状态的定义是什么？",
+      "answer": "存在进程完成序列，使每个进程都能获得其最大剩余需求并完成。",
+      "solution_steps": [
+        "存在进程完成序列，使每个进程都能获得其最大剩余需求并完成"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS03-016-02",
+      "knowledge_id": "K-OS03-016",
+      "title": "K-OS03-016 判定例题",
+      "prompt": "Available=(3,3,2)，如何用 Work/Finish 判安全？",
+      "answer": "Work=Available；反复找 Need≤Work 的进程，完成并加 Allocation；全完成则安全。",
+      "solution_steps": [
+        "Work=Available",
+        "反复找 Need≤Work 的进程，完成并加 Allocation",
+        "全完成则安全"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS03-016-03",
+      "knowledge_id": "K-OS03-016",
+      "title": "K-OS03-016 多解例题",
+      "prompt": "一个状态可以有几个安全序列？",
+      "answer": "可以多个；只要存在一个即可，不要求唯一。",
+      "solution_steps": [
+        "可以多个",
+        "只要存在一个即可，不要求唯一"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS03-016-04",
+      "knowledge_id": "K-OS03-016",
+      "title": "K-OS03-016 反例例题",
+      "prompt": "不安全是否一定死锁？",
+      "answer": "不一定；不安全只是“不能保证”，可能实际请求更小而未死锁。",
+      "solution_steps": [
+        "不一定",
+        "不安全只是“不能保证”，可能实际请求更小而未死锁"
+      ],
+      "difficulty": "HARD",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS03-017-01",
+      "knowledge_id": "K-OS03-017",
+      "title": "K-OS03-017 单实例例题",
+      "prompt": "等待图 P1→P2→P1，是否死锁？",
+      "answer": "有环，单实例下即死锁；可杀 P1/P2 或抢占回滚。",
+      "solution_steps": [
+        "有环，单实例下即死锁",
+        "可杀 P1/P2 或抢占回滚"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS03-017-02",
+      "knowledge_id": "K-OS03-017",
+      "title": "K-OS03-017 多实例例题",
+      "prompt": "Available=(0,0)，P1/P2 互等，P3 不请求；是否死锁？",
+      "answer": "P3 Request=(0,0) 可完成，Work 变 (1,1)，P1/P2 依次完成；无死锁。",
+      "solution_steps": [
+        "P3 Request=(0,0) 可完成，Work 变 (1,1)，P1/P2 依次完成",
+        "无死锁"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS03-017-03",
+      "knowledge_id": "K-OS03-017",
+      "title": "K-OS03-017 频率例题",
+      "prompt": "检测频率翻倍，开销如何变？",
+      "answer": "近似翻倍；恢复延迟下降，需权衡。",
+      "solution_steps": [
+        "近似翻倍",
+        "恢复延迟下降，需权衡"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS03-017-04",
+      "knowledge_id": "K-OS03-017",
+      "title": "K-OS03-017 牺牲者例题",
+      "prompt": "如何选择被终止进程？",
+      "answer": "按持有少、剩余短、回滚小、优先级低、被抢次数少综合打分，选代价最小。",
+      "solution_steps": [
+        "按持有少、剩余短、回滚小、优先级低、被抢次数少综合打分，选代价最小"
+      ],
+      "difficulty": "HARD",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    }
+  ]
+}

@@ -1,0 +1,357 @@
+{
+  "schema": "sw.formulas.v1",
+  "pack_id": "W03d-408-OS03",
+  "formulas": [
+    {
+      "label": "F-OS03-015",
+      "knowledge_id": "K-OS03-015",
+      "title": "银行家算法安全性检查",
+      "tex": "Work\\leftarrow Available;\\quad Need_i\\le Work\\Rightarrow Work\\leftarrow Work+Allocation_i",
+      "variables": [
+        {
+          "symbol": "Work",
+          "meaning": "试探向量",
+          "unit": "资源单位"
+        },
+        {
+          "symbol": "Available",
+          "meaning": "当前空闲",
+          "unit": "资源单位"
+        },
+        {
+          "symbol": "Need_i",
+          "meaning": "进程 i 最大剩余需求",
+          "unit": "资源单位"
+        },
+        {
+          "symbol": "Allocation_i",
+          "meaning": "进程 i 已持有",
+          "unit": "资源单位"
+        }
+      ],
+      "conditions": "Need=Max-Allocation；进程最终会请求到 Max；分配前试探。",
+      "derivation_summary": "若 Need_i≤Work，假设 i 完成并归还 Allocation_i；反复推进，全部完成则安全。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS03-015-02"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS03-015b",
+      "knowledge_id": "K-OS03-015",
+      "title": "请求合法性检查",
+      "tex": "Req_i\\le Need_i\\ \\land\\ Req_i\\le Available\\ \\Rightarrow\\ \\text{试探分配};\\ \\text{否则等待}",
+      "variables": [
+        {
+          "symbol": "Req_i",
+          "meaning": "进程 i 当前请求",
+          "unit": "资源单位"
+        },
+        {
+          "symbol": "Need_i",
+          "meaning": "最大剩余需求",
+          "unit": "资源单位"
+        },
+        {
+          "symbol": "Available",
+          "meaning": "当前空闲",
+          "unit": "资源单位"
+        }
+      ],
+      "conditions": "请求不得超过已声明最大需求，也不得超过当前空闲。",
+      "derivation_summary": "超过 Max 说明进程违约；超过 Available 说明暂时无资源，只能等待。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS03-015-03"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS03-015c",
+      "knowledge_id": "K-OS03-015",
+      "title": "资源守恒",
+      "tex": "\\sum_i Allocation_i+Available=Total",
+      "variables": [
+        {
+          "symbol": "Allocation_i",
+          "meaning": "进程 i 持有",
+          "unit": "资源单位"
+        },
+        {
+          "symbol": "Available",
+          "meaning": "空闲",
+          "unit": "资源单位"
+        },
+        {
+          "symbol": "Total",
+          "meaning": "资源总量",
+          "unit": "资源单位"
+        }
+      ],
+      "conditions": "资源不丢失、不凭空产生；不考虑换出/外部资源。",
+      "derivation_summary": "每个实例要么被持有要么空闲；试探分配只改变二者划分，不改变总和。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS03-015-01"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS03-016",
+      "knowledge_id": "K-OS03-016",
+      "title": "安全状态定义",
+      "tex": "\\exists \\sigma=(\\sigma_1,\\dots,\\sigma_n):\\ \\forall k,\\ Need_{\\sigma_k}\\le Work_k,\\ Work_{k+1}=Work_k+Allocation_{\\sigma_k}",
+      "variables": [
+        {
+          "symbol": "σ",
+          "meaning": "进程完成顺序",
+          "unit": "排列"
+        },
+        {
+          "symbol": "Work_k",
+          "meaning": "第 k 步空闲",
+          "unit": "资源单位"
+        },
+        {
+          "symbol": "Need",
+          "meaning": "最大剩余需求",
+          "unit": "资源单位"
+        }
+      ],
+      "conditions": "存在一个完成序列，使每步请求都可满足。",
+      "derivation_summary": "按 σ 依次完成，每步释放资源；全部完成即安全。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS03-016-02"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS03-016b",
+      "knowledge_id": "K-OS03-016",
+      "title": "Work 单调不减",
+      "tex": "Work_{k+1}=Work_k+Allocation_{\\sigma_k}\\ \\Rightarrow\\ Work_{k+1}\\ge Work_k",
+      "variables": [
+        {
+          "symbol": "Work_k",
+          "meaning": "第 k 步试探向量",
+          "unit": "资源单位"
+        },
+        {
+          "symbol": "Allocation",
+          "meaning": "释放量",
+          "unit": "资源单位"
+        }
+      ],
+      "conditions": "资源只增不减（试探中不回滚已完成进程）。",
+      "derivation_summary": "每完成一个进程只增加空闲量；故向量逐分量不减。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS03-016-03"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS03-016c",
+      "knowledge_id": "K-OS03-016",
+      "title": "安全蕴含不死锁",
+      "tex": "\\text{Safe}(S)\\ \\Rightarrow\\ \\neg Deadlock(S)",
+      "variables": [
+        {
+          "symbol": "Safe",
+          "meaning": "存在安全序列",
+          "unit": "布尔"
+        },
+        {
+          "symbol": "Deadlock",
+          "meaning": "死锁",
+          "unit": "布尔"
+        }
+      ],
+      "conditions": "安全序列上的进程可依次完成；死锁要求无人能完成。",
+      "derivation_summary": "若存在完成序列，则至少首进程可完成，与“全员永久阻塞”矛盾。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS03-016-04"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS03-017",
+      "knowledge_id": "K-OS03-017",
+      "title": "死锁检测推进",
+      "tex": "Work\\leftarrow Available;\\quad Request_i\\le Work\\Rightarrow Work\\leftarrow Work+Allocation_i",
+      "variables": [
+        {
+          "symbol": "Work",
+          "meaning": "检测副本",
+          "unit": "资源单位"
+        },
+        {
+          "symbol": "Request_i",
+          "meaning": "当前请求",
+          "unit": "资源单位"
+        },
+        {
+          "symbol": "Allocation_i",
+          "meaning": "持有",
+          "unit": "资源单位"
+        }
+      ],
+      "conditions": "检测在分配后运行；只看当前已请求量。",
+      "derivation_summary": "当前请求可满足的进程可完成并释放；反复推进，剩余进程即死锁组。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS03-017-02"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS03-017b",
+      "knowledge_id": "K-OS03-017",
+      "title": "检测成本",
+      "tex": "C_{\\mathrm{detect}}=f\\cdot c_d",
+      "variables": [
+        {
+          "symbol": "C_detect",
+          "meaning": "单位时间检测开销",
+          "unit": "时间/单位时间"
+        },
+        {
+          "symbol": "f",
+          "meaning": "检测频率",
+          "unit": "次/单位时间"
+        },
+        {
+          "symbol": "c_d",
+          "meaning": "单次检测成本",
+          "unit": "时间"
+        }
+      ],
+      "conditions": "每次检测成本近似固定；忽略缓存/增量优化。",
+      "derivation_summary": "总开销=频率×单次成本；频率越高，发现越早但开销越大。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS03-017-03"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS03-017c",
+      "knowledge_id": "K-OS03-017",
+      "title": "牺牲者代价",
+      "tex": "Cost_i=w_1 held_i+w_2 remaining_i+w_3 rollback_i+w_4 prio_i",
+      "variables": [
+        {
+          "symbol": "held",
+          "meaning": "持有资源数",
+          "unit": "个"
+        },
+        {
+          "symbol": "remaining",
+          "meaning": "剩余执行时间",
+          "unit": "时间"
+        },
+        {
+          "symbol": "rollback",
+          "meaning": "回滚成本",
+          "unit": "时间"
+        },
+        {
+          "symbol": "prio",
+          "meaning": "优先级权重",
+          "unit": "无量纲"
+        }
+      ],
+      "conditions": "选择代价最小者作为牺牲者；权重由策略定。",
+      "derivation_summary": "四项加权求和；实际系统可按策略裁剪。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS03-017-04"
+      ],
+      "layer": "E"
+    }
+  ]
+}

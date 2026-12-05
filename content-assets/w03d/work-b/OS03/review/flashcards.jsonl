@@ -1,0 +1,18 @@
+{"card_id": "FC-OS03-001", "knowledge_id": "K-OS03-015", "front": "银行家算法输入哪四表？", "back": "Available、Max、Allocation、Need。", "tags": ["OS03", "K-OS03-015"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS03-002", "knowledge_id": "K-OS03-015", "front": "安全序列怎么找？", "back": "Work=Available，反复找 Need≤Work，完成加 Allocation。", "tags": ["OS03", "K-OS03-015"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS03-003", "knowledge_id": "K-OS03-015", "front": "请求检查两个条件？", "back": "Req≤Need 且 Req≤Available。", "tags": ["OS03", "K-OS03-015"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS03-004", "knowledge_id": "K-OS03-015", "front": "试分配不安全怎么办？", "back": "回滚，进程等待。", "tags": ["OS03", "K-OS03-015"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS03-005", "knowledge_id": "K-OS03-015", "front": "Need 与 Max 关系？", "back": "Need=Max-Allocation。", "tags": ["OS03", "K-OS03-015"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS03-006", "knowledge_id": "K-OS03-015", "front": "银行家能防所有死锁吗？", "back": "不能；需预知 Max 等前提。", "tags": ["OS03", "K-OS03-015"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS03-007", "knowledge_id": "K-OS03-016", "front": "安全状态定义？", "back": "存在完成序列的状态。", "tags": ["OS03", "K-OS03-016"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS03-008", "knowledge_id": "K-OS03-016", "front": "Work 初值？", "back": "Available。", "tags": ["OS03", "K-OS03-016"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS03-009", "knowledge_id": "K-OS03-016", "front": "完成后 Work 怎么变？", "back": "加该进程 Allocation。", "tags": ["OS03", "K-OS03-016"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS03-010", "knowledge_id": "K-OS03-016", "front": "安全⇒不死锁？", "back": "是。", "tags": ["OS03", "K-OS03-016"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS03-011", "knowledge_id": "K-OS03-016", "front": "不安全⇒死锁？", "back": "不一定。", "tags": ["OS03", "K-OS03-016"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS03-012", "knowledge_id": "K-OS03-016", "front": "安全序列唯一吗？", "back": "不唯一。", "tags": ["OS03", "K-OS03-016"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS03-013", "knowledge_id": "K-OS03-017", "front": "单实例检测用什么？", "back": "等待图，有环即死锁。", "tags": ["OS03", "K-OS03-017"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS03-014", "knowledge_id": "K-OS03-017", "front": "多实例检测三表？", "back": "Available、Allocation、Request。", "tags": ["OS03", "K-OS03-017"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS03-015", "knowledge_id": "K-OS03-017", "front": "检测与银行家输入差别？", "back": "检测用 Request，银行家用 Need。", "tags": ["OS03", "K-OS03-017"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS03-016", "knowledge_id": "K-OS03-017", "front": "检测到死锁怎么解除？", "back": "终止进程或抢占+回滚。", "tags": ["OS03", "K-OS03-017"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS03-017", "knowledge_id": "K-OS03-017", "front": "抢占为什么要回滚？", "back": "保持一致性。", "tags": ["OS03", "K-OS03-017"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS03-018", "knowledge_id": "K-OS03-017", "front": "牺牲者怎么选？", "back": "按持有/剩余/回滚/优先级/被抢次数综合。", "tags": ["OS03", "K-OS03-017"], "status": "DRAFT", "origin": "ORIGINAL"}
