@@ -1,0 +1,5 @@
+﻿mapping_id,exam_year,exam_code,question_no,question_type,pdf_page,stem_summary,question_topic,primary_knowledge_ids,secondary_knowledge_ids,relevance,mapping_confidence,exam_source_id,evidence_locator,verification_status,answer_status,scope_flag,note
+W05A-EQM-001,2025,408,6,单选,2,下列关于图的叙述，判断正确项（有向图入度、DAG拓扑序列、无向图回路、BFS带权最短路径）,图的基本概念与算法性质,K-DS05-001,K-DS05-002;K-DS05-004;K-DS05-009;K-DS05-016,DIRECT,HIGH,W05A-SRC-009,"PDF p.2, Q6",VISUAL_INSPECTED,NOT_OFFICIAL_VERIFIED,IN_2027_SCOPE,概念综合题；不写答案。
+W05A-EQM-002,2024,408,4,单选,1,无向图G邻接多重表如下，求顶点b与d的度,邻接多重表与度,K-DS05-008,K-DS05-002,DIRECT,HIGH,W05A-SRC-010,"PDF p.1, Q4",VISUAL_INSPECTED,NOT_OFFICIAL_VERIFIED,IN_2027_SCOPE,2027新增邻接多重表的直接考题；不写答案。
+W05A-EQM-003,2019,408,5,单选,1,AOE网表示8个活动工程，求活动a的最早开始时间和最迟开始时间,AOE与关键路径,K-DS05-017,K-DS05-018,DIRECT,HIGH,W05A-SRC-011,"PDF p.1, Q5",VISUAL_INSPECTED,NOT_OFFICIAL_VERIFIED,IN_2027_SCOPE,AOE最早/最迟开始时间；不写答案。
+W05A-EQM-004,2019,408,6,单选,1,用有向无环图描述表达式，所需顶点个数至少是多少,表达式DAG共享,,,NO_CANDIDATE,LOW,W05A-SRC-011,"PDF p.1, Q6",VISUAL_INSPECTED,NOT_OFFICIAL_VERIFIED,IN_2027_SCOPE,03A无“表达式DAG/公共子表达式”候选，2027未单列；不强行映射到拓扑排序，登记GAP-006。

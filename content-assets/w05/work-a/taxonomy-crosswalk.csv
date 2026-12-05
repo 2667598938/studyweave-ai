@@ -1,0 +1,20 @@
+﻿row_id,knowledge_id,label,sw_chapter,taxonomy_node_id,taxonomy_atom,atom_exists,match_type,mapping_grade,confidence,action,proposed_id,note
+W05A-TX-001,K-DS05-001,有向图与无向图,DS05,408-DS|数据结构|图的基础,有向图,Y,ATOM_PARTIAL,B,MEDIUM,KEEP_PARTIAL,,OpenDSA §18.1明确区分directed/undirected graph；本点同时覆盖两者，taxonomy“有向图”只是部分对应。
+W05A-TX-002,K-DS05-002,度与边数,DS05,408-DS|数据结构|图的基础,度,Y,ATOM_EXACT,A,HIGH,KEEP,,OpenDSA §18.1定义degree/out degree/in degree；握手定理与边数关系需Work B补。
+W05A-TX-003,K-DS05-003,路径与回路,DS05,408-DS|数据结构|图的基础,路径,Y,ATOM_EXACT,A,HIGH,KEEP,,OpenDSA §18.1讲path/simple path/cycle；中文“回路”口径需Work B对齐。
+W05A-TX-004,K-DS05-004,连通与强连通,DS05,408-DS|数据结构|图的基础,连通性,Y,ATOM_EXACT,A,HIGH,KEEP,,OpenDSA §18.1讲connected/connected component；强连通需Work B补。
+W05A-TX-005,K-DS05-005,邻接矩阵,DS05,408-DS|数据结构|图的存储,邻接矩阵,Y,ATOM_EXACT,A,HIGH,KEEP,,OpenDSA §18.1讲Θ(V^2)空间；§18.2给实现。
+W05A-TX-006,K-DS05-006,邻接表,DS05,408-DS|数据结构|图的存储,邻接表,Y,ATOM_EXACT,A,HIGH,KEEP,,OpenDSA §18.1讲数组+链表；§18.2给实现。
+W05A-TX-007,K-DS05-007,十字链表,DS05,408-DS|数据结构|图的存储,十字链表,Y,ATOM_EXACT,A,HIGH,KEEP,,2027新增“邻接多重表、十字链表”；OpenDSA §18.1/18.2未覆盖十字链表，无直接正文。
+W05A-TX-008,K-DS05-008,邻接多重表,DS05,408-DS|数据结构|图的存储,邻接多重表,Y,ATOM_EXACT,A,HIGH,KEEP,,2027新增；OpenDSA未覆盖；2024 Q4有邻接多重表题，可作考试证据，不作教材正文。
+W05A-TX-009,K-DS05-009,广度优先搜索,DS05,408-DS|数据结构|图的遍历,BFS,Y,ATOM_EXACT,A,HIGH,KEEP,,OpenDSA §18.3 BFS正文可读。
+W05A-TX-010,K-DS05-010,深度优先搜索,DS05,408-DS|数据结构|图的遍历,DFS,Y,ATOM_EXACT,A,HIGH,KEEP,,OpenDSA §18.3 DFS正文可读。
+W05A-TX-011,K-DS05-011,生成树,DS05,408-DS|数据结构|图的遍历,生成树,Y,ATOM_EXACT,A,HIGH,KEEP,,OpenDSA §18.6讲MCST；一般生成树/生成森林定义需Work B补，故PARTIAL。
+W05A-TX-012,K-DS05-012,Prim算法,DS05,408-DS|数据结构|最小生成树,Prim,Y,ATOM_EXACT,A,HIGH,KEEP,,OpenDSA §18.6.1.1 Prim正文可读。
+W05A-TX-013,K-DS05-013,Kruskal算法,DS05,408-DS|数据结构|最小生成树,Kruskal,Y,ATOM_EXACT,A,HIGH,KEEP,,OpenDSA §18.7 Kruskal正文可读；并查集实现需Work B补。
+W05A-TX-014,K-DS05-014,Dijkstra算法,DS05,408-DS|数据结构|最短路径,Dijkstra,Y,ATOM_EXACT,A,HIGH,KEEP,,OpenDSA §18.5讲Dijkstra、贪心选择与复杂度。
+W05A-TX-015,K-DS05-015,Floyd算法,DS05,408-DS|数据结构|最短路径,Floyd,Y,ATOM_EXACT,A,HIGH,KEEP,,OpenDSA §18.8讲Floyd、动态规划递推与Θ(V^3)。
+W05A-TX-016,K-DS05-016,拓扑排序,DS05,408-DS|数据结构|有向无环图,拓扑排序,Y,ATOM_EXACT,A,HIGH,KEEP,,OpenDSA §18.4讲DAG拓扑排序；AOV网中文口径需Work B补。
+W05A-TX-017,K-DS05-017,AOE网络,DS05,408-DS|数据结构|有向无环图,AOE网,Y,ATOM_EXACT,A,HIGH,KEEP,,2027列“关键路径”；03A拆AOE/关键路径；现有来源无AOE正文，只有2019 Q5考试证据。
+W05A-TX-018,K-DS05-018,关键路径,DS05,408-DS|数据结构|有向无环图,关键路径,Y,ATOM_EXACT,A,HIGH,KEEP,,2027列“关键路径”；无教材直接正文；2019 Q5考最早/最迟开始时间。
+W05A-TX-019,K-DS05-019,图算法复杂度,DS05,408-DS|数据结构|综合算法,复杂度比较,Y,ATOM_PARTIAL,B,MEDIUM,KEEP_PARTIAL,PROPOSED-DS-GRAPH-COMPLEXITY,2027图部分未单列“复杂度”，03A保留；OpenDSA给Dijkstra O((V+E)logE)与Floyd Θ(V^3)，但无中文教材口径。

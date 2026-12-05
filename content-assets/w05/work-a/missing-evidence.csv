@@ -1,0 +1,12 @@
+﻿gap_id,severity,scope,issue,evidence,impact,owner,proposed_action,status,blocking
+W05A-GAP-001,HIGH,DS05,2027大纲正式出版物原件未取得,W05A-SYL-002仅书目页；W05A-SYL-001为第三方转载PDF,所有2027范围结论只能标CONFIRMED_AGAINST_REPRODUCTION；不能写“官方确认”,资料采购/Work A,购买或取得2027正式大纲原件，逐条替换转载件引用,OPEN,YES
+W05A-GAP-002,HIGH,DS05,严蔚敏《数据结构》第2版第7章图目录/正文未取得,目录页只到第5章；图章无本地副本,图术语、十字链表、邻接多重表、AOE/关键路径的中文教材定义与页码无法核对,资料采购/Work A,购买正版教材；补第7章逐节目录、定义、算法,OPEN,YES
+W05A-GAP-003,HIGH,DS05,十字链表/邻接多重表无直接正文,OpenDSA §18.1/18.2只讲邻接矩阵/邻接表；2027新增两种链式存储,K-DS05-007/008只能TOC_ONLY；不能写结构定义,Work B,补教材或权威课程来源,OPEN,NO
+W05A-GAP-004,HIGH,DS05,AOE网/关键路径无直接正文,OpenDSA无AOE/关键路径模块；2019 Q5仅考试证据,K-DS05-017/018只能NONE；不能写ve/vl/e/l计算,Work B,补教材关键路径算法,OPEN,NO
+W05A-GAP-005,MEDIUM,DS05,“图算法复杂度”无2027独立条目,2027五（四）只列MST/最短路径/拓扑/关键路径；03A保留019,K-DS05-019只能PARTIAL；不能当作2027显式条目,Work A,保留候选，待Work B按综合应用处理,OPEN,NO
+W05A-GAP-006,MEDIUM,DS05,2019 Q6表达式DAG无候选,03A无“公共子表达式/表达式DAG”候选；2027未单列,exam-question-mapping保留NO_CANDIDATE；不强行映射,Work A,待路线/候选批准后再建ID,OPEN,NO
+W05A-GAP-007,MEDIUM,DS05,强连通定义未直接取得,OpenDSA §18.1只讲connected/component,K-DS05-004 PARTIAL? 由Work B补强连通,Work B,补有向图强连通定义与例,OPEN,NO
+W05A-GAP-008,LOW,DS05,taxonomy缺图算法复杂度原子,图节点只有基础/存储/遍历/MST/最短路径/DAG；019映射综合算法,taxonomy只能ATOM_PARTIAL；提议PROPOSED-DS-GRAPH-COMPLEXITY,Work A,待批准,OPEN,NO
+W05A-GAP-009,LOW,DS05,2027/2013图存储条目差异,2013只有邻接矩阵/邻接表；2027新增邻接多重表/十字链表,007/008为2027新增，无2013对照,Work A,取得正式原件后核对,OPEN,NO
+W05A-GAP-010,LOW,DS05,官方真题答案未取得,三卷均为扫描件，无官方答案,全部题目标NOT_OFFICIAL_VERIFIED,资料采购,购买官方解析,OPEN,NO
+W05A-GAP-011,LOW,DS05,W03-W55正式路线表未取得,仓库只有03A章顺序,W05范围按连续顺序推断,Work A,等待路线表,OPEN,NO

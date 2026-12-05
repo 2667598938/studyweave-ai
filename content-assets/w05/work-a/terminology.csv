@@ -1,0 +1,27 @@
+﻿term_id,zh_term,en_term,aliases,definition_zh,related_knowledge_ids,source_ids,status,note
+W05A-TERM-001,有向图,directed graph,digraph,边有方向的图,K-DS05-001,W05A-SRC-001,TEXT_TERM,
+W05A-TERM-002,无向图,undirected graph,—,边无方向的图,K-DS05-001,W05A-SRC-001,TEXT_TERM,
+W05A-TERM-003,度,degree,—,顶点关联的边数,K-DS05-002,W05A-SRC-001,TEXT_TERM,有向图分入度/出度
+W05A-TERM-004,出度,out-degree,—,有向图中从该顶点出发的边数,K-DS05-002,W05A-SRC-001,TEXT_TERM,
+W05A-TERM-005,入度,in-degree,—,有向图中进入该顶点的边数,K-DS05-002,W05A-SRC-001,TEXT_TERM,
+W05A-TERM-006,路径,path,—,顶点与边交替构成的序列,K-DS05-003,W05A-SRC-001,TEXT_TERM,
+W05A-TERM-007,简单路径,simple path,—,顶点不重复的路径,K-DS05-003,W05A-SRC-001,TEXT_TERM,
+W05A-TERM-008,回路,cycle,环,起点=终点的路径,K-DS05-003,W05A-SRC-001,TEXT_TERM,
+W05A-TERM-009,连通,connected,—,无向图中两顶点间存在路径,K-DS05-004,W05A-SRC-001,TEXT_TERM,
+W05A-TERM-010,连通分量,connected component,—,无向图的极大连通子图,K-DS05-004,W05A-SRC-001,TEXT_TERM,
+W05A-TERM-011,强连通,strongly connected,—,有向图中两顶点互相可达,K-DS05-004,W05A-SRC-001,TEXT_TERM,强连通需Work B补
+W05A-TERM-012,邻接矩阵,adjacency matrix,—,用二维数组表示边,K-DS05-005,W05A-SRC-001;W05A-SRC-002,TEXT_TERM,空间Θ(V^2)
+W05A-TERM-013,邻接表,adjacency list,—,每个顶点挂边链表,K-DS05-006,W05A-SRC-001;W05A-SRC-002,TEXT_TERM,
+W05A-TERM-014,十字链表,orthogonal list,—,有向图的一种链式存储,K-DS05-007,W05A-SYL-001,SYLLABUS_TERM,无直接来源
+W05A-TERM-015,邻接多重表,adjacency multilist,—,无向图的一种链式存储,K-DS05-008,W05A-SYL-001,SYLLABUS_TERM,无直接来源；2024 Q4
+W05A-TERM-016,深度优先搜索,depth-first search,DFS,沿路径深入，回溯,K-DS05-010,W05A-SRC-003,TEXT_TERM,
+W05A-TERM-017,广度优先搜索,breadth-first search,BFS,按层扩展,K-DS05-009,W05A-SRC-003,TEXT_TERM,
+W05A-TERM-018,生成树,spanning tree,—,连通图的极小连通子图,K-DS05-011,W05A-SRC-006,TEXT_TERM,一般定义需教材补
+W05A-TERM-019,最小生成树,minimum spanning tree,MST,边权和最小的生成树,K-DS05-012,W05A-SRC-006,TEXT_TERM,
+W05A-TERM-020,Prim算法,Prim's algorithm,普里姆,从顶点集合贪心扩展,K-DS05-012,W05A-SRC-006,TEXT_TERM,
+W05A-TERM-021,Kruskal算法,Kruskal's algorithm,克鲁斯卡尔,按边权排序+并查集,K-DS05-013,W05A-SRC-007,TEXT_TERM,
+W05A-TERM-022,Dijkstra算法,Dijkstra's algorithm,迪杰斯特拉,单源非负权最短路径,K-DS05-014,W05A-SRC-005,TEXT_TERM,
+W05A-TERM-023,Floyd算法,Floyd's algorithm,弗洛伊德,全源动态规划最短路径,K-DS05-015,W05A-SRC-008,TEXT_TERM,
+W05A-TERM-024,拓扑排序,topological sort,—,DAG的线性有序序列,K-DS05-016,W05A-SRC-004,TEXT_TERM,
+W05A-TERM-025,AOE网,activity on edge network,—,边表示活动的带权DAG,K-DS05-017,W05A-SYL-001,SYLLABUS_TERM,无直接来源
+W05A-TERM-026,关键路径,critical path,—,AOE网中长度最长的路径,K-DS05-018,W05A-SYL-001,SYLLABUS_TERM,无直接来源

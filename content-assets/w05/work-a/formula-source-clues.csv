@@ -1,0 +1,5 @@
+﻿clue_id,formula_name,knowledge_ids,expression_clue,variables_zh,source_ids,locator,status,note
+W05A-FC-001,Dijkstra松弛,K-DS05-014,"d(S,X)=min_{U∈S}(d(S,U)+w(U,X))","S=已确定集合；w(U,X)=边权",W05A-SRC-005,§18.5,TEXT_VERIFIED,非负权
+W05A-FC-002,Floyd递推,K-DS05-015,"D_k(v,u)=min(D_{k-1}(v,u), D_{k-1}(v,k)+D_{k-1}(k,u))","v,u,k=顶点；k=中间顶点阶段",W05A-SRC-008,§18.8,TEXT_VERIFIED,动态规划
+W05A-FC-003,Dijkstra复杂度,K-DS05-019,Θ((|V|+|E|)log|E|),V=顶点数；E=边数,W05A-SRC-005,§18.5 complexity,TEXT_VERIFIED,堆实现
+W05A-FC-004,Floyd复杂度,K-DS05-019,Θ(|V|^3),V=顶点数,W05A-SRC-008,§18.8,TEXT_VERIFIED,三重循环
