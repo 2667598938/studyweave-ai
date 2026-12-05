@@ -33,9 +33,9 @@
 ## 4. 提交
 
 - 内容提交：`108c9f1f72350b9ebaca401134115f489e61bbb7`（content(w03b): add OS03 006-010 editorial pack）。
-- 记录提交：待提交后回填。
-- 远程 HEAD 回读：待推送后回填。
-- 回读结果：待核验；目标 30/30 文件 blob 与本地一致。
+- 记录提交：`21f01a970bf98cae04315cc4b48fc1a4129fd56e`（docs(w03b): record content commit and counts）。
+- 远程 HEAD 回读：`21f01a970bf98cae04315cc4b48fc1a4129fd56e`。
+- 回读结果：36/36 文件 blob 与本地一致（含 manifest/SHA/format-validation 三件导出/自引用文件）。
 
 ## 5. 边界与遗留
 
