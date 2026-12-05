@@ -14,6 +14,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.context.ActiveProfiles;
 
 import java.math.BigDecimal;
+import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.Callable;
@@ -141,6 +142,125 @@ class GatewaySendAdmissionTest {
         }
     }
 
+    @Test
+    void admissionRequiresARegisteredTariffBeforeTakingAnyHold() {
+        budget("root", "5");
+        permit("missing-rate", "1", 0, "root");
+        permit("wrong-rate", "1", 0, "root");
+        jdbc.update("DELETE FROM gateway_send_tariffs WHERE permit_ref=?", ref("missing-rate"));
+        jdbc.update("UPDATE gateway_send_tariffs SET normalizer_revision='wrong' WHERE permit_ref=?", ref("wrong-rate"));
+        assertThat(claim("missing-rate", "one").getBody().path("decision").asText()).isEqualTo("TARIFF_UNAVAILABLE");
+        assertThat(claim("wrong-rate", "two").getBody().path("decision").asText()).isEqualTo("TARIFF_UNAVAILABLE");
+        assertThat(held("root")).isZero();
+        assertThat(state("missing-rate")).isEqualTo("AUTHORIZED");
+    }
+
+    @Test
+    void sameUsageEvidenceConcurrentlySettlesOnceAtItsOriginalRateAndPeriod() throws Exception {
+        budget("root", "3");
+        budget("project", "3");
+        permit("first", "1.00000001", 0, "root", "project");
+        assertThat(claim("first", "one").getStatusCode().value()).isEqualTo(200);
+        jdbc.update("UPDATE gateway_platform_budgets SET ends_at=UTC_TIMESTAMP(6) WHERE budget_id=?", ref("project"));
+
+        var evidence = usage("first", "one");
+        var responses = race(() -> postUsage(evidence), () -> postUsage(evidence));
+        assertThat(responses).allSatisfy(response -> {
+            assertThat(response.getStatusCode().value()).isEqualTo(200);
+            assertThat(response.getBody().path("decision").asText()).isEqualTo("SETTLED");
+            assertThat(response.getBody().path("actual_cost").asText()).isEqualTo("0.90000000");
+        });
+        assertThat(held("root")).isZero();
+        assertThat(held("project")).isZero();
+        assertThat(amount("root", "settled")).isEqualByComparingTo("0.90");
+        assertThat(amount("project", "settled")).isEqualByComparingTo("0.90");
+        assertThat(receiptCount("first")).isOne();
+    }
+
+    @Test
+    void unknownAndConflictingEvidenceKeepTheOriginalHold() {
+        budget("root", "3");
+        permit("first", "1", 0, "root");
+        assertThat(claim("first", "one").getStatusCode().value()).isEqualTo(200);
+        var unknown = usage("first", "one");
+        unknown.put("status", "AWAIT_RECONCILIATION");
+        unknown.put("issue", "TRUNCATED:INCOMPLETE_RESPONSE");
+        unknown.remove("counters");
+        assertThat(postUsage(unknown).getStatusCode().value()).isEqualTo(202);
+        var repeated = postUsage(unknown);
+        assertThat(repeated.getStatusCode().value()).isEqualTo(202);
+        assertThat(repeated.getBody().get("actual_cost").isNull()).isTrue();
+        assertThat(postUsage(usage("first", "one")).getStatusCode().value()).isEqualTo(409);
+        assertThat(postUsage(usage("first", "one")).getStatusCode().value()).isEqualTo(409);
+        assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM gateway_usage_conflicts WHERE permit_ref=?",
+                Integer.class, ref("first"))).isOne();
+        assertThat(held("root")).isEqualByComparingTo("1");
+        assertThat(amount("root", "settled")).isZero();
+        assertThat(receiptCount("first")).isOne();
+    }
+
+    @Test
+    void costOverageIsRecordedOnceAndFreezesNewClaims() {
+        budget("root", "3");
+        permit("first", "0.70", 0, "root");
+        permit("next", "0.10", 0, "root");
+        assertThat(claim("first", "one").getStatusCode().value()).isEqualTo(200);
+        var evidence = usage("first", "one");
+        var result = postUsage(evidence);
+        assertThat(result.getStatusCode().value()).isEqualTo(200);
+        assertThat(result.getBody().path("decision").asText()).isEqualTo("COST_OVERAGE");
+        assertThat(result.getBody().path("actual_cost").asText()).isEqualTo("0.90000000");
+        assertThat(postUsage(evidence).getBody()).isEqualTo(result.getBody());
+        assertThat(held("root")).isZero();
+        assertThat(amount("root", "settled")).isEqualByComparingTo("0.70");
+        assertThat(amount("root", "overage")).isEqualByComparingTo("0.20");
+        assertThat(claim("next", "two").getStatusCode().value()).isEqualTo(429);
+    }
+
+    @Test
+    void evidenceCannotSettleUnclaimedWrongOrChangedAuthority() {
+        budget("root", "3");
+        permit("first", "1", 0, "root");
+        assertThat(postUsage(usage("first", "one")).getStatusCode().value()).isEqualTo(403);
+        assertThat(claim("first", "one").getStatusCode().value()).isEqualTo(200);
+        assertThat(postUsage(usage("first", "different-attempt")).getStatusCode().value()).isEqualTo(403);
+        var fractional = usage("first", "one");
+        fractional.put("counters", Map.of("uncached_input", 2.5, "output", 3, "cached_input", 4));
+        assertThat(postUsage(fractional).getStatusCode().value()).isEqualTo(400);
+        jdbc.update("UPDATE gateway_send_tariffs SET output_rate=0.01 WHERE permit_ref=?", ref("first"));
+        assertThat(postUsage(usage("first", "one")).getStatusCode().value()).isEqualTo(202);
+        assertThat(held("root")).isEqualByComparingTo("1");
+        assertThat(amount("root", "settled")).isZero();
+    }
+
+    @Test
+    void totalBeyondTheNormalizerLimitRemainsUnsettled() {
+        budget("root", "10");
+        permit("first", "10", 0, "root");
+        assertThat(claim("first", "one").getStatusCode().value()).isEqualTo(200);
+        var tooMany = usage("first", "one");
+        tooMany.put("counters", Map.of("uncached_input", 70, "cached_input", 20, "output", 20));
+        assertThat(postUsage(tooMany).getStatusCode().value()).isEqualTo(202);
+        assertThat(held("root")).isEqualByComparingTo("10");
+        assertThat(amount("root", "settled")).isZero();
+    }
+
+    @Test
+    void failureOnLaterBudgetRollsBackTheEarlierSettlementAndReceipt() {
+        budget("a-first", "3");
+        budget("z-last", "3");
+        permit("first", "1", 0, "a-first", "z-last");
+        assertThat(claim("first", "one").getStatusCode().value()).isEqualTo(200);
+        jdbc.update("UPDATE gateway_platform_budgets SET held=0 WHERE budget_id=?", ref("z-last"));
+        assertThat(postUsage(usage("first", "one")).getStatusCode().value()).isEqualTo(500);
+        assertThat(held("a-first")).isEqualByComparingTo("1");
+        assertThat(amount("a-first", "settled")).isZero();
+        assertThat(receiptCount("first")).isZero();
+        jdbc.update("UPDATE gateway_platform_budgets SET held=1 WHERE budget_id=?", ref("z-last"));
+        assertThat(postUsage(usage("first", "one")).getStatusCode().value()).isEqualTo(200);
+        assertThat(amount("a-first", "settled")).isEqualByComparingTo("0.90");
+    }
+
     private java.util.List<ResponseEntity<JsonNode>> race(Callable<ResponseEntity<JsonNode>> first,
                                                           Callable<ResponseEntity<JsonNode>> second) throws Exception {
         var ready = new CountDownLatch(2);
@@ -180,6 +300,12 @@ class GatewaySendAdmissionTest {
                     canonical_payload_sha256,wire_payload_sha256,currency,max_cost,max_yc,expires_at,state)
                 VALUES ('test',?,?,?,?,?,?,'CNY',?,?,UTC_TIMESTAMP(6)+INTERVAL 10 MINUTE,'AUTHORIZED')
                 """, ref(id), ref("execution-" + id), ACTOR, DISPATCH, CANONICAL, WIRE, new BigDecimal(max), yc);
+        jdbc.update("""
+                INSERT INTO gateway_send_tariffs
+                  (environment,permit_ref,rate_version,provider_model,normalizer_revision,cache_read_mode,max_counter,
+                   input_rate,cache_rate,output_rate)
+                VALUES ('test',?,'tariff-test','fixture-model','normalized-v1','REQUIRED_COUNT',100,0.10,0.025,0.20)
+                """, ref(id));
         for (String budget : budgets) {
             jdbc.update("INSERT INTO gateway_permit_budgets VALUES ('test',?,?)", ref(id), ref(budget));
         }
@@ -195,9 +321,39 @@ class GatewaySendAdmissionTest {
         headers.setBearerAuth(key);
         var body = Map.of("environment", env, "execution_id", ref("execution-" + id), "attempt_id", ref(attempt),
                 "actor_id", actor, "dispatch_sha256", DISPATCH, "canonical_payload_sha256", CANONICAL,
-                "wire_payload_sha256", wire);
+                "wire_payload_sha256", wire, "provider_model", "fixture-model", "normalizer_revision", "normalized-v1");
         return http.postForEntity("/internal/model-dispatch/permits/" + ref(id) + "/claim",
                 new HttpEntity<>(body, headers), JsonNode.class);
+    }
+
+    private Map<String, Object> usage(String id, String attempt) {
+        var body = new HashMap<String, Object>();
+        body.putAll(Map.of("environment", "test", "permit_ref", ref(id), "attempt_id", ref(attempt),
+                "execution_id", ref("execution-" + id), "actor_id", ACTOR, "dispatch_sha256", DISPATCH,
+                "canonical_payload_sha256", CANONICAL, "wire_payload_sha256", WIRE));
+        body.putAll(Map.of("status", "USAGE_RECORDED", "provider_request_ref", "provider-request",
+                "provider_response_ref", "fixture-reply", "provider_model", "fixture-model",
+                "normalizer_revision", "normalized-v1", "finish_reason", "stop",
+                "counters", Map.of("uncached_input", 2, "cached_input", 4, "output", 3, "reasoning_in_output", 2)));
+        return body;
+    }
+
+    private ResponseEntity<JsonNode> postUsage(Map<String, Object> body) {
+        var headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_JSON);
+        headers.setBearerAuth(SERVICE_KEY);
+        return http.postForEntity("/internal/billing/usage-evidence", new HttpEntity<>(body, headers), JsonNode.class);
+    }
+
+    private BigDecimal amount(String id, String column) {
+        assertThat(column).isIn("settled", "overage");
+        return jdbc.queryForObject("SELECT " + column + " FROM gateway_platform_budgets WHERE environment='test' AND budget_id=?",
+                BigDecimal.class, ref(id));
+    }
+
+    private int receiptCount(String id) {
+        return jdbc.queryForObject("SELECT COUNT(*) FROM gateway_usage_receipts WHERE environment='test' AND permit_ref=?",
+                Integer.class, ref(id));
     }
 
     private BigDecimal held(String id) {

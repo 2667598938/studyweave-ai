@@ -18,20 +18,23 @@ import java.util.regex.Pattern;
 public class GatewaySendAdmission {
     private static final String ENVIRONMENT = "test";
     private static final Pattern REFERENCE = Pattern.compile("[A-Za-z0-9._:-]{1,128}");
+    private static final Pattern MODEL_ID = Pattern.compile("[A-Za-z0-9._:/-]{1,128}");
     private static final Pattern SHA256 = Pattern.compile("[0-9a-f]{64}");
 
     public record Claim(String environment, String executionId, String attemptId, String actorId,
-                        String dispatchSha256, String canonicalPayloadSha256, String wirePayloadSha256) {
+                        String dispatchSha256, String canonicalPayloadSha256, String wirePayloadSha256,
+                        String providerModel, String normalizerRevision) {
         boolean valid() {
             return ENVIRONMENT.equals(environment) && reference(executionId) && reference(attemptId)
                     && reference(actorId) && digest(dispatchSha256)
-                    && digest(canonicalPayloadSha256) && digest(wirePayloadSha256);
+                    && digest(canonicalPayloadSha256) && digest(wirePayloadSha256)
+                    && providerModel != null && MODEL_ID.matcher(providerModel).matches() && reference(normalizerRevision);
         }
     }
 
     public enum Outcome {
         SEND_STARTED, INVALID_ATTEMPT, UNAUTHORIZED_ATTEMPT, IDEMPOTENCY_CONFLICT, EXPIRED_AUTHORIZATION,
-        ALREADY_CONSUMED, INSUFFICIENT_PLATFORM_BUDGET, YC_AUTHORITY_UNAVAILABLE
+        ALREADY_CONSUMED, INSUFFICIENT_PLATFORM_BUDGET, YC_AUTHORITY_UNAVAILABLE, TARIFF_UNAVAILABLE
     }
 
     private record Permit(String executionId, String actorId, String dispatchSha256, String canonicalPayloadSha256,
@@ -83,6 +86,9 @@ public class GatewaySendAdmission {
         if (!permit.current()) return Outcome.EXPIRED_AUTHORIZATION;
         // A positive YC hold belongs to the single account ledger, which is not wired into this profile.
         if (permit.maxYc() != 0) return Outcome.YC_AUTHORITY_UNAVAILABLE;
+        GatewayTextTariff tariff = GatewayTextTariff.lock(jdbc, permitRef);
+        if (tariff == null || tariff.claimedSha256() != null || !tariff.providerModel().equals(claim.providerModel())
+                || !tariff.normalizerRevision().equals(claim.normalizerRevision())) return Outcome.TARIFF_UNAVAILABLE;
 
         var budgets = jdbc.queryForList("""
                 SELECT budget_id FROM gateway_permit_budgets WHERE environment=? AND permit_ref=?
@@ -108,14 +114,18 @@ public class GatewaySendAdmission {
                     WHERE p.environment=? AND p.permit_ref=? AND b.ends_at<=UTC_TIMESTAMP(6)
                   )
                 """, claim.attemptId(), ENVIRONMENT, permitRef, ENVIRONMENT, permitRef);
-        return started == 1 ? Outcome.SEND_STARTED : Outcome.EXPIRED_AUTHORIZATION;
+        if (started != 1) return Outcome.EXPIRED_AUTHORIZATION;
+        jdbc.update("""
+                UPDATE gateway_send_tariffs SET claimed_sha256=? WHERE environment=? AND permit_ref=?
+                """, tariff.fingerprint(permit.maxCost(), permit.currency(), budgets), ENVIRONMENT, permitRef);
+        return Outcome.SEND_STARTED;
     }
 
-    private static boolean reference(String value) {
+    static boolean reference(String value) {
         return value != null && REFERENCE.matcher(value).matches();
     }
 
-    private static boolean digest(String value) {
+    static boolean digest(String value) {
         return value != null && SHA256.matcher(value).matches();
     }
 }

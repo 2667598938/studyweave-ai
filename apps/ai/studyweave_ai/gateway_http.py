@@ -95,6 +95,8 @@ def _denied(result: AttemptResult) -> _GatewayError:
             return _GatewayError(429, "quota_exceeded")
         if reason in {"already_consumed", "execution_consumed", "idempotency_conflict", "duplicate_execution"}:
             return _GatewayError(409, "request_already_consumed")
+        if reason in {"tariff_unavailable", "yc_authority_unavailable"}:
+            return _GatewayError(503, reason)
         return _GatewayError(403, "send_not_authorized")
     return _GatewayError(503, "no_current_route")
 
@@ -220,15 +222,20 @@ def create_isolated_gateway(
     core: IsolatedGatewayCore, transport: ChatTextTransport,
     *, outbox: AttemptEvidenceOutbox, clock: Callable[[], datetime] = partial(datetime.now, UTC),
     admission: CoreSendAdmission | None = None,
+    dispatch_authority: CoreSendAuthority | None = None,
 ) -> FastAPI:
     """Supply explicitly isolated dependencies. No global app, live adapter or default credentials."""
+    if admission is not None and dispatch_authority is not None:
+        raise ValueError("Supply one isolated dispatch authority")
+    authority = core if dispatch_authority is None else dispatch_authority
+
     @asynccontextmanager
     async def lifespan(app: FastAPI):
-        await to_thread.run_sync(outbox.recover, core)
+        await to_thread.run_sync(outbox.recover, authority)
         yield
 
     app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None, lifespan=lifespan)
-    engine = GatewayRequestEngine(core, transport, outbox=outbox, admission=admission)
+    engine = GatewayRequestEngine(authority, transport, outbox=outbox, admission=admission)
 
     @app.exception_handler(_GatewayError)
     async def request_error(request: Request, error: _GatewayError):

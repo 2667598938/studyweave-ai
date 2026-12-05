@@ -67,7 +67,10 @@ final class IsolationGuard {
             "plan_focus_segments",
             "gateway_send_permits",
             "gateway_platform_budgets",
-            "gateway_permit_budgets");
+            "gateway_permit_budgets",
+            "gateway_send_tariffs",
+            "gateway_usage_receipts",
+            "gateway_usage_conflicts");
 
     private IsolationGuard() {}
 
