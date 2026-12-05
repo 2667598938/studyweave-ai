@@ -49,6 +49,16 @@ public class PlanController {
         return plan.overview(secret, timezone);
     }
 
+    @PostMapping("/reporting-timezone")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void setReportingTimezone(
+            @CookieValue(name = COOKIE, required = false) String secret,
+            @RequestHeader(value = "X-CSRF-Token", required = false) String csrf,
+            @RequestBody PlanDtos.ReportingTimezoneRequest request) {
+        auth.requireCsrf(csrf);
+        plan.setReportingTimezone(secret, request);
+    }
+
     @GetMapping("/tasks")
     public List<PlanDtos.TaskResponse> tasks(
             @CookieValue(name = COOKIE, required = false) String secret,

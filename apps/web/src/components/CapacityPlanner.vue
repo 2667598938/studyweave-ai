@@ -17,8 +17,9 @@ import { usePlanStore } from '../stores/plan'
  * 冲突。这里不自动生成日程、不持久化计划，也不把“未知”显示成 0 容量。
  */
 const plan = usePlanStore()
+const props = defineProps<{ defaultDate: string }>()
 
-const startDate = ref(new Date().toISOString().slice(0, 10))
+const startDate = ref(props.defaultDate)
 const dayCount = ref(3)
 const rows = ref<DayDraft[]>(createDayDrafts(startDate.value, dayCount.value))
 const weeklyLimit = ref<number | null>(600)

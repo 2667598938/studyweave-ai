@@ -186,6 +186,37 @@ class A1PlanOwnershipMigrationTest {
         }
     }
 
+    @Test
+    void v19ResumesAfterCreatingPreferencesAndPreservesHistoricalTaskDates() throws Exception {
+        try (Schema schema = new Schema()) {
+            schema.migrateTo("18");
+            schema.seedPlanOwnerData();
+            try (Connection connection = schema.connect(); Statement s = connection.createStatement()) {
+                s.executeUpdate("""
+                        INSERT INTO plan_tasks (environment, id, user_id, goal_id, subject, title, due_date,
+                                                planned_minutes, spent_seconds, state, created_at, completed_at)
+                        SELECT environment, '00000000000000000000000019', user_id, id, 'math', 'existing',
+                               '2026-12-03', 30, 40, 'DONE', '2026-12-01', '2026-12-05 16:01:00'
+                        FROM plan_goals WHERE environment = 'migtest' AND user_id = 1
+                        """);
+            }
+            schema.applyPrefix(List.of(statements(resource("db/migration-a1/V19__plan_reporting_timezone.sql")).getFirst()));
+            schema.migrateHead();
+            try (Connection connection = schema.connect(); Statement s = connection.createStatement()) {
+                assertThat(count(s, """
+                        SELECT COUNT(*) FROM plan_tasks WHERE title='existing' AND due_date='2026-12-03'
+                        AND completed_at='2026-12-05 16:01:00' AND spent_seconds=40
+                        """)).isEqualTo(1);
+                assertThat(count(s, "SELECT COUNT(*) FROM plan_reporting_preferences")).isZero();
+                assertThat(count(s, """
+                        SELECT COUNT(*) FROM information_schema.statistics
+                        WHERE table_schema=DATABASE() AND table_name='plan_tasks'
+                        AND index_name='idx_task_completion_time' AND column_name='completed_at'
+                        """)).isEqualTo(1);
+            }
+        }
+    }
+
     // --------------------------------------------------------------- schema
 
     private static final class Schema implements AutoCloseable {

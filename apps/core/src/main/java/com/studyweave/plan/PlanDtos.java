@@ -90,6 +90,19 @@ public final class PlanDtos {
     public record HeatmapCell(LocalDate date, int completedTasks, int minutes, long seconds) {
     }
 
+    public record ReportingTimezoneRequest(String timezone) {
+    }
+
+    public record TaskCompletionDay(LocalDate date, long completedTasks) {
+    }
+
+    public record CompletionActivity(String dateBasis, long completedToday, int streakDays, boolean streakTruncated,
+                                     List<TaskCompletionDay> days) {
+    }
+
+    public record StudyEvidenceDateSummary(String dateBasis, long undatedReportedSeconds) {
+    }
+
     public record OverviewResponse(
             List<GoalResponse> goals,
             DaySummary today,
@@ -98,12 +111,13 @@ public final class PlanDtos {
             LocalDate serverDate,
             String timezone,
             boolean timezoneConfirmed,
+            Long timezoneVersion,
             /**
-             * Heatmap/streak/goal counts are grouped by the PLAN attribution
-             * day (tasks.due_date), not by completed_at or evidence occurrence
-             * time. The approved contract keeps those semantics distinct
-             * (R8-13); this label makes the basis explicit to clients.
+             * The legacy task slots, heatmap and streak use the attributed plan
+             * day. Completion activity and evidence each carry their own basis.
              */
-            String dateBasis) {
+            String dateBasis,
+            CompletionActivity completionActivity,
+            StudyEvidenceDateSummary studyEvidenceDates) {
     }
 }

@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import type { HeatmapCell } from '../api/plan'
+import type { TaskCompletionDay } from '../api/plan'
 
 /**
  * 28-day activity strip. Colour is derived from the real completed-task count,
  * never from a placeholder, so an inactive month looks inactive.
  */
-const props = defineProps<{ cells: HeatmapCell[] }>()
+const props = defineProps<{ cells: TaskCompletionDay[] }>()
 
 const levels = computed(() =>
   props.cells.map((cell) => {
@@ -17,9 +17,9 @@ const levels = computed(() =>
   }),
 )
 
-function label(cell: HeatmapCell, index: number): string {
+function label(cell: TaskCompletionDay): string {
   const weekday = ['日', '一', '二', '三', '四', '五', '六'][new Date(`${cell.date}T00:00:00Z`).getUTCDay()]
-  return `${cell.date}（周${weekday}）· 完成 ${cell.completed_tasks} 项 · 专注 ${cell.minutes} 分钟`
+  return `${cell.date}（周${weekday}）· 完成 ${cell.completed_tasks} 项`
 }
 
 const levelLabels = ['无记录', '1 项', '2–3 项', '4 项以上']
@@ -27,13 +27,13 @@ const levelLabels = ['无记录', '1 项', '2–3 项', '4 项以上']
 
 <template>
   <div class="heatmap">
-    <div class="heatmap-grid" role="img" aria-label="最近 28 天学习热力图">
+    <div class="heatmap-grid" role="img" aria-label="最近 28 天任务完成热力图">
       <div
         v-for="(cell, index) in cells"
         :key="cell.date"
         class="heatmap-cell"
         :class="`level-${levels[index]}`"
-        :title="label(cell, index)"
+        :title="label(cell)"
       >
         <span class="heatmap-day">{{ Number(cell.date.slice(8)) }}</span>
       </div>

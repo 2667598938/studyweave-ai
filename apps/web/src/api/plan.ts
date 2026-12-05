@@ -52,6 +52,19 @@ export interface HeatmapCell {
   seconds: number
 }
 
+export interface TaskCompletionDay {
+  date: string
+  completed_tasks: number
+}
+
+export interface CompletionActivity {
+  date_basis: 'TASK_COMPLETED_AT'
+  completed_today: number
+  streak_days: number
+  streak_truncated: boolean
+  days: TaskCompletionDay[]
+}
+
 export interface Overview {
   goals: Goal[]
   today: DaySummary
@@ -60,8 +73,14 @@ export interface Overview {
   server_date: string
   timezone: string
   timezone_confirmed: boolean
-  /** 'PLAN_DUE_DATE': heatmap/streak use task attribution day, not completed_at. */
+  timezone_version?: number | null
+  /** Legacy day summaries use the plan attribution date. */
   date_basis: string
+  completion_activity?: CompletionActivity
+  study_evidence_dates?: {
+    date_basis: 'OCCURRENCE_DATE_UNKNOWN'
+    undated_reported_seconds: number
+  }
 }
 
 export interface GoalInput {
@@ -83,6 +102,9 @@ export interface TaskInput {
 export const planApi = {
   overview: (timezone?: string) =>
     request<Overview>(`/plan/overview${timezone ? `?timezone=${encodeURIComponent(timezone)}` : ''}`),
+
+  setReportingTimezone: (timezone: string, csrf: string) =>
+    request<void>('/plan/reporting-timezone', { method: 'POST', csrf, body: { timezone } }),
 
   createGoal: (input: GoalInput, csrf: string) =>
     request<Goal>('/plan/goals', {

@@ -20,6 +20,7 @@ const proxy = Object.fromEntries(
     '/auth/receipts',
     '/auth/dev',
     '/plan/overview',
+    '/plan/reporting-timezone',
     '/plan/goals',
     '/plan/tasks',
     '/plan/capacity',

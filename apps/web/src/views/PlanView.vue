@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import FocusTimer from '../components/FocusTimer.vue'
 import CapacityPlanner from '../components/CapacityPlanner.vue'
@@ -40,7 +40,7 @@ const taskForm = ref({
   goal_id: '',
   title: '',
   subject: '数学',
-  due_date: new Date().toISOString().slice(0, 10),
+  due_date: '',
   planned_minutes: 45,
 })
 
@@ -50,6 +50,27 @@ const overview = computed(() => plan.overview)
 const stats = computed(() => plan.overview?.stats ?? null)
 const today = computed(() => plan.overview?.today ?? null)
 const goals = computed(() => plan.overview?.goals ?? [])
+const completionActivity = computed(() => overview.value?.completion_activity)
+const undatedSeconds = computed(() => overview.value?.study_evidence_dates?.undated_reported_seconds ?? 0)
+const reportTimezone = ref('')
+watch(() => overview.value?.timezone_confirmed ? overview.value.timezone : '', (zone) => {
+  reportTimezone.value = zone
+}, { immediate: true })
+
+function toggleTaskForm() {
+  if (!showTaskForm.value && !taskForm.value.due_date) taskForm.value.due_date = today.value?.date ?? ''
+  showTaskForm.value = !showTaskForm.value
+}
+
+function suggestDeviceTimezone() {
+  const suggestion = plan.deviceTimezone()
+  if (suggestion) reportTimezone.value = suggestion
+}
+
+async function saveReportTimezone() {
+  const zone = reportTimezone.value.trim()
+  if (zone) await plan.setReportingTimezone(zone)
+}
 
 const goalFormValid = computed(
   () =>
@@ -99,7 +120,7 @@ async function submitTask() {
     planned_minutes: taskForm.value.planned_minutes,
   })
   if (created) {
-    taskForm.value = { ...taskForm.value, title: '' }
+    taskForm.value = { ...taskForm.value, title: '', due_date: '' }
     showTaskForm.value = false
   }
 }
@@ -297,12 +318,30 @@ onMounted(() => {
           class="btn btn-primary"
           type="button"
           :disabled="goals.length === 0"
-          @click="showTaskForm = !showTaskForm"
+          @click="toggleTaskForm"
         >
           {{ showTaskForm ? '收起' : '添加任务' }}
         </button>
       </div>
     </header>
+
+    <section v-if="overview" class="card">
+      <form class="form form-grid" @submit.prevent="saveReportTimezone">
+        <label class="field">
+          <span class="field-label">报表时区</span>
+          <input v-model="reportTimezone" class="input" maxlength="64" placeholder="Asia/Shanghai" required />
+        </label>
+        <div class="form-actions">
+          <button class="btn btn-ghost" type="button" @click="suggestDeviceTimezone">填入设备时区</button>
+          <button class="btn btn-primary" type="submit"
+            :disabled="!reportTimezone.trim() || !!plan.pendingAction">保存时区</button>
+        </div>
+      </form>
+      <p class="muted">
+        {{ overview.timezone_confirmed ? `当前按 ${overview.timezone} 汇总任务完成日期。` : '尚未确认时区，当前显示 UTC 日期。' }}
+        更改时区会重新汇总任务完成日期，计划日期保持原值。
+      </p>
+    </section>
 
     <StatePanel
       v-if="plan.loadState === 'loading' || plan.loadState === 'idle'"
@@ -442,27 +481,27 @@ onMounted(() => {
         <section class="stat-row">
           <article class="stat-card">
             <p class="stat-value">{{ today.tasks.length }}</p>
-            <p class="stat-label">今日任务</p>
+            <p class="stat-label">今日计划任务</p>
           </article>
           <article class="stat-card">
-            <p class="stat-value">{{ stats.streak_days }}</p>
-            <p class="stat-label">连续天数</p>
+            <p class="stat-value">{{ completionActivity?.completed_today ?? '—' }}</p>
+            <p class="stat-label">今日已完成任务</p>
           </article>
           <article class="stat-card">
             <p class="stat-value">{{ stats.completed_tasks }}/{{ stats.total_tasks }}</p>
             <p class="stat-label">累计完成</p>
           </article>
           <article class="stat-card">
-            <p class="stat-value">{{ stats.total_minutes }}</p>
-            <p class="stat-label">专注分钟</p>
+            <p class="stat-value">{{ completionActivity?.streak_days ?? '—' }}{{ completionActivity?.streak_truncated ? '+' : '' }}</p>
+            <p class="stat-label">连续有任务完成</p>
           </article>
         </section>
 
         <!-- Today's tasks -->
         <section class="card">
           <div class="card-head">
-            <h2>今日任务 · {{ today.date }}</h2>
-            <p class="muted">{{ today.completed_minutes }} / {{ today.planned_minutes }} 分钟</p>
+            <h2>今日计划任务 · {{ today.date }}</h2>
+            <p class="muted">任务已登记 {{ today.completed_minutes }} 分钟 · 计划 {{ today.planned_minutes }} 分钟</p>
           </div>
 
           <StatePanel
@@ -524,12 +563,15 @@ onMounted(() => {
         </section>
 
         <!-- PLAN-03 capacity preview (read-only; no auto scheduling) -->
-        <CapacityPlanner />
+        <CapacityPlanner :default-date="today.date" />
 
         <!-- Heatmap -->
-        <section class="card">
-          <h2>最近 28 天</h2>
-          <Heatmap :cells="plan.overview?.heatmap ?? []" />
+        <section v-if="completionActivity" class="card">
+          <h2>最近 28 天任务完成</h2>
+          <Heatmap :cells="completionActivity.days" />
+          <p v-if="undatedSeconds > 0" class="muted">
+            累计 {{ Math.floor(undatedSeconds / 60) }} 分 {{ undatedSeconds % 60 }} 秒已登记时长待确认学习日期。
+          </p>
         </section>
       </template>
     </template>

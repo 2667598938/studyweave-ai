@@ -31,11 +31,13 @@ vi.mock('../api/plan', () => ({
     createGoal: vi.fn(),
     createTask: vi.fn(),
     completeTask: vi.fn(),
+    setReportingTimezone: vi.fn(),
   },
 }))
 
 import { usePlanStore } from './plan'
 import { useSessionStore } from './session'
+import { planApi } from '../api/plan'
 
 function signIn(session: ReturnType<typeof useSessionStore>, userId: string) {
   session.profile = {
@@ -52,6 +54,7 @@ function signIn(session: ReturnType<typeof useSessionStore>, userId: string) {
 beforeEach(() => {
   setActivePinia(createPinia())
   sessionStorage.clear()
+  vi.clearAllMocks()
 })
 
 describe('plan account generation isolation (R8-12)', () => {
@@ -87,5 +90,22 @@ describe('plan account generation isolation (R8-12)', () => {
 
     expect(plan.overview?.goals[0].goal_id).toBe('goal-a')
     expect(plan.loadState).toBe('ready')
+    expect(planApi.overview).toHaveBeenCalledWith()
+  })
+
+  it('keeps the refreshed report zone when an older request returns later', async () => {
+    const session = useSessionStore()
+    signIn(session, 'user-a')
+    const plan = usePlanStore()
+
+    const older = plan.refresh()
+    const resolveOlder = resolveA
+    const newer = plan.refresh()
+    resolveA({ ...overviewA, timezone: 'Asia/Shanghai', timezone_confirmed: true })
+    await newer
+    resolveOlder(overviewA)
+    await older
+
+    expect(plan.overview?.timezone).toBe('Asia/Shanghai')
   })
 })

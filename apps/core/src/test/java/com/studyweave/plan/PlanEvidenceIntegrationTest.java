@@ -9,10 +9,13 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 
+import java.time.Instant;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.ZoneOffset;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -55,6 +58,10 @@ class PlanEvidenceIntegrationTest {
     private ObjectMapper json;
     @Autowired
     private SimulatedEmailSender mail;
+    @Autowired
+    private PlanService plan;
+    @Autowired
+    private JdbcTemplate database;
 
     private JsonNode body(MvcResult result) throws Exception {
         return json.readTree(result.getResponse().getContentAsString());
@@ -137,10 +144,14 @@ class PlanEvidenceIntegrationTest {
     }
 
     private String createTask(String cookie, String goalId, String title) throws Exception {
+        return createTask(cookie, goalId, title, LocalDate.now(ZoneOffset.UTC));
+    }
+
+    private String createTask(String cookie, String goalId, String title, LocalDate dueDate) throws Exception {
         Map<String, Object> task = new LinkedHashMap<>();
         task.put("title", title);
         task.put("subject", "数学");
-        task.put("due_date", LocalDate.now(ZoneOffset.UTC).toString());
+        task.put("due_date", dueDate.toString());
         task.put("planned_minutes", 30);
         task.put("request_key", key());
         MvcResult result = postPlan("/plan/goals/" + goalId + "/tasks", cookie, csrf(), task);
@@ -388,5 +399,99 @@ class PlanEvidenceIntegrationTest {
         assertThat(response.at("/weeks/1/from").asText()).isEqualTo("2026-12-14");
         assertThat(response.at("/weeks/1/net_minutes").asInt()).isEqualTo(45);
         assertThat(response.at("/days/7/occupied_minutes").asInt()).isEqualTo(15);
+    }
+
+    @Test
+    void reportTimezoneRequiresUserConfirmationAndVersionsOnlyChanges() throws Exception {
+        String cookie = signUp();
+        String path = "/plan/reporting-timezone";
+        Map<String, Object> shanghai = Map.of("timezone", "Asia/Shanghai");
+        assertThat(postPlan(path, cookie, null, shanghai).getResponse().getStatus()).isEqualTo(403);
+        assertThat(postPlan(path, cookie, csrf(), Map.of("timezone", "+08:00")).getResponse().getStatus())
+                .isEqualTo(400);
+        assertThat(postPlan(path, cookie, csrf(), shanghai).getResponse().getStatus()).isEqualTo(204);
+        assertThat(postPlan(path, cookie, csrf(), shanghai).getResponse().getStatus()).isEqualTo(204);
+
+        JsonNode persisted = body(mvc.perform(get("/plan/overview").cookie(new Cookie("sw_a1_session", cookie))).andReturn());
+        assertThat(persisted.get("timezone").asText()).isEqualTo("Asia/Shanghai");
+        assertThat(persisted.get("timezone_version").asLong()).isEqualTo(1);
+        assertThat(persisted.get("timezone_confirmed").asBoolean()).isTrue();
+
+        JsonNode projection = body(mvc.perform(get("/plan/overview").param("timezone", "America/New_York")
+                .cookie(new Cookie("sw_a1_session", cookie))).andReturn());
+        assertThat(projection.get("timezone").asText()).isEqualTo("America/New_York");
+        assertThat(projection.get("timezone_version").isNull()).isTrue();
+        assertThat(body(mvc.perform(get("/plan/overview").cookie(new Cookie("sw_a1_session", cookie))).andReturn())
+                .get("timezone").asText()).isEqualTo("Asia/Shanghai");
+
+        assertThat(postPlan(path, cookie, csrf(), Map.of("timezone", "America/New_York"))
+                .getResponse().getStatus()).isEqualTo(204);
+        var selected = plan.overview(cookie);
+        assertThat(selected.timezone()).isEqualTo("America/New_York");
+        assertThat(selected.timezoneVersion()).isEqualTo(2);
+        assertThat(plan.overview(signUp()).timezoneConfirmed()).isFalse();
+    }
+
+    @Test
+    void completionActivityFollowsShanghaiMidnightWithoutReclassifyingPlanOrStudyEvidence() throws Exception {
+        String cookie = signUp();
+        String goal = createGoal(cookie);
+        LocalDate localToday = LocalDate.of(2026, 12, 6);
+        String backlog = completeAt(cookie, goal, localToday.minusDays(3), "2026-12-05T16:01:00Z", 25);
+        String early = completeAt(cookie, goal, localToday.plusDays(2), "2026-12-05T16:19:00Z", 35);
+        String scheduledToday = completeAt(cookie, goal, localToday, "2026-12-05T15:59:59Z", 60);
+        Instant at = Instant.parse("2026-12-05T16:45:00Z");
+
+        var shanghai = plan.overview(cookie, "Asia/Shanghai", at);
+        assertThat(shanghai.serverDate()).isEqualTo(localToday);
+        assertThat(shanghai.today().tasks()).extracting(PlanDtos.TaskResponse::taskId).containsExactly(scheduledToday);
+        assertThat(shanghai.completionActivity().completedToday()).isEqualTo(2);
+        assertThat(shanghai.completionActivity().streakDays()).isEqualTo(2);
+        assertThat(completionsOn(shanghai, localToday.minusDays(1))).isEqualTo(1);
+        assertThat(completionsOn(shanghai, localToday.minusDays(3))).isZero();
+        assertThat(plan.tasksForDay(cookie, localToday.minusDays(3)))
+                .extracting(PlanDtos.TaskResponse::taskId).containsExactly(backlog);
+        assertThat(plan.tasksForDay(cookie, localToday.plusDays(2)))
+                .extracting(PlanDtos.TaskResponse::taskId).containsExactly(early);
+        assertThat(shanghai.studyEvidenceDates().dateBasis()).isEqualTo("OCCURRENCE_DATE_UNKNOWN");
+        assertThat(shanghai.studyEvidenceDates().undatedReportedSeconds()).isEqualTo(120);
+
+        var newYork = plan.overview(cookie, "America/New_York", at);
+        assertThat(newYork.serverDate()).isEqualTo(localToday.minusDays(1));
+        assertThat(newYork.today().tasks()).isEmpty();
+        assertThat(newYork.completionActivity().completedToday()).isEqualTo(3);
+        assertThat(newYork.completionActivity().streakDays()).isEqualTo(1);
+        assertThat(newYork.studyEvidenceDates()).isEqualTo(shanghai.studyEvidenceDates());
+    }
+
+    @Test
+    void completionActivityDoesNotLoseTheRepeatedHourAtDaylightSavingEnd() throws Exception {
+        String cookie = signUp();
+        String goal = createGoal(cookie);
+        LocalDate sunday = LocalDate.of(2026, 11, 1);
+        completeAt(cookie, goal, sunday, "2026-11-01T05:30:00Z", 60);
+        completeAt(cookie, goal, sunday, "2026-11-01T06:30:00Z", 60);
+        completeAt(cookie, goal, sunday, "2026-11-02T04:59:59Z", 60);
+        completeAt(cookie, goal, sunday, "2026-11-02T05:00:00Z", 60);
+        completeAt(cookie, goal, sunday, "2026-11-02T05:45:00Z", 60);
+
+        var report = plan.overview(cookie, "America/New_York", Instant.parse("2026-11-02T05:30:00Z"));
+        assertThat(completionsOn(report, sunday)).isEqualTo(3);
+        assertThat(report.completionActivity().completedToday()).isEqualTo(1);
+    }
+
+    private String completeAt(String cookie, String goal, LocalDate due, String instant, int seconds) throws Exception {
+        String task = createTask(cookie, goal, "日期口径回归", due);
+        MvcResult result = postPlan("/plan/tasks/" + task + "/complete", cookie, csrf(),
+                completePayload(seconds, key(), "TIMER", UUID.randomUUID().toString()));
+        assertThat(result.getResponse().getStatus()).isEqualTo(200);
+        assertThat(database.update("UPDATE plan_tasks SET completed_at = ? WHERE environment = 'local' AND id = ?",
+                LocalDateTime.ofInstant(Instant.parse(instant), ZoneOffset.UTC), task)).isEqualTo(1);
+        return task;
+    }
+
+    private long completionsOn(PlanDtos.OverviewResponse report, LocalDate day) {
+        return report.completionActivity().days().stream().filter(cell -> cell.date().equals(day))
+                .findFirst().orElseThrow().completedTasks();
     }
 }

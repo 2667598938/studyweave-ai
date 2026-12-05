@@ -62,6 +62,7 @@ final class IsolationGuard {
             "plan_goals",
             "plan_tasks",
             "plan_receipts",
+            "plan_reporting_preferences",
             "plan_focus_segments");
 
     private IsolationGuard() {}

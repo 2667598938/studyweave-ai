@@ -27,6 +27,7 @@ export const usePlanStore = defineStore('plan', () => {
   /** Identity generation; bumped whenever the confirmed account changes. */
   let generation = 0
   let loadedUserId = ''
+  let overviewRequest = 0
 
   const hasContent = computed(
     () => !!overview.value && (overview.value.goals.length > 0 || overview.value.stats.total_tasks > 0),
@@ -36,7 +37,7 @@ export const usePlanStore = defineStore('plan', () => {
     return session.profile?.user_id ?? ''
   }
 
-  /** Explicit device zone; the server still reports whether it was confirmed. */
+  /** Suggestion for the timezone form. The account saves it only after an explicit action. */
   function deviceTimezone(): string | undefined {
     try {
       const zone = Intl.DateTimeFormat().resolvedOptions().timeZone
@@ -54,15 +55,16 @@ export const usePlanStore = defineStore('plan', () => {
     if (!session.authenticated) return
     const gen = generation
     const userId = currentUserId()
+    const request = ++overviewRequest
     loadState.value = 'loading'
     errorMessage.value = ''
     try {
-      const next = await planApi.overview(deviceTimezone())
-      if (!identityMatches(gen, userId)) return // stale account response
+      const next = await planApi.overview()
+      if (!identityMatches(gen, userId) || request !== overviewRequest) return
       overview.value = next
       loadState.value = hasContent.value ? 'ready' : 'empty'
     } catch (error) {
-      if (!identityMatches(gen, userId)) return
+      if (!identityMatches(gen, userId) || request !== overviewRequest) return
       if (error instanceof ApiError && error.unauthenticated) {
         session.expire()
         return
@@ -102,6 +104,8 @@ export const usePlanStore = defineStore('plan', () => {
   }
 
   const createGoal = (input: GoalInput) => run<Goal>('createGoal', (csrf) => planApi.createGoal(input, csrf))
+  const setReportingTimezone = (timezone: string) =>
+    run('setReportingTimezone', (csrf) => planApi.setReportingTimezone(timezone, csrf))
   const createTask = (goalId: string, input: TaskInput) =>
     run<Task>('createTask', (csrf) => planApi.createTask(goalId, input, csrf))
 
@@ -216,6 +220,8 @@ export const usePlanStore = defineStore('plan', () => {
     actionError,
     hasContent,
     refresh,
+    deviceTimezone,
+    setReportingTimezone,
     createGoal,
     createTask,
     previewCapacity,

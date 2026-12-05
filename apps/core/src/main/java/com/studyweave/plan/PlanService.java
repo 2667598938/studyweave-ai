@@ -14,6 +14,7 @@ import java.sql.Date;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.time.ZoneOffset;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
@@ -43,6 +44,10 @@ public class PlanService {
 
     private static final List<String> STATUSES = List.of("ACTIVE", "ARCHIVED");
     private static final int HEATMAP_DAYS = 28;
+    private static final int MAX_STREAK_DAYS = 400;
+
+    private record ReportingZone(ZoneId zone, boolean confirmed, Long version) {
+    }
 
     private final JdbcTemplate jdbc;
     private final AuthService auth;
@@ -62,26 +67,15 @@ public class PlanService {
         return overview(cookieSecret, null);
     }
 
-    /**
-     * @param timezone IANA zone explicitly confirmed by the user/device. When
-     *                 absent or invalid the server falls back to UTC and
-     *                 reports timezoneConfirmed=false rather than silently
-     *                 claiming the user's local day (R8-13).
-     */
     public PlanDtos.OverviewResponse overview(String cookieSecret, String timezone) {
+        return overview(cookieSecret, timezone, Instant.now());
+    }
+
+    PlanDtos.OverviewResponse overview(String cookieSecret, String timezone, Instant asOf) {
         long userId = auth.requireUserId(cookieSecret);
-        java.time.ZoneId zone = java.time.ZoneOffset.UTC;
-        boolean confirmed = false;
-        if (timezone != null && !timezone.isBlank()) {
-            try {
-                zone = java.time.ZoneId.of(timezone.trim());
-                confirmed = true;
-            } catch (java.time.DateTimeException invalid) {
-                throw new A1Exception("INVALID_TIMEZONE",
-                        "timezone must be a valid IANA zone such as Asia/Shanghai", 400);
-            }
-        }
-        LocalDate today = LocalDate.now(zone);
+        ReportingZone reporting = timezone == null || timezone.isBlank()
+                ? reportingZone(userId) : new ReportingZone(parseReportingZone(timezone), true, null);
+        LocalDate today = LocalDate.ofInstant(asOf, reporting.zone());
 
         List<PlanDtos.GoalResponse> goals = goals(userId, today);
         List<PlanDtos.TaskResponse> todayTasks = tasksForDay(userId, today);
@@ -89,13 +83,30 @@ public class PlanService {
         List<PlanDtos.HeatmapCell> heatmap = heatmap(userId, today);
 
         long todaySeconds = todayTasks.stream().mapToLong(PlanDtos.TaskResponse::spentSeconds).sum();
-        String zoneId = zone.equals(java.time.ZoneOffset.UTC) ? "UTC" : zone.getId();
         return new PlanDtos.OverviewResponse(
                 goals,
                 new PlanDtos.DaySummary(today, todayTasks,
                         todayTasks.stream().mapToInt(PlanDtos.TaskResponse::plannedMinutes).sum(),
                         (int) (todaySeconds / 60), todaySeconds),
-                stats, heatmap, today, zoneId, confirmed, "PLAN_DUE_DATE");
+                stats, heatmap, today, reporting.zone().getId(), reporting.confirmed(), reporting.version(),
+                "PLAN_DUE_DATE", completionActivity(userId, today, reporting.zone(), asOf),
+                new PlanDtos.StudyEvidenceDateSummary("OCCURRENCE_DATE_UNKNOWN", stats.totalSeconds()));
+    }
+
+    private ReportingZone reportingZone(long userId) {
+        return jdbc.query("""
+                SELECT timezone, version FROM plan_reporting_preferences
+                WHERE environment = ? AND user_id = ?
+                """, (row, number) -> new ReportingZone(ZoneId.of(row.getString("timezone")), true,
+                row.getLong("version")), environment, userId).stream().findFirst()
+                .orElseGet(() -> new ReportingZone(ZoneId.of("UTC"), false, null));
+    }
+
+    private static ZoneId parseReportingZone(String timezone) {
+        String id = timezone == null ? "" : timezone.trim();
+        require(id.equals("UTC") || (id.length() <= 64 && ZoneId.getAvailableZoneIds().contains(id)),
+                "INVALID_TIMEZONE", "timezone must be a valid IANA zone such as Asia/Shanghai");
+        return ZoneId.of(id);
     }
 
     public List<PlanDtos.TaskResponse> tasksForDay(String cookieSecret, LocalDate date) {
@@ -105,6 +116,21 @@ public class PlanService {
     }
 
     // ------------------------------------------------------------------ write
+
+    @Transactional
+    public void setReportingTimezone(String cookieSecret, PlanDtos.ReportingTimezoneRequest request) {
+        long userId = auth.requireUserId(cookieSecret);
+        require(request != null, "INVALID_REQUEST", "body is required");
+        String zone = parseReportingZone(request.timezone()).getId();
+        LocalDateTime now = toDb(Instant.now());
+        jdbc.update("""
+                INSERT INTO plan_reporting_preferences (environment, user_id, timezone, version, updated_at)
+                VALUES (?,?,?,1,?)
+                ON DUPLICATE KEY UPDATE
+                  version = version + IF(timezone <> ?, 1, 0),
+                  updated_at = IF(timezone <> ?, ?, updated_at), timezone = ?
+                """, environment, userId, zone, now, zone, zone, now, zone);
+    }
 
     @Transactional
     public PlanDtos.GoalResponse createGoal(String cookieSecret, PlanDtos.GoalRequest req) {
@@ -122,7 +148,7 @@ public class PlanService {
             if (!replay.matches(goalHash, null)) {
                 throw requestKeyReused();
             }
-            return goal(userId, replay.resultId(), LocalDate.now(ZoneOffset.UTC));
+            return goal(userId, replay.resultId(), LocalDate.now(reportingZone(userId).zone()));
         }
         String goalId = Ulid.next();
 
@@ -152,7 +178,7 @@ public class PlanService {
                 req.examDate() == null ? null : Date.valueOf(req.examDate()),
                 req.targetScore(), req.weeklyHours(), toDb(now), toDb(now));
         recordReceipt(userId, "goal.create", req.requestKey(), goalHash, null, goalId);
-        return goal(userId, goalId, LocalDate.now(ZoneOffset.UTC));
+        return goal(userId, goalId, LocalDate.ofInstant(now, reportingZone(userId).zone()));
     }
 
     @Transactional
@@ -419,14 +445,14 @@ public class PlanService {
                 WHERE environment = ? AND user_id = ? AND status = 'ACTIVE'
                 """, Integer.class, environment, userId);
 
-        // Streak: consecutive days, ending today, with at least one completed task.
+        // Legacy streak by plan attribution date. Actual completion activity is separate.
         List<java.sql.Date> days = jdbc.queryForList("""
                 SELECT DISTINCT due_date FROM plan_tasks
                 WHERE environment = ? AND user_id = ? AND state = 'DONE'
                   AND due_date <= ?
                 ORDER BY due_date DESC
-                LIMIT 400
-                """, java.sql.Date.class, environment, userId, Date.valueOf(today));
+                LIMIT ?
+                """, java.sql.Date.class, environment, userId, Date.valueOf(today), MAX_STREAK_DAYS);
         int streak = 0;
         LocalDate cursor = today;
         for (java.sql.Date day : days) {
@@ -446,6 +472,31 @@ public class PlanService {
                 totalSeconds / 60,
                 activeGoals == null ? 0 : activeGoals,
                 totalSeconds);
+    }
+
+    /** Calendar projection of task completion timestamps, independent of scheduled dates and durations. */
+    private PlanDtos.CompletionActivity completionActivity(long userId, LocalDate today, ZoneId zone, Instant asOf) {
+        LocalDate firstStreakDay = today.minusDays(MAX_STREAK_DAYS);
+        Map<LocalDate, Long> counts = new LinkedHashMap<>();
+        jdbc.query("""
+                SELECT completed_at FROM plan_tasks
+                WHERE environment = ? AND user_id = ? AND state = 'DONE'
+                  AND completed_at >= ? AND completed_at <= ?
+                """, row -> {
+            Instant completedAt = row.getObject("completed_at", LocalDateTime.class).toInstant(ZoneOffset.UTC);
+            counts.merge(LocalDate.ofInstant(completedAt, zone), 1L, Long::sum);
+        }, environment, userId, toDb(firstStreakDay.atStartOfDay(zone).toInstant()), toDb(asOf));
+
+        int streakDays = 0;
+        for (LocalDate day = today; counts.containsKey(day); day = day.minusDays(1)) {
+            streakDays++;
+        }
+        List<PlanDtos.TaskCompletionDay> days = new ArrayList<>();
+        for (LocalDate day = today.minusDays(HEATMAP_DAYS - 1); !day.isAfter(today); day = day.plusDays(1)) {
+            days.add(new PlanDtos.TaskCompletionDay(day, counts.getOrDefault(day, 0L)));
+        }
+        return new PlanDtos.CompletionActivity("TASK_COMPLETED_AT", counts.getOrDefault(today, 0L),
+                Math.min(streakDays, MAX_STREAK_DAYS), streakDays > MAX_STREAK_DAYS, List.copyOf(days));
     }
 
     /** Completed tasks and focused minutes per day, oldest first. */
