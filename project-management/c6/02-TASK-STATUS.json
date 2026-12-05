@@ -62,12 +62,13 @@
         "apps/core/src/main/java/com/studyweave/a0/IsolationGuard.java"
       ],
       "test_sources": [
-        "apps/core/src/test/java/com/studyweave/a0/StudyweaveA0ApplicationTests.java"
+        "apps/core/src/test/java/com/studyweave/a0/StudyweaveA0ApplicationTests.java",
+        "apps/core/src/test/java/com/studyweave/a0/A1IsolationGuardIntegrationTest.java"
       ],
-      "evidence_commit": "bc666a598cbe6c830ebf8b635852d45a65bf2d6c",
+      "evidence_commit": "231b0e57e4dfc657758c63e3968198fb2a088361",
       "whole_task_tests": "PARTIAL",
       "independent_acceptance": "NOT_RUN",
-      "remaining": "补齐 A0 原预检和 12 项独立验收证据，复核配置生效和证据完整性。"
+      "remaining": "已验证显式 A1 在 V18 迁移库重启，默认 A0 仍拒绝业务库。补齐 A0 原预检和 12 项独立验收证据。"
     },
     {
       "task_id": "AUTH-A0-REVIEW",
@@ -410,16 +411,18 @@
       "state": "PARTIAL_IMPLEMENTATION",
       "code_sources": [
         "apps/web/src/stores/focus.ts",
+        "apps/web/src/components/FocusTimer.vue",
+        "apps/web/src/views/PlanView.vue",
         "apps/core/src/main/java/com/studyweave/plan/PlanService.java"
       ],
       "test_sources": [
         "apps/web/src/stores/focus.test.ts",
         "apps/core/src/test/java/com/studyweave/plan/PlanEvidenceIntegrationTest.java"
       ],
-      "evidence_commit": "bc666a598cbe6c830ebf8b635852d45a65bf2d6c",
+      "evidence_commit": "b3c85514962b000abc66a4a7f9ada5001c7bbe0f",
       "whole_task_tests": "PARTIAL",
       "independent_acceptance": "NOT_RUN",
-      "remaining": "补齐单调时钟、服务端未决恢复与独立复验。"
+      "remaining": "R8-07 已通过前端单元及真实浏览器开发者验证。服务端权威计时与未决恢复、跨端同步和独立复验待完成。详见 project-management/c6/08-R8-07-FOCUS-CLOCK.md。"
     },
     {
       "task_id": "PLAN-06",
