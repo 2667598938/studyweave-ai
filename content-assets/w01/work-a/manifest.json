@@ -1,0 +1,366 @@
+{
+  "manifest_version": "w01a-manifest-1.0",
+  "batch": "W01",
+  "work": "A",
+  "producer": "Doubao-Work-A",
+  "branch": "content/w01-a-source-research",
+  "base_commit": "8e2c287b5f8030af5877b30715879ce5009125f7",
+  "generated_at": "2026-12-05",
+  "file_count": 23,
+  "files": [
+    {
+      "name": "HANDOFF-TO-WORK-B.md",
+      "bytes": 5318,
+      "sha256": "3dc5936e9b9b8179470f0487893034c940b10f056f0ebdcde8729b45a1456a60",
+      "type": "md",
+      "records": null
+    },
+    {
+      "name": "HANDOFF-TO-WORK-C.md",
+      "bytes": 5635,
+      "sha256": "c38f71f038934c0ff6a123d432517a9a03e890ea53ac6c5b25e08a0f828dbed9",
+      "type": "md",
+      "records": null
+    },
+    {
+      "name": "QUALITY-REPORT.md",
+      "bytes": 5116,
+      "sha256": "1e4110be8b65ddc89a2e3e910ae76d843fe504e32a7901f78b787939180f6151",
+      "type": "md",
+      "records": null
+    },
+    {
+      "name": "README.md",
+      "bytes": 6974,
+      "sha256": "23d85c6d103dea670612b59ea2fc8b646639495161ed5de997c26fffac39f830",
+      "type": "md",
+      "records": null
+    },
+    {
+      "name": "catalog-issues.md",
+      "bytes": 12524,
+      "sha256": "9943d20dcde0fceb6e1c68a1f6b295d14f753f6ab35002fd1fb8525d4a7b5ac0",
+      "type": "md",
+      "records": null
+    },
+    {
+      "name": "coverage-report.json",
+      "bytes": 22884,
+      "sha256": "d4bbfe219bccea927fdf5af8f3ec88bba80daef5e5f9d7b2f2a8da77102e7392",
+      "type": "json",
+      "records": 1
+    },
+    {
+      "name": "exam-question-mapping.csv",
+      "bytes": 9635,
+      "sha256": "36e76826d39d8d0fff469536f8f08b9f6607be1e0eb8b8f89c0a1343f32241e9",
+      "type": "csv",
+      "records": 39
+    },
+    {
+      "name": "exam-source-register.csv",
+      "bytes": 15747,
+      "sha256": "614ac1c337370a1ed2225299cfc3c5eb3dbd6912c7c5ca59764aa6e248789bd5",
+      "type": "csv",
+      "records": 34
+    },
+    {
+      "name": "missing-evidence.csv",
+      "bytes": 7143,
+      "sha256": "4c7366cf3ac8c48b67ef4a9603afc3ef89d594c37dea206edbf9790eef2b4bf7",
+      "type": "csv",
+      "records": 26
+    },
+    {
+      "name": "os01-source-map.csv",
+      "bytes": 17225,
+      "sha256": "68e1b7c60e3c0cf293b3535a053c3ee99fbfafe3b501e9a02387cb95400d39f5",
+      "type": "csv",
+      "records": 33
+    },
+    {
+      "name": "os02-source-audit.csv",
+      "bytes": 14630,
+      "sha256": "ce3f79fe172fea3276837bd51a6ee3df3ef11458632ab79cc2c41c5f8faa505f",
+      "type": "csv",
+      "records": 39
+    },
+    {
+      "name": "os02-source-diff-report.md",
+      "bytes": 12226,
+      "sha256": "69ad2f278be9cb089a7824c960bc5d71ca3efa690075e30eea4f2f793414a409",
+      "type": "md",
+      "records": null
+    },
+    {
+      "name": "os03-research-outline.md",
+      "bytes": 13122,
+      "sha256": "fd09bf576cabd473036d59d7f16eb72144a6f89b90e17819c565e2a6572c229f",
+      "type": "md",
+      "records": null
+    },
+    {
+      "name": "os03-source-map.csv",
+      "bytes": 20873,
+      "sha256": "c1aef2fc0cd0d290efdf6f6f7bcf1e6d2d1269a85cc73712168112eebd58d6e3",
+      "type": "csv",
+      "records": 45
+    },
+    {
+      "name": "rights-register.csv",
+      "bytes": 7602,
+      "sha256": "96419217d66950237a7526232d9e22b7ed59afd267ef5d3386b19a7041946356",
+      "type": "csv",
+      "records": 18
+    },
+    {
+      "name": "source-registry.csv",
+      "bytes": 11824,
+      "sha256": "1095907da00368c3777d13721d94d57b6ee02dd76472b11f0dc18e149b22ee92",
+      "type": "csv",
+      "records": 18
+    },
+    {
+      "name": "source-verification.jsonl",
+      "bytes": 11057,
+      "sha256": "c3691935b51c641113bcf9e7c44fb801ee373a2b99d17a1286048971edbe2c46",
+      "type": "jsonl",
+      "records": 18
+    },
+    {
+      "name": "syllabus-diff.md",
+      "bytes": 10542,
+      "sha256": "29b5340da5aa50cc700bd44d1c2a7896e38e0e4abf8a7e56647421e9639dbeb1",
+      "type": "md",
+      "records": null
+    },
+    {
+      "name": "syllabus-item-map.csv",
+      "bytes": 8209,
+      "sha256": "29863b60bdd2c8f4aa71c25766b7ec18f1757050d91778ac0dea088d1ce53529",
+      "type": "csv",
+      "records": 46
+    },
+    {
+      "name": "syllabus-versions.csv",
+      "bytes": 1906,
+      "sha256": "4bbcd2badd014c81f18f391c187c27a10b7d362869d24bc981f07d326c2d5d26",
+      "type": "csv",
+      "records": 4
+    },
+    {
+      "name": "taxonomy-crosswalk.csv",
+      "bytes": 109500,
+      "sha256": "b157f187e47bf131295797dada3d6ffa060a9ed0e384acf892bfce4d6a7ff38e",
+      "type": "csv",
+      "records": 469
+    },
+    {
+      "name": "terminology.csv",
+      "bytes": 16844,
+      "sha256": "5caab1861d616af72b0519dab282106a3361afee232336bb87e86d7bacdc8aa3",
+      "type": "csv",
+      "records": 62
+    }
+  ],
+  "unlisted_files": [
+    "manifest.json"
+  ],
+  "required_contract_files": [
+    {
+      "name": "README.md",
+      "present": true
+    },
+    {
+      "name": "source-registry.csv",
+      "present": true
+    },
+    {
+      "name": "source-verification.jsonl",
+      "present": true
+    },
+    {
+      "name": "rights-register.csv",
+      "present": true
+    },
+    {
+      "name": "syllabus-versions.csv",
+      "present": true
+    },
+    {
+      "name": "syllabus-item-map.csv",
+      "present": true
+    },
+    {
+      "name": "syllabus-diff.md",
+      "present": true
+    },
+    {
+      "name": "os01-source-map.csv",
+      "present": true
+    },
+    {
+      "name": "os02-source-audit.csv",
+      "present": true
+    },
+    {
+      "name": "os03-source-map.csv",
+      "present": true
+    },
+    {
+      "name": "os03-research-outline.md",
+      "present": true
+    },
+    {
+      "name": "exam-source-register.csv",
+      "present": true
+    },
+    {
+      "name": "exam-question-mapping.csv",
+      "present": true
+    },
+    {
+      "name": "taxonomy-crosswalk.csv",
+      "present": true
+    },
+    {
+      "name": "terminology.csv",
+      "present": true
+    },
+    {
+      "name": "catalog-issues.md",
+      "present": true
+    },
+    {
+      "name": "coverage-report.json",
+      "present": true
+    },
+    {
+      "name": "missing-evidence.csv",
+      "present": true
+    },
+    {
+      "name": "HANDOFF-TO-WORK-B.md",
+      "present": true
+    },
+    {
+      "name": "HANDOFF-TO-WORK-C.md",
+      "present": true
+    },
+    {
+      "name": "QUALITY-REPORT.md",
+      "present": true
+    }
+  ],
+  "counts": {
+    "catalog": {
+      "chapters": 67,
+      "records": 925,
+      "concepts": 921,
+      "discovery_tasks": 4,
+      "scope_mappings": 1146,
+      "unique_keys": 925,
+      "dual_mapped_keys": 221,
+      "scope_by_exam": {
+        "408": 389,
+        "301": 244,
+        "302": 151,
+        "201": 78,
+        "204": 77,
+        "CTRL_UNSCOPED": 108,
+        "101": 99
+      }
+    },
+    "taxonomy": {
+      "node_rows": 420,
+      "raw_nodes": 420,
+      "raw_atoms": 1485,
+      "unique_nodes": 347,
+      "duplicate_rows": 73,
+      "unique_atoms": 1254,
+      "en_duplicate_rows": 61,
+      "en_duplicate_atoms": 219,
+      "ma2_coarse_rows": 12,
+      "single_atom_nodes": 56
+    },
+    "crosswalk": {
+      "rows": 469,
+      "node_rows": 420,
+      "topic_rows": 42,
+      "todo_rows": 7,
+      "chapters_covered": 67
+    },
+    "syllabus": {
+      "items_2027": 31,
+      "mapping_rows": 46,
+      "knowledge_points": 42,
+      "exact": 26,
+      "partial": 19,
+      "historical": 1,
+      "items_total_including_historical": 32
+    },
+    "os01": {
+      "points": 10,
+      "rows": 33,
+      "text_level_points": 8,
+      "toc_only_points": 2,
+      "primary_sources": 5
+    },
+    "os02": {
+      "points": 15,
+      "source_rows": 6,
+      "sources_accessible": 5,
+      "sources_missing_url": 1,
+      "formulas": 18,
+      "formulas_with_source_field": 0,
+      "formulas_unresolved": 3,
+      "exam_points_with_repost_evidence": 8
+    },
+    "os03": {
+      "points": 17,
+      "rows": 45,
+      "text_level_points": 12,
+      "exam_questions": 4,
+      "historical_points": 1
+    },
+    "exam": {
+      "register_rows": 34,
+      "papers": 17,
+      "solutions": 16,
+      "answers": 1,
+      "papers_inspected": 3,
+      "questions_mapped": 39,
+      "official_answers": 0,
+      "by_year": {
+        "2025": 14,
+        "2024": 11,
+        "2019": 14
+      }
+    },
+    "sources": {
+      "registered": 18,
+      "access_verified": 18,
+      "official_issuer_or_host": 9,
+      "body_text_read": 5,
+      "authoritative_body_text_read": 4
+    },
+    "rights": {
+      "rows": 18,
+      "redistribution_allowed": 0,
+      "training_allowed": 0
+    },
+    "gaps": {
+      "total": 26,
+      "high": 6,
+      "medium": 15,
+      "low": 5
+    },
+    "terms": 62
+  },
+  "notes": [
+    "SHA256SUMS.txt 不列入自身清单。",
+    "所有路径相对于 content-assets/w01/work-a/。",
+    "records 为 CSV 数据行/JSONL 行/JSON 顶层元素数；Markdown 为 null。",
+    "本清单不包含本机生成脚本与外部缓存。"
+  ]
+}

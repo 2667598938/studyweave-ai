@@ -1,0 +1,763 @@
+{
+  "schema_version": "w01a-coverage-1.0",
+  "batch": "W01",
+  "work": "A",
+  "producer": "Doubao-Work-A",
+  "generated_at": "2026-12-05",
+  "timezone": "Asia/Tokyo",
+  "repo": "https://github.com/2667598938/studyweave-ai",
+  "branch": "content/w01-a-source-research",
+  "base_commit": "8e2c287b5f8030af5877b30715879ce5009125f7",
+  "scope": {
+    "tasks": [
+      "A01",
+      "A02",
+      "A03",
+      "A04",
+      "A05"
+    ],
+    "os_points_detailed": [
+      "OS01",
+      "OS02",
+      "OS03"
+    ],
+    "other_subjects": "章节级结构匹配；topic级映射待后续批次",
+    "official_2027_original": "NOT_OBTAINED"
+  },
+  "definitions": {
+    "candidate": "登记在目录中的候选条目，不等于已建设或已核验",
+    "checked": "已完成至少一项来源/范围核对",
+    "evidence_obtained": "取得可定位到章节、页码、URL或题号的证据",
+    "officially_verified": "由发布机构原件或官方平台全文直接确认",
+    "toc_only": "只有书目/目录/章节名，无正文",
+    "text_level": "取得正文、man page、规范章节标题或题面"
+  },
+  "catalog": {
+    "chapters": 67,
+    "records": 925,
+    "concepts": 921,
+    "discovery_tasks": 4,
+    "scope_mappings": 1146,
+    "unique_keys": 925,
+    "dual_mapped_keys": 221,
+    "scope_by_exam": {
+      "408": 389,
+      "301": 244,
+      "302": 151,
+      "201": 78,
+      "204": 77,
+      "CTRL_UNSCOPED": 108,
+      "101": 99
+    }
+  },
+  "taxonomy": {
+    "node_rows": 420,
+    "raw_nodes": 420,
+    "raw_atoms": 1485,
+    "unique_nodes": 347,
+    "duplicate_rows": 73,
+    "unique_atoms": 1254,
+    "en_duplicate_rows": 61,
+    "en_duplicate_atoms": 219,
+    "ma2_coarse_rows": 12,
+    "single_atom_nodes": 56
+  },
+  "crosswalk": {
+    "rows": 469,
+    "node_rows": 420,
+    "topic_rows": 42,
+    "todo_rows": 7,
+    "chapters_covered": 67
+  },
+  "syllabus": {
+    "items_2027": 31,
+    "mapping_rows": 46,
+    "knowledge_points": 42,
+    "exact": 26,
+    "partial": 19,
+    "historical": 1,
+    "items_total_including_historical": 32
+  },
+  "os01": {
+    "points": [
+      {
+        "knowledge_id": "K-OS01-001",
+        "formal_name_zh": "操作系统功能",
+        "coverage_status": "SYLLABUS_ONLY",
+        "sources": [
+          "W01A-SRC-001",
+          "W01A-SYL-001"
+        ],
+        "evidence_types": [
+          "SYLLABUS_REPRODUCTION",
+          "TEXTBOOK_TOC"
+        ],
+        "has_text_level": false
+      },
+      {
+        "knowledge_id": "K-OS01-002",
+        "formal_name_zh": "批处理、分时与实时系统",
+        "coverage_status": "SYLLABUS_ONLY",
+        "sources": [
+          "W01A-SRC-001",
+          "W01A-SYL-001"
+        ],
+        "evidence_types": [
+          "SYLLABUS_REPRODUCTION",
+          "TEXTBOOK_TOC"
+        ],
+        "has_text_level": false
+      },
+      {
+        "knowledge_id": "K-OS01-003",
+        "formal_name_zh": "用户态与内核态",
+        "coverage_status": "PRIMARY_VERIFIED",
+        "sources": [
+          "W01A-SRC-001",
+          "W01A-SRC-002",
+          "W01A-SRC-003",
+          "W01A-SYL-001"
+        ],
+        "evidence_types": [
+          "OPEN_TEXTBOOK_TEXT",
+          "SYLLABUS_REPRODUCTION",
+          "TEXTBOOK_TOC"
+        ],
+        "has_text_level": true
+      },
+      {
+        "knowledge_id": "K-OS01-004",
+        "formal_name_zh": "中断与异常",
+        "coverage_status": "PRIMARY_VERIFIED",
+        "sources": [
+          "W01A-SRC-001",
+          "W01A-SRC-003",
+          "W01A-SYL-001"
+        ],
+        "evidence_types": [
+          "OPEN_TEXTBOOK_TEXT",
+          "SYLLABUS_REPRODUCTION",
+          "TEXTBOOK_TOC"
+        ],
+        "has_text_level": true
+      },
+      {
+        "knowledge_id": "K-OS01-005",
+        "formal_name_zh": "系统调用",
+        "coverage_status": "PRIMARY_VERIFIED",
+        "sources": [
+          "W01A-SRC-001",
+          "W01A-SRC-002",
+          "W01A-SRC-003",
+          "W01A-SRC-004",
+          "W01A-SYL-001"
+        ],
+        "evidence_types": [
+          "MANPAGE_TEXT",
+          "OPEN_TEXTBOOK_TEXT",
+          "SYLLABUS_REPRODUCTION",
+          "TEXTBOOK_TOC"
+        ],
+        "has_text_level": true
+      },
+      {
+        "knowledge_id": "K-OS01-006",
+        "formal_name_zh": "内核结构/操作系统体系结构",
+        "coverage_status": "PARTIAL_PRIMARY",
+        "sources": [
+          "W01A-SRC-001",
+          "W01A-SRC-003",
+          "W01A-SYL-001"
+        ],
+        "evidence_types": [
+          "OPEN_TEXTBOOK_TEXT",
+          "SYLLABUS_REPRODUCTION",
+          "TEXTBOOK_TOC"
+        ],
+        "has_text_level": true
+      },
+      {
+        "knowledge_id": "K-OS01-007",
+        "formal_name_zh": "系统引导",
+        "coverage_status": "PARTIAL_PRIMARY",
+        "sources": [
+          "W01A-SRC-003",
+          "W01A-SRC-005",
+          "W01A-SYL-001"
+        ],
+        "evidence_types": [
+          "KERNEL_DOC",
+          "OPEN_TEXTBOOK_TEXT",
+          "SYLLABUS_REPRODUCTION"
+        ],
+        "has_text_level": true
+      },
+      {
+        "knowledge_id": "K-OS01-008",
+        "formal_name_zh": "虚拟机",
+        "coverage_status": "PARTIAL_PRIMARY",
+        "sources": [
+          "W01A-SRC-005",
+          "W01A-SYL-001"
+        ],
+        "evidence_types": [
+          "KERNEL_DOC",
+          "SYLLABUS_REPRODUCTION"
+        ],
+        "has_text_level": true
+      },
+      {
+        "knowledge_id": "K-OS01-009",
+        "formal_name_zh": "程序的链接与装入",
+        "coverage_status": "PARTIAL_PRIMARY",
+        "sources": [
+          "W01A-SRC-001",
+          "W01A-SRC-002",
+          "W01A-SRC-003",
+          "W01A-SRC-006",
+          "W01A-SYL-001"
+        ],
+        "evidence_types": [
+          "OPEN_TEXTBOOK_TEXT",
+          "SPEC_INDEX",
+          "SYLLABUS_REPRODUCTION",
+          "TEXTBOOK_TOC"
+        ],
+        "has_text_level": true
+      },
+      {
+        "knowledge_id": "K-OS01-010",
+        "formal_name_zh": "进程内存映像与地址空间",
+        "coverage_status": "PRIMARY_VERIFIED",
+        "sources": [
+          "W01A-SRC-001",
+          "W01A-SRC-002",
+          "W01A-SRC-003",
+          "W01A-SYL-001"
+        ],
+        "evidence_types": [
+          "OPEN_TEXTBOOK_TEXT",
+          "SYLLABUS_REPRODUCTION",
+          "TEXTBOOK_TOC"
+        ],
+        "has_text_level": true
+      }
+    ],
+    "rows": 33,
+    "text_level_points": 8,
+    "toc_only_points": 2,
+    "primary_sources": 5
+  },
+  "os02": {
+    "points": [
+      {
+        "knowledge_id": "K-OS02-001",
+        "verdict": "SCOPE_CHECKED",
+        "correction_or_gap": "",
+        "gap_id": "",
+        "notes": "范围状态=CONFIRMED_AGAINST_REPRODUCTION；真题转载证据=1条；来源深度=1教材目录+1在线教材+大纲转载件。"
+      },
+      {
+        "knowledge_id": "K-OS02-002",
+        "verdict": "SCOPE_CHECKED",
+        "correction_or_gap": "",
+        "gap_id": "",
+        "notes": "范围状态=CONFIRMED_AGAINST_REPRODUCTION；真题转载证据=1条；来源深度=1教材目录+1在线教材+大纲转载件。"
+      },
+      {
+        "knowledge_id": "K-OS02-003",
+        "verdict": "SCOPE_CHECKED",
+        "correction_or_gap": "",
+        "gap_id": "",
+        "notes": "范围状态=CONFIRMED_AGAINST_REPRODUCTION；真题转载证据=2条；来源深度=1教材目录+1在线教材+大纲转载件。"
+      },
+      {
+        "knowledge_id": "K-OS02-004",
+        "verdict": "SCOPE_CHECKED",
+        "correction_or_gap": "",
+        "gap_id": "",
+        "notes": "范围状态=CONFIRMED_AGAINST_REPRODUCTION；真题转载证据=0条；来源深度=1教材目录+1在线教材+大纲转载件。"
+      },
+      {
+        "knowledge_id": "K-OS02-005",
+        "verdict": "SCOPE_CHECKED",
+        "correction_or_gap": "",
+        "gap_id": "",
+        "notes": "范围状态=CONFIRMED_AGAINST_REPRODUCTION；真题转载证据=2条；来源深度=1教材目录+1在线教材+大纲转载件。"
+      },
+      {
+        "knowledge_id": "K-OS02-006",
+        "verdict": "SCOPE_CHECKED",
+        "correction_or_gap": "B11把2.3.3当作“上下文切换”小节；出版社目录仅能证明2.3 p.42， 小节号未核，应降为节级定位。",
+        "gap_id": "W01A-GAP-OS02-05",
+        "notes": "范围状态=CONFIRMED_AGAINST_REPRODUCTION；真题转载证据=2条；来源深度=1教材目录+1在线教材+大纲转载件。"
+      },
+      {
+        "knowledge_id": "K-OS02-007",
+        "verdict": "SCOPE_CHECKED",
+        "correction_or_gap": "",
+        "gap_id": "",
+        "notes": "范围状态=CONFIRMED_AGAINST_REPRODUCTION；真题转载证据=0条；来源深度=1教材目录+1在线教材+大纲转载件。"
+      },
+      {
+        "knowledge_id": "K-OS02-008",
+        "verdict": "SCOPE_CHECKED",
+        "correction_or_gap": "应在范围表中把“算法名/指标名”标为教学推定，不得写成大纲逐条列出。",
+        "gap_id": "W01A-GAP-OS02-04",
+        "notes": "范围状态=INFERRED_TEACHING_CANON；真题转载证据=0条；来源深度=1教材目录+1在线教材+大纲转载件。"
+      },
+      {
+        "knowledge_id": "K-OS02-009",
+        "verdict": "SCOPE_CHECKED",
+        "correction_or_gap": "应在范围表中把“算法名/指标名”标为教学推定，不得写成大纲逐条列出。",
+        "gap_id": "W01A-GAP-OS02-04",
+        "notes": "范围状态=INFERRED_TEACHING_CANON；真题转载证据=0条；来源深度=1教材目录+1在线教材+大纲转载件。"
+      },
+      {
+        "knowledge_id": "K-OS02-010",
+        "verdict": "SCOPE_CHECKED",
+        "correction_or_gap": "应在范围表中把“算法名/指标名”标为教学推定，不得写成大纲逐条列出。",
+        "gap_id": "W01A-GAP-OS02-04",
+        "notes": "范围状态=INFERRED_TEACHING_CANON；真题转载证据=0条；来源深度=1教材目录+1在线教材+大纲转载件。"
+      },
+      {
+        "knowledge_id": "K-OS02-011",
+        "verdict": "SCOPE_CHECKED",
+        "correction_or_gap": "应在范围表中把“算法名/指标名”标为教学推定，不得写成大纲逐条列出。",
+        "gap_id": "W01A-GAP-OS02-04",
+        "notes": "范围状态=INFERRED_TEACHING_CANON；真题转载证据=1条；来源深度=1教材目录+1在线教材+大纲转载件。"
+      },
+      {
+        "knowledge_id": "K-OS02-012",
+        "verdict": "SCOPE_CHECKED",
+        "correction_or_gap": "应在范围表中把“算法名/指标名”标为教学推定，不得写成大纲逐条列出。",
+        "gap_id": "W01A-GAP-OS02-04",
+        "notes": "范围状态=INFERRED_TEACHING_CANON；真题转载证据=1条；来源深度=1教材目录+1在线教材+大纲转载件。"
+      },
+      {
+        "knowledge_id": "K-OS02-013",
+        "verdict": "SCOPE_CHECKED",
+        "correction_or_gap": "应在范围表中把“算法名/指标名”标为教学推定，不得写成大纲逐条列出。",
+        "gap_id": "W01A-GAP-OS02-04",
+        "notes": "范围状态=INFERRED_TEACHING_CANON；真题转载证据=1条；来源深度=1教材目录+1在线教材+大纲转载件。"
+      },
+      {
+        "knowledge_id": "K-OS02-014",
+        "verdict": "SCOPE_CHECKED",
+        "correction_or_gap": "应在范围表中把“算法名/指标名”标为教学推定，不得写成大纲逐条列出。",
+        "gap_id": "W01A-GAP-OS02-04",
+        "notes": "范围状态=INFERRED_METRIC_SET；真题转载证据=0条；来源深度=1教材目录+1在线教材+大纲转载件。"
+      },
+      {
+        "knowledge_id": "K-OS02-015",
+        "verdict": "SCOPE_CHECKED",
+        "correction_or_gap": "B11用3.3 p.91定位多处理机调度；目录中更直接的节是10.5 多处理机系统的进程调度 p.326，应改。",
+        "gap_id": "W01A-GAP-OS02-05",
+        "notes": "范围状态=CONFIRMED_AGAINST_REPRODUCTION；真题转载证据=0条；来源深度=1教材目录+1在线教材+大纲转载件。"
+      }
+    ],
+    "source_rows": 6,
+    "sources_accessible": 5,
+    "sources_missing_url": 1,
+    "formulas": 18,
+    "formulas_with_source_field": 0,
+    "formulas_unresolved": 3,
+    "exam_points_with_repost_evidence": 8
+  },
+  "os03": {
+    "points": [
+      {
+        "knowledge_id": "K-OS03-001",
+        "formal_name_zh": "临界资源与临界区",
+        "coverage_status": "PRIMARY_VERIFIED",
+        "sources": [
+          "W01A-SRC-001",
+          "W01A-SRC-002",
+          "W01A-SYL-001"
+        ],
+        "evidence_types": [
+          "OPEN_TEXTBOOK_TEXT",
+          "SYLLABUS_REPRODUCTION",
+          "TEXTBOOK_TOC"
+        ],
+        "has_text_level": true
+      },
+      {
+        "knowledge_id": "K-OS03-002",
+        "formal_name_zh": "互斥四原则",
+        "coverage_status": "PARTIAL_PRIMARY",
+        "sources": [
+          "W01A-SRC-002",
+          "W01A-SYL-001"
+        ],
+        "evidence_types": [
+          "OPEN_TEXTBOOK_TEXT",
+          "SYLLABUS_REPRODUCTION"
+        ],
+        "has_text_level": true
+      },
+      {
+        "knowledge_id": "K-OS03-003",
+        "formal_name_zh": "软件实现方法",
+        "coverage_status": "PRIMARY_VERIFIED",
+        "sources": [
+          "W01A-SRC-001",
+          "W01A-SRC-002",
+          "W01A-SYL-001"
+        ],
+        "evidence_types": [
+          "OPEN_TEXTBOOK_TEXT",
+          "SYLLABUS_REPRODUCTION",
+          "TEXTBOOK_TOC"
+        ],
+        "has_text_level": true
+      },
+      {
+        "knowledge_id": "K-OS03-004",
+        "formal_name_zh": "硬件实现方法",
+        "coverage_status": "PRIMARY_VERIFIED",
+        "sources": [
+          "W01A-SRC-001",
+          "W01A-SRC-002",
+          "W01A-SYL-001"
+        ],
+        "evidence_types": [
+          "OPEN_TEXTBOOK_TEXT",
+          "SYLLABUS_REPRODUCTION",
+          "TEXTBOOK_TOC"
+        ],
+        "has_text_level": true
+      },
+      {
+        "knowledge_id": "K-OS03-005",
+        "formal_name_zh": "互斥锁",
+        "coverage_status": "PRIMARY_VERIFIED",
+        "sources": [
+          "W01A-SRC-002",
+          "W01A-SRC-003",
+          "W01A-SYL-001"
+        ],
+        "evidence_types": [
+          "OPEN_TEXTBOOK_TEXT",
+          "SYLLABUS_REPRODUCTION"
+        ],
+        "has_text_level": true
+      },
+      {
+        "knowledge_id": "K-OS03-006",
+        "formal_name_zh": "信号量与PV操作",
+        "coverage_status": "PRIMARY_VERIFIED",
+        "sources": [
+          "W01A-SRC-001",
+          "W01A-SRC-002",
+          "W01A-SYL-001"
+        ],
+        "evidence_types": [
+          "OPEN_TEXTBOOK_TEXT",
+          "SYLLABUS_REPRODUCTION",
+          "TEXTBOOK_TOC"
+        ],
+        "has_text_level": true
+      },
+      {
+        "knowledge_id": "K-OS03-007",
+        "formal_name_zh": "生产者-消费者问题",
+        "coverage_status": "PRIMARY_VERIFIED",
+        "sources": [
+          "W01A-SRC-001",
+          "W01A-SRC-002",
+          "W01A-SYL-001"
+        ],
+        "evidence_types": [
+          "OPEN_TEXTBOOK_TEXT",
+          "SYLLABUS_REPRODUCTION",
+          "TEXTBOOK_TOC"
+        ],
+        "has_text_level": true
+      },
+      {
+        "knowledge_id": "K-OS03-008",
+        "formal_name_zh": "读者-写者问题",
+        "coverage_status": "PRIMARY_VERIFIED",
+        "sources": [
+          "W01A-SRC-001",
+          "W01A-SRC-002",
+          "W01A-SYL-001"
+        ],
+        "evidence_types": [
+          "OPEN_TEXTBOOK_TEXT",
+          "SYLLABUS_REPRODUCTION",
+          "TEXTBOOK_TOC"
+        ],
+        "has_text_level": true
+      },
+      {
+        "knowledge_id": "K-OS03-009",
+        "formal_name_zh": "哲学家进餐问题",
+        "coverage_status": "PRIMARY_VERIFIED",
+        "sources": [
+          "W01A-SRC-001",
+          "W01A-SRC-002",
+          "W01A-SYL-001"
+        ],
+        "evidence_types": [
+          "OPEN_TEXTBOOK_TEXT",
+          "SYLLABUS_REPRODUCTION",
+          "TEXTBOOK_TOC"
+        ],
+        "has_text_level": true
+      },
+      {
+        "knowledge_id": "K-OS03-010",
+        "formal_name_zh": "管程",
+        "coverage_status": "PARTIAL_PRIMARY",
+        "sources": [
+          "W01A-SRC-001",
+          "W01A-SRC-002",
+          "W01A-SYL-003"
+        ],
+        "evidence_types": [
+          "OPEN_TEXTBOOK_TEXT",
+          "SYLLABUS_HISTORICAL",
+          "TEXTBOOK_TOC"
+        ],
+        "has_text_level": true
+      },
+      {
+        "knowledge_id": "K-OS03-011",
+        "formal_name_zh": "条件变量",
+        "coverage_status": "PRIMARY_VERIFIED",
+        "sources": [
+          "W01A-SRC-002",
+          "W01A-SRC-003",
+          "W01A-SYL-001"
+        ],
+        "evidence_types": [
+          "OPEN_TEXTBOOK_TEXT",
+          "SYLLABUS_REPRODUCTION"
+        ],
+        "has_text_level": true
+      },
+      {
+        "knowledge_id": "K-OS03-012",
+        "formal_name_zh": "死锁基本概念与必要条件",
+        "coverage_status": "PRIMARY_VERIFIED",
+        "sources": [
+          "W01A-SRC-001",
+          "W01A-SYL-001"
+        ],
+        "evidence_types": [
+          "SYLLABUS_REPRODUCTION",
+          "TEXTBOOK_TOC"
+        ],
+        "has_text_level": false
+      },
+      {
+        "knowledge_id": "K-OS03-013",
+        "formal_name_zh": "资源分配图",
+        "coverage_status": "PRIMARY_VERIFIED",
+        "sources": [
+          "W01A-SRC-001",
+          "W01A-SYL-001"
+        ],
+        "evidence_types": [
+          "SYLLABUS_REPRODUCTION",
+          "TEXTBOOK_TOC"
+        ],
+        "has_text_level": false
+      },
+      {
+        "knowledge_id": "K-OS03-014",
+        "formal_name_zh": "死锁预防",
+        "coverage_status": "PRIMARY_VERIFIED",
+        "sources": [
+          "W01A-SRC-001",
+          "W01A-SYL-001"
+        ],
+        "evidence_types": [
+          "SYLLABUS_REPRODUCTION",
+          "TEXTBOOK_TOC"
+        ],
+        "has_text_level": false
+      },
+      {
+        "knowledge_id": "K-OS03-015",
+        "formal_name_zh": "银行家算法",
+        "coverage_status": "PRIMARY_VERIFIED",
+        "sources": [
+          "W01A-SRC-001",
+          "W01A-SYL-001"
+        ],
+        "evidence_types": [
+          "SYLLABUS_REPRODUCTION",
+          "TEXTBOOK_TOC"
+        ],
+        "has_text_level": false
+      },
+      {
+        "knowledge_id": "K-OS03-016",
+        "formal_name_zh": "安全状态与安全序列",
+        "coverage_status": "PRIMARY_VERIFIED",
+        "sources": [
+          "W01A-SRC-001",
+          "W01A-SYL-001"
+        ],
+        "evidence_types": [
+          "SYLLABUS_REPRODUCTION",
+          "TEXTBOOK_TOC"
+        ],
+        "has_text_level": false
+      },
+      {
+        "knowledge_id": "K-OS03-017",
+        "formal_name_zh": "死锁检测与解除",
+        "coverage_status": "PRIMARY_VERIFIED",
+        "sources": [
+          "W01A-SRC-001",
+          "W01A-SRC-002",
+          "W01A-SYL-001"
+        ],
+        "evidence_types": [
+          "OPEN_TEXTBOOK_TEXT",
+          "SYLLABUS_REPRODUCTION",
+          "TEXTBOOK_TOC"
+        ],
+        "has_text_level": true
+      }
+    ],
+    "rows": 45,
+    "text_level_points": 12,
+    "exam_questions": 4,
+    "historical_points": 1
+  },
+  "exam": {
+    "register_rows": 34,
+    "papers": 17,
+    "solutions": 16,
+    "answers": 1,
+    "papers_inspected": 3,
+    "questions_mapped": 39,
+    "official_answers": 0,
+    "by_year": {
+      "2025": 14,
+      "2024": 11,
+      "2019": 14
+    }
+  },
+  "sources": {
+    "registered": 18,
+    "access_verified": 18,
+    "official_issuer_or_host": 9,
+    "body_text_read": 5,
+    "authoritative_body_text_read": 4
+  },
+  "rights": {
+    "rows": 18,
+    "redistribution_allowed": 0,
+    "training_allowed": 0
+  },
+  "gaps": {
+    "total": 26,
+    "high": 6,
+    "medium": 15,
+    "low": 5
+  },
+  "verification_ledger": [
+    {
+      "metric": "来源条目",
+      "registered": 18,
+      "checked": 18,
+      "evidence_obtained": 18,
+      "officially_verified": 9,
+      "note": "18/18 完成 HTTP 200 + 字节数 + SHA256 核验；9 条为正式机构/官方项目发布（含书目/目录层），4 条可支撑正文断言"
+    },
+    {
+      "metric": "OS01 知识点",
+      "registered": 10,
+      "checked": 10,
+      "evidence_obtained": 8,
+      "officially_verified": 0,
+      "note": "8/10 有正文级证据；001/002 仅大纲+出版社目录；0 条对 2027 正式原件核验"
+    },
+    {
+      "metric": "OS02 知识点",
+      "registered": 15,
+      "checked": 15,
+      "evidence_obtained": 15,
+      "officially_verified": 0,
+      "note": "范围方向 15/15 有据；0 条对正式原件；8 个知识点有转载真题线索"
+    },
+    {
+      "metric": "OS02 公式",
+      "registered": 18,
+      "checked": 18,
+      "evidence_obtained": 0,
+      "officially_verified": 0,
+      "note": "formulas.json 无 source_refs；13 条仅有章节级线索，5 条无直接来源"
+    },
+    {
+      "metric": "OS03 知识点",
+      "registered": 17,
+      "checked": 17,
+      "evidence_obtained": 12,
+      "officially_verified": 0,
+      "note": "12/17 有正文级证据；012–016 只有大纲+教材目录"
+    },
+    {
+      "metric": "真题试卷",
+      "registered": 17,
+      "checked": 3,
+      "evidence_obtained": 3,
+      "officially_verified": 0,
+      "note": "3/17 卷目检；39 题登记；0 份官方原卷/官方答案"
+    },
+    {
+      "metric": "真题题目",
+      "registered": 39,
+      "checked": 39,
+      "evidence_obtained": 39,
+      "officially_verified": 0,
+      "note": "全部 VISUAL_INSPECTED + NOT_OFFICIAL_VERIFIED"
+    }
+  ],
+  "key_claims": [
+    {
+      "claim": "1146 条 scope 映射 = 925 个唯一 key + 221 个双映射 key",
+      "evidence": "scope_candidates.csv 计数；数学 151→302、英语 70→204",
+      "status": "VERIFIED_FROM_FILES"
+    },
+    {
+      "claim": "1485 原始原子去重后为 1254；420 节点去重后为 347",
+      "evidence": "EN2 61 个同构节点/219 原子 + MA2 12 个粗层原子",
+      "status": "VERIFIED_FROM_FILES"
+    },
+    {
+      "claim": "67 章全部有 taxonomy 节点覆盖，但两者非包含关系",
+      "evidence": "taxonomy-crosswalk.csv chapters_covered=67；平均 13.8 概念/章 vs 3.5 原子/节点",
+      "status": "VERIFIED_FROM_FILES"
+    },
+    {
+      "claim": "OS02 18/18 公式无来源字段",
+      "evidence": "formula/formulas.json 仅有 8 个字段",
+      "status": "VERIFIED_FROM_FILES"
+    },
+    {
+      "claim": "OS02 讲义 OSTEP 线程章节号错误",
+      "evidence": "K-OS02-005.md:113 写 36/37；OSTEP 目录 Ch26/27",
+      "status": "VERIFIED_AGAINST_TOC"
+    },
+    {
+      "claim": "DS01 被历史报告误写为线性表",
+      "evidence": "BATCH-01-REPORT.md:56；OS02/quality/quality-report.md:100",
+      "status": "VERIFIED_FROM_FILES"
+    }
+  ],
+  "blocking_issues": [
+    "W01A-GAP-01",
+    "W01A-GAP-02",
+    "W01A-GAP-05",
+    "W01A-GAP-08",
+    "W01A-GAP-11",
+    "W01A-GAP-13"
+  ]
+}

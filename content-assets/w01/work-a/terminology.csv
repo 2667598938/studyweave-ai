@@ -1,0 +1,63 @@
+term_id,zh_term,en_term,aliases,definition_zh,related_knowledge_ids,source_ids,status,note
+W01A-TERM-001,操作系统,Operating System (OS),OS；操作系统软件,管理硬件与软件资源、为用户和程序提供服务的系统软件。,K-OS01-001,W01A-SYL-001;W01A-SRC-001;W01A-SRC-002,SYLLABUS_TERM,术语取自2027转载件条目或教材通用译名，定义为独立改写。
+W01A-TERM-002,批处理系统,Batch processing system,批处理；多道批处理,作业成批提交、由监控程序自动衔接执行的系统形态。,K-OS01-002,W01A-SYL-001;W01A-SRC-001;W01A-SRC-002,SYLLABUS_TERM,术语取自2027转载件条目或教材通用译名，定义为独立改写。
+W01A-TERM-003,分时系统,Time-sharing system,分时；交互式系统,CPU时间按时间片轮转给多个终端用户，强调响应时间。,K-OS01-002,W01A-SYL-001;W01A-SRC-001;W01A-SRC-002,SYLLABUS_TERM,术语取自2027转载件条目或教材通用译名，定义为独立改写。
+W01A-TERM-004,实时系统,Real-time system,实时；硬实时；软实时,对外部事件在截止时间内响应与处理的系统。,K-OS01-002,W01A-SYL-001;W01A-SRC-001;W01A-SRC-002,SYLLABUS_TERM,术语取自2027转载件条目或教材通用译名，定义为独立改写。
+W01A-TERM-005,内核态,Kernel mode,系统态；特权态；supervisor mode,CPU可执行特权指令、访问全部资源的运行模式。,K-OS01-003,W01A-SYL-001;W01A-SRC-001;W01A-SRC-002,SYLLABUS_TERM,术语取自2027转载件条目或教材通用译名，定义为独立改写。
+W01A-TERM-006,用户态,User mode,目态；非特权态,CPU受限执行、不能直接执行特权指令的运行模式。,K-OS01-003,W01A-SYL-001;W01A-SRC-001;W01A-SRC-002,SYLLABUS_TERM,术语取自2027转载件条目或教材通用译名，定义为独立改写。
+W01A-TERM-007,中断,Interrupt,外中断；异步中断,来自CPU外部、与当前指令无关的异步事件请求。,K-OS01-004,W01A-SYL-001;W01A-SRC-001;W01A-SRC-002,SYLLABUS_TERM,术语取自2027转载件条目或教材通用译名，定义为独立改写。
+W01A-TERM-008,异常,Exception,内中断；同步异常；陷入,由当前指令执行引起的同步事件（故障、陷阱、终止）。,K-OS01-004,W01A-SYL-001;W01A-SRC-001;W01A-SRC-002,SYLLABUS_TERM,术语取自2027转载件条目或教材通用译名，定义为独立改写。
+W01A-TERM-009,系统调用,System call,syscall；广义指令,用户程序通过陷入进入内核、请求内核服务的受控接口。,K-OS01-005,W01A-SYL-001;W01A-SRC-001;W01A-SRC-002,SYLLABUS_TERM,术语取自2027转载件条目或教材通用译名，定义为独立改写。
+W01A-TERM-010,宏内核,Monolithic kernel,单体内核；大内核,多数内核功能在同一特权地址空间中实现的内核结构。,K-OS01-006,W01A-SYL-001;W01A-SRC-001;W01A-SRC-002,SYLLABUS_TERM,术语取自2027转载件条目或教材通用译名，定义为独立改写。
+W01A-TERM-011,微内核,Microkernel,microkernel,仅保留地址空间、IPC、调度等最小功能，其余移至用户态服务。,K-OS01-006,W01A-SYL-001;W01A-SRC-001;W01A-SRC-002,SYLLABUS_TERM,术语取自2027转载件条目或教材通用译名，定义为独立改写。
+W01A-TERM-012,外核,Exokernel,exokernel,内核只负责资源安全复用，把资源管理策略交给应用/库OS。,K-OS01-006,W01A-SYL-001;W01A-SRC-001;W01A-SRC-002,TEACHING_TERM,定义为本轮独立改写，不复制教材原文。
+W01A-TERM-013,系统引导,Booting,boot；引导；启动,从固件/引导装载程序到内核取得控制权并初始化系统的过程。,K-OS01-007,W01A-SYL-001;W01A-SRC-001;W01A-SRC-002,SYLLABUS_TERM,术语取自2027转载件条目或教材通用译名，定义为独立改写。
+W01A-TERM-014,虚拟机,Virtual machine,VM；VMM；hypervisor,由VMM抽象出的、可运行独立客户操作系统的计算环境。,K-OS01-008,W01A-SYL-001;W01A-SRC-001;W01A-SRC-002,SYLLABUS_TERM,术语取自2027转载件条目或教材通用译名，定义为独立改写。
+W01A-TERM-015,链接,Linking,link；静态链接；动态链接,把目标文件与库中的符号引用解析并重定位为可执行映像。,K-OS01-009,W01A-SYL-001;W01A-SRC-001;W01A-SRC-002,SYLLABUS_TERM,术语取自2027转载件条目或教材通用译名，定义为独立改写。
+W01A-TERM-016,装入,Loading,load；加载,把可执行映像映射到进程地址空间并建立运行环境。,K-OS01-009,W01A-SYL-001;W01A-SRC-001;W01A-SRC-002,SYLLABUS_TERM,术语取自2027转载件条目或教材通用译名，定义为独立改写。
+W01A-TERM-017,进程映像,Process image,进程实体；process image,进程在某一时刻的地址空间内容、寄存器上下文与内核数据结构的总称。,K-OS01-010,W01A-SYL-001;W01A-SRC-001;W01A-SRC-002,TEACHING_TERM,定义为本轮独立改写，不复制教材原文。
+W01A-TERM-018,地址空间,Address space,虚拟地址空间；逻辑地址空间,进程可寻址的连续虚拟地址范围及其映射。,K-OS01-010,W01A-SYL-001;W01A-SRC-001;W01A-SRC-002,SYLLABUS_TERM,术语取自2027转载件条目或教材通用译名，定义为独立改写。
+W01A-TERM-019,进程控制块,Process Control Block (PCB),PCB；进程控制块,内核中记录进程标识、状态、资源与上下文的数据结构。,K-OS02-001,W01A-SYL-001;W01A-SRC-001;W01A-SRC-002,SYLLABUS_TERM,术语取自2027转载件条目或教材通用译名，定义为独立改写。
+W01A-TERM-020,进程,Process,process；任务,程序在并发环境中的一次执行实例，拥有独立地址空间与资源。,K-OS02-001,W01A-SYL-001;W01A-SRC-001;W01A-SRC-002,SYLLABUS_TERM,术语取自2027转载件条目或教材通用译名，定义为独立改写。
+W01A-TERM-021,线程,Thread,thread；轻量级进程,进程内的执行流，共享进程地址空间，拥有独立栈与寄存器上下文。,K-OS02-005,W01A-SYL-001;W01A-SRC-001;W01A-SRC-002,SYLLABUS_TERM,术语取自2027转载件条目或教材通用译名，定义为独立改写。
+W01A-TERM-022,用户级线程,User-level thread,ULT；线程库支持的线程,由用户态线程库创建与调度、内核不可见的线程。,K-OS02-005,W01A-SYL-001;W01A-SRC-001;W01A-SRC-002,SYLLABUS_TERM,术语取自2027转载件条目或教材通用译名，定义为独立改写。
+W01A-TERM-023,内核级线程,Kernel-level thread,KLT；内核支持的线程,由内核创建、调度与管理的线程。,K-OS02-005,W01A-SYL-001;W01A-SRC-001;W01A-SRC-002,SYLLABUS_TERM,术语取自2027转载件条目或教材通用译名，定义为独立改写。
+W01A-TERM-024,上下文切换,Context switch,上下文切换；process switch,保存当前执行流上下文并恢复另一执行流上下文的操作。,K-OS02-006,W01A-SYL-001;W01A-SRC-001;W01A-SRC-002,SYLLABUS_TERM,术语取自2027转载件条目或教材通用译名，定义为独立改写。
+W01A-TERM-025,调度器,Scheduler,调度程序；scheduler,按策略从就绪队列中选择下一个执行实体的内核组件。,K-OS02-007,W01A-SYL-001;W01A-SRC-001;W01A-SRC-002,SYLLABUS_TERM,术语取自2027转载件条目或教材通用译名，定义为独立改写。
+W01A-TERM-026,分派器,Dispatcher,分派程序；dispatcher,执行上下文切换并把CPU交给选中进程的机制。,K-OS02-007,W01A-SYL-001;W01A-SRC-001;W01A-SRC-002,TEACHING_TERM,定义为本轮独立改写，不复制教材原文。
+W01A-TERM-027,闲逛进程,Idle process,idle；空转进程,就绪队列为空时运行、优先级最低的内核进程。,K-OS02-007,W01A-SYL-001;W01A-SRC-001;W01A-SRC-002,SYLLABUS_TERM,术语取自2027转载件条目或教材通用译名，定义为独立改写。
+W01A-TERM-028,周转时间,Turnaround time,turnaround；总周转时间,作业从提交到完成的全部时间，含等待与执行。,K-OS02-014,W01A-SYL-001;W01A-SRC-001;W01A-SRC-002,SYLLABUS_TERM,术语取自2027转载件条目或教材通用译名，定义为独立改写。
+W01A-TERM-029,响应时间,Response time,response；首次响应,从提交到第一次得到响应/开始执行的时间。,K-OS02-014,W01A-SYL-001;W01A-SRC-001;W01A-SRC-002,SYLLABUS_TERM,术语取自2027转载件条目或教材通用译名，定义为独立改写。
+W01A-TERM-030,带权周转时间,Weighted turnaround time,weighted turnaround,周转时间与服务时间之比。,K-OS02-014,W01A-SYL-001;W01A-SRC-001;W01A-SRC-002,SYLLABUS_TERM,术语取自2027转载件条目或教材通用译名，定义为独立改写。
+W01A-TERM-031,先来先服务,First Come First Served (FCFS),FIFO；先来先服务,按到达顺序分配CPU的非抢占算法。,K-OS02-008,W01A-SYL-001;W01A-SRC-001;W01A-SRC-002,TEACHING_TERM,定义为本轮独立改写，不复制教材原文。
+W01A-TERM-032,短作业优先,Shortest Job First (SJF),SJF；短进程优先,选择估计运行时间最短作业的非抢占算法。,K-OS02-009,W01A-SYL-001;W01A-SRC-001;W01A-SRC-002,TEACHING_TERM,定义为本轮独立改写，不复制教材原文。
+W01A-TERM-033,最短剩余时间优先,Shortest Remaining Time First (SRTF),SRTF；抢占式SJF,剩余运行时间最短者优先的抢占算法。,K-OS02-009,W01A-SYL-001;W01A-SRC-001;W01A-SRC-002,TEACHING_TERM,定义为本轮独立改写，不复制教材原文。
+W01A-TERM-034,最高响应比优先,Highest Response Ratio Next (HRRN),HRRN；响应比高者优先,按响应比 R=1+等待/服务 选择作业的非抢占算法。,K-OS02-010,W01A-SYL-001;W01A-SRC-001;W01A-SRC-002,TEACHING_TERM,定义为本轮独立改写，不复制教材原文。
+W01A-TERM-035,时间片轮转,Round Robin (RR),RR；轮转调度,按固定时间片循环分配CPU的抢占算法。,K-OS02-012,W01A-SYL-001;W01A-SRC-001;W01A-SRC-002,TEACHING_TERM,定义为本轮独立改写，不复制教材原文。
+W01A-TERM-036,多级反馈队列,Multi-Level Feedback Queue (MLFQ),MLFQ；反馈队列,多优先级队列+动态调整优先级与时间片的调度机制。,K-OS02-013,W01A-SYL-001;W01A-SRC-001;W01A-SRC-002,TEACHING_TERM,定义为本轮独立改写，不复制教材原文。
+W01A-TERM-037,多处理机调度,Multiprocessor scheduling,多处理器调度；SMP调度,在多个CPU/核之间分配任务并兼顾负载均衡与亲和性的调度。,K-OS02-015,W01A-SYL-001;W01A-SRC-001;W01A-SRC-002,SYLLABUS_TERM,术语取自2027转载件条目或教材通用译名，定义为独立改写。
+W01A-TERM-038,进程间通信,Inter-Process Communication (IPC),IPC；进程通信,进程之间交换数据与事件的机制，含共享内存、消息传递、管道、信号。,K-OS02-004,W01A-SYL-001;W01A-SRC-001;W01A-SRC-002,SYLLABUS_TERM,术语取自2027转载件条目或教材通用译名，定义为独立改写。
+W01A-TERM-039,共享内存,Shared memory,共享存储；shared memory,多个进程映射同一物理页并直接读写的数据交换方式。,K-OS02-004,W01A-SYL-001;W01A-SRC-001;W01A-SRC-002,SYLLABUS_TERM,术语取自2027转载件条目或教材通用译名，定义为独立改写。
+W01A-TERM-040,消息传递,Message passing,消息队列；message passing,以发送/接收消息原语交换数据的通信方式。,K-OS02-004,W01A-SYL-001;W01A-SRC-001;W01A-SRC-002,SYLLABUS_TERM,术语取自2027转载件条目或教材通用译名，定义为独立改写。
+W01A-TERM-041,管道,Pipe,pipe；匿名管道,内核维护的字节流缓冲，按先入先出传递数据。,K-OS02-004,W01A-SYL-001;W01A-SRC-001;W01A-SRC-002,SYLLABUS_TERM,术语取自2027转载件条目或教材通用译名，定义为独立改写。
+W01A-TERM-042,信号,Signal,signal；软中断通知,向进程异步投递的事件编号，用于通知而非批量数据传输。,K-OS02-004,W01A-SYL-001;W01A-SRC-001;W01A-SRC-002,SYLLABUS_TERM,术语取自2027转载件条目或教材通用译名，定义为独立改写。
+W01A-TERM-043,临界资源,Critical resource,临界资源；互斥资源,一次仅允许一个进程使用的资源。,K-OS03-001,W01A-SYL-001;W01A-SRC-001;W01A-SRC-002,SYLLABUS_TERM,术语取自2027转载件条目或教材通用译名，定义为独立改写。
+W01A-TERM-044,临界区,Critical section,临界段；critical section,进程中访问临界资源的那段代码。,K-OS03-001,W01A-SYL-001;W01A-SRC-001;W01A-SRC-002,SYLLABUS_TERM,术语取自2027转载件条目或教材通用译名，定义为独立改写。
+W01A-TERM-045,互斥,Mutual exclusion,互斥；mutex,同一时刻只允许一个执行流进入临界区的约束。,K-OS03-002,W01A-SYL-001;W01A-SRC-001;W01A-SRC-002,SYLLABUS_TERM,术语取自2027转载件条目或教材通用译名，定义为独立改写。
+W01A-TERM-046,同步,Synchronization,同步；ordering,并发执行流按约定次序推进的约束。,K-OS03-001,W01A-SYL-001;W01A-SRC-001;W01A-SRC-002,SYLLABUS_TERM,术语取自2027转载件条目或教材通用译名，定义为独立改写。
+W01A-TERM-047,锁,Lock,互斥锁；mutex；spinlock,用于实现互斥的抽象对象，含获取与释放操作。,K-OS03-005,W01A-SYL-001;W01A-SRC-001;W01A-SRC-002,SYLLABUS_TERM,术语取自2027转载件条目或教材通用译名，定义为独立改写。
+W01A-TERM-048,自旋锁,Spin lock,spinlock；忙等锁,获取失败时循环检测而不睡眠的锁。,K-OS03-005,W01A-SYL-001;W01A-SRC-001;W01A-SRC-002,TEACHING_TERM,定义为本轮独立改写，不复制教材原文。
+W01A-TERM-049,信号量,Semaphore,semaphore；PV,带整数值与等待队列、由P/V原子操作访问的同步原语。,K-OS03-006,W01A-SYL-001;W01A-SRC-001;W01A-SRC-002,SYLLABUS_TERM,术语取自2027转载件条目或教材通用译名，定义为独立改写。
+W01A-TERM-050,P操作,P operation,wait；down；P,信号量减1；若结果小于0则阻塞当前进程。,K-OS03-006,W01A-SYL-001;W01A-SRC-001;W01A-SRC-002,TEACHING_TERM,定义为本轮独立改写，不复制教材原文。
+W01A-TERM-051,V操作,V operation,signal；up；V,信号量加1；若有等待进程则唤醒一个。,K-OS03-006,W01A-SYL-001;W01A-SRC-001;W01A-SRC-002,TEACHING_TERM,定义为本轮独立改写，不复制教材原文。
+W01A-TERM-052,条件变量,Condition variable,condition variable；cond,在管程/监视器中用于按条件等待与唤醒的同步对象。,K-OS03-011,W01A-SYL-001;W01A-SRC-001;W01A-SRC-002,SYLLABUS_TERM,术语取自2027转载件条目或教材通用译名，定义为独立改写。
+W01A-TERM-053,管程,Monitor,monitor；监视器,把共享数据与操作封装、保证互斥并配条件变量的同步机制。,K-OS03-010,W01A-SYL-001;W01A-SRC-001;W01A-SRC-002,TEACHING_TERM,定义为本轮独立改写，不复制教材原文。
+W01A-TERM-054,生产者-消费者,Producer-consumer,有界缓冲；producer-consumer,生产者写入有界缓冲、消费者取出，需同步与互斥。,K-OS03-007,W01A-SYL-001;W01A-SRC-001;W01A-SRC-002,TEACHING_TERM,定义为本轮独立改写，不复制教材原文。
+W01A-TERM-055,读者-写者,Readers-writers,读写问题；读者优先,允许多读者并发、写者独占的同步问题。,K-OS03-008,W01A-SYL-001;W01A-SRC-001;W01A-SRC-002,TEACHING_TERM,定义为本轮独立改写，不复制教材原文。
+W01A-TERM-056,哲学家进餐,Dining philosophers,哲学家问题；筷子问题,多哲学家竞争有限资源、需避免死锁的经典同步问题。,K-OS03-009,W01A-SYL-001;W01A-SRC-001;W01A-SRC-002,TEACHING_TERM,定义为本轮独立改写，不复制教材原文。
+W01A-TERM-057,死锁,Deadlock,deadlock；死锁,一组进程互相等待对方占有的资源而永久阻塞。,K-OS03-012,W01A-SYL-001;W01A-SRC-001;W01A-SRC-002,SYLLABUS_TERM,术语取自2027转载件条目或教材通用译名，定义为独立改写。
+W01A-TERM-058,资源分配图,Resource allocation graph,RAG；资源分配图,用进程节点、资源节点与请求/分配边描述资源占用关系的图。,K-OS03-013,W01A-SYL-001;W01A-SRC-001;W01A-SRC-002,TEACHING_TERM,定义为本轮独立改写，不复制教材原文。
+W01A-TERM-059,安全状态,Safe state,safe state；安全序列,存在某种推进次序使所有进程都能完成的状态。,K-OS03-016,W01A-SYL-001;W01A-SRC-001;W01A-SRC-002,SYLLABUS_TERM,术语取自2027转载件条目或教材通用译名，定义为独立改写。
+W01A-TERM-060,银行家算法,Banker's algorithm,银行家算法；Banker,通过试分配与安全性检查避免死锁的算法。,K-OS03-015,W01A-SYL-001;W01A-SRC-001;W01A-SRC-002,SYLLABUS_TERM,术语取自2027转载件条目或教材通用译名，定义为独立改写。
+W01A-TERM-061,饥饿,Starvation,饥饿；无限等待,某进程长期得不到所需资源/CPU的现象。,K-OS02-011,W01A-SYL-001;W01A-SRC-001;W01A-SRC-002,TEACHING_TERM,定义为本轮独立改写，不复制教材原文。
+W01A-TERM-062,优先级反转,Priority inversion,优先级反转,高优先级任务被低优先级任务持有的锁间接阻塞。,K-OS02-011,W01A-SYL-001;W01A-SRC-001;W01A-SRC-002,TEACHING_TERM,定义为本轮独立改写，不复制教材原文。

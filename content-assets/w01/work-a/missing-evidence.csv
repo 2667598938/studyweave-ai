@@ -1,0 +1,27 @@
+gap_id,scope_type,scope_id,missing_item,why_missing,impact,blocker_type,next_action,priority,status,owner_suggestion
+W01A-GAP-01,SYLLABUS,W01A-SYL-001/002,2027大纲正式原件全文,仅取得转载PDF与正式书目页；正式书96页未购买,所有OS范围结论只能标“与转载件一致”,PURCHASE,采购高等教育出版社2027版（ISBN 978-7-04-068451-3），逐条复核并升级范围状态,HIGH,OPEN,Work A / 资料组
+W01A-GAP-02,TEXTBOOK,W01A-SRC-001,汤小丹《计算机操作系统》第4版正文,未购买实体书/合法电子版，仅有出版社目录与页码,教材章节内容与小节级定位无法正文核验；OS01/OS02/OS03多处只能标SECTION_LEVEL_ONLY,PURCHASE,采购正版教材；或改用可合法访问的开放教材补证,HIGH,OPEN,Work A / 资料组
+W01A-GAP-03,LEGAL,W01A-SRC-002,OSTEP再分发/训练许可,站点仅声明免费在线、版权保留，未给出版权许可文本,不得复制章节；只能链接与短引文,LEGAL,保持link-only；如需引用长段，联系作者取得许可,MEDIUM,OPEN,Work A / 资料组
+W01A-GAP-04,LEGAL,W01A-SRC-003,xv6教材文本许可,PDF未检出许可页；MIT许可通常覆盖代码而非教材文本,不得批量复制；只能链接与短引文,LEGAL,向MIT PDOS确认教材文本许可或仅保持引用,LOW,OPEN,Work A / 资料组
+W01A-GAP-05,EXAM,W01A-EXR-*,2009-2025年408官方原卷与官方答案,院校转载扫描件可访问，但无官方发布原卷/答案,真题映射只能标“转载件目检”，不能称官方核验,ACCESS,通过官方渠道或正规出版物获取原卷/答案；否则永久保持降级标签,HIGH,OPEN,Work A / 资料组
+W01A-GAP-06,EXAM,W01A-EX-004,2025卷转载链与真伪,PDF p.10有“小红书”水印，说明二次转载,2025题面可用性需降级；不宜作为唯一证据,LEGAL,寻找更上游转载件或官方原卷；保留水印记录,MEDIUM,OPEN,Work A / 资料组
+W01A-GAP-07,EXAM,exam-question-mapping,2019/2024/2025官方答案,仅目检题面，未核对任何官方答案,题号-知识点映射可用，答案与得分点不可用,ACCESS,取得官方答案/评分参考后再建立答案映射,MEDIUM,OPEN,Work A / 资料组
+W01A-GAP-08,OS02,K-OS02-005,OSTEP线程章节定位,B01讲义把Ch36/37当作线程章节，实为I/O与外存,讲义来源标注错误，影响可追溯性,EXPERT_REVIEW,按W01A-AUD-002改为Ch26/Ch27，并复核所有OSTEP章节号,HIGH,OPEN,Work A / 资料组
+W01A-GAP-09,OS02,K-OS02-006,汤小丹2.3.3小节定位,出版社目录只到2.3 p.42；讲义写2.3.3上下文切换，未核,小节级定位不可信,PURCHASE,取得正文核对2.3.1-2.3.4小节名；否则降为2.3节级,MEDIUM,OPEN,Work A / 资料组
+W01A-GAP-10,OS02,K-OS02-015,多处理机调度教材定位,讲义用3.3 p.91；目录显示10.5 多处理机系统的进程调度 p.326更直接,定位不精确,EXPERT_REVIEW,改为10.5 p.326，并在正文核对后确认,MEDIUM,OPEN,Work A / 资料组
+W01A-GAP-11,OS02,formulas.json,18条公式来源字段,formulas.json无source_refs/source_id；全部为自检状态,公式不可追溯到教材/论文；只能作为研究稿,EXPERT_REVIEW,为18条公式逐条补source_id+locator+推导说明；无法定位者标ORIGINAL_DERIVATION,HIGH,OPEN,Work A / 资料组
+W01A-GAP-12,OS02,exam-map.csv,15个真题映射位,原包0条已核；本次转载目检仅覆盖7个知识点,8个知识点仍无任何真题证据,ACCESS,继续目检其他年份OS02题；保持UNVERIFIED标签,MEDIUM,OPEN,Work A / 资料组
+W01A-GAP-13,TAXONOMY,408-OS,9个2027新增主题节点,taxonomy无引导/虚拟机/程序链接装入/内存映像/上下文切换/锁/条件变量/多处理机/信号节点,03A有候选但taxonomy无法双向挂接,EXPERT_REVIEW,提交新增节点申请（不擅自改ID），经批准后补atom与映射,HIGH,OPEN,Work A / 资料组
+W01A-GAP-14,CATALOG,OS04-OS06,OS04-06 topic级双向映射,本轮按任务只做OS01-03详细映射,OS04-06只有章节级结构匹配,EXPERT_REVIEW,下一批次补OS04-06 topic级映射与2027新增项核对,MEDIUM,OPEN,Work A / 资料组
+W01A-GAP-15,CATALOG,OS05/OS06,磁盘管理与磁盘调度归属,03A把磁盘调度放在OS05；2027把外存管理放在五（三）,章节边界冲突，影响范围标注,EXPERT_REVIEW,在W02内容重排时决定展示归属；保留稳定ID，不改编号,MEDIUM,OPEN,Work A / 资料组
+W01A-GAP-16,CATALOG,K-OS03-010,管程的考纲地位,2013显式、2027转载件未列,若标为2027必考会误导；若删除会丢失教学价值,EXPERT_REVIEW,标为HISTORICAL/TEACHING_EXTENSION；待正式原件确认后再定,MEDIUM,OPEN,Work A / 资料组
+W01A-GAP-17,CATALOG,K-OS02-004,“信号”子项粒度,03A候选只写“进程通信”，未单列信号；讲义已覆盖,syllabus-item-map只能标PARTIAL,EXPERT_REVIEW,建议在现有ID下补atom“信号”，不新建ID,LOW,OPEN,Work A / 资料组
+W01A-GAP-18,TECH,K-OS01-007,UEFI固件规范,uefi.org/specifications返回403,引导的固件层缺少一手规范,ACCESS,改用可访问的ACPI/UEFI镜像文档或购买规范；保持缺口登记,MEDIUM,OPEN,Work A / 资料组
+W01A-GAP-19,TECH,K-OS01-008,Intel VT-x/AMD-V手册,intel.com SDM页返回503,虚拟化硬件机制缺少一手手册,ACCESS,换网络/镜像获取SDM；或仅用KVM文档并标注平台局限,MEDIUM,OPEN,Work A / 资料组
+W01A-GAP-20,TECH,K-OS01-009,ELF gABI正文,SCO索引可读，正文未逐章核验,链接/装入选修细节缺少规范级定位,ACCESS,逐章读取ELF规范或改用可访问的binutils文档,LOW,OPEN,Work A / 资料组
+W01A-GAP-21,CATALOG,DS/CO/NET/MA/EN/CT/PO,topic级双向映射,本轮只详细映射OS01-03,其余6学科只有章节级结构匹配,EXPERT_REVIEW,后续批次按学科补topic级crosswalk,MEDIUM,OPEN,Work A / 资料组
+W01A-GAP-22,SYLLABUS,W01A-SYL-004,2022大纲正文,官方页仅封面/CIP/版权页,2022与2027无法逐条内容对比,ACCESS,取得2022正式大纲全文或合法电子版,LOW,OPEN,Work A / 资料组
+W01A-GAP-23,RIGHTS,全部,教材插图/表格/扫描页授权,无任何商业教材的复制/改编许可,不能把教材图表直接搬入内容包,LEGAL,全部改为自绘图表+出处标注；或取得授权,MEDIUM,OPEN,Work A / 资料组
+W01A-GAP-24,FORMAT,B01 sources.csv,SRC-003/004/006列错位,3/6行只有16列（表头17列），字段整体左移,B01来源表机器可读性受损，URL/日期/许可字段错位,EXPERT_REVIEW,以本报告差异表为准重建sources.csv；不要在原文件上手改后继续追加,MEDIUM,OPEN,Work A / 资料组
+W01A-GAP-25,CATALOG,EN1/EN2,英语一/二节点去重口径,61个节点同构、219个原子重复；5个专项节点不同,420/1485为原始计数，不是唯一概念数,EXPERT_REVIEW,统计时用唯一口径（347节点/1266原子）；ID保留variant前缀,LOW,OPEN,Work A / 资料组
+W01A-GAP-26,CATALOG,B01报告,DS01误标线性表,BATCH-01-REPORT.md:56与OS02/quality/quality-report.md:100把DS01写成线性表,历史报告口径错误，可能误导后续排期,EXPERT_REVIEW,发布errata：DS01=数据结构·基础，DS02=线性表；不改ID,MEDIUM,OPEN,Work A / 资料组
