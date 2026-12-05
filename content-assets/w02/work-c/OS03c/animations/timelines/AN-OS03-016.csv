@@ -1,0 +1,9 @@
+animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-OS03-016,B01,0,30,30,初始,"Work=3,3,2","Work=(3,3,2)；所有进程未完成。",安全序列要逐步满足 Need。,STEPPABLE,DESIGN_TIMING
+AN-OS03-016,B02,30,60,30,第一步,seq=P1,"P1 Need=(1,2,2)≤Work；完成后 Work=(5,3,2)。",每一步都检查 Need≤Work。,STEPPABLE,DESIGN_TIMING
+AN-OS03-016,B03,60,90,30,第二步,"seq=P1,P3","P3 Need=(0,1,1)≤Work；Work=(7,4,3)。",释放 Allocation。,STEPPABLE,DESIGN_TIMING
+AN-OS03-016,B04,90,120,30,第三步,"seq=P1,P3,P4","P4 Need=(4,3,1)≤Work；Work=(7,4,5)。",继续。,STEPPABLE,DESIGN_TIMING
+AN-OS03-016,B05,120,150,30,第四步,seq=...P0,"P0 Need=(7,4,3)≤Work；Work=(7,5,5)。",继续。,STEPPABLE,DESIGN_TIMING
+AN-OS03-016,B06,150,180,30,最后,"seq=P1,P3,P4,P0,P2","P2 Need=(6,0,0)≤Work；全部完成。",存在安全序列 ⇒ 安全状态。,STEPPABLE,DESIGN_TIMING
+AN-OS03-016,B07,180,210,30,不唯一,alt seq,"也可 P1,P3,P4,P2,P0；两条都安全。",安全序列不唯一。,STEPPABLE,DESIGN_TIMING
+AN-OS03-016,B08,210,240,30,边界,safe,安全≠实际调度；不安全≠已死锁。,安全序列是可行性见证，不是运行记录。,STEPPABLE,DESIGN_TIMING

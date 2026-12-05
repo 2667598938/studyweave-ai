@@ -1,0 +1,9 @@
+animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-OS03-013,B01,0,30,30,初始,"R1→P0,R2→P1",P0 持 R1、请求 R2；P1 持 R2、请求 R1。,圆是进程，矩形是资源；点是实例。,STEPPABLE,DESIGN_TIMING
+AN-OS03-013,B02,30,60,30,分配边,hold 边,R1→P0、R2→P1 表示资源已分配给进程。,分配边从资源指向进程。,STEPPABLE,DESIGN_TIMING
+AN-OS03-013,B03,60,90,30,请求边,request 边,P0→R2、P1→R1 表示进程在等资源。,请求边从进程指向资源。,STEPPABLE,DESIGN_TIMING
+AN-OS03-013,B04,90,120,30,找环,cycle=true,P0→R2→P1→R1→P0，形成环。,单实例下环即死锁。,STEPPABLE,DESIGN_TIMING
+AN-OS03-013,B05,120,150,30,加一个实例,R1=2 dots,R1 增加第 2 个实例，P2 持有它；环仍在。,多实例下环不一定死锁。,STEPPABLE,DESIGN_TIMING
+AN-OS03-013,B06,150,180,30,化简,P2 可完成,P2 释放 R1 后 P1 可完成，环被解开。,化简：找请求可满足的进程，释放其分配。,STEPPABLE,DESIGN_TIMING
+AN-OS03-013,B07,180,210,30,结论,no deadlock,单实例环⇔死锁；多实例需化简，不能只看环。,图是判定工具，不是装饰。,STEPPABLE,DESIGN_TIMING
+AN-OS03-013,B08,210,240,30,小结,safe,画对边方向，再数实例，再化简。,先图后判定。,STEPPABLE,DESIGN_TIMING

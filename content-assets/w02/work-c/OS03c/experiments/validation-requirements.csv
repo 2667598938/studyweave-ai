@@ -1,0 +1,26 @@
+requirement_id,experiment_id,requirement,method,expected,status,owner
+VR-OS03-013-01,EX-OS03-013,参数 processes 的类型/单位/范围/默认值校验,边界值 + 非法值 + 默认值,int/个/2–6/4,NOT_RUN,Codex
+VR-OS03-013-02,EX-OS03-013,参数 resources 的类型/单位/范围/默认值校验,边界值 + 非法值 + 默认值,int/个/2–5/3,NOT_RUN,Codex
+VR-OS03-013-03,EX-OS03-013,参数 instances 的类型/单位/范围/默认值校验,边界值 + 非法值 + 默认值,int/个/1–3/1,NOT_RUN,Codex
+VR-OS03-013-05,EX-OS03-013,4 组参考用例误差在容差内,逐用例比对,4/4 一致,NOT_RUN,Codex
+VR-OS03-013-06,EX-OS03-013,重复运行结果确定,同输入运行 10 次,状态/数值完全一致,NOT_RUN,Codex
+VR-OS03-014-01,EX-OS03-014,参数 conditions 的类型/单位/范围/默认值校验,边界值 + 非法值 + 默认值,enum/—/—–—/all,NOT_RUN,Codex
+VR-OS03-014-02,EX-OS03-014,参数 resources 的类型/单位/范围/默认值校验,边界值 + 非法值 + 默认值,int/个/2–8/4,NOT_RUN,Codex
+VR-OS03-014-03,EX-OS03-014,参数 util_weight 的类型/单位/范围/默认值校验,边界值 + 非法值 + 默认值,int/%/0–100/50,NOT_RUN,Codex
+VR-OS03-014-05,EX-OS03-014,4 组参考用例误差在容差内,逐用例比对,4/4 一致,NOT_RUN,Codex
+VR-OS03-014-06,EX-OS03-014,重复运行结果确定,同输入运行 10 次,状态/数值完全一致,NOT_RUN,Codex
+VR-OS03-015-01,EX-OS03-015,参数 n 的类型/单位/范围/默认值校验,边界值 + 非法值 + 默认值,int/个/3–8/5,NOT_RUN,Codex
+VR-OS03-015-02,EX-OS03-015,参数 m 的类型/单位/范围/默认值校验,边界值 + 非法值 + 默认值,int/类/2–4/3,NOT_RUN,Codex
+VR-OS03-015-03,EX-OS03-015,参数 request 的类型/单位/范围/默认值校验,边界值 + 非法值 + 默认值,"str/—/—–—/P0:3,3,0",NOT_RUN,Codex
+VR-OS03-015-05,EX-OS03-015,4 组参考用例误差在容差内,逐用例比对,4/4 一致,NOT_RUN,Codex
+VR-OS03-015-06,EX-OS03-015,重复运行结果确定,同输入运行 10 次,状态/数值完全一致,NOT_RUN,Codex
+VR-OS03-016-01,EX-OS03-016,参数 n 的类型/单位/范围/默认值校验,边界值 + 非法值 + 默认值,int/个/3–8/5,NOT_RUN,Codex
+VR-OS03-016-02,EX-OS03-016,参数 m 的类型/单位/范围/默认值校验,边界值 + 非法值 + 默认值,int/类/2–4/3,NOT_RUN,Codex
+VR-OS03-016-03,EX-OS03-016,参数 seq 的类型/单位/范围/默认值校验,边界值 + 非法值 + 默认值,"str/—/—–—/P1,P3,P4,P0,P2",NOT_RUN,Codex
+VR-OS03-016-05,EX-OS03-016,4 组参考用例误差在容差内,逐用例比对,4/4 一致,NOT_RUN,Codex
+VR-OS03-016-06,EX-OS03-016,重复运行结果确定,同输入运行 10 次,状态/数值完全一致,NOT_RUN,Codex
+VR-OS03-017-01,EX-OS03-017,参数 processes 的类型/单位/范围/默认值校验,边界值 + 非法值 + 默认值,int/个/3–8/6,NOT_RUN,Codex
+VR-OS03-017-02,EX-OS03-017,参数 resources 的类型/单位/范围/默认值校验,边界值 + 非法值 + 默认值,int/个/2–5/3,NOT_RUN,Codex
+VR-OS03-017-03,EX-OS03-017,参数 policy 的类型/单位/范围/默认值校验,边界值 + 非法值 + 默认值,enum/—/—–—/abort_one,NOT_RUN,Codex
+VR-OS03-017-05,EX-OS03-017,4 组参考用例误差在容差内,逐用例比对,4/4 一致,NOT_RUN,Codex
+VR-OS03-017-06,EX-OS03-017,重复运行结果确定,同输入运行 10 次,状态/数值完全一致,NOT_RUN,Codex

@@ -1,0 +1,9 @@
+animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-OS03-017,B01,0,30,30,初始,dead=false,资源分配图；系统运行中，未定期检测。,检测是在分配后找已经发生的死锁。,STEPPABLE,DESIGN_TIMING
+AN-OS03-017,B02,30,60,30,等待图,wait-for,单实例：把资源节点压掉，P→P 等待边。,等待图只含进程。,STEPPABLE,DESIGN_TIMING
+AN-OS03-017,B03,60,90,30,找环,cycle,P0→P1→P2→P0，环出现。,单实例等待图有环⇔死锁。,STEPPABLE,DESIGN_TIMING
+AN-OS03-017,B04,90,120,30,多实例化简,remaining nodes,Work=可用实例；找请求可满足的进程，释放其分配。,化简后仍有节点⇒死锁。,STEPPABLE,DESIGN_TIMING
+AN-OS03-017,B05,120,150,30,检测时机,tradeoff,每次请求都检测：开销大、延迟低；定期检测：开销小、可能晚发现。,按系统规模/死锁概率选。,STEPPABLE,DESIGN_TIMING
+AN-OS03-017,B06,150,180,30,解除 1,abort all/one,终止所有死锁进程：简单、代价大。,或逐个终止，直到环消失。,STEPPABLE,DESIGN_TIMING
+AN-OS03-017,B07,180,210,30,解除 2,preempt,资源抢占：选牺牲者、回滚、可能饥饿。,牺牲者选择看优先级/已执行量/剩余工作。,STEPPABLE,DESIGN_TIMING
+AN-OS03-017,B08,210,240,30,小结,safe,检测后必须解除；预防/避免在分配前。,检测≠预防。,STEPPABLE,DESIGN_TIMING

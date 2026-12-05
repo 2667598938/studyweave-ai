@@ -1,0 +1,9 @@
+animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-OS03-015,B01,0,30,30,初始,"Work=3,3,2","Available=(3,3,2)；Need=Max−Allocation；所有 Finish=false。",先算 Need，再做安全性检查。,STEPPABLE,DESIGN_TIMING
+AN-OS03-015,B02,30,60,30,找 P1,"Work=5,3,2","P1 Need=(1,2,2)≤Work；假设完成，Work+=(2,0,0)。",选一个 Need 不超过 Work 的进程。,STEPPABLE,DESIGN_TIMING
+AN-OS03-015,B03,60,90,30,找 P3,"Work=7,4,3","P3 Need=(0,1,1)≤Work；Work+=(2,1,1)。",释放后 Work 增大。,STEPPABLE,DESIGN_TIMING
+AN-OS03-015,B04,90,120,30,找 P4,"Work=7,4,5","P4 Need=(4,3,1)≤Work；Work+=(0,0,2)。",继续。,STEPPABLE,DESIGN_TIMING
+AN-OS03-015,B05,120,150,30,找 P0/P2,"seq=P1,P3,P4,P0,P2","P0 Need=(7,4,3)≤Work；Work+=(0,1,0)；P2 最后完成。",得到安全序列。,STEPPABLE,DESIGN_TIMING
+AN-OS03-015,B06,150,180,30,请求检查,try,"P0 请求 (3,3,0)：≤Need、≤Available；试分配后 Available=(0,0,2)。",试分配后跑安全性检查。,STEPPABLE,DESIGN_TIMING
+AN-OS03-015,B07,180,210,30,不安全,safe=false,"没有任何进程 Need≤(0,0,2)；安全性检查失败。",银行家拒绝/让 P0 等待，不真正分配。,STEPPABLE,DESIGN_TIMING
+AN-OS03-015,B08,210,240,30,小结,拒绝请求,安全⇒不会死锁（在最大需求声明前提下）；不安全≠已死锁。,先检查再分配。,STEPPABLE,DESIGN_TIMING

@@ -1,0 +1,9 @@
+animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-OS03-014,B01,0,30,30,初始,四条件=true,四条件全亮；系统高利用率但可能死锁。,预防就是至少拆掉一扇门。,STEPPABLE,DESIGN_TIMING
+AN-OS03-014,B02,30,60,30,拆互斥,mutex=false,SPOOLing 把打印机虚拟成共享；或只读共享。,互斥不是所有资源都能拆。,STEPPABLE,DESIGN_TIMING
+AN-OS03-014,B03,60,90,30,拆占有并等待,holdwait=false,进程启动前一次性申请全部资源；或先释放再申请。,资源利用率下降，可能饥饿。,STEPPABLE,DESIGN_TIMING
+AN-OS03-014,B04,90,120,30,拆不可抢占,preempt=false,允许抢占并回滚；只适合可保存状态。,回滚/切换开销高。,STEPPABLE,DESIGN_TIMING
+AN-OS03-014,B05,120,150,30,拆循环等待,cycle=false,资源全局编号，按递增顺序申请。,实现简单，但需重排资源。,STEPPABLE,DESIGN_TIMING
+AN-OS03-014,B06,150,180,30,案例：有序,no cycle,P1 先拿 R1 再 R2；P2 也先 R1 再 R2。,不会出现 P1 等 R2、P2 等 R1。,STEPPABLE,DESIGN_TIMING
+AN-OS03-014,B07,180,210,30,代价比较,util↓,一次性申请最保守；有序最常用；抢占最复杂。,预防是静态策略，可能在编译/启动时限制。,STEPPABLE,DESIGN_TIMING
+AN-OS03-014,B08,210,240,30,小结,safe,四条件去一即可；选代价可接受的那扇门。,预防 ≠ 避免；避免是运行时判定。,STEPPABLE,DESIGN_TIMING
