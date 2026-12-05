@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS06-002,B01,0,45,45,"low=1,high=7,mid=4",A[4]=25,A[4]=25,"low=1,high=7,mid=4",STEPPABLE,DESIGN_TIMING
+AN-DS06-002,B02,45,90,45,25>19，high=3,区间左移,区间左移,25>19，high=3,STEPPABLE,DESIGN_TIMING
+AN-DS06-002,B03,90,135,45,"low=1,high=3,mid=2",A[2]=13,A[2]=13,"low=1,high=3,mid=2",STEPPABLE,DESIGN_TIMING
+AN-DS06-002,B04,135,180,45,13<19，low=3,区间右移,区间右移,13<19，low=3,STEPPABLE,DESIGN_TIMING
+AN-DS06-002,B05,180,225,45,"low=3,high=3,mid=3",A[3]=19,A[3]=19,"low=3,high=3,mid=3",STEPPABLE,DESIGN_TIMING
+AN-DS06-002,B06,225,270,45,命中，返回 3,found,found,命中，返回 3,STEPPABLE,DESIGN_TIMING
+AN-DS06-002,B07,270,315,45,最多 3 次比较,ceil(log2 8)=3,ceil(log2 8)=3,最多 3 次比较,STEPPABLE,DESIGN_TIMING
+AN-DS06-002,B08,315,360,45,O(log n),done,done,O(log n),STEPPABLE,DESIGN_TIMING

@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS06-003,B01,0,45,45,取 mid=4 为根,root=4,root=4,取 mid=4 为根,STEPPABLE,DESIGN_TIMING
+AN-DS06-003,B02,45,90,45,左子区间 1..3，mid=2,depth2,depth2,左子区间 1..3，mid=2,STEPPABLE,DESIGN_TIMING
+AN-DS06-003,B03,90,135,45,右子区间 5..7，mid=6,depth2,depth2,右子区间 5..7，mid=6,STEPPABLE,DESIGN_TIMING
+AN-DS06-003,B04,135,180,45,"叶子 1,3,5,7",depth3,depth3,"叶子 1,3,5,7",STEPPABLE,DESIGN_TIMING
+AN-DS06-003,B05,180,225,45,"结点深度 1,2,2,3,3,3,3",depth,depth,"结点深度 1,2,2,3,3,3,3",STEPPABLE,DESIGN_TIMING
+AN-DS06-003,B06,225,270,45,ASL=17/7≈2.43,asl,asl,ASL=17/7≈2.43,STEPPABLE,DESIGN_TIMING
+AN-DS06-003,B07,270,315,45,树高 3=最坏比较,height3,height3,树高 3=最坏比较,STEPPABLE,DESIGN_TIMING
+AN-DS06-003,B08,315,360,45,判定树≠存储树,done,done,判定树≠存储树,STEPPABLE,DESIGN_TIMING

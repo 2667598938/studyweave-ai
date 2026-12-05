@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS06-006,B01,0,45,45,从根 25 开始,node=25,node=25,从根 25 开始,STEPPABLE,DESIGN_TIMING
+AN-DS06-006,B02,45,90,45,31>25，走右子树,right,right,31>25，走右子树,STEPPABLE,DESIGN_TIMING
+AN-DS06-006,B03,90,135,45,到 35,node=35,node=35,到 35,STEPPABLE,DESIGN_TIMING
+AN-DS06-006,B04,135,180,45,31<35，走左子树,left,left,31<35，走左子树,STEPPABLE,DESIGN_TIMING
+AN-DS06-006,B05,180,225,45,到 31，命中,cmp=3,cmp=3,到 31，命中,STEPPABLE,DESIGN_TIMING
+AN-DS06-006,B06,225,270,45,若查 40，走到空失败,fail,fail,若查 40，走到空失败,STEPPABLE,DESIGN_TIMING
+AN-DS06-006,B07,270,315,45,平均 O(log n),avg,avg,平均 O(log n),STEPPABLE,DESIGN_TIMING
+AN-DS06-006,B08,315,360,45,退化链 O(n),worst,worst,退化链 O(n),STEPPABLE,DESIGN_TIMING

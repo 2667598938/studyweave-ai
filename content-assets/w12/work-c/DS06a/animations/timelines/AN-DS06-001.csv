@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS06-001,B01,0,45,45,key=19，从 i=1 开始,i=1,i=1,key=19，从 i=1 开始,STEPPABLE,DESIGN_TIMING
+AN-DS06-001,B02,45,90,45,7≠19，i++,cmp=1,cmp=1,7≠19，i++,STEPPABLE,DESIGN_TIMING
+AN-DS06-001,B03,90,135,45,13≠19，i++,cmp=2,cmp=2,13≠19，i++,STEPPABLE,DESIGN_TIMING
+AN-DS06-001,B04,135,180,45,19=19，命中,cmp=3,cmp=3,19=19，命中,STEPPABLE,DESIGN_TIMING
+AN-DS06-001,B05,180,225,45,返回下标 3,found,found,返回下标 3,STEPPABLE,DESIGN_TIMING
+AN-DS06-001,B06,225,270,45,若查 40，比较 5 次失败,fail,fail,若查 40，比较 5 次失败,STEPPABLE,DESIGN_TIMING
+AN-DS06-001,B07,270,315,45,最坏 Θ(n),Θ(n),Θ(n),最坏 Θ(n),STEPPABLE,DESIGN_TIMING
+AN-DS06-001,B08,315,360,45,哨兵只省边界判断,done,done,哨兵只省边界判断,STEPPABLE,DESIGN_TIMING

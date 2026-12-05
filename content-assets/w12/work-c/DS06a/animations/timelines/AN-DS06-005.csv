@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS06-005,B01,0,45,45,5 元素等概率 p=1/5,p=0.2,p=0.2,5 元素等概率 p=1/5,STEPPABLE,DESIGN_TIMING
+AN-DS06-005,B02,45,90,45,"c=1,2,3,4,5",c,c,"c=1,2,3,4,5",STEPPABLE,DESIGN_TIMING
+AN-DS06-005,B03,90,135,45,逐项乘加,Σpc,Σpc,逐项乘加,STEPPABLE,DESIGN_TIMING
+AN-DS06-005,B04,135,180,45,ASL=3,asl=3,asl=3,ASL=3,STEPPABLE,DESIGN_TIMING
+AN-DS06-005,B05,180,225,45,不成功 ASL=5,fail,fail,不成功 ASL=5,STEPPABLE,DESIGN_TIMING
+AN-DS06-005,B06,225,270,45,概率不等时加权,weighted,weighted,概率不等时加权,STEPPABLE,DESIGN_TIMING
+AN-DS06-005,B07,270,315,45,ASL 不是最坏次数,not worst,not worst,ASL 不是最坏次数,STEPPABLE,DESIGN_TIMING
+AN-DS06-005,B08,315,360,45,总结期望值,done,done,总结期望值,STEPPABLE,DESIGN_TIMING

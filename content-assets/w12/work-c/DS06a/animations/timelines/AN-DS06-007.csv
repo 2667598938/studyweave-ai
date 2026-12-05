@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS06-007,B01,0,45,45,插入28，从根25,25,25,插入28，从根25,STEPPABLE,DESIGN_TIMING
+AN-DS06-007,B02,45,90,45,28>25 往右,right,right,28>25 往右,STEPPABLE,DESIGN_TIMING
+AN-DS06-007,B03,90,135,45,到35，28<35 往左,left,left,到35，28<35 往左,STEPPABLE,DESIGN_TIMING
+AN-DS06-007,B04,135,180,45,左空，挂28,inserted,inserted,左空，挂28,STEPPABLE,DESIGN_TIMING
+AN-DS06-007,B05,180,225,45,删除叶20：直接摘链,leaf,leaf,删除叶20：直接摘链,STEPPABLE,DESIGN_TIMING
+AN-DS06-007,B06,225,270,45,删除单孩子15：孩子顶替,one child,one child,删除单孩子15：孩子顶替,STEPPABLE,DESIGN_TIMING
+AN-DS06-007,B07,270,315,45,删除双孩子25：后继28替换,two child,two child,删除双孩子25：后继28替换,STEPPABLE,DESIGN_TIMING
+AN-DS06-007,B08,315,360,45,双孩子口径待 Work B,pending,pending,双孩子口径待 Work B,STEPPABLE,DESIGN_TIMING

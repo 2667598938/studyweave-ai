@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS06-004,B01,0,45,45,"索引 [25,50,75]",index,index,"索引 [25,50,75]",STEPPABLE,DESIGN_TIMING
+AN-DS06-004,B02,45,90,45,key=38≤50，定位块2,block=2,block=2,key=38≤50，定位块2,STEPPABLE,DESIGN_TIMING
+AN-DS06-004,B03,90,135,45,索引比较 2 次,idx_cmp=2,idx_cmp=2,索引比较 2 次,STEPPABLE,DESIGN_TIMING
+AN-DS06-004,B04,135,180,45,进入块2顺序查,in block,in block,进入块2顺序查,STEPPABLE,DESIGN_TIMING
+AN-DS06-004,B05,180,225,45,块内比较直到 38,in_cmp,in_cmp,块内比较直到 38,STEPPABLE,DESIGN_TIMING
+AN-DS06-004,B06,225,270,45,命中或块内失败,found,found,命中或块内失败,STEPPABLE,DESIGN_TIMING
+AN-DS06-004,B07,270,315,45,总比较=索引+块内,total,total,总比较=索引+块内,STEPPABLE,DESIGN_TIMING
+AN-DS06-004,B08,315,360,45,块长取 √n 折中,done,done,块长取 √n 折中,STEPPABLE,DESIGN_TIMING

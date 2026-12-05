@@ -1,0 +1,313 @@
+{
+ "schema": "w12a-ds06-reference-cases/v1",
+ "cases": [
+  {
+   "case_id": "RC-DS06-001-1",
+   "experiment_id": "EX-DS06-001",
+   "knowledge_id": "K-DS06-001",
+   "case_type": "REFERENCE",
+   "inputs": "5,19,1",
+   "expected": "3 次命中",
+   "derivation": "linear scan; count comparisons; success/failure",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS06-001-2",
+   "experiment_id": "EX-DS06-001",
+   "knowledge_id": "K-DS06-001",
+   "case_type": "REFERENCE",
+   "inputs": "5,40,1",
+   "expected": "5 次失败",
+   "derivation": "linear scan; count comparisons; success/failure",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS06-001-3",
+   "experiment_id": "EX-DS06-001",
+   "knowledge_id": "K-DS06-001",
+   "case_type": "REFERENCE",
+   "inputs": "8,31,1",
+   "expected": "按表模拟",
+   "derivation": "linear scan; count comparisons; success/failure",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS06-001-4",
+   "experiment_id": "EX-DS06-001",
+   "knowledge_id": "K-DS06-001",
+   "case_type": "BOUNDARY",
+   "inputs": "空表直接失败；哨兵版本比较次数口径需统一。",
+   "expected": "按指导书边界规则拒绝或单独处理",
+   "derivation": "linear scan; count comparisons; success/failure",
+   "source": "INTERNAL_RECONSTRUCT",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS06-002-1",
+   "experiment_id": "EX-DS06-002",
+   "knowledge_id": "K-DS06-002",
+   "case_type": "REFERENCE",
+   "inputs": "7,19,1",
+   "expected": "3 次命中",
+   "derivation": "low/high/mid; halve interval each comparison",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS06-002-2",
+   "experiment_id": "EX-DS06-002",
+   "knowledge_id": "K-DS06-002",
+   "case_type": "REFERENCE",
+   "inputs": "7,50,1",
+   "expected": "3 次失败",
+   "derivation": "low/high/mid; halve interval each comparison",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS06-002-3",
+   "experiment_id": "EX-DS06-002",
+   "knowledge_id": "K-DS06-002",
+   "case_type": "REFERENCE",
+   "inputs": "8,31,1",
+   "expected": "按表模拟",
+   "derivation": "low/high/mid; halve interval each comparison",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS06-002-4",
+   "experiment_id": "EX-DS06-002",
+   "knowledge_id": "K-DS06-002",
+   "case_type": "BOUNDARY",
+   "inputs": "空表失败；low>high 终止；mid 取整口径统一。",
+   "expected": "按指导书边界规则拒绝或单独处理",
+   "derivation": "low/high/mid; halve interval each comparison",
+   "source": "INTERNAL_RECONSTRUCT",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS06-003-1",
+   "experiment_id": "EX-DS06-003",
+   "knowledge_id": "K-DS06-003",
+   "case_type": "REFERENCE",
+   "inputs": "7,1",
+   "expected": "ASL 17/7",
+   "derivation": "binary search comparison tree; depth = comparisons; ASL weighted depth",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS06-003-2",
+   "experiment_id": "EX-DS06-003",
+   "knowledge_id": "K-DS06-003",
+   "case_type": "REFERENCE",
+   "inputs": "8,1",
+   "expected": "按树计算",
+   "derivation": "binary search comparison tree; depth = comparisons; ASL weighted depth",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS06-003-3",
+   "experiment_id": "EX-DS06-003",
+   "knowledge_id": "K-DS06-003",
+   "case_type": "REFERENCE",
+   "inputs": "15,1",
+   "expected": "树高4",
+   "derivation": "binary search comparison tree; depth = comparisons; ASL weighted depth",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS06-003-4",
+   "experiment_id": "EX-DS06-003",
+   "knowledge_id": "K-DS06-003",
+   "case_type": "BOUNDARY",
+   "inputs": "n 非 2^k−1 时树不完全；失败结点另计。",
+   "expected": "按指导书边界规则拒绝或单独处理",
+   "derivation": "binary search comparison tree; depth = comparisons; ASL weighted depth",
+   "source": "INTERNAL_RECONSTRUCT",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS06-004-1",
+   "experiment_id": "EX-DS06-004",
+   "knowledge_id": "K-DS06-004",
+   "case_type": "REFERENCE",
+   "inputs": "15,3,38",
+   "expected": "块2命中",
+   "derivation": "index table of block maxima + sequential scan within block",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS06-004-2",
+   "experiment_id": "EX-DS06-004",
+   "knowledge_id": "K-DS06-004",
+   "case_type": "REFERENCE",
+   "inputs": "15,3,80",
+   "expected": "块3/失败",
+   "derivation": "index table of block maxima + sequential scan within block",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS06-004-3",
+   "experiment_id": "EX-DS06-004",
+   "knowledge_id": "K-DS06-004",
+   "case_type": "REFERENCE",
+   "inputs": "20,4,55",
+   "expected": "按表模拟",
+   "derivation": "index table of block maxima + sequential scan within block",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS06-004-4",
+   "experiment_id": "EX-DS06-004",
+   "knowledge_id": "K-DS06-004",
+   "case_type": "BOUNDARY",
+   "inputs": "块内为空/索引不等长需规则；key 大于所有块最大值直接失败。",
+   "expected": "按指导书边界规则拒绝或单独处理",
+   "derivation": "index table of block maxima + sequential scan within block",
+   "source": "INTERNAL_RECONSTRUCT",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS06-005-1",
+   "experiment_id": "EX-DS06-005",
+   "knowledge_id": "K-DS06-005",
+   "case_type": "REFERENCE",
+   "inputs": "5,1,1",
+   "expected": "3",
+   "derivation": "sum p_i*c_i; equal probability and arbitrary weights",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS06-005-2",
+   "experiment_id": "EX-DS06-005",
+   "knowledge_id": "K-DS06-005",
+   "case_type": "REFERENCE",
+   "inputs": "5,2,1",
+   "expected": "按权重",
+   "derivation": "sum p_i*c_i; equal probability and arbitrary weights",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS06-005-3",
+   "experiment_id": "EX-DS06-005",
+   "knowledge_id": "K-DS06-005",
+   "case_type": "REFERENCE",
+   "inputs": "8,1,1",
+   "expected": "4.5",
+   "derivation": "sum p_i*c_i; equal probability and arbitrary weights",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS06-005-4",
+   "experiment_id": "EX-DS06-005",
+   "knowledge_id": "K-DS06-005",
+   "case_type": "BOUNDARY",
+   "inputs": "概率和必须为1；不成功 ASL 依赖判定树/探测规则。",
+   "expected": "按指导书边界规则拒绝或单独处理",
+   "derivation": "sum p_i*c_i; equal probability and arbitrary weights",
+   "source": "INTERNAL_RECONSTRUCT",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS06-006-1",
+   "experiment_id": "EX-DS06-006",
+   "knowledge_id": "K-DS06-006",
+   "case_type": "REFERENCE",
+   "inputs": "7,31,1",
+   "expected": "3 次命中",
+   "derivation": "binary search tree; left<root<right; path comparisons",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS06-006-2",
+   "experiment_id": "EX-DS06-006",
+   "knowledge_id": "K-DS06-006",
+   "case_type": "REFERENCE",
+   "inputs": "7,40,1",
+   "expected": "失败",
+   "derivation": "binary search tree; left<root<right; path comparisons",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS06-006-3",
+   "experiment_id": "EX-DS06-006",
+   "knowledge_id": "K-DS06-006",
+   "case_type": "REFERENCE",
+   "inputs": "8,19,1",
+   "expected": "按树模拟",
+   "derivation": "binary search tree; left<root<right; path comparisons",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS06-006-4",
+   "experiment_id": "EX-DS06-006",
+   "knowledge_id": "K-DS06-006",
+   "case_type": "BOUNDARY",
+   "inputs": "空树失败；重复关键字口径需统一；退化树最坏 n。",
+   "expected": "按指导书边界规则拒绝或单独处理",
+   "derivation": "binary search tree; left<root<right; path comparisons",
+   "source": "INTERNAL_RECONSTRUCT",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS06-007-1",
+   "experiment_id": "EX-DS06-007",
+   "knowledge_id": "K-DS06-007",
+   "case_type": "REFERENCE",
+   "inputs": "7,28,1",
+   "expected": "插入成功",
+   "derivation": "insert at null after search; delete leaf/one-child/two-child",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS06-007-2",
+   "experiment_id": "EX-DS06-007",
+   "knowledge_id": "K-DS06-007",
+   "case_type": "REFERENCE",
+   "inputs": "7,20,2",
+   "expected": "删除叶",
+   "derivation": "insert at null after search; delete leaf/one-child/two-child",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS06-007-3",
+   "experiment_id": "EX-DS06-007",
+   "knowledge_id": "K-DS06-007",
+   "case_type": "REFERENCE",
+   "inputs": "7,25,3",
+   "expected": "双孩子待Work B",
+   "derivation": "insert at null after search; delete leaf/one-child/two-child",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS06-007-4",
+   "experiment_id": "EX-DS06-007",
+   "knowledge_id": "K-DS06-007",
+   "case_type": "BOUNDARY",
+   "inputs": "双孩子替换前驱/后继均可但需统一；删除后必须保持 BST 中序有序。",
+   "expected": "按指导书边界规则拒绝或单独处理",
+   "derivation": "insert at null after search; delete leaf/one-child/two-child",
+   "source": "INTERNAL_RECONSTRUCT",
+   "review": "NOT_REVIEWED"
+  }
+ ]
+}
