@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS05-010,B01,0,45,45,访问 A，压栈,stack=[A],stack=[A],访问 A，压栈,STEPPABLE,DESIGN_TIMING
+AN-DS05-010,B02,45,90,45,进入 B,"stack=[A,B]","stack=[A,B]",进入 B,STEPPABLE,DESIGN_TIMING
+AN-DS05-010,B03,90,135,45,进入 D,"stack=[A,B,D]","stack=[A,B,D]",进入 D,STEPPABLE,DESIGN_TIMING
+AN-DS05-010,B04,135,180,45,D 无未访问邻居，回溯,pop D,pop D,D 无未访问邻居，回溯,STEPPABLE,DESIGN_TIMING
+AN-DS05-010,B05,180,225,45,回 B，无其他邻居,pop B,pop B,回 B，无其他邻居,STEPPABLE,DESIGN_TIMING
+AN-DS05-010,B06,225,270,45,回 A，进入 C,"stack=[A,C]","stack=[A,C]",回 A，进入 C,STEPPABLE,DESIGN_TIMING
+AN-DS05-010,B07,270,315,45,C 的 D 已访问,pop C,pop C,C 的 D 已访问,STEPPABLE,DESIGN_TIMING
+AN-DS05-010,B08,315,360,45,"序列 A,B,D,C",done,done,"序列 A,B,D,C",STEPPABLE,DESIGN_TIMING

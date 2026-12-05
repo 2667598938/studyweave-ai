@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS05-008,B01,0,45,45,建 3 个顶点结点,V=3,V=3,建 3 个顶点结点,STEPPABLE,DESIGN_TIMING
+AN-DS05-008,B02,45,90,45,AB 建 1 个边结点,node1,node1,AB 建 1 个边结点,STEPPABLE,DESIGN_TIMING
+AN-DS05-008,B03,90,135,45,A 的 firstedge 挂 AB,A→AB,A→AB,A 的 firstedge 挂 AB,STEPPABLE,DESIGN_TIMING
+AN-DS05-008,B04,135,180,45,B 的 firstedge 挂 AB,B→AB,B→AB,B 的 firstedge 挂 AB,STEPPABLE,DESIGN_TIMING
+AN-DS05-008,B05,180,225,45,AC、BC 各 1 个结点,nodes=3,nodes=3,AC、BC 各 1 个结点,STEPPABLE,DESIGN_TIMING
+AN-DS05-008,B06,225,270,45,每条边只 1 份,E nodes,E nodes,每条边只 1 份,STEPPABLE,DESIGN_TIMING
+AN-DS05-008,B07,270,315,45,查 A 的边：沿链,O(deg),O(deg),查 A 的边：沿链,STEPPABLE,DESIGN_TIMING
+AN-DS05-008,B08,315,360,45,总结 O(V+E),done,done,总结 O(V+E),STEPPABLE,DESIGN_TIMING

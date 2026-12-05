@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS05-012,B01,0,45,45,S={A}，候选 AB1/AC4,S={A},S={A},S={A}，候选 AB1/AC4,STEPPABLE,DESIGN_TIMING
+AN-DS05-012,B02,45,90,45,选 AB1,"S={A,B},total=1","S={A,B},total=1",选 AB1,STEPPABLE,DESIGN_TIMING
+AN-DS05-012,B03,90,135,45,更新候选 BC2/BD5/AC4,cut,cut,更新候选 BC2/BD5/AC4,STEPPABLE,DESIGN_TIMING
+AN-DS05-012,B04,135,180,45,选 BC2,"S={A,B,C},total=3","S={A,B,C},total=3",选 BC2,STEPPABLE,DESIGN_TIMING
+AN-DS05-012,B05,180,225,45,更新候选 CD1/BD5,cut,cut,更新候选 CD1/BD5,STEPPABLE,DESIGN_TIMING
+AN-DS05-012,B06,225,270,45,选 CD1,"S=all,total=4","S=all,total=4",选 CD1,STEPPABLE,DESIGN_TIMING
+AN-DS05-012,B07,270,315,45,"MST 边 AB,BC,CD",done,done,"MST 边 AB,BC,CD",STEPPABLE,DESIGN_TIMING
+AN-DS05-012,B08,315,360,45,总结跨割最小,done,done,总结跨割最小,STEPPABLE,DESIGN_TIMING

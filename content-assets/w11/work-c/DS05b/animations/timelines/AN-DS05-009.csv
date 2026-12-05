@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS05-009,B01,0,45,45,A 入队，dist0,queue=[A],queue=[A],A 入队，dist0,STEPPABLE,DESIGN_TIMING
+AN-DS05-009,B02,45,90,45,"A 出队，B,C 入队","queue=[B,C]","queue=[B,C]","A 出队，B,C 入队",STEPPABLE,DESIGN_TIMING
+AN-DS05-009,B03,90,135,45,B 出队，D 入队,"queue=[C,D]","queue=[C,D]",B 出队，D 入队,STEPPABLE,DESIGN_TIMING
+AN-DS05-009,B04,135,180,45,C 出队，D 已访问,queue=[D],queue=[D],C 出队，D 已访问,STEPPABLE,DESIGN_TIMING
+AN-DS05-009,B05,180,225,45,D 出队,queue=[],queue=[],D 出队,STEPPABLE,DESIGN_TIMING
+AN-DS05-009,B06,225,270,45,"序列 A,B,C,D",done,done,"序列 A,B,C,D",STEPPABLE,DESIGN_TIMING
+AN-DS05-009,B07,270,315,45,"dist:0,1,1,2",shortest,shortest,"dist:0,1,1,2",STEPPABLE,DESIGN_TIMING
+AN-DS05-009,B08,315,360,45,总结队列+标记,done,done,总结队列+标记,STEPPABLE,DESIGN_TIMING

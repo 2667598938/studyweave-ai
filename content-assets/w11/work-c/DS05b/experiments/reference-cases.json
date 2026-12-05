@@ -1,0 +1,269 @@
+{
+ "schema": "w11b-ds05-reference-cases/v1",
+ "cases": [
+  {
+   "case_id": "RC-DS05-008-1",
+   "experiment_id": "EX-DS05-008",
+   "knowledge_id": "K-DS05-008",
+   "case_type": "REFERENCE",
+   "inputs": "3,3,1",
+   "expected": "3 个边结点",
+   "derivation": "one edge node per undirected edge; vertex firstedge; ilink/jlink endpoint chains",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS05-008-2",
+   "experiment_id": "EX-DS05-008",
+   "knowledge_id": "K-DS05-008",
+   "case_type": "REFERENCE",
+   "inputs": "4,4,1",
+   "expected": "4 个边结点",
+   "derivation": "one edge node per undirected edge; vertex firstedge; ilink/jlink endpoint chains",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS05-008-3",
+   "experiment_id": "EX-DS05-008",
+   "knowledge_id": "K-DS05-008",
+   "case_type": "REFERENCE",
+   "inputs": "5,6,1",
+   "expected": "6 个边结点",
+   "derivation": "one edge node per undirected edge; vertex firstedge; ilink/jlink endpoint chains",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS05-008-4",
+   "experiment_id": "EX-DS05-008",
+   "knowledge_id": "K-DS05-008",
+   "case_type": "BOUNDARY",
+   "inputs": "孤立点 firstedge 为空；自环需特殊处理。",
+   "expected": "按指导书边界规则拒绝或单独处理",
+   "derivation": "one edge node per undirected edge; vertex firstedge; ilink/jlink endpoint chains",
+   "source": "INTERNAL_RECONSTRUCT",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS05-009-1",
+   "experiment_id": "EX-DS05-009",
+   "knowledge_id": "K-DS05-009",
+   "case_type": "REFERENCE",
+   "inputs": "4,4,1",
+   "expected": "A,B,C,D",
+   "derivation": "queue + visited; enqueue neighbors not visited",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS05-009-2",
+   "experiment_id": "EX-DS05-009",
+   "knowledge_id": "K-DS05-009",
+   "case_type": "REFERENCE",
+   "inputs": "5,5,1",
+   "expected": "A,B,C,D,E",
+   "derivation": "queue + visited; enqueue neighbors not visited",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS05-009-3",
+   "experiment_id": "EX-DS05-009",
+   "knowledge_id": "K-DS05-009",
+   "case_type": "REFERENCE",
+   "inputs": "3,2,1",
+   "expected": "A,B,C",
+   "derivation": "queue + visited; enqueue neighbors not visited",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS05-009-4",
+   "experiment_id": "EX-DS05-009",
+   "knowledge_id": "K-DS05-009",
+   "case_type": "BOUNDARY",
+   "inputs": "不连通图：BFS 只覆盖源点分量；需再选未访问源。",
+   "expected": "按指导书边界规则拒绝或单独处理",
+   "derivation": "queue + visited; enqueue neighbors not visited",
+   "source": "INTERNAL_RECONSTRUCT",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS05-010-1",
+   "experiment_id": "EX-DS05-010",
+   "knowledge_id": "K-DS05-010",
+   "case_type": "REFERENCE",
+   "inputs": "4,4,1",
+   "expected": "A,B,D,C",
+   "derivation": "dfs(u): visit; for each unvisited neighbor recurse",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS05-010-2",
+   "experiment_id": "EX-DS05-010",
+   "knowledge_id": "K-DS05-010",
+   "case_type": "REFERENCE",
+   "inputs": "5,5,1",
+   "expected": "A,B,C,D,E",
+   "derivation": "dfs(u): visit; for each unvisited neighbor recurse",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS05-010-3",
+   "experiment_id": "EX-DS05-010",
+   "knowledge_id": "K-DS05-010",
+   "case_type": "REFERENCE",
+   "inputs": "3,2,1",
+   "expected": "A,B,C",
+   "derivation": "dfs(u): visit; for each unvisited neighbor recurse",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS05-010-4",
+   "experiment_id": "EX-DS05-010",
+   "knowledge_id": "K-DS05-010",
+   "case_type": "BOUNDARY",
+   "inputs": "不连通图需对每个未访问点再 DFS；递归深度 O(V)。",
+   "expected": "按指导书边界规则拒绝或单独处理",
+   "derivation": "dfs(u): visit; for each unvisited neighbor recurse",
+   "source": "INTERNAL_RECONSTRUCT",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS05-011-1",
+   "experiment_id": "EX-DS05-011",
+   "knowledge_id": "K-DS05-011",
+   "case_type": "REFERENCE",
+   "inputs": "4,5,1",
+   "expected": "3 边生成树",
+   "derivation": "connected + n-1 edges + acyclic; spanning forest for disconnected",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS05-011-2",
+   "experiment_id": "EX-DS05-011",
+   "knowledge_id": "K-DS05-011",
+   "case_type": "REFERENCE",
+   "inputs": "5,6,1",
+   "expected": "4 边生成树",
+   "derivation": "connected + n-1 edges + acyclic; spanning forest for disconnected",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS05-011-3",
+   "experiment_id": "EX-DS05-011",
+   "knowledge_id": "K-DS05-011",
+   "case_type": "REFERENCE",
+   "inputs": "4,3,1",
+   "expected": "恰为树",
+   "derivation": "connected + n-1 edges + acyclic; spanning forest for disconnected",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS05-011-4",
+   "experiment_id": "EX-DS05-011",
+   "knowledge_id": "K-DS05-011",
+   "case_type": "BOUNDARY",
+   "inputs": "非连通图只能生成森林；n=1 生成树 0 边。",
+   "expected": "按指导书边界规则拒绝或单独处理",
+   "derivation": "connected + n-1 edges + acyclic; spanning forest for disconnected",
+   "source": "INTERNAL_RECONSTRUCT",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS05-012-1",
+   "experiment_id": "EX-DS05-012",
+   "knowledge_id": "K-DS05-012",
+   "case_type": "REFERENCE",
+   "inputs": "4,5,1",
+   "expected": "AB1,BC2,CD1=4",
+   "derivation": "S={s}; pick min crossing edge; add vertex; repeat",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS05-012-2",
+   "experiment_id": "EX-DS05-012",
+   "knowledge_id": "K-DS05-012",
+   "case_type": "REFERENCE",
+   "inputs": "4,5,2",
+   "expected": "同 MST 总权4",
+   "derivation": "S={s}; pick min crossing edge; add vertex; repeat",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS05-012-3",
+   "experiment_id": "EX-DS05-012",
+   "knowledge_id": "K-DS05-012",
+   "case_type": "REFERENCE",
+   "inputs": "5,6,1",
+   "expected": "按图模拟",
+   "derivation": "S={s}; pick min crossing edge; add vertex; repeat",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS05-012-4",
+   "experiment_id": "EX-DS05-012",
+   "knowledge_id": "K-DS05-012",
+   "case_type": "BOUNDARY",
+   "inputs": "非连通图无 MST；负权可用但需另论。",
+   "expected": "按指导书边界规则拒绝或单独处理",
+   "derivation": "S={s}; pick min crossing edge; add vertex; repeat",
+   "source": "INTERNAL_RECONSTRUCT",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS05-013-1",
+   "experiment_id": "EX-DS05-013",
+   "knowledge_id": "K-DS05-013",
+   "case_type": "REFERENCE",
+   "inputs": "4,5,1",
+   "expected": "AB1,CD1,BC2=4",
+   "derivation": "sort edges; union-find; take if different sets; stop n-1",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS05-013-2",
+   "experiment_id": "EX-DS05-013",
+   "knowledge_id": "K-DS05-013",
+   "case_type": "REFERENCE",
+   "inputs": "5,6,1",
+   "expected": "按图模拟",
+   "derivation": "sort edges; union-find; take if different sets; stop n-1",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS05-013-3",
+   "experiment_id": "EX-DS05-013",
+   "knowledge_id": "K-DS05-013",
+   "case_type": "REFERENCE",
+   "inputs": "4,4,1",
+   "expected": "可能需跳过环边",
+   "derivation": "sort edges; union-find; take if different sets; stop n-1",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS05-013-4",
+   "experiment_id": "EX-DS05-013",
+   "knowledge_id": "K-DS05-013",
+   "case_type": "BOUNDARY",
+   "inputs": "非连通图得最小生成森林；负权仍可排序。",
+   "expected": "按指导书边界规则拒绝或单独处理",
+   "derivation": "sort edges; union-find; take if different sets; stop n-1",
+   "source": "INTERNAL_RECONSTRUCT",
+   "review": "NOT_REVIEWED"
+  }
+ ]
+}

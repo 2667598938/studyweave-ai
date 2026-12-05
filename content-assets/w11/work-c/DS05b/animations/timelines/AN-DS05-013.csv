@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS05-013,B01,0,45,45,"排序：1,1,2,4,5",sorted,sorted,"排序：1,1,2,4,5",STEPPABLE,DESIGN_TIMING
+AN-DS05-013,B02,45,90,45,选 AB1，合并 A/B,taken=1,taken=1,选 AB1，合并 A/B,STEPPABLE,DESIGN_TIMING
+AN-DS05-013,B03,90,135,45,选 CD1，合并 C/D,taken=2,taken=2,选 CD1，合并 C/D,STEPPABLE,DESIGN_TIMING
+AN-DS05-013,B04,135,180,45,"选 BC2，合并 {A,B}/{C,D}",taken=3,taken=3,"选 BC2，合并 {A,B}/{C,D}",STEPPABLE,DESIGN_TIMING
+AN-DS05-013,B05,180,225,45,已选 3=n−1，停止,done,done,已选 3=n−1，停止,STEPPABLE,DESIGN_TIMING
+AN-DS05-013,B06,225,270,45,总权 1+1+2=4,total4,total4,总权 1+1+2=4,STEPPABLE,DESIGN_TIMING
+AN-DS05-013,B07,270,315,45,AC4/BD5 会成环，跳过,skip,skip,AC4/BD5 会成环，跳过,STEPPABLE,DESIGN_TIMING
+AN-DS05-013,B08,315,360,45,总结排序+并查集,done,done,总结排序+并查集,STEPPABLE,DESIGN_TIMING
