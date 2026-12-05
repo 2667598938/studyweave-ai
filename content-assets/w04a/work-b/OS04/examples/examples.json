@@ -1,0 +1,334 @@
+{
+  "schema": "sw.examples.v1",
+  "pack_id": "W04a-408-OS04",
+  "items": [
+    {
+      "example_id": "E-OS04-001-01",
+      "knowledge_id": "K-OS04-001",
+      "title": "K-OS04-001 基址例题",
+      "prompt": "base=1000,limit=500,LA=300，求 PA；LA=600 呢？",
+      "answer": "PA=1300；LA=600 越界，不生成物理地址。",
+      "solution_steps": [
+        "PA=1300",
+        "LA=600 越界，不生成物理地址"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-001-02",
+      "knowledge_id": "K-OS04-001",
+      "title": "K-OS04-001 容量例题",
+      "prompt": "32 位逻辑地址、按字节编址，地址空间多大？4 KiB 页偏移几位？",
+      "answer": "4 GiB；偏移 12 位。",
+      "solution_steps": [
+        "4 GiB",
+        "偏移 12 位"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-001-03",
+      "knowledge_id": "K-OS04-001",
+      "title": "K-OS04-001 拆分例题",
+      "prompt": "页大小 4 KiB，LA=0x12345，页号与偏移？",
+      "answer": "页号 0x12，偏移 0x345。",
+      "solution_steps": [
+        "页号 0x12，偏移 0x345"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-001-04",
+      "knowledge_id": "K-OS04-001",
+      "title": "K-OS04-001 切换例题",
+      "prompt": "进程切换为什么必须换 base/limit？",
+      "answer": "否则新进程逻辑地址落入旧进程物理区，隔离失效。",
+      "solution_steps": [
+        "否则新进程逻辑地址落入旧进程物理区，隔离失效"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-002-01",
+      "knowledge_id": "K-OS04-002",
+      "title": "K-OS04-002 静态例题",
+      "prompt": "装入 base=1000，指令地址 200；静态重定位后是多少？",
+      "answer": "1200，装入时改写指令。",
+      "solution_steps": [
+        "1200，装入时改写指令"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-002-02",
+      "knowledge_id": "K-OS04-002",
+      "title": "K-OS04-002 动态例题",
+      "prompt": "同上动态重定位，运行时 PA 是多少？",
+      "answer": "1200，指令仍为 200。",
+      "solution_steps": [
+        "1200，指令仍为 200"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-002-03",
+      "knowledge_id": "K-OS04-002",
+      "title": "K-OS04-002 换入例题",
+      "prompt": "从 base=1000 换到 5000，静态/动态各做什么？",
+      "answer": "静态改所有绝对地址或重装；动态只改基址寄存器。",
+      "solution_steps": [
+        "静态改所有绝对地址或重装",
+        "动态只改基址寄存器"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-002-04",
+      "knowledge_id": "K-OS04-002",
+      "title": "K-OS04-002 重定位表例题",
+      "prompt": "重定位表为什么只标地址引用？",
+      "answer": "普通常量改了会破坏语义，只有地址需随基址调整。",
+      "solution_steps": [
+        "普通常量改了会破坏语义，只有地址需随基址调整"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-003-01",
+      "knowledge_id": "K-OS04-003",
+      "title": "K-OS04-003 越界例题",
+      "prompt": "base=1000,limit=500,LA=600 属于什么异常？",
+      "answer": "越界，地址超出进程范围。",
+      "solution_steps": [
+        "越界，地址超出进程范围"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-003-02",
+      "knowledge_id": "K-OS04-003",
+      "title": "K-OS04-003 权限例题",
+      "prompt": "P=1,R/W=0,U/S=1,NX=0，用户写会怎样？",
+      "answer": "保护异常：只读页不允许写。",
+      "solution_steps": [
+        "保护异常：只读页不允许写"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-003-03",
+      "knowledge_id": "K-OS04-003",
+      "title": "K-OS04-003 缺页例题",
+      "prompt": "P=0 一定是越界吗？",
+      "answer": "不一定；页号合法但未装入是缺页，可调入。",
+      "solution_steps": [
+        "不一定",
+        "页号合法但未装入是缺页，可调入"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-003-04",
+      "knowledge_id": "K-OS04-003",
+      "title": "K-OS04-003 COW例题",
+      "prompt": "fork 后子进程写共享只读页会怎样？",
+      "answer": "保护异常；内核复制新页并改可写，返回重试。",
+      "solution_steps": [
+        "保护异常",
+        "内核复制新页并改可写，返回重试"
+      ],
+      "difficulty": "HARD",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-004-01",
+      "knowledge_id": "K-OS04-004",
+      "title": "K-OS04-004 碎片例题",
+      "prompt": "固定分区 200/300/500，需求 180/250/480，内部碎片多少？",
+      "answer": "20+50+20=90 KB。",
+      "solution_steps": [
+        "20+50+20=90 KB"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-004-02",
+      "knowledge_id": "K-OS04-004",
+      "title": "K-OS04-004 首次例题",
+      "prompt": "空闲 [100,50],[200,30],[300,80]，需 70，首次适应选哪块？",
+      "answer": "[300,80]，剩 [370,10]（若达阈值）。",
+      "solution_steps": [
+        "[300,80]，剩 [370,10]（若达阈值）"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-004-03",
+      "knowledge_id": "K-OS04-004",
+      "title": "K-OS04-004 最佳例题",
+      "prompt": "同上，最佳适应选哪块？",
+      "answer": "仍 [300,80]（唯一足够），剩 10。",
+      "solution_steps": [
+        "仍 [300,80]（唯一足够），剩 10"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-004-04",
+      "knowledge_id": "K-OS04-004",
+      "title": "K-OS04-004 外部碎片例题",
+      "prompt": "总空闲 200 KB、最大块 60 KB，需 100 KB 能否分配？",
+      "answer": "不能；需紧凑/换出/等大块。",
+      "solution_steps": [
+        "不能",
+        "需紧凑/换出/等大块"
+      ],
+      "difficulty": "HARD",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-005-01",
+      "knowledge_id": "K-OS04-005",
+      "title": "K-OS04-005 首次例题",
+      "prompt": "空闲 [0,100],[200,50],[300,80]，需 60，首次适应选哪块？",
+      "answer": "[0,100]，剩 [60,40]。",
+      "solution_steps": [
+        "[0,100]，剩 [60,40]"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-005-02",
+      "knowledge_id": "K-OS04-005",
+      "title": "K-OS04-005 阈值例题",
+      "prompt": "同上需 90，剩余 10，如何处理？",
+      "answer": "[0,100] 分配 90；10 小于阈值则整块分配，无剩余。",
+      "solution_steps": [
+        "[0,100] 分配 90",
+        "10 小于阈值则整块分配，无剩余"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-005-03",
+      "knowledge_id": "K-OS04-005",
+      "title": "K-OS04-005 回收例题",
+      "prompt": "释放 [200,50]，与前后合并吗？",
+      "answer": "前 [0,100] 结束 100、后 [300,80] 起始 300，均不相邻，不合并。",
+      "solution_steps": [
+        "前 [0,100] 结束 100、后 [300,80] 起始 300，均不相邻，不合并"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-005-04",
+      "knowledge_id": "K-OS04-005",
+      "title": "K-OS04-005 比较例题",
+      "prompt": "空闲 [0,30],[100,100],[200,60]，需 40，首次/最佳各选谁？",
+      "answer": "首次选 [100,100]；最佳选 [200,60]。",
+      "solution_steps": [
+        "首次选 [100,100]",
+        "最佳选 [200,60]"
+      ],
+      "difficulty": "HARD",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    }
+  ]
+}

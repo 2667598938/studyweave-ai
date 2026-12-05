@@ -1,0 +1,30 @@
+{"card_id": "FC-OS04-001", "knowledge_id": "K-OS04-001", "front": "逻辑/物理地址区别？", "back": "程序视角/内存实际单元，MMU 翻译。", "tags": ["OS04", "K-OS04-001"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-002", "knowledge_id": "K-OS04-001", "front": "MMU 何时工作？", "back": "每次访存。", "tags": ["OS04", "K-OS04-001"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-003", "knowledge_id": "K-OS04-001", "front": "base/limit 各防什么？", "back": "base 定位，limit 防越界。", "tags": ["OS04", "K-OS04-001"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-004", "knowledge_id": "K-OS04-001", "front": "PA 公式？", "back": "PA=base+LA，且 LA<limit。", "tags": ["OS04", "K-OS04-001"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-005", "knowledge_id": "K-OS04-001", "front": "页内偏移变吗？", "back": "不变，只换页号。", "tags": ["OS04", "K-OS04-001"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-006", "knowledge_id": "K-OS04-001", "front": "进程切换换什么？", "back": "页表基址/base/limit。", "tags": ["OS04", "K-OS04-001"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-007", "knowledge_id": "K-OS04-002", "front": "静态重定位何时改？", "back": "装入时改写指令地址。", "tags": ["OS04", "K-OS04-002"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-008", "knowledge_id": "K-OS04-002", "front": "动态重定位改指令吗？", "back": "不改，运行时加基址。", "tags": ["OS04", "K-OS04-002"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-009", "knowledge_id": "K-OS04-002", "front": "重定位表标什么？", "back": "哪些地址引用需修正。", "tags": ["OS04", "K-OS04-002"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-010", "knowledge_id": "K-OS04-002", "front": "静态能换出吗？", "back": "不能，绝对地址已固定。", "tags": ["OS04", "K-OS04-002"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-011", "knowledge_id": "K-OS04-002", "front": "动态为何可移动？", "back": "逻辑地址不变，只改基址。", "tags": ["OS04", "K-OS04-002"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-012", "knowledge_id": "K-OS04-002", "front": "PIC 是什么？", "back": "位置无关代码，不依赖绝对地址。", "tags": ["OS04", "K-OS04-002"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-013", "knowledge_id": "K-OS04-003", "front": "保护靠硬件还是软件？", "back": "硬件 MMU 每次访存查。", "tags": ["OS04", "K-OS04-003"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-014", "knowledge_id": "K-OS04-003", "front": "越界/缺页区别？", "back": "范围外 vs 范围内未装入。", "tags": ["OS04", "K-OS04-003"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-015", "knowledge_id": "K-OS04-003", "front": "P=0 一定越界？", "back": "不一定，可能缺页。", "tags": ["OS04", "K-OS04-003"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-016", "knowledge_id": "K-OS04-003", "front": "只读页能读吗？", "back": "能读不能写。", "tags": ["OS04", "K-OS04-003"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-017", "knowledge_id": "K-OS04-003", "front": "COW 利用什么？", "back": "写时复制，利用保护异常。", "tags": ["OS04", "K-OS04-003"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-018", "knowledge_id": "K-OS04-003", "front": "内核能用用户指针吗？", "back": "不能，必须检查/拷贝例程。", "tags": ["OS04", "K-OS04-003"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-019", "knowledge_id": "K-OS04-004", "front": "固定分区什么碎片？", "back": "内部碎片。", "tags": ["OS04", "K-OS04-004"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-020", "knowledge_id": "K-OS04-004", "front": "动态分区什么碎片？", "back": "外部碎片，也可能有小内部碎片。", "tags": ["OS04", "K-OS04-004"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-021", "knowledge_id": "K-OS04-004", "front": "总空闲够为何失败？", "back": "最大连续块不够。", "tags": ["OS04", "K-OS04-004"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-022", "knowledge_id": "K-OS04-004", "front": "紧凑条件？", "back": "动态重定位+暂停+拷贝。", "tags": ["OS04", "K-OS04-004"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-023", "knowledge_id": "K-OS04-004", "front": "分页有外部碎片吗？", "back": "没有，只有内部碎片。", "tags": ["OS04", "K-OS04-004"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-024", "knowledge_id": "K-OS04-004", "front": "首次/最佳区别？", "back": "首次看地址，最佳看大小。", "tags": ["OS04", "K-OS04-004"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-025", "knowledge_id": "K-OS04-005", "front": "首次适应怎么找？", "back": "按地址升序找第一个够大的。", "tags": ["OS04", "K-OS04-005"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-026", "knowledge_id": "K-OS04-005", "front": "空闲表如何排序？", "back": "按地址升序。", "tags": ["OS04", "K-OS04-005"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-027", "knowledge_id": "K-OS04-005", "front": "剩余太小怎么办？", "back": "不分裂，整块分配。", "tags": ["OS04", "K-OS04-005"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-028", "knowledge_id": "K-OS04-005", "front": "回收要做什么？", "back": "与前后相邻空闲区合并。", "tags": ["OS04", "K-OS04-005"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-029", "knowledge_id": "K-OS04-005", "front": "邻近适应区别？", "back": "从上次位置继续找。", "tags": ["OS04", "K-OS04-005"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-030", "knowledge_id": "K-OS04-005", "front": "首次最优吗？", "back": "不保证最优。", "tags": ["OS04", "K-OS04-005"], "status": "DRAFT", "origin": "ORIGINAL"}

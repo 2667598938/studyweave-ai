@@ -1,0 +1,576 @@
+{
+  "schema": "sw.formulas.v1",
+  "pack_id": "W04a-408-OS04",
+  "formulas": [
+    {
+      "label": "F-OS04-001",
+      "knowledge_id": "K-OS04-001",
+      "title": "基址翻译",
+      "tex": "PA=base+LA,\\quad 0\\le LA<limit",
+      "variables": [
+        {
+          "symbol": "PA",
+          "meaning": "物理地址",
+          "unit": "字节"
+        },
+        {
+          "symbol": "LA",
+          "meaning": "逻辑地址",
+          "unit": "字节"
+        },
+        {
+          "symbol": "base",
+          "meaning": "基址",
+          "unit": "字节"
+        },
+        {
+          "symbol": "limit",
+          "meaning": "限长",
+          "unit": "字节"
+        }
+      ],
+      "conditions": "连续分配；进程占 [base,base+limit)。",
+      "derivation_summary": "逻辑地址加基址得物理地址；限长保证不越界。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS04-001-01"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS04-001b",
+      "knowledge_id": "K-OS04-001",
+      "title": "地址空间容量",
+      "tex": "|AS|=2^n\\ \\text{字节}",
+      "variables": [
+        {
+          "symbol": "n",
+          "meaning": "逻辑地址位数",
+          "unit": "位"
+        },
+        {
+          "symbol": "AS",
+          "meaning": "地址空间",
+          "unit": "字节"
+        }
+      ],
+      "conditions": "按字节编址；n 位地址。",
+      "derivation_summary": "n 位可区分 2^n 个单元，每单元 1 字节。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS04-001-02"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS04-001c",
+      "knowledge_id": "K-OS04-001",
+      "title": "页内偏移不变",
+      "tex": "LA=p\\cdot2^d+o,\\quad PA=f\\cdot2^d+o",
+      "variables": [
+        {
+          "symbol": "p",
+          "meaning": "页号",
+          "unit": "整数"
+        },
+        {
+          "symbol": "f",
+          "meaning": "页框号",
+          "unit": "整数"
+        },
+        {
+          "symbol": "o",
+          "meaning": "页内偏移",
+          "unit": "字节"
+        },
+        {
+          "symbol": "d",
+          "meaning": "偏移位数",
+          "unit": "位"
+        }
+      ],
+      "conditions": "页大小 2^d；页框同大小。",
+      "derivation_summary": "翻译只换页号，低 d 位不变。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS04-001-03"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS04-002",
+      "knowledge_id": "K-OS04-002",
+      "title": "动态重定位",
+      "tex": "PA=base+LA,\\quad LA<limit",
+      "variables": [
+        {
+          "symbol": "PA",
+          "meaning": "物理地址",
+          "unit": "字节"
+        },
+        {
+          "symbol": "base",
+          "meaning": "重定位寄存器",
+          "unit": "字节"
+        },
+        {
+          "symbol": "LA",
+          "meaning": "逻辑地址",
+          "unit": "字节"
+        },
+        {
+          "symbol": "limit",
+          "meaning": "限长",
+          "unit": "字节"
+        }
+      ],
+      "conditions": "运行时绑定；指令不改。",
+      "derivation_summary": "每次访存加基址；换入只改基址。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS04-002-02"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS04-002b",
+      "knowledge_id": "K-OS04-002",
+      "title": "静态重定位修正",
+      "tex": "A'=A+(base_{new}-base_{old})",
+      "variables": [
+        {
+          "symbol": "A",
+          "meaning": "原绝对地址",
+          "unit": "字节"
+        },
+        {
+          "symbol": "A'",
+          "meaning": "新绝对地址",
+          "unit": "字节"
+        },
+        {
+          "symbol": "base",
+          "meaning": "装入基址",
+          "unit": "字节"
+        }
+      ],
+      "conditions": "静态重定位；装入时改指令。",
+      "derivation_summary": "新旧绝对地址差等于基址差。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS04-002-01"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS04-002c",
+      "knowledge_id": "K-OS04-002",
+      "title": "重定位表项",
+      "tex": "|T_{reloc}|=\\text{需修正的地址引用数}",
+      "variables": [
+        {
+          "symbol": "T_reloc",
+          "meaning": "重定位表",
+          "unit": "表"
+        },
+        {
+          "symbol": "地址引用",
+          "meaning": "指令/数据中的地址字段",
+          "unit": "项"
+        }
+      ],
+      "conditions": "只标地址引用，不标普通常量。",
+      "derivation_summary": "普通常量改了就破坏语义。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS04-002-04"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS04-003",
+      "knowledge_id": "K-OS04-003",
+      "title": "限长检查",
+      "tex": "0\\le LA<limit\\Rightarrow 合法;\\quad LA\\ge limit\\Rightarrow 越界",
+      "variables": [
+        {
+          "symbol": "LA",
+          "meaning": "逻辑地址",
+          "unit": "字节"
+        },
+        {
+          "symbol": "limit",
+          "meaning": "进程长度",
+          "unit": "字节"
+        }
+      ],
+      "conditions": "连续分配；limit 为长度。",
+      "derivation_summary": "越界地址不生成物理地址。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS04-003-01"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS04-003b",
+      "knowledge_id": "K-OS04-003",
+      "title": "访问合取条件",
+      "tex": "Access=valid\\land perm(op)\\land priv(mode)",
+      "variables": [
+        {
+          "symbol": "valid",
+          "meaning": "地址/页合法",
+          "unit": "布尔"
+        },
+        {
+          "symbol": "perm",
+          "meaning": "操作权限",
+          "unit": "布尔"
+        },
+        {
+          "symbol": "priv",
+          "meaning": "特权级允许",
+          "unit": "布尔"
+        }
+      ],
+      "conditions": "每次访存；三者全真。",
+      "derivation_summary": "缺一即异常；分别对应越界/权限/特权。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS04-003-02"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS04-003c",
+      "knowledge_id": "K-OS04-003",
+      "title": "页保护位",
+      "tex": "Allow=P\\land RW\\land US\\land NX",
+      "variables": [
+        {
+          "symbol": "P",
+          "meaning": "有效位",
+          "unit": "布尔"
+        },
+        {
+          "symbol": "RW",
+          "meaning": "读写匹配",
+          "unit": "布尔"
+        },
+        {
+          "symbol": "US",
+          "meaning": "用户/内核匹配",
+          "unit": "布尔"
+        },
+        {
+          "symbol": "NX",
+          "meaning": "执行允许",
+          "unit": "布尔"
+        }
+      ],
+      "conditions": "页式保护；每页一份权限。",
+      "derivation_summary": "四位合取；任一不满足即保护异常。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS04-003-03"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS04-004",
+      "knowledge_id": "K-OS04-004",
+      "title": "分区利用率",
+      "tex": "U=\\frac{\\sum need_i}{\\sum partition_j}\\times100\\%",
+      "variables": [
+        {
+          "symbol": "need",
+          "meaning": "进程需求",
+          "unit": "KB"
+        },
+        {
+          "symbol": "partition",
+          "meaning": "分区大小",
+          "unit": "KB"
+        }
+      ],
+      "conditions": "固定分区；分区内剩余不可用。",
+      "derivation_summary": "需求总和除以分区总和；差值即内部碎片。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS04-004-01"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS04-004b",
+      "knowledge_id": "K-OS04-004",
+      "title": "外部碎片总量",
+      "tex": "F_{ext}=\\sum_k free_k-\\max_k free_k",
+      "variables": [
+        {
+          "symbol": "free_k",
+          "meaning": "第 k 个空闲区长度",
+          "unit": "KB"
+        },
+        {
+          "symbol": "F_ext",
+          "meaning": "无法利用的空闲量",
+          "unit": "KB"
+        }
+      ],
+      "conditions": "动态分区；空闲区分散。",
+      "derivation_summary": "总量减去最大块，表示被碎片占住的部分。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS04-004-04"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS04-004c",
+      "knowledge_id": "K-OS04-004",
+      "title": "紧凑移动量",
+      "tex": "C_{move}=\\sum_i size_i\\cdot d_i",
+      "variables": [
+        {
+          "symbol": "size_i",
+          "meaning": "进程大小",
+          "unit": "KB"
+        },
+        {
+          "symbol": "d_i",
+          "meaning": "移动距离",
+          "unit": "KB"
+        }
+      ],
+      "conditions": "动态重定位；可移动。",
+      "derivation_summary": "拷贝量与进程大小和距离成正比。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS04-004-05"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS04-005",
+      "knowledge_id": "K-OS04-005",
+      "title": "首次适应选择",
+      "tex": "h^*=\\min\\{h\\in H\\mid h.len\\ge need\\}\\ \\text{按地址第一个}",
+      "variables": [
+        {
+          "symbol": "H",
+          "meaning": "空闲区集合",
+          "unit": "集合"
+        },
+        {
+          "symbol": "h.len",
+          "meaning": "空闲区长度",
+          "unit": "KB"
+        },
+        {
+          "symbol": "need",
+          "meaning": "请求",
+          "unit": "KB"
+        }
+      ],
+      "conditions": "空闲表按地址升序；从低地址扫描。",
+      "derivation_summary": "第一个足够即选中，不要求最小。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS04-005-01"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS04-005b",
+      "knowledge_id": "K-OS04-005",
+      "title": "剩余区",
+      "tex": "h_{new}=[h.start+need,\\ h.len-need],\\quad h.len-need\\ge threshold",
+      "variables": [
+        {
+          "symbol": "h.start",
+          "meaning": "空闲区起始",
+          "unit": "地址"
+        },
+        {
+          "symbol": "need",
+          "meaning": "请求",
+          "unit": "KB"
+        },
+        {
+          "symbol": "threshold",
+          "meaning": "分裂阈值",
+          "unit": "KB"
+        }
+      ],
+      "conditions": "剩余达到阈值才分裂。",
+      "derivation_summary": "否则整块分配，剩余成为内部碎片。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS04-005-02"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS04-005c",
+      "knowledge_id": "K-OS04-005",
+      "title": "查找次数",
+      "tex": "C_{scan}=k,\\quad 1\\le k\\le|H|",
+      "variables": [
+        {
+          "symbol": "k",
+          "meaning": "扫描的第几个空闲区",
+          "unit": "整数"
+        },
+        {
+          "symbol": "H",
+          "meaning": "空闲区集合",
+          "unit": "集合"
+        }
+      ],
+      "conditions": "按地址顺序查找。",
+      "derivation_summary": "最坏扫完所有；最好第一个命中。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS04-005-03"
+      ],
+      "layer": "E"
+    }
+  ]
+}

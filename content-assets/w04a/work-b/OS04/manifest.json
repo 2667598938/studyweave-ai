@@ -1,0 +1,260 @@
+{
+  "schema": "sw.offline.manifest.v1",
+  "pack_id": "W04a-408-OS04",
+  "title": "StudyWeave W04a Work-B：408 操作系统 OS04 内存管理（K-OS04-001…005）",
+  "produced_at": "2026-12-06",
+  "baseline": {
+    "repository": "2667598938/studyweave-ai",
+    "branch": "content/w04a-b-os04-memory-basics",
+    "verified_commit": "9c3d05a8954279ce1cb62555f151272d13715ccc",
+    "base_content_branch": "content/w03d-b-os03-deadlock-algorithms",
+    "read_mode": "WORKTREE_WRITE_SCOPED_TO_THIS_PACK",
+    "main_modified": false,
+    "original_os02_package_modified": false,
+    "w01_package_modified": false,
+    "w02a_package_modified": false,
+    "w02b_package_modified": false,
+    "w02c_package_modified": false
+  },
+  "producer": {
+    "role": "AI_CONTENT_PRODUCTION_AGENT",
+    "work": "Work B",
+    "batch": "W04a",
+    "parent_batch": "W04",
+    "human_reviewer": null,
+    "subject_expert_review": "NOT_ASSIGNED",
+    "owner_publication_approval": "NOT_OBTAINED"
+  },
+  "status": {
+    "content": "DRAFT",
+    "source": "PARTIAL",
+    "review": "NOT_REVIEWED",
+    "import": "NOT_IMPORTABLE",
+    "publication": "NOT_PUBLISHED",
+    "acceptance": "NOT_ACCEPTED"
+  },
+  "route_note": "W01–W55 路线表未在仓库中找到；W04=OS04、W04a=001…005 系依据 Work A 研究提纲与每批 5 点推进，待最终审计核对。",
+  "sub_batch_split": {
+    "W03a": "K-OS03-001…005（前包，已完成）",
+    "W03b": "K-OS03-006…010（前包，已完成）",
+    "W03c": "K-OS03-011…014（前包，已完成）",
+    "W04a": "K-OS04-001…005（本包，已生产待提交）"
+  },
+  "counts": {
+    "knowledge_points": 5,
+    "lesson_files": 0,
+    "lesson_characters": 0,
+    "structured_blocks": 105,
+    "retrieval_chunks": 120,
+    "formulas": 15,
+    "examples": 20,
+    "terms": 40,
+    "misconceptions": 35,
+    "flashcards": 30,
+    "prerequisite_edges": 15,
+    "cross_chapter_links": 16,
+    "media_requirements": 20,
+    "sources": 8,
+    "field_mappings": 26,
+    "editorial_checks": 108,
+    "exam_mapping_slots": 5,
+    "verified_exam_questions": 0,
+    "files": 33,
+    "total_bytes": 541812
+  },
+  "quality": {
+    "format_validation": "quality/format-validation.json",
+    "format_status": "SEE_QUALITY_REPORT",
+    "gates": {
+      "G0_SOURCE": "PARTIAL_BIBLIO_ONLY",
+      "G1_GRANULARITY": "SELF_CHECKED",
+      "G2_CORE_FACTS": "SELF_CHECKED",
+      "G3_COMPUTATION": "SELF_CHECKED",
+      "G4_FORMAT_MEDIA": "PARTIAL_MACHINE",
+      "G5_QUESTIONS": "NOT_RUN_NO_OFFICIAL_PAPER",
+      "G6_EXPERT_REVIEW": "NOT_ASSIGNED"
+    }
+  },
+  "blockers": [
+    "GAP-01 blocks 无结构契约（OPEN）",
+    "GAP-02 chunks 无分片契约（OPEN）",
+    "GAP-03 公式 schema 未批准（OPEN）",
+    "GAP-04 例题 schema 未批准（OPEN）",
+    "GAP-06 2027 官方大纲原件未取得（OPEN）",
+    "GAP-09 knowledge_edges 外键文档与实表不一致（OPEN）",
+    "GAP-11 无官方原卷与答案（OPEN）",
+    "GAP-13 教材正文未取得（OPEN）",
+    "GAP-14 W03 17 点拆批无路线表确认（OPEN）"
+  ],
+  "generated_reports_excluded_from_hash": [
+    "quality/format-validation.json"
+  ],
+  "contract_note": "structured-blocks.jsonl / retrieval-chunks.jsonl / 公式 / 例题字段为候选（CANDIDATE_UNPUBLISHED），不是获批导入协议。",
+  "files": [
+    {
+      "path": "BATCH-RECORD.md",
+      "bytes": 943,
+      "sha256": "ec4706102dec69d8000ac323d7a13d92f3961954cf828801f719e056c61187e9"
+    },
+    {
+      "path": "HANDOFF-TO-WORK-C.md",
+      "bytes": 1033,
+      "sha256": "6591ed3f80379faaada9720fc51ab02ffd505168a18d0ce93bb7cc37a2bffea0"
+    },
+    {
+      "path": "README.md",
+      "bytes": 658,
+      "sha256": "90027ee9b3f82e8ebd8854eb33647704c82866137ae71d9a09fd393715f6f4f5"
+    },
+    {
+      "path": "comparison/concept-comparisons.md",
+      "bytes": 895,
+      "sha256": "3d5bbf3cb3235ce94f47696e1df10c966afe3fc200634631d1230ffcc950e852"
+    },
+    {
+      "path": "examples/examples.json",
+      "bytes": 11992,
+      "sha256": "60511f81b8366517a8645d3cf4fcd52424636ad617ef3d3b39446840be0803d1"
+    },
+    {
+      "path": "formula/formulas.json",
+      "bytes": 16253,
+      "sha256": "b41a5e2f3e40db7d12be8413e8baed0ee43935b7cb654a76a8ab5e4b41aad3ed"
+    },
+    {
+      "path": "import/field-mapping.csv",
+      "bytes": 4010,
+      "sha256": "9c3baffed29f61f8a45f8a79deb6b480b7ad0954e89bda5fca9ae429ffefaa24"
+    },
+    {
+      "path": "import/open-issues.md",
+      "bytes": 804,
+      "sha256": "457b9c50f16e598c40fa6bbc9a301d20220db6d759ced121cf611c48796c5605"
+    },
+    {
+      "path": "knowledge/knowledge-points.csv",
+      "bytes": 2736,
+      "sha256": "93dd752017f233e07d35bf11f32c1343741610058b43c36e3d72386269894d93"
+    },
+    {
+      "path": "knowledge/retrieval-chunks.jsonl",
+      "bytes": 140322,
+      "sha256": "9e467c50d2461da268bd68a6407ecc2490d502066e8e7e0fc2e7d73d4f3bf336"
+    },
+    {
+      "path": "knowledge/structured-blocks.jsonl",
+      "bytes": 149667,
+      "sha256": "cbdead4874402ff952bb75f5e33b0da401f501e92e46fa04ae79605dbaa24b0c"
+    },
+    {
+      "path": "lessons/K-OS04-001.md",
+      "bytes": 17147,
+      "sha256": "42975f01c956093e4a0c7b97eb68352bf86b1f6d32dbc0d1b93743fcfe2932a5"
+    },
+    {
+      "path": "lessons/K-OS04-002.md",
+      "bytes": 18566,
+      "sha256": "6857a3135809594bb9ab0b6e132056b1b2c9d00f6a116a0aa4536ba6f5302fbb"
+    },
+    {
+      "path": "lessons/K-OS04-003.md",
+      "bytes": 18084,
+      "sha256": "c30b4af7fcd10578c1c968ce834d221e70cd7e730281d5d837e5daa7001b1356"
+    },
+    {
+      "path": "lessons/K-OS04-004.md",
+      "bytes": 17661,
+      "sha256": "3e90af7cf8988f8a80c081c7cc995e38f0c393d3b019d2526a53fd93cc041164"
+    },
+    {
+      "path": "lessons/K-OS04-005.md",
+      "bytes": 17553,
+      "sha256": "3a126623fce8b5fa06747a02002f50eb1b049de50be1b515ca0eb28cd1a7f7c5"
+    },
+    {
+      "path": "media/teaching-requirements.csv",
+      "bytes": 3776,
+      "sha256": "63acf273a60060b8b67e5f15eff42083a7ecb2efa136d4bea8fb5679dc276e70"
+    },
+    {
+      "path": "quality/editorial-checklist.csv",
+      "bytes": 16315,
+      "sha256": "11e1ac98c81b049dc4349e2b685b2ff24272972015124d7d277cfdfdf2b1eae6"
+    },
+    {
+      "path": "quality/quality-report.md",
+      "bytes": 938,
+      "sha256": "45d8645cb58f965cc5da5f7926a444a27a86bad64c8c7ba7a53ee2e2a45078a8"
+    },
+    {
+      "path": "relations/cross-chapter-links.csv",
+      "bytes": 2423,
+      "sha256": "2093897d7863b979dfa24fbbe1a361b93174bc165b3c5c6528d0a74b603b3461"
+    },
+    {
+      "path": "relations/prerequisites.csv",
+      "bytes": 1752,
+      "sha256": "fd3a6c5b4cb8bcef8ed2ea005525cd5fea90ab64ffb0b0ac1ff7c717006ef8d6"
+    },
+    {
+      "path": "review/chapter-summary.md",
+      "bytes": 753,
+      "sha256": "4b4b37dad9b523e6a5949a1aea514891c9c5f47ec78ef9aaffd3559fc9668b41"
+    },
+    {
+      "path": "review/flashcards.jsonl",
+      "bytes": 6241,
+      "sha256": "c6cfaf5f1a7f747ba43a9a82c855bdd13ecae4b8721039dbfe6c6053a6c2bfd2"
+    },
+    {
+      "path": "review/misconceptions.csv",
+      "bytes": 4278,
+      "sha256": "b61a04eace7ceefb74ee8cbbdf122a5ce6816af18aba96a578fad7b3ebb910d7"
+    },
+    {
+      "path": "review/study-route.md",
+      "bytes": 384,
+      "sha256": "bb19f4bd93ce2a03124e1e816b6e114cf72f277d848579799ae5cc9747f6b0cb"
+    },
+    {
+      "path": "sources/source-id-crosswalk.md",
+      "bytes": 680,
+      "sha256": "05d4d2d0c725740fa79a06136e197e3e61cca52515d7c3607896b32950eb241a"
+    },
+    {
+      "path": "sources/source-references.csv",
+      "bytes": 3399,
+      "sha256": "a3cf86eee630ef86bc8467beafb823d09035370b4ab47fa3ba8c202c0664a118"
+    },
+    {
+      "path": "terminology/terms.csv",
+      "bytes": 7347,
+      "sha256": "94d67d8d6c683ed731cb73093b3bf8d24ed9035e5db7a7f95d30e2b026dca2e5"
+    },
+    {
+      "path": "tools/build_assets.py",
+      "bytes": 22501,
+      "sha256": "9b43b111db913960459f2f2f1d0e8e18372f049d45169a7cec8e1ca1b0c4a5c4"
+    },
+    {
+      "path": "tools/build_blocks.py",
+      "bytes": 8631,
+      "sha256": "45bd6be7d95d1e1bbabb1d9ce8c9744ad0415f66c7861b6aaf2d1a864f98b297"
+    },
+    {
+      "path": "tools/build_manifest.py",
+      "bytes": 6639,
+      "sha256": "061401d792d047f81548401543a6ff89d784245abb492ec0b5818eb28391c57b"
+    },
+    {
+      "path": "tools/build_meta.py",
+      "bytes": 20551,
+      "sha256": "2497d7ba9e6b7811f46ca89db4be30aff4278fa0a6a508f911affaeabc4ed7f7"
+    },
+    {
+      "path": "tools/validate_pack.py",
+      "bytes": 16880,
+      "sha256": "8d83b0fecffb4387970c8fe0449ccbdc95ec6a653f5d81821483e7299a7f5996"
+    }
+  ]
+}
