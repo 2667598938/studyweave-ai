@@ -1,0 +1,30 @@
+{"card_id": "FC-OS03-001-01", "knowledge_id": "K-OS03-001", "front": "临界资源与临界区的区别？", "back": "资源是被保护对象；临界区是访问它的代码段。", "tags": ["概念", "高频"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS03-001-02", "knowledge_id": "K-OS03-001", "front": "count++ 为什么不是原子？", "back": "读—改—写三步可被交错，导致丢失更新。", "tags": ["竞争", "高频"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS03-001-03", "knowledge_id": "K-OS03-001", "front": "纯读需要互斥吗？", "back": "通常不需要；有写者时需要同步。", "tags": ["读共享", "易错"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS03-001-04", "knowledge_id": "K-OS03-001", "front": "互斥与同步的区别？", "back": "互斥管不同时；同步管先后。", "tags": ["辨析"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS03-001-05", "knowledge_id": "K-OS03-001", "front": "临界区四段？", "back": "进入区、临界区、退出区、剩余区。", "tags": ["结构"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS03-001-06", "knowledge_id": "K-OS03-001", "front": "临界区占比 f 的加速上界？", "back": "S≤1/f；f 为 CS 时间占比。", "tags": ["公式"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS03-002-01", "knowledge_id": "K-OS03-002", "front": "互斥四原则？", "back": "空闲让进、忙则等待、有限等待、让权等待。", "tags": ["四原则", "高频"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS03-002-02", "knowledge_id": "K-OS03-002", "front": "忙则等待与让权等待区别？", "back": "前者管不进入；后者管等待时不占 CPU。", "tags": ["辨析"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS03-002-03", "knowledge_id": "K-OS03-002", "front": "FIFO 等待上界？", "back": "W≤(n−1)L。", "tags": ["公式"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS03-002-04", "knowledge_id": "K-OS03-002", "front": "有限等待=先来先服务吗？", "back": "不是；FIFO 是充分条件，不是必要。", "tags": ["易错"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS03-002-05", "knowledge_id": "K-OS03-002", "front": "纯自旋满足四原则吗？", "back": "前三条可满足，不满足让权等待。", "tags": ["自旋"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS03-002-06", "knowledge_id": "K-OS03-002", "front": "正确性/公平性/性能各看什么？", "back": "互斥/有限等待/开销与扩展。", "tags": ["三准则"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS03-003-01", "knowledge_id": "K-OS03-003", "front": "Peterson 适用几个进程？", "back": "2 个；n 进程需面包店等。", "tags": ["Peterson", "高频"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS03-003-02", "knowledge_id": "K-OS03-003", "front": "Peterson 代码顺序？", "back": "flag[i]=true; turn=j; while(flag[j]&&turn==j);", "tags": ["代码"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS03-003-03", "knowledge_id": "K-OS03-003", "front": "双标志先检查错在哪？", "back": "检查与设置非原子，双方可同时通过。", "tags": ["易错"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS03-003-04", "knowledge_id": "K-OS03-003", "front": "双标志后检查错在哪？", "back": "双方都设置后互等，都进不去。", "tags": ["易错"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS03-003-05", "knowledge_id": "K-OS03-003", "front": "Peterson 有限等待上界？", "back": "W_i≤L_j（对方一次 CS）。", "tags": ["公式"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS03-003-06", "knowledge_id": "K-OS03-003", "front": "弱内存下 Peterson 缺什么？", "back": "原子读写与内存屏障。", "tags": ["扩展"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS03-004-01", "knowledge_id": "K-OS03-004", "front": "关中断保护范围？", "back": "仅本核；多核无效。", "tags": ["关中断", "高频"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS03-004-02", "knowledge_id": "K-OS03-004", "front": "TAS 返回什么？", "back": "返回旧值，并把 lock 设为 1。", "tags": ["TAS", "易错"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS03-004-03", "knowledge_id": "K-OS03-004", "front": "TAS 保证有限等待吗？", "back": "不保证；无排队，可能饥饿。", "tags": ["公平性"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS03-004-04", "knowledge_id": "K-OS03-004", "front": "Swap 获取成功的标志？", "back": "Swap 返回 0。", "tags": ["Swap"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS03-004-05", "knowledge_id": "K-OS03-004", "front": "自旋锁适用场景？", "back": "多核、短临界区、低竞争。", "tags": ["选择"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS03-004-06", "knowledge_id": "K-OS03-004", "front": "原子指令=临界区原子吗？", "back": "不；单条原子，多步仍需锁。", "tags": ["易错"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS03-005-01", "knowledge_id": "K-OS03-005", "front": "互斥锁与信号量区别？", "back": "锁二值/所有权；信号量计数/同步。", "tags": ["辨析", "高频"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS03-005-02", "knowledge_id": "K-OS03-005", "front": "自旋 vs 阻塞如何选？", "back": "短等待自旋；长等待阻塞。", "tags": ["选择"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS03-005-03", "knowledge_id": "K-OS03-005", "front": "ticket lock 为什么公平？", "back": "票号单调、按号服务，FIFO。", "tags": ["排队锁"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS03-005-04", "knowledge_id": "K-OS03-005", "front": "锁粒度越细越好吗？", "back": "不；开销/死锁风险增加。", "tags": ["粒度"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS03-005-05", "knowledge_id": "K-OS03-005", "front": "锁顺序死锁如何预防？", "back": "全局统一锁顺序/超时/检测。", "tags": ["死锁"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS03-005-06", "knowledge_id": "K-OS03-005", "front": "锁保护吞吐上界？", "back": "X≤1/L。", "tags": ["公式"], "layer": "E", "difficulty": "基础"}

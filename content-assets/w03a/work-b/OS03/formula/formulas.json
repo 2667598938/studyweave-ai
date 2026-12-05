@@ -1,0 +1,587 @@
+{
+  "schema": "sw.os03.formulas.v1",
+  "chapter_id": "OS03",
+  "chapter_title": "同步、互斥与死锁（W03a 子集）",
+  "version": "R2",
+  "updated_at": "2026-12-05",
+  "status": "DRAFT",
+  "check_policy": "SELF_CHECK_ONLY_NOT_INDEPENDENT_REVIEW",
+  "scope_note": "仅覆盖 K-OS03-001…005；006…017 见 W03b/W03c/W03d，编号延续，不重定义。",
+  "formulas": [
+    {
+      "label": "F-OS03-001",
+      "knowledge_id": "K-OS03-001",
+      "title": "临界区互斥不变式",
+      "tex": "0\\le N_{\\mathrm{CS}}(t)\\le 1,\\qquad \\forall t",
+      "variables": [
+        {
+          "symbol": "N_CS(t)",
+          "meaning": "时刻 t 处于同一临界区的执行流数",
+          "unit": "个"
+        },
+        {
+          "symbol": "t",
+          "meaning": "任意时刻",
+          "unit": "时间单位"
+        }
+      ],
+      "conditions": "所有访问同一临界资源的执行流遵守同一协议；协议进入/退出不可被交错破坏。",
+      "derivation_summary": "进入区在已有执行流时拒绝后来者，退出区只在离开后放行；故 CS 内至多一个。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 交错枚举/数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS03-001-01"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS03-001b",
+      "knowledge_id": "K-OS03-001",
+      "title": "访问冲突判定",
+      "tex": "\\mathrm{conflict}(i,j)=(R_i\\cap W_j\\neq\\varnothing)\\lor(W_i\\cap R_j\\neq\\varnothing)\\lor(W_i\\cap W_j\\neq\\varnothing)",
+      "variables": [
+        {
+          "symbol": "R_i",
+          "meaning": "访问 i 的读集",
+          "unit": "集合"
+        },
+        {
+          "symbol": "W_i",
+          "meaning": "访问 i 的写集",
+          "unit": "集合"
+        },
+        {
+          "symbol": "∅",
+          "meaning": "空集",
+          "unit": "集合"
+        }
+      ],
+      "conditions": "同一内存位置；至少一个写；无同步约束。",
+      "derivation_summary": "纯读—读不改变状态；读—写/写—写可能因交错改变结果，故冲突。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 交错枚举/数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS03-001-01",
+        "E-OS03-001-02"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS03-001c",
+      "knowledge_id": "K-OS03-001",
+      "title": "临界区占比与加速上界",
+      "tex": "S(N)\\le\\frac{1}{f}",
+      "variables": [
+        {
+          "symbol": "N",
+          "meaning": "核数",
+          "unit": "个"
+        },
+        {
+          "symbol": "f",
+          "meaning": "临界区时间占总时间比例，0<f≤1",
+          "unit": "无量纲"
+        },
+        {
+          "symbol": "S(N)",
+          "meaning": "加速比",
+          "unit": "无量纲"
+        }
+      ],
+      "conditions": "临界区完全串行；忽略通信/调度开销；仅作上界估算。",
+      "derivation_summary": "总时间下界 fT+(1−f)T/N；N→∞ 时并行项趋 0，上限 1/f。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 交错枚举/数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS03-001-04"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS03-002",
+      "knowledge_id": "K-OS03-002",
+      "title": "互斥四原则的逻辑表述",
+      "tex": "\\begin{aligned}&\\mathrm{Idle}: N_{\\mathrm{CS}}=0\\land N_{\\mathrm{req}}>0\\Rightarrow \\exists i\\ \\text{enter}_i;\\\\&\\mathrm{Busy}: N_{\\mathrm{CS}}=1\\Rightarrow\\text{wait};\\\\&\\mathrm{Bounded}: \\forall i,\\ W_i\\le B_i<\\infty;\\\\&\\mathrm{Yield}: \\text{wait}\\Rightarrow\\text{block/yield}.\\end{aligned}",
+      "variables": [
+        {
+          "symbol": "N_CS",
+          "meaning": "临界区内执行流数",
+          "unit": "个"
+        },
+        {
+          "symbol": "N_req",
+          "meaning": "请求进入者数",
+          "unit": "个"
+        },
+        {
+          "symbol": "W_i",
+          "meaning": "请求 i 的等待",
+          "unit": "时间单位"
+        },
+        {
+          "symbol": "B_i",
+          "meaning": "等待上界",
+          "unit": "时间单位"
+        }
+      ],
+      "conditions": "同一临界资源、同一协议；B_i 可随系统状态变化；四原则为评价目标。",
+      "derivation_summary": "四条分别对应进展、安全、公平、等待方式；去掉任一条产生不同后果。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "SRC-001#2.4",
+        "SRC-002#Ch.28-28.4"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 交错枚举/数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS03-002-01",
+        "E-OS03-002-02"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS03-002b",
+      "knowledge_id": "K-OS03-002",
+      "title": "FIFO 等待上界",
+      "tex": "W_i\\le(n-1)L,\\qquad L=c_{\\mathrm{entry}}+c_{\\mathrm{CS}}+c_{\\mathrm{exit}}",
+      "variables": [
+        {
+          "symbol": "n",
+          "meaning": "竞争该资源的执行流数",
+          "unit": "个"
+        },
+        {
+          "symbol": "L",
+          "meaning": "单次占用总时间",
+          "unit": "时间单位"
+        },
+        {
+          "symbol": "W_i",
+          "meaning": "等待上界",
+          "unit": "时间单位"
+        }
+      ],
+      "conditions": "FIFO 服务；每个执行流每次只请求一次；无额外阻塞/抢占延迟。",
+      "derivation_summary": "请求 i 前面最多 n−1 个请求，每个最多 L，故等待不超过 (n−1)L。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 交错枚举/数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS03-002-03"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS03-002c",
+      "knowledge_id": "K-OS03-002",
+      "title": "无饥饿条件",
+      "tex": "\\forall i:\\ \\lim_{t\\to\\infty}W_i(t)<\\infty",
+      "variables": [
+        {
+          "symbol": "W_i(t)",
+          "meaning": "截至 t 的累计等待",
+          "unit": "时间单位"
+        },
+        {
+          "symbol": "t",
+          "meaning": "时间",
+          "unit": "时间单位"
+        }
+      ],
+      "conditions": "有限执行流；协议公平；无无限插队。",
+      "derivation_summary": "等待最终有有限上界即无饥饿；若存在无限插队/永久压制则不成立。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 交错枚举/数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS03-002-01"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS03-003",
+      "knowledge_id": "K-OS03-003",
+      "title": "Peterson 互斥不变式",
+      "tex": "\\neg(\\mathrm{in}_0\\land\\mathrm{in}_1),\\qquad \\mathrm{in}_i\\Rightarrow \\mathrm{flag}_i\\land(\\mathrm{turn}\\neq i\\lor\\mathrm{flag}_j=0)",
+      "variables": [
+        {
+          "symbol": "in_i",
+          "meaning": "P_i 是否在 CS",
+          "unit": "布尔"
+        },
+        {
+          "symbol": "flag_i",
+          "meaning": "P_i 意愿标志",
+          "unit": "布尔"
+        },
+        {
+          "symbol": "turn",
+          "meaning": "轮转变量，取值 0/1",
+          "unit": "编号"
+        }
+      ],
+      "conditions": "双进程；抽象顺序一致；读写原子。",
+      "derivation_summary": "两者同时在 CS 要求 turn 同时不等于 0 和 1，矛盾。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 交错枚举/数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS03-003-01"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS03-003b",
+      "knowledge_id": "K-OS03-003",
+      "title": "Peterson 有限等待上界",
+      "tex": "W_i\\le L_j",
+      "variables": [
+        {
+          "symbol": "W_i",
+          "meaning": "P_i 从举手到进入的等待",
+          "unit": "时间单位"
+        },
+        {
+          "symbol": "L_j",
+          "meaning": "P_j 单次临界区占用时间",
+          "unit": "时间单位"
+        }
+      ],
+      "conditions": "双进程；对方至多再进入一次；无无限阻塞。",
+      "derivation_summary": "P_j 再次请求时会写 turn=i，使 P_i 条件为假；故 P_i 最多等一次 P_j 的 CS。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 交错枚举/数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS03-003-03"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS03-003c",
+      "knowledge_id": "K-OS03-003",
+      "title": "双标志先检查的失败条件",
+      "tex": "\\mathrm{flag}_0=\\mathrm{flag}_1=0\\land\\text{both check}\\Rightarrow\\text{both may enter}",
+      "variables": [
+        {
+          "symbol": "flag_i",
+          "meaning": "设置前的标志值",
+          "unit": "布尔"
+        },
+        {
+          "symbol": "check",
+          "meaning": "检查动作",
+          "unit": "事件"
+        }
+      ],
+      "conditions": "检查与设置非原子；两进程并发。",
+      "derivation_summary": "两个检查都发生在对方设置之前，均看到 0；随后各自设置并进入。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 交错枚举/数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS03-003-02"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS03-004",
+      "knowledge_id": "K-OS03-004",
+      "title": "TAS 原子语义",
+      "tex": "(\\mathrm{old},\\mathrm{lock}_{\\mathrm{new}})=(\\mathrm{lock}_{\\mathrm{old}},1),\\qquad\\text{read+write atomic}",
+      "variables": [
+        {
+          "symbol": "lock_old",
+          "meaning": "执行前锁值",
+          "unit": "0/1"
+        },
+        {
+          "symbol": "old",
+          "meaning": "返回值",
+          "unit": "0/1"
+        },
+        {
+          "symbol": "lock_new",
+          "meaning": "执行后锁值",
+          "unit": "0/1"
+        }
+      ],
+      "conditions": "单条原子指令；不保证有限等待。",
+      "derivation_summary": "TAS 读取旧值并写 1，读与写不可分割；返回旧值用于判断是否获取成功。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "SRC-002#Ch.28-28.7"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 交错枚举/数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS03-004-01"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS03-004b",
+      "knowledge_id": "K-OS03-004",
+      "title": "自旋锁不变式",
+      "tex": "\\mathrm{lock}\\in\\{0,1\\},\\qquad \\mathrm{owner}=i\\Rightarrow\\mathrm{lock}=1,\\qquad N_{\\mathrm{CS}}\\le1",
+      "variables": [
+        {
+          "symbol": "lock",
+          "meaning": "锁值，0 空闲/1 占用",
+          "unit": "0/1"
+        },
+        {
+          "symbol": "owner",
+          "meaning": "持有者",
+          "unit": "进程/线程"
+        },
+        {
+          "symbol": "N_CS",
+          "meaning": "临界区内执行流数",
+          "unit": "个"
+        }
+      ],
+      "conditions": "所有访问用同一锁；释放写 0；TAS/Swap 原子。",
+      "derivation_summary": "acquire 成功才置 1，release 置 0；同一锁保护下 CS 至多一个。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 交错枚举/数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS03-004-01",
+        "E-OS03-004-02"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS03-004c",
+      "knowledge_id": "K-OS03-004",
+      "title": "关中断临界区的时长约束",
+      "tex": "T_{\\mathrm{CS}}\\le T_{\\mathrm{int,max}}",
+      "variables": [
+        {
+          "symbol": "T_CS",
+          "meaning": "关中断临界区时长",
+          "unit": "时间单位"
+        },
+        {
+          "symbol": "T_int_max",
+          "meaning": "可容忍最大中断延迟",
+          "unit": "时间单位"
+        }
+      ],
+      "conditions": "单核；内核态；短临界区；超过则中断延迟/丢失风险上升。",
+      "derivation_summary": "关中断期间中断被挂起；临界区越长，中断响应延迟越大。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 交错枚举/数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS03-004-03"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS03-005",
+      "knowledge_id": "K-OS03-005",
+      "title": "互斥锁不变式",
+      "tex": "(\\mathrm{lock}=0)\\Leftrightarrow(\\text{no owner}),\\qquad(\\mathrm{lock}=1)\\Leftrightarrow(\\text{one owner}),\\qquad N_{\\mathrm{CS}}\\le1",
+      "variables": [
+        {
+          "symbol": "lock",
+          "meaning": "锁值，0 空闲/1 占用",
+          "unit": "0/1"
+        },
+        {
+          "symbol": "owner",
+          "meaning": "持有者",
+          "unit": "进程/线程"
+        },
+        {
+          "symbol": "N_CS",
+          "meaning": "临界区内执行流数",
+          "unit": "个"
+        }
+      ],
+      "conditions": "所有访问用同一锁；释放由持有者执行；锁操作原子。",
+      "derivation_summary": "acquire 成功置 1，release 置 0；同一锁保护下 CS 至多一个。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "SRC-002#Ch.28",
+        "SRC-004#Ch.6"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 交错枚举/数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS03-005-01"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS03-005b",
+      "knowledge_id": "K-OS03-005",
+      "title": "自旋与阻塞的代价估算",
+      "tex": "C_{\\mathrm{spin}}\\approx W_{\\mathrm{wait}},\\qquad C_{\\mathrm{block}}\\approx2c+W_{\\mathrm{wake}}",
+      "variables": [
+        {
+          "symbol": "C_spin",
+          "meaning": "自旋消耗 CPU 时间",
+          "unit": "时间单位"
+        },
+        {
+          "symbol": "W_wait",
+          "meaning": "等待时长",
+          "unit": "时间单位"
+        },
+        {
+          "symbol": "c",
+          "meaning": "一次切换开销",
+          "unit": "时间单位"
+        },
+        {
+          "symbol": "W_wake",
+          "meaning": "唤醒延迟",
+          "unit": "时间单位"
+        },
+        {
+          "symbol": "C_block",
+          "meaning": "阻塞总代价",
+          "unit": "时间单位"
+        }
+      ],
+      "conditions": "粗略估算；不含缓存污染；切换两次（睡眠/唤醒）。",
+      "derivation_summary": "自旋浪费约等于等待时长；阻塞需两次切换加唤醒延迟；短等待自旋可能更便宜。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 交错枚举/数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS03-005-03"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS03-005c",
+      "knowledge_id": "K-OS03-005",
+      "title": "锁保护的吞吐上界",
+      "tex": "X\\le\\frac{1}{L}",
+      "variables": [
+        {
+          "symbol": "X",
+          "meaning": "每秒进入临界区次数",
+          "unit": "次/时间单位"
+        },
+        {
+          "symbol": "L",
+          "meaning": "单次临界区占用时间",
+          "unit": "时间单位"
+        }
+      ],
+      "conditions": "临界区完全串行；忽略等待/切换；用于说明竞争上限。",
+      "derivation_summary": "每次至少占用 L，串行执行；单位时间最多 1/L 次。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 交错枚举/数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS03-005-02"
+      ],
+      "layer": "E"
+    }
+  ]
+}
