@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS04-014,B01,0,45,45,统计 2n=10 个指针域,10,10,统计 2n=10 个指针域,STEPPABLE,DESIGN_TIMING
+AN-DS04-014,B02,45,90,45,标出 6 个空指针,6 null,6 null,标出 6 个空指针,STEPPABLE,DESIGN_TIMING
+AN-DS04-014,B03,90,135,45,"中序序列 D,B,E,A,C",inorder,inorder,"中序序列 D,B,E,A,C",STEPPABLE,DESIGN_TIMING
+AN-DS04-014,B04,135,180,45,D 右空→后继 B,thread D→B,thread D→B,D 右空→后继 B,STEPPABLE,DESIGN_TIMING
+AN-DS04-014,B05,180,225,45,E 右空→后继 A,thread E→A,thread E→A,E 右空→后继 A,STEPPABLE,DESIGN_TIMING
+AN-DS04-014,B06,225,270,45,B 左空→前驱 D,thread B→D,thread B→D,B 左空→前驱 D,STEPPABLE,DESIGN_TIMING
+AN-DS04-014,B07,270,315,45,A 左空→前驱 E,thread A→E,thread A→E,A 左空→前驱 E,STEPPABLE,DESIGN_TIMING
+AN-DS04-014,B08,315,360,45,tag 区分孩子/线索,done,done,tag 区分孩子/线索,STEPPABLE,DESIGN_TIMING

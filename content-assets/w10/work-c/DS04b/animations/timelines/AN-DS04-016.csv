@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS04-016,B01,0,45,45,填根 A parent=-1,parent[0]=-1,parent[0]=-1,填根 A parent=-1,STEPPABLE,DESIGN_TIMING
+AN-DS04-016,B02,45,90,45,B、C 的 parent=0,"parent[1]=0,parent[2]=0","parent[1]=0,parent[2]=0",B、C 的 parent=0,STEPPABLE,DESIGN_TIMING
+AN-DS04-016,B03,90,135,45,D、E 的 parent=1,"parent[3]=1,parent[4]=1","parent[3]=1,parent[4]=1",D、E 的 parent=1,STEPPABLE,DESIGN_TIMING
+AN-DS04-016,B04,135,180,45,查 D 的父 O(1),parent[3]=1,parent[3]=1,查 D 的父 O(1),STEPPABLE,DESIGN_TIMING
+AN-DS04-016,B05,180,225,45,查 A 的孩子：扫描,"children 1,2","children 1,2",查 A 的孩子：扫描,STEPPABLE,DESIGN_TIMING
+AN-DS04-016,B06,225,270,45,查 B 的孩子：扫描,"children 3,4","children 3,4",查 B 的孩子：扫描,STEPPABLE,DESIGN_TIMING
+AN-DS04-016,B07,270,315,45,统计孩子数 0/1/2,counts,counts,统计孩子数 0/1/2,STEPPABLE,DESIGN_TIMING
+AN-DS04-016,B08,315,360,45,总结取舍,done,done,总结取舍,STEPPABLE,DESIGN_TIMING

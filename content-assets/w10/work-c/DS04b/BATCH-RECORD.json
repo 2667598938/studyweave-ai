@@ -1,0 +1,77 @@
+{
+ "schema": "studyweave-batch-record/v1",
+ "batch": "W10b",
+ "subject": "DS04b",
+ "scope": "K-DS04-010..K-DS04-018",
+ "producer": "Doubao-Work-C",
+ "base_commit": "08449e5cb1e7a3bd33598e3d66a16cf44fdaaff6",
+ "work_a_commit": "W04A / content/w04-a-ds04-research",
+ "branch": "content/w10b-c-ds04b-teaching-assets",
+ "delivery_root": "content-assets/w10/work-c/DS04b",
+ "file_count_manifest": 88,
+ "total_bytes_manifest": 281981,
+ "actual_quantities": {
+  "knowledge_points": 9,
+  "existing_asset_rows": 90,
+  "gaps": 18,
+  "animations": 9,
+  "experiments": 9,
+  "reference_cases": 36,
+  "validation_requirements": 54,
+  "videos": 9,
+  "subtitles": 18,
+  "questions": 36,
+  "answers": 36,
+  "rubrics": 36,
+  "hints": 36,
+  "assessment_items": 36,
+  "graph_nodes": 9,
+  "graph_edges": 44,
+  "pending_relations": 2,
+  "ai_hints": 9,
+  "diagnoses": 18,
+  "import_mappings": 15,
+  "validation": 23
+ },
+ "completed_tasks": [
+  "C01 9 点清点/缺口/来源",
+  "C02 9 分镜+时间轴",
+  "C03 9 指导书+36 用例+54 VR",
+  "C04 9 脚本+18 字幕",
+  "C05 36 题+答案+rubric+提示+测评",
+  "C06 9 节点/44 边/2 pending+AI+导入映射",
+  "结构校验"
+ ],
+ "unfinished_tasks": [
+  "Work B DS04 正文/公式",
+  "媒体/实验/视频实现",
+  "题库专家审核",
+  "DS04 010–026",
+  "最终 55 批审计/导入"
+ ],
+ "pending_review": [
+  "36 题答案/解析",
+  "9 分镜状态/交互",
+  "36 用例/54 VR",
+  "9 脚本/字幕",
+  "9 节点/44 边",
+  "9 组提示/18 诊断",
+  "15 条映射"
+ ],
+ "dependency_gaps": [
+  "Work B DS04 body pending",
+  "scene 子结构未冻结",
+  "媒体未实现",
+  "题库未审核",
+  "导入契约未冻结"
+ ],
+ "validation": {
+  "file": "quality/format-validation-w10b.json",
+  "total": 23,
+  "passed": 23,
+  "failed": 0,
+  "scope": "结构校验；不含学科验收"
+ },
+ "status": "FORMAT_OK / PREDESIGN / WORK_B_PENDING / NOT_REVIEWED / NOT_IMPORTABLE",
+ "next_batch": "W10c：DS04 019–026"
+}

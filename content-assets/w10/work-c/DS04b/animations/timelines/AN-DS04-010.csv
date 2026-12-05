@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS04-010,B01,0,45,45,进入根 A,"current=A, depth=1","current=A, depth=1",进入根 A,STEPPABLE,DESIGN_TIMING
+AN-DS04-010,B02,45,90,45,进入左子树 B,"current=B, depth=2","current=B, depth=2",进入左子树 B,STEPPABLE,DESIGN_TIMING
+AN-DS04-010,B03,90,135,45,进入 D，D 无孩子,output=[D],output=[D],进入 D，D 无孩子,STEPPABLE,DESIGN_TIMING
+AN-DS04-010,B04,135,180,45,回到 B，进入 E,"output=[D,E]","output=[D,E]",回到 B，进入 E,STEPPABLE,DESIGN_TIMING
+AN-DS04-010,B05,180,225,45,输出 B,"output=[D,E,B]","output=[D,E,B]",输出 B,STEPPABLE,DESIGN_TIMING
+AN-DS04-010,B06,225,270,45,进入右子树 C,"output=[D,E,B,C]","output=[D,E,B,C]",进入右子树 C,STEPPABLE,DESIGN_TIMING
+AN-DS04-010,B07,270,315,45,输出根 A,"output=[D,E,B,C,A]","output=[D,E,B,C,A]",输出根 A,STEPPABLE,DESIGN_TIMING
+AN-DS04-010,B08,315,360,45,结束，展示后缀式,done,done,结束，展示后缀式,STEPPABLE,DESIGN_TIMING

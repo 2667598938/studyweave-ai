@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS04-017,B01,0,45,45,建 5 个头结点,heads[0..4],heads[0..4],建 5 个头结点,STEPPABLE,DESIGN_TIMING
+AN-DS04-017,B02,45,90,45,A 的孩子链 B→C,"A: B,C","A: B,C",A 的孩子链 B→C,STEPPABLE,DESIGN_TIMING
+AN-DS04-017,B03,90,135,45,B 的孩子链 D→E,"B: D,E","B: D,E",B 的孩子链 D→E,STEPPABLE,DESIGN_TIMING
+AN-DS04-017,B04,135,180,45,C/D/E 空链,leaf,leaf,C/D/E 空链,STEPPABLE,DESIGN_TIMING
+AN-DS04-017,B05,180,225,45,查 A 的孩子 O(2),"B,C","B,C",查 A 的孩子 O(2),STEPPABLE,DESIGN_TIMING
+AN-DS04-017,B06,225,270,45,查 D 的父：扫描,parent A?,parent A?,查 D 的父：扫描,STEPPABLE,DESIGN_TIMING
+AN-DS04-017,B07,270,315,45,统计总孩子结点 4,e=n-1,e=n-1,统计总孩子结点 4,STEPPABLE,DESIGN_TIMING
+AN-DS04-017,B08,315,360,45,总结取舍,done,done,总结取舍,STEPPABLE,DESIGN_TIMING

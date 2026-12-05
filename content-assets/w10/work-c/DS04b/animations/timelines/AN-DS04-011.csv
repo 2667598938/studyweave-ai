@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS04-011,B01,0,45,45,A 入队,queue=[A],queue=[A],A 入队,STEPPABLE,DESIGN_TIMING
+AN-DS04-011,B02,45,90,45,A 出队输出，B、C 入队,"output=[A], queue=[B,C]","output=[A], queue=[B,C]",A 出队输出，B、C 入队,STEPPABLE,DESIGN_TIMING
+AN-DS04-011,B03,90,135,45,B 出队输出，D、E 入队,"output=[A,B], queue=[C,D,E]","output=[A,B], queue=[C,D,E]",B 出队输出，D、E 入队,STEPPABLE,DESIGN_TIMING
+AN-DS04-011,B04,135,180,45,C 出队输出,"output=[A,B,C], queue=[D,E]","output=[A,B,C], queue=[D,E]",C 出队输出,STEPPABLE,DESIGN_TIMING
+AN-DS04-011,B05,180,225,45,D 出队输出,"output=[A,B,C,D], queue=[E]","output=[A,B,C,D], queue=[E]",D 出队输出,STEPPABLE,DESIGN_TIMING
+AN-DS04-011,B06,225,270,45,E 出队输出,"output=[A,B,C,D,E], queue=[]","output=[A,B,C,D,E], queue=[]",E 出队输出,STEPPABLE,DESIGN_TIMING
+AN-DS04-011,B07,270,315,45,队列空，结束,done,done,队列空，结束,STEPPABLE,DESIGN_TIMING
+AN-DS04-011,B08,315,360,45,标层次 1/2/3,levels shown,levels shown,标层次 1/2/3,STEPPABLE,DESIGN_TIMING

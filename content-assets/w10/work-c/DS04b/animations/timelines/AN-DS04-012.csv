@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS04-012,B01,0,45,45,压 A,stack=[A],stack=[A],压 A,STEPPABLE,DESIGN_TIMING
+AN-DS04-012,B02,45,90,45,弹 A 访问，压 C、B,"output=[A], stack=[C,B]","output=[A], stack=[C,B]",弹 A 访问，压 C、B,STEPPABLE,DESIGN_TIMING
+AN-DS04-012,B03,90,135,45,弹 B 访问，压 E、D,"output=[A,B], stack=[C,E,D]","output=[A,B], stack=[C,E,D]",弹 B 访问，压 E、D,STEPPABLE,DESIGN_TIMING
+AN-DS04-012,B04,135,180,45,弹 D 访问,"output=[A,B,D]","output=[A,B,D]",弹 D 访问,STEPPABLE,DESIGN_TIMING
+AN-DS04-012,B05,180,225,45,弹 E 访问,"output=[A,B,D,E]","output=[A,B,D,E]",弹 E 访问,STEPPABLE,DESIGN_TIMING
+AN-DS04-012,B06,225,270,45,弹 C 访问,"output=[A,B,D,E,C]","output=[A,B,D,E,C]",弹 C 访问,STEPPABLE,DESIGN_TIMING
+AN-DS04-012,B07,270,315,45,栈空结束,done,done,栈空结束,STEPPABLE,DESIGN_TIMING
+AN-DS04-012,B08,315,360,45,切换中序/后序对照,mode shown,mode shown,切换中序/后序对照,STEPPABLE,DESIGN_TIMING

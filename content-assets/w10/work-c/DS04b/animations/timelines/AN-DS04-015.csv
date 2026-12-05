@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS04-015,B01,0,45,45,"中序序列 D,B,E,A,C",sequence,sequence,"中序序列 D,B,E,A,C",STEPPABLE,DESIGN_TIMING
+AN-DS04-015,B02,45,90,45,E 的 rtag=1,thread,thread,E 的 rtag=1,STEPPABLE,DESIGN_TIMING
+AN-DS04-015,B03,90,135,45,rchild 指向 A,succ=A,succ=A,rchild 指向 A,STEPPABLE,DESIGN_TIMING
+AN-DS04-015,B04,135,180,45,换到 B：rtag=0,has right child,has right child,换到 B：rtag=0,STEPPABLE,DESIGN_TIMING
+AN-DS04-015,B05,180,225,45,B 的右子树最左是 E,succ=E,succ=E,B 的右子树最左是 E,STEPPABLE,DESIGN_TIMING
+AN-DS04-015,B06,225,270,45,D 的 rtag=1→B,succ=B,succ=B,D 的 rtag=1→B,STEPPABLE,DESIGN_TIMING
+AN-DS04-015,B07,270,315,45,C 的 rtag=1 且 rchild=null,no succ,no succ,C 的 rtag=1 且 rchild=null,STEPPABLE,DESIGN_TIMING
+AN-DS04-015,B08,315,360,45,总结规则,done,done,总结规则,STEPPABLE,DESIGN_TIMING

@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS04-013,B01,0,45,45,前序首 A 为根,root=A,root=A,前序首 A 为根,STEPPABLE,DESIGN_TIMING
+AN-DS04-013,B02,45,90,45,"中序切分：左 D,B,E；右 C",left size=3,left size=3,"中序切分：左 D,B,E；右 C",STEPPABLE,DESIGN_TIMING
+AN-DS04-013,B03,90,135,45,"左子树前序 B,D,E",root=B,root=B,"左子树前序 B,D,E",STEPPABLE,DESIGN_TIMING
+AN-DS04-013,B04,135,180,45,"左子树中序 D,B,E，切出 D 与 E",D | B | E,D | B | E,"左子树中序 D,B,E，切出 D 与 E",STEPPABLE,DESIGN_TIMING
+AN-DS04-013,B05,180,225,45,右子树只有 C,root=C,root=C,右子树只有 C,STEPPABLE,DESIGN_TIMING
+AN-DS04-013,B06,225,270,45,"拼回树 A(B(D,E),C)",tree built,tree built,"拼回树 A(B(D,E),C)",STEPPABLE,DESIGN_TIMING
+AN-DS04-013,B07,270,315,45,"写后序 D,E,B,C,A",post,post,"写后序 D,E,B,C,A",STEPPABLE,DESIGN_TIMING
+AN-DS04-013,B08,315,360,45,对照：前序+后序不唯一,warning,warning,对照：前序+后序不唯一,STEPPABLE,DESIGN_TIMING

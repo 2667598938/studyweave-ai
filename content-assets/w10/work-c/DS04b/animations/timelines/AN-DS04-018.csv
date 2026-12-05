@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS04-018,B01,0,45,45,A 的 firstchild=B,A.left=B,A.left=B,A 的 firstchild=B,STEPPABLE,DESIGN_TIMING
+AN-DS04-018,B02,45,90,45,B 的 nextsibling=C,B.right=C,B.right=C,B 的 nextsibling=C,STEPPABLE,DESIGN_TIMING
+AN-DS04-018,B03,90,135,45,B 的 firstchild=D,B.left=D,B.left=D,B 的 firstchild=D,STEPPABLE,DESIGN_TIMING
+AN-DS04-018,B04,135,180,45,D 的 nextsibling=E,D.right=E,D.right=E,D 的 nextsibling=E,STEPPABLE,DESIGN_TIMING
+AN-DS04-018,B05,180,225,45,C/D/E 无孩子,null,null,C/D/E 无孩子,STEPPABLE,DESIGN_TIMING
+AN-DS04-018,B06,225,270,45,得到二叉树,converted,converted,得到二叉树,STEPPABLE,DESIGN_TIMING
+AN-DS04-018,B07,270,315,45,"前序对照 A,B,D,E,C",same preorder,same preorder,"前序对照 A,B,D,E,C",STEPPABLE,DESIGN_TIMING
+AN-DS04-018,B08,315,360,45,后序/中序对照,same inorder,same inorder,后序/中序对照,STEPPABLE,DESIGN_TIMING
