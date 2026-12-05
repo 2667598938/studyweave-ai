@@ -29,7 +29,7 @@ const display = computed(() => {
   return `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`
 })
 
-const hasSegment = computed(() => focus.segmentId !== '' && (focus.running || focus.displaySeconds > 0))
+const hasSegment = computed(() => focus.segmentId !== '')
 
 function onStart() {
   focus.start()
@@ -82,8 +82,8 @@ const evidenceText = computed(() => {
       }}{{
         focus.mode === 'pomodoro'
           ? focus.pomodoroPhase === 'focus'
-            ? '（25 分钟，结束后自动进入 5 分钟休息）'
-            : '（5 分钟，结束后回到专注）'
+            ? '（25 分钟）'
+            : '（5 分钟，休息不计入学习时长）'
           : ''
       }}
       <template v-if="focus.mode === 'pomodoro' && focus.cycles > 0"> · 已完成 {{ focus.cycles }} 轮</template>
@@ -118,7 +118,7 @@ const evidenceText = computed(() => {
         :disabled="props.disabled || (focus.mode === 'countdown' && !!focus.customMinutesError)"
         @click="onStart"
       >
-        {{ focus.displaySeconds > 0 ? '继续' : '开始' }}
+        {{ hasSegment ? '继续' : focus.mode === 'pomodoro' && focus.pomodoroPhase === 'break' ? '开始休息' : '开始' }}
       </button>
       <button v-else class="btn btn-ghost" type="button" @click="focus.pause()">暂停</button>
       <button
@@ -142,14 +142,19 @@ const evidenceText = computed(() => {
       <button
         class="btn btn-ghost"
         type="button"
-        :disabled="props.disabled || (!focus.running && focus.displaySeconds === 0)"
+        :disabled="props.disabled || (!hasSegment && focus.displaySeconds === 0)"
         @click="focus.reset()"
       >
         重置
       </button>
     </div>
 
-    <p v-if="focus.clockWarning" class="timer-error" role="alert">{{ focus.clockWarning }}</p>
+    <div v-if="focus.clockWarning" class="timer-actions">
+      <p class="timer-error" role="alert">{{ focus.clockWarning }}</p>
+      <button class="btn btn-ghost" type="button" :disabled="props.disabled" @click="focus.confirmClock()">
+        确认本机已计时长
+      </button>
+    </div>
 
     <p v-if="focus.evidence" class="timer-finished">
       {{ evidenceText }}，尚未记录到任务。完成任务时可一键使用这段精确秒数；
@@ -157,8 +162,7 @@ const evidenceText = computed(() => {
       开始并结束新一段会替换这条证据。
     </p>
     <p v-else class="timer-note">
-      计时器不会自动写入学习记录；计时按真实经过时间累计（后台、休眠、刷新都不少计），
-      完成一段后请在任务上使用这段精确秒数，或手动申报分钟数。
+      结束计时后，可在任务上使用这段计时，或手动申报学习时长。
     </p>
   </div>
 </template>

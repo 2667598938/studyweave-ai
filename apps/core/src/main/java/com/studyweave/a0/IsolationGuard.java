@@ -37,7 +37,7 @@ import java.util.Set;
 final class IsolationGuard {
     /**
      * Tables this application is allowed to find in its own schema.
-     * Must be kept in sync with db/migration/V*.sql; a table that appears here
+     * Must be kept in sync with the Core migrations; a table that appears here
      * without a migration, or a migration table missing from here, will make the
      * guard refuse — which is the intended fail-closed direction.
      */
@@ -61,7 +61,8 @@ final class IsolationGuard {
             "a1_inbox_conflict",
             "plan_goals",
             "plan_tasks",
-            "plan_receipts");
+            "plan_receipts",
+            "plan_focus_segments");
 
     private IsolationGuard() {}
 

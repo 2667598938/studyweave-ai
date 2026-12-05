@@ -1,5 +1,5 @@
 import { defineStore } from 'pinia'
-import { computed, nextTick, ref, watch } from 'vue'
+import { computed, nextTick, onScopeDispose, ref, watch } from 'vue'
 import { useSessionStore } from './session'
 
 /**
@@ -12,8 +12,7 @@ import { useSessionStore } from './session'
  * （F05）。
  *
  * 本实现的原则：
- *  - 时长一律由时间戳推导（accumulatedMs + 当前拉伸段 wall time），interval
- *    只负责刷新显示与检查自然结束——节流、休眠、刷新页面都不少计（F02/F07）。
+ *  - 时长由当前页面的单调时钟推导。新页面恢复最后保存的时长，未核验间隔须单独处理。
  *  - 状态放在 Pinia store 而不是组件里：切换路由计时继续；刷新/关闭页面通过
  *    sessionStorage（按账号隔离的 key）恢复（F07）。
  *  - 每个计时段有唯一 segmentId；只有 pomodoro 专注段/倒计时/正计时产生
@@ -42,20 +41,41 @@ export const CUSTOM_MINUTES_MAX = 180
 /** 与后端 completeTask 的 spent_seconds 上限一致。 */
 const EVIDENCE_MAX_SECONDS = 86400
 const TICK_MS = 500
+const CHECKPOINT_INTERVAL_MS = 5_000
+const CLOCK_DRIFT_MS = 5_000
 const CONSUMED_HISTORY = 20
 
-interface PersistedFocus {
-  v: 1
+interface ClockSample {
+  wall: number
+  monotonic: number
+  origin: number
+}
+
+interface PersistedState {
   mode: FocusMode
   phase: PomodoroPhase
   running: boolean
   segmentId: string
-  stretchStartedAt: number | null
-  accumulatedMs: number
   customMinutes: number
   cycles: number
   evidence: FocusEvidence | null
-  savedAt: number
+}
+
+type PersistedFocus = PersistedState & (
+  | { v: 1; accumulatedMs: number }
+  | { v: 2; elapsedMs: number; checkpoint: ClockSample; documentId: string; needsClockReview: boolean }
+)
+
+function readClock(): ClockSample {
+  return { monotonic: performance.now(), origin: performance.timeOrigin, wall: Date.now() }
+}
+
+/** Compare clocks within a document to detect drift without using wall time as elapsed time. */
+function matchingElapsed(previous: ClockSample, current: ClockSample): number | null {
+  const elapsed = current.origin - previous.origin + current.monotonic - previous.monotonic
+  const wallElapsed = current.wall - previous.wall
+  return Number.isFinite(elapsed) && elapsed >= 0 && wallElapsed >= 0
+    && Math.abs(wallElapsed - elapsed) <= CLOCK_DRIFT_MS ? elapsed : null
 }
 
 function newSegmentId(): string {
@@ -63,6 +83,8 @@ function newSegmentId(): string {
   if (cryptoObj?.randomUUID) return cryptoObj.randomUUID()
   return `seg-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`
 }
+
+const documentId = newSegmentId()
 
 export const useFocusStore = defineStore('focus', () => {
   const session = useSessionStore()
@@ -76,13 +98,10 @@ export const useFocusStore = defineStore('focus', () => {
   const customMinutes = ref(45)
   const customMinutesError = ref('')
   const cycles = ref(0)
-  /**
-   * R8-07: set when a visible tick observes a wall-clock jump inconsistent
-   * with the polling interval. The timer never claims this is tamper-proof;
-   * the UI asks the user to confirm the elapsed time before recording it.
-   * Background/sleep resumes are exempt because a long gap there is normal.
-   */
-  const clockWarning = ref('')
+  const needsClockReview = ref(false)
+  const clockWarning = computed(() => needsClockReview.value
+    ? '检测到时钟变化或未能核验恢复间隔。请确认当前显示的时长，未核验的间隔未计入。'
+    : '')
   /** 最近一段结束、未被消费/丢弃的证据；成功写入任务前一直保留。 */
   const evidence = ref<FocusEvidence | null>(null)
   /** 已消费段的 id（防止同段二次发出），环状保留最近 CONSUMED_HISTORY 个。 */
@@ -94,7 +113,7 @@ export const useFocusStore = defineStore('focus', () => {
    */
   const lockedSegmentId = ref('')
   /** 显示用时钟；interval/visibilitychange 时刷新。 */
-  const now = ref(Date.now())
+  const now = ref(performance.now())
 
   let ticker: ReturnType<typeof setInterval> | undefined
   let loadedKey = ''
@@ -107,27 +126,20 @@ export const useFocusStore = defineStore('focus', () => {
   let ownerUserId = ''
   /** Suppress the watcher flush caused by load() assigning restored/default state. */
   let suppressSaveUntilFlush = false
-  /** Last visible tick time used to detect forward/backward clock jumps. */
-  let lastTickAt = 0
+  let lastSample: ClockSample | null = null
+  let lastCheckpointAt = 0
 
   // ------------------------------------------------------------ elapsed
 
-  const currentElapsedMs = (): number => {
+  const currentElapsedMs = (at = performance.now()): number => {
     const stretch = running.value && stretchStartedAt.value !== null
-      ? Math.max(0, Date.now() - stretchStartedAt.value)
+      ? Math.max(0, at - stretchStartedAt.value)
       : 0
     return accumulatedMs.value + stretch
   }
 
   /** 精确整数秒（不依赖显示刷新，供证据与测试使用）。 */
   const currentElapsedSeconds = (): number => Math.floor(currentElapsedMs() / 1000)
-
-  const displaySeconds = computed(() => {
-    const stretch = running.value && stretchStartedAt.value !== null
-      ? Math.max(0, now.value - stretchStartedAt.value)
-      : 0
-    return Math.floor((accumulatedMs.value + stretch) / 1000)
-  })
 
   const targetSeconds = computed<number | null>(() => {
     if (mode.value === 'stopwatch') return null
@@ -136,6 +148,9 @@ export const useFocusStore = defineStore('focus', () => {
     }
     return customMinutesValid(customMinutes.value) ? customMinutes.value * 60 : null
   })
+  const displaySeconds = computed(() => Math.min(
+    Math.floor(currentElapsedMs(now.value) / 1000), targetSeconds.value ?? EVIDENCE_MAX_SECONDS,
+  ))
 
   const remainingSeconds = computed(() => {
     if (targetSeconds.value === null) return displaySeconds.value
@@ -161,29 +176,21 @@ export const useFocusStore = defineStore('focus', () => {
 
   function ensureTicker() {
     if (ticker !== undefined || typeof window === 'undefined') return
-    lastTickAt = Date.now()
     ticker = setInterval(() => {
-      const at = Date.now()
-      detectClockJump(at)
-      now.value = at
-      lastTickAt = at
-      checkNaturalCompletion()
+      const sample = observeClock()
+      checkNaturalCompletion(sample)
+      if (sample.monotonic - lastCheckpointAt >= CHECKPOINT_INTERVAL_MS) save()
     }, TICK_MS)
   }
 
-  /**
-   * Visible-tick jump detection (R8-07). A regular 500ms tick whose wall clock
-   * leaps by more than 5 minutes (or moves backwards) is more likely a system
-   * clock change than genuine study; flag it for user confirmation instead of
-   * silently recording inflated/zeroed time. Background resumes go through
-   * onVisible() and are exempt because throttling/sleep legitimately gaps.
-   */
-  function detectClockJump(at: number) {
-    if (lastTickAt === 0) return
-    const delta = at - lastTickAt
-    if (delta < -5_000 || delta > 5 * 60_000) {
-      clockWarning.value = '检测到系统时间发生明显跳变；请核对本次计时后再记录，必要时改用手工申报。'
+  function observeClock(): ClockSample {
+    const sample = readClock()
+    if (running.value) {
+      if (lastSample && matchingElapsed(lastSample, sample) === null) needsClockReview.value = true
+      lastSample = sample
     }
+    now.value = sample.monotonic
+    return sample
   }
 
   function releaseTickerIfIdle() {
@@ -193,18 +200,19 @@ export const useFocusStore = defineStore('focus', () => {
     }
   }
 
-  /** 页面从后台回到前台：立即校正显示并检查自然结束（后台 interval 被节流）。 */
-  function onVisible() {
-    // Exempt from jump detection: a throttled/suspended background tab can
-    // legitimately be absent for a long time.
-    lastTickAt = Date.now()
-    now.value = lastTickAt
-    checkNaturalCompletion()
+  function onVisibilityChange() {
+    if (!running.value) return
+    if (document.visibilityState === 'visible') checkNaturalCompletion(observeClock())
+    save()
   }
 
   if (typeof document !== 'undefined') {
-    document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'visible') onVisible()
+    document.addEventListener('visibilitychange', onVisibilityChange)
+    window.addEventListener('pagehide', save)
+    onScopeDispose(() => {
+      document.removeEventListener('visibilitychange', onVisibilityChange)
+      window.removeEventListener('pagehide', save)
+      if (ticker !== undefined) clearInterval(ticker)
     })
   }
 
@@ -214,9 +222,15 @@ export const useFocusStore = defineStore('focus', () => {
     segmentId.value = newSegmentId()
     pomodoroPhase.value = nextPhase
     accumulatedMs.value = 0
-    stretchStartedAt.value = Date.now()
+    needsClockReview.value = false
+    resumeStretch(readClock())
+  }
+
+  function resumeStretch(sample: ClockSample) {
+    stretchStartedAt.value = sample.monotonic
+    lastSample = sample
     running.value = true
-    now.value = Date.now()
+    now.value = sample.monotonic
     ensureTicker()
   }
 
@@ -233,11 +247,10 @@ export const useFocusStore = defineStore('focus', () => {
         return null
       }
     }
-    if (segmentId.value && accumulatedMs.value > 0 && stretchStartedAt.value === null) {
+    if (segmentId.value && stretchStartedAt.value === null) {
       // 从暂停中继续：同一段、累计时长保留。
-      stretchStartedAt.value = Date.now()
-      running.value = true
-      ensureTicker()
+      resumeStretch(readClock())
+      checkNaturalCompletion(observeClock())
       return segmentId.value
     }
     beginSegment(mode.value === 'pomodoro' ? pomodoroPhase.value : 'focus')
@@ -246,44 +259,46 @@ export const useFocusStore = defineStore('focus', () => {
 
   function pause() {
     if (!running.value) return
-    accumulatedMs.value += Math.max(0, Date.now() - (stretchStartedAt.value ?? Date.now()))
-    stretchStartedAt.value = null
-    running.value = false
-    releaseTickerIfIdle()
+    const sample = observeClock()
+    const current = segmentId.value
+    checkNaturalCompletion(sample)
+    if (current === segmentId.value) endStretch(sample)
   }
 
   /** 自然结束检查：由 ticker 与 visibilitychange 调用，值取自时间戳而非显示值。 */
-  function checkNaturalCompletion() {
-    if (!running.value || targetSeconds.value === null) return
-    const elapsed = currentElapsedSeconds()
-    if (elapsed < targetSeconds.value) return
+  function checkNaturalCompletion(sample: ClockSample) {
+    if (!running.value || targetSeconds.value === null || needsClockReview.value) return
+    const elapsedMs = currentElapsedMs(sample.monotonic)
+    const target = targetSeconds.value
+    if (elapsedMs < target * 1000) return
     if (mode.value === 'pomodoro') {
       if (pomodoroPhase.value === 'focus') {
-        // 专注段自然结束：证据为目标秒数（休眠超时不会把证据夸大成实际墙钟）。
-        completeSegment(Math.min(elapsed, FOCUS_SECONDS))
-        // 经典番茄钟节奏：休息自动开始；下一段专注仍需用户显式开始。
+        completeSegment(FOCUS_SECONDS, sample)
         cycles.value += 1
-        beginSegment('break')
-      } else {
-        // 休息段自然结束：不产生证据，回到专注段等待用户开始。
-        // 清空累计值，否则下一次开始前的显示会扣掉休息秒数（R8-06）。
+        pomodoroPhase.value = 'break'
         accumulatedMs.value = 0
-        stretchStartedAt.value = null
-        running.value = false
-        pomodoroPhase.value = 'focus'
-        segmentId.value = ''
-        releaseTickerIfIdle()
+      } else {
+        skipBreak()
       }
     } else {
-      completeSegment(Math.min(elapsed, targetSeconds.value))
+      completeSegment(target, sample)
     }
   }
 
-  function endStretch() {
-    accumulatedMs.value = currentElapsedMs()
+  function endStretch(sample = readClock()) {
+    const limitMs = (targetSeconds.value ?? EVIDENCE_MAX_SECONDS) * 1000
+    accumulatedMs.value = Math.min(currentElapsedMs(sample.monotonic), limitMs)
     stretchStartedAt.value = null
+    lastSample = null
+    now.value = sample.monotonic
     running.value = false
     releaseTickerIfIdle()
+  }
+
+  function confirmClock() {
+    const sample = observeClock()
+    needsClockReview.value = false
+    checkNaturalCompletion(sample)
   }
 
   /**
@@ -292,14 +307,17 @@ export const useFocusStore = defineStore('focus', () => {
    */
   function endSegment(): FocusEvidence | null {
     if (!segmentId.value) return null
-    const seconds = Math.min(currentElapsedSeconds(), EVIDENCE_MAX_SECONDS)
+    const sample = observeClock()
     const wasBreak = mode.value === 'pomodoro' && pomodoroPhase.value === 'break'
     const finishedId = segmentId.value
-    endStretch()
+    endStretch(sample)
+    if (needsClockReview.value && !wasBreak) return null
+    const seconds = Math.floor(accumulatedMs.value / 1000)
     segmentId.value = ''
     if (wasBreak) {
       pomodoroPhase.value = 'focus'
       accumulatedMs.value = 0
+      needsClockReview.value = false
       return null
     }
     if (seconds <= 0) return null
@@ -314,14 +332,14 @@ export const useFocusStore = defineStore('focus', () => {
       mode: mode.value,
       phase: mode.value === 'pomodoro' ? 'focus' : null,
       seconds,
-      finishedAt: Date.now(),
+      finishedAt: sample.wall,
     }
     return evidence.value
   }
 
-  function completeSegment(seconds: number) {
+  function completeSegment(seconds: number, sample: ClockSample) {
     const finishedId = segmentId.value
-    endStretch()
+    endStretch(sample)
     segmentId.value = ''
     if (seconds <= 0) return
     if (lockedSegmentId.value && evidence.value?.segmentId === lockedSegmentId.value) {
@@ -332,7 +350,7 @@ export const useFocusStore = defineStore('focus', () => {
       mode: mode.value,
       phase: mode.value === 'pomodoro' ? 'focus' : null,
       seconds,
-      finishedAt: Date.now(),
+      finishedAt: sample.wall,
     }
   }
 
@@ -343,6 +361,7 @@ export const useFocusStore = defineStore('focus', () => {
     endStretch()
     segmentId.value = ''
     accumulatedMs.value = 0
+    needsClockReview.value = false
     if (mode.value === 'pomodoro') pomodoroPhase.value = 'focus'
   }
 
@@ -353,12 +372,7 @@ export const useFocusStore = defineStore('focus', () => {
 
   function skipBreak() {
     if (mode.value !== 'pomodoro' || pomodoroPhase.value !== 'break') return
-    running.value = false
-    stretchStartedAt.value = null
-    accumulatedMs.value = 0
-    segmentId.value = ''
-    pomodoroPhase.value = 'focus'
-    releaseTickerIfIdle()
+    reset()
   }
 
   // ------------------------------------------------------------ evidence
@@ -428,19 +442,22 @@ export const useFocusStore = defineStore('focus', () => {
     // Identity changed but load() has not run yet (or its watcher is still
     // flushing): do not write this state under the new account.
     if ((session.profile?.user_id ?? '') !== ownerUserId) return
+    const checkpoint = observeClock()
     const payload: PersistedFocus = {
-      v: 1,
+      v: 2,
       mode: mode.value,
       phase: pomodoroPhase.value,
       running: running.value,
       segmentId: segmentId.value,
-      stretchStartedAt: stretchStartedAt.value,
-      accumulatedMs: accumulatedMs.value,
+      elapsedMs: currentElapsedMs(checkpoint.monotonic),
       customMinutes: customMinutes.value,
       cycles: cycles.value,
       evidence: evidence.value,
-      savedAt: Date.now(),
+      checkpoint,
+      documentId,
+      needsClockReview: needsClockReview.value,
     }
+    lastCheckpointAt = checkpoint.monotonic
     try {
       sessionStorage.setItem(loadedKey, JSON.stringify(payload))
     } catch {
@@ -456,6 +473,10 @@ export const useFocusStore = defineStore('focus', () => {
     pomodoroPhase.value = 'focus'
     cycles.value = 0
     evidence.value = null
+    needsClockReview.value = false
+    lockedSegmentId.value = ''
+    consumedSegmentIds.value = []
+    lastSample = null
     releaseTickerIfIdle()
   }
 
@@ -481,19 +502,31 @@ export const useFocusStore = defineStore('focus', () => {
       const raw = sessionStorage.getItem(key)
       if (!raw) return
       const data = JSON.parse(raw) as PersistedFocus
-      if (data.v !== 1) return
+      if (data.v !== 1 && data.v !== 2) return
+      const elapsedMs = data.v === 1 ? data.accumulatedMs : data.elapsedMs
+      if (!Number.isFinite(elapsedMs) || elapsedMs < 0) return
+      const sample = readClock()
       mode.value = data.mode
       pomodoroPhase.value = data.phase
       segmentId.value = data.segmentId
-      stretchStartedAt.value = data.stretchStartedAt
-      accumulatedMs.value = data.accumulatedMs
+      accumulatedMs.value = elapsedMs
       customMinutes.value = data.customMinutes
       cycles.value = data.cycles
       evidence.value = data.evidence
-      // 刷新前在计时：wall clock 继续累积（诚实的时间经过），interval 重挂。
-      running.value = data.running && data.segmentId !== '' && data.stretchStartedAt !== null
-      if (running.value) ensureTicker()
-      now.value = Date.now()
+      needsClockReview.value = data.v === 2 && data.needsClockReview === true
+      now.value = sample.monotonic
+      lastCheckpointAt = sample.monotonic
+      if (data.running && data.segmentId) {
+        const recovered = data.v === 2 && data.documentId === documentId && data.checkpoint
+          ? matchingElapsed(data.checkpoint, sample)
+          : null
+        if (recovered === null) needsClockReview.value = true
+        else accumulatedMs.value += recovered
+        resumeStretch(sample)
+        checkNaturalCompletion(sample)
+        // Persist the validated outcome of this recovery once the identity flush finishes.
+        void nextTick(save)
+      }
     } catch {
       // 损坏的存储当空处理。
     }
@@ -533,18 +566,12 @@ export const useFocusStore = defineStore('focus', () => {
     }
     loadedKey = ''
     ownerUserId = ''
-    running.value = false
-    stretchStartedAt.value = null
-    segmentId.value = ''
-    accumulatedMs.value = 0
-    pomodoroPhase.value = 'focus'
-    cycles.value = 0
-    evidence.value = null
-    releaseTickerIfIdle()
+    resetState()
   }
 
   watch(
-    [mode, pomodoroPhase, running, segmentId, stretchStartedAt, accumulatedMs, customMinutes, cycles, evidence],
+    [mode, pomodoroPhase, running, segmentId, stretchStartedAt, accumulatedMs,
+      customMinutes, cycles, evidence, needsClockReview],
     save,
     { deep: true },
   )
@@ -569,6 +596,7 @@ export const useFocusStore = defineStore('focus', () => {
     currentElapsedSeconds,
     start,
     pause,
+    confirmClock,
     endSegment,
     reset,
     switchMode,
