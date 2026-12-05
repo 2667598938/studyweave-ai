@@ -1,0 +1,24 @@
+{"card_id": "FC-OS03-001", "knowledge_id": "K-OS03-011", "front": "条件变量是什么？", "back": "等待谓词的队列，不是锁。", "tags": ["OS03", "K-OS03-011"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS03-002", "knowledge_id": "K-OS03-011", "front": "wait 的三步？", "back": "入队、释放锁、阻塞。", "tags": ["OS03", "K-OS03-011"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS03-003", "knowledge_id": "K-OS03-011", "front": "signal 空队列？", "back": "无效果，信号丢失。", "tags": ["OS03", "K-OS03-011"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS03-004", "knowledge_id": "K-OS03-011", "front": "Mesa 用 if 还是 while？", "back": "while。", "tags": ["OS03", "K-OS03-011"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS03-005", "knowledge_id": "K-OS03-011", "front": "条件变量有计数吗？", "back": "无计数、无记忆。", "tags": ["OS03", "K-OS03-011"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS03-006", "knowledge_id": "K-OS03-011", "front": "broadcast 代价？", "back": "惊群/无效竞争。", "tags": ["OS03", "K-OS03-011"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS03-007", "knowledge_id": "K-OS03-012", "front": "死锁四条件？", "back": "互斥、占有并等待、不可抢占、循环等待。", "tags": ["OS03", "K-OS03-012"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS03-008", "knowledge_id": "K-OS03-012", "front": "四条件是充分吗？", "back": "必要不充分；多实例反例。", "tags": ["OS03", "K-OS03-012"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS03-009", "knowledge_id": "K-OS03-012", "front": "单实例有环？", "back": "有环即死锁。", "tags": ["OS03", "K-OS03-012"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS03-010", "knowledge_id": "K-OS03-012", "front": "多实例有环？", "back": "有环只是可能，需约简。", "tags": ["OS03", "K-OS03-012"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS03-011", "knowledge_id": "K-OS03-012", "front": "死锁 vs 饥饿？", "back": "死锁整组阻塞；饥饿个体。", "tags": ["OS03", "K-OS03-012"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS03-012", "knowledge_id": "K-OS03-012", "front": "活锁是什么？", "back": "仍运行/重试但无进展。", "tags": ["OS03", "K-OS03-012"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS03-013", "knowledge_id": "K-OS03-013", "front": "RAG 两种边方向？", "back": "进程→资源请求；资源→进程分配。", "tags": ["OS03", "K-OS03-013"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS03-014", "knowledge_id": "K-OS03-013", "front": "单实例判死锁？", "back": "找环，有环即死锁。", "tags": ["OS03", "K-OS03-013"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS03-015", "knowledge_id": "K-OS03-013", "front": "多实例判死锁？", "back": "约简，能全消则无死锁。", "tags": ["OS03", "K-OS03-013"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS03-016", "knowledge_id": "K-OS03-013", "front": "等待图何时等价？", "back": "单实例等价；多实例不等价。", "tags": ["OS03", "K-OS03-013"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS03-017", "knowledge_id": "K-OS03-013", "front": "约简做什么？", "back": "删除可完成进程，释放资源。", "tags": ["OS03", "K-OS03-013"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS03-018", "knowledge_id": "K-OS03-013", "front": "无环说明？", "back": "无死锁。", "tags": ["OS03", "K-OS03-013"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS03-019", "knowledge_id": "K-OS03-014", "front": "四种预防手段？", "back": "共享、一次性申请、抢占、资源有序。", "tags": ["OS03", "K-OS03-014"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS03-020", "knowledge_id": "K-OS03-014", "front": "资源有序破坏哪条？", "back": "循环等待。", "tags": ["OS03", "K-OS03-014"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS03-021", "knowledge_id": "K-OS03-014", "front": "一次性申请代价？", "back": "利用率低、饥饿。", "tags": ["OS03", "K-OS03-014"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS03-022", "knowledge_id": "K-OS03-014", "front": "抢占需要什么？", "back": "保存/回滚。", "tags": ["OS03", "K-OS03-014"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS03-023", "knowledge_id": "K-OS03-014", "front": "预防 vs 避免？", "back": "静态破坏 vs 动态判安全。", "tags": ["OS03", "K-OS03-014"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS03-024", "knowledge_id": "K-OS03-014", "front": "假脱机是共享吗？", "back": "不是；是队列化虚拟化。", "tags": ["OS03", "K-OS03-014"], "status": "DRAFT", "origin": "ORIGINAL"}

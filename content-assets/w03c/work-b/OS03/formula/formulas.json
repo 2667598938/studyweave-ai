@@ -1,0 +1,474 @@
+{
+  "schema": "sw.formulas.v1",
+  "pack_id": "W03c-408-OS03",
+  "formulas": [
+    {
+      "label": "F-OS03-011",
+      "knowledge_id": "K-OS03-011",
+      "title": "谓词不变式",
+      "tex": "\\text{wait 返回后}\\ P(x)\\ \\text{必须重新成立}",
+      "variables": [
+        {
+          "symbol": "P(x)",
+          "meaning": "共享数据上的谓词",
+          "unit": "布尔"
+        },
+        {
+          "symbol": "wait",
+          "meaning": "条件等待",
+          "unit": "操作"
+        }
+      ],
+      "conditions": "Mesa 语义；被唤醒者重新竞争锁；其他执行流可能已修改共享数据。",
+      "derivation_summary": "signal 只移就绪，不保证条件稳定；返回后必须重新检查，故 P 可能再次为假。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 交错枚举/数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS03-011-01"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS03-011b",
+      "knowledge_id": "K-OS03-011",
+      "title": "wait 原子性",
+      "tex": "wait(c,m):\\ \\langle \\text{enqueue}(c),\\ unlock(m),\\ block\\rangle_{\\mathrm{atomic}}",
+      "variables": [
+        {
+          "symbol": "c",
+          "meaning": "条件变量",
+          "unit": "对象"
+        },
+        {
+          "symbol": "m",
+          "meaning": "互斥锁",
+          "unit": "对象"
+        },
+        {
+          "symbol": "enqueue",
+          "meaning": "入队",
+          "unit": "操作"
+        },
+        {
+          "symbol": "unlock",
+          "meaning": "释放锁",
+          "unit": "操作"
+        },
+        {
+          "symbol": "block",
+          "meaning": "阻塞",
+          "unit": "操作"
+        }
+      ],
+      "conditions": "条件变量与互斥锁配套；调用前持有 m。",
+      "derivation_summary": "若先释放后入队，signal 可在空队列时丢失；原子性防止丢唤醒。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 交错枚举/数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS03-011-02"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS03-011c",
+      "knowledge_id": "K-OS03-011",
+      "title": "信号丢失",
+      "tex": "signal(c)\\ \\land\\ |Q_c|=0\\ \\Rightarrow\\ \\text{无效果}",
+      "variables": [
+        {
+          "symbol": "Q_c",
+          "meaning": "条件 c 的等待队列",
+          "unit": "集合"
+        },
+        {
+          "symbol": "signal",
+          "meaning": "唤醒操作",
+          "unit": "操作"
+        }
+      ],
+      "conditions": "条件变量无记忆；signal 只对当前队列有效。",
+      "derivation_summary": "空队列无唤醒对象；信号不保存，后续 wait 收不到。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 交错枚举/数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS03-011-03"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS03-012",
+      "knowledge_id": "K-OS03-012",
+      "title": "死锁的必要条件",
+      "tex": "DL\\ \\Rightarrow\\ (M\\ \\land\\ H\\ \\land\\ N\\ \\land\\ C)",
+      "variables": [
+        {
+          "symbol": "DL",
+          "meaning": "死锁",
+          "unit": "布尔"
+        },
+        {
+          "symbol": "M",
+          "meaning": "互斥",
+          "unit": "布尔"
+        },
+        {
+          "symbol": "H",
+          "meaning": "占有并等待",
+          "unit": "布尔"
+        },
+        {
+          "symbol": "N",
+          "meaning": "不可抢占",
+          "unit": "布尔"
+        },
+        {
+          "symbol": "C",
+          "meaning": "循环等待",
+          "unit": "布尔"
+        }
+      ],
+      "conditions": "资源死锁；四条件同时存在。",
+      "derivation_summary": "任一条件不成立时，等待链可被共享/一次申请/抢占/无环打断，故死锁必四条件齐备。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 交错枚举/数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS03-012-01"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS03-012b",
+      "knowledge_id": "K-OS03-012",
+      "title": "单实例有环即死锁",
+      "tex": "(\\text{每类资源仅 1 实例})\\ \\land\\ C\\ \\Rightarrow\\ DL",
+      "variables": [
+        {
+          "symbol": "C",
+          "meaning": "资源分配图有环",
+          "unit": "布尔"
+        },
+        {
+          "symbol": "DL",
+          "meaning": "死锁",
+          "unit": "布尔"
+        }
+      ],
+      "conditions": "每类资源恰 1 个实例；资源分配图模型。",
+      "derivation_summary": "环上每进程等待的资源恰被下一进程持有；无额外实例可满足；全员永久阻塞。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 交错枚举/数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS03-012-03"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS03-012c",
+      "knowledge_id": "K-OS03-012",
+      "title": "多实例有环不必然死锁",
+      "tex": "(\\text{某类资源实例数}>1)\\ \\land\\ C\\ \\nRightarrow\\ DL",
+      "variables": [
+        {
+          "symbol": "C",
+          "meaning": "有环",
+          "unit": "布尔"
+        },
+        {
+          "symbol": "DL",
+          "meaning": "死锁",
+          "unit": "布尔"
+        }
+      ],
+      "conditions": "存在多实例资源类；图模型。",
+      "derivation_summary": "环外空闲实例可能满足环上请求，或环外进程释放实例打破环，故有环只是可能。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 交错枚举/数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS03-012-03"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS03-013",
+      "knowledge_id": "K-OS03-013",
+      "title": "图规模",
+      "tex": "|E|=|E_{\\mathrm{req}}|+|E_{\\mathrm{assign}}|,\\qquad |E_{\\mathrm{assign}}|=\\sum_j \\text{已分配实例数}_j",
+      "variables": [
+        {
+          "symbol": "E",
+          "meaning": "边集",
+          "unit": "集合"
+        },
+        {
+          "symbol": "E_req",
+          "meaning": "请求边",
+          "unit": "集合"
+        },
+        {
+          "symbol": "E_assign",
+          "meaning": "分配边",
+          "unit": "集合"
+        },
+        {
+          "symbol": "j",
+          "meaning": "资源类",
+          "unit": "索引"
+        }
+      ],
+      "conditions": "RAG 二部图；每条分配边对应一个已分配实例。",
+      "derivation_summary": "请求边每个未满足请求一条；分配边每个已分配实例一条。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 交错枚举/数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS03-013-01"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS03-013b",
+      "knowledge_id": "K-OS03-013",
+      "title": "单实例有环",
+      "tex": "\\text{cycle}(G)\\ \\Longleftrightarrow\\ DL,\\qquad \\text{每类资源 }m_j=1",
+      "variables": [
+        {
+          "symbol": "cycle(G)",
+          "meaning": "图中有环",
+          "unit": "布尔"
+        },
+        {
+          "symbol": "DL",
+          "meaning": "死锁",
+          "unit": "布尔"
+        },
+        {
+          "symbol": "m_j",
+          "meaning": "资源类 j 的实例数",
+          "unit": "个"
+        }
+      ],
+      "conditions": "每类资源实例数为 1。",
+      "derivation_summary": "环上等待链与持有链重合；无额外实例；环上无人能推进，故等价。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 交错枚举/数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS03-013-01"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS03-013c",
+      "knowledge_id": "K-OS03-013",
+      "title": "约简判据",
+      "tex": "\\forall j:\\ need_{ij}\\le avail_j\\ \\Rightarrow\\ P_i\\ \\text{可完成};\\qquad avail_j\\leftarrow avail_j+held_{ij}",
+      "variables": [
+        {
+          "symbol": "need_ij",
+          "meaning": "进程 i 对资源类 j 的请求数",
+          "unit": "个"
+        },
+        {
+          "symbol": "avail_j",
+          "meaning": "当前空闲实例数",
+          "unit": "个"
+        },
+        {
+          "symbol": "held_ij",
+          "meaning": "进程 i 持有数",
+          "unit": "个"
+        }
+      ],
+      "conditions": "多实例 RAG；请求向量与空闲向量逐类比较。",
+      "derivation_summary": "请求全部可满足的进程可运行完成并释放持有；反复消去，若全消则无死锁。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 交错枚举/数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS03-013-02"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS03-014",
+      "knowledge_id": "K-OS03-014",
+      "title": "资源全序约束",
+      "tex": "\\forall i:\\ req_i(R_a)\\land req_i(R_b)\\land a<b\\ \\Rightarrow\\ R_a\\ \\text{先于}\\ R_b",
+      "variables": [
+        {
+          "symbol": "req_i(R)",
+          "meaning": "进程 i 请求资源 R",
+          "unit": "布尔"
+        },
+        {
+          "symbol": "a,b",
+          "meaning": "资源编号",
+          "unit": "整数"
+        },
+        {
+          "symbol": "先于",
+          "meaning": "申请顺序",
+          "unit": "关系"
+        }
+      ],
+      "conditions": "所有进程遵守同一全序；编号稳定。",
+      "derivation_summary": "申请只能递增，等待边不能回到起点，故无环。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 交错枚举/数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS03-014-02"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS03-014b",
+      "knowledge_id": "K-OS03-014",
+      "title": "全序无环",
+      "tex": "\\text{若所有申请沿全序递增，则等待图无环}",
+      "variables": [
+        {
+          "symbol": "等待图",
+          "meaning": "进程等待关系",
+          "unit": "图"
+        },
+        {
+          "symbol": "全序",
+          "meaning": "资源编号顺序",
+          "unit": "关系"
+        }
+      ],
+      "conditions": "所有进程同一全序；无逆序申请。",
+      "derivation_summary": "环上边对应编号严格递增，回到起点将得到 a<a，矛盾。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 交错枚举/数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS03-014-02"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS03-014c",
+      "knowledge_id": "K-OS03-014",
+      "title": "一次性申请的等待",
+      "tex": "W_i\\le \\max(0,\\ \\sum_j need_{ij}-\\sum_j avail_j)\\ \\text{的资源等待}",
+      "variables": [
+        {
+          "symbol": "W_i",
+          "meaning": "进程 i 的等待",
+          "unit": "时间单位"
+        },
+        {
+          "symbol": "need_ij",
+          "meaning": "需求",
+          "unit": "个"
+        },
+        {
+          "symbol": "avail_j",
+          "meaning": "空闲",
+          "unit": "个"
+        }
+      ],
+      "conditions": "一次性申请全部资源；资源不可抢占；需求可预知。",
+      "derivation_summary": "一次拿不齐则整体等待；等待取决于最紧缺资源，可能很长。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 交错枚举/数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS03-014-03"
+      ],
+      "layer": "E"
+    }
+  ]
+}

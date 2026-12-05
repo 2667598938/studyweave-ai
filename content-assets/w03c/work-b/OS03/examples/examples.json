@@ -1,0 +1,285 @@
+{
+  "schema": "sw.examples.v1",
+  "pack_id": "W03c-408-OS03",
+  "items": [
+    {
+      "example_id": "E-OS03-011-01",
+      "knowledge_id": "K-OS03-011",
+      "title": "K-OS03-011 等待例题",
+      "prompt": "写出等待 count>0 的标准代码，说明为什么用 while。",
+      "answer": "lock(m); while(count==0) wait(c,m); 取数据; unlock(m)。Mesa 下被唤醒后条件可能再变，必须重新检查。",
+      "solution_steps": [
+        "lock(m); while(count==0) wait(c,m); 取数据; unlock(m)",
+        "Mesa 下被唤醒后条件可能再变，必须重新检查"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS03-011-02",
+      "knowledge_id": "K-OS03-011",
+      "title": "K-OS03-011 原子性例题",
+      "prompt": "wait 的三步原子操作是什么？先释放锁再入队会怎样？",
+      "answer": "入队、释放锁、阻塞；先释放后入队会在空队列窗口丢 signal，等待者永久睡眠。",
+      "solution_steps": [
+        "入队、释放锁、阻塞",
+        "先释放后入队会在空队列窗口丢 signal，等待者永久睡眠"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS03-011-03",
+      "knowledge_id": "K-OS03-011",
+      "title": "K-OS03-011 丢失例题",
+      "prompt": "signal 时队列为空，下一次 wait 能收到吗？",
+      "answer": "不能；条件变量无记忆，空队列 signal 无效果。",
+      "solution_steps": [
+        "不能",
+        "条件变量无记忆，空队列 signal 无效果"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS03-011-04",
+      "knowledge_id": "K-OS03-011",
+      "title": "K-OS03-011 语义例题",
+      "prompt": "Mesa 与 Hoare 的 signal 差别？各对 while 的要求？",
+      "answer": "Hoare 立即移交、条件稳定，可用 if；Mesa 只移就绪、条件可能再变，必须 while。",
+      "solution_steps": [
+        "Hoare 立即移交、条件稳定，可用 if",
+        "Mesa 只移就绪、条件可能再变，必须 while"
+      ],
+      "difficulty": "HARD",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS03-012-01",
+      "knowledge_id": "K-OS03-012",
+      "title": "K-OS03-012 四条件例题",
+      "prompt": "写出死锁四条件，并说明资源有序破坏哪条。",
+      "answer": "互斥、占有并等待、不可抢占、循环等待；资源有序破坏循环等待。",
+      "solution_steps": [
+        "互斥、占有并等待、不可抢占、循环等待",
+        "资源有序破坏循环等待"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS03-012-02",
+      "knowledge_id": "K-OS03-012",
+      "title": "K-OS03-012 对应例题",
+      "prompt": "打印机+扫描仪例子中四条件分别对应什么？",
+      "answer": "打印机/扫描仪一次一人=互斥；各持一个等另一个=占有并等待；不能抢=不可抢占；互等=循环等待。",
+      "solution_steps": [
+        "打印机/扫描仪一次一人=互斥",
+        "各持一个等另一个=占有并等待",
+        "不能抢=不可抢占",
+        "互等=循环等待"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS03-012-03",
+      "knowledge_id": "K-OS03-012",
+      "title": "K-OS03-012 充分性例题",
+      "prompt": "单实例有环是否一定死锁？多实例呢？",
+      "answer": "单实例一定；多实例不一定，需约简/银行家算法。",
+      "solution_steps": [
+        "单实例一定",
+        "多实例不一定，需约简/银行家算法"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS03-012-04",
+      "knowledge_id": "K-OS03-012",
+      "title": "K-OS03-012 区分例题",
+      "prompt": "死锁、活锁、饥饿各举一例。",
+      "answer": "死锁：两人各持一笔互等；活锁：不断让步重试仍撞车；饥饿：低优先级长期抢不到锁。",
+      "solution_steps": [
+        "死锁：两人各持一笔互等",
+        "活锁：不断让步重试仍撞车",
+        "饥饿：低优先级长期抢不到锁"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS03-013-01",
+      "knowledge_id": "K-OS03-013",
+      "title": "K-OS03-013 画图例题",
+      "prompt": "P1 持 R1 等 R2，P2 持 R2 等 R1，各 1 实例；画图判死锁。",
+      "answer": "R1→P1、P1→R2、R2→P2、P2→R1；环 P1→R2→P2→R1→P1；单实例死锁。",
+      "solution_steps": [
+        "R1→P1、P1→R2、R2→P2、P2→R1",
+        "环 P1→R2→P2→R1→P1",
+        "单实例死锁"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS03-013-02",
+      "knowledge_id": "K-OS03-013",
+      "title": "K-OS03-013 多实例例题",
+      "prompt": "同上但 R1 有 2 实例、P1 只持 1 个；是否死锁？",
+      "answer": "R1 空闲 1，P2 请求 R1 可满足；P2 完成释放 R2，P1 再完成；无死锁。",
+      "solution_steps": [
+        "R1 空闲 1，P2 请求 R1 可满足",
+        "P2 完成释放 R2，P1 再完成",
+        "无死锁"
+      ],
+      "difficulty": "HARD",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS03-013-03",
+      "knowledge_id": "K-OS03-013",
+      "title": "K-OS03-013 无环例题",
+      "prompt": "无环但有等待，为什么无死锁？",
+      "answer": "等待链末端进程不请求他人资源，可完成并释放；链式推进，无永久阻塞。",
+      "solution_steps": [
+        "等待链末端进程不请求他人资源，可完成并释放",
+        "链式推进，无永久阻塞"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS03-013-04",
+      "knowledge_id": "K-OS03-013",
+      "title": "K-OS03-013 约简例题",
+      "prompt": "P1 请求 R1（空闲 1），P2 请求 R2（空闲 0），P1 持 R2；能否约简？",
+      "answer": "P1 的 R1 可满足→P1 完成释放 R2→P2 可完成；可约简，无死锁。",
+      "solution_steps": [
+        "P1 的 R1 可满足→P1 完成释放 R2→P2 可完成",
+        "可约简，无死锁"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS03-014-01",
+      "knowledge_id": "K-OS03-014",
+      "title": "K-OS03-014 对应例题",
+      "prompt": "四种预防手段各破坏哪条条件？",
+      "answer": "共享/假脱机=互斥；一次性申请=占有并等待；抢占/回滚=不可抢占；资源编号=循环等待。",
+      "solution_steps": [
+        "共享/假脱机=互斥",
+        "一次性申请=占有并等待",
+        "抢占/回滚=不可抢占",
+        "资源编号=循环等待"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS03-014-02",
+      "knowledge_id": "K-OS03-014",
+      "title": "K-OS03-014 有序例题",
+      "prompt": "资源编号 R1<R2<R3，进程需 R3、R1；如何申请？",
+      "answer": "先 R1 再 R3；不能先 R3 再 R1。",
+      "solution_steps": [
+        "先 R1 再 R3",
+        "不能先 R3 再 R1"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS03-014-03",
+      "knowledge_id": "K-OS03-014",
+      "title": "K-OS03-014 代价例题",
+      "prompt": "一次性申请为什么降低利用率？",
+      "answer": "提前占用暂时不用的资源；大请求可能长期拿不齐，导致饥饿与并发下降。",
+      "solution_steps": [
+        "提前占用暂时不用的资源",
+        "大请求可能长期拿不齐，导致饥饿与并发下降"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS03-014-04",
+      "knowledge_id": "K-OS03-014",
+      "title": "K-OS03-014 抢占例题",
+      "prompt": "抢占式预防需要保存什么？可能引发什么问题？",
+      "answer": "保存寄存器/内存/事务状态，回滚到安全点；可能活锁、开销大、数据不一致。",
+      "solution_steps": [
+        "保存寄存器/内存/事务状态，回滚到安全点",
+        "可能活锁、开销大、数据不一致"
+      ],
+      "difficulty": "HARD",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    }
+  ]
+}
