@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-OS06-005,B01,0,45,45,初始,timeline,同样一段输入/计算/输出，缓冲数量改变重叠方式。,先画时间轴。,STEPPABLE,DESIGN_TIMING
+AN-OS06-005,B02,45,90,45,单缓冲,single,一个缓冲区：输入完才能计算，计算完才能输出，常串行。,单缓冲重叠最少。,STEPPABLE,DESIGN_TIMING
+AN-OS06-005,B03,90,135,45,双缓冲,double,A 输入时 B 可计算；B 计算时 A 可继续输入，交替重叠。,双缓冲提升重叠。,STEPPABLE,DESIGN_TIMING
+AN-OS06-005,B04,135,180,45,双缓冲边界,balance,输入/计算/输出完全平衡才接近理想；否则仍有等待。,不是简单减半。,STEPPABLE,DESIGN_TIMING
+AN-OS06-005,B05,180,225,45,循环缓冲,circular,N 个槽组成环，生产者写 tail，消费者读 head。,适合连续流。,STEPPABLE,DESIGN_TIMING
+AN-OS06-005,B06,225,270,45,满空判定,full/empty,保留一个空槽时最多 N−1 个元素；head==tail 表示空。,否则满空混淆。,STEPPABLE,DESIGN_TIMING
+AN-OS06-005,B07,270,315,45,公式风险,formula,单/双缓冲公式为 CLUE_ONLY，需 Work B 复核。,不得当验收公式。,STEPPABLE,DESIGN_TIMING
+AN-OS06-005,B08,315,360,45,小结,safe,单→双→循环，重叠增强但同步/内存成本上升。,按数据流选。,STEPPABLE,DESIGN_TIMING

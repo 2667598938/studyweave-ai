@@ -1,0 +1,17 @@
+﻿gap_id,knowledge_id,asset_type,gap_type,description,impact,severity,proposed_action,owner,dependency,status
+GAP-W05-001,ALL,教学正文,DEPENDENCY,Work B 的 OS06 正文/公式尚未推送；8 个知识点均无 B01–B11 块。,题解/脚本无法绑定 block_id,HIGH,先按 W02A 来源图预设计；Work B 推送后回填,Work C + Work B,W05,OPEN
+GAP-W05-002,K-OS06-001,来源,TOC_ONLY,教材 6.1/6.3 只有目录定位；轮询/中断/DMA 主要靠 OSTEP/xv6。,不能称“教材原文”,HIGH,只作概念/实现例证；正文到达再复核,Work A,W05,OPEN
+GAP-W05-003,K-OS06-002,来源,ADJACENT,教材 6.4 只有目录级；驱动接口靠 OSTEP §36.7 与 xv6。,不能称“教材原文”,MEDIUM,只作概念/实现例证,Work A,W05,OPEN
+GAP-W05-004,K-OS06-003,来源,TOC_ONLY,教材 6.5 目录级；设备独立层细节未取得正文。,独立性边界只能概括,HIGH,Work A 补正文后再细化,Work A,W05,OPEN
+GAP-W05-005,K-OS06-004,公式,CLUE_ONLY,"单缓冲 T≈max(C,T)+M 来自 Work A 线索，正文未核实。",不得当验收公式/标准答案,HIGH,Work B 公式推送后复核,Work B,W05,OPEN
+GAP-W05-006,K-OS06-005,来源,TOC_ONLY,教材 6.7 只列“缓冲区管理”，未列单/双/循环缓冲；正文未取得。,三种缓冲时序只能示意,HIGH,Work B/学科确认后再给数值结论,Work A,W05,OPEN
+GAP-W05-007,K-OS06-006,来源,TOC_ONLY,SPOOLing 结构、输入井/输出井、守护进程无正文来源。,只能做概念示意，不能画成已实现系统,HIGH,Work B 推送后复核,Work A,W05,OPEN
+GAP-W05-008,K-OS06-007,来源,TOC_ONLY,设备分配数据结构、分配/回收算法无正文来源。,DCT/COCT/CHCT/SDT 字段只能示意,HIGH,Work B/学科确认,Work A,W05,OPEN
+GAP-W05-009,K-OS06-008,来源,ADJACENT,磁盘缓存只有 OSTEP §40.7 邻近文本；教材 6.8 目录级。,命中率/写回细节不能称教材原文,MEDIUM,只作概念/实现例证,Work A,W05,OPEN
+GAP-W05-010,K-OS06-001,公式,DEPENDENCY,中断次数/CPU 介入无正式公式卡。,计算题只能标 DERIVED,HIGH,Work B 公式推送后对齐,Work B,W05,OPEN
+GAP-W05-011,K-OS06-008,公式,DEPENDENCY,平均访问时间无正式公式卡。,缓存题只能标 DERIVED,HIGH,Work B 公式推送后对齐,Work B,W05,OPEN
+GAP-W05-012,K-OS06-001,动画,IMPLEMENTATION,轮询/中断/DMA 动画未渲染。,无法验收画面/交互,MEDIUM,按分镜渲染并截图,工程,W05,OPEN
+GAP-W05-013,K-OS06-008,实验,IMPLEMENTATION,磁盘缓存命中率实验未实现。,参考用例未跑,MEDIUM,实现参考程序并跑 VR,工程,W05,OPEN
+GAP-W05-014,K-OS06-006,视频,IMPLEMENTATION,SPOOLing 视频未拍摄。,无成片/配音,MEDIUM,按脚本录制,媒体,W05,OPEN
+GAP-W05-015,ALL,题库,EXPERT_REVIEW,32 题未专家审核；中断次数/缓冲区时序/命中率数值易错。,可能争议,HIGH,学科专家逐题审,学科专家,W05,OPEN
+GAP-W05-016,ALL,导入,CONTRACT,无 blocks/scene/API 契约。,NOT_IMPORTABLE,HIGH,等工程冻结,工程,W05,OPEN

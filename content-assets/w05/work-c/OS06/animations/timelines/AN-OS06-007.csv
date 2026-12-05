@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-OS06-007,B01,0,45,45,初始,request,设备分配不只是给一台设备，还要控制器与通道可用。,三层资源。,STEPPABLE,DESIGN_TIMING
+AN-OS06-007,B02,45,90,45,设备层,DCT,设备表记录忙/闲、占用者、等待队列。,先分配设备。,STEPPABLE,DESIGN_TIMING
+AN-OS06-007,B03,90,135,45,控制器层,COCT,控制器表记录控制器状态与所连设备。,控制器也可能忙。,STEPPABLE,DESIGN_TIMING
+AN-OS06-007,B04,135,180,45,通道层,CHCT,通道表记录通道状态；I/O 通道是传输处理器。,通道是第三层。,STEPPABLE,DESIGN_TIMING
+AN-OS06-007,B05,180,225,45,分配顺序,order,设备→控制器→通道逐层检查，任一层失败则回退/等待。,避免半分配。,STEPPABLE,DESIGN_TIMING
+AN-OS06-007,B06,225,270,45,回收,release,使用完逐层释放，唤醒等待队列。,回收同样逐层。,STEPPABLE,DESIGN_TIMING
+AN-OS06-007,B07,270,315,45,安全,deadlock,分配策略要考虑循环等待；否则可能死锁。,安全约束。,STEPPABLE,DESIGN_TIMING
+AN-OS06-007,B08,315,360,45,小结,safe,三层资源、逐层分配、逐层回收；具体表待核。,先查三层再分配。,STEPPABLE,DESIGN_TIMING

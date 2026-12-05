@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-OS06-003,B01,0,45,45,初始,L1,应用只说“打印到 L1”，不知道 L1 是哪台打印机。,逻辑名与物理设备分离。,STEPPABLE,DESIGN_TIMING
+AN-OS06-003,B02,45,90,45,映射,LUT,逻辑设备表把逻辑名转换为物理设备/驱动入口。,映射是独立性关键。,STEPPABLE,DESIGN_TIMING
+AN-OS06-003,B03,90,135,45,无关层,layer,命名、保护、缓冲、分配、错误处理由设备无关层统一做。,公共事务上移。,STEPPABLE,DESIGN_TIMING
+AN-OS06-003,B04,135,180,45,驱动,driver,设备相关操作仍在驱动；无关层只分派。,差异下沉。,STEPPABLE,DESIGN_TIMING
+AN-OS06-003,B05,180,225,45,统一接口,uniform,open/read/write 对上层尽量一致，型号差异被屏蔽。,统一不等于全同。,STEPPABLE,DESIGN_TIMING
+AN-OS06-003,B06,225,270,45,边界,ioctl,ioctl/专用设备文件保留必要差异；应用仍可能感知能力差异。,独立有边界。,STEPPABLE,DESIGN_TIMING
+AN-OS06-003,B07,270,315,45,共享,share,多个逻辑名可映射同一物理设备，需排队/共享策略。,映射支持复用。,STEPPABLE,DESIGN_TIMING
+AN-OS06-003,B08,315,360,45,小结,safe,逻辑名→LUT→物理设备；公共事务在无关层。,先查表，再分派。,STEPPABLE,DESIGN_TIMING

@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-OS06-002,B01,0,45,45,初始,read,应用不直接碰寄存器；read 走系统调用进入内核。,先画调用链。,STEPPABLE,DESIGN_TIMING
+AN-OS06-002,B02,45,90,45,驱动位置,driver,驱动在 VFS 之下、硬件之上，封装设备相关操作。,驱动是内核模块。,STEPPABLE,DESIGN_TIMING
+AN-OS06-002,B03,90,135,45,对上接口,char/block/net,字符设备按字节流；块设备按块；网络设备按包。,接口语义不同。,STEPPABLE,DESIGN_TIMING
+AN-OS06-002,B04,135,180,45,对下职责,ops,初始化、读写寄存器、中断处理、DMA、错误上报。,硬件细节留在驱动。,STEPPABLE,DESIGN_TIMING
+AN-OS06-002,B05,180,225,45,ioctl,ioctl,统一接口不够用时，ioctl 做受控的设备专用控制。,不是任意内核入口。,STEPPABLE,DESIGN_TIMING
+AN-OS06-002,B06,225,270,45,中断,ISR,设备完成发中断，驱动 ISR 检查状态、唤醒等待者。,中断是驱动的一部分。,STEPPABLE,DESIGN_TIMING
+AN-OS06-002,B07,270,315,45,边界,kernel,驱动 bug 会影响内核；用户态不能绕过驱动直接操作设备。,权限边界。,STEPPABLE,DESIGN_TIMING
+AN-OS06-002,B08,315,360,45,小结,safe,syscall→VFS→driver→controller；驱动翻译语义。,先认层，再认接口。,STEPPABLE,DESIGN_TIMING

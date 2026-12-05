@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-OS06-008,B01,0,50,50,初始,cache,磁盘慢，内存快；把磁盘块副本放内存可减少 I/O。,先看命中路径。,STEPPABLE,DESIGN_TIMING
+AN-OS06-008,B02,50,100,50,命中,hit,命中：直接读内存缓存，不访问磁盘。,命中省一次磁盘。,STEPPABLE,DESIGN_TIMING
+AN-OS06-008,B03,100,150,50,未命中,miss,未命中：读磁盘块，填入缓存，再返回。,miss 付磁盘+填充。,STEPPABLE,DESIGN_TIMING
+AN-OS06-008,B04,150,200,50,平均时间,0.19ms,T≈h×Tc+(1−h)×Td；h=0.9、Tc=0.1、Td=1→0.19ms。,示例值仅示意。,STEPPABLE,DESIGN_TIMING
+AN-OS06-008,B05,200,250,50,写回,write-back,write-back 先改缓存、置脏位，延迟写盘；写穿同步写盘。,一致性与性能权衡。,STEPPABLE,DESIGN_TIMING
+AN-OS06-008,B06,250,300,50,替换,LRU,缓存有限，需 LRU/Clock 等替换；脏块替换前要写回。,替换有成本。,STEPPABLE,DESIGN_TIMING
+AN-OS06-008,B07,300,350,50,预取,prefetch,读预取利用空间局部性，但可能污染缓存。,预取不是总赚。,STEPPABLE,DESIGN_TIMING
+AN-OS06-008,B08,350,400,50,小结,safe,命中率→平均时间；写回/写穿影响一致性。,先算 h 再谈加速。,STEPPABLE,DESIGN_TIMING

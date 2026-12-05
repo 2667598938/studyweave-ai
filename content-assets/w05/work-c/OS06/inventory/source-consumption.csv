@@ -1,0 +1,9 @@
+﻿knowledge_id,title,work_a_rows,source_summary,evidence_level,work_b_body,usage,constraint
+K-OS06-001,I/O 控制方式,W02A-SM-0096..0098,OSTEP Ch36 §36.3–36.5 + xv6 Ch5；教材 6.1/6.3 目录,PRIMARY_TEXT + IMPLEMENTATION_EXAMPLE,PENDING,动画/实验/题库,轮询/中断/DMA 有直接文本；教材正文缺口
+K-OS06-002,设备驱动,W02A-SM-0099..0101,OSTEP §36.7 + xv6 §5.1–5.2；教材 6.4 目录,PRIMARY_TEXT + IMPLEMENTATION_EXAMPLE,PENDING,动画/视频/题库,驱动封装有直接支持
+K-OS06-003,设备独立性,W02A-SM-0102..0104,OSTEP §36.7、VFS 文档；教材 6.5 目录,ADJACENT_TEXT,PENDING,概念/题库,设备独立层正文未取得
+K-OS06-004,缓冲,W02A-SM-0105..0107,OSTEP §40.7、read/write man；教材 6.7 目录,ADJACENT_TEXT,PENDING,动画/题库,缓冲定义有邻近支持；时序公式未核
+K-OS06-005,单/双/循环缓冲,W02A-SM-0108,教材 6.7 目录（未列三种类型）,TOC_ONLY,PENDING,概念示意/题库（标缺口）,HIGH 缺口；不得伪造数值
+K-OS06-006,SPOOLing,W02A-SM-0109,教材 6.6 目录（未列 SPOOLing 子节）,TOC_ONLY,PENDING,概念示意/视频（标缺口）,HIGH 缺口；不得画成已实现系统
+K-OS06-007,设备分配,W02A-SM-0110,教材 6.5 目录（未列设备分配子节）,TOC_ONLY,PENDING,概念示意/题库（标缺口）,HIGH 缺口；表字段仅示意
+K-OS06-008,磁盘缓存,W02A-SM-0111..0112,OSTEP §40.7 邻近文本；教材 6.8 目录,ADJACENT_TEXT,PENDING,动画/实验/题库,命中率公式为 DERIVED

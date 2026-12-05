@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-OS06-006,B01,0,45,45,初始,3 jobs,打印机是独占设备，一次只能服务一个作业。,先看冲突。,STEPPABLE,DESIGN_TIMING
+AN-OS06-006,B02,45,90,45,输出井,well,用户把要打印的数据写入磁盘输出井，不再直接占打印机。,磁盘做暂存。,STEPPABLE,DESIGN_TIMING
+AN-OS06-006,B03,90,135,45,守护进程,daemon,后台守护进程按队列把井中数据送到打印机。,串行化在后台。,STEPPABLE,DESIGN_TIMING
+AN-OS06-006,B04,135,180,45,虚拟共享,virtual,多个用户以为各自有打印机，实际排队共享一台。,虚拟设备语义。,STEPPABLE,DESIGN_TIMING
+AN-OS06-006,B05,180,225,45,输入井,input,输入方向也可预输入，把作业数据提前放入输入井。,输入/输出对称。,STEPPABLE,DESIGN_TIMING
+AN-OS06-006,B06,225,270,45,与缓冲区别,diff,SPOOLing 依赖磁盘与后台进程，不只是内存缓冲。,别混为一谈。,STEPPABLE,DESIGN_TIMING
+AN-OS06-006,B07,270,315,45,缺口,gap,教材正文未取得；本幕是概念示意，不是已实现系统。,HIGH 缺口。,STEPPABLE,DESIGN_TIMING
+AN-OS06-006,B08,315,360,45,小结,safe,井+守护进程把独占设备虚拟为共享；细节待核。,先讲思想，不造实现。,STEPPABLE,DESIGN_TIMING

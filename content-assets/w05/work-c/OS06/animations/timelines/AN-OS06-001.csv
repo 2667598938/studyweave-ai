@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-OS06-001,B01,0,45,45,初始,1KB,同样传 1KB：轮询、中断、DMA 的 CPU 介入方式不同。,先固定数据量与传送粒度。,STEPPABLE,DESIGN_TIMING
+AN-OS06-001,B02,45,90,45,轮询,poll,CPU 循环读状态；未就绪就继续读，忙等浪费周期。,轮询简单但占 CPU。,STEPPABLE,DESIGN_TIMING
+AN-OS06-001,B03,90,135,45,中断,IRQ,设备就绪发中断；CPU 保存现场，进 ISR 搬数据。,每次事件都有中断开销。,STEPPABLE,DESIGN_TIMING
+AN-OS06-001,B04,135,180,45,中断次数,256,1KB/4B=256 次中断；粒度越小，中断越密。,中断次数=数据量/粒度。,STEPPABLE,DESIGN_TIMING
+AN-OS06-001,B05,180,225,45,DMA,DMA,CPU 设地址/计数/方向，控制器成块搬；完成后一次中断。,CPU 只在首尾介入。,STEPPABLE,DESIGN_TIMING
+AN-OS06-001,B06,225,270,45,对比,compare,轮询费 CPU；中断适合低速/稀疏事件；DMA 适合高速块设备。,按设备特性选，而非绝对优劣。,STEPPABLE,DESIGN_TIMING
+AN-OS06-001,B07,270,315,45,边界,bound,DMA 仍要 CPU 初始化与完成处理；总线/内存带宽是瓶颈。,不是零 CPU。,STEPPABLE,DESIGN_TIMING
+AN-OS06-001,B08,315,360,45,小结,safe,粒度→中断次数→CPU 介入；DMA 把搬运下放。,先问传送粒度。,STEPPABLE,DESIGN_TIMING

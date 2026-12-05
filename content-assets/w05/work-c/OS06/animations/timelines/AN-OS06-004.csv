@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-OS06-004,B01,0,45,45,初始,speed,设备与 CPU 速度不匹配，直接同步会频繁等待。,缓冲先解耦。,STEPPABLE,DESIGN_TIMING
+AN-OS06-004,B02,45,90,45,作用,buffer,缓冲区暂存在途数据，让设备与 CPU 各自按节奏工作。,不是减少数据量。,STEPPABLE,DESIGN_TIMING
+AN-OS06-004,B03,90,135,45,粒度,batch,小块 I/O 可合并；一次传送更大块，减少中断/系统调用。,批量降低开销。,STEPPABLE,DESIGN_TIMING
+AN-OS06-004,B04,135,180,45,复制,copy,用户缓冲↔内核缓冲可能多一次复制；缓冲有代价。,时间换平滑。,STEPPABLE,DESIGN_TIMING
+AN-OS06-004,B05,180,225,45,单缓冲,single,一个缓冲区在输入、计算、输出间轮流，可能仍有串行等待。,单缓冲重叠有限。,STEPPABLE,DESIGN_TIMING
+AN-OS06-004,B06,225,270,45,缓存区别,cache,缓存保存重复访问的数据；缓冲主要管在途数据。,两者目的不同。,STEPPABLE,DESIGN_TIMING
+AN-OS06-004,B07,270,315,45,公式风险,formula,"单缓冲 T≈max(C,T)+M 只是线索，未由教材正文核实。",CLUE_ONLY。,STEPPABLE,DESIGN_TIMING
+AN-OS06-004,B08,315,360,45,小结,safe,缓冲平滑速度/粒度，代价是复制与内存。,先问解决哪种失配。,STEPPABLE,DESIGN_TIMING
