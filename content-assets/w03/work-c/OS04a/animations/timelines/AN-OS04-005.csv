@@ -1,0 +1,9 @@
+animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-OS04-005,B01,0,30,30,初始,cursor=H1,H1=20、H2=10、H3=30；请求 12。,首次适应从链首开始。,STEPPABLE,DESIGN_TIMING
+AN-OS04-005,B02,30,60,30,检查 H1,chosen=H1,20≥12，选中 H1。,第一个够大就停，不再看后面。,STEPPABLE,DESIGN_TIMING
+AN-OS04-005,B03,60,90,30,切分,"holes=[8,10,30]",从 H1 低端切 12，剩余 8 仍在低地址。,剩余区留在原位置。,STEPPABLE,DESIGN_TIMING
+AN-OS04-005,B04,90,120,30,再请求,chosen=H2,请求 9；H1 剩 8 不够，H2=10 够，选中 H2。,首次适应会跳过不够的洞。,STEPPABLE,DESIGN_TIMING
+AN-OS04-005,B05,120,150,30,回收,"holes=[20,10,30]",释放 H1 的 12；与相邻 8 合并成 20。,回收时向前/向后合并。,STEPPABLE,DESIGN_TIMING
+AN-OS04-005,B06,150,180,30,对照最佳,best=H2,最佳适应会选 10 而非 20。,两者选择规则不同。,STEPPABLE,DESIGN_TIMING
+AN-OS04-005,B07,180,210,30,优缺点,tradeoff,首次适应快、保留高地址大洞；低地址易碎。,没有全局最优。,STEPPABLE,DESIGN_TIMING
+AN-OS04-005,B08,210,240,30,小结,safe,从低到高，第一个够大；切低端、留剩余。,先排序，再扫描。,STEPPABLE,DESIGN_TIMING

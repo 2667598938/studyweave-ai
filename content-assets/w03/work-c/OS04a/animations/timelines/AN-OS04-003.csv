@@ -1,0 +1,9 @@
+animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-OS04-003,B01,0,30,30,初始,fault=false,CPU 发 read，VA=0x1000；base=0x4000、limit=0x2000。,每次访存都先过 MMU。,STEPPABLE,DESIGN_TIMING
+AN-OS04-003,B02,30,60,30,界限检查,in range,0≤0x1000<0x2000，范围合法。,limit 是长度，不是最高地址。,STEPPABLE,DESIGN_TIMING
+AN-OS04-003,B03,60,90,30,地址变换,read ok,PA=0x4000+0x1000=0x5000，读取成功。,合法访问才产生物理地址。,STEPPABLE,DESIGN_TIMING
+AN-OS04-003,B04,90,120,30,越界,trap,VA=0x2000；等于 limit，越界，触发异常。,"半开区间 [0,limit)。",STEPPABLE,DESIGN_TIMING
+AN-OS04-003,B05,120,150,30,越权,write fault,VA 合法但页面只读，CPU 发 write；保护位拒绝。,范围合法不等于权限合法。,STEPPABLE,DESIGN_TIMING
+AN-OS04-003,B06,150,180,30,共享段,shared ro,两个进程的段表指向同一物理段，均只读；写时触发保护异常。,共享靠映射+保护位，不是复制。,STEPPABLE,DESIGN_TIMING
+AN-OS04-003,B07,180,210,30,内核处理,kernel,异常转入内核；内核可终止进程或修正映射。,保护异常不是普通缺页。,STEPPABLE,DESIGN_TIMING
+AN-OS04-003,B08,210,240,30,小结,safe,先范围、后权限；两者都过才访存。,保护是硬件的每次检查。,STEPPABLE,DESIGN_TIMING

@@ -1,0 +1,17 @@
+gap_id,knowledge_id,asset_type,gap_type,description,impact,severity,proposed_action,owner,dependency,status
+GAP-W03A-001,ALL,教学正文,DEPENDENCY,Work B 的 OS04 正文尚未推送；8 个知识点均无 B01–B11 块。,题解/脚本无法绑定 block_id,HIGH,先按 W02A 来源图与提纲预设计；Work B 推送后回填,Work C + Work B,W03-A,OPEN
+GAP-W03A-002,K-OS04-001,公式,DEPENDENCY,PA=base+VA、地址空间大小无正式公式卡。,数值题只能标 DERIVED,HIGH,Work B 公式推送后对齐,Work B,W03-A,OPEN
+GAP-W03A-003,K-OS04-002,公式,DEPENDENCY,静态/动态重定位无正式公式卡。,实验/题解只能自推导,HIGH,Work B 公式推送后对齐,Work B,W03-A,OPEN
+GAP-W03A-004,K-OS04-003,公式,DEPENDENCY,界限检查/保护异常无正式公式卡。,边界题只能标 DERIVED,HIGH,Work B 公式推送后对齐,Work B,W03-A,OPEN
+GAP-W03A-005,K-OS04-004,公式,DEPENDENCY,连续分配/碎片计算无正式公式卡。,参考用例只能内部复算,HIGH,Work B 公式推送后对齐,Work B,W03-A,OPEN
+GAP-W03A-006,K-OS04-005,来源,TOC_ONLY,首次适应在 408 教材中的正文未取得，只有目录级证据。,算法细节/教材口径不可声称,HIGH,概念级设计；补教材正文后再复核,Work A,W03-A,OPEN
+GAP-W03A-007,K-OS04-006,来源,TOC_ONLY,最佳适应在 408 教材中的正文未取得，只有目录级证据。,小碎片代价/教材口径不可声称,HIGH,概念级设计；补教材正文后再复核,Work A,W03-A,OPEN
+GAP-W03A-008,K-OS04-008,公式,DEPENDENCY,分页地址拆分/页表项数无正式公式卡。,数值题只能自推导,HIGH,Work B 公式推送后对齐,Work B,W03-A,OPEN
+GAP-W03A-009,K-OS04-001,动画,IMPLEMENTATION,地址变换动画未渲染。,无法验收画面/交互,MEDIUM,按分镜渲染并截图,工程,W03-A,OPEN
+GAP-W03A-010,K-OS04-004,实验,IMPLEMENTATION,连续分配实验未实现。,4 组用例未跑,MEDIUM,实现参考程序并跑 VR,工程,W03-A,OPEN
+GAP-W03A-011,K-OS04-008,视频,IMPLEMENTATION,基本分页视频未拍摄。,无成片/配音,MEDIUM,按脚本录制,媒体,W03-A,OPEN
+GAP-W03A-012,K-OS04-007,题库,EXPERT_REVIEW,碎片题未专家审核，内外碎片边界易混。,可能争议,HIGH,学科专家逐题审,学科专家,W03-A,OPEN
+GAP-W03A-013,K-OS04-006,评测,PILOT,最佳适应代价题未试测。,难度/区分度未知,MEDIUM,小样本试测,教研,W03-A,OPEN
+GAP-W03A-014,K-OS04-009,图谱,CROSS_BATCH,K-OS04-008→009 页表关系在 W03b 才成节点，暂标 pending。,W03a 图谱不闭合,MEDIUM,W03b 合并时回填,Work C,W03-B,OPEN
+GAP-W03A-015,ALL,导入,CONTRACT,无 blocks/scene/API 契约。,NOT_IMPORTABLE,HIGH,等工程冻结,工程,W03-A,OPEN
+GAP-W03A-016,ALL,版权,RIGHTS,2027 大纲为转载件；汤小丹正文未取得。,不能标官方原件/教材原文,HIGH,只作范围对照与改写,Work A/C,W03-A,OPEN

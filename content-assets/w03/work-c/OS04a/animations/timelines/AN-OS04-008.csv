@@ -1,0 +1,9 @@
+animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-OS04-008,B01,0,30,30,初始,va=0x1234,CPU 发 VA=0x1234；页大小 4 KB。,分页先把地址切开，再查表。,STEPPABLE,DESIGN_TIMING
+AN-OS04-008,B02,30,60,30,拆分,"vpn=1,off=0x234",VPN=0x1234//0x1000=1；offset=0x234。,页大小是 2 的幂时可用移位。,STEPPABLE,DESIGN_TIMING
+AN-OS04-008,B03,60,90,30,查页表,pfn=5,页表第 1 项有效，PFN=5。,页表项还含存在位/保护位。,STEPPABLE,DESIGN_TIMING
+AN-OS04-008,B04,90,120,30,拼地址,pa=0x5234,PA=5×0x1000+0x234=0x5234。,物理地址=页框基址+页内偏移。,STEPPABLE,DESIGN_TIMING
+AN-OS04-008,B05,120,150,30,TLB,tlb,若 TLB 命中，跳过页表访存；未命中去内存查表。,TLB 是页表的缓存。,STEPPABLE,DESIGN_TIMING
+AN-OS04-008,B06,150,180,30,碎片,internal,最后一页可能只用一部分，产生内部碎片；无外部碎片。,分页用内部碎片换掉外部碎片。,STEPPABLE,DESIGN_TIMING
+AN-OS04-008,B07,180,210,30,页表大小,4 MiB,32 位 VA、4 KB 页、4B PTE → 2^20 项=4 MiB。,单级页表可能很大。,STEPPABLE,DESIGN_TIMING
+AN-OS04-008,B08,210,240,30,小结,safe,先拆 VPN/offset，再查 PFN，再拼 PA。,每一步都可复算。,STEPPABLE,DESIGN_TIMING

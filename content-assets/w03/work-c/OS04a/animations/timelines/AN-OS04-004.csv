@@ -1,0 +1,9 @@
+animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-OS04-004,B01,0,30,30,初始,"holes=12,10,8",三个空闲区 12/10/8 KB；请求 12 KB。,连续分配要求一整段连续空间。,STEPPABLE,DESIGN_TIMING
+AN-OS04-004,B02,30,60,30,分配,alloc 12,从 12 KB 空闲区切出 12 KB，剩余 0。,恰好满足，不产生剩余。,STEPPABLE,DESIGN_TIMING
+AN-OS04-004,B03,60,90,30,再请求,fail,请求 20 KB；最大空闲只有 10 KB，失败。,总空闲 18 KB 但无连续 20 KB。,STEPPABLE,DESIGN_TIMING
+AN-OS04-004,B04,90,120,30,回收,merge,释放 B(20 KB)；B 与相邻空闲区合并。,回收必须检查前后邻接。,STEPPABLE,DESIGN_TIMING
+AN-OS04-004,B05,120,150,30,合并后,alloc 20,形成 30 KB 空闲区，可满足 20 KB。,合并能把小洞拼成大洞。,STEPPABLE,DESIGN_TIMING
+AN-OS04-004,B06,150,180,30,紧凑,compaction,若空闲区不相邻，可移动已分配块做紧凑。,紧凑有拷贝/暂停代价。,STEPPABLE,DESIGN_TIMING
+AN-OS04-004,B07,180,210,30,固定分区,internal,固定分区 32 KB 装 20 KB 进程，内部浪费 12 KB。,固定分区有内部碎片。,STEPPABLE,DESIGN_TIMING
+AN-OS04-004,B08,210,240,30,小结,safe,动态分区：切分/回收/合并；总空闲够≠能分配。,先看连续性，再看总量。,STEPPABLE,DESIGN_TIMING

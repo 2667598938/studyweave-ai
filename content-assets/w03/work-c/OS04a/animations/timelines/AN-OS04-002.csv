@@ -1,0 +1,9 @@
+animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-OS04-002,B01,0,30,30,初始,mode=both,程序中有指令 `load 0x0004`；两种装载方式并存。,先看指令里的地址是偏移还是绝对地址。,STEPPABLE,DESIGN_TIMING
+AN-OS04-002,B02,30,60,30,静态重定位,static patched,装入 0x1000 时，把指令改成 `load 0x1004`。,静态重定位在装入时打补丁。,STEPPABLE,DESIGN_TIMING
+AN-OS04-002,B03,60,90,30,静态的代价,no move,若程序要移到 0x2000，所有绝对地址都要再改。,静态重定位不支持运行时移动。,STEPPABLE,DESIGN_TIMING
+AN-OS04-002,B04,90,120,30,动态重定位,base=0x4000,指令仍是 `load 0x0004`；MMU 用 base=0x4000 加出 0x4004。,动态重定位把基址放在寄存器。,STEPPABLE,DESIGN_TIMING
+AN-OS04-002,B05,120,150,30,移动程序,base=0x5000,把 base 改为 0x5000，指令不动，PA 变为 0x5004。,移动只需改一个寄存器。,STEPPABLE,DESIGN_TIMING
+AN-OS04-002,B06,150,180,30,硬件要求,hw needed,每次访存都要 MMU 加法/检查；无 MMU 则退化为静态。,动态重定位需要硬件支持。,STEPPABLE,DESIGN_TIMING
+AN-OS04-002,B07,180,210,30,对比,compare,静态：装入时改、不能移动；动态：运行时加、可移动。,两者不是一回事。,STEPPABLE,DESIGN_TIMING
+AN-OS04-002,B08,210,240,30,小结,safe,动态重定位=基址寄存器+MMU；静态重定位=装入时修改。,先问“地址何时绑定”。,STEPPABLE,DESIGN_TIMING

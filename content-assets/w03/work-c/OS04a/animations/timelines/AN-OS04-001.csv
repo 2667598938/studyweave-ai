@@ -1,0 +1,9 @@
+animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-OS04-001,B01,0,30,30,初始,va=0x1000,CPU 执行 load，发出 VA=0x1000。,逻辑地址是进程看到的地址，不是内存条上的地址。,STEPPABLE,DESIGN_TIMING
+AN-OS04-001,B02,30,60,30,界限检查,valid=true,MMU 比较 VA 与 limit：0x1000<0x2000，合法。,先检查范围，再做加法；顺序不能反。,STEPPABLE,DESIGN_TIMING
+AN-OS04-001,B03,60,90,30,加基址,pa=0x5000,PA=base+VA=0x4000+0x1000=0x5000。,基址把进程地址空间平移到物理内存。,STEPPABLE,DESIGN_TIMING
+AN-OS04-001,B04,90,120,30,访存,load ok,地址总线送 0x5000，读出数据。,物理地址只在此刻出现。,STEPPABLE,DESIGN_TIMING
+AN-OS04-001,B05,120,150,30,越界,trap,改 VA=0x2500；0x2500≥0x2000，MMU 触发越界异常。,越界不产生物理地址，也不会访问内存。,STEPPABLE,DESIGN_TIMING
+AN-OS04-001,B06,150,180,30,对照分页,page path,同样的 VA 在分页下拆成 VPN+offset，查页表。,基址/界限是连续分配方案；分页是另一条路径。,STEPPABLE,DESIGN_TIMING
+AN-OS04-001,B07,180,210,30,结论,summary,逻辑地址由 CPU 生成；物理地址由 MMU 翻译；进程看不到物理布局。,地址空间是抽象，不是物理内存布局。,STEPPABLE,DESIGN_TIMING
+AN-OS04-001,B08,210,240,30,小结,safe,先界限、后加法；非法地址立即陷入内核。,保护与翻译是同一套硬件动作。,STEPPABLE,DESIGN_TIMING

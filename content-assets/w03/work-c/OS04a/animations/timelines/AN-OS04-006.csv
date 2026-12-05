@@ -1,0 +1,9 @@
+animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-OS04-006,B01,0,30,30,初始,scan all,H1=20、H2=12、H3=30；请求 10。,最佳适应要找“最小的够用”。,STEPPABLE,DESIGN_TIMING
+AN-OS04-006,B02,30,60,30,比较 H1,best=20,20≥10，候选 20。,先记候选，不立即分配。,STEPPABLE,DESIGN_TIMING
+AN-OS04-006,B03,60,90,30,比较 H2,best=12,12≥10 且 12<20，候选改为 12。,更小的够用区更优。,STEPPABLE,DESIGN_TIMING
+AN-OS04-006,B04,90,120,30,比较 H3,best=12,30≥10 但 30>12，不换。,扫描全部后确认。,STEPPABLE,DESIGN_TIMING
+AN-OS04-006,B05,120,150,30,切分,"holes=[20,2,30]",从 H2 切 10，剩余 2 KB。,最佳适应常留下很小尾巴。,STEPPABLE,DESIGN_TIMING
+AN-OS04-006,B06,150,180,30,碎片,frag,2 KB 很难再满足常见请求，形成外部碎片。,一次浪费小，长期碎片多。,STEPPABLE,DESIGN_TIMING
+AN-OS04-006,B07,180,210,30,对照首次,compare,首次适应会选 20，剩 10；最佳选 12，剩 2。,最佳不一定全局最优。,STEPPABLE,DESIGN_TIMING
+AN-OS04-006,B08,210,240,30,小结,safe,扫描全部、选最小够用；剩余小、搜索贵。,先算候选，再切分。,STEPPABLE,DESIGN_TIMING

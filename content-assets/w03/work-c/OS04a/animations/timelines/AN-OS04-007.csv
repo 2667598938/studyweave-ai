@@ -1,0 +1,9 @@
+animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-OS04-007,B01,0,30,30,初始,total=48,空闲区 8、10、30；请求 40。,先算总量，再看最大连续区。,STEPPABLE,DESIGN_TIMING
+AN-OS04-007,B02,30,60,30,总量检查,total ok,48≥40，看起来够。,总量够不等于能分配。,STEPPABLE,DESIGN_TIMING
+AN-OS04-007,B03,60,90,30,连续性检查,fail,max hole=30<40，无法分配。,外部碎片：空间被已分配块隔开。,STEPPABLE,DESIGN_TIMING
+AN-OS04-007,B04,90,120,30,紧凑,compact,移动已分配块，把 8+10+30 拼成 48。,紧凑可消除外部碎片。,STEPPABLE,DESIGN_TIMING
+AN-OS04-007,B05,120,150,30,紧凑代价,cost,拷贝/暂停/更新地址；不是免费。,运行时紧凑成本高。,STEPPABLE,DESIGN_TIMING
+AN-OS04-007,B06,150,180,30,内部碎片,internal,固定分区 32 KB 装 20 KB，内部浪费 12。,内部碎片在分区内部。,STEPPABLE,DESIGN_TIMING
+AN-OS04-007,B07,180,210,30,分页,paging,分页消除外部碎片，但最后页可能浪费。,没有一种方案零碎片。,STEPPABLE,DESIGN_TIMING
+AN-OS04-007,B08,210,240,30,小结,safe,外部=总量够但分散；内部=分区内浪费。,先分类，再选对策。,STEPPABLE,DESIGN_TIMING
