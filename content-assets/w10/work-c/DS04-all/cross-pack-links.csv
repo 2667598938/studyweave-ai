@@ -1,0 +1,5 @@
+﻿link_id,from_pack,to_pack,from_knowledge,to_knowledge,relation,rationale,status
+XL-DS04-001,W10a,W10b,K-DS04-009,K-DS04-010,顺序先修,中序之后进入后序，形成三种深度优先遍历闭环,INDEX_ONLY
+XL-DS04-002,W10b,W10c,K-DS04-018,K-DS04-019,顺序先修,孩子兄弟表示是树/森林转二叉树的前置,INDEX_ONLY
+XL-DS04-003,W10c,EXTERNAL,K-DS04-021,DS06-HEAP,实现依赖,哈夫曼合并可用最小堆实现；堆正式资产归 DS06,TARGET_TOPIC_UNRESOLVED
+XL-DS04-004,W10c,EXTERNAL,K-DS04-024,DS05-CONNECTIVITY,应用,并查集用于无向图连通分量/Kruskal,TARGET_TOPIC_UNRESOLVED
