@@ -1,0 +1,16 @@
+mapping_id,media_type,source_contract,source_field,target_runtime_field,transform,status
+MFM-OS03-001,ANIMATION,W02A 分镜,AN-OS03-00x,animations/animation-index.csv: animation_id,scene_id,A-OS03→AN-OS03；保留 predesign 标记
+MFM-OS03-002,ANIMATION,W02A 分镜,初始画面,initial_frame,props.initial_frame,文字转图层清单
+MFM-OS03-003,ANIMATION,W02A 分镜,状态变量,state_variables[],props.state[],补 type/init/range
+MFM-OS03-004,ANIMATION,W02A 分镜,逐拍旁白,scenes[].narration,steps[].narration,按拍切分
+MFM-OS03-005,ANIMATION,W02A 分镜,交互节点,interaction_nodes[],steps[].interaction,补 correct/wrong feedback
+MFM-OS03-006,EXPERIMENT,W02A 指导书,参数表,parameters[],props.parameters[],补 unit/range/default
+MFM-OS03-007,EXPERIMENT,W02A 指导书,参考用例,reference_case_id,props.reference_case_id,登记到 reference-cases.json
+MFM-OS03-008,EXPERIMENT,W02A 指导书,验证要求,validation_requirement_id,software_acceptance,登记 VR-*
+MFM-OS03-009,VIDEO,W02A 脚本,分镜/时间码,scenes[],无运行时组件,设计时间，不是实测
+MFM-OS03-010,VIDEO,W02A 字幕,cue,subtitles[],无运行时组件,SRT/VTT 双份
+MFM-OS03-011,QUESTION,W02A 题库,题目 ID,question_id,无运行时组件,24 题新 ID
+MFM-OS03-012,QUESTION,W02A rubric,criteria[],rubric_id,无运行时组件,10 分制
+MFM-OS03-013,GRAPH,W02A 图谱,relation_type,relation_code,无运行时组件,补 direction/strength
+MFM-OS03-014,GRAPH,W02A 图谱,pending,pending-relations.csv,无运行时组件,目标未生产
+MFM-OS03-015,IMPORT,W02A 包,status,NOT_IMPORTABLE,无运行时组件,无 blocks/scene/API
