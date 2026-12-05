@@ -1,14 +1,17 @@
 """Coordinate one approved Chat attempt through the Core send authority."""
 
-from collections.abc import Iterable
+from __future__ import annotations
+
+from collections.abc import Iterable, Iterator
 from contextlib import AbstractContextManager
 from dataclasses import dataclass
 from datetime import datetime
 from enum import StrEnum
 from hashlib import sha256
+from threading import Lock
 from typing import Protocol
 
-from .chat_stream import ChatStreamEvidence, inspect_chat_text_stream
+from .chat_stream import ChatStreamEvidence, ChatTextDelta, iter_chat_text_stream
 from .chat_usage import ChatTextUsageProfile, UsageStatus
 from .routing import Candidate, RouteDecision, RouteRequest
 
@@ -74,8 +77,8 @@ class CoreSendAuthority(Protocol):
         """Atomically reauthorize, reserve and consume one send using authoritative state."""
         ...
 
-    def record_attempt(self, evidence: AttemptEvidence) -> None:
-        """Record provider usage evidence or keep the existing reservation under reconciliation."""
+    def record_attempt(self, evidence: AttemptEvidence) -> bool:
+        """Return True only when the authoritative receipt confirms settlement."""
         ...
 
 
@@ -99,6 +102,17 @@ class GatewayRequestEngine:
     def collect_text_stream(
         self, route: RouteDecision, canonical_payload: bytes, *, attempt_id: str, now: datetime
     ) -> AttemptResult:
+        attempt = self.open_text_attempt(route, canonical_payload, attempt_id=attempt_id, now=now)
+        if isinstance(attempt, AttemptResult):
+            return attempt
+        for item in attempt.events():
+            if isinstance(item, AttemptResult):
+                return item
+        raise RuntimeError("Chat attempt did not produce a terminal result")
+
+    def open_text_attempt(
+        self, route: RouteDecision, canonical_payload: bytes, *, attempt_id: str, now: datetime
+    ) -> AttemptResult | OpenTextAttempt:
         if not attempt_id or now.utcoffset() is None or type(canonical_payload) is not bytes:
             raise ValueError("An attempt requires an ID, timezone and canonical byte payload")
         candidate = route.selected
@@ -120,20 +134,65 @@ class GatewayRequestEngine:
             return AttemptResult(AttemptStatus.SEND_DENIED, grant.reason)
         if not grant.permit_ref or grant.proposal != proposal:
             raise ValueError("Send authority returned a permit bound to a different attempt")
+        return OpenTextAttempt(self._authority, self._transport, grant, prepared, candidate.deployment.model_id)
 
+
+class OpenTextAttempt:
+    """One consumed send permit, owned by a single response iterator."""
+
+    def __init__(
+        self, authority: CoreSendAuthority, transport: ChatTextTransport, grant: SendPermit,
+        prepared: PreparedTextStream, expected_model: str,
+    ) -> None:
+        self._authority = authority
+        self._transport = transport
+        self._grant = grant
+        self._prepared = prepared
+        self._expected_model = expected_model
+        self._started = False
+        self._recorded = False
+        self._provider_request_id: str | None = None
+        self._lock = Lock()
+
+    def events(self) -> Iterator[ChatTextDelta | AttemptResult]:
+        with self._lock:
+            if self._started or self._recorded:
+                raise RuntimeError("A consumed send permit cannot start another stream")
+            self._started = True
+        outcome = AttemptResult(AttemptStatus.AWAIT_RECONCILIATION)
+        terminal = outcome
         try:
-            with self._transport.send_stream(grant, prepared.wire_payload) as response:
-                evidence = inspect_chat_text_stream(
-                    response.chunks, prepared.usage_profile, expected_model=candidate.deployment.model_id
-                )
-                provider_request_id = response.provider_request_id
+            with self._transport.send_stream(self._grant, self._prepared.wire_payload) as response:
+                self._provider_request_id = response.provider_request_id
+                for item in iter_chat_text_stream(
+                    response.chunks, self._prepared.usage_profile, expected_model=self._expected_model
+                ):
+                    if isinstance(item, ChatStreamEvidence):
+                        status = (
+                            AttemptStatus.USAGE_RECORDED if item.usage.status is UsageStatus.KNOWN
+                            else AttemptStatus.AWAIT_RECONCILIATION
+                        )
+                        terminal = AttemptResult(status, evidence=item)
+                    else:
+                        yield item
+            outcome = terminal
         except OSError:
-            self._authority.record_attempt(AttemptEvidence(grant, None, AttemptStatus.AWAIT_RECONCILIATION))
-            return AttemptResult(AttemptStatus.AWAIT_RECONCILIATION)
+            pass
+        finally:
+            settled = self._record(outcome)
+        if outcome.status is AttemptStatus.USAGE_RECORDED and not settled:
+            outcome = AttemptResult(AttemptStatus.AWAIT_RECONCILIATION, evidence=outcome.evidence)
+        yield outcome
 
-        status = (
-            AttemptStatus.USAGE_RECORDED if evidence.usage.status is UsageStatus.KNOWN
-            else AttemptStatus.AWAIT_RECONCILIATION
-        )
-        self._authority.record_attempt(AttemptEvidence(grant, provider_request_id, status, evidence))
-        return AttemptResult(status, evidence=evidence)
+    def abandon(self) -> None:
+        """Keep the hold unresolved if the response body never started."""
+        self._record(AttemptResult(AttemptStatus.AWAIT_RECONCILIATION))
+
+    def _record(self, outcome: AttemptResult) -> bool:
+        with self._lock:
+            if self._recorded:
+                return False
+            self._recorded = True
+        return self._authority.record_attempt(AttemptEvidence(
+            self._grant, self._provider_request_id, outcome.status, outcome.evidence
+        )) is True

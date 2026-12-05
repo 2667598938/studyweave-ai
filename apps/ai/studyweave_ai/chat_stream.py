@@ -30,12 +30,23 @@ class ChatStreamEvidence:
     issue: StreamIssue | None
 
 
-def _sse_data(chunks: Iterable[bytes], max_frame_bytes: int) -> Iterator[bytes]:
+@dataclass(frozen=True)
+class ChatTextDelta:
+    role: str | None
+    content: str | None
+    refusal: str | None
+
+
+def _sse_data(chunks: Iterable[bytes], max_frame_bytes: int, max_stream_bytes: int) -> Iterator[bytes]:
     line = bytearray()
     data: list[bytes] = []
     frame_size = 0
     skip_lf = False
+    received = 0
     for chunk in chunks:
+        received += len(chunk)
+        if received > max_stream_bytes:
+            raise _StreamFailure(StreamIssue.FRAME_TOO_LARGE)
         for byte in chunk:
             if skip_lf:
                 skip_lf = False
@@ -89,14 +100,27 @@ def inspect_chat_text_stream(
     expected_model: str, max_frame_bytes: int = 1_048_576,
 ) -> ChatStreamEvidence:
     """Collect evidence from one text stream without retaining output or raw usage."""
+    for item in iter_chat_text_stream(chunks, profile, expected_model=expected_model, max_frame_bytes=max_frame_bytes):
+        if isinstance(item, ChatStreamEvidence):
+            return item
+    raise RuntimeError("Chat stream did not produce terminal evidence")
+
+
+def iter_chat_text_stream(
+    chunks: Iterable[bytes], profile: ChatTextUsageProfile, *,
+    expected_model: str, max_frame_bytes: int = 1_048_576, max_stream_bytes: int = 4_194_304,
+) -> Iterator[ChatTextDelta | ChatStreamEvidence]:
+    """Yield validated text deltas followed by local terminal evidence."""
     if not expected_model or type(max_frame_bytes) is not int or max_frame_bytes < 1:
         raise ValueError("A stream requires an exact model ID and positive frame bound")
+    if type(max_stream_bytes) is not int or max_stream_bytes < 1:
+        raise ValueError("A stream requires a positive total byte bound")
     response_id = None
     finish_reason = None
     usage = None
     stream_issue = StreamIssue.TRUNCATED
     try:
-        for data in _sse_data(chunks, max_frame_bytes):
+        for data in _sse_data(chunks, max_frame_bytes, max_stream_bytes):
             if data == b"[DONE]":
                 if finish_reason is not None:
                     stream_issue = None
@@ -136,10 +160,14 @@ def inspect_chat_text_stream(
                 if reason not in (None, "stop", "length", "content_filter"):
                     raise _StreamFailure(StreamIssue.INVALID_EVENT)
                 finish_reason = reason
+                delta = choice["delta"]
+                values = (delta.get("role"), delta.get("content"), delta.get("refusal"))
+                if any(value is not None for value in values):
+                    yield ChatTextDelta(*values)
     except _StreamFailure as error:
         stream_issue = error.issue
     except OSError:
         stream_issue = StreamIssue.TRANSPORT_INTERRUPTED
 
     evidence = normalize_chat_text_usage(usage, profile, terminal_response_verified=stream_issue is None)
-    return ChatStreamEvidence(response_id, finish_reason, evidence, stream_issue)
+    yield ChatStreamEvidence(response_id, finish_reason, evidence, stream_issue)

@@ -37,6 +37,7 @@ class GatewayRequestEngineTest(unittest.TestCase):
         )
         self.router = ModelRouter()
         self.api = Mock(spec=CoreSendAuthority)
+        self.api.record_attempt.side_effect = lambda evidence: evidence.status is AttemptStatus.USAGE_RECORDED
         self.transport = Mock(spec=ChatTextTransport)
         self.transport.prepare.return_value = PreparedTextStream(
             self.wire, "adapter-r1", ChatTextUsageProfile("normalizer-r1", CacheReadMode.NOT_APPLICABLE, 1_000),
