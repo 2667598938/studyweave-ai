@@ -1,0 +1,17 @@
+﻿term_id,zh_term,en_term,aliases,definition_zh,related_knowledge_ids,source_ids,status,note
+W13A-TERM-001,总线,bus,—,连接多个部件的公共信息传输线,K-CO06-001,W13A-SRC-001,TEXT_TERM,
+W13A-TERM-002,总线带宽,bus bandwidth,—,单位时间传输的数据量,K-CO06-002,W13A-SRC-001,TEXT_TERM,
+W13A-TERM-003,同步定时,synchronous timing,—,总线事件按统一时钟,K-CO06-003,W13A-SRC-001,TEXT_TERM,
+W13A-TERM-004,异步定时,asynchronous timing,—,靠握手信号定时,K-CO06-003,W13A-SRC-001,TEXT_TERM,
+W13A-TERM-005,总线仲裁,bus arbitration,—,多个主设备争用总线的裁决,K-CO06-004,W13A-SRC-001,TEXT_TERM,2027未单列
+W13A-TERM-006,总线事务,bus transaction,—,一次总线操作（请求/传送/释放）,K-CO06-005,W13A-SRC-001,TEXT_TERM,
+W13A-TERM-007,I/O接口,I/O interface,设备控制器,主机与设备之间的缓冲/控制电路,K-CO06-006,W13A-SRC-002,TEXT_TERM,
+W13A-TERM-008,统一编址,memory-mapped I/O,存储器映射I/O,I/O端口与主存统一地址空间,K-CO06-007,W13A-SRC-002,TEXT_TERM,
+W13A-TERM-009,独立编址,isolated I/O,—,I/O端口独立地址空间,K-CO06-007,W13A-SRC-002,TEXT_TERM,
+W13A-TERM-010,程序查询,programmed I/O,轮询,CPU循环查询设备状态,K-CO06-008,W13A-SRC-003,TEXT_TERM,
+W13A-TERM-011,中断驱动,interrupt-driven I/O,—,设备就绪时发中断,K-CO06-009,W13A-SRC-003,TEXT_TERM,
+W13A-TERM-012,中断优先级,interrupt priority,—,多个中断源的响应次序,K-CO06-010,W13A-SRC-003,TEXT_TERM,
+W13A-TERM-013,中断嵌套,interrupt nesting,多重中断,高优先级中断打断低优先级服务,K-CO06-011,W13A-SRC-003,TEXT_TERM,
+W13A-TERM-014,DMA,direct memory access,直接存储器访问,设备与主存直接传送，不经CPU,K-CO06-012,W13A-SRC-003,TEXT_TERM,
+W13A-TERM-015,周期挪用,cycle stealing,周期窃取,DMA占用CPU总线周期,K-CO06-013,W13A-SRC-003,TEXT_TERM,
+W13A-TERM-016,DMA控制器,DMA controller,—,控制DMA传送的部件,K-CO06-012,W13A-SRC-003,TEXT_TERM,

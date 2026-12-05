@@ -1,0 +1,9 @@
+﻿gap_id,severity,scope,issue,evidence,impact,owner,proposed_action,status,blocking
+W13A-GAP-001,HIGH,CO06,2027正式大纲原件未取得,W13A-SYL-001转载,范围只能据转载件,资料采购,购买正式原件,OPEN,YES
+W13A-GAP-002,HIGH,CO06,唐朔飞总线/IO章正文未取得,W13A-SRC-005仅书目,中文教材原文不足,资料采购,购买教材,OPEN,YES
+W13A-GAP-003,MEDIUM,CO06,总线仲裁2027未单列,03A K-CO06-004；2027 B01只基本概念,K-CO06-004标PARTIAL,Work A,待路线表确认,OPEN,NO
+W13A-GAP-004,MEDIUM,CO06,GitHub笔记为社区二手资料,Apache-2.0但非教材,只能旁证，不能当正文,Work B,用NJU27-29为主,OPEN,NO
+W13A-GAP-005,MEDIUM,CO06,中断屏蔽/多重中断细节需补,NJU29概览,K-CO06-010/011需Work B,Work B,补屏蔽字/嵌套,OPEN,NO
+W13A-GAP-006,LOW,CO06,DMA三种工作方式口径不一,GitHub笔记列CPU暂停/周期窃取/直接访问,需与教材核对,Work B,统一口径,OPEN,NO
+W13A-GAP-007,LOW,CO06,NJU讲义许可未核实,slides无许可,只能LINK_ONLY,Work A,补许可,OPEN,NO
+W13A-GAP-008,LOW,CO06,taxonomy缺总线仲裁原子,W01有总线节点,需PROPOSED-CO-*,Work A,待批准,OPEN,NO
