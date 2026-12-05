@@ -1,0 +1,9 @@
+animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-OS03-007,B01,0,30,30,初始,"empty=3,full=0",缓冲空；empty=3，full=0，mutex=1；生产者准备写入。,empty 表示还能写几个，full 表示还能读几个。,STEPPABLE,DESIGN_TIMING
+AN-OS03-007,B02,30,60,30,生产者 P(empty),empty=2,生产者执行 P(empty)：empty 3→2，不被阻塞。,先确认有空位，再抢缓冲锁。,STEPPABLE,DESIGN_TIMING
+AN-OS03-007,B03,60,90,30,生产者 P(mutex),"empty=2,mutex=0",生产者执行 P(mutex)：mutex 1→0，进入缓冲临界区。,mutex 只保护 put/get 的缓冲操作。,STEPPABLE,DESIGN_TIMING
+AN-OS03-007,B04,90,120,30,put 与退出,"full=1,mutex=1",生产者写入槽 0；V(mutex) 释放；V(full) 使 full 0→1。,先释放 mutex，再 V(full)，避免唤醒后抢不到锁。,STEPPABLE,DESIGN_TIMING
+AN-OS03-007,B05,120,150,30,消费者 P(full),"full=0,mutex=0",消费者执行 P(full)：full 1→0；再 P(mutex) 进入。,消费者先确认有数据，再抢锁。,STEPPABLE,DESIGN_TIMING
+AN-OS03-007,B06,150,180,30,get 与退出,"empty=3,full=0",消费者读槽 0；V(mutex)；V(empty) 使 empty 2→3。,取走数据后归还空位。,STEPPABLE,DESIGN_TIMING
+AN-OS03-007,B07,180,210,30,反序死锁,"mutex=0,empty=0",若生产者先 P(mutex) 再 P(empty)，缓冲满时生产者持锁阻塞；消费者等 mutex。,两个方向互相等待，形成死锁。,STEPPABLE,DESIGN_TIMING
+AN-OS03-007,B08,210,240,30,小结,empty+full=3,正确顺序：生产者先 P(empty) 后 P(mutex)；消费者先 P(full) 后 P(mutex)。,同步信号量在互斥锁外层。,STEPPABLE,DESIGN_TIMING

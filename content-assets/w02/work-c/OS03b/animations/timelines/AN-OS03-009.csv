@@ -1,0 +1,9 @@
+animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-OS03-009,B01,0,30,30,初始,forks=00000,5 位哲学家思考；5 把叉全空闲。,每人需要左右两把叉才能进食。,STEPPABLE,DESIGN_TIMING
+AN-OS03-009,B02,30,60,30,全体拿左叉,每人 held=1,5 人同时 P(左叉)，各持 1 把；每人再请求右叉。,朴素策略把“拿两把”拆成两步。,STEPPABLE,DESIGN_TIMING
+AN-OS03-009,B03,60,90,30,循环等待,forks 全被占,每人的右叉正是右邻的左叉；5 人互等，形成环。,没有外力打破环，死锁。,STEPPABLE,DESIGN_TIMING
+AN-OS03-009,B04,90,120,30,死锁判定,state=WAITING,所有哲学家持 1 把、等 1 把；无人能推进。,这是循环等待，不是普通饥饿。,STEPPABLE,DESIGN_TIMING
+AN-OS03-009,B05,120,150,30,策略 1：有序,可推进,给叉编号 0–4；每人先拿小号、再拿大号。,全局顺序破坏环。,STEPPABLE,DESIGN_TIMING
+AN-OS03-009,B06,150,180,30,策略 2：最多 4 人,seats=4,增加 seats=4 的信号量；第 5 人等待。,至少一人能拿到两把，破环。,STEPPABLE,DESIGN_TIMING
+AN-OS03-009,B07,180,210,30,策略 3：仲裁者/AND,无部分持有,仲裁者一次授权两把；或 AND 信号量原子申请两把。,把两步合成一个原子申请。,STEPPABLE,DESIGN_TIMING
+AN-OS03-009,B08,210,240,30,小结,安全,朴素拿法可能死锁；有序/限流/仲裁/AND 都能破环。,破环的本质是消除循环等待。,STEPPABLE,DESIGN_TIMING

@@ -1,0 +1,9 @@
+animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-OS03-011,B01,0,30,30,初始,cv_q=0,mutex=1，cv_q=0，predicate=false。,条件变量本身不计数，只是等待队列。,STEPPABLE,DESIGN_TIMING
+AN-OS03-011,B02,30,60,30,持锁检查,mutex=1,线程持 mutex 检查 predicate；不满足，准备 wait。,wait 必须在持锁时调用。,STEPPABLE,DESIGN_TIMING
+AN-OS03-011,B03,60,90,30,wait 原子释放,"mutex=0,cv_q=1",wait 把线程放入 cv_q，原子释放 mutex，线程睡眠。,释放锁与入队不可分割，避免丢唤醒。,STEPPABLE,DESIGN_TIMING
+AN-OS03-011,B04,90,120,30,另一线程进入,predicate=true,另一线程获得 mutex，修改 predicate=true。,修改条件者必须持锁。,STEPPABLE,DESIGN_TIMING
+AN-OS03-011,B05,120,150,30,signal,cv_q=0,signal 唤醒 cv_q 中一个；被唤醒者进入就绪/入口队列。,signal 不释放 mutex。,STEPPABLE,DESIGN_TIMING
+AN-OS03-011,B06,150,180,30,被唤醒者重检,predicate=true,被唤醒者重新获得 mutex，用 while 再检查 predicate。,Mesa 语义/虚假唤醒都要求循环。,STEPPABLE,DESIGN_TIMING
+AN-OS03-011,B07,180,210,30,丢失信号,lost=1,若 signal 在 wait 之前发生，cv_q=0，信号丢失。,条件变量没有记忆；信号量有计数。,STEPPABLE,DESIGN_TIMING
+AN-OS03-011,B08,210,240,30,小结,安全,wait 释放锁、signal 唤醒、while 重检；广播用于多等待者。,条件变量必须与 mutex 配合。,STEPPABLE,DESIGN_TIMING

@@ -1,0 +1,9 @@
+animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-OS03-008,B01,0,30,30,初始,readcount=0,readcount=0，rw=1，mutex=1；无读者/写者。,第一个读者需要抢 rw，后续读者不必。,STEPPABLE,DESIGN_TIMING
+AN-OS03-008,B02,30,60,30,读者 1 到达,"readcount=1,rw=0",P(mutex)；readcount 0→1；P(rw)；V(mutex)；进入读。,第一个读者负责关上门。,STEPPABLE,DESIGN_TIMING
+AN-OS03-008,B03,60,90,30,读者 2 到达,"readcount=2,rw=0",P(mutex)；readcount 1→2；不抢 rw；V(mutex)；进入读。,读-读可并发。,STEPPABLE,DESIGN_TIMING
+AN-OS03-008,B04,90,120,30,写者到达,"rw=0,writer_wait=1",写者 P(rw) 阻塞：rw 已被读者持有。,写者必须等所有读者离开。,STEPPABLE,DESIGN_TIMING
+AN-OS03-008,B05,120,150,30,读者离开,"readcount=1,rw=0",读者 2 离开：readcount 2→1；不是最后一个，不释放 rw。,只有末个读者释放 rw。,STEPPABLE,DESIGN_TIMING
+AN-OS03-008,B06,150,180,30,末读者离开,"readcount=0,rw=1",读者 1 离开：readcount 1→0；V(rw)；写者被唤醒。,最后一个读者开门。,STEPPABLE,DESIGN_TIMING
+AN-OS03-008,B07,180,210,30,写者进入,rw=1,写者 P(rw) 成功；写文件；V(rw)。,写-写/读-写互斥。,STEPPABLE,DESIGN_TIMING
+AN-OS03-008,B08,210,240,30,读者优先风险,writer_wait↑,若读者不断到达，写者可能长期等不到 rw。,读者优先可能饿死写者；写者优先需额外 w 信号量。,STEPPABLE,DESIGN_TIMING

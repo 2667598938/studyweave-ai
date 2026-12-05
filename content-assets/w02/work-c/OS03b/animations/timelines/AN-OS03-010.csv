@@ -1,0 +1,9 @@
+animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-OS03-010,B01,0,30,30,初始,active=0,管程内无进程；共享数据受自动互斥保护。,管程把“锁+数据+操作”封装在一起。,STEPPABLE,DESIGN_TIMING
+AN-OS03-010,B02,30,60,30,P1 进入,active=1,P1 调用管程操作，自动获得管程锁；active=1。,进入管程即互斥，不需要显式 P(mutex)。,STEPPABLE,DESIGN_TIMING
+AN-OS03-010,B03,60,90,30,条件不满足,"active=0,cv_q=1",P1 发现条件不满足，调用 wait(cv)。,wait 原子释放管程锁并进入条件队列。,STEPPABLE,DESIGN_TIMING
+AN-OS03-010,B04,90,120,30,P2 进入,active=1,P2 从入口队列进入，active=1，修改共享数据。,wait 释放的锁让其他人可以进入。,STEPPABLE,DESIGN_TIMING
+AN-OS03-010,B05,120,150,30,signal,"cv_q=0,entry_q=1",P2 调用 signal(cv)，唤醒 P1；P1 从条件队列移到入口队列。,Mesa 语义下 signal 只唤醒，不把锁交给 P1。,STEPPABLE,DESIGN_TIMING
+AN-OS03-010,B06,150,180,30,P2 退出,active=0,P2 离开管程，active=0；P1 重新竞争管程锁。,Mesa 语义：被唤醒者要重新检查条件。,STEPPABLE,DESIGN_TIMING
+AN-OS03-010,B07,180,210,30,P1 重入,active=1,P1 获得锁，重新检查条件；满足则继续，不满足再 wait。,必须用 while 循环包住 wait。,STEPPABLE,DESIGN_TIMING
+AN-OS03-010,B08,210,240,30,对比信号量,active=0,信号量有计数、可保留 V；条件变量无计数、signal 可能丢失。,管程用条件变量做等待/唤醒。,STEPPABLE,DESIGN_TIMING
