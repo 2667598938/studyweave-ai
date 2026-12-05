@@ -354,15 +354,18 @@
       ],
       "state": "PARTIAL_IMPLEMENTATION",
       "code_sources": [
-        "apps/core/src/main/java/com/studyweave/plan/PlanCapacity.java"
+        "apps/core/src/main/java/com/studyweave/plan/PlanCapacity.java",
+        "apps/core/src/main/java/com/studyweave/plan/web/PlanCapacityController.java",
+        "apps/web/src/components/CapacityPlanner.vue"
       ],
       "test_sources": [
-        "apps/core/src/test/java/com/studyweave/plan/PlanCapacityTest.java"
+        "apps/core/src/test/java/com/studyweave/plan/PlanCapacityTest.java",
+        "apps/core/src/test/java/com/studyweave/plan/PlanEvidenceIntegrationTest.java"
       ],
-      "evidence_commit": "bc666a598cbe6c830ebf8b635852d45a65bf2d6c",
+      "evidence_commit": "864caa47945c953c01cb44a641c0732d002f5389",
       "whole_task_tests": "PARTIAL",
       "independent_acceptance": "NOT_RUN",
-      "remaining": "完成 R10 跨午夜及容量口径整改，补齐真实阶段排程、不可行解释与重排。"
+      "remaining": "R10 跨午夜及分周容量已开发自测。补齐阶段排程、不可行解释与重排，完成浏览器验证和独立复验。详见 project-management/c6/05-R10-PLAN-CAPACITY.md。"
     },
     {
       "task_id": "PLAN-04",
