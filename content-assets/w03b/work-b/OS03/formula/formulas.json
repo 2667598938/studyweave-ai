@@ -1,0 +1,568 @@
+{
+  "schema": "sw.formulas.v1",
+  "pack_id": "W03b-408-OS03",
+  "formulas": [
+    {
+      "label": "F-OS03-006",
+      "knowledge_id": "K-OS03-006",
+      "title": "信号量计数不变式",
+      "tex": "S=c-\\#P_{\\mathrm{ok}}+\\#V,\\qquad S\\ge -n_w",
+      "variables": [
+        {
+          "symbol": "S",
+          "meaning": "信号量当前值",
+          "unit": "个"
+        },
+        {
+          "symbol": "c",
+          "meaning": "初始资源数",
+          "unit": "个"
+        },
+        {
+          "symbol": "#P_ok",
+          "meaning": "成功 P 次数",
+          "unit": "次"
+        },
+        {
+          "symbol": "#V",
+          "meaning": "V 次数",
+          "unit": "次"
+        },
+        {
+          "symbol": "n_w",
+          "meaning": "等待者数",
+          "unit": "个"
+        }
+      ],
+      "conditions": "经典计数语义；每次 P 成功对应一次资源占用；每次 V 对应一次释放。",
+      "derivation_summary": "初始 S=c；成功 P 减 1，V 加 1；负值绝对值编码等待者数，故 S≥−n_w。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 交错枚举/数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS03-006-01",
+        "E-OS03-006-04"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS03-006b",
+      "knowledge_id": "K-OS03-006",
+      "title": "P/V 原子性约束",
+      "tex": "(P:\\ S\\leftarrow S-1;\\ \\text{check};\\ \\text{block?}),\\qquad (V:\\ S\\leftarrow S+1;\\ \\text{wake?})",
+      "variables": [
+        {
+          "symbol": "S",
+          "meaning": "信号量值",
+          "unit": "个"
+        },
+        {
+          "symbol": "P",
+          "meaning": "申请操作",
+          "unit": "操作"
+        },
+        {
+          "symbol": "V",
+          "meaning": "释放操作",
+          "unit": "操作"
+        }
+      ],
+      "conditions": "复合操作必须原子；无锁保护的读—改—写不成立。",
+      "derivation_summary": "若 P 的减 1 与检查可分割，两个执行流可同时看到 S≥0 并同时进入；若 V 的加 1 与唤醒可分割，可能丢唤醒。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 交错枚举/数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS03-006-02"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS03-006c",
+      "knowledge_id": "K-OS03-006",
+      "title": "负值与等待者数",
+      "tex": "S<0\\ \\Rightarrow\\ n_w=-S",
+      "variables": [
+        {
+          "symbol": "S",
+          "meaning": "信号量值",
+          "unit": "个"
+        },
+        {
+          "symbol": "n_w",
+          "meaning": "等待队列长度",
+          "unit": "个"
+        }
+      ],
+      "conditions": "无虚假唤醒、无信号丢失、经典计数语义。",
+      "derivation_summary": "P 后 S<0 才入队；每个负值对应一个已申请未满足者；故 |S| 等于等待者数。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 交错枚举/数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS03-006-04"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS03-007",
+      "knowledge_id": "K-OS03-007",
+      "title": "有界缓冲区守恒",
+      "tex": "empty+full=N,\\qquad 0\\le full\\le N,\\qquad 0\\le empty\\le N",
+      "variables": [
+        {
+          "symbol": "empty",
+          "meaning": "空槽位信号量",
+          "unit": "个"
+        },
+        {
+          "symbol": "full",
+          "meaning": "数据项信号量",
+          "unit": "个"
+        },
+        {
+          "symbol": "N",
+          "meaning": "缓冲区容量",
+          "unit": "个"
+        }
+      ],
+      "conditions": "每次生产恰好占一个空位并增加一个数据项；每次消费恰好释放一个空位并减少一个数据项。",
+      "derivation_summary": "初始 (N,0)，和 N；生产 P(empty) 减 1、V(full) 加 1；消费 P(full) 减 1、V(empty) 加 1；总和不变。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 交错枚举/数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS03-007-01",
+        "E-OS03-007-04"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS03-007b",
+      "knowledge_id": "K-OS03-007",
+      "title": "缓冲区占用率",
+      "tex": "\\rho=\\frac{full}{N}=\\frac{N-empty}{N},\\qquad N>0",
+      "variables": [
+        {
+          "symbol": "ρ",
+          "meaning": "缓冲区占用率",
+          "unit": "无量纲"
+        },
+        {
+          "symbol": "full",
+          "meaning": "数据项数",
+          "unit": "个"
+        },
+        {
+          "symbol": "N",
+          "meaning": "容量",
+          "unit": "个"
+        },
+        {
+          "symbol": "empty",
+          "meaning": "空槽位数",
+          "unit": "个"
+        }
+      ],
+      "conditions": "稳定状态；无在途 put/get；N>0。",
+      "derivation_summary": "由守恒式 empty+full=N 直接代入。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 交错枚举/数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS03-007-04"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS03-007c",
+      "knowledge_id": "K-OS03-007",
+      "title": "P/V 顺序约束",
+      "tex": "P(empty)\\prec P(mutex),\\qquad P(full)\\prec P(mutex)",
+      "variables": [
+        {
+          "symbol": "P(empty)",
+          "meaning": "生产者申请空位",
+          "unit": "操作"
+        },
+        {
+          "symbol": "P(full)",
+          "meaning": "消费者申请数据",
+          "unit": "操作"
+        },
+        {
+          "symbol": "P(mutex)",
+          "meaning": "申请缓冲区互斥",
+          "unit": "操作"
+        },
+        {
+          "symbol": "≺",
+          "meaning": "必须在前",
+          "unit": "关系"
+        }
+      ],
+      "conditions": "任何可能阻塞的资源信号量都必须在互斥信号量之前申请。",
+      "derivation_summary": "反序时执行流持有 mutex 睡眠；能释放资源的对端又需要 mutex，形成死锁。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 交错枚举/数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS03-007-03"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS03-008",
+      "knowledge_id": "K-OS03-008",
+      "title": "读写互斥不变式",
+      "tex": "(R>0\\Rightarrow W=0)\\ \\land\\ (W=1\\Rightarrow R=0)\\ \\land\\ W\\in\\{0,1\\}",
+      "variables": [
+        {
+          "symbol": "R",
+          "meaning": "活跃读者数",
+          "unit": "个"
+        },
+        {
+          "symbol": "W",
+          "meaning": "活跃写者数",
+          "unit": "个"
+        }
+      ],
+      "conditions": "读—写互斥、写—写互斥、读—读允许并发。",
+      "derivation_summary": "第一个读者 P(rw) 后写者阻塞；最后一个读者 V(rw) 后写者可进；写者持 rw 时新读者首 P(rw) 阻塞。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 交错枚举/数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS03-008-02"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS03-008b",
+      "knowledge_id": "K-OS03-008",
+      "title": "读者计数不变式",
+      "tex": "readcount=R\\ge 0,\\qquad readcount=0\\Rightarrow rw\\ \\text{可用}",
+      "variables": [
+        {
+          "symbol": "readcount",
+          "meaning": "登记的活跃读者数",
+          "unit": "个"
+        },
+        {
+          "symbol": "R",
+          "meaning": "实际活跃读者数",
+          "unit": "个"
+        },
+        {
+          "symbol": "rw",
+          "meaning": "读写信号量",
+          "unit": "个"
+        }
+      ],
+      "conditions": "读者优先解法；readcount 的增减在 mutex 内；无计数溢出。",
+      "derivation_summary": "每个读者进入 ++、退出 --；mutex 保证原子；最后一个读者 V(rw)，故为 0 时 rw 可用。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 交错枚举/数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS03-008-01"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS03-008c",
+      "knowledge_id": "K-OS03-008",
+      "title": "读者优先的写者等待无界",
+      "tex": "\\text{读者优先下}\\ W_{\\mathrm{wait}}\\ \\text{无上界}",
+      "variables": [
+        {
+          "symbol": "W_wait",
+          "meaning": "写者等待时间/等待写者数",
+          "unit": "时间单位/个"
+        }
+      ],
+      "conditions": "读者持续到达，任意读者离开前都有新读者进入。",
+      "derivation_summary": "readcount 始终 >0，rw 不释放；写者等待趋于无穷。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 交错枚举/数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS03-008-03"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS03-009",
+      "knowledge_id": "K-OS03-009",
+      "title": "哲学家叉子需求",
+      "tex": "n\\ \\text{位哲学家},\\ n\\ \\text{把叉},\\ \\text{每人需 }2\\ \\text{把}",
+      "variables": [
+        {
+          "symbol": "n",
+          "meaning": "人数/叉数",
+          "unit": "个"
+        }
+      ],
+      "conditions": "标准圆桌模型；叉子不可复制；每人左右各一把。",
+      "derivation_summary": "总需求 2n 把次，物理叉 n 把，必须分时复用。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 交错枚举/数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS03-009-01"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS03-009b",
+      "knowledge_id": "K-OS03-009",
+      "title": "限流上限",
+      "tex": "P_{\\max}=n-1",
+      "variables": [
+        {
+          "symbol": "P_max",
+          "meaning": "同时允许尝试拿叉的人数",
+          "unit": "个"
+        },
+        {
+          "symbol": "n",
+          "meaning": "叉数",
+          "unit": "个"
+        }
+      ],
+      "conditions": "标准 n 人 n 叉模型；每人需 2 把；限流信号量初值 n−1。",
+      "derivation_summary": "最多 n−1 人尝试，最多持有 n−1 把，至少 1 把自由；必有一人能拿两把并推进。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 交错枚举/数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS03-009-03"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS03-009c",
+      "knowledge_id": "K-OS03-009",
+      "title": "资源有序",
+      "tex": "f_i\\prec f_j\\ \\Longleftrightarrow\\ i<j",
+      "variables": [
+        {
+          "symbol": "f_i",
+          "meaning": "编号 i 的叉",
+          "unit": "个"
+        },
+        {
+          "symbol": "≺",
+          "meaning": "申请顺序",
+          "unit": "关系"
+        },
+        {
+          "symbol": "i,j",
+          "meaning": "叉编号",
+          "unit": "整数"
+        }
+      ],
+      "conditions": "所有哲学家按同一全序申请；编号唯一。",
+      "derivation_summary": "等待边只能从小号指向大号，不可能形成回到起点的环，故无循环等待。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 交错枚举/数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS03-009-02"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS03-010",
+      "knowledge_id": "K-OS03-010",
+      "title": "管程互斥",
+      "tex": "N_{\\mathrm{active}}\\le 1",
+      "variables": [
+        {
+          "symbol": "N_active",
+          "meaning": "管程内活跃执行流数",
+          "unit": "个"
+        }
+      ],
+      "conditions": "所有入口过程自动获取管程锁；wait 原子释放锁；被唤醒后重新获取。",
+      "derivation_summary": "入口 lock、出口 unlock；wait 释放锁后其他执行流可进；返回前重新 lock；故至多一个。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 交错枚举/数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS03-010-01"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS03-010b",
+      "knowledge_id": "K-OS03-010",
+      "title": "条件等待原子性",
+      "tex": "wait(c):\\ \\langle \\text{enqueue}(c),\\ unlock,\\ block\\rangle_{\\mathrm{atomic}}",
+      "variables": [
+        {
+          "symbol": "c",
+          "meaning": "条件变量",
+          "unit": "对象"
+        },
+        {
+          "symbol": "enqueue",
+          "meaning": "加入等待队列",
+          "unit": "操作"
+        },
+        {
+          "symbol": "unlock",
+          "meaning": "释放管程锁",
+          "unit": "操作"
+        },
+        {
+          "symbol": "block",
+          "meaning": "阻塞",
+          "unit": "操作"
+        }
+      ],
+      "conditions": "管程/条件变量实现；入队、释放锁、阻塞三步不可分割。",
+      "derivation_summary": "若先释放后入队，signal 可在空队列时丢失；故必须原子。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 交错枚举/数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS03-010-02"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS03-010c",
+      "knowledge_id": "K-OS03-010",
+      "title": "信号丢失",
+      "tex": "signal(c)\\ \\land\\ |Q_c|=0\\ \\Rightarrow\\ \\text{无效果}",
+      "variables": [
+        {
+          "symbol": "Q_c",
+          "meaning": "条件 c 的等待队列",
+          "unit": "集合"
+        },
+        {
+          "symbol": "signal",
+          "meaning": "唤醒操作",
+          "unit": "操作"
+        }
+      ],
+      "conditions": "条件变量无记忆；signal 只对当前等待者有效。",
+      "derivation_summary": "队列为空时没有可唤醒对象；信号不保存，后续 wait 收不到。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 交错枚举/数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS03-010-04"
+      ],
+      "layer": "E"
+    }
+  ]
+}

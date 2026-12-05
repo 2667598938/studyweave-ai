@@ -1,0 +1,364 @@
+{
+  "schema": "sw.examples.v1",
+  "pack_id": "W03b-408-OS03",
+  "items": [
+    {
+      "example_id": "E-OS03-006-01",
+      "knowledge_id": "K-OS03-006",
+      "title": "K-OS03-006 互斥例题",
+      "prompt": "S=1，两个线程各执行 P(S); count++; V(S);。说明互斥成立。",
+      "answer": "第一个 P 后 S=0 进入；第二个 P 后 S=−1 阻塞；第一个 V 后 S=0 唤醒；任意时刻至多一个执行 count++。",
+      "solution_steps": [
+        "第一个 P 后 S=0 进入",
+        "第二个 P 后 S=−1 阻塞",
+        "第一个 V 后 S=0 唤醒",
+        "任意时刻至多一个执行 count++"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS03-006-02",
+      "knowledge_id": "K-OS03-006",
+      "title": "K-OS03-006 同步例题",
+      "prompt": "S=0，要求 A 写 x 后 B 才能读 x。写出 A/B 的 P/V。",
+      "answer": "A：写 x；V(S)。B：P(S)；读 x。B 先执行则 S=−1 阻塞，A 的 V 唤醒。",
+      "solution_steps": [
+        "A：写 x",
+        "V(S)",
+        "B：P(S)",
+        "读 x",
+        "B 先执行则 S=−1 阻塞，A 的 V 唤醒"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS03-006-03",
+      "knowledge_id": "K-OS03-006",
+      "title": "K-OS03-006 计数例题",
+      "prompt": "3 台打印机，用信号量管理。写出初值与申请/释放。",
+      "answer": "S=3；申请 P(S)，释放 V(S)；第 4 个申请者 S=−1 阻塞。",
+      "solution_steps": [
+        "S=3",
+        "申请 P(S)，释放 V(S)",
+        "第 4 个申请者 S=−1 阻塞"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS03-006-04",
+      "knowledge_id": "K-OS03-006",
+      "title": "K-OS03-006 负值例题",
+      "prompt": "S 初值 2，连续 4 个 P 后没有 V。S 与等待者数各是多少？",
+      "answer": "2→1→0→−1→−2；S=−2，等待者数 n_w=2。",
+      "solution_steps": [
+        "2→1→0→−1→−2",
+        "S=−2，等待者数 n_w=2"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS03-007-01",
+      "knowledge_id": "K-OS03-007",
+      "title": "K-OS03-007 初值例题",
+      "prompt": "N=4，初始各信号量是多少？生产 3 个后 empty/full 各是多少？",
+      "answer": "empty=4, full=0, mutex=1；生产 3 个后 empty=1, full=3。",
+      "solution_steps": [
+        "empty=4, full=0, mutex=1",
+        "生产 3 个后 empty=1, full=3"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS03-007-02",
+      "knowledge_id": "K-OS03-007",
+      "title": "K-OS03-007 代码例题",
+      "prompt": "写出单生产者/单消费者的完整代码，要求先 P 资源再 P 互斥。",
+      "answer": "生产者 P(empty)→P(mutex)→put→V(mutex)→V(full)；消费者 P(full)→P(mutex)→get→V(mutex)→V(empty)。",
+      "solution_steps": [
+        "生产者 P(empty)→P(mutex)→put→V(mutex)→V(full)",
+        "消费者 P(full)→P(mutex)→get→V(mutex)→V(empty)"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS03-007-03",
+      "knowledge_id": "K-OS03-007",
+      "title": "K-OS03-007 死锁例题",
+      "prompt": "若生产者把 P(empty) 与 P(mutex) 交换，说明 N=1 且缓冲区满时的死锁过程。",
+      "answer": "生产者持 mutex 后 P(empty) 阻塞；消费者 P(full) 后 P(mutex) 阻塞；互相等待，死锁。",
+      "solution_steps": [
+        "生产者持 mutex 后 P(empty) 阻塞",
+        "消费者 P(full) 后 P(mutex) 阻塞",
+        "互相等待，死锁"
+      ],
+      "difficulty": "HARD",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS03-007-04",
+      "knowledge_id": "K-OS03-007",
+      "title": "K-OS03-007 计算例题",
+      "prompt": "N=2，操作序列 P,P,C,P,C,C；求每步 empty/full 与缓冲区。",
+      "answer": "初始(2,0)[]；P→(1,0)[A]；P→(0,1)[A,B]；C→(1,0)[B]；P→(0,1)[B,C]；C→(1,0)[C]；C→(2,0)[]。",
+      "solution_steps": [
+        "初始(2,0)[]",
+        "P→(1,0)[A]",
+        "P→(0,1)[A,B]",
+        "C→(1,0)[B]",
+        "P→(0,1)[B,C]",
+        "C→(1,0)[C]",
+        "C→(2,0)[]"
+      ],
+      "difficulty": "HARD",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS03-008-01",
+      "knowledge_id": "K-OS03-008",
+      "title": "K-OS03-008 代码例题",
+      "prompt": "写出读者优先解法，标出第一个/最后一个读者的特殊操作。",
+      "answer": "第一个读者 P(rw)，最后一个读者 V(rw)；readcount 用 mutex 保护；写者只 P(rw)。",
+      "solution_steps": [
+        "第一个读者 P(rw)，最后一个读者 V(rw)",
+        "readcount 用 mutex 保护",
+        "写者只 P(rw)"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS03-008-02",
+      "knowledge_id": "K-OS03-008",
+      "title": "K-OS03-008 并发例题",
+      "prompt": "R1 在读，W1 等待，R2 到达。R2 能否进入？为什么？",
+      "answer": "能。R1 已使 rw=0，W1 阻塞；R2 只增 readcount，不是第一个，不执行 P(rw)。",
+      "solution_steps": [
+        "能",
+        "R1 已使 rw=0，W1 阻塞",
+        "R2 只增 readcount，不是第一个，不执行 P(rw)"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS03-008-03",
+      "knowledge_id": "K-OS03-008",
+      "title": "K-OS03-008 饥饿例题",
+      "prompt": "读者不断到达，写者会怎样？说明哪个互斥原则被破坏。",
+      "answer": "写者无限等待；破坏有限等待/公平性；互斥仍成立。",
+      "solution_steps": [
+        "写者无限等待",
+        "破坏有限等待/公平性",
+        "互斥仍成立"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS03-008-04",
+      "knowledge_id": "K-OS03-008",
+      "title": "K-OS03-008 闸门例题",
+      "prompt": "在读者优先解法中加入 gate，说明写者如何阻止新读者。",
+      "answer": "写者 P(gate) 关闭闸门；新读者在 P(gate) 阻塞；现有读者读完，最后一个 V(rw) 后写者进入；写者 V(gate) 放行。",
+      "solution_steps": [
+        "写者 P(gate) 关闭闸门",
+        "新读者在 P(gate) 阻塞",
+        "现有读者读完，最后一个 V(rw) 后写者进入",
+        "写者 V(gate) 放行"
+      ],
+      "difficulty": "HARD",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS03-009-01",
+      "knowledge_id": "K-OS03-009",
+      "title": "K-OS03-009 死锁例题",
+      "prompt": "5 人 5 叉，朴素解法为什么死锁？画出等待环。",
+      "answer": "五人各拿左叉，右叉在右邻手中；环 P0→f1→P1→f2→…→P4→f0→P0。",
+      "solution_steps": [
+        "五人各拿左叉，右叉在右邻手中",
+        "环 P0→f1→P1→f2→…→P4→f0→P0"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS03-009-02",
+      "knowledge_id": "K-OS03-009",
+      "title": "K-OS03-009 有序例题",
+      "prompt": "写出资源有序解法，说明 P_i 的申请顺序。",
+      "answer": "先 P(fork[min(i,(i+1)%5)])，再 P(fork[max(...)])；吃完逆序 V。",
+      "solution_steps": [
+        "先 P(fork[min(i,(i+1)%5)])，再 P(fork[max(...)])",
+        "吃完逆序 V"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS03-009-03",
+      "knowledge_id": "K-OS03-009",
+      "title": "K-OS03-009 仲裁例题",
+      "prompt": "仲裁者初值是多少？为什么不是 5？",
+      "answer": "room=4；若为 5 等于不限制，五人可同时各持一把，仍死锁。",
+      "solution_steps": [
+        "room=4",
+        "若为 5 等于不限制，五人可同时各持一把，仍死锁"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS03-009-04",
+      "knowledge_id": "K-OS03-009",
+      "title": "K-OS03-009 AND例题",
+      "prompt": "AND 信号量与“先拿左再拿右”有何本质差别？",
+      "answer": "AND 一次原子申请两把，失败全不拿；先左后右是两次独立申请，中间可能持有一把阻塞。",
+      "solution_steps": [
+        "AND 一次原子申请两把，失败全不拿",
+        "先左后右是两次独立申请，中间可能持有一把阻塞"
+      ],
+      "difficulty": "HARD",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS03-010-01",
+      "knowledge_id": "K-OS03-010",
+      "title": "K-OS03-010 组成例题",
+      "prompt": "管程的三要素是什么？互斥由谁保证？",
+      "answer": "共享数据、操作过程、初始化；互斥由管程锁/编译器插入的 lock/unlock 自动保证。",
+      "solution_steps": [
+        "共享数据、操作过程、初始化",
+        "互斥由管程锁/编译器插入的 lock/unlock 自动保证"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS03-010-02",
+      "knowledge_id": "K-OS03-010",
+      "title": "K-OS03-010 wait例题",
+      "prompt": "wait 为什么要原子释放管程锁？",
+      "answer": "若不原子，释放锁后、入队前可能被 signal；队列空导致信号丢失，等待者永久睡眠。",
+      "solution_steps": [
+        "若不原子，释放锁后、入队前可能被 signal",
+        "队列空导致信号丢失，等待者永久睡眠"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS03-010-03",
+      "knowledge_id": "K-OS03-010",
+      "title": "K-OS03-010 Mesa例题",
+      "prompt": "Mesa 语义下，有界缓冲区为什么用 while (count==N)？",
+      "answer": "signal 不立即移交；被唤醒者重新拿锁前条件可能已变；必须重新检查，否则 put 越界。",
+      "solution_steps": [
+        "signal 不立即移交",
+        "被唤醒者重新拿锁前条件可能已变",
+        "必须重新检查，否则 put 越界"
+      ],
+      "difficulty": "HARD",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS03-010-04",
+      "knowledge_id": "K-OS03-010",
+      "title": "K-OS03-010 信号丢失例题",
+      "prompt": "signal 时队列为空会怎样？下一次 wait 能收到吗？",
+      "answer": "无效果，信号丢失；下一次 wait 收不到，因为条件变量无记忆。",
+      "solution_steps": [
+        "无效果，信号丢失",
+        "下一次 wait 收不到，因为条件变量无记忆"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{"card_id": "FC-OS03-001", "knowledge_id": "K-OS03-006", "front": "P/V 分别是什么？", "back": "P=申请/wait/down；V=释放/signal/up。", "tags": ["OS03", "K-OS03-006"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS03-002", "knowledge_id": "K-OS03-006", "front": "S<0 代表什么？", "back": "负值绝对值=等待者数。", "tags": ["OS03", "K-OS03-006"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS03-003", "knowledge_id": "K-OS03-006", "front": "二值信号量初值？", "back": "1，用于互斥/单事件。", "tags": ["OS03", "K-OS03-006"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS03-004", "knowledge_id": "K-OS03-006", "front": "V 何时唤醒？", "back": "S≤0 时唤醒一个；S>0 不唤醒。", "tags": ["OS03", "K-OS03-006"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS03-005", "knowledge_id": "K-OS03-006", "front": "P/V 顺序原则？", "back": "先资源信号量，后互斥信号量。", "tags": ["OS03", "K-OS03-006"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS03-006", "knowledge_id": "K-OS03-006", "front": "信号量有所有权吗？", "back": "没有；任何执行流都可 V。", "tags": ["OS03", "K-OS03-006"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS03-007", "knowledge_id": "K-OS03-007", "front": "empty/full 初值？", "back": "empty=N，full=0，mutex=1。", "tags": ["OS03", "K-OS03-007"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS03-008", "knowledge_id": "K-OS03-007", "front": "生产者完整顺序？", "back": "P(empty)→P(mutex)→put→V(mutex)→V(full)。", "tags": ["OS03", "K-OS03-007"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS03-009", "knowledge_id": "K-OS03-007", "front": "消费者完整顺序？", "back": "P(full)→P(mutex)→get→V(mutex)→V(empty)。", "tags": ["OS03", "K-OS03-007"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS03-010", "knowledge_id": "K-OS03-007", "front": "为什么先 P(empty)？", "back": "避免持有 mutex 睡眠导致死锁。", "tags": ["OS03", "K-OS03-007"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS03-011", "knowledge_id": "K-OS03-007", "front": "empty+full 等于？", "back": "N（守恒）。", "tags": ["OS03", "K-OS03-007"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS03-012", "knowledge_id": "K-OS03-007", "front": "N=1 是什么模型？", "back": "接力式有界缓冲区。", "tags": ["OS03", "K-OS03-007"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS03-013", "knowledge_id": "K-OS03-008", "front": "读者优先三变量？", "back": "rw=1，mutex=1，readcount=0。", "tags": ["OS03", "K-OS03-008"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS03-014", "knowledge_id": "K-OS03-008", "front": "第一个读者做什么？", "back": "P(rw)，锁住写者。", "tags": ["OS03", "K-OS03-008"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS03-015", "knowledge_id": "K-OS03-008", "front": "最后一个读者做什么？", "back": "V(rw)，放行写者。", "tags": ["OS03", "K-OS03-008"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS03-016", "knowledge_id": "K-OS03-008", "front": "readcount 谁保护？", "back": "mutex。", "tags": ["OS03", "K-OS03-008"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS03-017", "knowledge_id": "K-OS03-008", "front": "读者优先风险？", "back": "写者可能饥饿。", "tags": ["OS03", "K-OS03-008"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS03-018", "knowledge_id": "K-OS03-008", "front": "gate 作用？", "back": "写者优先时阻止新读者。", "tags": ["OS03", "K-OS03-008"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS03-019", "knowledge_id": "K-OS03-009", "front": "朴素解法死锁环？", "back": "每人持左叉等右叉，形成环。", "tags": ["OS03", "K-OS03-009"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS03-020", "knowledge_id": "K-OS03-009", "front": "资源有序怎么做？", "back": "先小号后大号，逆序释放。", "tags": ["OS03", "K-OS03-009"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS03-021", "knowledge_id": "K-OS03-009", "front": "仲裁者初值？", "back": "n−1=4。", "tags": ["OS03", "K-OS03-009"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS03-022", "knowledge_id": "K-OS03-009", "front": "AND 信号量语义？", "back": "一次原子申请两把，失败全不拿。", "tags": ["OS03", "K-OS03-009"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS03-023", "knowledge_id": "K-OS03-009", "front": "限流上限？", "back": "P_max=n−1。", "tags": ["OS03", "K-OS03-009"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS03-024", "knowledge_id": "K-OS03-009", "front": "无死锁等于无饥饿？", "back": "不等于；可能饥饿。", "tags": ["OS03", "K-OS03-009"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS03-025", "knowledge_id": "K-OS03-010", "front": "管程三要素？", "back": "共享数据、操作过程、初始化。", "tags": ["OS03", "K-OS03-010"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS03-026", "knowledge_id": "K-OS03-010", "front": "wait 的关键动作？", "back": "原子释放管程锁并入队。", "tags": ["OS03", "K-OS03-010"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS03-027", "knowledge_id": "K-OS03-010", "front": "signal 空队列？", "back": "无效果，信号丢失。", "tags": ["OS03", "K-OS03-010"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS03-028", "knowledge_id": "K-OS03-010", "front": "Hoare vs Mesa？", "back": "Hoare 立即移交；Mesa 只移就绪。", "tags": ["OS03", "K-OS03-010"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS03-029", "knowledge_id": "K-OS03-010", "front": "Mesa 用 if 还是 while？", "back": "while。", "tags": ["OS03", "K-OS03-010"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS03-030", "knowledge_id": "K-OS03-010", "front": "管程 2027 范围？", "back": "历史范围，2027 未列。", "tags": ["OS03", "K-OS03-010"], "status": "DRAFT", "origin": "ORIGINAL"}
