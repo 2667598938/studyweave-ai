@@ -1,0 +1,6 @@
+scope,files,bytes,baseline,hash_state,note
+磁盘实际文件,47,335375,本次清点,—,含 manifest.json、SHA256SUMS.txt 与 3 份 quality 文件
+旧质量报告“42 个文件”内容口径,42,297193,quality/quality-report.md / checks.csv GA-10,无逐文件基线,实际同口径 42 个文件 / 298265 B；聚合字节差 +1072 B；旧报告未附逐文件清单，无法定位到单文件
+manifest.json 清单,45,319794,manifest.json,45/45 匹配,不含 manifest.json 自身与 SHA256SUMS.txt；45/45 字节与哈希均匹配当前文件
+format-validation 清单,46,324531,quality/format-validation.json,44/46 匹配,不含 format-validation.json 自身；manifest.json 与 SHA256SUMS.txt 两条为重建前旧值，哈希已失效
+本轮 W01 交付包（生成后另计）,0,0,待 manifest,待生成,见交付包 manifest.json 与 SHA256SUMS.txt；不复用旧清单

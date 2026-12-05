@@ -1,0 +1,51 @@
+gap_id,knowledge_id,asset_type,gap_type,description,impact,severity,proposed_action,owner,dependency,status
+GAP-C01-001,ALL,package,计数不一致,"旧质量报告与 checks.csv GA-10 写“42 个文件 / 297,193 B”，磁盘实际 47 个文件；实际内容口径 42 个文件 / 298,265 B，聚合字节差 +1,072 B。",读者无法判断“42”是内容口径还是全包口径；报告字节数不可复现。,MEDIUM,在 quality-report 中分三套口径列明（内容 42 / manifest 45 / 磁盘 47），不再使用单一“文件数”。,Work C,旧报告只读，不修改,OPEN
+GAP-C01-002,ALL,quality,旧校验自引用失效,"format-validation.json 的 inventory 记录 manifest.json 12,135 B、SHA256SUMS.txt 4,127 B，当前为 11,582 B、3,999 B，两条哈希不匹配。",重跑格式校验必然得到不同哈希；旧“0 错误”不能直接复现。,HIGH,本轮重新生成清单与校验；旧报告保留不改，差异写入 version-diff。,Work C,manifest 重建顺序,OPEN
+GAP-C01-003,ALL,lesson,块级格式缺失,15 篇正文只有 B01–B11 标题，无 block_id、块级 type、块级 source_refs、块级 review_state。,无法按 GAP-01 的 blocks v0 信封导入；块级审核不可表达。,HIGH,C01 登记；C02–C06 引用块号；交付 HANDOFF 给工程做块级解析。,Work C,GAP-01 契约未批准,OPEN
+GAP-C01-004,ALL,formula,独立计算验证缺失,18 条公式全部 status=RESEARCH_ONLY；只有实现自检，无外部数学审稿与边界反例签字。,不能声称公式已证明；只能声称“与参考实现一致”。,HIGH,C03 为每条公式补参考用例与边界；验证要求单列。,Work C,学科审稿人,OPEN
+GAP-C01-005,ALL,graph,关系类型不足,25 条旧边只有 PREREQ_REQUIRED/PREREQ_SUGGESTED/CONTRAST/COMPOSES/APPLIES 五种 code，缺公式、题目、媒体关联与教学用途。,图谱无法支撑推荐、诊断与媒体调度。,MEDIUM,C06 扩展关系类型、方向、教学用途、依据；资产端点单独校验。,Work C,—,OPEN
+GAP-C01-006,K-OS02-001/K-OS02-006,graph,跨章悬空,K-OS01-010、K-OS01-003 未生产；OS03/OS04/OS05/OS06/CO05 只在正文提及，无稳定 ID。,导入产生悬空外键；不能伪造正式节点。,HIGH,C06 在 pending-relations.csv 保留待解析引用；不创建伪造节点。,Work C,OS01/OS03 等批次,OPEN
+GAP-C01-007,K-OS02-002,question,答案与题干不一致,Q-OS02-002-02 事件顺序为“时间片到期→再次调度→请求 I/O”，答案却把 t2 标为阻塞、t4 标为运行；与事件序列错位。,学生按题干作答会被判错；答案不可复核。,HIGH,C05 重写题干为带时刻表的事件序列，答案逐时刻对齐。,Work C,—,OPEN
+GAP-C01-008,K-OS02-003,question,真值标签错误,Q-OS02-003-02 四条陈述的正确真值为“真/假/假/真”，原答案写成“真/真/假/假”，把“wait 回收僵尸”标成假、把“exit 后 PCB 需 wait 才回收”标成假。,答案直接错误，且评分点会奖励错误判断。,HIGH,C05 修正答案与评分点，保留原题 ID，出新版本。,Work C,—,OPEN
+GAP-C01-009,K-OS02-004,question,交错顺序未定义,Q-OS02-004-01 只说“生产者发送 5 条、消费者接收 2 条”，未给操作交错；第几次发送阻塞取决于交错。,答案不唯一；不同交错可得到不同阻塞序号。,HIGH,"C05 改为显式操作序列 S,S,S,S,R,R,S,S。",Work C,—,OPEN
+GAP-C01-010,K-OS02-010,question,重复题,Q-OS02-010-04 与 Q-OS02-010-01 都在 D4 的 t=5 计算 R2/R3 并选择 P2，题干与答案高度重复。,迁移题没有迁移价值；题库重复计数。,MEDIUM,C05 将 010-04 改写为改变 P2 到达时刻的敏感性任务。,Work C,—,OPEN
+GAP-C01-011,K-OS02-008/010/012/013/014,question,必要条件缺失,Q-008-04、Q-010-02、Q-012-01、Q-013-01、Q-014-01 引用 D2/D4/D5 数据但未在题干给出进程表、到达/运行时间或 MLFQ 参数。,脱离附录无法作答；答案不可独立复核。,HIGH,C05 在题干内嵌必要数据表或参数。,Work C,—,OPEN
+GAP-C01-012,ALL,question,评分点口径不一致,60 条 rubric 总分分别有 6、7、8、9 分；同一题内“每错一项扣 1 分”与“全对 6 分”混用。,无法跨题比较；自动评分无稳定阈值。,MEDIUM,C05 统一 10 分制，写 0/部分/满分锚点。,Work C,—,OPEN
+GAP-C01-013,ALL,assessment,测评关系缺失,旧包没有前测、学后独立测验、迁移训练、延迟复测的角色映射与曝光锁定。,无法做学习前后对比；同一题可能被重复曝光。,HIGH,C05 建立 assessment/blueprint 与四套题单，声明曝光锁。,Work C,—,OPEN
+GAP-C01-014,ALL,animation,设计深度不足,每套动画只有 4–6 行文字，缺画布元素/图层/逐幕旁白/进入退出/预测反馈/截图/验收/不适用条件。,工程无法据此实现；动画仍是“主题”不是“设计稿”。,HIGH,C02 逐点写完整分镜与时间轴。,Work C,—,OPEN
+GAP-C01-015,ALL,experiment,指导书缺失,旧包只有一页实验 README 与设计卡，缺参数单位/有效范围/默认示例/操作步骤/边界/异常/错误反馈/解释问题。,学生无法独立完成；工程无法验收。,HIGH,C03 逐实验写指导书与参考用例。,Work C,—,OPEN
+GAP-C01-016,K-OS02-002,experiment,无参考实现,E-002 状态序列校验器只有设计描述，无代码、无参考输入输出。,不能声称实验可运行。,MEDIUM,C03 给规则表与参考用例；实现交 Codex。,Work C,工程实现,OPEN
+GAP-C01-017,K-OS02-004,experiment,无参考实现,E-004 有界缓冲只有设计描述；message_copy_time 只算复制时间，不模拟缓冲阻塞。,无法演示 c/head/tail 与阻塞点。,MEDIUM,C03 给操作序列与状态转移表；实现交 Codex。,Work C,工程实现,OPEN
+GAP-C01-018,K-OS02-005,experiment,无参考实现,E-005 线程映射推演器只有设计描述；无模型/阻塞事件的参考输出。,无法验证“一阻塞全停”的映射差异。,MEDIUM,C03 给三种模型的参考用例；实现交 Codex。,Work C,工程实现,OPEN
+GAP-C01-019,K-OS02-011,experiment,模型边界不足,优先级反转需要锁与三方优先级，现有 scheduler_sim 无锁、无 I/O、无反转。,不能把反转当作已模拟事实。,MEDIUM,C03 明确“反转不在参考模型内”，另立扩展实验待工程确认。,Work C,新模型,OPEN
+GAP-C01-020,ALL,video,脚本缺失,15 套视频只有 3 行分镜与主题，缺开场问题、讲解顺序、逐幕旁白、屏幕文字、互动停顿、常见错误、课后问题。,无法制作；时间码不可核对。,HIGH,C04 逐视频写脚本与字幕。,Work C,—,OPEN
+GAP-C01-021,ALL,video,字幕缺失,只有 timecodes.csv 的设计时间码，无 SRT/VTT。,无字幕资产；无障碍与审校缺载体。,MEDIUM,C04 生成 SRT/VTT 设计稿，标注 DESIGN_TIMING。,Work C,—,OPEN
+GAP-C01-022,ALL,video,时间码未实测,45 行时间码全部 DESIGN_ONLY，没有配音/画面实测时长。,不能当作实际视频测量时间。,MEDIUM,C04 继续标 DESIGN_TIMING；制作后回填实测。,Work C,制作,OPEN
+GAP-C01-023,ALL,ai-teaching,提示分层缺失,旧包无一级概念提示、二级思路提示、三级局部步骤、独立任务与解锁策略。,AI 辅助可能直接给答案，破坏独立测验。,HIGH,C06 写 scaffolded-hints 与锁定策略。,Work C,—,OPEN
+GAP-C01-024,ALL,ai-teaching,错因诊断缺失,旧包只有 common_error 一句话，无诊断问题、追问路径与反馈。,错因无法定位到具体概念。,MEDIUM,C06 写 error-diagnosis 15 组。,Work C,—,OPEN
+GAP-C01-025,ALL,import,媒体字段映射缺失,旧 field-mapping 只覆盖 knowledge/questions/scene，未覆盖动画/视频/实验资产字段。,媒体资产无法进入候选注册表。,MEDIUM,C06/交付写 media-field-mapping.csv。,Work C,GAP-03,OPEN
+GAP-C01-026,ALL,quality,技术验证积压缺失,旧包没有可执行的工程验证清单（渲染、回放、数值一致性、无障碍、性能）。,设计与实现的差距不可追踪。,MEDIUM,交付写 technical-verification-backlog.csv。,Work C,—,OPEN
+GAP-C01-027,ALL,import,硬阻塞未关闭,GAP-01 blocks 无契约、GAP-03 scene/媒体无 schema、GAP-07 跨章外键、GAP-09 无批量导入 API。,本包只能离线归档，不能导入。,BLOCKER,保持 NOT_IMPORTABLE；HANDOFF 列实现顺序。,Owner/工程,契约评审,OPEN
+GAP-C01-028,ALL,source,真题 0 条,15 个真题槽位年份/卷别/题号/题面哈希全空，状态 UNVERIFIED_PENDING。,不能声称真题覆盖；不能以“常见考法”替代。,HIGH,保持空槽；取得可核原卷后回填。,Owner,原卷,OPEN
+GAP-C01-029,ALL,source,原件未取得,教材原件未购买；2027 官方大纲只有转载件；转载许可未知。,来源状态只能 PARTIAL；不能称“按正式大纲审定”。,HIGH,购买/调阅原件；逐条复核后升级来源状态。,Owner,采购,OPEN
+GAP-C01-030,ALL,review,无独立学科审稿,全包 review_state=NOT_REVIEWED；AI 自审不计。,不能声称内容已审核/已验收。,BLOCKER,安排独立学科审稿人逐篇签署；本轮不伪造。,Owner,审稿人,OPEN
+GAP-C01-031,ALL,animation,无动画引擎/渲染器,本轮只做设计稿，不写动画引擎。,设计稿不等于动画已制作。,MEDIUM,HANDOFF 给 Codex 组件工厂实现。,Codex,LEARN-04 组件族,OPEN
+GAP-C01-032,ALL,animation,无障碍与减动效未实测,颜色语义、键盘、读屏、减少动态、移动 390px 只在设计中声明，未在真实设备测试。,不能声称无障碍达标。,MEDIUM,列入 technical-verification-backlog。,Codex/测试,设备测试,OPEN
+GAP-C01-033,ALL,video,字幕格式未校验,无 SRT/VTT 解析器与时间轴单调性检查。,字幕可能重叠/倒序。,MEDIUM,本轮写校验脚本并跑结构检查；播放器实测仍待工程。,Work C/Codex,—,OPEN
+GAP-C01-034,ALL,package,manifest 口径不一致,manifest 45、format-validation 46、磁盘 47、旧报告 42，四套计数并存。,交付核对易误判为缺文件。,MEDIUM,交付包统一用“manifest 列出文件数 + SHA 文件数”两口径，并在 README 说明。,Work C,—,OPEN
+GAP-C01-035,K-OS02-012,lesson,表格缺行,B03 的 RR 扫描表列 q=1/2/4/7/8，正文却引用 D2 q=3 的 7.0；表缺 q=3 行。,读者无法从表核对 q=3 结论。,LOW,C02 时间轴与 C03 参考用例补 q=3；正文修订登记给后续编辑。,Work C,—,OPEN
+GAP-C01-036,K-OS02-003,lesson,示例表述纠缠,B04 例 2 说“父进程 fork 后未 wait 就退出，子进程先终止”，两个先后关系互相矛盾。,僵尸/孤儿判定含糊。,MEDIUM,C05 修订相关题目；正文补丁登记，原文件不改。,Work C,—,OPEN
+GAP-C01-037,K-OS02-014,lesson,Smith 规则待外部核,B03 称同时到达时最小化 ΣT_i/S_i 等价于按 p_i² 升序（Smith 规则），结论正确但无外部推导核对。,公式与结论只有内部一致性。,MEDIUM,C03 E-014 补三组数值反例；学科审稿确认。,Work C,审稿,OPEN
+GAP-C01-038,K-OS02-011,lesson,老化上界假设强,W_i≤p_i·Δt 依赖“无持续更高优先级到达、线性提升、抢占式”，正文已声明，但题目的适用检查不足。,学生可能把上界当普适结论。,LOW,C05 在题解中强制写假设；C06 错因诊断加一条。,Work C,—,OPEN
+GAP-C01-039,K-OS02-015,lesson,Graham 界引用待核,LPT 的 4/3−1/(3m) 界只作结论引用，未给证明或来源页码。,不能作为已证结论考核。,MEDIUM,标注“结论引用，不作考核要求”；学科审稿补来源。,Work C,审稿,OPEN
+GAP-C01-040,K-OS02-004,lesson,复制模型过简,2B/R 只算两次复制，忽略系统调用、队列管理、调度与缓存失效；正文已声明，但例题只给理想值。,学生可能把 0.195 ms 当真实测量。,LOW,C03 参考用例标“模型值”；C04 旁白强调假设。,Work C,—,OPEN
+GAP-C01-041,K-OS02-001,lesson,口径混淆风险,PID 空间 2^32 与驻留容量 N_max 是两个口径，正文已区分；题目只考容量，未考口径辨析。,可能被误读为“PID 位宽决定并发数”。,LOW,C05 保留 001-01，C06 提示加口径追问。,Work C,—,OPEN
+GAP-C01-042,K-OS02-005,lesson,切换代价数字示意,c_p=3 μs、c_t=1 μs、10 ms 时间片下的 23.1%/9.1% 是示意值，无硬件依据。,不能当实测性能。,LOW,C03/C04 标“示意值，仅用于比较”。,Work C,—,OPEN
+GAP-C01-043,K-OS02-006,lesson,TLB 代价未量化,正文说 TLB 失效代价与工作集相关，未给模型；动画有 TLB 节点但无数值。,动画不能展示“真实 TLB 开销”。,MEDIUM,C02 动画只做定性节点，数值不计入 c；不适用条件声明。,Work C,—,OPEN
+GAP-C01-044,K-OS02-007,lesson,闲逛进程语义,闲逛进程“始终就绪、优先级最低”是常见教材表述，但不同内核实现有差异（idle 任务）。,不能当所有系统一致。,LOW,C04 旁白限定“教学抽象”。,Work C,—,OPEN
+GAP-C01-045,K-OS02-009,lesson,SRTF 最优性只引用,SRTF 平均周转最优只作结论引用，未给完整交换论证。,不能作为已证定理考核。,MEDIUM,C02 动画只演示抢占现象；C03 验证要求注明“结论引用”。,Work C,审稿,OPEN
+GAP-C01-046,K-OS02-013,lesson,MLFQ 无标准实现,规则集是本包声明，不是任何真实系统实现；题目若不附规则集则无唯一答案。,学生可能套用其他教材规则得到不同结果。,HIGH,C05 所有 MLFQ 题强制附 R1–R6；C02 画布常驻规则条。,Work C,—,OPEN
+GAP-C01-047,K-OS02-002,lesson,七态边写法不严谨,F-OS02-002 用 ready↔ready-susp 等双向记号，未逐条列方向与触发事件。,学生无法逐边判断合法性。,MEDIUM,C06 图谱/提示补逐边表；C02 动画用单向箭头。,Work C,—,OPEN
+GAP-C01-048,ALL,package,README 旧计数,旧 README 写“45 个受检文件”“42 个文件”，与磁盘 47 不一致。,交付核对混淆。,LOW,本轮 README 明确口径；旧 README 不改。,Work C,—,OPEN
+GAP-C01-049,ALL,package,旧报告无逐文件基线,"旧报告只有聚合 42 文件/297,193 B，无逐文件字节表，无法定位 +1,072 B 差异到具体文件。",版本差异只能报聚合，不能报单文件。,MEDIUM,本轮 version-diff 记录“无逐文件基线”；后续批次强制 manifest 先行。,Work C,—,OPEN
+GAP-C01-050,ALL,quality,旧报告保留不改,按任务要求不修改原始报告；所有修订只在 W01 目录表达。,仓库同时存在旧结论与新结论，读者需看 README 指向。,LOW,README 与 quality-report 明确“旧报告为历史快照，以 W01 为准”。,Work C,—,OPEN
