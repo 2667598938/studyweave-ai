@@ -44,7 +44,7 @@ public class GatewayAdmissionController {
             case SEND_STARTED -> HttpStatus.OK;
             case INVALID_ATTEMPT -> HttpStatus.BAD_REQUEST;
             case ALREADY_CONSUMED, IDEMPOTENCY_CONFLICT -> HttpStatus.CONFLICT;
-            case INSUFFICIENT_PLATFORM_BUDGET -> HttpStatus.TOO_MANY_REQUESTS;
+            case INSUFFICIENT_PLATFORM_BUDGET, INSUFFICIENT_YC -> HttpStatus.TOO_MANY_REQUESTS;
             case YC_AUTHORITY_UNAVAILABLE, TARIFF_UNAVAILABLE -> HttpStatus.SERVICE_UNAVAILABLE;
             case UNAUTHORIZED_ATTEMPT, EXPIRED_AUTHORIZATION -> HttpStatus.FORBIDDEN;
         };

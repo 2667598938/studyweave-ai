@@ -29,7 +29,6 @@ import static org.assertj.core.api.Assertions.assertThat;
 @ActiveProfiles({"a1", "gateway-admission"})
 class GatewaySendAdmissionTest {
     private static final String SERVICE_KEY = "isolated_gateway_shared_key_1234567890";
-    private static final String ACTOR = "work-actor";
     private static final String DISPATCH = "a".repeat(64);
     private static final String CANONICAL = "b".repeat(64);
     private static final String WIRE = "c".repeat(64);
@@ -38,6 +37,7 @@ class GatewaySendAdmissionTest {
     @Autowired private JdbcTemplate jdbc;
 
     private final String run = UUID.randomUUID().toString();
+    private final String actor = run + "-actor";
 
     @Test
     void aPermitCommitsOneGrantAndCannotBeReplayed() throws Exception {
@@ -93,13 +93,13 @@ class GatewaySendAdmissionTest {
         jdbc.update("UPDATE gateway_send_permits SET expires_at=UTC_TIMESTAMP(6) WHERE permit_ref=?", ref("expired"));
         jdbc.update("UPDATE gateway_send_permits SET state='REVOKED' WHERE permit_ref=?", ref("revoked"));
 
-        assertThat(post("first", "one", ACTOR, WIRE, "test", "gateway-user-not-service").getStatusCode().value())
+        assertThat(post("first", "one", actor, WIRE, "test", "gateway-user-not-service").getStatusCode().value())
                 .isEqualTo(401);
         assertThat(post("first", "one", "different-actor", WIRE, "test", SERVICE_KEY).getStatusCode().value())
                 .isEqualTo(403);
-        assertThat(post("first", "one", ACTOR, CANONICAL, "test", SERVICE_KEY).getStatusCode().value())
+        assertThat(post("first", "one", actor, CANONICAL, "test", SERVICE_KEY).getStatusCode().value())
                 .isEqualTo(403);
-        assertThat(post("first", "one", ACTOR, WIRE, "production", SERVICE_KEY).getStatusCode().value())
+        assertThat(post("first", "one", actor, WIRE, "production", SERVICE_KEY).getStatusCode().value())
                 .isEqualTo(400);
         assertThat(claim("yc", "one").getBody().path("decision").asText()).isEqualTo("YC_AUTHORITY_UNAVAILABLE");
         assertThat(claim("expired", "one").getBody().path("decision").asText()).isEqualTo("EXPIRED_AUTHORIZATION");
@@ -261,6 +261,127 @@ class GatewaySendAdmissionTest {
         assertThat(amount("a-first", "settled")).isEqualByComparingTo("0.90");
     }
 
+    @Test
+    void ycReservesEligibleLotsInFefoOrderAndKeepsUserChargePending() {
+        wallet(actor);
+        budget("root", "10");
+        permit("first", "1", 15, "root");
+        ycTerms("first", actor, "standard");
+        lot(actor, "early", "lot-early", "LOCAL_MODEL", "standard", 3, 10, false);
+        lot(actor, "a-grant", "lot-z", "LOCAL_MODEL", "standard", 4, 20, false);
+        lot(actor, "b-grant", "lot-a", "LOCAL_MODEL", "standard", 5, 20, false);
+        lot(actor, "never", "lot-never", "LOCAL_MODEL", "standard", 6, null, false);
+        lot(actor, "expired", "lot-expired", "LOCAL_MODEL", "standard", 50, -1500, false);
+        lot(actor, "future", "lot-future", "LOCAL_MODEL", "standard", 50, 50, true);
+        lot(actor, "other-scope", "lot-tool", "LOCAL_TOOL", "standard", 50, 1, false);
+        lot(actor, "protected", "lot-protected", "LOCAL_MODEL", "protected", 50, 1, false);
+        wallet(ref("another-account"));
+        lot(ref("another-account"), "other-account", "lot-other", "LOCAL_MODEL", "standard", 50, 1, false);
+
+        assertThat(claim("first", "one").getStatusCode().value()).isEqualTo(200);
+        assertThat(claim("first", "replay").getStatusCode().value()).isEqualTo(409);
+        assertThat(jdbc.queryForList("""
+                SELECT CONCAT(lot_id,':',held_yc) FROM yc_execution_allocations
+                WHERE execution_id=? ORDER BY ordinal
+                """, String.class, ref("execution-first"))).containsExactly(
+                "lot-early:3", "lot-z:4", "lot-a:5", "lot-never:3");
+        assertThat(journaled("first")).isEqualTo(15);
+        assertThat(ycAmount("lot-never", "available_yc")).isEqualTo(3);
+        for (String untouched : new String[]{"lot-expired", "lot-future", "lot-tool", "lot-protected"}) {
+            assertThat(ycAmount(untouched, "execution_held_yc")).isZero();
+        }
+        assertThat(held("root")).isEqualByComparingTo("1");
+
+        var platformReceipt = postUsage(usage("first", "one"));
+        assertThat(platformReceipt.getBody().path("decision").asText()).isEqualTo("SETTLED");
+        assertThat(platformReceipt.getBody().path("user_charge_state").asText()).isEqualTo("HELD");
+        assertThat(held("root")).isZero();
+        assertThat(ycAmount("lot-early", "execution_held_yc")).isEqualTo(3);
+        assertThat(ycAmount("lot-early", "consumed_yc")).isZero();
+        assertThat(postUsage(usage("first", "one")).getBody()).isEqualTo(platformReceipt.getBody());
+        assertThat(journaled("first")).isEqualTo(15);
+    }
+
+    @Test
+    void differentPermitsCannotOverdrawTheSameYcWallet() throws Exception {
+        wallet(actor);
+        lot(actor, "grant", "wallet-lot", "LOCAL_MODEL", "standard", 5, null, false);
+        budget("root", "10");
+        permit("a", "1", 4, "root");
+        permit("b", "1", 4, "root");
+        ycTerms("a", actor, "standard");
+        ycTerms("b", actor, "standard");
+
+        var responses = race(() -> claim("a", "one"), () -> claim("b", "two"));
+        assertThat(responses).extracting(response -> response.getStatusCode().value()).containsExactlyInAnyOrder(200, 429);
+        assertThat(responses).extracting(response -> response.getBody().path("decision").asText())
+                .containsExactlyInAnyOrder("SEND_STARTED", "INSUFFICIENT_YC");
+        assertThat(journaled("a") + journaled("b")).isEqualTo(4);
+        assertThat(ycAmount("wallet-lot", "available_yc")).isEqualTo(1);
+        assertThat(held("root")).isEqualByComparingTo("1");
+    }
+
+    @Test
+    void lastBudgetDenialRollsBackYcWalletAllocationsAndJournal() {
+        wallet(actor);
+        lot(actor, "grant", "wallet-lot", "LOCAL_MODEL", "standard", 5, null, false);
+        budget("a-first", "10");
+        budget("z-last", "0.50");
+        permit("first", "1", 4, "a-first", "z-last");
+        ycTerms("first", actor, "standard");
+        assertThat(claim("first", "one").getBody().path("decision").asText()).isEqualTo("INSUFFICIENT_PLATFORM_BUDGET");
+        assertThat(ycAmount("wallet-lot", "available_yc")).isEqualTo(5);
+        assertThat(ycAmount("wallet-lot", "execution_held_yc")).isZero();
+        assertThat(journaled("first")).isZero();
+        assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM yc_execution_reservations WHERE execution_id=?",
+                Integer.class, ref("execution-first"))).isZero();
+        assertThat(held("a-first")).isZero();
+        assertThat(state("first")).isEqualTo("AUTHORIZED");
+    }
+
+    @Test
+    void protectedPathDoesNotBorrowOrdinaryCreditAndUnknownDoesNotRelease() {
+        wallet(actor);
+        lot(actor, "normal", "wallet-normal", "LOCAL_MODEL", "standard", 10, null, false);
+        lot(actor, "protected", "wallet-protected", "LOCAL_MODEL", "protected", 4, null, false);
+        budget("root", "10");
+        permit("too-large", "1", 5, "root");
+        permit("first", "1", 4, "root");
+        ycTerms("too-large", actor, "protected");
+        ycTerms("first", actor, "protected");
+        assertThat(claim("too-large", "one").getBody().path("decision").asText()).isEqualTo("INSUFFICIENT_YC");
+        assertThat(journaled("too-large")).isZero();
+        assertThat(claim("first", "two").getStatusCode().value()).isEqualTo(200);
+        var evidence = usage("first", "two");
+        evidence.put("status", "AWAIT_RECONCILIATION");
+        evidence.put("issue", "TRUNCATED:INCOMPLETE_RESPONSE");
+        evidence.remove("counters");
+        var receipt = postUsage(evidence);
+        assertThat(receipt.getStatusCode().value()).isEqualTo(202);
+        assertThat(receipt.getBody().path("user_charge_state").asText()).isEqualTo("HELD");
+        assertThat(ycAmount("wallet-protected", "execution_held_yc")).isEqualTo(4);
+        assertThat(ycAmount("wallet-normal", "available_yc")).isEqualTo(10);
+        assertThat(held("root")).isEqualByComparingTo("1");
+    }
+
+    @Test
+    void invalidYcAccountOrNonconservingGrantCannotAuthorizeSending() {
+        wallet(actor);
+        String other = ref("other");
+        wallet(other);
+        lot(actor, "grant", "wallet-lot", "LOCAL_MODEL", "standard", 5, null, false);
+        budget("root", "10");
+        permit("other", "1", 1, "root");
+        permit("drift", "1", 1, "root");
+        ycTerms("other", other, "standard");
+        ycTerms("drift", actor, "standard");
+        jdbc.update("UPDATE yc_grants SET issued_yc=6 WHERE account_id=? AND grant_id='grant'", actor);
+        assertThat(claim("other", "one").getBody().path("decision").asText()).isEqualTo("YC_AUTHORITY_UNAVAILABLE");
+        assertThat(claim("drift", "two").getBody().path("decision").asText()).isEqualTo("YC_AUTHORITY_UNAVAILABLE");
+        assertThat(held("root")).isZero();
+        assertThat(ycAmount("wallet-lot", "available_yc")).isEqualTo(5);
+    }
+
     private java.util.List<ResponseEntity<JsonNode>> race(Callable<ResponseEntity<JsonNode>> first,
                                                           Callable<ResponseEntity<JsonNode>> second) throws Exception {
         var ready = new CountDownLatch(2);
@@ -299,7 +420,7 @@ class GatewaySendAdmissionTest {
                 INSERT INTO gateway_send_permits(environment,permit_ref,execution_id,actor_id,dispatch_sha256,
                     canonical_payload_sha256,wire_payload_sha256,currency,max_cost,max_yc,expires_at,state)
                 VALUES ('test',?,?,?,?,?,?,'CNY',?,?,UTC_TIMESTAMP(6)+INTERVAL 10 MINUTE,'AUTHORIZED')
-                """, ref(id), ref("execution-" + id), ACTOR, DISPATCH, CANONICAL, WIRE, new BigDecimal(max), yc);
+                """, ref(id), ref("execution-" + id), actor, DISPATCH, CANONICAL, WIRE, new BigDecimal(max), yc);
         jdbc.update("""
                 INSERT INTO gateway_send_tariffs
                   (environment,permit_ref,rate_version,provider_model,normalizer_revision,cache_read_mode,max_counter,
@@ -312,7 +433,7 @@ class GatewaySendAdmissionTest {
     }
 
     private ResponseEntity<JsonNode> claim(String id, String attempt) {
-        return post(id, attempt, ACTOR, WIRE, "test", SERVICE_KEY);
+        return post(id, attempt, actor, WIRE, "test", SERVICE_KEY);
     }
 
     private ResponseEntity<JsonNode> post(String id, String attempt, String actor, String wire, String env, String key) {
@@ -329,7 +450,7 @@ class GatewaySendAdmissionTest {
     private Map<String, Object> usage(String id, String attempt) {
         var body = new HashMap<String, Object>();
         body.putAll(Map.of("environment", "test", "permit_ref", ref(id), "attempt_id", ref(attempt),
-                "execution_id", ref("execution-" + id), "actor_id", ACTOR, "dispatch_sha256", DISPATCH,
+                "execution_id", ref("execution-" + id), "actor_id", actor, "dispatch_sha256", DISPATCH,
                 "canonical_payload_sha256", CANONICAL, "wire_payload_sha256", WIRE));
         body.putAll(Map.of("status", "USAGE_RECORDED", "provider_request_ref", "provider-request",
                 "provider_response_ref", "fixture-reply", "provider_model", "fixture-model",
@@ -354,6 +475,45 @@ class GatewaySendAdmissionTest {
     private int receiptCount(String id) {
         return jdbc.queryForObject("SELECT COUNT(*) FROM gateway_usage_receipts WHERE environment='test' AND permit_ref=?",
                 Integer.class, ref(id));
+    }
+
+    private void wallet(String account) {
+        jdbc.update("INSERT INTO yc_wallets VALUES ('test',?,'ACTIVE')", account);
+    }
+
+    private void ycTerms(String permit, String account, String path) {
+        jdbc.update("""
+                INSERT INTO yc_execution_terms(environment,permit_ref,account_id,authorization_ref,consumer_kind,
+                    scope_key,price_path_ref,starts_at,expires_at,state)
+                VALUES ('test',?,?,?,'STUDENT_LEARNING','LOCAL_MODEL',?,UTC_TIMESTAMP(6)-INTERVAL 1 HOUR,
+                    UTC_TIMESTAMP(6)+INTERVAL 10 MINUTE,'AUTHORIZED')
+                """, ref(permit), account, ref("terms-" + permit), path);
+    }
+
+    private void lot(String account, String grant, String lot, String scope, String path, long amount,
+                     Integer minutesAfterTomorrow, boolean future) {
+        jdbc.update("""
+                INSERT INTO yc_grants(environment,account_id,grant_id,obligation_ref,source_ref,source_kind,
+                    issued_yc,scope_key,price_path_ref)
+                VALUES ('test',?,?,?,?,'TOKEN_PACK_PURCHASE',?,?,?)
+                """, account, grant, ref("obligation-" + grant), ref("fixture-order-" + grant), amount, scope, path);
+        jdbc.update("""
+                INSERT INTO yc_lots(environment,account_id,lot_id,grant_id,effective_from,expires_at,state,face_yc,available_yc)
+                VALUES ('test',?,?,?,IF(?,UTC_DATE()+INTERVAL 1 DAY,UTC_DATE()-INTERVAL 2 DAY),
+                    TIMESTAMPADD(MINUTE,?,UTC_DATE()+INTERVAL 1 DAY),'ACTIVE',?,?)
+                """, account, lot, grant, future, minutesAfterTomorrow, amount, amount);
+    }
+
+    private long ycAmount(String lot, String column) {
+        assertThat(column).isIn("available_yc", "execution_held_yc", "consumed_yc");
+        return jdbc.queryForObject("SELECT " + column + " FROM yc_lots WHERE environment='test' AND account_id=? AND lot_id=?",
+                Long.class, actor, lot);
+    }
+
+    private long journaled(String id) {
+        return jdbc.queryForObject("""
+                SELECT COALESCE(SUM(amount_yc),0) FROM yc_execution_entries WHERE environment='test' AND execution_id=?
+                """, Long.class, ref("execution-" + id));
     }
 
     private BigDecimal held(String id) {

@@ -19,7 +19,7 @@ _DENIALS = {
     400: {"INVALID_ATTEMPT"},
     403: {"UNAUTHORIZED_ATTEMPT", "EXPIRED_AUTHORIZATION"},
     409: {"ALREADY_CONSUMED", "IDEMPOTENCY_CONFLICT"},
-    429: {"INSUFFICIENT_PLATFORM_BUDGET"},
+    429: {"INSUFFICIENT_PLATFORM_BUDGET", "INSUFFICIENT_YC"},
     503: {"TARIFF_UNAVAILABLE", "YC_AUTHORITY_UNAVAILABLE"},
 }
 
@@ -133,7 +133,9 @@ class LoopbackCoreAdmission:
             return False
         if (status == 200 and decision in ("SETTLED", "COST_OVERAGE")
                 and isinstance(cost, str) and _COST.fullmatch(cost)):
-            return True
+            user_charge = receipt.get("user_charge_state")
+            if user_charge in ("NOT_REQUIRED", "HELD"):
+                return user_charge == "NOT_REQUIRED"
         raise OSError("Core usage settlement was not confirmed")
 
     def _post(self, path: str, data: dict) -> tuple[int, dict]:

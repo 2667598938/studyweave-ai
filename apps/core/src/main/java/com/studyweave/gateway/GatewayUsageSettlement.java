@@ -38,14 +38,15 @@ public class GatewayUsageSettlement {
         }
     }
 
-    public record Receipt(Decision decision, String permitRef, String attemptId, String currency, String actualCost) {
+    public record Receipt(Decision decision, String permitRef, String attemptId, String currency, String actualCost,
+                          String userChargeState) {
         static Receipt denied(Decision decision) {
-            return new Receipt(decision, null, null, null, null);
+            return new Receipt(decision, null, null, null, null, null);
         }
     }
 
     private record Permit(String executionId, String actorId, String dispatchSha256, String canonicalSha256,
-                          String wireSha256, String attemptId, BigDecimal reserved, String currency) {
+                          String wireSha256, String attemptId, BigDecimal reserved, String currency, long maxYc) {
         boolean matches(Evidence evidence) {
             return attemptId.equals(evidence.attemptId()) && executionId.equals(evidence.executionId())
                     && actorId.equals(evidence.actorId()) && dispatchSha256.equals(evidence.dispatchSha256())
@@ -120,12 +121,15 @@ public class GatewayUsageSettlement {
         String permitRef = evidence.permitRef();
         Permit permit = jdbc.query("""
                 SELECT execution_id,actor_id,dispatch_sha256,canonical_payload_sha256,wire_payload_sha256,
-                       attempt_id,max_cost,currency
+                       attempt_id,max_cost,currency,max_yc
                 FROM gateway_send_permits WHERE environment='test' AND permit_ref=? AND state='SEND_STARTED' FOR UPDATE
                 """, (rs, row) -> new Permit(rs.getString(1), rs.getString(2), rs.getString(3), rs.getString(4),
-                rs.getString(5), rs.getString(6), rs.getBigDecimal(7), rs.getString(8)),
+                rs.getString(5), rs.getString(6), rs.getBigDecimal(7), rs.getString(8), rs.getLong(9)),
                 permitRef).stream().findFirst().orElse(null);
         if (permit == null || !permit.matches(evidence)) return Receipt.denied(Decision.UNAUTHORIZED_EVIDENCE);
+        if (permit.maxYc() > 0 && !hasUserHold(permitRef, permit)) {
+            throw new IllegalStateException("YC reservation is missing for a positive execution");
+        }
 
         String digest = GatewayTextTariff.digest(evidence.status(), evidence.providerRequestRef(),
                 evidence.providerResponseRef(), evidence.providerModel(), evidence.normalizerRevision(),
@@ -191,7 +195,15 @@ public class GatewayUsageSettlement {
 
     private static Receipt receipt(Evidence evidence, Permit permit, Decision state, BigDecimal cost) {
         return new Receipt(state, evidence.permitRef(), evidence.attemptId(), permit.currency(),
-                cost == null ? null : cost.toPlainString());
+                cost == null ? null : cost.toPlainString(), permit.maxYc() > 0 ? "HELD" : "NOT_REQUIRED");
+    }
+
+    private boolean hasUserHold(String permitRef, Permit permit) {
+        return !jdbc.queryForList("""
+                SELECT execution_id FROM yc_execution_reservations
+                WHERE environment='test' AND permit_ref=? AND execution_id=? AND account_id=?
+                  AND maximum_yc=? AND state='HELD'
+                """, String.class, permitRef, permit.executionId(), permit.actorId(), permit.maxYc()).isEmpty();
     }
 
     private static boolean optionalRef(String value) {

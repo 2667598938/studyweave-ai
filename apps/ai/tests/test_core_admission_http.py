@@ -83,7 +83,8 @@ class HttpAdmissionTest(unittest.TestCase):
         with patch("studyweave_ai.core_admission_http.HTTPConnection") as connection:
             wire = connection.return_value
             response = wire.getresponse.return_value
-            receipt = {"permit_ref": "permit", "attempt_id": "attempt", "currency": "CNY"}
+            receipt = {"permit_ref": "permit", "attempt_id": "attempt", "currency": "CNY",
+                       "user_charge_state": "NOT_REQUIRED"}
             response.status = 200
             response.read.return_value = json.dumps({**receipt, "decision": "SETTLED", "actual_cost": "0.70000000"}).encode()
             self.assertTrue(port.record_attempt(evidence))
@@ -94,6 +95,11 @@ class HttpAdmissionTest(unittest.TestCase):
             self.assertNotIn("actual_cost", sent)
             self.assertRegex(sent["provider_request_ref"], r"^sha256:[0-9a-f]{64}$")
             self.assertEqual(dispatch_digest(proposal), sent["dispatch_sha256"])
+
+            response.read.return_value = json.dumps({
+                **receipt, "decision": "SETTLED", "actual_cost": "0.70000000", "user_charge_state": "HELD",
+            }).encode()
+            self.assertFalse(port.record_attempt(evidence))
 
             response.status = 202
             response.read.return_value = json.dumps({**receipt, "decision": "AWAIT_RECONCILIATION", "actual_cost": None}).encode()

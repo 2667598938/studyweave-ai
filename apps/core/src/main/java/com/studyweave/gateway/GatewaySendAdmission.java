@@ -1,5 +1,6 @@
 package com.studyweave.gateway;
 
+import com.studyweave.yc.YcExecutionLedger;
 import org.springframework.context.annotation.Profile;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -34,7 +35,7 @@ public class GatewaySendAdmission {
 
     public enum Outcome {
         SEND_STARTED, INVALID_ATTEMPT, UNAUTHORIZED_ATTEMPT, IDEMPOTENCY_CONFLICT, EXPIRED_AUTHORIZATION,
-        ALREADY_CONSUMED, INSUFFICIENT_PLATFORM_BUDGET, YC_AUTHORITY_UNAVAILABLE, TARIFF_UNAVAILABLE
+        ALREADY_CONSUMED, INSUFFICIENT_PLATFORM_BUDGET, INSUFFICIENT_YC, YC_AUTHORITY_UNAVAILABLE, TARIFF_UNAVAILABLE
     }
 
     private record Permit(String executionId, String actorId, String dispatchSha256, String canonicalPayloadSha256,
@@ -49,10 +50,12 @@ public class GatewaySendAdmission {
     }
 
     private final JdbcTemplate jdbc;
+    private final YcExecutionLedger yc;
     private final TransactionTemplate transaction;
 
-    GatewaySendAdmission(JdbcTemplate jdbc, PlatformTransactionManager manager) {
+    GatewaySendAdmission(JdbcTemplate jdbc, YcExecutionLedger yc, PlatformTransactionManager manager) {
         this.jdbc = jdbc;
+        this.yc = yc;
         transaction = new TransactionTemplate(manager);
         transaction.setPropagationBehavior(TransactionDefinition.PROPAGATION_REQUIRES_NEW);
     }
@@ -84,8 +87,6 @@ public class GatewaySendAdmission {
         }
         if (!"AUTHORIZED".equals(permit.state()) || !permit.matches(claim)) return Outcome.UNAUTHORIZED_ATTEMPT;
         if (!permit.current()) return Outcome.EXPIRED_AUTHORIZATION;
-        // A positive YC hold belongs to the single account ledger, which is not wired into this profile.
-        if (permit.maxYc() != 0) return Outcome.YC_AUTHORITY_UNAVAILABLE;
         GatewayTextTariff tariff = GatewayTextTariff.lock(jdbc, permitRef);
         if (tariff == null || tariff.claimedSha256() != null || !tariff.providerModel().equals(claim.providerModel())
                 || !tariff.normalizerRevision().equals(claim.normalizerRevision())) return Outcome.TARIFF_UNAVAILABLE;
@@ -95,6 +96,11 @@ public class GatewaySendAdmission {
                 ORDER BY budget_id FOR UPDATE
                 """, String.class, ENVIRONMENT, permitRef);
         if (budgets.isEmpty()) return Outcome.INSUFFICIENT_PLATFORM_BUDGET;
+        if (permit.maxYc() > 0) {
+            var outcome = yc.reserve(permitRef, permit.executionId(), permit.actorId(), permit.maxYc());
+            if (outcome == YcExecutionLedger.Outcome.INSUFFICIENT) return Outcome.INSUFFICIENT_YC;
+            if (outcome != YcExecutionLedger.Outcome.HELD) return Outcome.YC_AUTHORITY_UNAVAILABLE;
+        }
         for (String budget : budgets) {
             int reserved = jdbc.update("""
                     UPDATE gateway_platform_budgets SET held=held+?
@@ -113,7 +119,18 @@ public class GatewaySendAdmission {
                       ON b.environment=p.environment AND b.budget_id=p.budget_id
                     WHERE p.environment=? AND p.permit_ref=? AND b.ends_at<=UTC_TIMESTAMP(6)
                   )
-                """, claim.attemptId(), ENVIRONMENT, permitRef, ENVIRONMENT, permitRef);
+                  AND (max_yc=0 OR EXISTS (
+                    SELECT 1 FROM yc_execution_terms t JOIN yc_execution_reservations r
+                      ON r.environment=t.environment AND r.permit_ref=t.permit_ref
+                      AND r.authorization_ref=t.authorization_ref
+                    WHERE t.environment=? AND t.permit_ref=? AND t.state='AUTHORIZED'
+                      AND t.starts_at<=UTC_TIMESTAMP(6) AND t.expires_at>UTC_TIMESTAMP(6)
+                      AND NOT EXISTS (
+                        SELECT 1 FROM yc_execution_allocations a WHERE a.environment=r.environment
+                          AND a.execution_id=r.execution_id AND a.original_expiry<=UTC_TIMESTAMP(6)
+                      )
+                  ))
+                """, claim.attemptId(), ENVIRONMENT, permitRef, ENVIRONMENT, permitRef, ENVIRONMENT, permitRef);
         if (started != 1) return Outcome.EXPIRED_AUTHORIZATION;
         jdbc.update("""
                 UPDATE gateway_send_tariffs SET claimed_sha256=? WHERE environment=? AND permit_ref=?

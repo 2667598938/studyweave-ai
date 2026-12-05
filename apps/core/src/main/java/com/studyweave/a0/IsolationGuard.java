@@ -70,7 +70,14 @@ final class IsolationGuard {
             "gateway_permit_budgets",
             "gateway_send_tariffs",
             "gateway_usage_receipts",
-            "gateway_usage_conflicts");
+            "gateway_usage_conflicts",
+            "yc_wallets",
+            "yc_grants",
+            "yc_lots",
+            "yc_execution_terms",
+            "yc_execution_reservations",
+            "yc_execution_allocations",
+            "yc_execution_entries");
 
     private IsolationGuard() {}
 
