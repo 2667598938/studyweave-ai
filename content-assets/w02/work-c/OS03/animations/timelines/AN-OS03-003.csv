@@ -1,0 +1,11 @@
+animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-OS03-003,B01,0,20,20,初始,idle,flag 都 false，turn=0，无人进入。,turn 表示“我让给对方”。,STEPPABLE,DESIGN_TIMING
+AN-OS03-003,B02,20,45,25,P0 举手,flag0=T,P0: flag[0]=true。,先声明意图，再让对方。,STEPPABLE,DESIGN_TIMING
+AN-OS03-003,B03,45,70,25,P0 让,turn=1,P0: turn=1。,turn 是最后写入者让出优先权。,STEPPABLE,DESIGN_TIMING
+AN-OS03-003,B04,70,95,25,P1 举手,flag1=T,P1: flag[1]=true。,P1 也表达意图。,STEPPABLE,DESIGN_TIMING
+AN-OS03-003,B05,95,120,25,P1 让,turn=0,P1: turn=0。,最后写 turn 的是 P1，P1 让给 P0。,STEPPABLE,DESIGN_TIMING
+AN-OS03-003,B06,120,150,30,P0 检查,in0=T,P0 检查 flag[1] 与 turn：flag1=T 但 turn=0，P0 进入。,条件 `flag[j] && turn==j` 为假。,STEPPABLE,DESIGN_TIMING
+AN-OS03-003,B07,150,180,30,P1 检查,P1 spin,P1 检查 flag[0]=T 且 turn=0，条件为真，P1 自旋。,P1 被 turn 挡住。,STEPPABLE,DESIGN_TIMING
+AN-OS03-003,B08,180,210,30,P0 退出,in1=T,P0 置 flag[0]=false；P1 条件变假，进入。,退出区清除意图。,STEPPABLE,DESIGN_TIMING
+AN-OS03-003,B09,210,230,20,互斥验证,mutex ok,任何时刻 in0 与 in1 不能同时为真。,若都在临界区，turn 必须同时为 0 和 1，矛盾。,STEPPABLE,DESIGN_TIMING
+AN-OS03-003,B10,230,260,30,边界,2-process only,编译器/CPU 重排序可能破坏顺序；需 barrier。,软件算法依赖内存序假设。,STEPPABLE,DESIGN_TIMING

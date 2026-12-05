@@ -1,0 +1,9 @@
+animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-OS03-002,B01,0,20,20,四道门,待评审,互斥不只是“不撞车”，还要进得去、等得有限、不空转。,四条原则分别管安全性、进展性、公平性与 CPU 使用。,STEPPABLE,DESIGN_TIMING
+AN-OS03-002,B02,20,50,30,空闲让进,gate1 红,临界区空时，若有进程想进，必须允许一个进入。,严格轮转在对方不 ready 时会让空闲者干等。,STEPPABLE,DESIGN_TIMING
+AN-OS03-002,B03,50,80,30,忙则等待,gate2 红,有人在内时，其他人不得进入。,这是互斥的核心；单标志可能两人同时进。,STEPPABLE,DESIGN_TIMING
+AN-OS03-002,B04,80,110,30,有限等待,gate3 黄,等待者不能无限被插队。,简单 TAS 自旋锁不保证 FIFO。,STEPPABLE,DESIGN_TIMING
+AN-OS03-002,B05,110,140,30,让权等待,gate4 红,进不去时应释放 CPU，而不是无限忙等。,Peterson 满足前三项，但仍是忙等。,STEPPABLE,DESIGN_TIMING
+AN-OS03-002,B06,140,170,30,反例,gate1 红,严格轮转：P0 退出后 turn=1，P1 不 ready，P0 想再进却被挡。,空闲让进被违反；CPU 被空转浪费。,STEPPABLE,DESIGN_TIMING
+AN-OS03-002,B07,170,200,30,评分卡,3/4,Peterson：互斥√ 进展√ 有限等待√ 让权×。,没有一种软件忙等方法能同时满足四条而不借助阻塞/硬件。,STEPPABLE,DESIGN_TIMING
+AN-OS03-002,B08,200,220,20,小结,3/4,评价锁方案要逐条判，不要只说“能互斥”。,四原则是后续锁、信号量、管程的共同评价尺。,STEPPABLE,DESIGN_TIMING

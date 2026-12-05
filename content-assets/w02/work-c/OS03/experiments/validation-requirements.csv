@@ -1,0 +1,31 @@
+requirement_id,experiment_id,requirement,method,expected,status,owner
+VR-OS03-001-01,EX-OS03-001,参数 processes 的类型/单位/范围/默认值校验,边界值 + 非法值 + 默认值,int/个/2–4/2,NOT_RUN,Codex
+VR-OS03-001-02,EX-OS03-001,参数 increments 的类型/单位/范围/默认值校验,边界值 + 非法值 + 默认值,int/次/1–10/3,NOT_RUN,Codex
+VR-OS03-001-03,EX-OS03-001,参数 lock 的类型/单位/范围/默认值校验,边界值 + 非法值 + 默认值,enum/—/none|mutex–—/none,NOT_RUN,Codex
+VR-OS03-001-04,EX-OS03-001,参数 schedule 的类型/单位/范围/默认值校验,边界值 + 非法值 + 默认值,enum/—/serial|interleaved–—/interleaved,NOT_RUN,Codex
+VR-OS03-001-05,EX-OS03-001,4 组参考用例误差在容差内,逐用例比对,4/4 一致,NOT_RUN,Codex
+VR-OS03-001-06,EX-OS03-001,重复运行结果确定,同输入运行 10 次,状态/数值完全一致,NOT_RUN,Codex
+VR-OS03-002-01,EX-OS03-002,参数 algorithm 的类型/单位/范围/默认值校验,边界值 + 非法值 + 默认值,enum/—/single_flag|strict_alternation|peterson|tas–—/peterson,NOT_RUN,Codex
+VR-OS03-002-02,EX-OS03-002,参数 processes 的类型/单位/范围/默认值校验,边界值 + 非法值 + 默认值,int/个/2–4/2,NOT_RUN,Codex
+VR-OS03-002-03,EX-OS03-002,参数 preempt 的类型/单位/范围/默认值校验,边界值 + 非法值 + 默认值,bool/—/true|false–—/true,NOT_RUN,Codex
+VR-OS03-002-05,EX-OS03-002,4 组参考用例误差在容差内,逐用例比对,4/4 一致,NOT_RUN,Codex
+VR-OS03-002-06,EX-OS03-002,重复运行结果确定,同输入运行 10 次,状态/数值完全一致,NOT_RUN,Codex
+VR-OS03-003-01,EX-OS03-003,参数 interleaving 的类型/单位/范围/默认值校验,边界值 + 非法值 + 默认值,enum/—/P0_then_P1|P1_then_P0|both_enter–—/P0_then_P1,NOT_RUN,Codex
+VR-OS03-003-02,EX-OS03-003,参数 barrier 的类型/单位/范围/默认值校验,边界值 + 非法值 + 默认值,bool/—/true|false–—/true,NOT_RUN,Codex
+VR-OS03-003-05,EX-OS03-003,4 组参考用例误差在容差内,逐用例比对,4/4 一致,NOT_RUN,Codex
+VR-OS03-003-06,EX-OS03-003,重复运行结果确定,同输入运行 10 次,状态/数值完全一致,NOT_RUN,Codex
+VR-OS03-004-01,EX-OS03-004,参数 n 的类型/单位/范围/默认值校验,边界值 + 非法值 + 默认值,int/个/2–8/3,NOT_RUN,Codex
+VR-OS03-004-02,EX-OS03-004,参数 critical 的类型/单位/范围/默认值校验,边界值 + 非法值 + 默认值,int/ms/1–20/2,NOT_RUN,Codex
+VR-OS03-004-03,EX-OS03-004,参数 quantum 的类型/单位/范围/默认值校验,边界值 + 非法值 + 默认值,int/ms/1–20/4,NOT_RUN,Codex
+VR-OS03-004-05,EX-OS03-004,4 组参考用例误差在容差内,逐用例比对,4/4 一致,NOT_RUN,Codex
+VR-OS03-004-06,EX-OS03-004,重复运行结果确定,同输入运行 10 次,状态/数值完全一致,NOT_RUN,Codex
+VR-OS03-005-01,EX-OS03-005,参数 wait 的类型/单位/范围/默认值校验,边界值 + 非法值 + 默认值,float/ms/0.01–100/5,NOT_RUN,Codex
+VR-OS03-005-02,EX-OS03-005,参数 switch 的类型/单位/范围/默认值校验,边界值 + 非法值 + 默认值,float/ms/0.01–5/0.1,NOT_RUN,Codex
+VR-OS03-005-03,EX-OS03-005,参数 critical 的类型/单位/范围/默认值校验,边界值 + 非法值 + 默认值,float/ms/0.1–50/2,NOT_RUN,Codex
+VR-OS03-005-05,EX-OS03-005,4 组参考用例误差在容差内,逐用例比对,4/4 一致,NOT_RUN,Codex
+VR-OS03-005-06,EX-OS03-005,重复运行结果确定,同输入运行 10 次,状态/数值完全一致,NOT_RUN,Codex
+VR-OS03-006-01,EX-OS03-006,参数 S0 的类型/单位/范围/默认值校验,边界值 + 非法值 + 默认值,int/个/0–5/2,NOT_RUN,Codex
+VR-OS03-006-02,EX-OS03-006,参数 ops 的类型/单位/范围/默认值校验,边界值 + 非法值 + 默认值,"string/—/P/V 序列–—/P,P,P,P,V,V,V",NOT_RUN,Codex
+VR-OS03-006-03,EX-OS03-006,参数 mode 的类型/单位/范围/默认值校验,边界值 + 非法值 + 默认值,enum/—/counting|binary–—/counting,NOT_RUN,Codex
+VR-OS03-006-05,EX-OS03-006,4 组参考用例误差在容差内,逐用例比对,4/4 一致,NOT_RUN,Codex
+VR-OS03-006-06,EX-OS03-006,重复运行结果确定,同输入运行 10 次,状态/数值完全一致,NOT_RUN,Codex

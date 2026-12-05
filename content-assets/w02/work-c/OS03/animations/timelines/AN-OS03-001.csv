@@ -1,0 +1,9 @@
+animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-OS03-001,B01,0,30,30,初始,x=0,两进程各要执行 x++ 一次；x=0；期望 2。,x++ 不是一步，而是读—改—写三步。,STEPPABLE,DESIGN_TIMING
+AN-OS03-001,B02,30,60,30,P1 读,R1=0,P1 读到 x=0，暂存寄存器 R1=0。,先读后写；读到的值可能已经过期。,STEPPABLE,DESIGN_TIMING
+AN-OS03-001,B03,60,90,30,切换,"R1=0,R2=0",P1 被切走，P2 开始；P2 也读到 x=0。,交错发生在读与写之间，竞争窗口出现。,STEPPABLE,DESIGN_TIMING
+AN-OS03-001,B04,90,120,30,P1 写,x=1,P1 写回 1；x=1。,P1 以为自己完成了自增。,STEPPABLE,DESIGN_TIMING
+AN-OS03-001,B05,120,150,30,P2 写,"x=1,lost=1",P2 写回 1；x 仍为 1。,P2 覆盖了 P1 的更新；期望 2，实际 1。,STEPPABLE,DESIGN_TIMING
+AN-OS03-001,B06,150,180,30,加锁重放,x=2,把 x++ 整体放进临界区，P1 持锁完成，P2 再进入。,锁保护的是整个读—改—写，不是只保护写。,STEPPABLE,DESIGN_TIMING
+AN-OS03-001,B07,180,210,30,对照,lost=1→0,无锁 1、加锁 2；红色高亮丢失的一次更新。,互斥把交错挡在临界区之外。,STEPPABLE,DESIGN_TIMING
+AN-OS03-001,B08,210,240,30,小结,x=2,临界资源是 x；临界区是 x++ 这段代码。,先识别竞争窗口，再决定锁的范围。,STEPPABLE,DESIGN_TIMING

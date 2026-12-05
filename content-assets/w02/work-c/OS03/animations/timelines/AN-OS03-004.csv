@@ -1,0 +1,11 @@
+animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-OS03-004,B01,0,20,20,初始,lock=0,lock=0，三核同时想进。,TAS 原子地返回旧值并置 1。,STEPPABLE,DESIGN_TIMING
+AN-OS03-004,B02,20,45,25,P1 抢锁,owner=1,P1 TAS 返回 0，lock=1，P1 进入。,旧值 0 表示抢到。,STEPPABLE,DESIGN_TIMING
+AN-OS03-004,B03,45,70,25,P2 自旋,spin2=1,P2 TAS 返回 1，lock 仍 1，自旋。,旧值 1 表示锁被占。,STEPPABLE,DESIGN_TIMING
+AN-OS03-004,B04,70,95,25,P3 自旋,spin3=1,P3 TAS 返回 1，自旋。,多核可同时自旋，但只有一个能成功。,STEPPABLE,DESIGN_TIMING
+AN-OS03-004,B05,95,120,25,P1 释放,lock=0,P1 lock=0，退出。,释放是普通写，需内存屏障保证可见。,STEPPABLE,DESIGN_TIMING
+AN-OS03-004,B06,120,145,25,P2 抢到,owner=2,P2 TAS 返回 0，进入。,P2 与 P3 竞争，P2 先抢到。,STEPPABLE,DESIGN_TIMING
+AN-OS03-004,B07,145,170,25,P3 继续,spin3=3,P3 仍自旋；P2 退出后 P3 才可能进。,简单 TAS 不保证 FIFO。,STEPPABLE,DESIGN_TIMING
+AN-OS03-004,B08,170,190,20,公平性,no fairness,P3 可能被后来的 P4 插队。,有限等待不满足。,STEPPABLE,DESIGN_TIMING
+AN-OS03-004,B09,190,210,20,多核边界,multicore,关中断只在单核有效；多核需原子指令。,TAS 是硬件提供的原子读—改—写。,STEPPABLE,DESIGN_TIMING
+AN-OS03-004,B10,210,240,30,小结,mutex ok,TAS 提供互斥，不提供公平；可加 ticket 改造成 FIFO。,锁=原子状态+等待策略。,STEPPABLE,DESIGN_TIMING

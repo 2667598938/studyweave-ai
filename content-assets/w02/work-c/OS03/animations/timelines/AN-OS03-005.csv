@@ -1,0 +1,10 @@
+animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-OS03-005,B01,0,20,20,初始,FREE,lock=FREE，队列空。,锁的两个原子操作：acquire 与 release。,STEPPABLE,DESIGN_TIMING
+AN-OS03-005,B02,20,50,30,P1 获取,owner=1,P1 acquire 成功，lock=BUSY。,acquire 必须原子地“看—改”。,STEPPABLE,DESIGN_TIMING
+AN-OS03-005,B03,50,80,30,P2 到达,P2 waits,P2 acquire 失败；两种策略：自旋或睡眠。,选择取决于预计等待时间。,STEPPABLE,DESIGN_TIMING
+AN-OS03-005,B04,80,110,30,睡眠,queue=[2],P2 入等待队列，状态 BLOCKED，让出 CPU。,阻塞锁避免空转，但付出两次切换。,STEPPABLE,DESIGN_TIMING
+AN-OS03-005,B05,110,140,30,释放,wake 2,P1 release：lock=FREE，唤醒 P2。,release 要唤醒一个等待者。,STEPPABLE,DESIGN_TIMING
+AN-OS03-005,B06,140,170,30,P2 获取,owner=2,P2 被唤醒后重新 acquire，成功。,唤醒后仍要竞争，可能被插队。,STEPPABLE,DESIGN_TIMING
+AN-OS03-005,B07,170,190,20,成本对比,rule,自旋等待 w 的 CPU 成本 w；阻塞成本约 2c。,若 w<2c，自旋可能更划算。,STEPPABLE,DESIGN_TIMING
+AN-OS03-005,B08,190,210,20,数值例,choice,c=0.1 ms，w=0.05 ms：自旋 0.05 < 0.2；w=5 ms：阻塞 0.2 < 5。,短等待自旋，长等待阻塞。,STEPPABLE,DESIGN_TIMING
+AN-OS03-005,B09,210,240,30,小结,done,锁=互斥+等待策略；没有一种策略对所有负载最优。,先保证正确，再调性能。,STEPPABLE,DESIGN_TIMING

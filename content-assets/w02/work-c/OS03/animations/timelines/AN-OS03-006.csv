@@ -1,0 +1,11 @@
+animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-OS03-006,B01,0,20,20,初始,S=2,S=2，队列空。,信号量是非负初值 + 原子 P/V。,STEPPABLE,DESIGN_TIMING
+AN-OS03-006,B02,20,45,25,P1,S=1,P1：S=1，继续。,P 先减 1，再判是否 <0。,STEPPABLE,DESIGN_TIMING
+AN-OS03-006,B03,45,70,25,P2,S=0,P2：S=0，继续。,S=0 表示资源刚好用完。,STEPPABLE,DESIGN_TIMING
+AN-OS03-006,B04,70,95,25,P3,"S=-1,q=[3]",P3：S=−1，阻塞，入队。,负值绝对值=等待进程数。,STEPPABLE,DESIGN_TIMING
+AN-OS03-006,B05,95,120,25,P4,"S=-2,q=[3,4]",P4：S=−2，阻塞，入队。,两个等待者。,STEPPABLE,DESIGN_TIMING
+AN-OS03-006,B06,120,150,30,V1,"S=-1,q=[4]",V：S=−1，唤醒 P3。,V 先加 1；若 ≤0 说明有等待者。,STEPPABLE,DESIGN_TIMING
+AN-OS03-006,B07,150,180,30,V2,"S=0,q=[]",V：S=0，唤醒 P4。,再唤醒一个。,STEPPABLE,DESIGN_TIMING
+AN-OS03-006,B08,180,210,30,V3,S=1,V：S=1，无等待者。,多出的 V 记在 S 上。,STEPPABLE,DESIGN_TIMING
+AN-OS03-006,B09,210,230,20,不变式,invariant,S 的负值对应等待数；唤醒后不重复减。,P/V 必须原子。,STEPPABLE,DESIGN_TIMING
+AN-OS03-006,B10,230,260,30,小结,done,S=1 可做互斥；S=0 可做次序。,PV 顺序错会死锁。,STEPPABLE,DESIGN_TIMING
