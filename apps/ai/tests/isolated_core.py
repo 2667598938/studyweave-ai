@@ -56,6 +56,7 @@ CREATE TABLE IF NOT EXISTS fixture_claim (
     permit_ref TEXT NOT NULL UNIQUE,
     state TEXT NOT NULL,
     terminal_fingerprint TEXT,
+    pending_fingerprint TEXT,
     provider_request_id TEXT,
     provider_response_id TEXT,
     cost_micros INTEGER,
@@ -281,11 +282,14 @@ class IsolatedCore:
         return self._record(evidence, reconcile=True)
 
     @staticmethod
-    def _mark_pending(db, execution_id: str, request_id: str | None, response_id: str | None) -> None:
+    def _mark_pending(
+        db, execution_id: str, request_id: str | None, response_id: str | None, *, fingerprint: str | None = None,
+    ) -> None:
         db.execute(
             """UPDATE fixture_claim SET state = ?, provider_request_id = COALESCE(provider_request_id, ?),
-               provider_response_id = COALESCE(provider_response_id, ?) WHERE execution_id = ?""",
-            ("AWAIT_RECONCILIATION", request_id, response_id, execution_id),
+               provider_response_id = COALESCE(provider_response_id, ?),
+               pending_fingerprint = COALESCE(pending_fingerprint, ?) WHERE execution_id = ?""",
+            ("AWAIT_RECONCILIATION", request_id, response_id, fingerprint, execution_id),
         )
 
     def _record(self, evidence: AttemptEvidence, *, reconcile: bool) -> bool:
@@ -293,7 +297,8 @@ class IsolatedCore:
         execution_id = proposal.route.request.execution_id
         with self._session(write=True) as db:
             claim = db.execute(
-                """SELECT a.*, c.state, c.terminal_fingerprint, c.provider_request_id, c.provider_response_id
+                """SELECT a.*, c.state, c.terminal_fingerprint, c.pending_fingerprint,
+                          c.provider_request_id, c.provider_response_id
                    FROM fixture_claim c JOIN fixture_authorization a USING(execution_id)
                    WHERE c.execution_id = ? AND c.attempt_id = ? AND c.permit_ref = ?""",
                 (execution_id, proposal.attempt_id, evidence.permit.permit_ref),
@@ -328,6 +333,8 @@ class IsolatedCore:
                 if claim["terminal_fingerprint"] != fingerprint:
                     raise ValueError("Conflicting settled evidence")
                 return True
+            if not reconcile and claim["pending_fingerprint"] == fingerprint:
+                return False
             if reconcile != (claim["state"] == "AWAIT_RECONCILIATION"):
                 raise ValueError("Pending usage must be resolved through reconciliation")
 
@@ -336,7 +343,7 @@ class IsolatedCore:
             held_yc = 0 if claim["owner"] else claim["max_yc"]
             charged_yc = 0 if claim["owner"] else actual_yc
             if cost > held_cost or charged_yc > held_yc:
-                self._mark_pending(db, execution_id, evidence.provider_request_id, response_id)
+                self._mark_pending(db, execution_id, evidence.provider_request_id, response_id, fingerprint=fingerprint)
                 return False
 
             for (budget_id,) in self._budgets(db, execution_id):

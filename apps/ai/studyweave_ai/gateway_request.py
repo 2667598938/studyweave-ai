@@ -78,7 +78,21 @@ class CoreSendAuthority(Protocol):
         ...
 
     def record_attempt(self, evidence: AttemptEvidence) -> bool:
-        """Return True only when the authoritative receipt confirms settlement."""
+        """Idempotently confirm settlement; normalize missing replies to OSError."""
+        ...
+
+
+class AttemptEvidenceOutbox(Protocol):
+    def register(self, permit: SendPermit) -> None:
+        """Durably register the grant before entering transport."""
+        ...
+
+    def stage(self, evidence: AttemptEvidence) -> None:
+        """Durably record an immutable provider observation."""
+        ...
+
+    def deliver(self, attempt_id: str, permit_ref: str, authority: CoreSendAuthority) -> bool:
+        """Deliver staged evidence without touching provider transport."""
         ...
 
 
@@ -95,9 +109,12 @@ class ChatTextTransport(Protocol):
 class GatewayRequestEngine:
     """Execute the evidence path for a single attempt using trusted service ports."""
 
-    def __init__(self, authority: CoreSendAuthority, transport: ChatTextTransport) -> None:
+    def __init__(
+        self, authority: CoreSendAuthority, transport: ChatTextTransport, *, outbox: AttemptEvidenceOutbox,
+    ) -> None:
         self._authority = authority
         self._transport = transport
+        self._outbox = outbox
 
     def collect_text_stream(
         self, route: RouteDecision, canonical_payload: bytes, *, attempt_id: str, now: datetime
@@ -134,33 +151,36 @@ class GatewayRequestEngine:
             return AttemptResult(AttemptStatus.SEND_DENIED, grant.reason)
         if not grant.permit_ref or grant.proposal != proposal:
             raise ValueError("Send authority returned a permit bound to a different attempt")
-        return OpenTextAttempt(self._authority, self._transport, grant, prepared, candidate.deployment.model_id)
+        self._outbox.register(grant)
+        return OpenTextAttempt(
+            self._authority, self._transport, self._outbox, grant, prepared, candidate.deployment.model_id
+        )
 
 
 class OpenTextAttempt:
     """One consumed send permit, owned by a single response iterator."""
 
     def __init__(
-        self, authority: CoreSendAuthority, transport: ChatTextTransport, grant: SendPermit,
-        prepared: PreparedTextStream, expected_model: str,
+        self, authority: CoreSendAuthority, transport: ChatTextTransport, outbox: AttemptEvidenceOutbox,
+        grant: SendPermit, prepared: PreparedTextStream, expected_model: str,
     ) -> None:
         self._authority = authority
         self._transport = transport
+        self._outbox = outbox
         self._grant = grant
         self._prepared = prepared
         self._expected_model = expected_model
         self._started = False
-        self._recorded = False
+        self._abandoned = False
         self._provider_request_id: str | None = None
         self._lock = Lock()
 
     def events(self) -> Iterator[ChatTextDelta | AttemptResult]:
         with self._lock:
-            if self._started or self._recorded:
+            if self._started or self._abandoned:
                 raise RuntimeError("A consumed send permit cannot start another stream")
             self._started = True
         outcome = AttemptResult(AttemptStatus.AWAIT_RECONCILIATION)
-        terminal = outcome
         try:
             with self._transport.send_stream(self._grant, self._prepared.wire_payload) as response:
                 self._provider_request_id = response.provider_request_id
@@ -172,10 +192,12 @@ class OpenTextAttempt:
                             AttemptStatus.USAGE_RECORDED if item.usage.status is UsageStatus.KNOWN
                             else AttemptStatus.AWAIT_RECONCILIATION
                         )
-                        terminal = AttemptResult(status, evidence=item)
+                        outcome = AttemptResult(status, evidence=item)
+                        # Preserve verified evidence even if resource close fails
+                        # or the worker stops before the Core receipt arrives.
+                        self._outbox.stage(self._observation(outcome))
                     else:
                         yield item
-            outcome = terminal
         except OSError:
             pass
         finally:
@@ -186,13 +208,19 @@ class OpenTextAttempt:
 
     def abandon(self) -> None:
         """Keep the hold unresolved if the response body never started."""
+        with self._lock:
+            if self._started:
+                # The stream iterator is the owner of the final observation.
+                # Its close path will either retain usage or record interruption.
+                return
+            if self._abandoned:
+                return
+            self._abandoned = True
         self._record(AttemptResult(AttemptStatus.AWAIT_RECONCILIATION))
 
+    def _observation(self, outcome: AttemptResult) -> AttemptEvidence:
+        return AttemptEvidence(self._grant, self._provider_request_id, outcome.status, outcome.evidence)
+
     def _record(self, outcome: AttemptResult) -> bool:
-        with self._lock:
-            if self._recorded:
-                return False
-            self._recorded = True
-        return self._authority.record_attempt(AttemptEvidence(
-            self._grant, self._provider_request_id, outcome.status, outcome.evidence
-        )) is True
+        self._outbox.stage(self._observation(outcome))
+        return self._outbox.deliver(self._grant.proposal.attempt_id, self._grant.permit_ref, self._authority)

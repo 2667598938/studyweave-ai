@@ -9,12 +9,15 @@ from datetime import UTC, datetime, timedelta
 from hashlib import sha256
 from http.client import HTTPConnection
 from importlib.util import find_spec
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 if find_spec("fastapi") is None:
     raise unittest.SkipTest("FastAPI fixture dependencies are unavailable")
 
 from starlette.requests import ClientDisconnect
 
+from studyweave_ai.attempt_outbox import SQLiteAttemptOutbox
 from studyweave_ai.chat_usage import CacheReadMode, ChatTextUsageProfile
 from studyweave_ai.gateway_http import GatewayPrincipal, PublicModel, create_isolated_gateway
 from studyweave_ai.gateway_request import AttemptStatus, PreparedTextStream, ProviderStream, SendPermit
@@ -127,7 +130,7 @@ def _loopback_server(app):
         listener.listen()
         host, port = listener.getsockname()
         server = uvicorn.Server(uvicorn.Config(
-            app, loop="asyncio", http="h11", lifespan="off", log_config=None,
+            app, loop="asyncio", http="h11", lifespan="on", log_config=None,
             access_log=False, timeout_graceful_shutdown=2,
         ))
         failures = []
@@ -157,11 +160,17 @@ def _loopback_server(app):
 
 
 class GatewayWireTest(unittest.TestCase):
+    def _gateway(self, core, transport):
+        directory = Path(self.enterContext(TemporaryDirectory()))
+        return create_isolated_gateway(
+            core, transport, outbox=SQLiteAttemptOutbox(directory / "outbox.sqlite"), clock=lambda: _NOW
+        )
+
     @unittest.skipUnless(find_spec("uvicorn") is not None, "Uvicorn fixture dependencies are unavailable")
     def test_real_http_models_and_progressive_sse(self):
         core = _Core()
         transport = _ScriptedTransport(core, pause_after_delta=True)
-        app = create_isolated_gateway(core, transport, clock=lambda: _NOW)
+        app = self._gateway(core, transport)
 
         with _loopback_server(app) as address:
             connection = HTTPConnection(*address, timeout=4)
@@ -237,7 +246,7 @@ class GatewayWireTest(unittest.TestCase):
         return messages, core, transport
 
     async def _asgi_exchange(self, core, transport, *, failing_message=None):
-        app = create_isolated_gateway(core, transport, clock=lambda: _NOW)
+        app = self._gateway(core, transport)
         path = "/v1/chat/completions"
         scope = {
             "type": "http", "asgi": {"version": "3.0", "spec_version": "2.4"},

@@ -10,6 +10,7 @@ from importlib.util import find_spec
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from threading import Lock
+from unittest.mock import patch
 
 if any(find_spec(module) is None for module in ("fastapi", "httpx", "uvicorn")):
     raise unittest.SkipTest("Install requirements-http-test.txt to run gateway HTTP checks")
@@ -17,6 +18,7 @@ if any(find_spec(module) is None for module in ("fastapi", "httpx", "uvicorn")):
 from httpx import Client
 from isolated_core import BudgetSnapshot, ExecutionSnapshot, IsolatedCore, WalletSnapshot
 from test_gateway_wire import _loopback_server
+from studyweave_ai.attempt_outbox import ReceiptState, SQLiteAttemptOutbox
 from studyweave_ai.chat_usage import CacheReadMode, ChatTextUsageProfile
 from studyweave_ai.gateway_http import GatewayPrincipal, PublicModel, create_isolated_gateway
 from studyweave_ai.gateway_request import AttemptProposal, PreparedTextStream, ProviderStream
@@ -128,7 +130,9 @@ class GatewayHTTPIntegrationTest(unittest.TestCase):
         self.core.seed_budget("project", 100)
         self.core.seed_wallet("student", wallet)
         self.transport = SyntheticTransport(self.core)
-        host, port = self.enterContext(_loopback_server(create_isolated_gateway(self.core, self.transport, clock=lambda: NOW)))
+        self.outbox = SQLiteAttemptOutbox(Path(directory.name) / "outbox.sqlite")
+        app = create_isolated_gateway(self.core, self.transport, outbox=self.outbox, clock=lambda: NOW)
+        host, port = self.enterContext(_loopback_server(app))
         self.http = self.enterContext(Client(base_url=f"http://{host}:{port}", trust_env=False, timeout=5))
 
     @staticmethod
@@ -266,3 +270,29 @@ class GatewayHTTPIntegrationTest(unittest.TestCase):
         self.assertNotIn("[DONE]", response.text)
         self.assertEqual(BudgetSnapshot(100, 5, 0), self.core.budget("c5"))
         self.assertEqual(WalletSnapshot(50, 8, 0), self.core.wallet("student"))
+        receipts = self.outbox.recover(self.core)
+        self.assertEqual([ReceiptState.PENDING], [receipt.state for receipt in receipts])
+        self.assertEqual(1, len(self.transport.opened))
+
+    def test_gateway_startup_recovers_lost_receipt_without_sending_again(self):
+        self.prepare_http()
+        body = self.request(stream=True)
+        self.approve("restart", body)
+        record = self.core.record_attempt
+
+        def settle_then_lose_receipt(evidence):
+            self.assertTrue(record(evidence))
+            raise OSError("synthetic lost Core receipt")
+
+        with patch.object(self.core, "record_attempt", side_effect=settle_then_lose_receipt):
+            response = self.post("restart", body)
+        self.assertNotIn("[DONE]", response.text)
+        self.assertEqual(WalletSnapshot(44, 0, 6), self.core.wallet("student"))
+        permit = self.transport.opened[0]
+        key = (permit.proposal.attempt_id, permit.permit_ref)
+        self.assertEqual(ReceiptState.UNKNOWN, self.outbox.receipt(*key).state)
+        restarted = create_isolated_gateway(self.core, self.transport, outbox=self.outbox, clock=lambda: NOW)
+        with _loopback_server(restarted):
+            self.assertEqual(ReceiptState.CONFIRMED, self.outbox.receipt(*key).state)
+            self.assertEqual(WalletSnapshot(44, 0, 6), self.core.wallet("student"))
+            self.assertEqual(1, len(self.transport.opened))

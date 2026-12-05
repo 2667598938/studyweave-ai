@@ -3,6 +3,7 @@
 import json
 import re
 from collections.abc import Callable, Iterator, Sequence
+from contextlib import asynccontextmanager
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from functools import partial
@@ -17,7 +18,8 @@ from starlette.responses import JSONResponse, StreamingResponse
 from .chat_stream import ChatTextDelta, _unique_object
 from .chat_usage import ChatTextCounters
 from .gateway_request import (
-    AttemptResult, AttemptStatus, ChatTextTransport, CoreSendAuthority, GatewayRequestEngine, OpenTextAttempt,
+    AttemptEvidenceOutbox, AttemptResult, AttemptStatus, ChatTextTransport, CoreSendAuthority, GatewayRequestEngine,
+    OpenTextAttempt,
 )
 from .routing import ExecutionKind, RouteDecision
 
@@ -215,11 +217,16 @@ def _full_completion(events: Iterator[ChatTextDelta | AttemptResult], base: dict
 
 def create_isolated_gateway(
     core: IsolatedGatewayCore, transport: ChatTextTransport,
-    *, clock: Callable[[], datetime] = partial(datetime.now, UTC),
+    *, outbox: AttemptEvidenceOutbox, clock: Callable[[], datetime] = partial(datetime.now, UTC),
 ) -> FastAPI:
     """Supply explicitly isolated dependencies. No global app, live adapter or default credentials."""
-    app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None)
-    engine = GatewayRequestEngine(core, transport)
+    @asynccontextmanager
+    async def lifespan(app: FastAPI):
+        await to_thread.run_sync(outbox.recover, core)
+        yield
+
+    app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None, lifespan=lifespan)
+    engine = GatewayRequestEngine(core, transport, outbox=outbox)
 
     @app.exception_handler(_GatewayError)
     async def request_error(request: Request, error: _GatewayError):

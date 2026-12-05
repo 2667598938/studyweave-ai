@@ -1,19 +1,38 @@
+import multiprocessing
+import os
+import sqlite3
 import unittest
-from contextlib import contextmanager, nullcontext
+from concurrent.futures import ThreadPoolExecutor
+from contextlib import closing, contextmanager, nullcontext
 from dataclasses import replace
 from datetime import UTC, datetime, timedelta
 from hashlib import sha256
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from threading import Event
 from unittest.mock import Mock
 
+from isolated_core import IsolatedCore
+from studyweave_ai.attempt_outbox import EvidenceReceipt, ReceiptState, SQLiteAttemptOutbox
+from studyweave_ai.chat_stream import inspect_chat_text_stream
 from studyweave_ai.chat_usage import CacheReadMode, ChatTextUsageProfile
 from studyweave_ai.gateway_request import (
-    AttemptStatus, CoreSendAuthority, ChatTextTransport, GatewayRequestEngine, PreparedTextStream,
-    ProviderStream, SendDenied, SendPermit,
+    AttemptEvidence, AttemptProposal, AttemptStatus, ChatTextTransport, CoreSendAuthority, GatewayRequestEngine,
+    PreparedTextStream, ProviderStream, SendDenied, SendPermit,
 )
 from studyweave_ai.routing import (
     Deployment, ExecutionKind, ModelRouter, PriceCeiling, Qualification, RoutePolicy, RouteRequest,
     RouteScope, RoutingOffer,
 )
+
+
+def _terminate_after_core_commit(database, outbox_database, attempt_id, permit_ref):
+    class CrashAfterCommit:
+        def record_attempt(self, evidence):
+            settled = IsolatedCore(database).record_attempt(evidence)
+            os._exit(23 if settled else 29)
+
+    SQLiteAttemptOutbox(outbox_database).deliver(attempt_id, permit_ref, CrashAfterCommit())
 
 
 class GatewayRequestEngineTest(unittest.TestCase):
@@ -43,7 +62,10 @@ class GatewayRequestEngineTest(unittest.TestCase):
             self.wire, "adapter-r1", ChatTextUsageProfile("normalizer-r1", CacheReadMode.NOT_APPLICABLE, 1_000),
         )
         self.api.consume_send_permit.side_effect = lambda proposal, now: SendPermit("permit-1", proposal)
-        self.engine = GatewayRequestEngine(self.api, self.transport)
+        self.root = Path(self.enterContext(TemporaryDirectory()))
+        self.outbox_database = self.root / "outbox.sqlite"
+        self.outbox = SQLiteAttemptOutbox(self.outbox_database)
+        self.engine = GatewayRequestEngine(self.api, self.transport, outbox=self.outbox)
 
     def route(self):
         return self.router.select(self.request, self.policy, [self.offer], self.now)
@@ -123,7 +145,9 @@ class GatewayRequestEngineTest(unittest.TestCase):
         self.assertEqual(1, self.transport.send_stream.call_count)
         self.transport.send_stream.reset_mock(side_effect=True)
         self.transport.send_stream.side_effect = TimeoutError()
-        self.assertEqual(AttemptStatus.AWAIT_RECONCILIATION, self.execute().status)
+        self.api.consume_send_permit.side_effect = lambda proposal, now: SendPermit("permit-2", proposal)
+        result = self.engine.collect_text_stream(self.route(), self.canonical, attempt_id="attempt-2", now=self.now)
+        self.assertEqual(AttemptStatus.AWAIT_RECONCILIATION, result.status)
         self.assertEqual(1, self.transport.send_stream.call_count)
         self.assertEqual(AttemptStatus.AWAIT_RECONCILIATION, self.api.record_attempt.call_args.args[0].status)
 
@@ -141,6 +165,109 @@ class GatewayRequestEngineTest(unittest.TestCase):
         self.assertEqual(AttemptStatus.USAGE_RECORDED, self.execute().status)
         self.assertEqual("already-consumed", self.execute().reason)
         self.assertEqual(1, self.transport.send_stream.call_count)
+
+    def test_unknown_receipt_recovers_identical_evidence_with_no_provider_resend(self):
+        self.api.record_attempt.side_effect = [TimeoutError("response lost"), True]
+        self.transport.send_stream.return_value = nullcontext(ProviderStream("provider-request-1", self.frames()))
+        outcome = self.execute()
+        self.assertEqual(AttemptStatus.AWAIT_RECONCILIATION, outcome.status)
+        self.assertEqual(6, outcome.evidence.usage.counters.uncached_input + outcome.evidence.usage.counters.output)
+        reopened = SQLiteAttemptOutbox(self.outbox_database)
+        pending = EvidenceReceipt("attempt-1", "permit-1", ReceiptState.UNKNOWN)
+        self.assertEqual(pending, reopened.receipt("attempt-1", "permit-1"))
+        self.assertEqual((replace(pending, state=ReceiptState.CONFIRMED),), reopened.recover(self.api))
+        self.assertEqual((), reopened.recover(self.api))
+        attempts = self.api.record_attempt.call_args_list
+        self.assertEqual(2, len(attempts))
+        self.assertEqual(attempts[0], attempts[1])
+        self.transport.send_stream.assert_called_once()
+        self.api.consume_send_permit.assert_called_once()
+        with closing(sqlite3.connect(self.outbox_database)) as db:
+            grant_json, evidence_json = db.execute(
+                "SELECT permit_json, evidence_json FROM gateway_attempt_outbox"
+            ).fetchone()
+        self.assertNotIn(self.canonical.decode(), grant_json)
+        self.assertNotIn(self.wire.decode(), grant_json)
+        self.assertNotIn('"content"', evidence_json)
+
+    def test_process_crash_after_core_commit_replays_without_double_settlement(self):
+        database = self.root / "core.sqlite"
+        authority = IsolatedCore(database)
+        authority.seed_budget("project", 150)
+        authority.seed_wallet("service-1", 10)
+        proposal = AttemptProposal("attempt-r11", self.route(), "adapter-r1", "normalizer-r1",
+                                   sha256(self.wire).hexdigest())
+        authority.authorize(proposal, budget_ids=("project",), max_yc=8)
+        permit = authority.consume_send_permit(proposal, self.now)
+        self.assertIsInstance(permit, SendPermit)
+        self.outbox.register(permit)
+        key = proposal.attempt_id, permit.permit_ref
+        self.assertEqual(ReceiptState.AWAIT_EVIDENCE, self.outbox.receipt(*key).state)
+        evidence = inspect_chat_text_stream(
+            self.frames(), self.transport.prepare.return_value.usage_profile, expected_model="model-1"
+        )
+        observation = AttemptEvidence(permit, "provider-request-1", AttemptStatus.USAGE_RECORDED, evidence)
+        self.outbox.stage(observation)
+        process = multiprocessing.get_context("spawn").Process(
+            target=_terminate_after_core_commit, args=(database, self.outbox_database, *key),
+        )
+        process.start()
+        try:
+            process.join(timeout=10)
+            self.assertEqual(23, process.exitcode)
+        finally:
+            if process.is_alive():
+                process.terminate()
+                process.join(timeout=2)
+            process.close()
+        self.assertEqual(6, authority.wallet("service-1").charged_yc)
+        self.assertEqual(6, authority.budget("project").spent_micros)
+        restarted = SQLiteAttemptOutbox(self.outbox_database)
+        self.assertEqual(ReceiptState.PENDING, restarted.receipt(*key).state)
+        self.assertEqual((EvidenceReceipt(*key, ReceiptState.CONFIRMED),), restarted.recover(authority))
+        self.assertEqual(6, authority.wallet("service-1").charged_yc)
+        self.assertEqual(6, authority.budget("project").spent_micros)
+        self.transport.send_stream.assert_not_called()
+
+    def test_active_abandon_cannot_overwrite_verified_evidence_even_when_close_fails(self):
+        at_close = Event()
+        release_close = Event()
+
+        @contextmanager
+        def response():
+            yield ProviderStream("provider-request-1", self.frames())
+            at_close.set()
+            if not release_close.wait(5):
+                raise AssertionError("Test did not release provider close")
+            raise OSError("fixture close failure after verified usage")
+
+        self.transport.send_stream.return_value = response()
+        attempt = self.engine.open_text_attempt(self.route(), self.canonical, attempt_id="attempt-1", now=self.now)
+        self.assertEqual(ReceiptState.AWAIT_EVIDENCE, self.outbox.receipt("attempt-1", "permit-1").state)
+        with ThreadPoolExecutor(max_workers=1) as pool:
+            worker = pool.submit(lambda: list(attempt.events())[-1])
+            try:
+                self.assertTrue(at_close.wait(5))
+                self.assertEqual(ReceiptState.PENDING, self.outbox.receipt("attempt-1", "permit-1").state)
+                attempt.abandon()
+                self.api.record_attempt.assert_not_called()
+            finally:
+                release_close.set()
+            self.assertEqual(AttemptStatus.USAGE_RECORDED, worker.result().status)
+        self.assertEqual(ReceiptState.CONFIRMED, self.outbox.receipt("attempt-1", "permit-1").state)
+        self.api.record_attempt.assert_called_once()
+        self.assertEqual(AttemptStatus.USAGE_RECORDED, self.api.record_attempt.call_args.args[0].status)
+
+    def test_durable_observation_cannot_be_rewritten_or_provider_sent_again(self):
+        self.api.record_attempt.side_effect = TimeoutError
+        self.transport.send_stream.return_value = nullcontext(ProviderStream("provider-request-1", self.frames()))
+        self.assertEqual(AttemptStatus.AWAIT_RECONCILIATION, self.execute().status)
+        evidence = self.api.record_attempt.call_args.args[0]
+        with self.assertRaisesRegex(ValueError, "immutable"):
+            self.outbox.stage(replace(evidence, status=AttemptStatus.AWAIT_RECONCILIATION))
+        with self.assertRaisesRegex(ValueError, "already registered"):
+            self.execute()
+        self.transport.send_stream.assert_called_once()
 
 
 if __name__ == "__main__":
