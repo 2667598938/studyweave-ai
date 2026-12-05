@@ -1,0 +1,35 @@
+﻿gap_id,source_package,knowledge_id,asset_type,gap_type,description,impact,severity,proposed_action,owner,status
+GAP-W09A-001,W09a,ALL,教学正文,DEPENDENCY,Work B 的 DS03 001–006 正文/公式尚未推送；6 个知识点均无 B01–B11 块。,题解/脚本无法绑定 block_id,HIGH,先按 W03A 来源图预设计；Work B 推送后回填,Work C + Work B,OPEN
+GAP-W09A-002,W09a,ALL,来源,TOC_ONLY,教材 §3.1.2/§3.2.2/§3.2.5 多处只有目录；顺序栈/链栈/共享栈/括号/表达式正文未完整取得。,不能称“教材原文”,HIGH,只作概念/邻近例证；正文到达再复核,Work A,OPEN
+GAP-W09A-003,W09a,K-DS03-001,来源,TOC_ONLY,教材 §3.1.2 只有目录；顺序栈主要靠 ODS ArrayStack 直接文本。,push/pop 表述需与教材对齐,MEDIUM,Work B 正文到达后复核,Work B,OPEN
+GAP-W09A-004,W09a,K-DS03-002,来源,TOC_ONLY,教材 §3.1.2 只有目录；链栈靠 ODS SLList 头部 push/pop 旁证。,链栈空栈/内存边界需复核,MEDIUM,Work B 正文到达后复核,Work B,OPEN
+GAP-W09A-005,W09a,K-DS03-003,来源,TOC_ONLY,共享栈教材只有目录，未取得正文；满条件/两端布局为通行推导。,共享栈口径需学科确认,HIGH,Work B/学科确认,Work B,OPEN
+GAP-W09A-006,W09a,K-DS03-004,来源,EXAM_NO_KEY,括号匹配教材只有目录；2025 Q2 真题只有题干/无官方答案。,只能作参考解法,HIGH,Work B 正文+独立解答,Work B,OPEN
+GAP-W09A-007,W09a,K-DS03-005,来源,EXAM_NO_KEY,中缀转后缀教材只有目录；2024 Q2 真题只有题干/无官方答案。,转换规则需复核,HIGH,Work B 正文+独立推导,Work B,OPEN
+GAP-W09A-008,W09a,K-DS03-006,来源,TOC_ONLY,后缀表达式求值教材只有目录，正文未取得。,求值顺序/错误处理需复核,HIGH,Work B/学科确认,Work B,OPEN
+GAP-W09A-009,W09a,ALL,动画/实验/视频,IMPLEMENTATION,6 动画未渲染、6 实验未实现、6 视频未拍摄。,无法验收画面/交互/成片,MEDIUM,按分镜/指导书/脚本实现并留回执,工程/媒体,OPEN
+GAP-W09A-010,W09a,ALL,题库,EXPERT_REVIEW,24 题未专家审核、未试测；表达式/括号/共享栈边界需独立复算。,可能争议,HIGH,学科专家逐题审,学科专家,OPEN
+GAP-W09A-011,W09a,ALL,图谱,EXPERT_REVIEW,38 条边为教学整理，未经学科确认。,图谱口径可能争议,MEDIUM,学科审核边方向/强度,学科专家,OPEN
+GAP-W09A-012,W09a,ALL,导入,CONTRACT,无 blocks/scene/API 契约；DS03 无 Work B 正文块。,NOT_IMPORTABLE,HIGH,等工程冻结,工程,OPEN
+GAP-W09B-001,W09b,ALL,教学正文,DEPENDENCY,Work B 的 DS03 007–012 正文/公式尚未推送；6 个知识点均无 B01–B11 块。,题解/脚本无法绑定 block_id,HIGH,先按 W03A 来源图预设计；Work B 推送后回填,Work C + Work B,OPEN
+GAP-W09B-002,W09b,ALL,来源,TOC_ONLY,教材 §3.3/§3.4.2/§3.4.3 多处只有目录；递归/队列/双端队列正文未完整取得。,不能称“教材原文”,HIGH,只作概念/邻近例证；正文到达再复核,Work A,OPEN
+GAP-W09B-003,W09b,K-DS03-007,来源,TOC_ONLY,递归调用栈教材 §3.3 只有目录；栈帧/递归树为通行推导。,递归空间/复杂度需复核,HIGH,Work B/学科确认,Work B,OPEN
+GAP-W09B-004,W09b,K-DS03-008,来源,TOC_ONLY,顺序队列教材 §3.4.3 只有目录；主要靠 ODS ArrayQueue 直接文本。,假溢出/搬移表述需对齐,MEDIUM,Work B 正文到达后复核,Work B,OPEN
+GAP-W09B-005,W09b,K-DS03-009,来源,TOC_ONLY,循环队列教材 §3.4.3 只有目录；ODS 循环数组有直接文本。,牺牲槽/size 法口径需复核,MEDIUM,Work B 正文到达后复核,Work B,OPEN
+GAP-W09B-006,W09b,K-DS03-010,来源,TOC_ONLY,链队列教材 §3.4.2 只有目录；ODS SLList 队列操作有直接文本。,唯一结点 tail 回退需复核,MEDIUM,Work B 正文到达后复核,Work B,OPEN
+GAP-W09B-007,W09b,K-DS03-011,来源,ADJACENT,双端队列教材未单列；仅 ODS ArrayDeque 直接文本，2027 未逐字点名。,受限变体/判满需学科确认,HIGH,Work B/学科确认,Work B,OPEN
+GAP-W09B-008,W09b,K-DS03-012,来源,NO_DIRECT_TEXT,栈队列互相实现 ODS 无直接节；Work A 已登记 SOURCE_GAP。,两栈/两队列复杂度只能按通行推导,HIGH,Work B/学科确认,Work B,OPEN
+GAP-W09B-009,W09b,ALL,动画/实验/视频,IMPLEMENTATION,6 动画未渲染、6 实验未实现、6 视频未拍摄。,无法验收画面/交互/成片,MEDIUM,按分镜/指导书/脚本实现并留回执,工程/媒体,OPEN
+GAP-W09B-010,W09b,ALL,题库,EXPERT_REVIEW,24 题未专家审核、未试测；递归/队列边界/互实现需独立复算。,可能争议,HIGH,学科专家逐题审,学科专家,OPEN
+GAP-W09B-011,W09b,ALL,图谱,EXPERT_REVIEW,38 条边为教学整理，未经学科确认。,图谱口径可能争议,MEDIUM,学科审核边方向/强度,学科专家,OPEN
+GAP-W09B-012,W09b,ALL,导入,CONTRACT,无 blocks/scene/API 契约；DS03 无 Work B 正文块。,NOT_IMPORTABLE,HIGH,等工程冻结,工程,OPEN
+GAP-W09C-001,W09c,ALL,教学正文,DEPENDENCY,Work B 的 DS03 013–017 正文/公式尚未推送；5 个知识点均无块。,题解/脚本无法绑定 block_id,HIGH,先按 W03A 来源图预设计；Work B 推送后回填,Work C + Work B,OPEN
+GAP-W09C-002,W09c,ALL,来源,CLUE_ONLY_VERSION_UNMATCHED,教材 §5.2/§5.3 多处只有目录；数组/矩阵公式来自样张，版本未匹配。,不能称“教材原文/正式公式”,HIGH,只作概念/邻近例证；正文到达再复核,Work A,OPEN
+GAP-W09C-003,W09c,K-DS03-013,公式,VERSION_MISMATCH,数组地址公式的 0-based/1-based 口径未由 Work B 统一。,学生可能混用偏移,HIGH,公式处明标 0-based；待 Work B 对齐,Work B,OPEN
+GAP-W09C-004,W09c,K-DS03-014,公式,STORAGE_ORDER,对称矩阵按行/按列存下三角两种口径并存；本包固定行优先。,与教材/题库可能不一致,MEDIUM,Work B 确认存储顺序,Work B,OPEN
+GAP-W09C-005,W09c,K-DS03-015,公式,CONSTANT_SLOT,三角矩阵常数 c 存首/存尾两种写法；本包固定存尾。,下标可能差 1,MEDIUM,Work B 确认 c 位置,Work B,OPEN
+GAP-W09C-006,W09c,K-DS03-016,公式,OFFSET_VARIANT,三对角 k=2i+j 与 k=2i+j+1 变体并存；本包固定前者。,一维下标可能差 1,MEDIUM,Work B 确认变体,Work B,OPEN
+GAP-W09C-007,W09c,K-DS03-017,公式,SOURCE_GAP,稀疏因子 δ 与三元组表来自样张；转置算法无直接文本。,δ 阈值/转置代价需复核,HIGH,Work B/学科确认,Work B,OPEN
+GAP-W09C-008,W09c,ALL,动画/实验/视频,IMPLEMENTATION,5 动画未渲染、5 实验未实现、5 视频未拍摄。,无法验收画面/交互/成片,MEDIUM,按分镜/指导书/脚本实现并留回执,工程/媒体,OPEN
+GAP-W09C-009,W09c,ALL,题库/图谱,EXPERT_REVIEW,20 题未专家审核、未试测；33 条边未经学科确认。,可能争议,HIGH,学科专家逐题/逐边审,学科专家,OPEN
+GAP-W09C-010,W09c,ALL,导入,CONTRACT,无 blocks/scene/API 契约；DS03 无 Work B 正文块。,NOT_IMPORTABLE,HIGH,等工程冻结,工程,OPEN

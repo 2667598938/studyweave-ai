@@ -1,0 +1,70 @@
+{
+ "schema": "w09-ds03-consolidation-validation/v1",
+ "batch": "W09d",
+ "total": 12,
+ "pass": 12,
+ "fail": 0,
+ "checks": [
+  {
+   "check_id": "PKG-COUNT",
+   "description": "包数量=3",
+   "result": "PASS"
+  },
+  {
+   "check_id": "PKG-FILES",
+   "description": "三包 manifest 文件数=70/70/64",
+   "result": "PASS"
+  },
+  {
+   "check_id": "PKG-BYTES",
+   "description": "三包 manifest 字节=274280/277844/240197",
+   "result": "PASS"
+  },
+  {
+   "check_id": "NODE-COUNT",
+   "description": "合并节点=17",
+   "result": "PASS"
+  },
+  {
+   "check_id": "NODE-UNIQUE",
+   "description": "节点 ID 唯一",
+   "result": "PASS"
+  },
+  {
+   "check_id": "NODE-COVER",
+   "description": "覆盖 001–017 连续",
+   "result": "PASS"
+  },
+  {
+   "check_id": "EDGE-COUNT",
+   "description": "合并边=111（109 原边+2 跨包）",
+   "result": "PASS"
+  },
+  {
+   "check_id": "EDGE-UNIQUE",
+   "description": "边 ID 唯一",
+   "result": "PASS"
+  },
+  {
+   "check_id": "EDGE-REF",
+   "description": "所有知识边端点可解析",
+   "result": "PASS"
+  },
+  {
+   "check_id": "DEP-RESOLVED",
+   "description": "2 条跨包依赖全部已解析",
+   "result": "PASS"
+  },
+  {
+   "check_id": "GAP-COUNT",
+   "description": "缺口=34（12+12+10）",
+   "result": "PASS"
+  },
+  {
+   "check_id": "NO-ASSET-COPY",
+   "description": "只建索引，不复制资产",
+   "result": "PASS"
+  }
+ ],
+ "status": "MERGED_INDEX_ONLY_NOT_REVIEWED"
+}
