@@ -8,6 +8,8 @@ vi.mock('./auth', () => ({ authApi: { receipt: vi.fn() } }))
 const key = '01010101010101010101010101010101'
 const registration = { command: 'register', key } as const
 const login = { command: 'login', key } as const
+const issue = { command: 'issue', key } as const
+const verify = { command: 'verify', key } as const
 const receipt: ReceiptResponse = {
   request_id: 'request',
   command: 'register',
@@ -54,7 +56,7 @@ describe('authentication receipts', () => {
       .mockResolvedValueOnce({ ...receipt, state: 'REJECTED', result_code: 'PROOF_INVALID', original_http_status: 401 })
     expect(await checkAuthReceipt(registration)).toEqual({ state: 'UNKNOWN' })
     expect(await checkAuthReceipt(registration)).toEqual({ state: 'UNAVAILABLE' })
-    expect(await checkAuthReceipt(registration)).toEqual({ state: 'REJECTED' })
+    expect(await checkAuthReceipt(registration)).toEqual({ state: 'REJECTED', code: 'PROOF_INVALID' })
   })
 
   it('distinguishes the original active session from needing fresh credentials', async () => {
@@ -67,5 +69,32 @@ describe('authentication receipts', () => {
     expect(authApi.receipt).toHaveBeenCalledWith(key, 'login')
     expect(await checkAuthReceipt(login)).toEqual({ state: 'REAUTH_REQUIRED' })
     expect(await checkAuthReceipt(login)).toEqual({ state: 'REPLACEMENT_REQUIRED' })
+  })
+
+  it('recovers an accepted challenge only from its command and 202 receipt', async () => {
+    const accepted = { ...receipt, command: 'issue', state: 'ACCEPTED', original_http_status: 202,
+      result_code: 'ACCEPTED', result_ref: 'original-challenge' } as const
+    savePendingAuth('issue', key)
+    expect(pendingAuth()).toEqual(issue)
+    expect(Object.values(sessionStorage)).toEqual([key])
+    vi.mocked(authApi.receipt)
+      .mockResolvedValueOnce({ ...accepted, state: 'UNKNOWN' })
+      .mockResolvedValueOnce({ ...accepted, result_ref: null })
+      .mockResolvedValueOnce(accepted)
+    expect(await checkAuthReceipt(issue)).toEqual({ state: 'UNKNOWN' })
+    expect(await checkAuthReceipt(issue)).toEqual({ state: 'UNKNOWN' })
+    expect(await checkAuthReceipt(issue)).toEqual({ state: 'ISSUED', challengeId: 'original-challenge' })
+    expect(authApi.receipt).toHaveBeenCalledWith(key, 'issue')
+  })
+
+  it('uses verification receipts only to distinguish rejection from fresh authentication', async () => {
+    const verified = { ...receipt, command: 'verify', result_code: 'LOGIN', original_http_status: 200 } as const
+    vi.mocked(authApi.receipt)
+      .mockResolvedValueOnce({ ...verified, state: 'REJECTED', result_code: 'INVALID_CODE', original_http_status: 401 })
+      .mockResolvedValueOnce({ ...verified, result_code: 'CONFIRM_CREATE_OR_BIND' })
+      .mockResolvedValueOnce(verified)
+    expect(await checkAuthReceipt(verify)).toEqual({ state: 'REJECTED', code: 'INVALID_CODE' })
+    expect(await checkAuthReceipt(verify)).toEqual({ state: 'REAUTH_REQUIRED' })
+    expect(await checkAuthReceipt(verify)).toEqual({ state: 'REAUTH_REQUIRED' })
   })
 })

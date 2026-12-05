@@ -82,16 +82,16 @@ export interface DevMailboxDelivery {
 export const authApi = {
   bootstrap: () => request<BootstrapResponse>('/auth/bootstrap'),
 
-  issue: (email: string) =>
+  issue: (email: string, requestKey: string) =>
     request<IssueResponse>('/auth/email/challenges', {
       method: 'POST',
-      body: { email, purpose: 'IDENTITY_DISCOVERY', request_key: newRequestKey() },
+      body: { email, purpose: 'IDENTITY_DISCOVERY', request_key: requestKey },
     }),
 
-  verify: (challengeId: string, code: string) =>
+  verify: (challengeId: string, code: string, requestKey: string) =>
     request<VerifyResponse>(`/auth/email/challenges/${challengeId}/verify`, {
       method: 'POST',
-      body: { code, request_key: newRequestKey() },
+      body: { code, request_key: requestKey },
     }),
 
   register: (proofRef: string, terms: string, privacy: string, csrf: string, requestKey: string) =>

@@ -3,7 +3,7 @@ import { computed, onMounted, reactive, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import OtpInput from '../components/OtpInput.vue'
 import StatePanel from '../components/StatePanel.vue'
-import { authApi, type DevMailboxDelivery } from '../api/auth'
+import { authApi, type DevMailboxDelivery, type IssueResponse } from '../api/auth'
 import { ApiError, describeError, newRequestKey } from '../api/http'
 import { checkAuthReceipt, pendingAuth, savePendingAuth, type RecoverableAuthCommand } from '../api/auth-receipt'
 import { useSessionStore } from '../stores/session'
@@ -25,8 +25,10 @@ const busy = ref(false)
 const error = ref('')
 const notice = ref('')
 const pendingRequest = ref(pendingAuth())
-const pendingLabel = computed(() => pendingRequest.value?.command === 'login' ? '登录' : '注册')
+const recoveryLabels = { issue: '验证码发送', verify: '验证码验证', login: '登录', register: '注册' }
+const pendingLabel = computed(() => pendingRequest.value ? recoveryLabels[pendingRequest.value.command] : '')
 const receiptUnavailable = ref(false)
+const acceptedChallengeId = ref('')
 const resendInSeconds = ref(0)
 /** Present only when Core runs with the simulated mailbox enabled; otherwise []. */
 const devMailbox = ref<DevMailboxDelivery[]>([])
@@ -51,7 +53,7 @@ async function refreshDevMailbox() {
 
 const emailValid = computed(() => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim()))
 const canSend = computed(() => emailValid.value && !busy.value)
-const canVerify = computed(() => code.value.length === 6 && !busy.value)
+const canVerify = computed(() => code.value.length === 6 && !busy.value && !pendingRequest.value)
 const canRegister = computed(() => acceptedTerms.value && !busy.value && !pendingRequest.value)
 
 const form = reactive({ email: '' })
@@ -100,27 +102,76 @@ function startResendCountdown(seconds: number) {
 }
 
 async function sendCode() {
+  if (!canSend.value || pendingRequest.value) return
   error.value = ''
   notice.value = ''
   busy.value = true
   try {
-    const response = await authApi.issue(email.value.trim())
-    challengeId.value = response.challenge_id
-    form.email = email.value.trim()
-    code.value = ''
-    step.value = 'code'
-    notice.value = ''
-    void refreshDevMailbox()
-    const seconds = Math.max(0, Math.round((new Date(response.resend_at).getTime() - Date.now()) / 1000))
-    startResendCountdown(seconds)
+    // Obtain the browser credential before dispatch so a lost response cannot also lose the binding.
+    await session.ensureCsrf()
+    const submittedEmail = email.value.trim()
+    const key = newRequestKey()
+    setPendingRequest('issue', key)
+    const response = await authApi.issue(submittedEmail, key)
+    if (!showIssuedChallenge(response, submittedEmail)) await recoverAuth()
   } catch (err) {
+    if (pendingRequest.value && needsAuthReceipt(err)) {
+      await recoverAuth()
+      return
+    }
+    setPendingRequest('issue', null)
     error.value = explain(err)
   } finally {
     busy.value = false
   }
 }
 
+function showIssuedChallenge(response: IssueResponse, submittedEmail: string) {
+  const resendAt = Date.parse(response?.resend_at)
+  if (response?.state !== 'ACCEPTED' || !response.challenge_id
+      || !Number.isFinite(resendAt) || !Number.isFinite(Date.parse(response.expires_at))) return false
+  setPendingRequest('issue', null)
+  challengeId.value = response.challenge_id
+  form.email = submittedEmail
+  code.value = ''
+  step.value = 'code'
+  notice.value = ''
+  startResendCountdown(Math.max(0, Math.ceil((resendAt - Date.now()) / 1000)))
+  void refreshDevMailbox()
+  return true
+}
+
+async function resumeIssuedChallenge() {
+  const request = pendingRequest.value
+  if (request?.command !== 'issue' || !acceptedChallengeId.value || !canSend.value) return
+  const submittedEmail = email.value.trim()
+  busy.value = true
+  error.value = ''
+  try {
+    const result = await authApi.issue(submittedEmail, request.key)
+    if (result?.challenge_id === acceptedChallengeId.value && Date.parse(result.expires_at) <= Date.now()) {
+      setPendingRequest('issue', null)
+      backToEmail()
+      error.value = '原验证码已过期，请重新获取。'
+    } else if (result?.challenge_id !== acceptedChallengeId.value || !showIssuedChallenge(result, submittedEmail)) {
+      error.value = '暂时无法恢复原验证码，请稍后重试。'
+    }
+  } catch (err) {
+    if (err instanceof ApiError && err.code === 'IDEMPOTENCY_KEY_REUSED') {
+      error.value = '请填写此次发送验证码时使用的邮箱。'
+    } else if (err instanceof ApiError && err.code === 'RECEIPT_NOT_FOUND') {
+      acceptedChallengeId.value = ''
+      receiptUnavailable.value = true
+    } else {
+      error.value = explain(err)
+    }
+  } finally {
+    busy.value = false
+  }
+}
+
 async function verifyCode() {
+  if (!canVerify.value) return
   error.value = ''
   notice.value = ''
   if (!challengeId.value) {
@@ -129,7 +180,16 @@ async function verifyCode() {
   }
   busy.value = true
   try {
-    const response = await authApi.verify(challengeId.value, code.value)
+    const key = newRequestKey()
+    setPendingRequest('verify', key)
+    const response = await authApi.verify(challengeId.value, code.value, key)
+    if (!response?.proof_ref || !['LOGIN', 'CONFIRM_CREATE_OR_BIND'].includes(response.next)) {
+      code.value = ''
+      await recoverAuth()
+      return
+    }
+    setPendingRequest('verify', null)
+    code.value = ''
     proofRef.value = response.proof_ref
     if (response.next === 'CONFIRM_CREATE_OR_BIND') {
       step.value = 'register'
@@ -138,6 +198,12 @@ async function verifyCode() {
       await requestLogin()
     }
   } catch (err) {
+    code.value = ''
+    if (pendingRequest.value?.command === 'verify' && needsAuthReceipt(err)) {
+      await recoverAuth()
+      return
+    }
+    setPendingRequest('verify', null)
     if (err instanceof ApiError &&
         ['CHALLENGE_EXPIRED', 'TOO_MANY_ATTEMPTS', 'REAUTH_REQUIRED'].includes(err.code)) backToEmail()
     error.value = explain(err)
@@ -149,6 +215,7 @@ async function verifyCode() {
 function setPendingRequest(command: RecoverableAuthCommand, key: string | null) {
   pendingRequest.value = key ? { command, key } : null
   receiptUnavailable.value = false
+  acceptedChallengeId.value = ''
   savePendingAuth(command, key)
 }
 
@@ -163,6 +230,11 @@ async function recoverAuth() {
   busy.value = true
   try {
     const result = await checkAuthReceipt(request)
+    acceptedChallengeId.value = result.state === 'ISSUED' ? result.challengeId : ''
+    if (result.state === 'ISSUED') {
+      receiptUnavailable.value = false
+      return
+    }
     if (result.state === 'UNKNOWN' || result.state === 'UNAVAILABLE') {
       receiptUnavailable.value = result.state === 'UNAVAILABLE'
       return
@@ -176,6 +248,11 @@ async function recoverAuth() {
     }
     const label = pendingLabel.value
     setPendingRequest(request.command, null)
+    if (request.command === 'verify' && result.state === 'REJECTED'
+        && result.code === 'INVALID_CODE' && challengeId.value) {
+      error.value = '验证码不正确，请核对后重试。'
+      return
+    }
     backToEmail()
     switch (result.state) {
       case 'CREATED':
@@ -191,6 +268,10 @@ async function recoverAuth() {
         notice.value = '本次登录需要选择要替换的设备。请重新验证邮箱以继续。'
         break
       case 'REAUTH_REQUIRED':
+        notice.value = request.command === 'verify'
+          ? '原验证码已验证，请获取新验证码以继续。'
+          : '原登录已处理。请重新验证邮箱以继续使用该账号。'
+        break
       case 'SESSION_CREATED':
         notice.value = '原登录已处理。请重新验证邮箱以继续使用该账号。'
         break
@@ -329,11 +410,21 @@ onMounted(() => {
         <StatePanel
           :state="busy ? 'loading' : 'disabled'"
           :title="busy ? '正在确认' : `${pendingLabel}结果待确认`"
-          :message="receiptUnavailable
-            ? '当前浏览器无法查到原回执。可以重新验证邮箱，继续登录或注册。'
-            : '请查询原请求的服务端结果。'"
+          :message="acceptedChallengeId
+            ? '服务端已接受发送请求。请输入原邮箱以继续使用这次验证码。'
+            : receiptUnavailable
+              ? '当前浏览器无法查到原回执。可以重新验证邮箱，继续登录或注册。'
+              : '请查询原请求的服务端结果。'"
         />
-        <div class="row-between">
+        <form v-if="acceptedChallengeId" class="form" @submit.prevent="resumeIssuedChallenge">
+          <label class="field">
+            <span class="field-label">原邮箱地址</span>
+            <input v-model="email" class="input" type="email" inputmode="email" autocomplete="email" :disabled="busy" required />
+          </label>
+          <StatePanel v-if="error" state="error" :message="error" @retry="error = ''" />
+          <button class="btn btn-primary" type="submit" :disabled="!canSend">恢复原验证码</button>
+        </form>
+        <div v-else class="row-between">
           <button class="btn btn-primary" type="button" :disabled="busy" @click="recoverAuth">查询{{ pendingLabel }}结果</button>
           <button v-if="receiptUnavailable" class="btn btn-ghost" type="button" :disabled="busy" @click="restartAfterUnavailableReceipt">
             重新验证邮箱
