@@ -320,6 +320,8 @@
       "code_sources": [
         "apps/core/src/main/java/com/studyweave/plan/PlanService.java",
         "apps/core/src/main/resources/db/migration-a1/V19__plan_reporting_timezone.sql",
+        "apps/core/src/main/resources/db/migration-a1/V20__plan_completion_receipt_state.sql",
+        "apps/web/src/stores/plan.ts",
         "apps/web/src/views/PlanView.vue"
       ],
       "test_sources": [
@@ -368,7 +370,8 @@
       ],
       "test_sources": [
         "apps/core/src/test/java/com/studyweave/plan/PlanCapacityTest.java",
-        "apps/core/src/test/java/com/studyweave/plan/PlanEvidenceIntegrationTest.java"
+        "apps/core/src/test/java/com/studyweave/plan/PlanEvidenceIntegrationTest.java",
+        "apps/web/src/stores/plan.test.ts"
       ],
       "evidence_commit": "864caa47945c953c01cb44a641c0732d002f5389",
       "whole_task_tests": "PARTIAL",
@@ -394,10 +397,10 @@
       "test_sources": [
         "apps/core/src/test/java/com/studyweave/plan/PlanEvidenceIntegrationTest.java"
       ],
-      "evidence_commit": "432a97656d3be2f8b6997b15a79d96aa0932a3eb",
+      "evidence_commit": "ffacb8e83697ad5faa1b51b7d0be75c4dea60dc1",
       "whole_task_tests": "PARTIAL",
       "independent_acceptance": "NOT_RUN",
-      "remaining": "R8-13 的报表时区、计划归属与任务完成日已通过真实浏览器及隔离 MySQL 开发自测。今日计划恢复、任务调度、完整学习区间与独立验收待完成。详见 project-management/c6/09-R8-13-REPORT-DATES.md。"
+      "remaining": "R8-13 日期口径与 R8-03 任务完成回执恢复已通过真实浏览器及隔离 MySQL 开发自测。完整今日计划恢复、任务调度、学习区间与独立验收仍待完成。详见 project-management/c6/09-R8-13-REPORT-DATES.md 和 project-management/c6/10-R8-03-PLAN-RECEIPTS.md。"
     },
     {
       "task_id": "PLAN-05",
@@ -424,7 +427,7 @@
       "evidence_commit": "b3c85514962b000abc66a4a7f9ada5001c7bbe0f",
       "whole_task_tests": "PARTIAL",
       "independent_acceptance": "NOT_RUN",
-      "remaining": "R8-07 已通过前端单元及真实浏览器开发者验证。R8-13 保留未确认学习日期的登记时长。服务端权威计时与未决恢复、跨端同步和独立复验待完成。详见 project-management/c6/08-R8-07-FOCUS-CLOCK.md 和 project-management/c6/09-R8-13-REPORT-DATES.md。"
+      "remaining": "R8-07 已验证浏览器计时与恢复，R8-13 保留待核日期的登记时长，R8-03 已真实验证任务确认后只消费对应计时证据。权威计时会话、跨端同步和独立复验待完成。详见 project-management/c6/08-R8-07-FOCUS-CLOCK.md 和 project-management/c6/10-R8-03-PLAN-RECEIPTS.md。"
     },
     {
       "task_id": "PLAN-06",
