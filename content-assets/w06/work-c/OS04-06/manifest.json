@@ -1,0 +1,82 @@
+{
+ "schema": "studyweave-batch-manifest/v1.0",
+ "batch": "W06",
+ "subject": "OS04-06",
+ "root": "content-assets/w06/work-c/OS04-06",
+ "producer": "Doubao-Work-C",
+ "status": "CONSOLIDATION_FORMAT_OK / WORK_B_PENDING / NOT_REVIEWED / NOT_IMPORTABLE",
+ "file_count": 13,
+ "total_bytes": 57095,
+ "files": [
+  {
+   "path": "BATCH-RECORD.json",
+   "bytes": 2219,
+   "sha256": "88ed2b5eafbfb74fe1beed890663be5a41b7b2b5ea886d444ca92c60fd9a20e5"
+  },
+  {
+   "path": "HANDOFF-TO-CODEX.md",
+   "bytes": 3090,
+   "sha256": "8394b6bcdb9986217122a3f0b4610d24a4993fdb07851186c876eb4d93d7d1f8"
+  },
+  {
+   "path": "README.md",
+   "bytes": 3940,
+   "sha256": "525387c66bf7819356b1d1be99fc5b0ace7d3c2d87a52b2f667b6dd5ebb233f1"
+  },
+  {
+   "path": "contracts/status-registry.csv",
+   "bytes": 1311,
+   "sha256": "87c7539eae6dc46e27c075788f9395d3a5072b1cbb6cd1928419f373d0256a53"
+  },
+  {
+   "path": "graph/merged-edges.csv",
+   "bytes": 10247,
+   "sha256": "13cf0a8945100622ff7660aa5fc94a92575c898edf35e4b654f7b5ecb695daef"
+  },
+  {
+   "path": "graph/merged-nodes.csv",
+   "bytes": 5785,
+   "sha256": "ddce7a3574963189458d76e6bf70ecf527051014c849e12a96ee9d8f736cda3e"
+  },
+  {
+   "path": "graph/pending-relations.csv",
+   "bytes": 74,
+   "sha256": "e9f379b26a4f6ac944252e95da412ccece9593300d8562f7b5af57f07779fadd"
+  },
+  {
+   "path": "index/knowledge-index.csv",
+   "bytes": 5803,
+   "sha256": "e41252edb44dc74f0fa3d6b924c210f9c4d2596a40b52c104dca964bd18ef80c"
+  },
+  {
+   "path": "index/package-index.csv",
+   "bytes": 1448,
+   "sha256": "3cda65d95b8a5a74e8f222d6ec4b43e8667f76a8082dd2e749559c9e9b5749bd"
+  },
+  {
+   "path": "inventory/consolidated-gap-register.csv",
+   "bytes": 17459,
+   "sha256": "a02d55423bc554a6df63f7fdf07a4336f826035ba3c19b48ffc6aaaa92f11cbc"
+  },
+  {
+   "path": "inventory/cross-package-dependencies.csv",
+   "bytes": 2429,
+   "sha256": "b400e060be67688fcbcc6b668160fba48509422bfd263136e7bb3633d2a9346c"
+  },
+  {
+   "path": "quality/consolidation-validation.json",
+   "bytes": 1530,
+   "sha256": "081dcb78218423a114d02ab484758805e3c7809fca5120575014fd4e4f1c4253"
+  },
+  {
+   "path": "quality/quality-report.md",
+   "bytes": 1760,
+   "sha256": "6cd7d6fe5401e6a4db5c12e8604a9508eee9f416d15ee7a63e0bece14d3b1f67"
+  }
+ ],
+ "excludes": [
+  "manifest.json",
+  "SHA256SUMS.txt"
+ ],
+ "note": "合并索引包；不复制六个源包资产。manifest 与 SHA256SUMS 自身不计入文件数/字节数。"
+}
