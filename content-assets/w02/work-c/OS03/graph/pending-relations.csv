@@ -1,0 +1,7 @@
+pending_id,from_id,target_chapter,target_topic,target_knowledge_id,relation_type,direction,rationale,evidence_ref,status,action
+P-OS03-001,K-OS03-006,OS03,生产者-消费者,K-OS03-007,应用,DIRECTED,PV 是经典同步问题的工具；目标节点未生产,W01A-OS03-018..020,TARGET_NOT_PRODUCED,保留引用；W02b/W02c 生产后解析，不创建伪造节点
+P-OS03-002,K-OS03-006,OS03,读者-写者,K-OS03-008,应用,DIRECTED,读写锁/信号量组合；目标节点未生产,W01A-OS03-021..023,TARGET_NOT_PRODUCED,保留引用；W02b/W02c 生产后解析，不创建伪造节点
+P-OS03-003,K-OS03-006,OS03,哲学家进餐,K-OS03-009,应用,DIRECTED,破环策略依赖 PV；目标节点未生产,W01A-OS03-024..026,TARGET_NOT_PRODUCED,保留引用；W02b/W02c 生产后解析，不创建伪造节点
+P-OS03-004,K-OS03-006,OS03,管程,K-OS03-010,概念对比,BIDIRECTIONAL,管程封装互斥与条件变量；目标节点未生产,W01A-OS03-027..029,TARGET_NOT_PRODUCED,保留引用；W02b/W02c 生产后解析，不创建伪造节点
+P-OS03-005,K-OS03-006,OS03,条件变量,K-OS03-011,应用,DIRECTED,条件变量与信号量的等待/唤醒语义对比；目标节点未生产,W01A-OS03-030..032,TARGET_NOT_PRODUCED,保留引用；W02b/W02c 生产后解析，不创建伪造节点
+P-OS03-006,K-OS03-012,OS03,资源分配图,K-OS03-013,应用,DIRECTED,死锁四条件到资源分配图；两个节点均未生产,W01A-OS03-033..035,TARGET_NOT_PRODUCED,保留引用；W02b/W02c 生产后解析，不创建伪造节点

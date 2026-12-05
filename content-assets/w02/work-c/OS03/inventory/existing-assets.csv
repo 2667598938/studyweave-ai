@@ -1,0 +1,61 @@
+knowledge_id,knowledge_title,teach_order,asset_type,legacy_id,path_or_ref,exists,已存在,内容不完整,格式不完整,存在逻辑问题,需要重新设计,需要真实计算验证,不适合动画或实验,需要工程实现,尚未制作,已产生参考实现但未独立验收,primary_status,work_b_dependency,note
+K-OS03-001,临界资源与临界区,1,教学正文,W01A-OS03-001,content-assets/w02/work-b/OS03/lessons/K-OS03-001.md（PENDING）,否,否,否,否,否,否,否,否,否,是,否,待 Work B 正文,PENDING_K-OS03_BODY,Work B W02 尚未推送；本行只登记依赖
+K-OS03-001,临界资源与临界区,1,公式,W01A-OS03-001,content-assets/w02/work-b/OS03/formula/formulas.json（PENDING）,否,否,否,否,否,否,否,否,否,是,否,待 Work B 正文,PENDING_K-OS03_BODY,Work B W02 尚未推送；本行只登记依赖
+K-OS03-001,临界资源与临界区,1,例题,W01A-OS03-001,content-assets/w02/work-b/OS03/examples/examples.json（PENDING）,否,否,否,否,否,否,否,否,否,是,否,待 Work B 正文,PENDING_K-OS03_BODY,Work B W02 尚未推送；本行只登记依赖
+K-OS03-001,临界资源与临界区,1,动画,W01A-OS03-001,animations/storyboards/AN-OS03-001.md,否,否,是,否,否,否,是,否,是,否,是,W02 预设计已产出；待 B 正文对齐,ALIGN_AFTER_W02_B,设计稿/参考稿，未渲染、未运行、未审核
+K-OS03-001,临界资源与临界区,1,实验,W01A-OS03-001,experiments/guides/EX-OS03-001.md,否,否,是,否,否,否,是,否,是,否,是,W02 预设计已产出；待 B 正文对齐,ALIGN_AFTER_W02_B,设计稿/参考稿，未渲染、未运行、未审核
+K-OS03-001,临界资源与临界区,1,视频,W01A-OS03-001,videos/scripts/VD-OS03-001.md,否,否,是,否,否,否,否,否,是,否,是,W02 预设计已产出；待 B 正文对齐,ALIGN_AFTER_W02_B,设计稿/参考稿，未渲染、未运行、未审核
+K-OS03-001,临界资源与临界区,1,题库,W01A-OS03-001,questions/questions-revised.jsonl,否,否,是,否,否,否,否,否,否,否,是,W02 预设计已产出；待 B 正文对齐,ALIGN_AFTER_W02_B,设计稿/参考稿，未渲染、未运行、未审核
+K-OS03-001,临界资源与临界区,1,图谱,W01A-OS03-001,graph/nodes.csv,否,否,是,否,否,否,否,否,否,否,是,W02 预设计已产出；待 B 正文对齐,ALIGN_AFTER_W02_B,设计稿/参考稿，未渲染、未运行、未审核
+K-OS03-001,临界资源与临界区,1,评测,W01A-OS03-001,assessment/blueprint.csv,否,否,是,否,否,否,否,否,否,否,是,W02 预设计已产出；待 B 正文对齐,ALIGN_AFTER_W02_B,设计稿/参考稿，未渲染、未运行、未审核
+K-OS03-001,临界资源与临界区,1,AI教学,W01A-OS03-001,ai-teaching/scaffolded-hints.jsonl,否,否,是,否,否,否,否,否,否,否,是,W02 预设计已产出；待 B 正文对齐,ALIGN_AFTER_W02_B,设计稿/参考稿，未渲染、未运行、未审核
+K-OS03-002,互斥四原则,2,教学正文,W01A-OS03-002,content-assets/w02/work-b/OS03/lessons/K-OS03-002.md（PENDING）,否,否,否,否,否,否,否,否,否,是,否,待 Work B 正文,PENDING_K-OS03_BODY,Work B W02 尚未推送；本行只登记依赖
+K-OS03-002,互斥四原则,2,公式,W01A-OS03-002,content-assets/w02/work-b/OS03/formula/formulas.json（PENDING）,否,否,否,否,否,否,否,否,否,是,否,待 Work B 正文,PENDING_K-OS03_BODY,Work B W02 尚未推送；本行只登记依赖
+K-OS03-002,互斥四原则,2,例题,W01A-OS03-002,content-assets/w02/work-b/OS03/examples/examples.json（PENDING）,否,否,否,否,否,否,否,否,否,是,否,待 Work B 正文,PENDING_K-OS03_BODY,Work B W02 尚未推送；本行只登记依赖
+K-OS03-002,互斥四原则,2,动画,W01A-OS03-002,animations/storyboards/AN-OS03-002.md,否,否,是,否,否,否,是,否,是,否,是,W02 预设计已产出；待 B 正文对齐,ALIGN_AFTER_W02_B,设计稿/参考稿，未渲染、未运行、未审核
+K-OS03-002,互斥四原则,2,实验,W01A-OS03-002,experiments/guides/EX-OS03-002.md,否,否,是,否,否,否,是,否,是,否,是,W02 预设计已产出；待 B 正文对齐,ALIGN_AFTER_W02_B,设计稿/参考稿，未渲染、未运行、未审核
+K-OS03-002,互斥四原则,2,视频,W01A-OS03-002,videos/scripts/VD-OS03-002.md,否,否,是,否,否,否,否,否,是,否,是,W02 预设计已产出；待 B 正文对齐,ALIGN_AFTER_W02_B,设计稿/参考稿，未渲染、未运行、未审核
+K-OS03-002,互斥四原则,2,题库,W01A-OS03-002,questions/questions-revised.jsonl,否,否,是,否,否,否,否,否,否,否,是,W02 预设计已产出；待 B 正文对齐,ALIGN_AFTER_W02_B,设计稿/参考稿，未渲染、未运行、未审核
+K-OS03-002,互斥四原则,2,图谱,W01A-OS03-002,graph/nodes.csv,否,否,是,否,否,否,否,否,否,否,是,W02 预设计已产出；待 B 正文对齐,ALIGN_AFTER_W02_B,设计稿/参考稿，未渲染、未运行、未审核
+K-OS03-002,互斥四原则,2,评测,W01A-OS03-002,assessment/blueprint.csv,否,否,是,否,否,否,否,否,否,否,是,W02 预设计已产出；待 B 正文对齐,ALIGN_AFTER_W02_B,设计稿/参考稿，未渲染、未运行、未审核
+K-OS03-002,互斥四原则,2,AI教学,W01A-OS03-002,ai-teaching/scaffolded-hints.jsonl,否,否,是,否,否,否,否,否,否,否,是,W02 预设计已产出；待 B 正文对齐,ALIGN_AFTER_W02_B,设计稿/参考稿，未渲染、未运行、未审核
+K-OS03-003,软件互斥方法,3,教学正文,W01A-OS03-003,content-assets/w02/work-b/OS03/lessons/K-OS03-003.md（PENDING）,否,否,否,否,否,否,否,否,否,是,否,待 Work B 正文,PENDING_K-OS03_BODY,Work B W02 尚未推送；本行只登记依赖
+K-OS03-003,软件互斥方法,3,公式,W01A-OS03-003,content-assets/w02/work-b/OS03/formula/formulas.json（PENDING）,否,否,否,否,否,否,否,否,否,是,否,待 Work B 正文,PENDING_K-OS03_BODY,Work B W02 尚未推送；本行只登记依赖
+K-OS03-003,软件互斥方法,3,例题,W01A-OS03-003,content-assets/w02/work-b/OS03/examples/examples.json（PENDING）,否,否,否,否,否,否,否,否,否,是,否,待 Work B 正文,PENDING_K-OS03_BODY,Work B W02 尚未推送；本行只登记依赖
+K-OS03-003,软件互斥方法,3,动画,W01A-OS03-003,animations/storyboards/AN-OS03-003.md,否,否,是,否,否,否,是,否,是,否,是,W02 预设计已产出；待 B 正文对齐,ALIGN_AFTER_W02_B,设计稿/参考稿，未渲染、未运行、未审核
+K-OS03-003,软件互斥方法,3,实验,W01A-OS03-003,experiments/guides/EX-OS03-003.md,否,否,是,否,否,否,是,否,是,否,是,W02 预设计已产出；待 B 正文对齐,ALIGN_AFTER_W02_B,设计稿/参考稿，未渲染、未运行、未审核
+K-OS03-003,软件互斥方法,3,视频,W01A-OS03-003,videos/scripts/VD-OS03-003.md,否,否,是,否,否,否,否,否,是,否,是,W02 预设计已产出；待 B 正文对齐,ALIGN_AFTER_W02_B,设计稿/参考稿，未渲染、未运行、未审核
+K-OS03-003,软件互斥方法,3,题库,W01A-OS03-003,questions/questions-revised.jsonl,否,否,是,否,否,否,否,否,否,否,是,W02 预设计已产出；待 B 正文对齐,ALIGN_AFTER_W02_B,设计稿/参考稿，未渲染、未运行、未审核
+K-OS03-003,软件互斥方法,3,图谱,W01A-OS03-003,graph/nodes.csv,否,否,是,否,否,否,否,否,否,否,是,W02 预设计已产出；待 B 正文对齐,ALIGN_AFTER_W02_B,设计稿/参考稿，未渲染、未运行、未审核
+K-OS03-003,软件互斥方法,3,评测,W01A-OS03-003,assessment/blueprint.csv,否,否,是,否,否,否,否,否,否,否,是,W02 预设计已产出；待 B 正文对齐,ALIGN_AFTER_W02_B,设计稿/参考稿，未渲染、未运行、未审核
+K-OS03-003,软件互斥方法,3,AI教学,W01A-OS03-003,ai-teaching/scaffolded-hints.jsonl,否,否,是,否,否,否,否,否,否,否,是,W02 预设计已产出；待 B 正文对齐,ALIGN_AFTER_W02_B,设计稿/参考稿，未渲染、未运行、未审核
+K-OS03-004,硬件原子指令,4,教学正文,W01A-OS03-004,content-assets/w02/work-b/OS03/lessons/K-OS03-004.md（PENDING）,否,否,否,否,否,否,否,否,否,是,否,待 Work B 正文,PENDING_K-OS03_BODY,Work B W02 尚未推送；本行只登记依赖
+K-OS03-004,硬件原子指令,4,公式,W01A-OS03-004,content-assets/w02/work-b/OS03/formula/formulas.json（PENDING）,否,否,否,否,否,否,否,否,否,是,否,待 Work B 正文,PENDING_K-OS03_BODY,Work B W02 尚未推送；本行只登记依赖
+K-OS03-004,硬件原子指令,4,例题,W01A-OS03-004,content-assets/w02/work-b/OS03/examples/examples.json（PENDING）,否,否,否,否,否,否,否,否,否,是,否,待 Work B 正文,PENDING_K-OS03_BODY,Work B W02 尚未推送；本行只登记依赖
+K-OS03-004,硬件原子指令,4,动画,W01A-OS03-004,animations/storyboards/AN-OS03-004.md,否,否,是,否,否,否,是,否,是,否,是,W02 预设计已产出；待 B 正文对齐,ALIGN_AFTER_W02_B,设计稿/参考稿，未渲染、未运行、未审核
+K-OS03-004,硬件原子指令,4,实验,W01A-OS03-004,experiments/guides/EX-OS03-004.md,否,否,是,否,否,否,是,否,是,否,是,W02 预设计已产出；待 B 正文对齐,ALIGN_AFTER_W02_B,设计稿/参考稿，未渲染、未运行、未审核
+K-OS03-004,硬件原子指令,4,视频,W01A-OS03-004,videos/scripts/VD-OS03-004.md,否,否,是,否,否,否,否,否,是,否,是,W02 预设计已产出；待 B 正文对齐,ALIGN_AFTER_W02_B,设计稿/参考稿，未渲染、未运行、未审核
+K-OS03-004,硬件原子指令,4,题库,W01A-OS03-004,questions/questions-revised.jsonl,否,否,是,否,否,否,否,否,否,否,是,W02 预设计已产出；待 B 正文对齐,ALIGN_AFTER_W02_B,设计稿/参考稿，未渲染、未运行、未审核
+K-OS03-004,硬件原子指令,4,图谱,W01A-OS03-004,graph/nodes.csv,否,否,是,否,否,否,否,否,否,否,是,W02 预设计已产出；待 B 正文对齐,ALIGN_AFTER_W02_B,设计稿/参考稿，未渲染、未运行、未审核
+K-OS03-004,硬件原子指令,4,评测,W01A-OS03-004,assessment/blueprint.csv,否,否,是,否,否,否,否,否,否,否,是,W02 预设计已产出；待 B 正文对齐,ALIGN_AFTER_W02_B,设计稿/参考稿，未渲染、未运行、未审核
+K-OS03-004,硬件原子指令,4,AI教学,W01A-OS03-004,ai-teaching/scaffolded-hints.jsonl,否,否,是,否,否,否,否,否,否,否,是,W02 预设计已产出；待 B 正文对齐,ALIGN_AFTER_W02_B,设计稿/参考稿，未渲染、未运行、未审核
+K-OS03-005,互斥锁,5,教学正文,W01A-OS03-005,content-assets/w02/work-b/OS03/lessons/K-OS03-005.md（PENDING）,否,否,否,否,否,否,否,否,否,是,否,待 Work B 正文,PENDING_K-OS03_BODY,Work B W02 尚未推送；本行只登记依赖
+K-OS03-005,互斥锁,5,公式,W01A-OS03-005,content-assets/w02/work-b/OS03/formula/formulas.json（PENDING）,否,否,否,否,否,否,否,否,否,是,否,待 Work B 正文,PENDING_K-OS03_BODY,Work B W02 尚未推送；本行只登记依赖
+K-OS03-005,互斥锁,5,例题,W01A-OS03-005,content-assets/w02/work-b/OS03/examples/examples.json（PENDING）,否,否,否,否,否,否,否,否,否,是,否,待 Work B 正文,PENDING_K-OS03_BODY,Work B W02 尚未推送；本行只登记依赖
+K-OS03-005,互斥锁,5,动画,W01A-OS03-005,animations/storyboards/AN-OS03-005.md,否,否,是,否,否,否,是,否,是,否,是,W02 预设计已产出；待 B 正文对齐,ALIGN_AFTER_W02_B,设计稿/参考稿，未渲染、未运行、未审核
+K-OS03-005,互斥锁,5,实验,W01A-OS03-005,experiments/guides/EX-OS03-005.md,否,否,是,否,否,否,是,否,是,否,是,W02 预设计已产出；待 B 正文对齐,ALIGN_AFTER_W02_B,设计稿/参考稿，未渲染、未运行、未审核
+K-OS03-005,互斥锁,5,视频,W01A-OS03-005,videos/scripts/VD-OS03-005.md,否,否,是,否,否,否,否,否,是,否,是,W02 预设计已产出；待 B 正文对齐,ALIGN_AFTER_W02_B,设计稿/参考稿，未渲染、未运行、未审核
+K-OS03-005,互斥锁,5,题库,W01A-OS03-005,questions/questions-revised.jsonl,否,否,是,否,否,否,否,否,否,否,是,W02 预设计已产出；待 B 正文对齐,ALIGN_AFTER_W02_B,设计稿/参考稿，未渲染、未运行、未审核
+K-OS03-005,互斥锁,5,图谱,W01A-OS03-005,graph/nodes.csv,否,否,是,否,否,否,否,否,否,否,是,W02 预设计已产出；待 B 正文对齐,ALIGN_AFTER_W02_B,设计稿/参考稿，未渲染、未运行、未审核
+K-OS03-005,互斥锁,5,评测,W01A-OS03-005,assessment/blueprint.csv,否,否,是,否,否,否,否,否,否,否,是,W02 预设计已产出；待 B 正文对齐,ALIGN_AFTER_W02_B,设计稿/参考稿，未渲染、未运行、未审核
+K-OS03-005,互斥锁,5,AI教学,W01A-OS03-005,ai-teaching/scaffolded-hints.jsonl,否,否,是,否,否,否,否,否,否,否,是,W02 预设计已产出；待 B 正文对齐,ALIGN_AFTER_W02_B,设计稿/参考稿，未渲染、未运行、未审核
+K-OS03-006,信号量与 PV 操作,6,教学正文,W01A-OS03-006,content-assets/w02/work-b/OS03/lessons/K-OS03-006.md（PENDING）,否,否,否,否,否,否,否,否,否,是,否,待 Work B 正文,PENDING_K-OS03_BODY,Work B W02 尚未推送；本行只登记依赖
+K-OS03-006,信号量与 PV 操作,6,公式,W01A-OS03-006,content-assets/w02/work-b/OS03/formula/formulas.json（PENDING）,否,否,否,否,否,否,否,否,否,是,否,待 Work B 正文,PENDING_K-OS03_BODY,Work B W02 尚未推送；本行只登记依赖
+K-OS03-006,信号量与 PV 操作,6,例题,W01A-OS03-006,content-assets/w02/work-b/OS03/examples/examples.json（PENDING）,否,否,否,否,否,否,否,否,否,是,否,待 Work B 正文,PENDING_K-OS03_BODY,Work B W02 尚未推送；本行只登记依赖
+K-OS03-006,信号量与 PV 操作,6,动画,W01A-OS03-006,animations/storyboards/AN-OS03-006.md,否,否,是,否,否,否,是,否,是,否,是,W02 预设计已产出；待 B 正文对齐,ALIGN_AFTER_W02_B,设计稿/参考稿，未渲染、未运行、未审核
+K-OS03-006,信号量与 PV 操作,6,实验,W01A-OS03-006,experiments/guides/EX-OS03-006.md,否,否,是,否,否,否,是,否,是,否,是,W02 预设计已产出；待 B 正文对齐,ALIGN_AFTER_W02_B,设计稿/参考稿，未渲染、未运行、未审核
+K-OS03-006,信号量与 PV 操作,6,视频,W01A-OS03-006,videos/scripts/VD-OS03-006.md,否,否,是,否,否,否,否,否,是,否,是,W02 预设计已产出；待 B 正文对齐,ALIGN_AFTER_W02_B,设计稿/参考稿，未渲染、未运行、未审核
+K-OS03-006,信号量与 PV 操作,6,题库,W01A-OS03-006,questions/questions-revised.jsonl,否,否,是,否,否,否,否,否,否,否,是,W02 预设计已产出；待 B 正文对齐,ALIGN_AFTER_W02_B,设计稿/参考稿，未渲染、未运行、未审核
+K-OS03-006,信号量与 PV 操作,6,图谱,W01A-OS03-006,graph/nodes.csv,否,否,是,否,否,否,否,否,否,否,是,W02 预设计已产出；待 B 正文对齐,ALIGN_AFTER_W02_B,设计稿/参考稿，未渲染、未运行、未审核
+K-OS03-006,信号量与 PV 操作,6,评测,W01A-OS03-006,assessment/blueprint.csv,否,否,是,否,否,否,否,否,否,否,是,W02 预设计已产出；待 B 正文对齐,ALIGN_AFTER_W02_B,设计稿/参考稿，未渲染、未运行、未审核
+K-OS03-006,信号量与 PV 操作,6,AI教学,W01A-OS03-006,ai-teaching/scaffolded-hints.jsonl,否,否,是,否,否,否,否,否,否,否,是,W02 预设计已产出；待 B 正文对齐,ALIGN_AFTER_W02_B,设计稿/参考稿，未渲染、未运行、未审核

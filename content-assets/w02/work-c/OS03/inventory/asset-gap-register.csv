@@ -1,0 +1,16 @@
+gap_id,knowledge_id,asset_type,gap_type,description,impact,severity,proposed_action,owner,dependency,status
+GAP-W02-001,ALL,教学正文,DEPENDENCY,Work B 的 OS03 正文尚未推送；001–006 无 B01–B11 块，媒体无法做块级对齐。,所有题解/脚本只能引用 Work A 提纲，不能引用正式正文块。,HIGH,先按 W01A 提纲预设计；Work B 推送后逐条回填 block_id。,Work C + Work B,W02-B,OPEN
+GAP-W02-002,ALL,来源,EVIDENCE,2027 大纲正式原件未取得，只有转载件。,范围结论只能写“据转载件”。,HIGH,购买/获取正式原件；在此之前不改写“官方原件”。,Work A,W01A-SYL-001,OPEN
+GAP-W02-003,K-OS03-001..006,来源,EVIDENCE,汤小丹教材正文未取得，只有目录页码与节级定位。,算法原文/页码无法逐字核验。,HIGH,取得正文或改用 OSTEP 正文级段落并标 locator。,Work A,W01A-SRC-001,OPEN
+GAP-W02-004,K-OS03-001..006,公式,EVIDENCE,公式只有提纲/自推导，未逐条补 source_id + locator。,公式不能进入运行时权威计算。,HIGH,逐条登记 DERIVED/TEXTBOOK_LOCATOR_PENDING。,Work A + Work C,W01A-OS03,OPEN
+GAP-W02-005,K-OS03-001..006,动画,IMPLEMENTATION,6 份分镜与时间轴已产出，0/6 渲染。,无法证明组件可跑、时间轴可同步。,HIGH,Codex 实现组件；逐拍比对 timeline。,Codex,AN-OS03-001..006,OPEN
+GAP-W02-006,K-OS03-001..006,实验,RUNTIME,6 份指导书与 24 个参考用例已产出，0/6 运行。,不能声称“实验已验证”。,HIGH,实现参数校验、状态机、轨迹与容差。,Codex,EX-OS03-001..006,OPEN
+GAP-W02-007,K-OS03-001..006,视频,RUNTIME,6 份脚本与 12 份字幕草稿已产出，0/6 生成。,不能声称“视频已产出”；时间为设计值。,MEDIUM,录制/合成后回填实测时间码。,视频组,VD-OS03-001..006,OPEN
+GAP-W02-008,K-OS03-001..006,题库,REVIEW,24 道原创题已产出，未专家审核、未试测。,难度/区分度/效度未知。,HIGH,双人背靠背审核 + 小样本试测。,学科编辑 + 测评组,Q-OS03-001..006,OPEN
+GAP-W02-009,K-OS03-001..006,图谱,CROSS_CHAPTER,006 到 007/008/009/010/011 的边待目标节点生产。,图谱不能作为正式全图导入。,MEDIUM,保留 pending-relations，不伪造节点。,课程架构组,graph/pending-relations.csv,OPEN
+GAP-W02-010,ALL,导入,CONTRACT,无 blocks 契约、无 scene 子结构、无批量 API。,本包 NOT_IMPORTABLE。,HIGH,先冻结 schema/API，再做单资产注册。,平台组,import/open-issues.md,OPEN
+GAP-W02-011,K-OS03-001..006,题库,ALIGNMENT,题干未绑定 Work B 的 block_id；B 正文推送后可能口径漂移。,题解与正文可能两套口径。,MEDIUM,B 推送后逐题回填 block_id 并做差异审。,Work C,W02-B,OPEN
+GAP-W02-012,K-OS03-002,内容,LOGIC,四原则的“忙则等待/让权等待”易被混为一条；需在正文与题解统一口径。,学生可能把忙等当成必须。,MEDIUM,用“安全/进展/公平/CPU 使用”四维固定解释。,Work B + Work C,K-OS03-002,OPEN
+GAP-W02-013,K-OS03-003,内容,BOUNDARY,Peterson 的两进程/内存序边界需正文明确，否则易被当成通用算法。,迁移题可能误用。,MEDIUM,在 B03 边界段写清 barrier 与两进程限制。,Work B,K-OS03-003,OPEN
+GAP-W02-014,K-OS03-006,内容,DEPENDENCY,007–009 经典问题、010 管程、011 条件变量尚未生产；006 不能单独完成经典问题教学。,同步章教学链不完整。,MEDIUM,W02b 生产 007–011。,Work C,W02b,OPEN
+GAP-W02-015,ALL,质量,PROCESS,本轮为 W02a 预设计，学科审核统一推迟到 55 批后。,不能声称“已验收”。,HIGH,保留 NOT_REVIEWED；集中验收时统一审。,项目所有者,W01–W55,OPEN
