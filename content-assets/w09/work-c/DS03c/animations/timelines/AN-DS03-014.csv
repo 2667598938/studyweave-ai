@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS03-014,B01,0,42,42,初始,n=4,4×4 对称矩阵，a[i][j]=a[j][i]；只需存下三角。,对称省一半。,STEPPABLE,DESIGN_TIMING
+AN-DS03-014,B02,42,85,43,下三角,1+2+3+4,第 0 行 1 个、第 1 行 2 个、第 2 行 3 个、第 3 行 4 个。,按行数递增。,STEPPABLE,DESIGN_TIMING
+AN-DS03-014,B03,85,128,43,公式,4,"k=i(i+1)/2+j（0-based，i≥j）；(2,1)→2×3/2+1=4。",先算行前和。,STEPPABLE,DESIGN_TIMING
+AN-DS03-014,B04,128,170,42,上三角,4,"访问 (1,2) 时 i<j，交换得 (2,1)，k 仍 4。",对称交换。,STEPPABLE,DESIGN_TIMING
+AN-DS03-014,B05,170,212,42,元素数,10,"总数 n(n+1)/2=10；最后一个 (3,3)→9。",10 个槽。,STEPPABLE,DESIGN_TIMING
+AN-DS03-014,B06,212,255,43,访问,O(1),先判 i≥j；否则交换；再映射 k，O(1)。,一次判断。,STEPPABLE,DESIGN_TIMING
+AN-DS03-014,B07,255,298,43,对比,16→10,不压缩要 16 个；压缩 10 个，省 6 个。,约一半。,STEPPABLE,DESIGN_TIMING
+AN-DS03-014,B08,298,340,42,小结,safe,k=i(i+1)/2+j；i<j 交换；总数 n(n+1)/2。,对角线要算。,STEPPABLE,DESIGN_TIMING

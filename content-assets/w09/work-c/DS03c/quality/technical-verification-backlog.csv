@@ -1,0 +1,11 @@
+﻿backlog_id,knowledge_id,issue,impact,severity,action
+TV-W09C-001,ALL,Work B DS03 013–017 正文/公式未推送,block_id 全空,HIGH,Work B 推送后回填
+TV-W09C-002,ALL,教材 §5.2/§5.3 只有目录/样张,公式不能称教材原文,HIGH,Work A 取正文/版本匹配
+TV-W09C-003,K-DS03-013,0-based/1-based 未统一,地址差一个 L,HIGH,Work B 明确口径
+TV-W09C-004,K-DS03-014,对称矩阵行/列存顺序未统一,k 可能不同,MEDIUM,Work B 确认
+TV-W09C-005,K-DS03-015,常数 c 存首/存尾未统一,下标差 1,MEDIUM,Work B 确认
+TV-W09C-006,K-DS03-016,三对角 k=2i+j 与 +1 变体,下标差 1,MEDIUM,Work B 确认
+TV-W09C-007,K-DS03-017,δ 阈值/快速转置无直接文本,口径待复核,HIGH,学科确认
+TV-W09C-008,ALL,5 动画/5 实验/5 视频未实现,无法验收媒体,MEDIUM,实现并留回执
+TV-W09C-009,ALL,20 题/33 边未专家审核,可能争议,HIGH,学科逐题/逐边审
+TV-W09C-010,ALL,导入契约未冻结,NOT_IMPORTABLE,HIGH,工程冻结

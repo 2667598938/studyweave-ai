@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS03-016,B01,0,40,40,初始,n=5,5×5 只在 |i−j|≤1 有非零；其余 0。,三条带。,STEPPABLE,DESIGN_TIMING
+AN-DS03-016,B02,40,80,40,计数,13,第 0 行 2 个、中间 3 行各 3 个、最后 1 行 2 个：2+9+2=13。,3n−2=13。,STEPPABLE,DESIGN_TIMING
+AN-DS03-016,B03,80,120,40,公式,k,"k=2i+j；行 0 占 0,1；行 1 占 2,3,4；行 2 从 5 起。",每行偏移 2。,STEPPABLE,DESIGN_TIMING
+AN-DS03-016,B04,120,160,40,算例,6,"(2,2)→2×2+2=6；(0,1)→1；(4,3)→11。",带内映射。,STEPPABLE,DESIGN_TIMING
+AN-DS03-016,B05,160,200,40,带宽外,0,|i−j|>1 直接返回 0，不查一维数组。,0 不存。,STEPPABLE,DESIGN_TIMING
+AN-DS03-016,B06,200,240,40,边界,edge,n=1 只有 1 个；n=2 有 4 个，3n−2=4。,小 n 也成立。,STEPPABLE,DESIGN_TIMING
+AN-DS03-016,B07,240,280,40,对比,compare,三角矩阵 n(n+1)/2+1；三对角 3n−2，线性增长。,带更窄。,STEPPABLE,DESIGN_TIMING
+AN-DS03-016,B08,280,320,40,小结,safe,k=2i+j、|i−j|≤1；总数 3n−2；带外 0。,别当三角矩阵。,STEPPABLE,DESIGN_TIMING

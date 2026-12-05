@@ -1,0 +1,11 @@
+﻿gap_id,knowledge_id,asset_type,gap_type,description,impact,severity,proposed_action,owner,status
+GAP-W09C-001,ALL,教学正文,DEPENDENCY,Work B 的 DS03 013–017 正文/公式尚未推送；5 个知识点均无块。,题解/脚本无法绑定 block_id,HIGH,先按 W03A 来源图预设计；Work B 推送后回填,Work C + Work B,OPEN
+GAP-W09C-002,ALL,来源,CLUE_ONLY_VERSION_UNMATCHED,教材 §5.2/§5.3 多处只有目录；数组/矩阵公式来自样张，版本未匹配。,不能称“教材原文/正式公式”,HIGH,只作概念/邻近例证；正文到达再复核,Work A,OPEN
+GAP-W09C-003,K-DS03-013,公式,VERSION_MISMATCH,数组地址公式的 0-based/1-based 口径未由 Work B 统一。,学生可能混用偏移,HIGH,公式处明标 0-based；待 Work B 对齐,Work B,OPEN
+GAP-W09C-004,K-DS03-014,公式,STORAGE_ORDER,对称矩阵按行/按列存下三角两种口径并存；本包固定行优先。,与教材/题库可能不一致,MEDIUM,Work B 确认存储顺序,Work B,OPEN
+GAP-W09C-005,K-DS03-015,公式,CONSTANT_SLOT,三角矩阵常数 c 存首/存尾两种写法；本包固定存尾。,下标可能差 1,MEDIUM,Work B 确认 c 位置,Work B,OPEN
+GAP-W09C-006,K-DS03-016,公式,OFFSET_VARIANT,三对角 k=2i+j 与 k=2i+j+1 变体并存；本包固定前者。,一维下标可能差 1,MEDIUM,Work B 确认变体,Work B,OPEN
+GAP-W09C-007,K-DS03-017,公式,SOURCE_GAP,稀疏因子 δ 与三元组表来自样张；转置算法无直接文本。,δ 阈值/转置代价需复核,HIGH,Work B/学科确认,Work B,OPEN
+GAP-W09C-008,ALL,动画/实验/视频,IMPLEMENTATION,5 动画未渲染、5 实验未实现、5 视频未拍摄。,无法验收画面/交互/成片,MEDIUM,按分镜/指导书/脚本实现并留回执,工程/媒体,OPEN
+GAP-W09C-009,ALL,题库/图谱,EXPERT_REVIEW,20 题未专家审核、未试测；33 条边未经学科确认。,可能争议,HIGH,学科专家逐题/逐边审,学科专家,OPEN
+GAP-W09C-010,ALL,导入,CONTRACT,无 blocks/scene/API 契约；DS03 无 Work B 正文块。,NOT_IMPORTABLE,HIGH,等工程冻结,工程,OPEN

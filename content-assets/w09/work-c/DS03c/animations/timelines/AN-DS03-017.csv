@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS03-017,B01,0,42,42,初始,t=200,100×100 共 10000 个，只有 200 个非零；用二维数组太浪费。,先看稀疏度。,STEPPABLE,DESIGN_TIMING
+AN-DS03-017,B02,42,85,43,δ,0.02,δ=t/(m×n)=200/10000=0.02，即 2%。,稀疏因子。,STEPPABLE,DESIGN_TIMING
+AN-DS03-017,B03,85,128,43,三元组,200,"每个非零存 (row,col,value)，共 200 项。",只存非零。,STEPPABLE,DESIGN_TIMING
+AN-DS03-017,B04,128,170,42,头部,"m,n,t",还要存 m=100、n=100、t=200，才能还原矩阵。,三个头部。,STEPPABLE,DESIGN_TIMING
+AN-DS03-017,B05,170,212,42,空间,O(t),三元组 200×3 个数 + 头部；O(t)，远小于 O(mn)。,省空间。,STEPPABLE,DESIGN_TIMING
+AN-DS03-017,B06,212,255,43,访问,lookup,查 a[i][j] 要扫描/索引三元组，不如二维数组 O(1)。,省空间换时间。,STEPPABLE,DESIGN_TIMING
+AN-DS03-017,B07,255,298,43,转置,transpose,朴素转置扫描 mn；快速转置按列计数，O(m+n+t)。,按列统计。,STEPPABLE,DESIGN_TIMING
+AN-DS03-017,B08,298,340,42,小结,safe,"δ=t/(mn)；三元组 (r,c,v)+头部；O(t)；随机访问慢。",稀疏≠特殊。,STEPPABLE,DESIGN_TIMING

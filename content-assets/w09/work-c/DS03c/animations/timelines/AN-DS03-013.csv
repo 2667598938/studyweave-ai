@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS03-013,B01,0,42,42,初始,"m=3,n=4",3×4 数组，base=1000，每个元素 4 字节；行优先/列优先两条路。,先看布局。,STEPPABLE,DESIGN_TIMING
+AN-DS03-013,B02,42,85,43,一维,base+iL,一维 a[i] 地址=base+i×L；连续存放。,一维最简单。,STEPPABLE,DESIGN_TIMING
+AN-DS03-013,B03,85,128,43,行优先,6,先第 0 行 4 个，再第 1 行；a[1][2] 前面有 1×4+2=6 个元素。,按行排。,STEPPABLE,DESIGN_TIMING
+AN-DS03-013,B04,128,170,42,行地址,1024,base+6×4=1024。,乘 L。,STEPPABLE,DESIGN_TIMING
+AN-DS03-013,B05,170,212,42,列优先,7,先第 0 列 3 个，再第 1 列；a[1][2] 前面有 2×3+1=7 个。,按列排。,STEPPABLE,DESIGN_TIMING
+AN-DS03-013,B06,212,255,43,列地址,1028,base+7×4=1028。,两种差 4。,STEPPABLE,DESIGN_TIMING
+AN-DS03-013,B07,255,298,43,口径,offset,0-based 与 1-based 差一个偏移；公式必须说明。,先定下标。,STEPPABLE,DESIGN_TIMING
+AN-DS03-013,B08,298,340,42,小结,safe,行优先 (i×n+j)、列优先 (j×m+i)；O(1)。,维数别乘反。,STEPPABLE,DESIGN_TIMING

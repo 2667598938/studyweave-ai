@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS03-015,B01,0,45,45,初始,n=4,下三角另一侧全为常数 c；只需存三角区 + 一个 c。,三角+常数。,STEPPABLE,DESIGN_TIMING
+AN-DS03-015,B02,45,90,45,下三角,lower,"k=i(i+1)/2+j（i≥j）；(2,1)→4。",同对称下三角。,STEPPABLE,DESIGN_TIMING
+AN-DS03-015,B03,90,135,45,上三角,upper,第 i 行有 n−i 个；k=i×n−i(i−1)/2+(j−i)。,上三角行数递减。,STEPPABLE,DESIGN_TIMING
+AN-DS03-015,B04,135,180,45,算例,5,"n=4、(1,2)：1×4−0+1=5；前面第 0 行 4 个。",k=5。,STEPPABLE,DESIGN_TIMING
+AN-DS03-015,B05,180,225,45,常数,11,c 存在最后一个槽 n(n+1)/2=10；总数 11。,c 占一槽。,STEPPABLE,DESIGN_TIMING
+AN-DS03-015,B06,225,270,45,访问,c,i、j 在三角区→算 k；不在→直接返回 c，不查数组。,常数区短路。,STEPPABLE,DESIGN_TIMING
+AN-DS03-015,B07,270,315,45,对比,10 vs 11,对称矩阵不存 c，10 个；三角矩阵 11 个。,多一个常数。,STEPPABLE,DESIGN_TIMING
+AN-DS03-015,B08,315,360,45,小结,safe,下三角 i(i+1)/2+j；上三角 i×n−i(i−1)/2+(j−i)；c 最后。,别忘 c。,STEPPABLE,DESIGN_TIMING
