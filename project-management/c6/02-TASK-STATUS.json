@@ -136,15 +136,17 @@
       "state": "PARTIAL_IMPLEMENTATION",
       "code_sources": [
         "apps/core/src/main/java/com/studyweave/a1/AuthService.java",
+        "apps/core/src/main/resources/db/migration-a1/V17__a1_atomic_receipt_intent.sql",
         "apps/web/src/views/AuthView.vue"
       ],
       "test_sources": [
-        "apps/core/src/test/java/com/studyweave/a1/A1FlowIntegrationTest.java"
+        "apps/core/src/test/java/com/studyweave/a1/A1FlowIntegrationTest.java",
+        "apps/core/src/test/java/com/studyweave/a1/A1PlanOwnershipMigrationTest.java"
       ],
-      "evidence_commit": "bc666a598cbe6c830ebf8b635852d45a65bf2d6c",
+      "evidence_commit": "5509435182c2c41582377ed2ffe6923f611ea0b6",
       "whole_task_tests": "PARTIAL",
       "independent_acceptance": "NOT_RUN",
-      "remaining": "完成 TX/EV 恢复、并发、环境隔离及完整原合同独立验收。"
+      "remaining": "C5-TX 回执原子领取与未知结果恢复已在隔离 MySQL 开发自测。C5-EV 投影单调性、环境隔离、U64 边界与缺口恢复仍待整改，原合同独立验收待执行。详见 project-management/c6/06-C5-TX-AUTH-RECEIPTS.md。"
     },
     {
       "task_id": "AUTH-A2-3-STEPUP",
