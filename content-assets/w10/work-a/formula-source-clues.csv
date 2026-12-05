@@ -1,0 +1,6 @@
+﻿clue_id,formula_name,knowledge_ids,expression_clue,variables_zh,source_ids,locator,status,note
+W10A-FC-001,平均访问时间,K-CO03-021,AMAT = HitTime + MissRate × MissPenalty,HitTime=命中时间；MissRate=缺失率；MissPenalty=缺失损失,W10A-SRC-006,Cache V p.4/21,TEXT_VERIFIED,
+W10A-FC-002,磁盘容量,K-CO03-010,Capacity = 盘面数 × 磁道数 × 扇区数 × 扇区字节,各因子为每面/每道/每扇区参数,W10A-SRC-001,Memory Hierarchy p.39,TEXT_VERIFIED,需Work B核对教材口径
+W10A-FC-003,磁盘访问时间,K-CO03-011,T = 寻道时间 + 旋转延迟 + 传输时间,旋转延迟=1/(2×转速),W10A-SRC-001,Memory Hierarchy p.39,TEXT_VERIFIED,需Work B核对
+W10A-FC-004,页式地址转换,K-CO03-022,物理地址 = 页框号 × 页大小 + 页内偏移,页框号来自页表,W10A-SRC-008,Virtual Memory II p.4-17,TEXT_VERIFIED,
+W10A-FC-005,Cache地址划分,K-CO03-014,主存地址 = 标记 + 组号 + 块内偏移,组号位数由Cache组数决定,W10A-SRC-003,Cache II p.5-17,TEXT_VERIFIED,

@@ -1,0 +1,12 @@
+﻿gap_id,severity,scope,issue,evidence,impact,owner,proposed_action,status,blocking
+W10A-GAP-001,HIGH,CO03,2027大纲正式出版物原件未取得,W10A-SYL-002仅书目页；W10A-SYL-001为第三方转载,范围只能据转载件,资料采购/Work A,购买2027正式原件,OPEN,YES
+W10A-GAP-002,HIGH,CO03,唐朔飞第4章存储器正文未取得,W10A-SRC-010仅书目页,磁盘/SSD/芯片扩展原文不足,资料采购/Work A,购买正版教材补第4章,OPEN,YES
+W10A-GAP-003,MEDIUM,CO03,ROM在2027 B03未列,2027 B03只SRAM/DRAM/Flash；03A有ROM,K-CO03-004标PARTIAL,Work A,待路线表确认,OPEN,NO
+W10A-GAP-004,MEDIUM,CO03,磁盘容量/访问时间公式无教材原文,NJU08只提磁盘,K-CO03-010/011需Work B补,Work B,补公式与例题,OPEN,NO
+W10A-GAP-005,MEDIUM,CO03,SSD细节不足,NJU08 p.39仅提及,K-CO03-012标PARTIAL,Work B,补SSD/FTL,OPEN,NO
+W10A-GAP-006,MEDIUM,CO03,Cache AMAT口径不统一,NJU11/NJU13只给概念,K-CO03-021需核对,Work B,补AMAT/CPI,OPEN,NO
+W10A-GAP-007,LOW,CO03,段式/段页式细节不足,NJU14/NJU15以页式为主,K-CO03-024 PARTIAL,Work B,补段式/段页式,OPEN,NO
+W10A-GAP-008,LOW,CO03,2025卷未发现CO03题,2025 Q15为CO04对齐,只有2024/2019覆盖,Work A,继续核其他年份,OPEN,NO
+W10A-GAP-009,LOW,CO03,课程讲义许可未核实,NJU slides无明确许可,只能LINK_ONLY,Work A,补许可,OPEN,NO
+W10A-GAP-010,LOW,CO03,taxonomy缺Flash/磁盘/SSD/AMAT原子,W01有6个CO03结构节点,需PROPOSED-CO-*,Work A,待批准,OPEN,NO
+W10A-GAP-011,LOW,CO03,W01-W55正式路线表未取得,仓库只有03A章顺序,范围按CO03推断,Work A,等待路线表,OPEN,NO
