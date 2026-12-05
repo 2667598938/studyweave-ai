@@ -1,0 +1,4 @@
+﻿link_id,from_pack,to_pack,from_knowledge,to_knowledge,relation,rationale,status
+XL-DS06-001,W12a,W12b,K-DS06-007,K-DS06-008,顺序先修,BST 插入删除之后进入 AVL 平衡约束,INDEX_ONLY
+XL-DS06-002,W12b,W12c,K-DS06-014,K-DS06-015,顺序先修,B+ 树多路索引之后进入散列映射,INDEX_ONLY
+XL-DS06-003,W12c,EXTERNAL,K-DS06-021,STRING-ALGORITHMS,应用,KMP 属串算法；目标章节未在仓库正式登记,TARGET_TOPIC_UNRESOLVED

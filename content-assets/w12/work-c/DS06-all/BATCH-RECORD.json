@@ -1,0 +1,61 @@
+{
+ "schema": "studyweave-batch-record/v1",
+ "batch": "W12d",
+ "subject": "DS06-all",
+ "scope": "K-DS06-001..K-DS06-021",
+ "producer": "Doubao-Work-C",
+ "base_commit": "08449e5cb1e7a3bd33598e3d66a16cf44fdaaff6",
+ "branch": "content/w12d-c-ds06-chapter-index",
+ "delivery_root": "content-assets/w12/work-c/DS06-all",
+ "file_count_manifest": 13,
+ "total_bytes_manifest": 20660,
+ "actual_quantities": {
+  "knowledge_points": 21,
+  "packs": 3,
+  "chapter_index_rows": 21,
+  "coverage_rows": 21,
+  "pack_rows": 3,
+  "cross_pack_links": 3,
+  "graph_nodes": 21,
+  "graph_edges": 20,
+  "question_ids": 84,
+  "backlog_items": 5,
+  "validation_checks": 12
+ },
+ "completed_tasks": [
+  "21 点章节索引",
+  "三包覆盖/提交定位",
+  "包边界与跨章依赖",
+  "21 节点/20 边图谱",
+  "章节一致性校验"
+ ],
+ "unfinished_tasks": [
+  "Work B DS06 正文/公式",
+  "媒体实现",
+  "84 题专家审核",
+  "跨章解析",
+  "最终 55 批审计/导入"
+ ],
+ "pending_review": [
+  "21 点索引",
+  "三包提交 SHA",
+  "20 条先修边",
+  "4 条跨包链接",
+  "5 项章节待办"
+ ],
+ "dependency_gaps": [
+  "Work B DS06 body pending",
+  "媒体未实现",
+  "题库未审核",
+  "导入契约未冻结"
+ ],
+ "validation": {
+  "file": "quality/consolidation-validation.json",
+  "total": 12,
+  "passed": 12,
+  "failed": 0,
+  "scope": "章节索引一致性；不含学科验收"
+ },
+ "status": "MERGED_INDEX_ONLY / NOT_REVIEWED / NOT_IMPORTABLE",
+ "next_batch": "W13：DS07 起点确认/生产"
+}
