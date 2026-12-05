@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS06-013,B01,0,45,45,5阶，叶最多4关键字,max=4,max=4,5阶，叶最多4关键字,STEPPABLE,DESIGN_TIMING
+AN-DS06-013,B02,45,90,45,插入50，叶变5个,overflow,overflow,插入50，叶变5个,STEPPABLE,DESIGN_TIMING
+AN-DS06-013,B03,90,135,45,取 middle=30,mid=30,mid=30,取 middle=30,STEPPABLE,DESIGN_TIMING
+AN-DS06-013,B04,135,180,45,30 上移父结点,split,split,30 上移父结点,STEPPABLE,DESIGN_TIMING
+AN-DS06-013,B05,180,225,45,"叶分成 [10,20]/[40,50]",two leaves,two leaves,"叶分成 [10,20]/[40,50]",STEPPABLE,DESIGN_TIMING
+AN-DS06-013,B06,225,270,45,删除40，叶剩1个下溢,underflow,underflow,删除40，叶剩1个下溢,STEPPABLE,DESIGN_TIMING
+AN-DS06-013,B07,270,315,45,向兄弟借或合并,borrow/merge,borrow/merge,向兄弟借或合并,STEPPABLE,DESIGN_TIMING
+AN-DS06-013,B8,315,360,45,父结点可能继续传播,propagate,propagate,父结点可能继续传播,STEPPABLE,DESIGN_TIMING

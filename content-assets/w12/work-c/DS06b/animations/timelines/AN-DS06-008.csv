@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS06-008,B01,0,45,45,根20，左10右30,hL=hR=1,hL=hR=1,根20，左10右30,STEPPABLE,DESIGN_TIMING
+AN-DS06-008,B02,45,90,45,BF(20)=0,balanced,balanced,BF(20)=0,STEPPABLE,DESIGN_TIMING
+AN-DS06-008,B03,90,135,45,插入5到10左,hL=2,hL=2,插入5到10左,STEPPABLE,DESIGN_TIMING
+AN-DS06-008,B04,135,180,45,BF(20)=1，仍平衡,ok,ok,BF(20)=1，仍平衡,STEPPABLE,DESIGN_TIMING
+AN-DS06-008,B05,180,225,45,插入1到5左,hL=3,hL=3,插入1到5左,STEPPABLE,DESIGN_TIMING
+AN-DS06-008,B06,225,270,45,BF(20)=2，失衡,imbalance,imbalance,BF(20)=2，失衡,STEPPABLE,DESIGN_TIMING
+AN-DS06-008,B07,270,315,45,最小失衡子树根20,min unbalanced,min unbalanced,最小失衡子树根20,STEPPABLE,DESIGN_TIMING
+AN-DS06-008,B08,315,360,45,需要旋转恢复,rotate,rotate,需要旋转恢复,STEPPABLE,DESIGN_TIMING

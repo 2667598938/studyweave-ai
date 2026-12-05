@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS06-012,B01,0,45,45,m=5，最多4关键字/5孩子,order,order,m=5，最多4关键字/5孩子,STEPPABLE,DESIGN_TIMING
+AN-DS06-012,B02,45,90,45,"根 [20,40]",root,root,"根 [20,40]",STEPPABLE,DESIGN_TIMING
+AN-DS06-012,B03,90,135,45,"3 个孩子：<20,20-40,>40",children,children,"3 个孩子：<20,20-40,>40",STEPPABLE,DESIGN_TIMING
+AN-DS06-012,B04,135,180,45,非根内部至少3孩子,min,min,非根内部至少3孩子,STEPPABLE,DESIGN_TIMING
+AN-DS06-012,B05,180,225,45,所有叶同层,leaf level,leaf level,所有叶同层,STEPPABLE,DESIGN_TIMING
+AN-DS06-012,B06,225,270,45,查找 35 走中间孩子,search,search,查找 35 走中间孩子,STEPPABLE,DESIGN_TIMING
+AN-DS06-012,B07,270,315,45,结点内顺序比较,in-node,in-node,结点内顺序比较,STEPPABLE,DESIGN_TIMING
+AN-DS06-012,B08,315,360,45,磁盘多路降低树高,done,done,磁盘多路降低树高,STEPPABLE,DESIGN_TIMING

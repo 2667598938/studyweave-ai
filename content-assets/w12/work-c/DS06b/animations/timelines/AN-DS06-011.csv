@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS06-011,B01,0,45,45,插入3，着红色,z=3R,z=3R,插入3，着红色,STEPPABLE,DESIGN_TIMING
+AN-DS06-011,B02,45,90,45,父5红，祖父10黑,parent red,parent red,父5红，祖父10黑,STEPPABLE,DESIGN_TIMING
+AN-DS06-011,B03,90,135,45,叔15红,uncle red,uncle red,叔15红,STEPPABLE,DESIGN_TIMING
+AN-DS06-011,B04,135,180,45,父5/叔15 变黑,recolor,recolor,父5/叔15 变黑,STEPPABLE,DESIGN_TIMING
+AN-DS06-011,B05,180,225,45,祖父10 变红,grandparent red,grandparent red,祖父10 变红,STEPPABLE,DESIGN_TIMING
+AN-DS06-011,B06,225,270,45,10 是根，再变黑,root black,root black,10 是根，再变黑,STEPPABLE,DESIGN_TIMING
+AN-DS06-011,B07,270,315,45,黑高恢复,done,done,黑高恢复,STEPPABLE,DESIGN_TIMING
+AN-DS06-011,B08,315,360,45,叔黑时才旋转,rotate case,rotate case,叔黑时才旋转,STEPPABLE,DESIGN_TIMING

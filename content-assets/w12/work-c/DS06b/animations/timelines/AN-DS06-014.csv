@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS06-014,B01,0,45,45,根只存索引20,index,index,根只存索引20,STEPPABLE,DESIGN_TIMING
+AN-DS06-014,B02,45,90,45,"左叶 [5,10]",left leaf,left leaf,"左叶 [5,10]",STEPPABLE,DESIGN_TIMING
+AN-DS06-014,B03,90,135,45,"右叶 [20,30]",right leaf,right leaf,"右叶 [20,30]",STEPPABLE,DESIGN_TIMING
+AN-DS06-014,B04,135,180,45,叶间 next 相连,linked,linked,叶间 next 相连,STEPPABLE,DESIGN_TIMING
+AN-DS06-014,B05,180,225,45,查18：根→左叶,search,search,查18：根→左叶,STEPPABLE,DESIGN_TIMING
+AN-DS06-014,B06,225,270,45,范围 10..30：左叶起沿链,range,range,范围 10..30：左叶起沿链,STEPPABLE,DESIGN_TIMING
+AN-DS06-014,B07,270,315,45,内部无数据,no data,no data,内部无数据,STEPPABLE,DESIGN_TIMING
+AN-DS06-014,B08,315,360,45,适合数据库索引,done,done,适合数据库索引,STEPPABLE,DESIGN_TIMING

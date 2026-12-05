@@ -1,0 +1,313 @@
+{
+ "schema": "w12b-ds06-reference-cases/v1",
+ "cases": [
+  {
+   "case_id": "RC-DS06-008-1",
+   "experiment_id": "EX-DS06-008",
+   "knowledge_id": "K-DS06-008",
+   "case_type": "REFERENCE",
+   "inputs": "7,1,1",
+   "expected": "BF=2 失衡",
+   "derivation": "BF=height(left)-height(right); AVL iff |BF|<=1",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS06-008-2",
+   "experiment_id": "EX-DS06-008",
+   "knowledge_id": "K-DS06-008",
+   "case_type": "REFERENCE",
+   "inputs": "7,5,1",
+   "expected": "BF=1 平衡",
+   "derivation": "BF=height(left)-height(right); AVL iff |BF|<=1",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS06-008-3",
+   "experiment_id": "EX-DS06-008",
+   "knowledge_id": "K-DS06-008",
+   "case_type": "REFERENCE",
+   "inputs": "8,10,1",
+   "expected": "按树计算",
+   "derivation": "BF=height(left)-height(right); AVL iff |BF|<=1",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS06-008-4",
+   "experiment_id": "EX-DS06-008",
+   "knowledge_id": "K-DS06-008",
+   "case_type": "BOUNDARY",
+   "inputs": "空树高−1 或0口径统一；删除也可能失衡。",
+   "expected": "按指导书边界规则拒绝或单独处理",
+   "derivation": "BF=height(left)-height(right); AVL iff |BF|<=1",
+   "source": "INTERNAL_RECONSTRUCT",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS06-009-1",
+   "experiment_id": "EX-DS06-009",
+   "knowledge_id": "K-DS06-009",
+   "case_type": "REFERENCE",
+   "inputs": "3,1,1",
+   "expected": "LR→20 根",
+   "derivation": "LL/RR single; LR/RL double; preserve inorder",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS06-009-2",
+   "experiment_id": "EX-DS06-009",
+   "knowledge_id": "K-DS06-009",
+   "case_type": "REFERENCE",
+   "inputs": "3,2,1",
+   "expected": "LL→20 根",
+   "derivation": "LL/RR single; LR/RL double; preserve inorder",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS06-009-3",
+   "experiment_id": "EX-DS06-009",
+   "knowledge_id": "K-DS06-009",
+   "case_type": "REFERENCE",
+   "inputs": "3,3,1",
+   "expected": "RR→20 根",
+   "derivation": "LL/RR single; LR/RL double; preserve inorder",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS06-009-4",
+   "experiment_id": "EX-DS06-009",
+   "knowledge_id": "K-DS06-009",
+   "case_type": "BOUNDARY",
+   "inputs": "插入顺序决定类型；删除可能产生新类型；旋转不改变中序。",
+   "expected": "按指导书边界规则拒绝或单独处理",
+   "derivation": "LL/RR single; LR/RL double; preserve inorder",
+   "source": "INTERNAL_RECONSTRUCT",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS06-010-1",
+   "experiment_id": "EX-DS06-010",
+   "knowledge_id": "K-DS06-010",
+   "case_type": "REFERENCE",
+   "inputs": "7,1,1",
+   "expected": "合法",
+   "derivation": "five-color invariants; black-height equality; design-only",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS06-010-2",
+   "experiment_id": "EX-DS06-010",
+   "knowledge_id": "K-DS06-010",
+   "case_type": "REFERENCE",
+   "inputs": "7,2,1",
+   "expected": "红红冲突",
+   "derivation": "five-color invariants; black-height equality; design-only",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS06-010-3",
+   "experiment_id": "EX-DS06-010",
+   "knowledge_id": "K-DS06-010",
+   "case_type": "REFERENCE",
+   "inputs": "7,3,1",
+   "expected": "黑高不等",
+   "derivation": "five-color invariants; black-height equality; design-only",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS06-010-4",
+   "experiment_id": "EX-DS06-010",
+   "knowledge_id": "K-DS06-010",
+   "case_type": "BOUNDARY",
+   "inputs": "NIL 算黑叶；删除后需双黑修正；具体口径待 Work B。",
+   "expected": "按指导书边界规则拒绝或单独处理",
+   "derivation": "five-color invariants; black-height equality; design-only",
+   "source": "INTERNAL_RECONSTRUCT",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS06-011-1",
+   "experiment_id": "EX-DS06-011",
+   "knowledge_id": "K-DS06-011",
+   "case_type": "REFERENCE",
+   "inputs": "7,3,1",
+   "expected": "叔红变色",
+   "derivation": "insert red; uncle red recolor; uncle black rotate; root black",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS06-011-2",
+   "experiment_id": "EX-DS06-011",
+   "knowledge_id": "K-DS06-011",
+   "case_type": "REFERENCE",
+   "inputs": "7,1,1",
+   "expected": "叔黑旋转",
+   "derivation": "insert red; uncle red recolor; uncle black rotate; root black",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS06-011-3",
+   "experiment_id": "EX-DS06-011",
+   "knowledge_id": "K-DS06-011",
+   "case_type": "REFERENCE",
+   "inputs": "8,20,1",
+   "expected": "按树模拟",
+   "derivation": "insert red; uncle red recolor; uncle black rotate; root black",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS06-011-4",
+   "experiment_id": "EX-DS06-011",
+   "knowledge_id": "K-DS06-011",
+   "case_type": "BOUNDARY",
+   "inputs": "根插入直接变黑；叔为 NIL 视为黑；具体旋转方向按形态。",
+   "expected": "按指导书边界规则拒绝或单独处理",
+   "derivation": "insert red; uncle red recolor; uncle black rotate; root black",
+   "source": "INTERNAL_RECONSTRUCT",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS06-012-1",
+   "experiment_id": "EX-DS06-012",
+   "knowledge_id": "K-DS06-012",
+   "case_type": "REFERENCE",
+   "inputs": "5,10,1",
+   "expected": "4 关键字上限",
+   "derivation": "order m; max children m; max keys m-1; all leaves same level",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS06-012-2",
+   "experiment_id": "EX-DS06-012",
+   "knowledge_id": "K-DS06-012",
+   "case_type": "REFERENCE",
+   "inputs": "4,8,1",
+   "expected": "3 关键字上限",
+   "derivation": "order m; max children m; max keys m-1; all leaves same level",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS06-012-3",
+   "experiment_id": "EX-DS06-012",
+   "knowledge_id": "K-DS06-012",
+   "case_type": "REFERENCE",
+   "inputs": "6,15,1",
+   "expected": "按阶计算",
+   "derivation": "order m; max children m; max keys m-1; all leaves same level",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS06-012-4",
+   "experiment_id": "EX-DS06-012",
+   "knowledge_id": "K-DS06-012",
+   "case_type": "BOUNDARY",
+   "inputs": "根最少孩子数例外；阶定义有 m 与 m+1 口径需统一。",
+   "expected": "按指导书边界规则拒绝或单独处理",
+   "derivation": "order m; max children m; max keys m-1; all leaves same level",
+   "source": "INTERNAL_RECONSTRUCT",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS06-013-1",
+   "experiment_id": "EX-DS06-013",
+   "knowledge_id": "K-DS06-013",
+   "case_type": "REFERENCE",
+   "inputs": "5,10,1",
+   "expected": "分裂30上移",
+   "derivation": "insert at leaf; split on overflow; borrow/merge on underflow",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS06-013-2",
+   "experiment_id": "EX-DS06-013",
+   "knowledge_id": "K-DS06-013",
+   "case_type": "REFERENCE",
+   "inputs": "5,10,2",
+   "expected": "删除40下溢",
+   "derivation": "insert at leaf; split on overflow; borrow/merge on underflow",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS06-013-3",
+   "experiment_id": "EX-DS06-013",
+   "knowledge_id": "K-DS06-013",
+   "case_type": "REFERENCE",
+   "inputs": "4,8,1",
+   "expected": "按阶模拟",
+   "derivation": "insert at leaf; split on overflow; borrow/merge on underflow",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS06-013-4",
+   "experiment_id": "EX-DS06-013",
+   "knowledge_id": "K-DS06-013",
+   "case_type": "BOUNDARY",
+   "inputs": "根下溢可降低树高；阶定义与 middle 取法需统一。",
+   "expected": "按指导书边界规则拒绝或单独处理",
+   "derivation": "insert at leaf; split on overflow; borrow/merge on underflow",
+   "source": "INTERNAL_RECONSTRUCT",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS06-014-1",
+   "experiment_id": "EX-DS06-014",
+   "knowledge_id": "K-DS06-014",
+   "case_type": "REFERENCE",
+   "inputs": "4,10,1",
+   "expected": "点查18",
+   "derivation": "internal index only; data in leaves; leaf next links",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS06-014-2",
+   "experiment_id": "EX-DS06-014",
+   "knowledge_id": "K-DS06-014",
+   "case_type": "REFERENCE",
+   "inputs": "4,10,2",
+   "expected": "范围10..30",
+   "derivation": "internal index only; data in leaves; leaf next links",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS06-014-3",
+   "experiment_id": "EX-DS06-014",
+   "knowledge_id": "K-DS06-014",
+   "case_type": "REFERENCE",
+   "inputs": "5,15,1",
+   "expected": "按阶模拟",
+   "derivation": "internal index only; data in leaves; leaf next links",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS06-014-4",
+   "experiment_id": "EX-DS06-014",
+   "knowledge_id": "K-DS06-014",
+   "case_type": "BOUNDARY",
+   "inputs": "阶口径与叶容量需统一；重复关键字可在内部/叶出现。",
+   "expected": "按指导书边界规则拒绝或单独处理",
+   "derivation": "internal index only; data in leaves; leaf next links",
+   "source": "INTERNAL_RECONSTRUCT",
+   "review": "NOT_REVIEWED"
+  }
+ ]
+}

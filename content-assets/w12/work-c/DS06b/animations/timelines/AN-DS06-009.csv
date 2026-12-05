@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS06-009,B01,0,45,45,"插入 30,10,20",shape,shape,"插入 30,10,20",STEPPABLE,DESIGN_TIMING
+AN-DS06-009,B02,45,90,45,30 的 BF=2，类型 LR,type=LR,type=LR,30 的 BF=2，类型 LR,STEPPABLE,DESIGN_TIMING
+AN-DS06-009,B03,90,135,45,先对 10 左旋,20 上移,20 上移,先对 10 左旋,STEPPABLE,DESIGN_TIMING
+AN-DS06-009,B04,135,180,45,变成 30←20→10 的 LL,LL,LL,变成 30←20→10 的 LL,STEPPABLE,DESIGN_TIMING
+AN-DS06-009,B05,180,225,45,再对 30 右旋,20 为根,20 为根,再对 30 右旋,STEPPABLE,DESIGN_TIMING
+AN-DS06-009,B06,225,270,45,"中序 10,20,30 不变",inorder,inorder,"中序 10,20,30 不变",STEPPABLE,DESIGN_TIMING
+AN-DS06-009,B07,270,315,45,BF 恢复 0,balanced,balanced,BF 恢复 0,STEPPABLE,DESIGN_TIMING
+AN-DS06-009,B08,315,360,45,双旋转完成,done,done,双旋转完成,STEPPABLE,DESIGN_TIMING
