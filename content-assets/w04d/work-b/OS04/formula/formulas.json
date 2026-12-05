@@ -1,0 +1,476 @@
+{
+  "schema": "sw.formulas.v1",
+  "pack_id": "W04d-408-OS04",
+  "formulas": [
+    {
+      "label": "F-OS04-016",
+      "knowledge_id": "K-OS04-016",
+      "title": "缺页率",
+      "tex": "p=N_{fault}/N_{access}",
+      "variables": [
+        {
+          "symbol": "N_fault",
+          "meaning": "缺页次数",
+          "unit": "次"
+        },
+        {
+          "symbol": "N_access",
+          "meaning": "访问次数",
+          "unit": "次"
+        }
+      ],
+      "conditions": "统计区间一致。",
+      "derivation_summary": "次数比。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS04-016-01"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS04-016b",
+      "knowledge_id": "K-OS04-016",
+      "title": "FIFO 队列",
+      "tex": "Q=[p_1,\\ldots,p_m]",
+      "variables": [
+        {
+          "symbol": "Q",
+          "meaning": "队列",
+          "unit": "页号"
+        },
+        {
+          "symbol": "m",
+          "meaning": "帧数",
+          "unit": "整数"
+        }
+      ],
+      "conditions": "队头最老。",
+      "derivation_summary": "淘汰队头，新页入队尾。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS04-016-02"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS04-016c",
+      "knowledge_id": "K-OS04-016",
+      "title": "EAT",
+      "tex": "EAT=(1-p)t_{hit}+p t_{fault}",
+      "variables": [
+        {
+          "symbol": "p",
+          "meaning": "缺页率",
+          "unit": "比例"
+        },
+        {
+          "symbol": "t_hit",
+          "meaning": "命中",
+          "unit": "ns"
+        },
+        {
+          "symbol": "t_fault",
+          "meaning": "缺页",
+          "unit": "ms"
+        }
+      ],
+      "conditions": "两态。",
+      "derivation_summary": "加权。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS04-016-03"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS04-017",
+      "knowledge_id": "K-OS04-017",
+      "title": "OPT 选择",
+      "tex": "victim=\\arg\\max_{p\\in F} next(p)",
+      "variables": [
+        {
+          "symbol": "next",
+          "meaning": "未来下次位置",
+          "unit": "下标"
+        },
+        {
+          "symbol": "F",
+          "meaning": "帧集合",
+          "unit": "集合"
+        }
+      ],
+      "conditions": "需 future。",
+      "derivation_summary": "选最远/∞。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS04-017-01"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS04-017b",
+      "knowledge_id": "K-OS04-017",
+      "title": "OPT 缺页下界",
+      "tex": "N_{fault}^{OPT}=\\min_{\\mathcal{A}}N_{fault}^{\\mathcal{A}}",
+      "variables": [
+        {
+          "symbol": "A",
+          "meaning": "算法集合",
+          "unit": "集合"
+        }
+      ],
+      "conditions": "给定串/帧数。",
+      "derivation_summary": "最优。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS04-017-02"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS04-017c",
+      "knowledge_id": "K-OS04-017",
+      "title": "性能比",
+      "tex": "\\eta=N^{actual}/N^{OPT}",
+      "variables": [
+        {
+          "symbol": "N",
+          "meaning": "缺页次数",
+          "unit": "次"
+        }
+      ],
+      "conditions": "OPT 非零。",
+      "derivation_summary": "接近 1 越好。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS04-017-03"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS04-018",
+      "knowledge_id": "K-OS04-018",
+      "title": "LRU 选择",
+      "tex": "victim=\\arg\\min_{p\\in F} last(p)",
+      "variables": [
+        {
+          "symbol": "last",
+          "meaning": "最近访问时间",
+          "unit": "时间"
+        }
+      ],
+      "conditions": "记录历史。",
+      "derivation_summary": "选最久。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS04-018-01"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS04-018b",
+      "knowledge_id": "K-OS04-018",
+      "title": "栈式包含",
+      "tex": "F_m(i)\\subseteq F_{m+1}(i)",
+      "variables": [
+        {
+          "symbol": "F",
+          "meaning": "驻留集",
+          "unit": "集合"
+        }
+      ],
+      "conditions": "LRU/OPT。",
+      "derivation_summary": "多帧保留更多。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS04-018-02"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS04-018c",
+      "knowledge_id": "K-OS04-018",
+      "title": "缺页率",
+      "tex": "p=N_{fault}/N_{access}",
+      "variables": [
+        {
+          "symbol": "N",
+          "meaning": "次数",
+          "unit": "次"
+        }
+      ],
+      "conditions": "同 016。",
+      "derivation_summary": "次数比。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS04-018-03"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS04-019",
+      "knowledge_id": "K-OS04-019",
+      "title": "扫描上界",
+      "tex": "S\\le 2n",
+      "variables": [
+        {
+          "symbol": "S",
+          "meaning": "扫描次数",
+          "unit": "次"
+        },
+        {
+          "symbol": "n",
+          "meaning": "帧数",
+          "unit": "整数"
+        }
+      ],
+      "conditions": "全 A=1 最坏。",
+      "derivation_summary": "两圈。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS04-019-01"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS04-019b",
+      "knowledge_id": "K-OS04-019",
+      "title": "改进 Clock 优先级",
+      "tex": "(0,0)>(0,1)>(1,0)>(1,1)",
+      "variables": [
+        {
+          "symbol": "A",
+          "meaning": "访问位",
+          "unit": "布尔"
+        },
+        {
+          "symbol": "D",
+          "meaning": "脏位",
+          "unit": "布尔"
+        }
+      ],
+      "conditions": "优先不脏不用。",
+      "derivation_summary": "减少写回。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS04-019-02"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS04-019c",
+      "knowledge_id": "K-OS04-019",
+      "title": "缺页率",
+      "tex": "p=N_{fault}/N_{access}",
+      "variables": [
+        {
+          "symbol": "N",
+          "meaning": "次数",
+          "unit": "次"
+        }
+      ],
+      "conditions": "同 016。",
+      "derivation_summary": "次数比。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS04-019-03"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS04-020",
+      "knowledge_id": "K-OS04-020",
+      "title": "驻留集包含",
+      "tex": "F_m(i)\\subseteq F_{m+1}(i)",
+      "variables": [
+        {
+          "symbol": "F",
+          "meaning": "驻留集",
+          "unit": "集合"
+        }
+      ],
+      "conditions": "栈式算法。",
+      "derivation_summary": "包含关系。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS04-020-01"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS04-020b",
+      "knowledge_id": "K-OS04-020",
+      "title": "单调性",
+      "tex": "N_{fault}(m+1)\\le N_{fault}(m)",
+      "variables": [
+        {
+          "symbol": "N",
+          "meaning": "缺页次数",
+          "unit": "次"
+        }
+      ],
+      "conditions": "栈式。",
+      "derivation_summary": "缺页不增。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS04-020-02"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS04-020c",
+      "knowledge_id": "K-OS04-020",
+      "title": "异常定义",
+      "tex": "N_{fault}(m+1)>N_{fault}(m)",
+      "variables": [
+        {
+          "symbol": "N",
+          "meaning": "缺页次数",
+          "unit": "次"
+        }
+      ],
+      "conditions": "非栈式可能。",
+      "derivation_summary": "反例。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS04-020-03"
+      ],
+      "layer": "E"
+    }
+  ]
+}

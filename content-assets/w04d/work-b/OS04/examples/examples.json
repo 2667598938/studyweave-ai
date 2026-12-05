@@ -1,0 +1,326 @@
+{
+  "schema": "sw.examples.v1",
+  "pack_id": "W04d-408-OS04",
+  "items": [
+    {
+      "example_id": "E-OS04-016-01",
+      "knowledge_id": "K-OS04-016",
+      "title": "K-OS04-016 模拟例题",
+      "prompt": "串 1,2,3,4,1,2,5,1,2,3,4,5，3 帧 FIFO？",
+      "answer": "9 次缺页。",
+      "solution_steps": [
+        "9 次缺页"
+      ],
+      "difficulty": "HARD",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-016-02",
+      "knowledge_id": "K-OS04-016",
+      "title": "K-OS04-016 模拟例题",
+      "prompt": "同上 4 帧 FIFO？",
+      "answer": "10 次缺页（Belady）。",
+      "solution_steps": [
+        "10 次缺页（Belady）"
+      ],
+      "difficulty": "HARD",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-016-03",
+      "knowledge_id": "K-OS04-016",
+      "title": "K-OS04-016 命中例题",
+      "prompt": "FIFO 命中时队列变化？",
+      "answer": "不变。",
+      "solution_steps": [
+        "不变"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-016-04",
+      "knowledge_id": "K-OS04-016",
+      "title": "K-OS04-016 脏页例题",
+      "prompt": "FIFO 淘汰 D=1 页？",
+      "answer": "写回外存。",
+      "solution_steps": [
+        "写回外存"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-017-01",
+      "knowledge_id": "K-OS04-017",
+      "title": "K-OS04-017 选择例题",
+      "prompt": "帧 [1,2,3]，future 1,2,5，淘汰谁？",
+      "answer": "3（最远）。",
+      "solution_steps": [
+        "3（最远）"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-017-02",
+      "knowledge_id": "K-OS04-017",
+      "title": "K-OS04-017 模拟例题",
+      "prompt": "反例串 3 帧 OPT？",
+      "answer": "7 次。",
+      "solution_steps": [
+        "7 次"
+      ],
+      "difficulty": "HARD",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-017-03",
+      "knowledge_id": "K-OS04-017",
+      "title": "K-OS04-017 性质例题",
+      "prompt": "OPT 可实现吗？",
+      "answer": "不可，需未来。",
+      "solution_steps": [
+        "不可，需未来"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-017-04",
+      "knowledge_id": "K-OS04-017",
+      "title": "K-OS04-017 Belady例题",
+      "prompt": "OPT 有 Belady 吗？",
+      "answer": "无。",
+      "solution_steps": [
+        "无"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-018-01",
+      "knowledge_id": "K-OS04-018",
+      "title": "K-OS04-018 模拟例题",
+      "prompt": "串 1,2,3,4,1,2,5,1,2,3,4,5，3 帧 LRU？",
+      "answer": "9 次。",
+      "solution_steps": [
+        "9 次"
+      ],
+      "difficulty": "HARD",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-018-02",
+      "knowledge_id": "K-OS04-018",
+      "title": "K-OS04-018 模拟例题",
+      "prompt": "同上 4 帧 LRU？",
+      "answer": "8 次。",
+      "solution_steps": [
+        "8 次"
+      ],
+      "difficulty": "HARD",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-018-03",
+      "knowledge_id": "K-OS04-018",
+      "title": "K-OS04-018 命中例题",
+      "prompt": "LRU 命中如何调整？",
+      "answer": "移到最近端。",
+      "solution_steps": [
+        "移到最近端"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-018-04",
+      "knowledge_id": "K-OS04-018",
+      "title": "K-OS04-018 实现例题",
+      "prompt": "LRU 最小开销结构？",
+      "answer": "哈希+双向链表。",
+      "solution_steps": [
+        "哈希+双向链表"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-019-01",
+      "knowledge_id": "K-OS04-019",
+      "title": "K-OS04-019 选择例题",
+      "prompt": "指针页 A=1，缺页怎么办？",
+      "answer": "清零，指针后移。",
+      "solution_steps": [
+        "清零，指针后移"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-019-02",
+      "knowledge_id": "K-OS04-019",
+      "title": "K-OS04-019 选择例题",
+      "prompt": "指针页 A=0，缺页怎么办？",
+      "answer": "淘汰。",
+      "solution_steps": [
+        "淘汰"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-019-03",
+      "knowledge_id": "K-OS04-019",
+      "title": "K-OS04-019 扫描例题",
+      "prompt": "所有 A=1，最坏扫描？",
+      "answer": "2n。",
+      "solution_steps": [
+        "2n"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-019-04",
+      "knowledge_id": "K-OS04-019",
+      "title": "K-OS04-019 改进例题",
+      "prompt": "改进 Clock 优先淘汰？",
+      "answer": "(A=0,D=0)。",
+      "solution_steps": [
+        "(A=0,D=0)"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-020-01",
+      "knowledge_id": "K-OS04-020",
+      "title": "K-OS04-020 反例例题",
+      "prompt": "反例串 3 帧/4 帧 FIFO 缺页？",
+      "answer": "9/10，异常。",
+      "solution_steps": [
+        "9/10，异常"
+      ],
+      "difficulty": "HARD",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-020-02",
+      "knowledge_id": "K-OS04-020",
+      "title": "K-OS04-020 栈式例题",
+      "prompt": "栈式算法定义？",
+      "answer": "F_m⊆F_{m+1}。",
+      "solution_steps": [
+        "F_m⊆F_{m+1}"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-020-03",
+      "knowledge_id": "K-OS04-020",
+      "title": "K-OS04-020 算法例题",
+      "prompt": "哪些算法无 Belady？",
+      "answer": "LRU、OPT。",
+      "solution_steps": [
+        "LRU、OPT"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-020-04",
+      "knowledge_id": "K-OS04-020",
+      "title": "K-OS04-020 启示例题",
+      "prompt": "Belady 对页框分配？",
+      "answer": "不能盲目加帧，算法要匹配。",
+      "solution_steps": [
+        "不能盲目加帧，算法要匹配"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    }
+  ]
+}

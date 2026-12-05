@@ -1,0 +1,30 @@
+{"card_id": "FC-OS04-031", "knowledge_id": "K-OS04-016", "front": "FIFO 淘汰谁？", "back": "队头最早进入页。", "tags": ["OS04", "K-OS04-016"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-032", "knowledge_id": "K-OS04-016", "front": "命中移动吗？", "back": "不移动。", "tags": ["OS04", "K-OS04-016"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-033", "knowledge_id": "K-OS04-016", "front": "Belady 是什么？", "back": "帧多缺页多。", "tags": ["OS04", "K-OS04-016"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-034", "knowledge_id": "K-OS04-016", "front": "反例数字？", "back": "3帧9、4帧10。", "tags": ["OS04", "K-OS04-016"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-035", "knowledge_id": "K-OS04-016", "front": "局部/全局？", "back": "局部只本进程，全局可跨进程。", "tags": ["OS04", "K-OS04-016"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-036", "knowledge_id": "K-OS04-016", "front": "脏页？", "back": "D=1 写回。", "tags": ["OS04", "K-OS04-016"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-037", "knowledge_id": "K-OS04-017", "front": "OPT 淘汰谁？", "back": "未来最远/不再用。", "tags": ["OS04", "K-OS04-017"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-038", "knowledge_id": "K-OS04-017", "front": "需要什么信息？", "back": "完整未来串。", "tags": ["OS04", "K-OS04-017"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-039", "knowledge_id": "K-OS04-017", "front": "可实现吗？", "back": "不可。", "tags": ["OS04", "K-OS04-017"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-040", "knowledge_id": "K-OS04-017", "front": "有 Belady 吗？", "back": "无。", "tags": ["OS04", "K-OS04-017"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-041", "knowledge_id": "K-OS04-017", "front": "为什么最优？", "back": "交换论证。", "tags": ["OS04", "K-OS04-017"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-042", "knowledge_id": "K-OS04-017", "front": "性能比？", "back": "实际/OPT 缺页比。", "tags": ["OS04", "K-OS04-017"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-043", "knowledge_id": "K-OS04-018", "front": "LRU 淘汰谁？", "back": "过去最久未用。", "tags": ["OS04", "K-OS04-018"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-044", "knowledge_id": "K-OS04-018", "front": "命中如何？", "back": "移到最近端。", "tags": ["OS04", "K-OS04-018"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-045", "knowledge_id": "K-OS04-018", "front": "栈式性质？", "back": "F_m⊆F_{m+1}。", "tags": ["OS04", "K-OS04-018"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-046", "knowledge_id": "K-OS04-018", "front": "实现结构？", "back": "哈希+双向链表。", "tags": ["OS04", "K-OS04-018"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-047", "knowledge_id": "K-OS04-018", "front": "有 Belady 吗？", "back": "无。", "tags": ["OS04", "K-OS04-018"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-048", "knowledge_id": "K-OS04-018", "front": "与 OPT 关系？", "back": "LRU 近似 OPT。", "tags": ["OS04", "K-OS04-018"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-049", "knowledge_id": "K-OS04-019", "front": "Clock 是什么？", "back": "FIFO+访问位。", "tags": ["OS04", "K-OS04-019"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-050", "knowledge_id": "K-OS04-019", "front": "A=1 怎么办？", "back": "清零、指针后移。", "tags": ["OS04", "K-OS04-019"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-051", "knowledge_id": "K-OS04-019", "front": "A=0 怎么办？", "back": "淘汰。", "tags": ["OS04", "K-OS04-019"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-052", "knowledge_id": "K-OS04-019", "front": "最坏扫描？", "back": "2n。", "tags": ["OS04", "K-OS04-019"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-053", "knowledge_id": "K-OS04-019", "front": "改进看什么？", "back": "A 和 D。", "tags": ["OS04", "K-OS04-019"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-054", "knowledge_id": "K-OS04-019", "front": "新页 A？", "back": "置 1。", "tags": ["OS04", "K-OS04-019"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-055", "knowledge_id": "K-OS04-020", "front": "Belady 定义？", "back": "帧多缺页多。", "tags": ["OS04", "K-OS04-020"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-056", "knowledge_id": "K-OS04-020", "front": "反例数字？", "back": "3帧9、4帧10。", "tags": ["OS04", "K-OS04-020"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-057", "knowledge_id": "K-OS04-020", "front": "栈式定义？", "back": "F_m⊆F_{m+1}。", "tags": ["OS04", "K-OS04-020"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-058", "knowledge_id": "K-OS04-020", "front": "哪些算法无？", "back": "LRU、OPT。", "tags": ["OS04", "K-OS04-020"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-059", "knowledge_id": "K-OS04-020", "front": "FIFO 为什么有？", "back": "非栈式。", "tags": ["OS04", "K-OS04-020"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-060", "knowledge_id": "K-OS04-020", "front": "启示？", "back": "不能盲目加帧。", "tags": ["OS04", "K-OS04-020"], "status": "DRAFT", "origin": "ORIGINAL"}
