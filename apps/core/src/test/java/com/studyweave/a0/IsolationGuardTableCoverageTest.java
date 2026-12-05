@@ -6,6 +6,7 @@ import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
 import java.nio.charset.StandardCharsets;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -30,16 +31,18 @@ class IsolationGuardTableCoverageTest {
                 "(?is)CREATE\\s+TABLE(?:\\s+IF\\s+NOT\\s+EXISTS)?\\s+([a-z0-9_]+)");
 
         ClassLoader loader = getClass().getClassLoader();
-        var resources = loader.getResources("db/migration-a1");
-        while (resources.hasMoreElements()) {
-            var dir = resources.nextElement();
-            if (!"file".equals(dir.getProtocol())) continue;
-            java.nio.file.Path dirPath = java.nio.file.Path.of(dir.toURI());
-            try (var files = java.nio.file.Files.list(dirPath)) {
-                for (java.nio.file.Path file : files.filter(p -> p.toString().endsWith(".sql")).toList()) {
-                    String sql = java.nio.file.Files.readString(file, StandardCharsets.UTF_8);
-                    Matcher matcher = createTable.matcher(sql);
-                    while (matcher.find()) created.add(matcher.group(1));
+        for (String location : List.of("db/migration", "db/migration-a1")) {
+            var resources = loader.getResources(location);
+            while (resources.hasMoreElements()) {
+                var dir = resources.nextElement();
+                if (!"file".equals(dir.getProtocol())) continue;
+                java.nio.file.Path dirPath = java.nio.file.Path.of(dir.toURI());
+                try (var files = java.nio.file.Files.list(dirPath)) {
+                    for (java.nio.file.Path file : files.filter(p -> p.toString().endsWith(".sql")).toList()) {
+                        String sql = java.nio.file.Files.readString(file, StandardCharsets.UTF_8);
+                        Matcher matcher = createTable.matcher(sql);
+                        while (matcher.find()) created.add(matcher.group(1));
+                    }
                 }
             }
         }
@@ -51,7 +54,7 @@ class IsolationGuardTableCoverageTest {
         Set<String> approved = (Set<String>) field.get(null);
 
         assertThat(approved)
-                .as("every CREATE TABLE in db/migration-a1 must be in APPLICATION_TABLES")
+                .as("every migrated table must be in APPLICATION_TABLES")
                 .containsAll(created);
         assertThat(Modifier.isPrivate(field.getModifiers())).isTrue();
     }

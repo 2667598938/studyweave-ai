@@ -89,3 +89,14 @@ studyweave:
     # Loopback candidate only. Set true wherever TLS terminates in front.
     cookie-secure: false
     resend-delay-seconds: 60
+
+---
+# A1 owns the isolated schema. The claim endpoint requires a separate opt-in and service identity.
+spring:
+  config:
+    activate:
+      on-profile: "a1 & gateway-admission"
+
+studyweave:
+  gateway-admission:
+    service-key: ${STUDYWEAVE_GATEWAY_SERVICE_KEY}

@@ -64,7 +64,10 @@ final class IsolationGuard {
             "plan_tasks",
             "plan_receipts",
             "plan_reporting_preferences",
-            "plan_focus_segments");
+            "plan_focus_segments",
+            "gateway_send_permits",
+            "gateway_platform_budgets",
+            "gateway_permit_budgets");
 
     private IsolationGuard() {}
 

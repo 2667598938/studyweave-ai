@@ -72,11 +72,13 @@ class AttemptEvidence:
     stream: ChatStreamEvidence | None = None
 
 
-class CoreSendAuthority(Protocol):
+class CoreSendAdmission(Protocol):
     def consume_send_permit(self, proposal: AttemptProposal, now: datetime) -> SendPermit | SendDenied:
         """Atomically reauthorize, reserve and consume one send using authoritative state."""
         ...
 
+
+class CoreSendAuthority(CoreSendAdmission, Protocol):
     def record_attempt(self, evidence: AttemptEvidence) -> bool:
         """Idempotently confirm settlement; normalize missing replies to OSError."""
         ...
@@ -111,10 +113,12 @@ class GatewayRequestEngine:
 
     def __init__(
         self, authority: CoreSendAuthority, transport: ChatTextTransport, *, outbox: AttemptEvidenceOutbox,
+        admission: CoreSendAdmission | None = None,
     ) -> None:
         self._authority = authority
         self._transport = transport
         self._outbox = outbox
+        self._admission = authority if admission is None else admission
 
     def collect_text_stream(
         self, route: RouteDecision, canonical_payload: bytes, *, attempt_id: str, now: datetime
@@ -146,7 +150,7 @@ class GatewayRequestEngine:
             attempt_id, route, prepared.adapter_revision, prepared.usage_profile.normalizer_revision,
             sha256(prepared.wire_payload).hexdigest(),
         )
-        grant = self._authority.consume_send_permit(proposal, now)
+        grant = self._admission.consume_send_permit(proposal, now)
         if isinstance(grant, SendDenied):
             return AttemptResult(AttemptStatus.SEND_DENIED, grant.reason)
         if not grant.permit_ref or grant.proposal != proposal:

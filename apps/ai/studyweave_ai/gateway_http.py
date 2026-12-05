@@ -18,7 +18,8 @@ from starlette.responses import JSONResponse, StreamingResponse
 from .chat_stream import ChatTextDelta, _unique_object
 from .chat_usage import ChatTextCounters
 from .gateway_request import (
-    AttemptEvidenceOutbox, AttemptResult, AttemptStatus, ChatTextTransport, CoreSendAuthority, GatewayRequestEngine,
+    AttemptEvidenceOutbox, AttemptResult, AttemptStatus, ChatTextTransport, CoreSendAdmission, CoreSendAuthority,
+    GatewayRequestEngine,
     OpenTextAttempt,
 )
 from .routing import ExecutionKind, RouteDecision
@@ -218,6 +219,7 @@ def _full_completion(events: Iterator[ChatTextDelta | AttemptResult], base: dict
 def create_isolated_gateway(
     core: IsolatedGatewayCore, transport: ChatTextTransport,
     *, outbox: AttemptEvidenceOutbox, clock: Callable[[], datetime] = partial(datetime.now, UTC),
+    admission: CoreSendAdmission | None = None,
 ) -> FastAPI:
     """Supply explicitly isolated dependencies. No global app, live adapter or default credentials."""
     @asynccontextmanager
@@ -226,7 +228,7 @@ def create_isolated_gateway(
         yield
 
     app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None, lifespan=lifespan)
-    engine = GatewayRequestEngine(core, transport, outbox=outbox)
+    engine = GatewayRequestEngine(core, transport, outbox=outbox, admission=admission)
 
     @app.exception_handler(_GatewayError)
     async def request_error(request: Request, error: _GatewayError):
