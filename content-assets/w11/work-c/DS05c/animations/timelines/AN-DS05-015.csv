@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS05-015,B01,0,45,45,初始化直接边,D,D,初始化直接边,STEPPABLE,DESIGN_TIMING
+AN-DS05-015,B02,45,90,45,k=A，检查经 A 的路径,k=A,k=A,k=A，检查经 A 的路径,STEPPABLE,DESIGN_TIMING
+AN-DS05-015,B03,90,135,45,k=B，更新 A-C 为3,D[A][C]=3,D[A][C]=3,k=B，更新 A-C 为3,STEPPABLE,DESIGN_TIMING
+AN-DS05-015,B04,135,180,45,k=B，更新 A-D 为4,D[A][D]=4,D[A][D]=4,k=B，更新 A-D 为4,STEPPABLE,DESIGN_TIMING
+AN-DS05-015,B05,180,225,45,k=C，更新 B-D 为3,D[B][D]=3,D[B][D]=3,k=C，更新 B-D 为3,STEPPABLE,DESIGN_TIMING
+AN-DS05-015,B06,225,270,45,k=D，无更短,k=D,k=D,k=D，无更短,STEPPABLE,DESIGN_TIMING
+AN-DS05-015,B07,270,315,45,得到全点对最短路,done,done,得到全点对最短路,STEPPABLE,DESIGN_TIMING
+AN-DS05-015,B08,315,360,45,O(V^3),done,done,O(V^3),STEPPABLE,DESIGN_TIMING

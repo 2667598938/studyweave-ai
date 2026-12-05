@@ -1,0 +1,269 @@
+{
+ "schema": "w11c-ds05-reference-cases/v1",
+ "cases": [
+  {
+   "case_id": "RC-DS05-014-1",
+   "experiment_id": "EX-DS05-014",
+   "knowledge_id": "K-DS05-014",
+   "case_type": "REFERENCE",
+   "inputs": "4,5,1",
+   "expected": "0,1,3,4",
+   "derivation": "dist[s]=0; pick min unsettled; relax outgoing edges; nonnegative weights",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS05-014-2",
+   "experiment_id": "EX-DS05-014",
+   "knowledge_id": "K-DS05-014",
+   "case_type": "REFERENCE",
+   "inputs": "4,5,2",
+   "expected": "从 B 的 dist",
+   "derivation": "dist[s]=0; pick min unsettled; relax outgoing edges; nonnegative weights",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS05-014-3",
+   "experiment_id": "EX-DS05-014",
+   "knowledge_id": "K-DS05-014",
+   "case_type": "REFERENCE",
+   "inputs": "5,6,1",
+   "expected": "按图模拟",
+   "derivation": "dist[s]=0; pick min unsettled; relax outgoing edges; nonnegative weights",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS05-014-4",
+   "experiment_id": "EX-DS05-014",
+   "knowledge_id": "K-DS05-014",
+   "case_type": "BOUNDARY",
+   "inputs": "负权边不适用；不连通点 dist=∞。",
+   "expected": "按指导书边界规则拒绝或单独处理",
+   "derivation": "dist[s]=0; pick min unsettled; relax outgoing edges; nonnegative weights",
+   "source": "INTERNAL_RECONSTRUCT",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS05-015-1",
+   "experiment_id": "EX-DS05-015",
+   "knowledge_id": "K-DS05-015",
+   "case_type": "REFERENCE",
+   "inputs": "4,5,1",
+   "expected": "d(A,D)=4",
+   "derivation": "DP over intermediate vertices k; D[i][j]=min(D[i][j],D[i][k]+D[k][j])",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS05-015-2",
+   "experiment_id": "EX-DS05-015",
+   "knowledge_id": "K-DS05-015",
+   "case_type": "REFERENCE",
+   "inputs": "4,4,1",
+   "expected": "按图模拟",
+   "derivation": "DP over intermediate vertices k; D[i][j]=min(D[i][j],D[i][k]+D[k][j])",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS05-015-3",
+   "experiment_id": "EX-DS05-015",
+   "knowledge_id": "K-DS05-015",
+   "case_type": "REFERENCE",
+   "inputs": "5,6,1",
+   "expected": "检查负权",
+   "derivation": "DP over intermediate vertices k; D[i][j]=min(D[i][j],D[i][k]+D[k][j])",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS05-015-4",
+   "experiment_id": "EX-DS05-015",
+   "knowledge_id": "K-DS05-015",
+   "case_type": "BOUNDARY",
+   "inputs": "负权回路使最短路无意义；不连通为∞。",
+   "expected": "按指导书边界规则拒绝或单独处理",
+   "derivation": "DP over intermediate vertices k; D[i][j]=min(D[i][j],D[i][k]+D[k][j])",
+   "source": "INTERNAL_RECONSTRUCT",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS05-016-1",
+   "experiment_id": "EX-DS05-016",
+   "knowledge_id": "K-DS05-016",
+   "case_type": "REFERENCE",
+   "inputs": "4,4,1",
+   "expected": "A,B,C,D",
+   "derivation": "Kahn: indegree zero queue; remove outgoing edges; count output",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS05-016-2",
+   "experiment_id": "EX-DS05-016",
+   "knowledge_id": "K-DS05-016",
+   "case_type": "REFERENCE",
+   "inputs": "4,4,2",
+   "expected": "A,C,B,D",
+   "derivation": "Kahn: indegree zero queue; remove outgoing edges; count output",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS05-016-3",
+   "experiment_id": "EX-DS05-016",
+   "knowledge_id": "K-DS05-016",
+   "case_type": "REFERENCE",
+   "inputs": "4,5,1",
+   "expected": "含环则输出<4",
+   "derivation": "Kahn: indegree zero queue; remove outgoing edges; count output",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS05-016-4",
+   "experiment_id": "EX-DS05-016",
+   "knowledge_id": "K-DS05-016",
+   "case_type": "BOUNDARY",
+   "inputs": "有环无拓扑序；多个入度0时顺序不唯一。",
+   "expected": "按指导书边界规则拒绝或单独处理",
+   "derivation": "Kahn: indegree zero queue; remove outgoing edges; count output",
+   "source": "INTERNAL_RECONSTRUCT",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS05-017-1",
+   "experiment_id": "EX-DS05-017",
+   "knowledge_id": "K-DS05-017",
+   "case_type": "REFERENCE",
+   "inputs": "4,4,1",
+   "expected": "ve 0,2,3,5",
+   "derivation": "DAG; ve forward max; vl backward min; edge=activity duration",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS05-017-2",
+   "experiment_id": "EX-DS05-017",
+   "knowledge_id": "K-DS05-017",
+   "case_type": "REFERENCE",
+   "inputs": "4,4,2",
+   "expected": "vl 0,2,4,5",
+   "derivation": "DAG; ve forward max; vl backward min; edge=activity duration",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS05-017-3",
+   "experiment_id": "EX-DS05-017",
+   "knowledge_id": "K-DS05-017",
+   "case_type": "REFERENCE",
+   "inputs": "5,5,1",
+   "expected": "按图模拟",
+   "derivation": "DAG; ve forward max; vl backward min; edge=activity duration",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS05-017-4",
+   "experiment_id": "EX-DS05-017",
+   "knowledge_id": "K-DS05-017",
+   "case_type": "BOUNDARY",
+   "inputs": "多源/多汇需加超级源/汇；有环不是 AOE。",
+   "expected": "按指导书边界规则拒绝或单独处理",
+   "derivation": "DAG; ve forward max; vl backward min; edge=activity duration",
+   "source": "INTERNAL_RECONSTRUCT",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS05-018-1",
+   "experiment_id": "EX-DS05-018",
+   "knowledge_id": "K-DS05-018",
+   "case_type": "REFERENCE",
+   "inputs": "4,4,1",
+   "expected": "a1,a3 关键",
+   "derivation": "e=ve(u), l=vl(v)-w, slack=l-e; critical iff slack=0; longest path",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS05-018-2",
+   "experiment_id": "EX-DS05-018",
+   "knowledge_id": "K-DS05-018",
+   "case_type": "REFERENCE",
+   "inputs": "4,4,2",
+   "expected": "B-C slack1",
+   "derivation": "e=ve(u), l=vl(v)-w, slack=l-e; critical iff slack=0; longest path",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS05-018-3",
+   "experiment_id": "EX-DS05-018",
+   "knowledge_id": "K-DS05-018",
+   "case_type": "REFERENCE",
+   "inputs": "5,5,1",
+   "expected": "按图模拟",
+   "derivation": "e=ve(u), l=vl(v)-w, slack=l-e; critical iff slack=0; longest path",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS05-018-4",
+   "experiment_id": "EX-DS05-018",
+   "knowledge_id": "K-DS05-018",
+   "case_type": "BOUNDARY",
+   "inputs": "多条关键路径时工期相同；非关键活动有松弛。",
+   "expected": "按指导书边界规则拒绝或单独处理",
+   "derivation": "e=ve(u), l=vl(v)-w, slack=l-e; critical iff slack=0; longest path",
+   "source": "INTERNAL_RECONSTRUCT",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS05-019-1",
+   "experiment_id": "EX-DS05-019",
+   "knowledge_id": "K-DS05-019",
+   "case_type": "REFERENCE",
+   "inputs": "4,5,1",
+   "expected": "矩阵16",
+   "derivation": "storage cost + algorithm cost table; matrix vs list",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS05-019-2",
+   "experiment_id": "EX-DS05-019",
+   "knowledge_id": "K-DS05-019",
+   "case_type": "REFERENCE",
+   "inputs": "5,6,1",
+   "expected": "表 O(11)",
+   "derivation": "storage cost + algorithm cost table; matrix vs list",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS05-019-3",
+   "experiment_id": "EX-DS05-019",
+   "knowledge_id": "K-DS05-019",
+   "case_type": "REFERENCE",
+   "inputs": "6,8,1",
+   "expected": "Floyd O(216)",
+   "derivation": "storage cost + algorithm cost table; matrix vs list",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS05-019-4",
+   "experiment_id": "EX-DS05-019",
+   "knowledge_id": "K-DS05-019",
+   "case_type": "BOUNDARY",
+   "inputs": "稠密图矩阵可能更省常数；稀疏图表更省空间。",
+   "expected": "按指导书边界规则拒绝或单独处理",
+   "derivation": "storage cost + algorithm cost table; matrix vs list",
+   "source": "INTERNAL_RECONSTRUCT",
+   "review": "NOT_REVIEWED"
+  }
+ ]
+}

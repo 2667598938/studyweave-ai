@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS05-018,B01,0,45,45,"ve S0,A2,B3,C5",ve,ve,"ve S0,A2,B3,C5",STEPPABLE,DESIGN_TIMING
+AN-DS05-018,B02,45,90,45,"vl S0,A2,B4,C5",vl,vl,"vl S0,A2,B4,C5",STEPPABLE,DESIGN_TIMING
+AN-DS05-018,B03,90,135,45,"a1 S-A: e0,l0,slack0",critical,critical,"a1 S-A: e0,l0,slack0",STEPPABLE,DESIGN_TIMING
+AN-DS05-018,B04,135,180,45,"a2 S-B: e0,l1,slack1",not,not,"a2 S-B: e0,l1,slack1",STEPPABLE,DESIGN_TIMING
+AN-DS05-018,B05,180,225,45,"a3 A-C: e2,l2,slack0",critical,critical,"a3 A-C: e2,l2,slack0",STEPPABLE,DESIGN_TIMING
+AN-DS05-018,B06,225,270,45,"a4 B-C: e3,l4,slack1",not,not,"a4 B-C: e3,l4,slack1",STEPPABLE,DESIGN_TIMING
+AN-DS05-018,B07,270,315,45,"关键活动 a1,a3",path,path,"关键活动 a1,a3",STEPPABLE,DESIGN_TIMING
+AN-DS05-018,B08,315,360,45,关键路径 S-A-C=5,done,done,关键路径 S-A-C=5,STEPPABLE,DESIGN_TIMING

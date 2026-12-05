@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS05-019,B01,0,45,45,矩阵 4×4=16 格,V^2,V^2,矩阵 4×4=16 格,STEPPABLE,DESIGN_TIMING
+AN-DS05-019,B02,45,90,45,表 4 头+10 边结点,V+2E,V+2E,表 4 头+10 边结点,STEPPABLE,DESIGN_TIMING
+AN-DS05-019,B03,90,135,45,BFS 表 O(V+E),O(9),O(9),BFS 表 O(V+E),STEPPABLE,DESIGN_TIMING
+AN-DS05-019,B04,135,180,45,DFS 表 O(V+E),O(9),O(9),DFS 表 O(V+E),STEPPABLE,DESIGN_TIMING
+AN-DS05-019,B05,180,225,45,Dijkstra 矩阵 O(V^2),O(16),O(16),Dijkstra 矩阵 O(V^2),STEPPABLE,DESIGN_TIMING
+AN-DS05-019,B06,225,270,45,Floyd O(V^3),O(64),O(64),Floyd O(V^3),STEPPABLE,DESIGN_TIMING
+AN-DS05-019,B07,270,315,45,Kruskal O(E logE),O(5log5),O(5log5),Kruskal O(E logE),STEPPABLE,DESIGN_TIMING
+AN-DS05-019,B08,315,360,45,按存储选复杂度,done,done,按存储选复杂度,STEPPABLE,DESIGN_TIMING

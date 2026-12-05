@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS05-017,B01,0,45,45,源点 S，ve=0,ve[S]=0,ve[S]=0,源点 S，ve=0,STEPPABLE,DESIGN_TIMING
+AN-DS05-017,B02,45,90,45,A 最早 2,ve[A]=2,ve[A]=2,A 最早 2,STEPPABLE,DESIGN_TIMING
+AN-DS05-017,B03,90,135,45,B 最早 3,ve[B]=3,ve[B]=3,B 最早 3,STEPPABLE,DESIGN_TIMING
+AN-DS05-017,B04,135,180,45,"C 取 max(2+3,3+1)=5",ve[C]=5,ve[C]=5,"C 取 max(2+3,3+1)=5",STEPPABLE,DESIGN_TIMING
+AN-DS05-017,B05,180,225,45,汇点 C 最迟 5,vl[C]=5,vl[C]=5,汇点 C 最迟 5,STEPPABLE,DESIGN_TIMING
+AN-DS05-017,B06,225,270,45,反推 A 最迟 2，B 最迟 4,vl,vl,反推 A 最迟 2，B 最迟 4,STEPPABLE,DESIGN_TIMING
+AN-DS05-017,B07,270,315,45,事件时间表完成,done,done,事件时间表完成,STEPPABLE,DESIGN_TIMING
+AN-DS05-017,B08,315,360,45,为关键路径做准备,done,done,为关键路径做准备,STEPPABLE,DESIGN_TIMING

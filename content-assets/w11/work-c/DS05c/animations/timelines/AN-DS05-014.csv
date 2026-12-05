@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS05-014,B01,0,45,45,选 dist 最小的 A,S={A},S={A},选 dist 最小的 A,STEPPABLE,DESIGN_TIMING
+AN-DS05-014,B02,45,90,45,松弛 AB1、AC4,"dist B1,C4","dist B1,C4",松弛 AB1、AC4,STEPPABLE,DESIGN_TIMING
+AN-DS05-014,B03,90,135,45,选 B,"S={A,B}","S={A,B}",选 B,STEPPABLE,DESIGN_TIMING
+AN-DS05-014,B04,135,180,45,松弛 BC2、BD5,"dist C3,D6","dist C3,D6",松弛 BC2、BD5,STEPPABLE,DESIGN_TIMING
+AN-DS05-014,B05,180,225,45,选 C,"S={A,B,C}","S={A,B,C}",选 C,STEPPABLE,DESIGN_TIMING
+AN-DS05-014,B06,225,270,45,松弛 CD1,dist D4,dist D4,松弛 CD1,STEPPABLE,DESIGN_TIMING
+AN-DS05-014,B07,270,315,45,选 D，结束,S=all,S=all,选 D，结束,STEPPABLE,DESIGN_TIMING
+AN-DS05-014,B08,315,360,45,路径 A-B-C-D=4,done,done,路径 A-B-C-D=4,STEPPABLE,DESIGN_TIMING

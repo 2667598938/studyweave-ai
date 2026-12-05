@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS05-016,B01,0,45,45,"入度 A0,B1,C1,D2",indeg,indeg,"入度 A0,B1,C1,D2",STEPPABLE,DESIGN_TIMING
+AN-DS05-016,B02,45,90,45,A 入队,queue=[A],queue=[A],A 入队,STEPPABLE,DESIGN_TIMING
+AN-DS05-016,B03,90,135,45,输出 A，B/C 入度减1,"B0,C0","B0,C0",输出 A，B/C 入度减1,STEPPABLE,DESIGN_TIMING
+AN-DS05-016,B04,135,180,45,B、C 入队,"queue=[B,C]","queue=[B,C]",B、C 入队,STEPPABLE,DESIGN_TIMING
+AN-DS05-016,B05,180,225,45,输出 B，D 入度减1,D1,D1,输出 B，D 入度减1,STEPPABLE,DESIGN_TIMING
+AN-DS05-016,B06,225,270,45,输出 C，D 入度减1,D0,D0,输出 C，D 入度减1,STEPPABLE,DESIGN_TIMING
+AN-DS05-016,B07,270,315,45,输出 D,"out=A,B,C,D","out=A,B,C,D",输出 D,STEPPABLE,DESIGN_TIMING
+AN-DS05-016,B08,315,360,45,4 点全出，无环,done,done,4 点全出，无环,STEPPABLE,DESIGN_TIMING
