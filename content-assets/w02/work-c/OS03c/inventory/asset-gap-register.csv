@@ -1,0 +1,16 @@
+gap_id,knowledge_id,asset_type,gap_type,description,impact,severity,proposed_action,owner,dependency,status
+GAP-W02C-001,ALL,教学正文,DEPENDENCY,Work B 的 OS03 013–017 正文尚未推送；5 个知识点均无 B01–B11 块。,题解/脚本无法绑定 block_id,HIGH,先按 W01A 提纲预设计；Work B 推送后回填,Work C + Work B,W02-C,OPEN
+GAP-W02C-002,K-OS03-013,公式,DEPENDENCY,资源分配图化简无正式公式卡。,实验/题解只能标 DERIVED,HIGH,Work B 公式推送后对齐,Work B,W02-C,OPEN
+GAP-W02C-003,K-OS03-014,公式,DEPENDENCY,四条件到预防策略无正式推导卡。,证明只能标 DERIVED,HIGH,Work B 公式推送后对齐,Work B,W02-C,OPEN
+GAP-W02C-004,K-OS03-015,公式,DEPENDENCY,银行家 Need/安全序列无正式公式卡。,数值题只能自推导,HIGH,Work B 公式推送后对齐,Work B,W02-C,OPEN
+GAP-W02C-005,K-OS03-016,公式,DEPENDENCY,安全序列不唯一/不安全≠死锁无正文支撑。,边界题只能标 DERIVED,HIGH,Work B/教材正文核对,Work B,W02-C,OPEN
+GAP-W02C-006,K-OS03-017,公式,DEPENDENCY,检测/解除的代价无正文级证据。,题解只能标 DERIVED,HIGH,Work B 公式推送后对齐,Work B,W02-C,OPEN
+GAP-W02C-007,K-OS03-013,动画,IMPLEMENTATION,资源分配图动画未渲染。,无法验收画面/交互,MEDIUM,按分镜渲染并截图,工程,W02-C,OPEN
+GAP-W02C-008,K-OS03-014,实验,IMPLEMENTATION,预防策略对比实验未实现。,4 组用例未跑,MEDIUM,实现参考程序并跑 VR,工程,W02-C,OPEN
+GAP-W02C-009,K-OS03-015,视频,IMPLEMENTATION,银行家视频未拍摄。,无成片/配音,MEDIUM,按脚本录制,媒体,W02-C,OPEN
+GAP-W02C-010,K-OS03-016,题库,EXPERT_REVIEW,安全序列题未专家审核，安全/不安全边界易混。,可能争议,HIGH,学科专家逐题审,学科专家,W02-C,OPEN
+GAP-W02C-011,K-OS03-017,评测,PILOT,检测/解除题未试测。,难度/区分度未知,MEDIUM,小样本试测,教研,W02-C,OPEN
+GAP-W02C-012,K-OS03-012,图谱,CROSS_BATCH,W02b 的 012→013/014/015/016 四条 pending 需在 W02c 合并时回填。,两包图谱暂未合并,MEDIUM,审计合并时解析,Work C,W02-B/C,OPEN
+GAP-W02C-013,ALL,导入,CONTRACT,无 blocks/scene/API 契约。,NOT_IMPORTABLE,HIGH,等工程冻结,工程,W02-C,OPEN
+GAP-W02C-014,ALL,版权,RIGHTS,2027 大纲为转载件；汤小丹正文未取得。,不能标官方原件/教材原文,HIGH,只作范围对照与改写,Work A/C,W02-C,OPEN
+GAP-W02C-015,ALL,专家审核,EXPERT_REVIEW,20 题未试测/未审，银行家数值未独立复算。,不能标已验收,HIGH,逐题复核 + 30 份作答,学科专家/教研,W02-C,OPEN
