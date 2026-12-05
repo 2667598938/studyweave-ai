@@ -60,7 +60,8 @@ final class IsolationGuard {
             "a1_inbox_conflict",
             "plan_goals",
             "plan_tasks",
-            "plan_receipts");
+            "plan_receipts",
+            "plan_focus_segments");
 
     private IsolationGuard() {}
 
