@@ -1,0 +1,9 @@
+﻿gap_id,severity,scope,issue,evidence,impact,owner,proposed_action,status,blocking
+W12A-GAP-001,HIGH,CO05,2027正式大纲原件未取得,W12A-SYL-001转载,范围只能据转载件,资料采购,购买正式原件,OPEN,YES
+W12A-GAP-002,HIGH,CO05,唐朔飞CPU章正文未取得,W12A-SRC-007仅书目,中文教材原文不足,资料采购,购买教材,OPEN,YES
+W12A-GAP-003,MEDIUM,CO05,异常/中断只有1个候选,03A K-CO05-008；2027 B05有3个子点,分类/检测响应未建点,Work B,补异常分类/响应,OPEN,NO
+W12A-GAP-004,MEDIUM,CO05,流水线性能公式需核对,NJU24只给概念,K-CO05-014需Work B,Work B,补加速比/吞吐率,OPEN,NO
+W12A-GAP-005,MEDIUM,CO05,超标量/动态流水线细节不足,NJU26概览,K-CO05-015 PARTIAL,Work B,补超标量/动态,OPEN,NO
+W12A-GAP-006,LOW,CO05,多处理器只有2个候选,03A K-CO05-016/017,硬件多线程/向量处理器未建点,Work B,补多处理器,OPEN,NO
+W12A-GAP-007,LOW,CO05,NJU讲义许可未核实,slides无许可,只能LINK_ONLY,Work A,补许可,OPEN,NO
+W12A-GAP-008,LOW,CO05,taxonomy缺异常/超标量原子,W01有CPU节点,需PROPOSED-CO-*,Work A,待批准,OPEN,NO
