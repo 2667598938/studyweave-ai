@@ -1,0 +1,403 @@
+{
+  "pack": "B01-408-OS02",
+  "schema": "sw.offline.validation.v1",
+  "generated_at": "2026-12-05",
+  "status": "FORMAT_VALID",
+  "errors": 0,
+  "warnings": 0,
+  "checks": [
+    {
+      "check": "UTF-8/无BOM",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "全部文本文件为 UTF-8 且无 BOM"
+    },
+    {
+      "check": "JSON 可解析",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "answers.json: OK; formulas.json: OK; reference-runs.json: OK; quant-models.json: OK"
+    },
+    {
+      "check": "必需文件齐全",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "缺失 []"
+    },
+    {
+      "check": "知识点数量=15",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "实际 15"
+    },
+    {
+      "check": "知识点ID唯一",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "15 行 / 15 唯一"
+    },
+    {
+      "check": "考纲映射覆盖全部知识点",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "scope=15"
+    },
+    {
+      "check": "每点均有教学正文文件",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "缺失 []"
+    },
+    {
+      "check": "每篇含 B01–B11 结构块",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "缺失 []"
+    },
+    {
+      "check": "公式引用知识点均存在",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "18 条公式"
+    },
+    {
+      "check": "题目ID唯一",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "60 题"
+    },
+    {
+      "check": "题目引用知识点均存在",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "60 题"
+    },
+    {
+      "check": "题目与答案一一对应",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "题 60 / 答 60"
+    },
+    {
+      "check": "图谱节点覆盖15个知识点",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "节点 17"
+    },
+    {
+      "check": "图谱边端点均存在",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "25 条边；悬挂 0"
+    },
+    {
+      "check": "必需先修子图无环",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "拓扑排序访问 17/17"
+    },
+    {
+      "check": "考纲映射状态在允许集合内",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "非法 []"
+    },
+    {
+      "check": "无“官方原件已核”表述",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "避免越权声称"
+    },
+    {
+      "check": "题目全部标记为原创",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "60 题"
+    },
+    {
+      "check": "曝光状态合法",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "三种状态"
+    },
+    {
+      "check": "真题映射行数=15",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "实际 15"
+    },
+    {
+      "check": "未填写任何年份/题号",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "越权填写 []"
+    },
+    {
+      "check": "全部为待核状态",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "0 条已核真题"
+    },
+    {
+      "check": "来源ID唯一",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "6 条"
+    },
+    {
+      "check": "考纲映射引用的来源均登记",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "缺失 []"
+    },
+    {
+      "check": "来源URL完整（允许1条书目缺URL）",
+      "ok": true,
+      "level": "WARN",
+      "detail": "缺URL []"
+    },
+    {
+      "check": "公式TeX括号配对且含条件",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "18 条公式通过静态检查"
+    }
+  ],
+  "inventory": {
+    "file_count": 46,
+    "total_bytes": 324531,
+    "files": [
+      {
+        "path": "experiments/build_reference.py",
+        "bytes": 1574,
+        "sha256": "4d6fa25957ebedf8e72fcd8080e86288733e014a78127266ed7d69edebb2817a"
+      },
+      {
+        "path": "experiments/quant-models.json",
+        "bytes": 1956,
+        "sha256": "82dbb0e24b873576e1e618bcaa895584ffff711f205b9e945f1b5e7e04a0198a"
+      },
+      {
+        "path": "experiments/quant_models.py",
+        "bytes": 3847,
+        "sha256": "215552e123e71565c8dfbf6a536ff91fdda21dd0a0d65c3d32a7e6a1265071de"
+      },
+      {
+        "path": "experiments/README.md",
+        "bytes": 4458,
+        "sha256": "cebbbd103f5f5e2f43911576ae94d461f404212d16eff8d8e0f8c455beef33ac"
+      },
+      {
+        "path": "experiments/reference-gantt.csv",
+        "bytes": 3746,
+        "sha256": "25e7a0ae0f2196bb9383ce4ffd93c9fa01760c1824269233b6edcf243a799c1f"
+      },
+      {
+        "path": "experiments/reference-runs.json",
+        "bytes": 32561,
+        "sha256": "daec8193663b78b883e732849acabc551c6ac27f9aec2a9d88c0a970d0003f0a"
+      },
+      {
+        "path": "experiments/scheduler_sim.py",
+        "bytes": 12760,
+        "sha256": "e697a59d049ecbbd157ce76795529067b6732e40e04f726d30fe26f7068e2f0f"
+      },
+      {
+        "path": "experiments/selftest.py",
+        "bytes": 4361,
+        "sha256": "74b59ad89fd4063be91b8cd284877d7c80b28e157be64c792cd06b613d0fe7e8"
+      },
+      {
+        "path": "experiments/summarize.py",
+        "bytes": 562,
+        "sha256": "7a979bd2235f4432dc7f8b1f089d4b9c22ad00f2a42525bdb3f4e780ce5c0c6a"
+      },
+      {
+        "path": "experiments/sweep.py",
+        "bytes": 261,
+        "sha256": "7e5e5afda9f1d460dad5fadef86d6f0fc1e4fc23b2cdeaeef3117ee9d77d95eb"
+      },
+      {
+        "path": "formula/formulas.json",
+        "bytes": 8023,
+        "sha256": "1f50974035252be2203b4e5fa5d618dd1e643c2546edb3f3caf3061766899200"
+      },
+      {
+        "path": "graph/edges.csv",
+        "bytes": 2719,
+        "sha256": "b9300e85f9a39ad2571a21c605932d3500d8b22f6796444e1cabed0fe3331068"
+      },
+      {
+        "path": "graph/graph.dot",
+        "bytes": 2661,
+        "sha256": "383e5a6a761cd2b0dace2825b973d69843b673dcc92d7e8c5913232cd51443d5"
+      },
+      {
+        "path": "graph/nodes.csv",
+        "bytes": 1412,
+        "sha256": "d0080fe56bf48b65ee34ddbbb2be48de893bc56f4571c6ed7bb871c275739f27"
+      },
+      {
+        "path": "import/field-mapping.csv",
+        "bytes": 3350,
+        "sha256": "6a19dabb770e4cbcd14a0c74f23abee89343c793c3642c55f9b886795ba7d09e"
+      },
+      {
+        "path": "import/open-issues.md",
+        "bytes": 6608,
+        "sha256": "96304eab87f01ac7279074fd06c78c3fb26aa84744e54c024064e48f559b5514"
+      },
+      {
+        "path": "knowledge/knowledge-points.csv",
+        "bytes": 5386,
+        "sha256": "c3089e16025fc5819aa917de2da4a70622d7bb8916a7cacdac5ee1c0b64155a9"
+      },
+      {
+        "path": "lessons/K-OS02-001.md",
+        "bytes": 7675,
+        "sha256": "06f99078c002196015f5210d9a437e044dbfb8c6cb73fd9bf19a2d323d9ea3d7"
+      },
+      {
+        "path": "lessons/K-OS02-002.md",
+        "bytes": 7277,
+        "sha256": "b17fe100b35e396a72cea8810bbe2d8ffe49c5182d4f494382ca6de987e6638c"
+      },
+      {
+        "path": "lessons/K-OS02-003.md",
+        "bytes": 7044,
+        "sha256": "1ca7d61415779a0b61e21af02f7bfdc038d5e0b7629bd5991111a7f332de56d6"
+      },
+      {
+        "path": "lessons/K-OS02-004.md",
+        "bytes": 7613,
+        "sha256": "1322b7337fba8c2c32430edf36fba06261e69c3c852ad23dcdfddda1319c0d30"
+      },
+      {
+        "path": "lessons/K-OS02-005.md",
+        "bytes": 7361,
+        "sha256": "52220e94a601907a686b6fd821c8459150972e91533104d16e84d657c19b322a"
+      },
+      {
+        "path": "lessons/K-OS02-006.md",
+        "bytes": 6298,
+        "sha256": "c49da4e1f1c0893034e191286bd822eb04ef8c24673d8f0b459c9fb45ceb9ace"
+      },
+      {
+        "path": "lessons/K-OS02-007.md",
+        "bytes": 7014,
+        "sha256": "917cfef8d0055a1ecbc985a73496be359f9163feb85d454656c080da90f974fd"
+      },
+      {
+        "path": "lessons/K-OS02-008.md",
+        "bytes": 6367,
+        "sha256": "08b14cfda49f27e2c77e32fa5046a72c8c283c5f270d236d293269ce57769dd8"
+      },
+      {
+        "path": "lessons/K-OS02-009.md",
+        "bytes": 7585,
+        "sha256": "1d106c3af31b6f38f6f2d0cc7de95164680339812c66eb74f87a26931587d6c3"
+      },
+      {
+        "path": "lessons/K-OS02-010.md",
+        "bytes": 6529,
+        "sha256": "9096ccdb5bfcde4d6095561d98e2fe22c90beb591c6f9c77a8f8f530e1a85692"
+      },
+      {
+        "path": "lessons/K-OS02-011.md",
+        "bytes": 6974,
+        "sha256": "8907d0a5ae98ad5a56689f258d458def3b65b795b15921d97190577aa2baaaac"
+      },
+      {
+        "path": "lessons/K-OS02-012.md",
+        "bytes": 7293,
+        "sha256": "f7175b8b227f5cd4f96a8081ac398cc3df79fd9fcbb170ab08a080106ac63054"
+      },
+      {
+        "path": "lessons/K-OS02-013.md",
+        "bytes": 7997,
+        "sha256": "4e9062b60731efdbde43bd601c2ff27e365e5eec170cb1b23e07f47224f0745e"
+      },
+      {
+        "path": "lessons/K-OS02-014.md",
+        "bytes": 6940,
+        "sha256": "f6c8ec6b03df917f7e24604173b62c62eb5d3c55d6360a5c1142959310185450"
+      },
+      {
+        "path": "lessons/K-OS02-015.md",
+        "bytes": 7357,
+        "sha256": "f25992ba04a894762f2645e3eaac58b28496a89ff517af7c100fb61a0f2a5f7b"
+      },
+      {
+        "path": "manifest.json",
+        "bytes": 12135,
+        "sha256": "fc02213263556a9d368172591904c62dc3de7038cc502c5571bc3f62e5d7e15e"
+      },
+      {
+        "path": "media/design.md",
+        "bytes": 15359,
+        "sha256": "a0074f11045767eea0426fc5a840ab660667414eedf02ab224f2e98d7b752378"
+      },
+      {
+        "path": "media/timecodes.csv",
+        "bytes": 5144,
+        "sha256": "71821cfb61d6aab235cf13cf249edf68f8c3b5a6723ba6ddae6cfb550b43dcc1"
+      },
+      {
+        "path": "quality/checks.csv",
+        "bytes": 2575,
+        "sha256": "91855541da066cb978e8d9743e49d643e66ea3b89f689d4112ddb5af37ee4e59"
+      },
+      {
+        "path": "quality/quality-report.md",
+        "bytes": 7429,
+        "sha256": "4b57e7505c1d724a2366713c87452fa530ce9d6b7d7957dc390ac883f9a96788"
+      },
+      {
+        "path": "questions/answers.json",
+        "bytes": 27602,
+        "sha256": "2f9b5a6b1b0f387dca814195822d47d086f6f7651ae44d8f3958fd488203a085"
+      },
+      {
+        "path": "questions/questions.csv",
+        "bytes": 15753,
+        "sha256": "ce0acdea417f0688d5d14543f88f9e5821a5d50420b390d78d4d25df028db884"
+      },
+      {
+        "path": "README.md",
+        "bytes": 3875,
+        "sha256": "15ed275bc3bf8665d4d413b40d70599ed0300e908439b8383fbc1ab8c2129e82"
+      },
+      {
+        "path": "scope/scope-map.csv",
+        "bytes": 5595,
+        "sha256": "1059b5e542f88046ce364997aabf9bda668437866129f3f84a25a86652022a03"
+      },
+      {
+        "path": "SHA256SUMS.txt",
+        "bytes": 4127,
+        "sha256": "228031766f6ee04e71289e478b9fd2e424f80bd622a2db5e4bea7448e54a6437"
+      },
+      {
+        "path": "sources/exam-map.csv",
+        "bytes": 2610,
+        "sha256": "2d68e60bff1d1f22dd770e7c0c44ee771ca793898246ce9e9832cd224a3b7f0c"
+      },
+      {
+        "path": "sources/sources.csv",
+        "bytes": 3503,
+        "sha256": "d2958825f6dba0e761bc03587e79f7074b1a8c6f289b6041d4b12778caa6d1b5"
+      },
+      {
+        "path": "tools/build_manifest.py",
+        "bytes": 4992,
+        "sha256": "5b954cbb9eb6db158421f3fe00082a4907d7595b460af158df41bdae3fd35bc0"
+      },
+      {
+        "path": "tools/validate_pack.py",
+        "bytes": 10263,
+        "sha256": "e96feb358473b30b21c977df2147663ce42aa8a1b693716db99805b8fba456be"
+      }
+    ]
+  },
+  "scope_note": "仅证明格式与引用闭合，不证明教学正确性、版权合规或可导入。"
+}

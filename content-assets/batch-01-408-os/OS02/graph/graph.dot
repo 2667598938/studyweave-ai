@@ -1,0 +1,58 @@
+digraph OS02 {
+  graph [rankdir=LR, fontname="SimHei", labelloc="t", label="OS02 进程线程与调度：知识图谱（候选）"];
+  node  [shape=box, style="rounded,filled", fillcolor="#F5F7FA", fontname="SimHei", fontsize=10];
+  edge  [fontname="SimHei", fontsize=8];
+
+  subgraph cluster_os01 {
+    label="OS01 前置（未生产）";
+    style=dashed;
+    color="#999999";
+    K_OS01_010 [label="进程内存映像\nK-OS01-010", fillcolor="#EEEEEE"];
+    K_OS01_003 [label="用户态与内核态\nK-OS01-003", fillcolor="#EEEEEE"];
+  }
+
+  subgraph cluster_os02 {
+    label="OS02 本批（15个知识点）";
+    K_OS02_001 [label="001 PCB"];
+    K_OS02_002 [label="002 状态转换"];
+    K_OS02_003 [label="003 创建与终止"];
+    K_OS02_004 [label="004 进程通信"];
+    K_OS02_005 [label="005 线程模型"];
+    K_OS02_006 [label="006 上下文切换"];
+    K_OS02_007 [label="007 调度层次"];
+    K_OS02_008 [label="008 FCFS"];
+    K_OS02_014 [label="014 周转/等待/响应"];
+    K_OS02_009 [label="009 SJF/SRTF"];
+    K_OS02_010 [label="010 HRRN"];
+    K_OS02_011 [label="011 优先级"];
+    K_OS02_012 [label="012 RR"];
+    K_OS02_013 [label="013 MLFQ"];
+    K_OS02_015 [label="015 多处理器"];
+  }
+
+  K_OS01_010 -> K_OS02_001 [label="必需先修"];
+  K_OS02_001 -> K_OS02_002 [label="必需先修"];
+  K_OS02_001 -> K_OS02_006 [label="组成", style=dashed];
+  K_OS01_003 -> K_OS02_006 [label="必需先修"];
+  K_OS02_002 -> K_OS02_003 [label="必需先修"];
+  K_OS02_002 -> K_OS02_005 [label="必需先修"];
+  K_OS02_002 -> K_OS02_006 [label="必需先修"];
+  K_OS02_002 -> K_OS02_007 [label="必需先修"];
+  K_OS02_003 -> K_OS02_004 [label="必需先修"];
+  K_OS02_007 -> K_OS02_008 [label="组成", style=dashed];
+  K_OS02_008 -> K_OS02_014 [label="应用", style=dashed];
+  K_OS02_014 -> K_OS02_009 [label="必需先修"];
+  K_OS02_014 -> K_OS02_010 [label="必需先修"];
+  K_OS02_014 -> K_OS02_011 [label="必需先修"];
+  K_OS02_014 -> K_OS02_012 [label="必需先修"];
+  K_OS02_009 -> K_OS02_010 [label="建议先修", style=dotted];
+  K_OS02_009 -> K_OS02_011 [label="建议先修", style=dotted];
+  K_OS02_009 -> K_OS02_012 [label="对比", style=dotted, color="#666666"];
+  K_OS02_011 -> K_OS02_012 [label="对比", style=dotted, color="#666666"];
+  K_OS02_012 -> K_OS02_013 [label="组成", style=dashed];
+  K_OS02_010 -> K_OS02_013 [label="对比", style=dotted, color="#666666"];
+  K_OS02_005 -> K_OS02_015 [label="应用", style=dashed];
+  K_OS02_007 -> K_OS02_015 [label="必需先修"];
+  K_OS02_014 -> K_OS02_015 [label="必需先修"];
+  K_OS02_011 -> K_OS02_015 [label="建议先修", style=dotted];
+}

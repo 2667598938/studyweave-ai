@@ -1,0 +1,1602 @@
+{
+  "D1": {
+    "processes": [
+      {
+        "pid": "P1",
+        "arrival": 0,
+        "burst": 8,
+        "priority": 0
+      },
+      {
+        "pid": "P2",
+        "arrival": 0,
+        "burst": 4,
+        "priority": 0
+      },
+      {
+        "pid": "P3",
+        "arrival": 0,
+        "burst": 2,
+        "priority": 0
+      },
+      {
+        "pid": "P4",
+        "arrival": 0,
+        "burst": 1,
+        "priority": 0
+      }
+    ],
+    "runs": {
+      "FCFS": {
+        "segments": [
+          [
+            0,
+            8,
+            "P1",
+            "RUN"
+          ],
+          [
+            8,
+            12,
+            "P2",
+            "RUN"
+          ],
+          [
+            12,
+            14,
+            "P3",
+            "RUN"
+          ],
+          [
+            14,
+            15,
+            "P4",
+            "RUN"
+          ]
+        ],
+        "metrics": [
+          {
+            "pid": "P1",
+            "arrival": 0,
+            "burst": 8,
+            "start": 0,
+            "completion": 8,
+            "turnaround": 8,
+            "waiting": 0,
+            "response": 0,
+            "weighted_turnaround": 1.0
+          },
+          {
+            "pid": "P2",
+            "arrival": 0,
+            "burst": 4,
+            "start": 8,
+            "completion": 12,
+            "turnaround": 12,
+            "waiting": 8,
+            "response": 8,
+            "weighted_turnaround": 3.0
+          },
+          {
+            "pid": "P3",
+            "arrival": 0,
+            "burst": 2,
+            "start": 12,
+            "completion": 14,
+            "turnaround": 14,
+            "waiting": 12,
+            "response": 12,
+            "weighted_turnaround": 7.0
+          },
+          {
+            "pid": "P4",
+            "arrival": 0,
+            "burst": 1,
+            "start": 14,
+            "completion": 15,
+            "turnaround": 15,
+            "waiting": 14,
+            "response": 14,
+            "weighted_turnaround": 15.0
+          }
+        ],
+        "avg_turnaround": 12.25,
+        "avg_waiting": 8.5,
+        "avg_response": 8.5,
+        "avg_weighted_turnaround": 6.5,
+        "cpu_busy": 15,
+        "makespan": 15
+      },
+      "SJF": {
+        "segments": [
+          [
+            0,
+            1,
+            "P4",
+            "RUN"
+          ],
+          [
+            1,
+            3,
+            "P3",
+            "RUN"
+          ],
+          [
+            3,
+            7,
+            "P2",
+            "RUN"
+          ],
+          [
+            7,
+            15,
+            "P1",
+            "RUN"
+          ]
+        ],
+        "metrics": [
+          {
+            "pid": "P1",
+            "arrival": 0,
+            "burst": 8,
+            "start": 7,
+            "completion": 15,
+            "turnaround": 15,
+            "waiting": 7,
+            "response": 7,
+            "weighted_turnaround": 1.875
+          },
+          {
+            "pid": "P2",
+            "arrival": 0,
+            "burst": 4,
+            "start": 3,
+            "completion": 7,
+            "turnaround": 7,
+            "waiting": 3,
+            "response": 3,
+            "weighted_turnaround": 1.75
+          },
+          {
+            "pid": "P3",
+            "arrival": 0,
+            "burst": 2,
+            "start": 1,
+            "completion": 3,
+            "turnaround": 3,
+            "waiting": 1,
+            "response": 1,
+            "weighted_turnaround": 1.5
+          },
+          {
+            "pid": "P4",
+            "arrival": 0,
+            "burst": 1,
+            "start": 0,
+            "completion": 1,
+            "turnaround": 1,
+            "waiting": 0,
+            "response": 0,
+            "weighted_turnaround": 1.0
+          }
+        ],
+        "avg_turnaround": 6.5,
+        "avg_waiting": 2.75,
+        "avg_response": 2.75,
+        "avg_weighted_turnaround": 1.5312,
+        "cpu_busy": 15,
+        "makespan": 15
+      },
+      "RR1": {
+        "segments": [
+          [
+            0,
+            1,
+            "P1",
+            "RUN"
+          ],
+          [
+            1,
+            2,
+            "P2",
+            "RUN"
+          ],
+          [
+            2,
+            3,
+            "P3",
+            "RUN"
+          ],
+          [
+            3,
+            4,
+            "P4",
+            "RUN"
+          ],
+          [
+            4,
+            5,
+            "P1",
+            "RUN"
+          ],
+          [
+            5,
+            6,
+            "P2",
+            "RUN"
+          ],
+          [
+            6,
+            7,
+            "P3",
+            "RUN"
+          ],
+          [
+            7,
+            8,
+            "P1",
+            "RUN"
+          ],
+          [
+            8,
+            9,
+            "P2",
+            "RUN"
+          ],
+          [
+            9,
+            10,
+            "P1",
+            "RUN"
+          ],
+          [
+            10,
+            11,
+            "P2",
+            "RUN"
+          ],
+          [
+            11,
+            15,
+            "P1",
+            "RUN"
+          ]
+        ],
+        "metrics": [
+          {
+            "pid": "P1",
+            "arrival": 0,
+            "burst": 8,
+            "start": 0,
+            "completion": 15,
+            "turnaround": 15,
+            "waiting": 7,
+            "response": 0,
+            "weighted_turnaround": 1.875
+          },
+          {
+            "pid": "P2",
+            "arrival": 0,
+            "burst": 4,
+            "start": 1,
+            "completion": 11,
+            "turnaround": 11,
+            "waiting": 7,
+            "response": 1,
+            "weighted_turnaround": 2.75
+          },
+          {
+            "pid": "P3",
+            "arrival": 0,
+            "burst": 2,
+            "start": 2,
+            "completion": 7,
+            "turnaround": 7,
+            "waiting": 5,
+            "response": 2,
+            "weighted_turnaround": 3.5
+          },
+          {
+            "pid": "P4",
+            "arrival": 0,
+            "burst": 1,
+            "start": 3,
+            "completion": 4,
+            "turnaround": 4,
+            "waiting": 3,
+            "response": 3,
+            "weighted_turnaround": 4.0
+          }
+        ],
+        "avg_turnaround": 9.25,
+        "avg_waiting": 5.5,
+        "avg_response": 1.5,
+        "avg_weighted_turnaround": 3.0312,
+        "cpu_busy": 15,
+        "makespan": 15
+      },
+      "RR2": {
+        "segments": [
+          [
+            0,
+            2,
+            "P1",
+            "RUN"
+          ],
+          [
+            2,
+            4,
+            "P2",
+            "RUN"
+          ],
+          [
+            4,
+            6,
+            "P3",
+            "RUN"
+          ],
+          [
+            6,
+            7,
+            "P4",
+            "RUN"
+          ],
+          [
+            7,
+            9,
+            "P1",
+            "RUN"
+          ],
+          [
+            9,
+            11,
+            "P2",
+            "RUN"
+          ],
+          [
+            11,
+            15,
+            "P1",
+            "RUN"
+          ]
+        ],
+        "metrics": [
+          {
+            "pid": "P1",
+            "arrival": 0,
+            "burst": 8,
+            "start": 0,
+            "completion": 15,
+            "turnaround": 15,
+            "waiting": 7,
+            "response": 0,
+            "weighted_turnaround": 1.875
+          },
+          {
+            "pid": "P2",
+            "arrival": 0,
+            "burst": 4,
+            "start": 2,
+            "completion": 11,
+            "turnaround": 11,
+            "waiting": 7,
+            "response": 2,
+            "weighted_turnaround": 2.75
+          },
+          {
+            "pid": "P3",
+            "arrival": 0,
+            "burst": 2,
+            "start": 4,
+            "completion": 6,
+            "turnaround": 6,
+            "waiting": 4,
+            "response": 4,
+            "weighted_turnaround": 3.0
+          },
+          {
+            "pid": "P4",
+            "arrival": 0,
+            "burst": 1,
+            "start": 6,
+            "completion": 7,
+            "turnaround": 7,
+            "waiting": 6,
+            "response": 6,
+            "weighted_turnaround": 7.0
+          }
+        ],
+        "avg_turnaround": 9.75,
+        "avg_waiting": 6.0,
+        "avg_response": 3.0,
+        "avg_weighted_turnaround": 3.6562,
+        "cpu_busy": 15,
+        "makespan": 15
+      },
+      "RR4": {
+        "segments": [
+          [
+            0,
+            4,
+            "P1",
+            "RUN"
+          ],
+          [
+            4,
+            8,
+            "P2",
+            "RUN"
+          ],
+          [
+            8,
+            10,
+            "P3",
+            "RUN"
+          ],
+          [
+            10,
+            11,
+            "P4",
+            "RUN"
+          ],
+          [
+            11,
+            15,
+            "P1",
+            "RUN"
+          ]
+        ],
+        "metrics": [
+          {
+            "pid": "P1",
+            "arrival": 0,
+            "burst": 8,
+            "start": 0,
+            "completion": 15,
+            "turnaround": 15,
+            "waiting": 7,
+            "response": 0,
+            "weighted_turnaround": 1.875
+          },
+          {
+            "pid": "P2",
+            "arrival": 0,
+            "burst": 4,
+            "start": 4,
+            "completion": 8,
+            "turnaround": 8,
+            "waiting": 4,
+            "response": 4,
+            "weighted_turnaround": 2.0
+          },
+          {
+            "pid": "P3",
+            "arrival": 0,
+            "burst": 2,
+            "start": 8,
+            "completion": 10,
+            "turnaround": 10,
+            "waiting": 8,
+            "response": 8,
+            "weighted_turnaround": 5.0
+          },
+          {
+            "pid": "P4",
+            "arrival": 0,
+            "burst": 1,
+            "start": 10,
+            "completion": 11,
+            "turnaround": 11,
+            "waiting": 10,
+            "response": 10,
+            "weighted_turnaround": 11.0
+          }
+        ],
+        "avg_turnaround": 11.0,
+        "avg_waiting": 7.25,
+        "avg_response": 5.5,
+        "avg_weighted_turnaround": 4.9688,
+        "cpu_busy": 15,
+        "makespan": 15
+      }
+    }
+  },
+  "D2": {
+    "processes": [
+      {
+        "pid": "P1",
+        "arrival": 0,
+        "burst": 7,
+        "priority": 0
+      },
+      {
+        "pid": "P2",
+        "arrival": 2,
+        "burst": 4,
+        "priority": 0
+      },
+      {
+        "pid": "P3",
+        "arrival": 4,
+        "burst": 1,
+        "priority": 0
+      },
+      {
+        "pid": "P4",
+        "arrival": 5,
+        "burst": 4,
+        "priority": 0
+      }
+    ],
+    "runs": {
+      "FCFS": {
+        "segments": [
+          [
+            0,
+            7,
+            "P1",
+            "RUN"
+          ],
+          [
+            7,
+            11,
+            "P2",
+            "RUN"
+          ],
+          [
+            11,
+            12,
+            "P3",
+            "RUN"
+          ],
+          [
+            12,
+            16,
+            "P4",
+            "RUN"
+          ]
+        ],
+        "metrics": [
+          {
+            "pid": "P1",
+            "arrival": 0,
+            "burst": 7,
+            "start": 0,
+            "completion": 7,
+            "turnaround": 7,
+            "waiting": 0,
+            "response": 0,
+            "weighted_turnaround": 1.0
+          },
+          {
+            "pid": "P2",
+            "arrival": 2,
+            "burst": 4,
+            "start": 7,
+            "completion": 11,
+            "turnaround": 9,
+            "waiting": 5,
+            "response": 5,
+            "weighted_turnaround": 2.25
+          },
+          {
+            "pid": "P3",
+            "arrival": 4,
+            "burst": 1,
+            "start": 11,
+            "completion": 12,
+            "turnaround": 8,
+            "waiting": 7,
+            "response": 7,
+            "weighted_turnaround": 8.0
+          },
+          {
+            "pid": "P4",
+            "arrival": 5,
+            "burst": 4,
+            "start": 12,
+            "completion": 16,
+            "turnaround": 11,
+            "waiting": 7,
+            "response": 7,
+            "weighted_turnaround": 2.75
+          }
+        ],
+        "avg_turnaround": 8.75,
+        "avg_waiting": 4.75,
+        "avg_response": 4.75,
+        "avg_weighted_turnaround": 3.5,
+        "cpu_busy": 16,
+        "makespan": 16
+      },
+      "SJF": {
+        "segments": [
+          [
+            0,
+            7,
+            "P1",
+            "RUN"
+          ],
+          [
+            7,
+            8,
+            "P3",
+            "RUN"
+          ],
+          [
+            8,
+            12,
+            "P2",
+            "RUN"
+          ],
+          [
+            12,
+            16,
+            "P4",
+            "RUN"
+          ]
+        ],
+        "metrics": [
+          {
+            "pid": "P1",
+            "arrival": 0,
+            "burst": 7,
+            "start": 0,
+            "completion": 7,
+            "turnaround": 7,
+            "waiting": 0,
+            "response": 0,
+            "weighted_turnaround": 1.0
+          },
+          {
+            "pid": "P2",
+            "arrival": 2,
+            "burst": 4,
+            "start": 8,
+            "completion": 12,
+            "turnaround": 10,
+            "waiting": 6,
+            "response": 6,
+            "weighted_turnaround": 2.5
+          },
+          {
+            "pid": "P3",
+            "arrival": 4,
+            "burst": 1,
+            "start": 7,
+            "completion": 8,
+            "turnaround": 4,
+            "waiting": 3,
+            "response": 3,
+            "weighted_turnaround": 4.0
+          },
+          {
+            "pid": "P4",
+            "arrival": 5,
+            "burst": 4,
+            "start": 12,
+            "completion": 16,
+            "turnaround": 11,
+            "waiting": 7,
+            "response": 7,
+            "weighted_turnaround": 2.75
+          }
+        ],
+        "avg_turnaround": 8.0,
+        "avg_waiting": 4.0,
+        "avg_response": 4.0,
+        "avg_weighted_turnaround": 2.5625,
+        "cpu_busy": 16,
+        "makespan": 16
+      },
+      "SRTF": {
+        "segments": [
+          [
+            0,
+            2,
+            "P1",
+            "RUN"
+          ],
+          [
+            2,
+            4,
+            "P2",
+            "RUN"
+          ],
+          [
+            4,
+            5,
+            "P3",
+            "RUN"
+          ],
+          [
+            5,
+            7,
+            "P2",
+            "RUN"
+          ],
+          [
+            7,
+            11,
+            "P4",
+            "RUN"
+          ],
+          [
+            11,
+            16,
+            "P1",
+            "RUN"
+          ]
+        ],
+        "metrics": [
+          {
+            "pid": "P1",
+            "arrival": 0,
+            "burst": 7,
+            "start": 0,
+            "completion": 16,
+            "turnaround": 16,
+            "waiting": 9,
+            "response": 0,
+            "weighted_turnaround": 2.2857
+          },
+          {
+            "pid": "P2",
+            "arrival": 2,
+            "burst": 4,
+            "start": 2,
+            "completion": 7,
+            "turnaround": 5,
+            "waiting": 1,
+            "response": 0,
+            "weighted_turnaround": 1.25
+          },
+          {
+            "pid": "P3",
+            "arrival": 4,
+            "burst": 1,
+            "start": 4,
+            "completion": 5,
+            "turnaround": 1,
+            "waiting": 0,
+            "response": 0,
+            "weighted_turnaround": 1.0
+          },
+          {
+            "pid": "P4",
+            "arrival": 5,
+            "burst": 4,
+            "start": 7,
+            "completion": 11,
+            "turnaround": 6,
+            "waiting": 2,
+            "response": 2,
+            "weighted_turnaround": 1.5
+          }
+        ],
+        "avg_turnaround": 7.0,
+        "avg_waiting": 3.0,
+        "avg_response": 0.5,
+        "avg_weighted_turnaround": 1.5089,
+        "cpu_busy": 16,
+        "makespan": 16
+      },
+      "HRRN": {
+        "segments": [
+          [
+            0,
+            7,
+            "P1",
+            "RUN"
+          ],
+          [
+            7,
+            8,
+            "P3",
+            "RUN"
+          ],
+          [
+            8,
+            12,
+            "P2",
+            "RUN"
+          ],
+          [
+            12,
+            16,
+            "P4",
+            "RUN"
+          ]
+        ],
+        "metrics": [
+          {
+            "pid": "P1",
+            "arrival": 0,
+            "burst": 7,
+            "start": 0,
+            "completion": 7,
+            "turnaround": 7,
+            "waiting": 0,
+            "response": 0,
+            "weighted_turnaround": 1.0
+          },
+          {
+            "pid": "P2",
+            "arrival": 2,
+            "burst": 4,
+            "start": 8,
+            "completion": 12,
+            "turnaround": 10,
+            "waiting": 6,
+            "response": 6,
+            "weighted_turnaround": 2.5
+          },
+          {
+            "pid": "P3",
+            "arrival": 4,
+            "burst": 1,
+            "start": 7,
+            "completion": 8,
+            "turnaround": 4,
+            "waiting": 3,
+            "response": 3,
+            "weighted_turnaround": 4.0
+          },
+          {
+            "pid": "P4",
+            "arrival": 5,
+            "burst": 4,
+            "start": 12,
+            "completion": 16,
+            "turnaround": 11,
+            "waiting": 7,
+            "response": 7,
+            "weighted_turnaround": 2.75
+          }
+        ],
+        "avg_turnaround": 8.0,
+        "avg_waiting": 4.0,
+        "avg_response": 4.0,
+        "avg_weighted_turnaround": 2.5625,
+        "cpu_busy": 16,
+        "makespan": 16
+      },
+      "RR1": {
+        "segments": [
+          [
+            0,
+            2,
+            "P1",
+            "RUN"
+          ],
+          [
+            2,
+            3,
+            "P2",
+            "RUN"
+          ],
+          [
+            3,
+            4,
+            "P1",
+            "RUN"
+          ],
+          [
+            4,
+            5,
+            "P2",
+            "RUN"
+          ],
+          [
+            5,
+            6,
+            "P3",
+            "RUN"
+          ],
+          [
+            6,
+            7,
+            "P1",
+            "RUN"
+          ],
+          [
+            7,
+            8,
+            "P4",
+            "RUN"
+          ],
+          [
+            8,
+            9,
+            "P2",
+            "RUN"
+          ],
+          [
+            9,
+            10,
+            "P1",
+            "RUN"
+          ],
+          [
+            10,
+            11,
+            "P4",
+            "RUN"
+          ],
+          [
+            11,
+            12,
+            "P2",
+            "RUN"
+          ],
+          [
+            12,
+            13,
+            "P1",
+            "RUN"
+          ],
+          [
+            13,
+            14,
+            "P4",
+            "RUN"
+          ],
+          [
+            14,
+            15,
+            "P1",
+            "RUN"
+          ],
+          [
+            15,
+            16,
+            "P4",
+            "RUN"
+          ]
+        ],
+        "metrics": [
+          {
+            "pid": "P1",
+            "arrival": 0,
+            "burst": 7,
+            "start": 0,
+            "completion": 15,
+            "turnaround": 15,
+            "waiting": 8,
+            "response": 0,
+            "weighted_turnaround": 2.1429
+          },
+          {
+            "pid": "P2",
+            "arrival": 2,
+            "burst": 4,
+            "start": 2,
+            "completion": 12,
+            "turnaround": 10,
+            "waiting": 6,
+            "response": 0,
+            "weighted_turnaround": 2.5
+          },
+          {
+            "pid": "P3",
+            "arrival": 4,
+            "burst": 1,
+            "start": 5,
+            "completion": 6,
+            "turnaround": 2,
+            "waiting": 1,
+            "response": 1,
+            "weighted_turnaround": 2.0
+          },
+          {
+            "pid": "P4",
+            "arrival": 5,
+            "burst": 4,
+            "start": 7,
+            "completion": 16,
+            "turnaround": 11,
+            "waiting": 7,
+            "response": 2,
+            "weighted_turnaround": 2.75
+          }
+        ],
+        "avg_turnaround": 9.5,
+        "avg_waiting": 5.5,
+        "avg_response": 0.75,
+        "avg_weighted_turnaround": 2.3482,
+        "cpu_busy": 16,
+        "makespan": 16
+      },
+      "RR2": {
+        "segments": [
+          [
+            0,
+            2,
+            "P1",
+            "RUN"
+          ],
+          [
+            2,
+            4,
+            "P2",
+            "RUN"
+          ],
+          [
+            4,
+            6,
+            "P1",
+            "RUN"
+          ],
+          [
+            6,
+            7,
+            "P3",
+            "RUN"
+          ],
+          [
+            7,
+            9,
+            "P2",
+            "RUN"
+          ],
+          [
+            9,
+            11,
+            "P4",
+            "RUN"
+          ],
+          [
+            11,
+            13,
+            "P1",
+            "RUN"
+          ],
+          [
+            13,
+            15,
+            "P4",
+            "RUN"
+          ],
+          [
+            15,
+            16,
+            "P1",
+            "RUN"
+          ]
+        ],
+        "metrics": [
+          {
+            "pid": "P1",
+            "arrival": 0,
+            "burst": 7,
+            "start": 0,
+            "completion": 16,
+            "turnaround": 16,
+            "waiting": 9,
+            "response": 0,
+            "weighted_turnaround": 2.2857
+          },
+          {
+            "pid": "P2",
+            "arrival": 2,
+            "burst": 4,
+            "start": 2,
+            "completion": 9,
+            "turnaround": 7,
+            "waiting": 3,
+            "response": 0,
+            "weighted_turnaround": 1.75
+          },
+          {
+            "pid": "P3",
+            "arrival": 4,
+            "burst": 1,
+            "start": 6,
+            "completion": 7,
+            "turnaround": 3,
+            "waiting": 2,
+            "response": 2,
+            "weighted_turnaround": 3.0
+          },
+          {
+            "pid": "P4",
+            "arrival": 5,
+            "burst": 4,
+            "start": 9,
+            "completion": 15,
+            "turnaround": 10,
+            "waiting": 6,
+            "response": 4,
+            "weighted_turnaround": 2.5
+          }
+        ],
+        "avg_turnaround": 9.0,
+        "avg_waiting": 5.0,
+        "avg_response": 1.5,
+        "avg_weighted_turnaround": 2.3839,
+        "cpu_busy": 16,
+        "makespan": 16
+      }
+    }
+  },
+  "D3": {
+    "processes": [
+      {
+        "pid": "P1",
+        "arrival": 0,
+        "burst": 4,
+        "priority": 3
+      },
+      {
+        "pid": "P2",
+        "arrival": 0,
+        "burst": 3,
+        "priority": 1
+      },
+      {
+        "pid": "P3",
+        "arrival": 0,
+        "burst": 2,
+        "priority": 2
+      }
+    ],
+    "runs": {
+      "PRIO_NP": {
+        "segments": [
+          [
+            0,
+            3,
+            "P2",
+            "RUN"
+          ],
+          [
+            3,
+            5,
+            "P3",
+            "RUN"
+          ],
+          [
+            5,
+            9,
+            "P1",
+            "RUN"
+          ]
+        ],
+        "metrics": [
+          {
+            "pid": "P1",
+            "arrival": 0,
+            "burst": 4,
+            "start": 5,
+            "completion": 9,
+            "turnaround": 9,
+            "waiting": 5,
+            "response": 5,
+            "weighted_turnaround": 2.25
+          },
+          {
+            "pid": "P2",
+            "arrival": 0,
+            "burst": 3,
+            "start": 0,
+            "completion": 3,
+            "turnaround": 3,
+            "waiting": 0,
+            "response": 0,
+            "weighted_turnaround": 1.0
+          },
+          {
+            "pid": "P3",
+            "arrival": 0,
+            "burst": 2,
+            "start": 3,
+            "completion": 5,
+            "turnaround": 5,
+            "waiting": 3,
+            "response": 3,
+            "weighted_turnaround": 2.5
+          }
+        ],
+        "avg_turnaround": 5.6667,
+        "avg_waiting": 2.6667,
+        "avg_response": 2.6667,
+        "avg_weighted_turnaround": 1.9167,
+        "cpu_busy": 9,
+        "makespan": 9
+      },
+      "PRIO_P": {
+        "segments": [
+          [
+            0,
+            3,
+            "P2",
+            "RUN"
+          ],
+          [
+            3,
+            5,
+            "P3",
+            "RUN"
+          ],
+          [
+            5,
+            9,
+            "P1",
+            "RUN"
+          ]
+        ],
+        "metrics": [
+          {
+            "pid": "P1",
+            "arrival": 0,
+            "burst": 4,
+            "start": 5,
+            "completion": 9,
+            "turnaround": 9,
+            "waiting": 5,
+            "response": 5,
+            "weighted_turnaround": 2.25
+          },
+          {
+            "pid": "P2",
+            "arrival": 0,
+            "burst": 3,
+            "start": 0,
+            "completion": 3,
+            "turnaround": 3,
+            "waiting": 0,
+            "response": 0,
+            "weighted_turnaround": 1.0
+          },
+          {
+            "pid": "P3",
+            "arrival": 0,
+            "burst": 2,
+            "start": 3,
+            "completion": 5,
+            "turnaround": 5,
+            "waiting": 3,
+            "response": 3,
+            "weighted_turnaround": 2.5
+          }
+        ],
+        "avg_turnaround": 5.6667,
+        "avg_waiting": 2.6667,
+        "avg_response": 2.6667,
+        "avg_weighted_turnaround": 1.9167,
+        "cpu_busy": 9,
+        "makespan": 9
+      },
+      "FCFS": {
+        "segments": [
+          [
+            0,
+            4,
+            "P1",
+            "RUN"
+          ],
+          [
+            4,
+            7,
+            "P2",
+            "RUN"
+          ],
+          [
+            7,
+            9,
+            "P3",
+            "RUN"
+          ]
+        ],
+        "metrics": [
+          {
+            "pid": "P1",
+            "arrival": 0,
+            "burst": 4,
+            "start": 0,
+            "completion": 4,
+            "turnaround": 4,
+            "waiting": 0,
+            "response": 0,
+            "weighted_turnaround": 1.0
+          },
+          {
+            "pid": "P2",
+            "arrival": 0,
+            "burst": 3,
+            "start": 4,
+            "completion": 7,
+            "turnaround": 7,
+            "waiting": 4,
+            "response": 4,
+            "weighted_turnaround": 2.3333
+          },
+          {
+            "pid": "P3",
+            "arrival": 0,
+            "burst": 2,
+            "start": 7,
+            "completion": 9,
+            "turnaround": 9,
+            "waiting": 7,
+            "response": 7,
+            "weighted_turnaround": 4.5
+          }
+        ],
+        "avg_turnaround": 6.6667,
+        "avg_waiting": 3.6667,
+        "avg_response": 3.6667,
+        "avg_weighted_turnaround": 2.6111,
+        "cpu_busy": 9,
+        "makespan": 9
+      }
+    }
+  },
+  "D4": {
+    "processes": [
+      {
+        "pid": "P1",
+        "arrival": 0,
+        "burst": 5,
+        "priority": 0
+      },
+      {
+        "pid": "P2",
+        "arrival": 1,
+        "burst": 4,
+        "priority": 0
+      },
+      {
+        "pid": "P3",
+        "arrival": 5,
+        "burst": 1,
+        "priority": 0
+      }
+    ],
+    "runs": {
+      "SJF": {
+        "segments": [
+          [
+            0,
+            5,
+            "P1",
+            "RUN"
+          ],
+          [
+            5,
+            6,
+            "P3",
+            "RUN"
+          ],
+          [
+            6,
+            10,
+            "P2",
+            "RUN"
+          ]
+        ],
+        "metrics": [
+          {
+            "pid": "P1",
+            "arrival": 0,
+            "burst": 5,
+            "start": 0,
+            "completion": 5,
+            "turnaround": 5,
+            "waiting": 0,
+            "response": 0,
+            "weighted_turnaround": 1.0
+          },
+          {
+            "pid": "P2",
+            "arrival": 1,
+            "burst": 4,
+            "start": 6,
+            "completion": 10,
+            "turnaround": 9,
+            "waiting": 5,
+            "response": 5,
+            "weighted_turnaround": 2.25
+          },
+          {
+            "pid": "P3",
+            "arrival": 5,
+            "burst": 1,
+            "start": 5,
+            "completion": 6,
+            "turnaround": 1,
+            "waiting": 0,
+            "response": 0,
+            "weighted_turnaround": 1.0
+          }
+        ],
+        "avg_turnaround": 5.0,
+        "avg_waiting": 1.6667,
+        "avg_response": 1.6667,
+        "avg_weighted_turnaround": 1.4167,
+        "cpu_busy": 10,
+        "makespan": 10
+      },
+      "HRRN": {
+        "segments": [
+          [
+            0,
+            5,
+            "P1",
+            "RUN"
+          ],
+          [
+            5,
+            9,
+            "P2",
+            "RUN"
+          ],
+          [
+            9,
+            10,
+            "P3",
+            "RUN"
+          ]
+        ],
+        "metrics": [
+          {
+            "pid": "P1",
+            "arrival": 0,
+            "burst": 5,
+            "start": 0,
+            "completion": 5,
+            "turnaround": 5,
+            "waiting": 0,
+            "response": 0,
+            "weighted_turnaround": 1.0
+          },
+          {
+            "pid": "P2",
+            "arrival": 1,
+            "burst": 4,
+            "start": 5,
+            "completion": 9,
+            "turnaround": 8,
+            "waiting": 4,
+            "response": 4,
+            "weighted_turnaround": 2.0
+          },
+          {
+            "pid": "P3",
+            "arrival": 5,
+            "burst": 1,
+            "start": 9,
+            "completion": 10,
+            "turnaround": 5,
+            "waiting": 4,
+            "response": 4,
+            "weighted_turnaround": 5.0
+          }
+        ],
+        "avg_turnaround": 6.0,
+        "avg_waiting": 2.6667,
+        "avg_response": 2.6667,
+        "avg_weighted_turnaround": 2.6667,
+        "cpu_busy": 10,
+        "makespan": 10
+      }
+    }
+  },
+  "D5": {
+    "processes": [
+      {
+        "pid": "P1",
+        "arrival": 0,
+        "burst": 5,
+        "priority": 0
+      },
+      {
+        "pid": "P2",
+        "arrival": 2,
+        "burst": 3,
+        "priority": 0
+      },
+      {
+        "pid": "P3",
+        "arrival": 6,
+        "burst": 2,
+        "priority": 0
+      }
+    ],
+    "runs": {
+      "MLFQ": {
+        "segments": [
+          [
+            0,
+            1,
+            "P1",
+            "Q0"
+          ],
+          [
+            1,
+            3,
+            "P1",
+            "Q1"
+          ],
+          [
+            3,
+            4,
+            "P2",
+            "Q0"
+          ],
+          [
+            4,
+            6,
+            "P2",
+            "Q1"
+          ],
+          [
+            6,
+            7,
+            "P3",
+            "Q0"
+          ],
+          [
+            7,
+            8,
+            "P3",
+            "Q1"
+          ],
+          [
+            8,
+            9,
+            "P1",
+            "Q0"
+          ],
+          [
+            9,
+            10,
+            "P1",
+            "Q1"
+          ]
+        ],
+        "metrics": [
+          {
+            "pid": "P1",
+            "arrival": 0,
+            "burst": 5,
+            "start": 0,
+            "completion": 10,
+            "turnaround": 10,
+            "waiting": 5,
+            "response": 0,
+            "weighted_turnaround": 2.0
+          },
+          {
+            "pid": "P2",
+            "arrival": 2,
+            "burst": 3,
+            "start": 3,
+            "completion": 6,
+            "turnaround": 4,
+            "waiting": 1,
+            "response": 1,
+            "weighted_turnaround": 1.3333
+          },
+          {
+            "pid": "P3",
+            "arrival": 6,
+            "burst": 2,
+            "start": 6,
+            "completion": 8,
+            "turnaround": 2,
+            "waiting": 0,
+            "response": 0,
+            "weighted_turnaround": 1.0
+          }
+        ],
+        "avg_turnaround": 5.3333,
+        "avg_waiting": 2.0,
+        "avg_response": 0.3333,
+        "avg_weighted_turnaround": 1.4444,
+        "cpu_busy": 10,
+        "makespan": 10
+      }
+    }
+  }
+}

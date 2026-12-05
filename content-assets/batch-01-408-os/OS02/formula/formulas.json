@@ -1,0 +1,182 @@
+[
+  {
+    "label": "F-OS02-001",
+    "knowledge_id": "K-OS02-001",
+    "title": "并发进程数上界",
+    "tex": "N_{\\max}=\\left\\lfloor \\frac{K}{s+k}\\right\\rfloor",
+    "condition": "PCB 与内核栈常驻内存、大小固定、无交换；K、s、k 单位一致",
+    "unit_note": "字节；结果无量纲",
+    "checked": "符号推导已人工复核；floor 取整方向为不超过",
+    "status": "RESEARCH_ONLY"
+  },
+  {
+    "label": "F-OS02-002",
+    "knowledge_id": "K-OS02-002",
+    "title": "五态合法迁移集合",
+    "tex": "\\mathcal{T}_{5}=\\{\\text{new}\\to\\text{ready},\\ \\text{ready}\\to\\text{running},\\ \\text{running}\\to\\text{ready},\\ \\text{running}\\to\\text{blocked},\\ \\text{blocked}\\to\\text{ready},\\ \\text{running}\\to\\text{terminated}\\}",
+    "condition": "单 CPU、五态模型；七态另加挂起迁移",
+    "unit_note": "集合；不表示概率或频次",
+    "checked": "逐边核对；明确排除 blocked→running 与 ready→terminated",
+    "status": "RESEARCH_ONLY"
+  },
+  {
+    "label": "F-OS02-003",
+    "knowledge_id": "K-OS02-003",
+    "title": "连续 fork 的进程总数",
+    "tex": "N(n)=2^{n}",
+    "condition": "每次 fork 由所有现存进程执行且全部成功；无 exec 替换；无提前 exit",
+    "unit_note": "个（进程数）",
+    "checked": "归纳法证明在正文 B03；n=3 实例与模拟一致",
+    "status": "RESEARCH_ONLY"
+  },
+  {
+    "label": "F-OS02-004",
+    "knowledge_id": "K-OS02-004",
+    "title": "有界缓冲阻塞条件",
+    "tex": "\\text{send blocks}\\iff c=k,\\qquad \\text{receive blocks}\\iff c=0",
+    "condition": "容量 k 条消息、阻塞发送/阻塞接收、单生产者单消费者、无丢失",
+    "unit_note": "条；0<=c<=k 为不变量",
+    "checked": "边界 c=0 与 c=k 分别核对；多生产者需另加互斥",
+    "status": "RESEARCH_ONLY"
+  },
+  {
+    "label": "F-OS02-005",
+    "knowledge_id": "K-OS02-005",
+    "title": "两种线程组织方式的内存占用",
+    "tex": "M_{\\text{proc-per-thread}}=N(S_{\\text{img}}+S_{\\text{pt}}+S_{\\text{stack}}),\\qquad M_{\\text{threads}}=S_{\\text{img}}+S_{\\text{pt}}+N S_{\\text{stack}}",
+    "condition": "栈大小固定、无共享内存去重、不考虑写时复制与按需分页",
+    "unit_note": "字节；N 为正整数线程数",
+    "checked": "N=100 数值实例复算：512800 KiB 与 106504 KiB",
+    "status": "RESEARCH_ONLY"
+  },
+  {
+    "label": "F-OS02-006",
+    "knowledge_id": "K-OS02-006",
+    "title": "切换开销与时间片",
+    "tex": "U=\\frac{q}{q+c},\\qquad \\eta=\\frac{c}{q+c}=1-U,\\qquad q\\ge\\frac{c(1-\\alpha)}{\\alpha}",
+    "condition": "单 CPU 稳态轮转、q>0、c>=0；alpha 为允许开销占比且 0<alpha<1",
+    "unit_note": "q、c 同单位时间；U、eta 为比例",
+    "checked": "q=10,c=0.2 与 alpha=5% 反解均复算",
+    "status": "RESEARCH_ONLY"
+  },
+  {
+    "label": "F-OS02-007",
+    "knowledge_id": "K-OS02-007",
+    "title": "利用率与吞吐量",
+    "tex": "U=\\frac{B}{T},\\qquad X=\\frac{N}{T}",
+    "condition": "观察窗口 T 覆盖稳态；N 只计完成作业；B 为 CPU 忙时间",
+    "unit_note": "U 为比例；X 单位 作业/时间",
+    "checked": "10 s / 20 作业 / 8 s 忙 实例复算",
+    "status": "RESEARCH_ONLY"
+  },
+  {
+    "label": "F-OS02-008",
+    "knowledge_id": "K-OS02-008",
+    "title": "FCFS 同时到达的等待时间",
+    "tex": "W_k=\\sum_{i=1}^{k-1}p_i,\\qquad \\overline{W}=\\frac{1}{n}\\sum_{i=1}^{n}(n-i)p_i",
+    "condition": "n 个进程同时到达、非抢占、无 I/O；按给定次序执行",
+    "unit_note": "时间单位与 p_i 一致",
+    "checked": "D1 数据复算 avg=8.5；与模拟器一致",
+    "status": "RESEARCH_ONLY"
+  },
+  {
+    "label": "F-OS02-009",
+    "knowledge_id": "K-OS02-009",
+    "title": "SJF 交换论证",
+    "tex": "W_i+W_j=2t+p_i\\ \\longrightarrow\\ 2t+p_j,\\qquad \\Delta=(2t+p_j)-(2t+p_i)=p_j-p_i<0",
+    "condition": "相邻两作业 i、j 的运行时间 p_i>p_j；二者均已在 t 时刻到达且非抢占",
+    "unit_note": "时间单位",
+    "checked": "交换前后逐项展开复核；依赖 sum T = sum W + sum p 的常数差",
+    "status": "RESEARCH_ONLY"
+  },
+  {
+    "label": "F-OS02-009b",
+    "knowledge_id": "K-OS02-009",
+    "title": "运行时间的指数平均预测",
+    "tex": "\\tau_{n+1}=\\alpha t_n+(1-\\alpha)\\tau_n",
+    "condition": "0<=alpha<=1；t_n 为第 n 次实测；tau_1 为初始猜测",
+    "unit_note": "时间单位",
+    "checked": "tau_1=10,t_1=6,alpha=0.5 得 8；alpha=0.8 得 6.8",
+    "status": "RESEARCH_ONLY"
+  },
+  {
+    "label": "F-OS02-010",
+    "knowledge_id": "K-OS02-010",
+    "title": "响应比及其偏导",
+    "tex": "R(W,S)=1+\\frac{W}{S},\\qquad \\frac{\\partial R}{\\partial W}=\\frac{1}{S}>0,\\qquad \\frac{\\partial R}{\\partial S}=-\\frac{W}{S^{2}}<0",
+    "condition": "S>0；W>=0；非抢占，仅在 CPU 空闲时计算",
+    "unit_note": "R 无量纲；W、S 同单位",
+    "checked": "D4 决策点 R=2.0 / 1.0 复算；D2 t=7 的 R=2.25/4.0/1.5 复算",
+    "status": "RESEARCH_ONLY"
+  },
+  {
+    "label": "F-OS02-011",
+    "knowledge_id": "K-OS02-011",
+    "title": "老化等待上界",
+    "tex": "W_i\\le p_i\\,\\Delta t",
+    "condition": "优先级 0 最高、p_i 初始级、每 Delta t 提升 1 级、抢占式、无持续更高优先级到达",
+    "unit_note": "p_i 为级数差；Delta t 为时间",
+    "checked": "p=12,Delta t=100ms 得 1200ms；50ms 得 600ms",
+    "status": "RESEARCH_ONLY"
+  },
+  {
+    "label": "F-OS02-012",
+    "knowledge_id": "K-OS02-012",
+    "title": "RR 响应时间上界",
+    "tex": "W_{\\text{resp}}\\le nq",
+    "condition": "就绪队列至多 n 个进程；时间片 q；新到达排在队尾；无更高优先级抢占",
+    "unit_note": "时间单位",
+    "checked": "最坏情形逐步推演；为不紧上界",
+    "status": "RESEARCH_ONLY"
+  },
+  {
+    "label": "F-OS02-013",
+    "knowledge_id": "K-OS02-013",
+    "title": "MLFQ 提升周期等待上界",
+    "tex": "W_{\\text{boost}}\\le B",
+    "condition": "每 B 个时间单位把所有未完成进程提升到最高队列；B>0",
+    "unit_note": "时间单位",
+    "checked": "提升点间隔推演；仅为单次连续等待上界",
+    "status": "RESEARCH_ONLY"
+  },
+  {
+    "label": "F-OS02-014",
+    "knowledge_id": "K-OS02-014",
+    "title": "周转、等待、响应与带权周转",
+    "tex": "T=W+S,\\qquad R=S_0-A,\\qquad T_w=\\frac{T}{S}",
+    "condition": "S>0；A<=S_0<=C；有 I/O 时 W 含阻塞等待",
+    "unit_note": "T、W、R 为时间；T_w 无量纲",
+    "checked": "D1 四指标逐项复算，avg T=12.25、avg W=8.5、avg T_w=6.5",
+    "status": "RESEARCH_ONLY"
+  },
+  {
+    "label": "F-OS02-014b",
+    "knowledge_id": "K-OS02-014",
+    "title": "Little 定律",
+    "tex": "L=\\lambda W",
+    "condition": "稳态、到达与离开平衡、观察窗口足够长、边界效应可忽略",
+    "unit_note": "lambda 为单位时间到达数；W 与 1/lambda 同单位",
+    "checked": "lambda=2/s、W=5s 得 L=10，量纲一致",
+    "status": "RESEARCH_ONLY"
+  },
+  {
+    "label": "F-OS02-015",
+    "knowledge_id": "K-OS02-015",
+    "title": "Amdahl 定律",
+    "tex": "S(N)=\\frac{1}{s+\\dfrac{1-s}{N}},\\qquad \\lim_{N\\to\\infty}S(N)=\\frac{1}{s}",
+    "condition": "串行比例 s 固定、并行部分可完美分割、无通信与同步开销、N>=1",
+    "unit_note": "加速比无量纲",
+    "checked": "s=0.2：N=4 得 2.5、N=8 得 3.3333、N=16 得 4.0、上限 5",
+    "status": "RESEARCH_ONLY"
+  },
+  {
+    "label": "F-OS02-015b",
+    "knowledge_id": "K-OS02-015",
+    "title": "同构核 makespan 下界",
+    "tex": "\\text{makespan}\\ge\\max\\left(\\max_i p_i,\\ \\frac{\\sum_i p_i}{m}\\right)",
+    "condition": "m 个同构处理器、任务不可抢占、任务时间 p_i>0",
+    "unit_note": "时间单位",
+    "checked": "3,3,2,2 / m=2 得下界 5 且可达；5,5,3,1 / m=2 下界 7 不可达、最优 8",
+    "status": "RESEARCH_ONLY"
+  }
+]

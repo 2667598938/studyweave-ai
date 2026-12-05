@@ -1,0 +1,119 @@
+{
+  "pcb_capacity_16MiB": {
+    "K_bytes": 16777216,
+    "per_process_bytes": 9216,
+    "N_max": 1820,
+    "residual_bytes": 4096
+  },
+  "context_q10_c0_2": {
+    "q_ms": 10,
+    "c_ms": 0.2,
+    "utilization": 0.980392,
+    "overhead_ratio": 0.019608,
+    "min_q_for_alpha": {
+      "0.01": 19.8,
+      "0.02": 9.8,
+      "0.05": 3.8,
+      "0.1": 1.8
+    }
+  },
+  "context_q1_c0_2": {
+    "q_ms": 1,
+    "c_ms": 0.2,
+    "utilization": 0.833333,
+    "overhead_ratio": 0.166667,
+    "min_q_for_alpha": {
+      "0.01": 19.8,
+      "0.02": 9.8,
+      "0.05": 3.8,
+      "0.1": 1.8
+    }
+  },
+  "amdahl_s0_2": [
+    {
+      "s": 0.2,
+      "n": 1,
+      "speedup": 1.0,
+      "limit": 5.0
+    },
+    {
+      "s": 0.2,
+      "n": 2,
+      "speedup": 1.666667,
+      "limit": 5.0
+    },
+    {
+      "s": 0.2,
+      "n": 4,
+      "speedup": 2.5,
+      "limit": 5.0
+    },
+    {
+      "s": 0.2,
+      "n": 8,
+      "speedup": 3.333333,
+      "limit": 5.0
+    },
+    {
+      "s": 0.2,
+      "n": 16,
+      "speedup": 4.0,
+      "limit": 5.0
+    },
+    {
+      "s": 0.2,
+      "n": 1000,
+      "speedup": 4.98008,
+      "limit": 5.0
+    }
+  ],
+  "fork_tree_n3": {
+    "fork_calls": 3,
+    "total_processes": 8,
+    "descendants": 7
+  },
+  "thread_memory_100": {
+    "N": 100,
+    "process_per_thread_KiB": 512800,
+    "threads_in_one_process_KiB": 106504,
+    "ratio": 4.8148
+  },
+  "message_1MiB": {
+    "total_MiB": 1,
+    "bandwidth_GiB_s": 10,
+    "copies": 2,
+    "seconds": 0.000195313,
+    "milliseconds": 0.195312
+  },
+  "little_law": {
+    "lambda_per_s": 3,
+    "W_s": 4,
+    "L": 12
+  },
+  "makespan_3322_m2": {
+    "tasks": [
+      3,
+      3,
+      2,
+      2
+    ],
+    "m": 2,
+    "max_task": 3,
+    "average_load": 5.0,
+    "lower_bound": 5.0,
+    "total": 10
+  },
+  "makespan_5531_m2": {
+    "tasks": [
+      5,
+      5,
+      3,
+      1
+    ],
+    "m": 2,
+    "max_task": 5,
+    "average_load": 7.0,
+    "lower_bound": 7.0,
+    "total": 14
+  }
+}

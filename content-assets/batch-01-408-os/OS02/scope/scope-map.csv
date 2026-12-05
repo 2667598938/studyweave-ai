@@ -1,0 +1,16 @@
+knowledge_id,subject_code,subject_title,subsubject,chapter_id,chapter_title,syllabus_part,syllabus_section,syllabus_item,item_code_internal,scope_status,syllabus_authority,syllabus_ref_id,locator_note,verification_note
+K-OS02-001,408,计算机学科专业基础,操作系统,OS02,进程线程与调度,二、进程管理,（一）进程与线程,1.进程与线程的基本概念；4.进程与线程的组织与控制,SW-408OS-2.1.1,CONFIRMED_AGAINST_REPRODUCTION,2027_REPRODUCTION_PDF,SRC-003,2027转载件二（一）1与4逐字列出,转载件非官方原件；需以正式出版物复核
+K-OS02-002,408,计算机学科专业基础,操作系统,OS02,进程线程与调度,二、进程管理,（一）进程与线程,2.进程与线程的状态与转换,SW-408OS-2.1.2,CONFIRMED_AGAINST_REPRODUCTION,2027_REPRODUCTION_PDF,SRC-003,2027转载件二（一）2逐字列出,状态命名以教材与题目约定为准
+K-OS02-003,408,计算机学科专业基础,操作系统,OS02,进程线程与调度,二、进程管理,（一）进程与线程,4.进程与线程的组织与控制,SW-408OS-2.1.4,CONFIRMED_AGAINST_REPRODUCTION,2027_REPRODUCTION_PDF,SRC-003,2027转载件二（一）4逐字列出,fork/exec 为实现层例证
+K-OS02-004,408,计算机学科专业基础,操作系统,OS02,进程线程与调度,二、进程管理,（一）进程与线程,5.进程间通信（共享内存，消息传递，管道，信号）,SW-408OS-2.1.5,CONFIRMED_AGAINST_REPRODUCTION,2027_REPRODUCTION_PDF,SRC-003,2027转载件二（一）5逐字列出四种机制,与2013大纲“共享存储系统/消息传递系统/管道通信”相比措辞更新
+K-OS02-005,408,计算机学科专业基础,操作系统,OS02,进程线程与调度,二、进程管理,（一）进程与线程,3.线程的实现（内核支持的线程，线程库支持的线程）,SW-408OS-2.1.3,CONFIRMED_AGAINST_REPRODUCTION,2027_REPRODUCTION_PDF,SRC-003,2027转载件二（一）3逐字列出,与教材2.7/2.8章节对应
+K-OS02-006,408,计算机学科专业基础,操作系统,OS02,进程线程与调度,二、进程管理,（二）CPU调度与上下文切换,6.上下文及其切换机制,SW-408OS-2.2.6,CONFIRMED_AGAINST_REPRODUCTION,2027_REPRODUCTION_PDF,SRC-003,2027转载件二（二）6逐字列出,与教材2.3.3上下文切换对应
+K-OS02-007,408,计算机学科专业基础,操作系统,OS02,进程线程与调度,二、进程管理,（二）CPU调度与上下文切换,1.调度的基本概念；2.调度的目标；3.调度的实现,SW-408OS-2.2.1,CONFIRMED_AGAINST_REPRODUCTION,2027_REPRODUCTION_PDF,SRC-003,2027转载件二（二）1–3；3明确列出调度器/调度程序、时机与方式、闲逛进程、内核级与用户级线程调度,内容一致
+K-OS02-008,408,计算机学科专业基础,操作系统,OS02,进程线程与调度,二、进程管理,（二）CPU调度与上下文切换,4.CPU调度算法（大纲未逐条列算法名）,SW-408OS-2.2.4.1,INFERRED_TEACHING_CANON,2027_REPRODUCTION_PDF+TEACHING_CANON,SRC-003;SRC-001,2027转载件仅列“4.CPU调度算法”；FCFS为教材3.3常规覆盖,算法名属推定子项；不得声称大纲逐条列出
+K-OS02-009,408,计算机学科专业基础,操作系统,OS02,进程线程与调度,二、进程管理,（二）CPU调度与上下文切换,4.CPU调度算法（大纲未逐条列算法名）,SW-408OS-2.2.4.2,INFERRED_TEACHING_CANON,2027_REPRODUCTION_PDF+TEACHING_CANON,SRC-003;SRC-001,SJF/SRTF为教材3.3常规覆盖,算法名属推定子项
+K-OS02-010,408,计算机学科专业基础,操作系统,OS02,进程线程与调度,二、进程管理,（二）CPU调度与上下文切换,4.CPU调度算法（大纲未逐条列算法名）,SW-408OS-2.2.4.5,INFERRED_TEACHING_CANON,2027_REPRODUCTION_PDF+TEACHING_CANON,SRC-003;SRC-001,HRRN为教材3.3常规覆盖,算法名属推定子项
+K-OS02-011,408,计算机学科专业基础,操作系统,OS02,进程线程与调度,二、进程管理,（二）CPU调度与上下文切换,4.CPU调度算法（大纲未逐条列算法名）,SW-408OS-2.2.4.4,INFERRED_TEACHING_CANON,2027_REPRODUCTION_PDF+TEACHING_CANON,SRC-003;SRC-001,优先级调度为教材3.3常规覆盖,算法名属推定子项
+K-OS02-012,408,计算机学科专业基础,操作系统,OS02,进程线程与调度,二、进程管理,（二）CPU调度与上下文切换,4.CPU调度算法（大纲未逐条列算法名）,SW-408OS-2.2.4.3,INFERRED_TEACHING_CANON,2027_REPRODUCTION_PDF+TEACHING_CANON,SRC-003;SRC-001,RR为教材3.3常规覆盖,算法名属推定子项
+K-OS02-013,408,计算机学科专业基础,操作系统,OS02,进程线程与调度,二、进程管理,（二）CPU调度与上下文切换,4.CPU调度算法（大纲未逐条列算法名）,SW-408OS-2.2.4.6,INFERRED_TEACHING_CANON,2027_REPRODUCTION_PDF+TEACHING_CANON,SRC-003;SRC-001,MLFQ与多级队列为教材3.3常规覆盖,算法名属推定子项；2027大纲未单列“多级队列”
+K-OS02-014,408,计算机学科专业基础,操作系统,OS02,进程线程与调度,二、进程管理,（二）CPU调度与上下文切换,2.调度的目标（大纲未列具体指标名）,SW-408OS-2.2.2,INFERRED_METRIC_SET,2027_REPRODUCTION_PDF+TEACHING_CANON,SRC-003;SRC-001,2027转载件仅列“2.调度的目标”；周转/等待/响应/吞吐/利用率属教材3.1指标体系,指标名为教学推定
+K-OS02-015,408,计算机学科专业基础,操作系统,OS02,进程线程与调度,二、进程管理,（二）CPU调度与上下文切换,5.多处理机调度,SW-408OS-2.2.5,CONFIRMED_AGAINST_REPRODUCTION,2027_REPRODUCTION_PDF,SRC-003,2027转载件二（二）5逐字列出,内容一致
