@@ -1,0 +1,30 @@
+{"card_id": "FC-OS04-031", "knowledge_id": "K-OS04-006", "front": "最佳适应怎么选？", "back": "遍历选长度最小的足够块。", "tags": ["OS04", "K-OS04-006"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-032", "knowledge_id": "K-OS04-006", "front": "为什么有小碎片？", "back": "每次剩余太小，累积成小洞。", "tags": ["OS04", "K-OS04-006"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-033", "knowledge_id": "K-OS04-006", "front": "地址表查找几次？", "back": "地址表全扫 O(n)。", "tags": ["OS04", "K-OS04-006"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-034", "knowledge_id": "K-OS04-006", "front": "剩余太小怎么办？", "back": "不分裂，整块分配。", "tags": ["OS04", "K-OS04-006"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-035", "knowledge_id": "K-OS04-006", "front": "与首次区别？", "back": "首次看地址，最佳看大小。", "tags": ["OS04", "K-OS04-006"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-036", "knowledge_id": "K-OS04-006", "front": "全局最优吗？", "back": "不，只局部最优。", "tags": ["OS04", "K-OS04-006"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-037", "knowledge_id": "K-OS04-007", "front": "内部碎片定义？", "back": "分配单元内浪费。", "tags": ["OS04", "K-OS04-007"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-038", "knowledge_id": "K-OS04-007", "front": "外部碎片定义？", "back": "空闲分散、最大块不够。", "tags": ["OS04", "K-OS04-007"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-039", "knowledge_id": "K-OS04-007", "front": "总空闲够为何失败？", "back": "最大连续块不够。", "tags": ["OS04", "K-OS04-007"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-040", "knowledge_id": "K-OS04-007", "front": "紧凑条件？", "back": "动态重定位、暂停、更新映射。", "tags": ["OS04", "K-OS04-007"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-041", "knowledge_id": "K-OS04-007", "front": "分页有外部碎片吗？", "back": "没有，只有内部碎片。", "tags": ["OS04", "K-OS04-007"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-042", "knowledge_id": "K-OS04-007", "front": "伙伴碎片上界？", "back": "约 50%。", "tags": ["OS04", "K-OS04-007"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-043", "knowledge_id": "K-OS04-008", "front": "页/页框区别？", "back": "逻辑单元/物理单元。", "tags": ["OS04", "K-OS04-008"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-044", "knowledge_id": "K-OS04-008", "front": "地址怎么拆？", "back": "高位页号，低位偏移。", "tags": ["OS04", "K-OS04-008"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-045", "knowledge_id": "K-OS04-008", "front": "翻译偏移变吗？", "back": "不变。", "tags": ["OS04", "K-OS04-008"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-046", "knowledge_id": "K-OS04-008", "front": "分页什么碎片？", "back": "内部碎片。", "tags": ["OS04", "K-OS04-008"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-047", "knowledge_id": "K-OS04-008", "front": "单级页表多大？", "back": "2^(n-d)*e。", "tags": ["OS04", "K-OS04-008"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-048", "knowledge_id": "K-OS04-008", "front": "PTE 有哪些位？", "back": "V/RW/X/U/A/D。", "tags": ["OS04", "K-OS04-008"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-049", "knowledge_id": "K-OS04-009", "front": "PTBR 作用？", "back": "指向当前页表。", "tags": ["OS04", "K-OS04-009"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-050", "knowledge_id": "K-OS04-009", "front": "PTE 地址怎么算？", "back": "PTBR+VPN*e。", "tags": ["OS04", "K-OS04-009"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-051", "knowledge_id": "K-OS04-009", "front": "每进程独立页表？", "back": "同一 VPN 可映射不同 PFN。", "tags": ["OS04", "K-OS04-009"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-052", "knowledge_id": "K-OS04-009", "front": "V=1 就可访问？", "back": "不一定，还要权限匹配。", "tags": ["OS04", "K-OS04-009"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-053", "knowledge_id": "K-OS04-009", "front": "页表页谁分配？", "back": "OS，xv6 kalloc。", "tags": ["OS04", "K-OS04-009"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-054", "knowledge_id": "K-OS04-009", "front": "页表在哪？", "back": "物理内存。", "tags": ["OS04", "K-OS04-009"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-055", "knowledge_id": "K-OS04-010", "front": "为什么多级？", "back": "单级页表大且稀疏浪费。", "tags": ["OS04", "K-OS04-010"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-056", "knowledge_id": "K-OS04-010", "front": "地址怎么拆？", "back": "各级索引+偏移。", "tags": ["OS04", "K-OS04-010"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-057", "knowledge_id": "K-OS04-010", "front": "页目录项存什么？", "back": "下一级页表页 PFN。", "tags": ["OS04", "K-OS04-010"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-058", "knowledge_id": "K-OS04-010", "front": "查找几次？", "back": "无 TLB 时=级数。", "tags": ["OS04", "K-OS04-010"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-059", "knowledge_id": "K-OS04-010", "front": "一定省空间吗？", "back": "不一定，密集时可能更多。", "tags": ["OS04", "K-OS04-010"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-060", "knowledge_id": "K-OS04-010", "front": "TLB 作用？", "back": "缓存翻译，减少查表。", "tags": ["OS04", "K-OS04-010"], "status": "DRAFT", "origin": "ORIGINAL"}

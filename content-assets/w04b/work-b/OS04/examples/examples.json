@@ -1,0 +1,330 @@
+{
+  "schema": "sw.examples.v1",
+  "pack_id": "W04b-408-OS04",
+  "items": [
+    {
+      "example_id": "E-OS04-006-01",
+      "knowledge_id": "K-OS04-006",
+      "title": "K-OS04-006 选择例题",
+      "prompt": "空闲 [0,100],[200,50],[300,80]，请求 60，最佳适应选谁？",
+      "answer": "[300,80]，剩余 20。",
+      "solution_steps": [
+        "[300,80]，剩余 20"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-006-02",
+      "knowledge_id": "K-OS04-006",
+      "title": "K-OS04-006 请求45例题",
+      "prompt": "同上请求 45，选谁？",
+      "answer": "[200,50]，剩余 5（小于阈值则整块）。",
+      "solution_steps": [
+        "[200,50]，剩余 5（小于阈值则整块）"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-006-03",
+      "knowledge_id": "K-OS04-006",
+      "title": "K-OS04-006 对比例题",
+      "prompt": "空闲 [0,30],[100,100],[200,60]，请求 40，最佳/首次各选谁？",
+      "answer": "最佳 [200,60]；首次 [100,100]。",
+      "solution_steps": [
+        "最佳 [200,60]",
+        "首次 [100,100]"
+      ],
+      "difficulty": "HARD",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-006-04",
+      "knowledge_id": "K-OS04-006",
+      "title": "K-OS04-006 碎片例题",
+      "prompt": "最佳适应为何产生小碎片？",
+      "answer": "每次选最贴近块，剩余常小于后续请求，累积成小洞。",
+      "solution_steps": [
+        "每次选最贴近块，剩余常小于后续请求，累积成小洞"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-007-01",
+      "knowledge_id": "K-OS04-007",
+      "title": "K-OS04-007 内部例题",
+      "prompt": "固定分区 200/300/500，需求 180/250/480，内部碎片？",
+      "answer": "20+50+20=90 KB。",
+      "solution_steps": [
+        "20+50+20=90 KB"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-007-02",
+      "knowledge_id": "K-OS04-007",
+      "title": "K-OS04-007 外部例题",
+      "prompt": "空闲 [0,30],[50,30],[100,40]，总空闲/最大块/外部碎片？",
+      "answer": "100/40/60；请求 90 不能分配。",
+      "solution_steps": [
+        "100/40/60",
+        "请求 90 不能分配"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-007-03",
+      "knowledge_id": "K-OS04-007",
+      "title": "K-OS04-007 分页例题",
+      "prompt": "页 4 KiB，进程 10 KB，内部碎片？",
+      "answer": "最后一页用 2 KB，浪费 2 KB。",
+      "solution_steps": [
+        "最后一页用 2 KB，浪费 2 KB"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-007-04",
+      "knowledge_id": "K-OS04-007",
+      "title": "K-OS04-007 紧凑例题",
+      "prompt": "紧凑需要什么条件？",
+      "answer": "动态重定位、暂停、更新基址/页表、DMA 安全。",
+      "solution_steps": [
+        "动态重定位、暂停、更新基址/页表、DMA 安全"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-008-01",
+      "knowledge_id": "K-OS04-008",
+      "title": "K-OS04-008 拆分例题",
+      "prompt": "页 4 KiB，LA=0x12345，VPN/offset？",
+      "answer": "VPN=0x12，offset=0x345。",
+      "solution_steps": [
+        "VPN=0x12，offset=0x345"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-008-02",
+      "knowledge_id": "K-OS04-008",
+      "title": "K-OS04-008 拼接例题",
+      "prompt": "PFN=0x10，offset=0x345，PA？",
+      "answer": "0x10345。",
+      "solution_steps": [
+        "0x10345"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-008-03",
+      "knowledge_id": "K-OS04-008",
+      "title": "K-OS04-008 页表例题",
+      "prompt": "32 位、4 KiB 页、4 B PTE，单级页表多大？",
+      "answer": "2^20 项，4 MiB。",
+      "solution_steps": [
+        "2^20 项，4 MiB"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-008-04",
+      "knowledge_id": "K-OS04-008",
+      "title": "K-OS04-008 碎片例题",
+      "prompt": "分页有外部碎片吗？",
+      "answer": "没有；只有最后一页内部碎片。",
+      "solution_steps": [
+        "没有",
+        "只有最后一页内部碎片"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-009-01",
+      "knowledge_id": "K-OS04-009",
+      "title": "K-OS04-009 PTE地址例题",
+      "prompt": "PTBR=0x1000，VPN=0x20，e=4，PTE 地址？",
+      "answer": "0x1080。",
+      "solution_steps": [
+        "0x1080"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-009-02",
+      "knowledge_id": "K-OS04-009",
+      "title": "K-OS04-009 权限例题",
+      "prompt": "PTE V=1,W=0,U=1，用户写会怎样？",
+      "answer": "保护异常，只读页不允许写。",
+      "solution_steps": [
+        "保护异常，只读页不允许写"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-009-03",
+      "knowledge_id": "K-OS04-009",
+      "title": "K-OS04-009 独立例题",
+      "prompt": "为什么每进程独立页表？",
+      "answer": "同一 VPN 可映射不同 PFN，权限独立，切换 PTBR。",
+      "solution_steps": [
+        "同一 VPN 可映射不同 PFN，权限独立，切换 PTBR"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-009-04",
+      "knowledge_id": "K-OS04-009",
+      "title": "K-OS04-009 页表页例题",
+      "prompt": "页表页由谁分配？",
+      "answer": "OS；xv6 walk(alloc=1) 调 kalloc()。",
+      "solution_steps": [
+        "OS",
+        "xv6 walk(alloc=1) 调 kalloc()"
+      ],
+      "difficulty": "HARD",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-010-01",
+      "knowledge_id": "K-OS04-010",
+      "title": "K-OS04-010 拆分例题",
+      "prompt": "32 位、4 KiB 页、两级 10+10+12，LA=0x00456789 各级索引？",
+      "answer": "一级 0x001，二级 0x456，偏移 0x789。",
+      "solution_steps": [
+        "一级 0x001，二级 0x456，偏移 0x789"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-010-02",
+      "knowledge_id": "K-OS04-010",
+      "title": "K-OS04-010 空间例题",
+      "prompt": "同上，单级 4 MiB；只用两个 4 KiB 页，两级最少几页？",
+      "answer": "1 个页目录+1/2 个二级页表页，约 8–12 KiB。",
+      "solution_steps": [
+        "1 个页目录+1/2 个二级页表页，约 8–12 KiB"
+      ],
+      "difficulty": "HARD",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-010-03",
+      "knowledge_id": "K-OS04-010",
+      "title": "K-OS04-010 Sv39例题",
+      "prompt": "Sv39 的 9+9+9+12 各是什么？",
+      "answer": "三级索引各 9 位，页内偏移 12 位。",
+      "solution_steps": [
+        "三级索引各 9 位，页内偏移 12 位"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-010-04",
+      "knowledge_id": "K-OS04-010",
+      "title": "K-OS04-010 TLB例题",
+      "prompt": "TLB 命中时多级查找几次内存？",
+      "answer": "0 次额外访问，直接得 PFN。",
+      "solution_steps": [
+        "0 次额外访问，直接得 PFN"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    }
+  ]
+}
