@@ -1,0 +1,541 @@
+{
+  "schema": "sw.formulas.v1",
+  "pack_id": "W04c-408-OS04",
+  "formulas": [
+    {
+      "label": "F-OS04-011",
+      "knowledge_id": "K-OS04-011",
+      "title": "TLB 有效访问时间",
+      "tex": "EAT=h(t_{TLB}+t_{mem})+(1-h)(t_{TLB}+L t_{mem}+t_{mem})",
+      "variables": [
+        {
+          "symbol": "h",
+          "meaning": "命中率",
+          "unit": "比例"
+        },
+        {
+          "symbol": "L",
+          "meaning": "页表级数",
+          "unit": "整数"
+        },
+        {
+          "symbol": "t_TLB",
+          "meaning": "TLB 时间",
+          "unit": "ns"
+        },
+        {
+          "symbol": "t_mem",
+          "meaning": "内存时间",
+          "unit": "ns"
+        }
+      ],
+      "conditions": "一级/多级页表；忽略 Cache。",
+      "derivation_summary": "命中/缺失按概率加权。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS04-011-01"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS04-011b",
+      "knowledge_id": "K-OS04-011",
+      "title": "TLB 覆盖范围",
+      "tex": "C=N_{TLB}\\cdot2^d",
+      "variables": [
+        {
+          "symbol": "N_TLB",
+          "meaning": "TLB 项数",
+          "unit": "项"
+        },
+        {
+          "symbol": "d",
+          "meaning": "页内偏移位数",
+          "unit": "位"
+        }
+      ],
+      "conditions": "全相联；每项覆盖一页。",
+      "derivation_summary": "项数×页大小。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS04-011-02"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS04-011c",
+      "knowledge_id": "K-OS04-011",
+      "title": "缺失代价",
+      "tex": "T_{miss}=L t_{mem}+t_{mem}",
+      "variables": [
+        {
+          "symbol": "L",
+          "meaning": "级数",
+          "unit": "整数"
+        },
+        {
+          "symbol": "t_mem",
+          "meaning": "内存时间",
+          "unit": "ns"
+        }
+      ],
+      "conditions": "无 TLB 命中。",
+      "derivation_summary": "L 次查表+1 次数据。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS04-011-03"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS04-012",
+      "knowledge_id": "K-OS04-012",
+      "title": "分段物理地址",
+      "tex": "PA=base(S)+d",
+      "variables": [
+        {
+          "symbol": "base",
+          "meaning": "段基址",
+          "unit": "字节"
+        },
+        {
+          "symbol": "d",
+          "meaning": "段内偏移",
+          "unit": "字节"
+        }
+      ],
+      "conditions": "0≤d<len(S)。",
+      "derivation_summary": "基址加偏移。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS04-012-01"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS04-012b",
+      "knowledge_id": "K-OS04-012",
+      "title": "段表项地址",
+      "tex": "A_{STE}=STBR+S\\cdot e",
+      "variables": [
+        {
+          "symbol": "STBR",
+          "meaning": "段表基址",
+          "unit": "地址"
+        },
+        {
+          "symbol": "S",
+          "meaning": "段号",
+          "unit": "整数"
+        },
+        {
+          "symbol": "e",
+          "meaning": "段表项大小",
+          "unit": "字节"
+        }
+      ],
+      "conditions": "段表连续。",
+      "derivation_summary": "数组索引。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS04-012-02"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS04-012c",
+      "knowledge_id": "K-OS04-012",
+      "title": "段式外部碎片",
+      "tex": "F_{ext}=\\sum_k free_k-\\max_k free_k",
+      "variables": [
+        {
+          "symbol": "free_k",
+          "meaning": "空闲块",
+          "unit": "KB"
+        }
+      ],
+      "conditions": "段大小不等。",
+      "derivation_summary": "总量减最大块。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS04-012-03"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS04-013",
+      "knowledge_id": "K-OS04-013",
+      "title": "段页式地址拆分",
+      "tex": "LA=S\\cdot2^{p+d}+P\\cdot2^d+d",
+      "variables": [
+        {
+          "symbol": "S",
+          "meaning": "段号",
+          "unit": "整数"
+        },
+        {
+          "symbol": "P",
+          "meaning": "段内页号",
+          "unit": "整数"
+        },
+        {
+          "symbol": "d",
+          "meaning": "页内偏移",
+          "unit": "整数"
+        }
+      ],
+      "conditions": "段号 s 位、页号 p 位、偏移 d 位。",
+      "derivation_summary": "三维拼接。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS04-013-01"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS04-013b",
+      "knowledge_id": "K-OS04-013",
+      "title": "段页式物理地址",
+      "tex": "PA=PFN\\cdot2^d+d",
+      "variables": [
+        {
+          "symbol": "PFN",
+          "meaning": "页框号",
+          "unit": "整数"
+        },
+        {
+          "symbol": "d",
+          "meaning": "偏移",
+          "unit": "字节"
+        }
+      ],
+      "conditions": "页表项给出 PFN。",
+      "derivation_summary": "只换页框，偏移不变。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS04-013-02"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS04-013c",
+      "knowledge_id": "K-OS04-013",
+      "title": "段页式访存次数",
+      "tex": "N=2+1=3\\ \\text{（无 TLB）}",
+      "variables": [
+        {
+          "symbol": "2",
+          "meaning": "段表+页表",
+          "unit": "次"
+        },
+        {
+          "symbol": "1",
+          "meaning": "数据",
+          "unit": "次"
+        }
+      ],
+      "conditions": "段内页表一级。",
+      "derivation_summary": "两次查表加一次数据。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS04-013-03"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS04-014",
+      "knowledge_id": "K-OS04-014",
+      "title": "请求分页 EAT",
+      "tex": "EAT=(1-p)t_{hit}+p t_{fault}",
+      "variables": [
+        {
+          "symbol": "p",
+          "meaning": "缺页率",
+          "unit": "比例"
+        },
+        {
+          "symbol": "t_hit",
+          "meaning": "命中时间",
+          "unit": "ns"
+        },
+        {
+          "symbol": "t_fault",
+          "meaning": "缺页时间",
+          "unit": "ms"
+        }
+      ],
+      "conditions": "命中/缺页两态。",
+      "derivation_summary": "加权平均。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS04-014-01"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS04-014b",
+      "knowledge_id": "K-OS04-014",
+      "title": "缺页率",
+      "tex": "p=N_{fault}/N_{access}",
+      "variables": [
+        {
+          "symbol": "N_fault",
+          "meaning": "缺页次数",
+          "unit": "次"
+        },
+        {
+          "symbol": "N_access",
+          "meaning": "访问次数",
+          "unit": "次"
+        }
+      ],
+      "conditions": "统计区间一致。",
+      "derivation_summary": "次数比。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS04-014-02"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS04-014c",
+      "knowledge_id": "K-OS04-014",
+      "title": "缺页处理时间",
+      "tex": "t_{fault}=t_{trap}+t_{check}+t_{frame}+t_{io}+t_{update}+t_{return}",
+      "variables": [
+        {
+          "symbol": "t_io",
+          "meaning": "I/O 时间",
+          "unit": "ms"
+        },
+        {
+          "symbol": "其他",
+          "meaning": "处理开销",
+          "unit": "μs"
+        }
+      ],
+      "conditions": "含置换/写回。",
+      "derivation_summary": "各阶段相加。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS04-014-03"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS04-015",
+      "knowledge_id": "K-OS04-015",
+      "title": "缺页开销占比",
+      "tex": "\\eta=\\frac{p t_{fault}}{EAT}",
+      "variables": [
+        {
+          "symbol": "p",
+          "meaning": "缺页率",
+          "unit": "比例"
+        },
+        {
+          "symbol": "t_fault",
+          "meaning": "缺页时间",
+          "unit": "ms"
+        }
+      ],
+      "conditions": "EAT 已算。",
+      "derivation_summary": "缺页贡献/EAT。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS04-015-01"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS04-015b",
+      "knowledge_id": "K-OS04-015",
+      "title": "有效访问时间",
+      "tex": "EAT=(1-p)t_{hit}+p t_{fault}",
+      "variables": [
+        {
+          "symbol": "p",
+          "meaning": "缺页率",
+          "unit": "比例"
+        },
+        {
+          "symbol": "t_hit",
+          "meaning": "命中",
+          "unit": "ns"
+        },
+        {
+          "symbol": "t_fault",
+          "meaning": "缺页",
+          "unit": "ms"
+        }
+      ],
+      "conditions": "同 014。",
+      "derivation_summary": "加权。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS04-015-02"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS04-015c",
+      "knowledge_id": "K-OS04-015",
+      "title": "缺页次数上界",
+      "tex": "N_{fault}\\le N_{access}",
+      "variables": [
+        {
+          "symbol": "N_fault",
+          "meaning": "缺页次数",
+          "unit": "次"
+        },
+        {
+          "symbol": "N_access",
+          "meaning": "访问次数",
+          "unit": "次"
+        }
+      ],
+      "conditions": "每次访问至多一次缺页。",
+      "derivation_summary": "显然。",
+      "unit_note": "符号单位见 variables；布尔/比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "逻辑推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS04-015-03"
+      ],
+      "layer": "E"
+    }
+  ]
+}

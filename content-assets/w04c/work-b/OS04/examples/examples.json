@@ -1,0 +1,327 @@
+{
+  "schema": "sw.examples.v1",
+  "pack_id": "W04c-408-OS04",
+  "items": [
+    {
+      "example_id": "E-OS04-011-01",
+      "knowledge_id": "K-OS04-011",
+      "title": "K-OS04-011 EAT例题",
+      "prompt": "TLB 5ns，内存 100ns，命中 80%，一级页表，EAT？",
+      "answer": "0.8×105+0.2×205=125ns。",
+      "solution_steps": [
+        "0.8×105+0.2×205=125ns"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-011-02",
+      "knowledge_id": "K-OS04-011",
+      "title": "K-OS04-011 两级例题",
+      "prompt": "同上两级页表，EAT？",
+      "answer": "0.8×105+0.2×305=145ns。",
+      "solution_steps": [
+        "0.8×105+0.2×305=145ns"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-011-03",
+      "knowledge_id": "K-OS04-011",
+      "title": "K-OS04-011 权限例题",
+      "prompt": "TLB 命中但只读页写，会访问内存吗？",
+      "answer": "不会，保护异常。",
+      "solution_steps": [
+        "不会，保护异常"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-011-04",
+      "knowledge_id": "K-OS04-011",
+      "title": "K-OS04-011 覆盖例题",
+      "prompt": "64 项 TLB，4KiB 页，覆盖多少？",
+      "answer": "256KiB。",
+      "solution_steps": [
+        "256KiB"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-012-01",
+      "knowledge_id": "K-OS04-012",
+      "title": "K-OS04-012 翻译例题",
+      "prompt": "段 0 基址 1000 长 500，逻辑(0,120)？",
+      "answer": "1120。",
+      "solution_steps": [
+        "1120"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-012-02",
+      "knowledge_id": "K-OS04-012",
+      "title": "K-OS04-012 越界例题",
+      "prompt": "段 1 基址 3000 长 200，逻辑(1,250)？",
+      "answer": "越界异常。",
+      "solution_steps": [
+        "越界异常"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-012-03",
+      "knowledge_id": "K-OS04-012",
+      "title": "K-OS04-012 碎片例题",
+      "prompt": "段式主要什么碎片？",
+      "answer": "外部碎片。",
+      "solution_steps": [
+        "外部碎片"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-012-04",
+      "knowledge_id": "K-OS04-012",
+      "title": "K-OS04-012 二维例题",
+      "prompt": "分段地址为什么是二维？",
+      "answer": "段号+段内偏移。",
+      "solution_steps": [
+        "段号+段内偏移"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-013-01",
+      "knowledge_id": "K-OS04-013",
+      "title": "K-OS04-013 拆分例题",
+      "prompt": "32 位、段 8/页 10/偏移 14，页大小？",
+      "answer": "16KiB。",
+      "solution_steps": [
+        "16KiB"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-013-02",
+      "knowledge_id": "K-OS04-013",
+      "title": "K-OS04-013 翻译例题",
+      "prompt": "段表段长 5000、页表基址 8000、页 4KiB，LA(2,1,100)？",
+      "answer": "偏移 4196，查页表得 PFN，拼 PA。",
+      "solution_steps": [
+        "偏移 4196，查页表得 PFN，拼 PA"
+      ],
+      "difficulty": "HARD",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-013-03",
+      "knowledge_id": "K-OS04-013",
+      "title": "K-OS04-013 访存例题",
+      "prompt": "段页式无 TLB 访存几次？",
+      "answer": "3 次。",
+      "solution_steps": [
+        "3 次"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-013-04",
+      "knowledge_id": "K-OS04-013",
+      "title": "K-OS04-013 越界例题",
+      "prompt": "LA(2,1,4200)，段长 5000？",
+      "answer": "偏移 8296≥5000，越界。",
+      "solution_steps": [
+        "偏移 8296≥5000，越界"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-014-01",
+      "knowledge_id": "K-OS04-014",
+      "title": "K-OS04-014 EAT例题",
+      "prompt": "缺页率 0.002，命中 100ns，缺页 8ms？",
+      "answer": "约 16.1μs。",
+      "solution_steps": [
+        "约 16.1μs"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-014-02",
+      "knowledge_id": "K-OS04-014",
+      "title": "K-OS04-014 流程例题",
+      "prompt": "缺页处理最后一步？",
+      "answer": "恢复现场，重新执行指令。",
+      "solution_steps": [
+        "恢复现场，重新执行指令"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-014-03",
+      "knowledge_id": "K-OS04-014",
+      "title": "K-OS04-014 脏页例题",
+      "prompt": "牺牲页 D=1 要做什么？",
+      "answer": "写回外存。",
+      "solution_steps": [
+        "写回外存"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-014-04",
+      "knowledge_id": "K-OS04-014",
+      "title": "K-OS04-014 TLB例题",
+      "prompt": "TLB 命中会缺页吗？",
+      "answer": "不会，只缓存有效翻译。",
+      "solution_steps": [
+        "不会，只缓存有效翻译"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-015-01",
+      "knowledge_id": "K-OS04-015",
+      "title": "K-OS04-015 合法例题",
+      "prompt": "VMA 含地址、PTE P=0、读，如何处理？",
+      "answer": "合法缺页，装入后重执行。",
+      "solution_steps": [
+        "合法缺页，装入后重执行"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-015-02",
+      "knowledge_id": "K-OS04-015",
+      "title": "K-OS04-015 保护例题",
+      "prompt": "PTE P=1,W=0，用户写？",
+      "answer": "保护异常；若写时复制则复制。",
+      "solution_steps": [
+        "保护异常",
+        "若写时复制则复制"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-015-03",
+      "knowledge_id": "K-OS04-015",
+      "title": "K-OS04-015 非法例题",
+      "prompt": "地址不在 VMA，缺页？",
+      "answer": "SIGSEGV，不装入。",
+      "solution_steps": [
+        "SIGSEGV，不装入"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-015-04",
+      "knowledge_id": "K-OS04-015",
+      "title": "K-OS04-015 页表页例题",
+      "prompt": "多级页表中间级 P=0？",
+      "answer": "先装页表页，再重试。",
+      "solution_steps": [
+        "先装页表页，再重试"
+      ],
+      "difficulty": "HARD",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    }
+  ]
+}

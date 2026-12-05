@@ -1,0 +1,30 @@
+{"card_id": "FC-OS04-031", "knowledge_id": "K-OS04-011", "front": "TLB 存什么？", "back": "页表项副本（VPN→PFN）。", "tags": ["OS04", "K-OS04-011"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-032", "knowledge_id": "K-OS04-011", "front": "命中还查页表？", "back": "不查，直接用 PFN。", "tags": ["OS04", "K-OS04-011"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-033", "knowledge_id": "K-OS04-011", "front": "缺失代价？", "back": "L 次查表+1 次数据。", "tags": ["OS04", "K-OS04-011"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-034", "knowledge_id": "K-OS04-011", "front": "EAT 怎么算？", "back": "命中/缺失加权。", "tags": ["OS04", "K-OS04-011"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-035", "knowledge_id": "K-OS04-011", "front": "ASID 作用？", "back": "区分进程翻译。", "tags": ["OS04", "K-OS04-011"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-036", "knowledge_id": "K-OS04-011", "front": "TLB 与 Cache 区别？", "back": "TLB 缓存翻译，Cache 缓存数据。", "tags": ["OS04", "K-OS04-011"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-037", "knowledge_id": "K-OS04-012", "front": "分段地址几维？", "back": "二维，段号+偏移。", "tags": ["OS04", "K-OS04-012"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-038", "knowledge_id": "K-OS04-012", "front": "段表项字段？", "back": "基址/段长/权限。", "tags": ["OS04", "K-OS04-012"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-039", "knowledge_id": "K-OS04-012", "front": "段式什么碎片？", "back": "外部碎片。", "tags": ["OS04", "K-OS04-012"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-040", "knowledge_id": "K-OS04-012", "front": "越界检查？", "back": "段号越界、偏移≥段长。", "tags": ["OS04", "K-OS04-012"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-041", "knowledge_id": "K-OS04-012", "front": "共享怎么实现？", "back": "段表项指向同一物理段。", "tags": ["OS04", "K-OS04-012"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-042", "knowledge_id": "K-OS04-012", "front": "分段 vs 分页？", "back": "逻辑可变长 vs 物理固定长。", "tags": ["OS04", "K-OS04-012"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-043", "knowledge_id": "K-OS04-013", "front": "段页式结构？", "back": "先分段、段内分页。", "tags": ["OS04", "K-OS04-013"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-044", "knowledge_id": "K-OS04-013", "front": "地址几维？", "back": "三维，段号/页号/偏移。", "tags": ["OS04", "K-OS04-013"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-045", "knowledge_id": "K-OS04-013", "front": "段表项存什么？", "back": "段长+页表基址。", "tags": ["OS04", "K-OS04-013"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-046", "knowledge_id": "K-OS04-013", "front": "访存几次？", "back": "无 TLB 3 次。", "tags": ["OS04", "K-OS04-013"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-047", "knowledge_id": "K-OS04-013", "front": "为什么无外部碎片？", "back": "页可分散。", "tags": ["OS04", "K-OS04-013"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-048", "knowledge_id": "K-OS04-013", "front": "与多级页表区别？", "back": "段页式有段表/段长；多级页表没有。", "tags": ["OS04", "K-OS04-013"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-049", "knowledge_id": "K-OS04-014", "front": "请求分页是什么？", "back": "按需装入页。", "tags": ["OS04", "K-OS04-014"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-050", "knowledge_id": "K-OS04-014", "front": "页表项扩展？", "back": "加 P/A/D/外存地址。", "tags": ["OS04", "K-OS04-014"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-051", "knowledge_id": "K-OS04-014", "front": "缺页流程？", "back": "陷入→检查→装页→更新→重执行。", "tags": ["OS04", "K-OS04-014"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-052", "knowledge_id": "K-OS04-014", "front": "脏页怎么办？", "back": "脏则写回。", "tags": ["OS04", "K-OS04-014"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-053", "knowledge_id": "K-OS04-014", "front": "写时复制？", "back": "写时复制页。", "tags": ["OS04", "K-OS04-014"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-054", "knowledge_id": "K-OS04-014", "front": "缺页率公式？", "back": "p=Nfault/Naccess。", "tags": ["OS04", "K-OS04-014"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-055", "knowledge_id": "K-OS04-015", "front": "缺页是什么异常？", "back": "P=0 的同步异常。", "tags": ["OS04", "K-OS04-015"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-056", "knowledge_id": "K-OS04-015", "front": "合法缺页条件？", "back": "VMA 内、权限匹配、可装入。", "tags": ["OS04", "K-OS04-015"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-057", "knowledge_id": "K-OS04-015", "front": "非法缺页？", "back": "越界/权限不符→信号。", "tags": ["OS04", "K-OS04-015"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-058", "knowledge_id": "K-OS04-015", "front": "写时复制走哪？", "back": "保护异常分支。", "tags": ["OS04", "K-OS04-015"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-059", "knowledge_id": "K-OS04-015", "front": "页表页缺失？", "back": "先装页表页。", "tags": ["OS04", "K-OS04-015"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-060", "knowledge_id": "K-OS04-015", "front": "处理后做什么？", "back": "刷新 TLB、重执行。", "tags": ["OS04", "K-OS04-015"], "status": "DRAFT", "origin": "ORIGINAL"}
