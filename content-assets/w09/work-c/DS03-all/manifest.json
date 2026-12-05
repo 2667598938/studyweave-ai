@@ -1,0 +1,86 @@
+{
+ "schema": "w09-ds03-consolidation-manifest/v1",
+ "batch": "W09d",
+ "subject": "DS03-all",
+ "root": "content-assets/w09/work-c/DS03-all",
+ "scope_knowledge_points": [
+  "K-DS03-001",
+  "K-DS03-002",
+  "K-DS03-003",
+  "K-DS03-004",
+  "K-DS03-005",
+  "K-DS03-006",
+  "K-DS03-007",
+  "K-DS03-008",
+  "K-DS03-009",
+  "K-DS03-010",
+  "K-DS03-011",
+  "K-DS03-012",
+  "K-DS03-013",
+  "K-DS03-014",
+  "K-DS03-015",
+  "K-DS03-016",
+  "K-DS03-017"
+ ],
+ "file_count": 11,
+ "total_bytes": 49064,
+ "files": [
+  {
+   "path": "BATCH-RECORD.json",
+   "bytes": 1992,
+   "sha256": "b96c91903919d1ae48d65b6e735492dcc7ca6e809af53d0e658e34c14419897e"
+  },
+  {
+   "path": "HANDOFF-TO-CODEX.md",
+   "bytes": 2092,
+   "sha256": "3ccdcd5168621b327ddc78fa0f566123d1b526529fee95d9cefda56cdc0127b4"
+  },
+  {
+   "path": "README.md",
+   "bytes": 2632,
+   "sha256": "9eb624178182c6651771398e64d196babc91200411a845457e7cba3d5d2b1f37"
+  },
+  {
+   "path": "graph/merged-edges.csv",
+   "bytes": 24825,
+   "sha256": "714eb96487be3f57987277328f2ff4eb7d92c9131b94ccf2c7787b39603e0b63"
+  },
+  {
+   "path": "graph/merged-nodes.csv",
+   "bytes": 3757,
+   "sha256": "91a063a254c15b65cb52f5bb66a1eeb3a06ba9b8894cce0d399c09ac535bb2b3"
+  },
+  {
+   "path": "index/knowledge-index.csv",
+   "bytes": 2703,
+   "sha256": "6dfbd6d1a1768c772e8f656996fffabf129595ed719cf1b46a6c72d425a3fe6c"
+  },
+  {
+   "path": "index/package-index.csv",
+   "bytes": 754,
+   "sha256": "dfc6b97bd1139ced155600b7d622cf8e7eb00d77806897bd29c23b896de5474b"
+  },
+  {
+   "path": "inventory/consolidated-gap-register.csv",
+   "bytes": 7027,
+   "sha256": "5288c7032da711771c777e0841ea64c8f3e7365accc5313bcbbea683779ee57c"
+  },
+  {
+   "path": "inventory/cross-package-dependencies.csv",
+   "bytes": 351,
+   "sha256": "9aed0db888696340a4eb96807f309357f1a546db73ce03aef5785bba2419a8df"
+  },
+  {
+   "path": "quality/consolidation-validation.json",
+   "bytes": 1441,
+   "sha256": "4d0bbc81c6ac576bec7827059e8ec99b6f97df9a8dfa145c73300d9dec90b668"
+  },
+  {
+   "path": "quality/quality-report.md",
+   "bytes": 1490,
+   "sha256": "cd6f69fe23fa5bf62446d311bec4c1aa1aaf5cde037ca854f2b8671e7c6176b3"
+  }
+ ],
+ "status": "MERGED_INDEX_ONLY_NOT_REVIEWED",
+ "generated_at": "2026-12-06T02:50:00+08:00"
+}
