@@ -1,7 +1,7 @@
 """Resolve project metadata within current access grants, without fetching context."""
 
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from enum import Enum
 
 
@@ -18,6 +18,7 @@ class ResolutionStatus(str, Enum):
     UNAVAILABLE = "UNAVAILABLE"
     AMBIGUOUS = "AMBIGUOUS"
     CONFLICTING_REFERENCES = "CONFLICTING_REFERENCES"
+    TASK_AUTHORIZATION_REQUIRED = "TASK_AUTHORIZATION_REQUIRED"
 
 
 class EvidenceScope(str, Enum):
@@ -114,10 +115,13 @@ class ProjectAccess:
 
     environment: str
     project_ids: frozenset[str]
+    actor_id: str = field(kw_only=True)
     private_evidence: frozenset[PrivateEvidenceGrant] = frozenset()
     task: TaskScope | None = None
 
     def __post_init__(self) -> None:
+        if not self.actor_id.strip() or not self.environment.strip():
+            raise ValueError("Actor identity and environment are required")
         if isinstance(self.project_ids, str) or isinstance(self.private_evidence, str):
             raise TypeError("access grants require collections")
         object.__setattr__(self, "project_ids", frozenset(self.project_ids))

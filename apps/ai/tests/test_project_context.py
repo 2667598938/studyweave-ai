@@ -40,7 +40,7 @@ class ProjectContextResolverTests(unittest.TestCase):
             "https://example.test/team/prod-studyweave",
             ("Production runtime",),
         )
-        self.access = ProjectAccess("test", {"study", "data"})
+        self.access = ProjectAccess("test", {"study", "data"}, actor_id="actor-1")
         self.resolver = ProjectContextResolver((self.study, self.data, self.prod_study))
 
     def test_two_projects_resolve_their_own_exact_profile_and_stack(self) -> None:
@@ -89,7 +89,7 @@ class ProjectContextResolverTests(unittest.TestCase):
                 )
 
     def test_unauthorized_wrong_environment_and_unknown_references_conceal_metadata(self) -> None:
-        access = ProjectAccess("test", {"study"})
+        access = ProjectAccess("test", {"study"}, actor_id="actor-1")
         hidden = "https://example.test/team/data"
         wrong_environment = self.prod_study.repository_url
         absent = "https://example.test/team/absent"
@@ -107,10 +107,12 @@ class ProjectContextResolverTests(unittest.TestCase):
 
     def test_same_project_id_cannot_cross_environment(self) -> None:
         test = self.resolver.resolve(self.access, request_text="[[id:study]]")
-        prod = self.resolver.resolve(ProjectAccess("prod", {"study"}), request_text="[[id:study]]")
+        prod = self.resolver.resolve(ProjectAccess("prod", {"study"}, actor_id="actor-1"),
+                                     request_text="[[id:study]]")
         self.assertEqual(test.profile, self.study)
         self.assertEqual(prod.profile, self.prod_study)
-        missing_access = self.resolver.resolve(ProjectAccess("test", set()), request_text="[[id:study]]")
+        missing_access = self.resolver.resolve(ProjectAccess("test", set(), actor_id="actor-1"),
+                                               request_text="[[id:study]]")
         self.assertEqual(missing_access.status, ResolutionStatus.UNAVAILABLE)
 
     def test_evidence_is_current_and_filtered_by_project_environment_and_task(self) -> None:
@@ -130,7 +132,7 @@ class ProjectContextResolverTests(unittest.TestCase):
             (self.study, self.data, self.prod_study),
             (current, old_profile, old_task_source, prod_public, inactive, rules, other_project, other_task_source, public),
         )
-        access = ProjectAccess("test", {"study", "data"}, task=task)
+        access = ProjectAccess("test", {"study", "data"}, task=task, actor_id="actor-1")
         study = resolver.resolve(access, request_text="[[id:study]]")
         data = resolver.resolve(access, request_text="[[id:data]]")
         self.assertEqual(study.evidence, (public, rules, current))
@@ -147,10 +149,10 @@ class ProjectContextResolverTests(unittest.TestCase):
             PrivateEvidenceGrant(ProjectScope("test", "study", "p2"), "secret-ref", "v2"),
         ):
             with self.subTest(grant=grant):
-                access = ProjectAccess("test", {"study", "data"}, {grant})
+                access = ProjectAccess("test", {"study", "data"}, {grant}, actor_id="actor-1")
                 self.assertEqual(resolver.resolve(access, request_text="[[id:study]]").evidence, ())
         grant = PrivateEvidenceGrant(self.study.scope, "secret-ref", "v2")
-        access = ProjectAccess("test", {"study"}, {grant})
+        access = ProjectAccess("test", {"study"}, {grant}, actor_id="actor-1")
         self.assertEqual(resolver.resolve(access, request_text="[[id:study]]").evidence, (private,))
 
     def test_copies_inputs_and_freezes_the_resolved_snapshot(self) -> None:
@@ -158,7 +160,7 @@ class ProjectContextResolverTests(unittest.TestCase):
         profiles = [ProjectProfile(self.study.scope, self.study.name, self.study.repository_url, ["FastAPI"], aliases)]
         allowed = {"study"}
         resolver = ProjectContextResolver(profiles)
-        access = ProjectAccess("test", allowed)
+        access = ProjectAccess("test", allowed, actor_id="actor-1")
         aliases.append("unregistered")
         allowed.clear()
         profiles.clear()

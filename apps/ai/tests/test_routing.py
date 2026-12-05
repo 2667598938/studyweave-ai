@@ -12,11 +12,12 @@ class ModelRouterTest(unittest.TestCase):
     def setUp(self):
         self.now = datetime(2026, 12, 5, tzinfo=UTC)
         self.scope = RouteScope("test", "studyweave", "r1", "gateway-architecture", "design", "high")
-        self.primary = Deployment("provider-a", "channel-a", "architecture-a", "rev-1")
-        self.backup = Deployment("provider-b", "channel-b", "architecture-b", "rev-1")
-        self.other = Deployment("provider-b", "channel-b", "architecture-c", "rev-1")
+        self.primary = Deployment("provider-a", "channel-a", "architecture-a", "rev-1", ExecutionKind.LOCAL)
+        self.backup = Deployment("provider-b", "channel-b", "architecture-b", "rev-1", ExecutionKind.LOCAL)
+        self.other = Deployment("provider-b", "channel-b", "architecture-c", "rev-1", ExecutionKind.LOCAL)
         self.request = RouteRequest(
-            self.scope, "execution-1", "a" * 64, {"tool_call"}, 4_000, 2_000, allow_fallback=True
+            self.scope, "execution-1", "a" * 64, {"tool_call"}, 4_000, 2_000,
+            actor_id="actor-1", task_id="task-1", task_revision="r1", allow_fallback=True
         )
         self.policy = RoutePolicy(
             self.scope, "policy-1", {self.primary, self.backup, self.other}, {self.backup}, 8_000, "CNY"
@@ -77,6 +78,48 @@ class ModelRouterTest(unittest.TestCase):
         self.assertEqual(external, self.select(offer, request=approved, policy=policy).selected.deployment)
         changed = replace(approved, payload_sha256="b" * 64)
         self.assertIsNone(self.select(offer, request=changed, policy=policy).selected)
+
+    def test_offer_cannot_cross_actor_or_task_revision(self):
+        offer = self.offer(self.primary)
+        for changes in ({"actor_id": "actor-2"}, {"task_id": "task-2"}, {"task_revision": "r2"}):
+            with self.subTest(changes=changes):
+                self.assertIsNone(self.select(offer, request=replace(self.request, **changes)).selected)
+
+    def test_qualified_local_is_preferred_before_consented_external(self):
+        external = replace(self.backup, kind=ExecutionKind.EXTERNAL)
+        policy = replace(self.policy, allowed_deployments={self.primary, external}, approved_backups={external})
+        request = replace(self.request, allow_external=True)
+        decision = self.select(
+            self.offer(external, request=request, quality=10_000),
+            self.offer(self.primary, request=request, quality=9_000),
+            request=request, policy=policy,
+        )
+        self.assertEqual(self.primary, decision.selected.deployment)
+        chosen = self.select(
+            self.offer(external, request=request, quality=10_000),
+            self.offer(self.primary, request=request, quality=7_999),
+            request=request, policy=policy,
+        )
+        self.assertEqual(external, chosen.selected.deployment)
+
+    def test_malformed_numeric_and_boolean_fields_are_rejected(self):
+        offer = self.offer(self.primary)
+        for malformed in (True, 1.5, float("inf"), float("nan")):
+            with self.subTest(malformed=malformed):
+                with self.assertRaises(ValueError):
+                    replace(self.request, input_tokens=malformed)
+                with self.assertRaises(ValueError):
+                    replace(self.policy, min_quality_bps=malformed)
+                with self.assertRaises(ValueError):
+                    replace(offer.qualification, quality_bps=malformed)
+                with self.assertRaises(ValueError):
+                    replace(offer.price, micros=malformed)
+                with self.assertRaises(ValueError):
+                    replace(offer, latency_ms=malformed)
+        with self.assertRaises(ValueError):
+            replace(self.request, allow_external="false")
+        with self.assertRaises(ValueError):
+            replace(offer, authorized="false")
 
     def test_task_kind_and_risk_qualifications_cannot_be_reused(self):
         eligible = self.offer(self.primary)

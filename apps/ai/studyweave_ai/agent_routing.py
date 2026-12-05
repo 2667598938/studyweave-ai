@@ -12,6 +12,10 @@ from .routing import Deployment, ModelRouter, RouteDecision, RoutePolicy, RouteR
 
 @dataclass(frozen=True, kw_only=True)
 class AgentStage:
+    """Server-side task projection produced after authorization and classification."""
+
+    task_id: str
+    task_revision: str
     execution_id: str
     payload_sha256: str
     task_kind: str
@@ -49,7 +53,11 @@ class AgentTaskRouter:
         if project.profile is None:
             return AgentRoutePlan(project)
         scope = project.profile.scope
-        if access.task is not None and access.task.project != scope:
+        if access.task is None:
+            return AgentRoutePlan(ProjectResolution(ResolutionStatus.TASK_AUTHORIZATION_REQUIRED))
+        if (access.task.project, access.task.task_id, access.task.revision) != (
+            scope, stage.task_id, stage.task_revision
+        ):
             return AgentRoutePlan(ProjectResolution(ResolutionStatus.CONFLICTING_REFERENCES))
         request = RouteRequest(
             scope=RouteScope(scope.environment, scope.project_id, scope.revision,
@@ -59,6 +67,9 @@ class AgentTaskRouter:
             required_capabilities=stage.required_capabilities,
             input_tokens=stage.input_tokens,
             max_output_tokens=stage.max_output_tokens,
+            actor_id=access.actor_id,
+            task_id=stage.task_id,
+            task_revision=stage.task_revision,
             requested_deployment=stage.requested_deployment,
             allow_fallback=stage.allow_fallback,
             allow_external=stage.allow_external,

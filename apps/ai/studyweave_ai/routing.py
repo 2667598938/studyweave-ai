@@ -1,6 +1,6 @@
 """Select qualified deployments from scoped Core projections without sending requests."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import datetime
 from enum import StrEnum
 from string import hexdigits
@@ -18,7 +18,7 @@ class Deployment:
     channel_id: str
     model_id: str
     revision: str
-    kind: ExecutionKind = ExecutionKind.LOCAL
+    kind: ExecutionKind
 
     def __post_init__(self) -> None:
         if not all((self.provider_id, self.channel_id, self.model_id, self.revision)):
@@ -48,14 +48,24 @@ class RouteRequest:
     required_capabilities: frozenset[str]
     input_tokens: int
     max_output_tokens: int
+    actor_id: str = field(kw_only=True)
+    task_id: str | None = None
+    task_revision: str | None = None
     requested_deployment: Deployment | None = None
     allow_fallback: bool = False
     allow_external: bool = False
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "required_capabilities", frozenset(self.required_capabilities))
-        if not self.execution_id or self.input_tokens < 0 or self.max_output_tokens <= 0:
+        if not self.execution_id or not self.actor_id.strip() or not (
+            _integer_between(self.input_tokens, 0) and _integer_between(self.max_output_tokens, 1)
+        ):
             raise ValueError("A route requires an execution ID and valid token bounds")
+        if self.task_id is not None or self.task_revision is not None:
+            if not (self.task_id and self.task_id.strip() and self.task_revision and self.task_revision.strip()):
+                raise ValueError("A provided task requires both identity and revision")
+        if type(self.allow_external) is not bool or type(self.allow_fallback) is not bool:
+            raise ValueError("Routing authorization flags must be booleans")
         if len(self.payload_sha256) != 64 or any(char not in hexdigits for char in self.payload_sha256):
             raise ValueError("A route requires a canonical payload SHA-256 digest")
         object.__setattr__(self, "payload_sha256", self.payload_sha256.lower())
@@ -75,7 +85,7 @@ class RoutePolicy:
         object.__setattr__(self, "approved_backups", frozenset(self.approved_backups))
         if not self.approved_backups <= self.allowed_deployments:
             raise ValueError("Backup deployments must also be allowed in the route policy")
-        if not 0 <= self.min_quality_bps <= 10_000 or not self.revision or not self.currency:
+        if not _integer_between(self.min_quality_bps, 0, 10_000) or not self.revision or not self.currency:
             raise ValueError("A route policy requires valid quality, currency and revision")
 
 
@@ -101,8 +111,9 @@ class Qualification:
         ):
             raise ValueError("Qualification requires an evidence reference and validity window")
         if not (
-            0 <= self.quality_bps <= 10_000 and 0 <= self.reliability_bps <= 10_000
-            and 0 < self.max_output_tokens <= self.context_tokens
+            _integer_between(self.quality_bps, 0, 10_000) and _integer_between(self.reliability_bps, 0, 10_000)
+            and _integer_between(self.context_tokens, 1)
+            and _integer_between(self.max_output_tokens, 1, self.context_tokens)
         ):
             raise ValueError("Invalid qualification score or token capacity")
 
@@ -114,7 +125,7 @@ class PriceCeiling:
     micros: int
 
     def __post_init__(self) -> None:
-        if not self.quote_ref or not self.currency or self.micros < 0:
+        if not self.quote_ref or not self.currency or not _integer_between(self.micros, 0):
             raise ValueError("A cost ceiling requires a quote, currency and nonnegative amount")
 
 
@@ -137,8 +148,10 @@ class RoutingOffer:
     latency_ms: int
 
     def __post_init__(self) -> None:
-        if not _aware(self.expires_at) or self.latency_ms < 0:
+        if not _aware(self.expires_at) or not _integer_between(self.latency_ms, 0):
             raise ValueError("Invalid offer expiry or latency")
+        if any(type(flag) is not bool for flag in (self.authorized, self.available, self.budget_eligible)):
+            raise ValueError("Offer gates must be booleans")
 
 
 class Reason(StrEnum):
@@ -217,6 +230,10 @@ class RouteDecision:
 
 def _aware(value: datetime) -> bool:
     return value.utcoffset() is not None
+
+
+def _integer_between(value: int, minimum: int, maximum: int | None = None) -> bool:
+    return type(value) is int and minimum <= value and (maximum is None or value <= maximum)
 
 
 class ModelRouter:
@@ -301,6 +318,7 @@ class ModelRouter:
             ))
 
         ranked.sort(key=lambda candidate: (
+            candidate.deployment.kind is ExecutionKind.EXTERNAL,
             -candidate.quality_bps, -candidate.reliability_bps, candidate.price.micros,
             candidate.latency_ms, candidate.deployment
         ))
