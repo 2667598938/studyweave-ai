@@ -1,0 +1,9 @@
+animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-OS04-009,B01,0,30,30,初始,ptbr=0x8000,CPU 发 VA=0x1234；PTBR=0x8000。,查页表先要找到当前进程的页表。,STEPPABLE,DESIGN_TIMING
+AN-OS04-009,B02,30,60,30,拆 VPN,vpn=1,VPN=1，offset=0x234。,页表按 VPN 索引。,STEPPABLE,DESIGN_TIMING
+AN-OS04-009,B03,60,90,30,读 PTE,pte ok,"PTE 地址=PTBR+VPN×4=0x8004，读出 {valid=1,PFN=5}。",页表项本身在内存，查表是一次访存。,STEPPABLE,DESIGN_TIMING
+AN-OS04-009,B04,90,120,30,检查有效位,valid=1,valid=1，页在内存。,valid=0 会触发缺页。,STEPPABLE,DESIGN_TIMING
+AN-OS04-009,B05,120,150,30,拼 PA,pa=0x5234,PA=5×0x1000+0x234=0x5234。,PFN 是页框号，不是页号。,STEPPABLE,DESIGN_TIMING
+AN-OS04-009,B06,150,180,30,TLB,tlb,若 TLB 命中，跳过页表访存；未命中有 TLB 仍要查表。,TLB 缓存的是 PTE。,STEPPABLE,DESIGN_TIMING
+AN-OS04-009,B07,180,210,30,多进程,new ptbr,切换进程换 PTBR；页表是每进程独立的。,页表不是全局唯一。,STEPPABLE,DESIGN_TIMING
+AN-OS04-009,B08,210,240,30,小结,safe,PTBR→PTE→PFN→PA；注意 valid/保护位。,页表项不只是 PFN。,STEPPABLE,DESIGN_TIMING

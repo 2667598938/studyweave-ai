@@ -1,0 +1,9 @@
+animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-OS04-012,B01,0,30,30,初始,seg=2,"逻辑地址 (2,0x0200)；段表[2] base=0x4000、limit=0x1000。",分段地址是二维的。,STEPPABLE,DESIGN_TIMING
+AN-OS04-012,B02,30,60,30,查段表,base=0x4000,用段号 2 查段表，得到 base/limit。,段表项不是 PFN。,STEPPABLE,DESIGN_TIMING
+AN-OS04-012,B03,60,90,30,界限检查,valid,offset=0x0200<0x1000，合法。,先检查 offset，再加 base。,STEPPABLE,DESIGN_TIMING
+AN-OS04-012,B04,90,120,30,加基址,pa=0x4200,PA=0x4000+0x0200=0x4200。,段内偏移不变。,STEPPABLE,DESIGN_TIMING
+AN-OS04-012,B05,120,150,30,越界,trap,offset=0x1200≥limit，触发越界异常。,段长是长度，不是最高地址。,STEPPABLE,DESIGN_TIMING
+AN-OS04-012,B06,150,180,30,共享/保护,shared,两个段表项可指向同一段，设只读；写触发保护异常。,共享靠段表映射+保护位。,STEPPABLE,DESIGN_TIMING
+AN-OS04-012,B07,180,210,30,碎片,external,段大小可变，产生外部碎片；紧凑可缓解。,分段与分页的碎片不同。,STEPPABLE,DESIGN_TIMING
+AN-OS04-012,B08,210,240,30,小结,safe,段号→段表→base+offset；先查 limit。,二维地址，不是简单加法。,STEPPABLE,DESIGN_TIMING

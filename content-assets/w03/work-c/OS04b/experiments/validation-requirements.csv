@@ -1,0 +1,43 @@
+requirement_id,experiment_id,requirement,method,expected,status,owner
+VR-OS04-009-01,EX-OS04-009,参数 ptbr 的类型/单位/范围/默认值校验,边界值 + 非法值 + 默认值,hex/—/0x0000–0xFFFF/0x8000,NOT_RUN,Codex
+VR-OS04-009-02,EX-OS04-009,参数 vpn 的类型/单位/范围/默认值校验,边界值 + 非法值 + 默认值,int/—/0–15/1,NOT_RUN,Codex
+VR-OS04-009-03,EX-OS04-009,参数 pte_size 的类型/单位/范围/默认值校验,边界值 + 非法值 + 默认值,int/B/—–—/4,NOT_RUN,Codex
+VR-OS04-009-04,EX-OS04-009,参数 pfn 的类型/单位/范围/默认值校验,边界值 + 非法值 + 默认值,int/—/0–255/5,NOT_RUN,Codex
+VR-OS04-009-05,EX-OS04-009,4 组参考用例误差在容差内,逐用例比对,4/4 一致,NOT_RUN,Codex
+VR-OS04-009-06,EX-OS04-009,重复运行结果确定,同输入运行 10 次,状态/数值完全一致,NOT_RUN,Codex
+VR-OS04-010-01,EX-OS04-010,参数 va 的类型/单位/范围/默认值校验,边界值 + 非法值 + 默认值,hex/—/0x00000000–0xFFFFFFFF/0x00403A4C,NOT_RUN,Codex
+VR-OS04-010-02,EX-OS04-010,参数 pdbr 的类型/单位/范围/默认值校验,边界值 + 非法值 + 默认值,hex/—/0x0000–0xFFFF/0x9000,NOT_RUN,Codex
+VR-OS04-010-03,EX-OS04-010,参数 l2base 的类型/单位/范围/默认值校验,边界值 + 非法值 + 默认值,hex/—/0x0000–0xFFFF/0xA000,NOT_RUN,Codex
+VR-OS04-010-05,EX-OS04-010,4 组参考用例误差在容差内,逐用例比对,4/4 一致,NOT_RUN,Codex
+VR-OS04-010-06,EX-OS04-010,重复运行结果确定,同输入运行 10 次,状态/数值完全一致,NOT_RUN,Codex
+VR-OS04-011-01,EX-OS04-011,参数 alpha 的类型/单位/范围/默认值校验,边界值 + 非法值 + 默认值,float/—/0–1/0.9,NOT_RUN,Codex
+VR-OS04-011-02,EX-OS04-011,参数 t_tlb 的类型/单位/范围/默认值校验,边界值 + 非法值 + 默认值,float/ns/0–100/1,NOT_RUN,Codex
+VR-OS04-011-03,EX-OS04-011,参数 t_m 的类型/单位/范围/默认值校验,边界值 + 非法值 + 默认值,float/ns/0–1000/100,NOT_RUN,Codex
+VR-OS04-011-05,EX-OS04-011,4 组参考用例误差在容差内,逐用例比对,4/4 一致,NOT_RUN,Codex
+VR-OS04-011-06,EX-OS04-011,重复运行结果确定,同输入运行 10 次,状态/数值完全一致,NOT_RUN,Codex
+VR-OS04-012-01,EX-OS04-012,参数 seg 的类型/单位/范围/默认值校验,边界值 + 非法值 + 默认值,int/—/0–7/2,NOT_RUN,Codex
+VR-OS04-012-02,EX-OS04-012,参数 offset 的类型/单位/范围/默认值校验,边界值 + 非法值 + 默认值,hex/—/0x0000–0xFFFF/0x0200,NOT_RUN,Codex
+VR-OS04-012-03,EX-OS04-012,参数 base 的类型/单位/范围/默认值校验,边界值 + 非法值 + 默认值,hex/—/0x0000–0xFFFF/0x4000,NOT_RUN,Codex
+VR-OS04-012-04,EX-OS04-012,参数 limit 的类型/单位/范围/默认值校验,边界值 + 非法值 + 默认值,hex/—/0x0001–0xFFFF/0x1000,NOT_RUN,Codex
+VR-OS04-012-05,EX-OS04-012,4 组参考用例误差在容差内,逐用例比对,4/4 一致,NOT_RUN,Codex
+VR-OS04-012-06,EX-OS04-012,重复运行结果确定,同输入运行 10 次,状态/数值完全一致,NOT_RUN,Codex
+VR-OS04-013-01,EX-OS04-013,参数 seg 的类型/单位/范围/默认值校验,边界值 + 非法值 + 默认值,int/—/0–255/2,NOT_RUN,Codex
+VR-OS04-013-02,EX-OS04-013,参数 vpn 的类型/单位/范围/默认值校验,边界值 + 非法值 + 默认值,int/—/0–4095/3,NOT_RUN,Codex
+VR-OS04-013-03,EX-OS04-013,参数 offset 的类型/单位/范围/默认值校验,边界值 + 非法值 + 默认值,hex/—/0x000–0xFFF/0xA4C,NOT_RUN,Codex
+VR-OS04-013-04,EX-OS04-013,参数 pt 的类型/单位/范围/默认值校验,边界值 + 非法值 + 默认值,hex/—/0x0000–0xFFFF/0xA000,NOT_RUN,Codex
+VR-OS04-013-05,EX-OS04-013,4 组参考用例误差在容差内,逐用例比对,4/4 一致,NOT_RUN,Codex
+VR-OS04-013-06,EX-OS04-013,重复运行结果确定,同输入运行 10 次,状态/数值完全一致,NOT_RUN,Codex
+VR-OS04-014-01,EX-OS04-014,参数 p 的类型/单位/范围/默认值校验,边界值 + 非法值 + 默认值,float/—/0–1/0.001,NOT_RUN,Codex
+VR-OS04-014-02,EX-OS04-014,参数 t_m 的类型/单位/范围/默认值校验,边界值 + 非法值 + 默认值,float/ns/1–1000/100,NOT_RUN,Codex
+VR-OS04-014-03,EX-OS04-014,参数 t_fault 的类型/单位/范围/默认值校验,边界值 + 非法值 + 默认值,float/ns/1–100000000/10000000,NOT_RUN,Codex
+VR-OS04-014-05,EX-OS04-014,4 组参考用例误差在容差内,逐用例比对,4/4 一致,NOT_RUN,Codex
+VR-OS04-014-06,EX-OS04-014,重复运行结果确定,同输入运行 10 次,状态/数值完全一致,NOT_RUN,Codex
+VR-OS04-015-01,EX-OS04-015,参数 dirty 的类型/单位/范围/默认值校验,边界值 + 非法值 + 默认值,bool/—/—–—/true,NOT_RUN,Codex
+VR-OS04-015-02,EX-OS04-015,参数 free_frames 的类型/单位/范围/默认值校验,边界值 + 非法值 + 默认值,int/—/0–8/0,NOT_RUN,Codex
+VR-OS04-015-03,EX-OS04-015,参数 fault_addr 的类型/单位/范围/默认值校验,边界值 + 非法值 + 默认值,hex/—/0x0000–0xFFFF/0x1004,NOT_RUN,Codex
+VR-OS04-015-05,EX-OS04-015,4 组参考用例误差在容差内,逐用例比对,4/4 一致,NOT_RUN,Codex
+VR-OS04-015-06,EX-OS04-015,重复运行结果确定,同输入运行 10 次,状态/数值完全一致,NOT_RUN,Codex
+VR-OS04-016-01,EX-OS04-016,参数 frames 的类型/单位/范围/默认值校验,边界值 + 非法值 + 默认值,int/—/1–8/3,NOT_RUN,Codex
+VR-OS04-016-02,EX-OS04-016,参数 ref 的类型/单位/范围/默认值校验,边界值 + 非法值 + 默认值,"str/—/—–—/1,2,3,4,1,2,5,1,2,3,4,5",NOT_RUN,Codex
+VR-OS04-016-05,EX-OS04-016,4 组参考用例误差在容差内,逐用例比对,4/4 一致,NOT_RUN,Codex
+VR-OS04-016-06,EX-OS04-016,重复运行结果确定,同输入运行 10 次,状态/数值完全一致,NOT_RUN,Codex

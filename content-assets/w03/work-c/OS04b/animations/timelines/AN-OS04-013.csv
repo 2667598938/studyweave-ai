@@ -1,0 +1,9 @@
+animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-OS04-013,B01,0,30,30,初始,seg=2,地址三段：段号=2、页号=3、offset=0xA4C。,段页式把二维分段和分页叠起来。,STEPPABLE,DESIGN_TIMING
+AN-OS04-013,B02,30,60,30,查段表,pt=0xA000,段表[2] 得到该段的页表基址 0xA000。,段表项指向页表，不直接给 PFN。,STEPPABLE,DESIGN_TIMING
+AN-OS04-013,B03,60,90,30,查页表,pfn=6,页表 0xA000+3×4=0xA00C，得到 PFN=6。,段内页可离散。,STEPPABLE,DESIGN_TIMING
+AN-OS04-013,B04,90,120,30,拼 PA,pa=0x6A4C,PA=6×0x1000+0xA4C=0x6A4C。,offset 不变。,STEPPABLE,DESIGN_TIMING
+AN-OS04-013,B05,120,150,30,碎片,frag,段内页离散，消除外部碎片；最后页有内部碎片。,没有零碎片方案。,STEPPABLE,DESIGN_TIMING
+AN-OS04-013,B06,150,180,30,保护/共享,protect,段表设段级保护，页表设页级保护；共享段可映射。,两级保护都可生效。,STEPPABLE,DESIGN_TIMING
+AN-OS04-013,B07,180,210,30,代价,cost,查段表+查页表+访存；TLB 可缓存最终 PTE。,多级翻译更慢。,STEPPABLE,DESIGN_TIMING
+AN-OS04-013,B08,210,240,30,小结,safe,段号→段表→页表→PFN→PA。,先段后页，别把段表项当 PFN。,STEPPABLE,DESIGN_TIMING

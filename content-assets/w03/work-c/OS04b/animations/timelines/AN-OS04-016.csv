@@ -1,0 +1,9 @@
+animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-OS04-016,B01,0,30,30,初始,faults=0,3 页框，引用串 1..5；先看前三个。,OPT 需要未来信息。,STEPPABLE,DESIGN_TIMING
+AN-OS04-016,B02,30,60,30,装入 1/2/3,faults=3,1、2、3 依次缺页装入，页框满。,前三项必然缺页。,STEPPABLE,DESIGN_TIMING
+AN-OS04-016,B03,60,90,30,访问 4,evict=3,缺页；未来 1 在 5、2 在 6、3 在 10，最久是 3，换出 3。,选未来最远。,STEPPABLE,DESIGN_TIMING
+AN-OS04-016,B04,90,120,30,访问 1/2,hit,1、2 命中。,命中不换页。,STEPPABLE,DESIGN_TIMING
+AN-OS04-016,B05,120,150,30,访问 5,evict=4,缺页；未来 1 在 8、2 在 9、4 在 11，最久是 4，换出 4。,仍选最远。,STEPPABLE,DESIGN_TIMING
+AN-OS04-016,B06,150,180,30,访问 1/2,hit,"命中；页框 [1,2,5]。",局部性使命中。,STEPPABLE,DESIGN_TIMING
+AN-OS04-016,B07,180,210,30,访问 3/4/5,faults=7,3 缺页换出 2（无未来）；4 缺页换出 3；5 命中。,总缺页 7。,STEPPABLE,DESIGN_TIMING
+AN-OS04-016,B08,210,240,30,小结,safe,OPT 是理论下界，需要未来串，不可在线实现。,与 FIFO 9 次对比。,STEPPABLE,DESIGN_TIMING

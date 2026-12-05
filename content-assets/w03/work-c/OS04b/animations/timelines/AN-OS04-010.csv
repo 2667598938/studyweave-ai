@@ -1,0 +1,9 @@
+animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-OS04-010,B01,0,30,30,初始,va,32 位 VA=0x00403A4C；页大小 4 KB。,先按 10|10|12 切三位。,STEPPABLE,DESIGN_TIMING
+AN-OS04-010,B02,30,60,30,切位,"pdx=1,ptx=3",PDX=(VA>>22)&0x3FF=1；PTX=(VA>>12)&0x3FF=3；offset=0xA4C。,多级页表把 VPN 再切一刀。,STEPPABLE,DESIGN_TIMING
+AN-OS04-010,B03,60,90,30,查目录,pt=0xA000,页目录基址 0x9000 + 1×4=0x9004，得到二级表基址 0xA000。,目录项指向二级页表。,STEPPABLE,DESIGN_TIMING
+AN-OS04-010,B04,90,120,30,查二级,pte pfn=6,二级表 0xA000 + 3×4=0xA00C，PTE PFN=6。,只有已分配的二级表才存在。,STEPPABLE,DESIGN_TIMING
+AN-OS04-010,B05,120,150,30,拼 PA,pa=0x6A4C,PA=6×0x1000+0xA4C=0x6A4C。,offset 不变。,STEPPABLE,DESIGN_TIMING
+AN-OS04-010,B06,150,180,30,省空间,save,未使用的二级表不分配；单级需 4 MiB，多级按需。,省的是常驻页表空间，不是 PTE 大小。,STEPPABLE,DESIGN_TIMING
+AN-OS04-010,B07,180,210,30,代价,tlb,多级增加访存次数，TLB 命中可跳过。,多级不是免费。,STEPPABLE,DESIGN_TIMING
+AN-OS04-010,B08,210,240,30,小结,safe,PDX→PTX→offset；目录项指向二级表。,先切位，再逐级查。,STEPPABLE,DESIGN_TIMING

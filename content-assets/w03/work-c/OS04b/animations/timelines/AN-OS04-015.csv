@@ -1,0 +1,9 @@
+animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-OS04-015,B01,0,30,30,初始,step=1,load 指令在 0x1004 触发缺页，CPU 陷入内核。,先保存现场。,STEPPABLE,DESIGN_TIMING
+AN-OS04-015,B02,30,60,30,找页框,victim=7,无空闲页框，选择页框 7 为牺牲页。,置换策略决定牺牲页。,STEPPABLE,DESIGN_TIMING
+AN-OS04-015,B03,60,90,30,脏页写回,writeback,dirty=true，先把页框 7 写回外存。,脏页不能直接覆盖。,STEPPABLE,DESIGN_TIMING
+AN-OS04-015,B04,90,120,30,换入,swapin,从外存槽 12 读所需页到页框 7。,I/O 完成后再更新映射。,STEPPABLE,DESIGN_TIMING
+AN-OS04-015,B05,120,150,30,更新 PTE,pte update,PTE 的 PFN=7、存在位=1；TLB 失效/更新。,只改页表不够，TLB 也要处理。,STEPPABLE,DESIGN_TIMING
+AN-OS04-015,B06,150,180,30,重新执行,restart,返回到 PC=0x1004，重新执行同一条 load。,不是 0x1008。,STEPPABLE,DESIGN_TIMING
+AN-OS04-015,B07,180,210,30,干净页,clean,若 dirty=false，可跳过写回，直接覆盖。,干净页更快。,STEPPABLE,DESIGN_TIMING
+AN-OS04-015,B08,210,240,30,小结,safe,陷入→找框→写回(可选)→换入→更新→重执。,顺序不能乱。,STEPPABLE,DESIGN_TIMING

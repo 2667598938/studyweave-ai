@@ -1,0 +1,9 @@
+animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-OS04-011,B01,0,30,30,初始,hit=true,TLB 32 项；VA=0x1234；假设命中。,TLB 很小，靠局部性。,STEPPABLE,DESIGN_TIMING
+AN-OS04-011,B02,30,60,30,查 TLB,pfn=5,用 VPN=1 并行比较所有项，命中 PFN=5。,关联查找一次完成。,STEPPABLE,DESIGN_TIMING
+AN-OS04-011,B03,60,90,30,命中路径,pa,PA=0x5234，直接访存；只需 TLB+1 次内存。,命中跳过页表。,STEPPABLE,DESIGN_TIMING
+AN-OS04-011,B04,90,120,30,未命中,miss,改 hit=false：查页表得 PFN=5，再访存。,未命中多一次页表访存。,STEPPABLE,DESIGN_TIMING
+AN-OS04-011,B05,120,150,30,填 TLB,fill,把 PTE 装入 TLB；下次可能命中。,TLB 是缓存，不是永久表。,STEPPABLE,DESIGN_TIMING
+AN-OS04-011,B06,150,180,30,EAT,eat=111,α=0.9、t_TLB=1ns、t_m=100ns：EAT=0.9×101+0.1×201=111ns。,命中率影响很大。,STEPPABLE,DESIGN_TIMING
+AN-OS04-011,B07,180,210,30,ASID/刷新,asid,切换进程可用 ASID 区分；否则刷新 TLB。,不是必须无条件清空。,STEPPABLE,DESIGN_TIMING
+AN-OS04-011,B08,210,240,30,小结,safe,命中：TLB+1 次内存；未命中：TLB+2 次内存。,先看命中，再算 EAT。,STEPPABLE,DESIGN_TIMING

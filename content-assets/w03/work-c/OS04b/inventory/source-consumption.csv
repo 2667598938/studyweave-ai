@@ -1,0 +1,9 @@
+knowledge_id,title,work_a_rows,source_summary,evidence_level,work_b_body,usage,constraint
+K-OS04-009,页表,W02A-SM-0020..0021,OSTEP Ch18 页表 + xv6 §3.1,PRIMARY_TEXT,PENDING,媒体预设计/题解草稿,PTE 字段布局因体系结构而异
+K-OS04-010,多级页表,W02A-SM-0022..0023,OSTEP Ch20 多级页表,PRIMARY_TEXT,PENDING,媒体预设计/数值题,10|10|12 为 32 位示例，不代表所有平台
+K-OS04-011,快表,W02A-SM-0024..0025,OSTEP Ch19 TLB,PRIMARY_TEXT,PENDING,媒体预设计/数值题,EAT 为教学简化模型，未含多级页表
+K-OS04-012,分段,W02A-SM-0026..0027,OSTEP Ch16 分段,PRIMARY_TEXT,PENDING,媒体预设计/题解草稿,分段硬件因平台而异
+K-OS04-013,段页式,W02A-SM-0028..0029,OSTEP Ch16 + 教材 4.5 目录,ADJACENT_TEXT,PENDING,媒体预设计/题解草稿,段页式位段为自设示例
+K-OS04-014,请求分页,W02A-SM-0030..0031,OSTEP Ch21 超越物理内存,PRIMARY_TEXT,PENDING,媒体预设计/数值题,缺页率/服务时间为教学假设
+K-OS04-015,缺页处理,W02A-SM-0032..0033,OSTEP Ch21 缺页处理,PRIMARY_TEXT,PENDING,媒体预设计/题解草稿,内核实现细节未取得
+K-OS04-016,最佳页面置换,W02A-SM-0034..0035,OSTEP Ch22 OPT,PRIMARY_TEXT,PENDING,媒体预设计/数值题,引用串为自设，不是教材原题

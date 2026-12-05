@@ -1,0 +1,17 @@
+gap_id,knowledge_id,asset_type,gap_type,description,impact,severity,proposed_action,owner,dependency,status
+GAP-W03B-001,ALL,教学正文,DEPENDENCY,Work B 的 OS04 正文尚未推送；8 个知识点均无 B01–B11 块。,题解/脚本无法绑定 block_id,HIGH,先按 Work A 来源图预设计；Work B 推送后回填,Work C + Work B,W03-B,OPEN
+GAP-W03B-002,K-OS04-009,公式,DEPENDENCY,页表/PTE 地址无正式公式卡。,数值题只能标 DERIVED,HIGH,Work B 公式推送后对齐,Work B,W03-B,OPEN
+GAP-W03B-003,K-OS04-010,公式,DEPENDENCY,两级切位/页表空间无正式公式卡。,数值题只能自推导,HIGH,Work B 公式推送后对齐,Work B,W03-B,OPEN
+GAP-W03B-004,K-OS04-011,公式,DEPENDENCY,TLB EAT 无正式公式卡。,EAT 题只能自推导,HIGH,Work B 公式推送后对齐,Work B,W03-B,OPEN
+GAP-W03B-005,K-OS04-012,公式,DEPENDENCY,分段 base+offset/limit 无正式公式卡。,边界题只能标 DERIVED,HIGH,Work B 公式推送后对齐,Work B,W03-B,OPEN
+GAP-W03B-006,K-OS04-013,来源,PARTIAL,段页式在教材 4.5 只有目录/相邻正文，Work A 标 PARTIAL。,三级地址口径不可声称教材原文,HIGH,补教材正文后再复核,Work A,W03-B,OPEN
+GAP-W03B-007,K-OS04-014,公式,DEPENDENCY,请求分页 EAT 无正式公式卡。,EAT/缺页率题只能自推导,HIGH,Work B 公式推送后对齐,Work B,W03-B,OPEN
+GAP-W03B-008,K-OS04-015,公式,DEPENDENCY,缺页服务时间/步骤无正式公式卡。,实验/题解只能自推导,HIGH,Work B 公式推送后对齐,Work B,W03-B,OPEN
+GAP-W03B-009,K-OS04-016,来源,ADJACENT_TEXT,OPT 只有 OSTEP Ch22 正文，中文教材匹配未确认。,引用串/最优口径不可声称教材原题,MEDIUM,只作概念/自设计算,Work A,W03-B,OPEN
+GAP-W03B-010,K-OS04-009,动画,IMPLEMENTATION,页表走查动画未渲染。,无法验收画面/交互,MEDIUM,按分镜渲染并截图,工程,W03-B,OPEN
+GAP-W03B-011,K-OS04-011,实验,IMPLEMENTATION,TLB EAT 实验未实现。,参数/用例未跑,MEDIUM,实现参考程序并跑 VR,工程,W03-B,OPEN
+GAP-W03B-012,K-OS04-015,视频,IMPLEMENTATION,缺页处理视频未拍摄。,无成片/配音,MEDIUM,按脚本录制,媒体,W03-B,OPEN
+GAP-W03B-013,K-OS04-016,题库,EXPERT_REVIEW,OPT 引用串题未专家审核，缺页数易算错。,可能争议,HIGH,学科专家逐题审,学科专家,W03-B,OPEN
+GAP-W03B-014,K-OS04-016,图谱,CROSS_BATCH,K-OS04-016→017 页面置换关系在 W03c 才成节点。,W03b 图谱不闭合,MEDIUM,W03c 合并时回填,Work C,W03-C,OPEN
+GAP-W03B-015,ALL,导入,CONTRACT,无 blocks/scene/API 契约。,NOT_IMPORTABLE,HIGH,等工程冻结,工程,W03-B,OPEN
+GAP-W03B-016,ALL,版权,RIGHTS,2027 大纲为转载件；汤小丹正文未取得。,不能标官方原件/教材原文,HIGH,只作范围对照与改写,Work A/C,W03-B,OPEN
