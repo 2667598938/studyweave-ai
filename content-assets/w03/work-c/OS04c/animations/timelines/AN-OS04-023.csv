@@ -1,0 +1,9 @@
+animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-OS04-023,B01,0,30,30,初始,resident=0,file.txt 3 页；mmap 到 VA 0x4000，MAP_SHARED。,mmap 建立虚拟映射，不立即读全文件。,STEPPABLE,DESIGN_TIMING
+AN-OS04-023,B02,30,60,30,访问第一页,fault,VA 0x4000 对应文件页 0；页表项无效，触发缺页。,按需从文件读入。,STEPPABLE,DESIGN_TIMING
+AN-OS04-023,B03,60,90,30,page cache,resident=1,内核把文件页 0 读入 page cache，页表指向该页。,文件页和进程页共享 cache。,STEPPABLE,DESIGN_TIMING
+AN-OS04-023,B04,90,120,30,写共享页,shared write,进程写 VA 0x4000；MAP_SHARED，修改对其它映射进程可见。,共享写会改 page cache/文件。,STEPPABLE,DESIGN_TIMING
+AN-OS04-023,B05,120,150,30,私有映射,cow,改为 MAP_PRIVATE：写时复制，进程得到私有副本，原文件不变。,私有写不写回文件。,STEPPABLE,DESIGN_TIMING
+AN-OS04-023,B06,150,180,30,msync,msync,对共享映射 msync 可控制脏页回写文件。,不是每次写都立即落盘。,STEPPABLE,DESIGN_TIMING
+AN-OS04-023,B07,180,210,30,与 read 对比,compare,read 把数据复制到用户缓冲；mmap 用页表映射，避免大块复制。,各有适用场景。,STEPPABLE,DESIGN_TIMING
+AN-OS04-023,B08,210,240,30,小结,safe,mmap=文件页→page cache→进程页表；shared/private 语义不同。,不要声称一次读全文件。,STEPPABLE,DESIGN_TIMING

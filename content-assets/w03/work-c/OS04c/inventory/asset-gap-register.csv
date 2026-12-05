@@ -1,0 +1,16 @@
+gap_id,knowledge_id,asset_type,gap_type,description,impact,severity,proposed_action,owner,dependency,status
+GAP-W03C-001,ALL,教学正文,DEPENDENCY,Work B 的 OS04 正文尚未推送；7 个知识点均无 B01–B11 块。,题解/脚本无法绑定 block_id,HIGH,先按 Work A 来源图预设计；Work B 推送后回填,Work C + Work B,W03-C,OPEN
+GAP-W03C-002,K-OS04-017,公式,DEPENDENCY,FIFO 队列/缺页计数无正式公式卡。,模拟题只能自推导,HIGH,Work B 公式推送后对齐,Work B,W03-C,OPEN
+GAP-W03C-003,K-OS04-018,公式,DEPENDENCY,LRU 栈/时间戳无正式公式卡。,LRU 题只能自推导,HIGH,Work B 公式推送后对齐,Work B,W03-C,OPEN
+GAP-W03C-004,K-OS04-019,来源,TOC_ONLY,Clock 在教材中只有目录/相邻正文，Work A 标 TOC_ONLY。,不能声称精确教材轨迹,HIGH,只做概念级设计；补正文再复核,Work A,W03-C,OPEN
+GAP-W03C-005,K-OS04-020,公式,DEPENDENCY,Belady 异常/缺页比较无正式公式卡。,3/4 框对比只能内部复算,HIGH,Work B 公式推送后对齐,Work B,W03-C,OPEN
+GAP-W03C-006,K-OS04-021,来源,Q27_2025,2025 Q27 为考生回忆，不是官方原题。,工作集题不能称真题原文,HIGH,只作考法参考；题干全部改写,Work A,W03-C,OPEN
+GAP-W03C-007,K-OS04-021,公式,DEPENDENCY,"W(t,Δ) 无正式公式卡。",工作集计算只能自推导,HIGH,Work B 公式推送后对齐,Work B,W03-C,OPEN
+GAP-W03C-008,K-OS04-022,公式,DEPENDENCY,抖动判据/CPU 曲线无正式公式卡。,只作定性/示例计算,HIGH,Work B 公式推送后对齐,Work B,W03-C,OPEN
+GAP-W03C-009,K-OS04-023,来源,Q30_2025,2025 Q30 为考生回忆，不是官方原题。,mmap 题不能称真题原文,HIGH,只作考法参考；题干全部改写,Work A,W03-C,OPEN
+GAP-W03C-010,K-OS04-017,动画,IMPLEMENTATION,FIFO 队列动画未渲染。,无法验收画面/交互,MEDIUM,按分镜渲染并截图,工程,W03-C,OPEN
+GAP-W03C-011,K-OS04-019,实验,IMPLEMENTATION,Clock 实验未实现。,R 位/指针用例未跑,MEDIUM,实现参考程序并跑 VR,工程,W03-C,OPEN
+GAP-W03C-012,K-OS04-023,视频,IMPLEMENTATION,mmap 视频未拍摄。,无成片/配音,MEDIUM,按脚本录制,媒体,W03-C,OPEN
+GAP-W03C-013,K-OS04-020,题库,EXPERT_REVIEW,Belady 异常题未专家审核，缺页数易错。,可能争议,HIGH,学科专家逐题审,学科专家,W03-C,OPEN
+GAP-W03C-014,ALL,导入,CONTRACT,无 blocks/scene/API 契约。,NOT_IMPORTABLE,HIGH,等工程冻结,工程,W03-C,OPEN
+GAP-W03C-015,ALL,版权,RIGHTS,2027 大纲为转载件；汤小丹正文未取得；2025 真题为回忆版。,不能标官方原件/真题原文,HIGH,只作范围对照与改写,Work A/C,W03-C,OPEN

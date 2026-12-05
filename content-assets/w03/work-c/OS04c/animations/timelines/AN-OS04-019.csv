@@ -1,0 +1,9 @@
+animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-OS04-019,B01,0,30,30,初始,hand=A,"4 个页框成环，R 位分别为 1,1,0,1，指针在 A。",Clock 把 FIFO 队列弯成环。,STEPPABLE,DESIGN_TIMING
+AN-OS04-019,B02,30,60,30,扫描 A,A.R=0,R=1，给二次机会：清 0，指针下移。,不是立即换出。,STEPPABLE,DESIGN_TIMING
+AN-OS04-019,B03,60,90,30,扫描 B,B.R=0,R=1，清 0，指针下移。,继续找 R=0。,STEPPABLE,DESIGN_TIMING
+AN-OS04-019,B04,90,120,30,扫描 C,victim=C,R=0，选中 C 换出。,第一个 R=0 被换出。,STEPPABLE,DESIGN_TIMING
+AN-OS04-019,B05,120,150,30,装入新页,C=new,新页放 C 位置，R=1，指针移到 D。,新页获得引用位。,STEPPABLE,DESIGN_TIMING
+AN-OS04-019,B06,150,180,30,下一轮,two rounds,若所有 R=1，指针扫两圈后回到起点，清完再换出。,最坏扫描 2 圈。,STEPPABLE,DESIGN_TIMING
+AN-OS04-019,B07,180,210,30,近似 LRU,approx,最近访问的页 R=1，获得二次机会；旧页 R=0 被换出。,近似而非精确 LRU。,STEPPABLE,DESIGN_TIMING
+AN-OS04-019,B08,210,240,30,小结,safe,Clock=FIFO+引用位+二次机会；实现比 LRU 便宜。,不要声称精确 LRU。,STEPPABLE,DESIGN_TIMING

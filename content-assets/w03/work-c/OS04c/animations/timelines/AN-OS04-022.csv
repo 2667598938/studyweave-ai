@@ -1,0 +1,9 @@
+animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-OS04-022,B01,0,30,30,初始,mp=1,多道程度低，CPU 利用率低，缺页少。,先建立坐标。,STEPPABLE,DESIGN_TIMING
+AN-OS04-022,B02,30,60,30,增加多道,cpu↑,多道程度上升，CPU 利用率上升。,更多进程填满等待。,STEPPABLE,DESIGN_TIMING
+AN-OS04-022,B03,60,90,30,拐点,knee,多道程度继续上升，工作集总和接近页框数。,临界点。,STEPPABLE,DESIGN_TIMING
+AN-OS04-022,B04,90,120,30,抖动,thrash,工作集总和超过页框，缺页率急升，CPU 利用率下降。,进程互相抢页框。,STEPPABLE,DESIGN_TIMING
+AN-OS04-022,B05,120,150,30,恶性循环,loop,缺页→等 I/O→CPU 空闲→操作系统再加进程→更糟。,抖动是正反馈。,STEPPABLE,DESIGN_TIMING
+AN-OS04-022,B06,150,180,30,控制,control,降低多道程度、增加页框、PFF 调节。,不能只加进程。,STEPPABLE,DESIGN_TIMING
+AN-OS04-022,B07,180,210,30,工作集判据,sum,Σ|W_i| > 可用页框 → 抖动风险。,用工作集总量判断。,STEPPABLE,DESIGN_TIMING
+AN-OS04-022,B08,210,240,30,小结,safe,抖动=高缺页+低 CPU；控制多道程度/页框。,曲线不是单调上升。,STEPPABLE,DESIGN_TIMING

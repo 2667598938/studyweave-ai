@@ -1,0 +1,9 @@
+animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-OS04-017,B01,0,30,30,初始,faults=0,3 页框空；引用串从 1 开始。,FIFO 只看装入顺序。,STEPPABLE,DESIGN_TIMING
+AN-OS04-017,B02,30,60,30,装入 1/2/3,"queue=[1,2,3]",1、2、3 依次缺页入队，队列满。,前三项都缺页。,STEPPABLE,DESIGN_TIMING
+AN-OS04-017,B03,60,90,30,访问 4,"queue=[2,3,4]",缺页；队首 1 换出，4 入队尾。,换出最早装入的页。,STEPPABLE,DESIGN_TIMING
+AN-OS04-017,B04,90,120,30,访问 1,"queue=[3,4,1]",缺页；队首 2 换出，1 入队尾。,1 虽刚用过也被换出（FIFO 不看最近）。,STEPPABLE,DESIGN_TIMING
+AN-OS04-017,B05,120,150,30,访问 2,"queue=[4,1,2]",缺页；队首 3 换出，2 入队尾。,继续按队列。,STEPPABLE,DESIGN_TIMING
+AN-OS04-017,B06,150,180,30,访问 5,"queue=[1,2,5]",缺页；队首 4 换出，5 入队尾。,此时缺页 7 次。,STEPPABLE,DESIGN_TIMING
+AN-OS04-017,B07,180,210,30,后半段,faults=9,1、2 命中；3、4、5 依次缺页，队首逐个换出。,总缺页 9 次。,STEPPABLE,DESIGN_TIMING
+AN-OS04-017,B08,210,240,30,小结,safe,FIFO 简单但可能换出热页；3 框 9 次。,与 LRU 10 次、OPT 7 次对比。,STEPPABLE,DESIGN_TIMING

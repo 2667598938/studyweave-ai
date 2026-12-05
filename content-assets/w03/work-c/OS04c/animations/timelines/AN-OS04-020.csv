@@ -1,0 +1,9 @@
+animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-OS04-020,B01,0,30,30,初始,faults3=0,同一引用串，分别用 3 框和 4 框 FIFO。,控制变量：只改页框数。,STEPPABLE,DESIGN_TIMING
+AN-OS04-020,B02,30,60,30,3 框前段,faults3=7,1/2/3/4/1/2/5 依次缺页，3 框缺页 7。,3 框队列换出频繁。,STEPPABLE,DESIGN_TIMING
+AN-OS04-020,B03,60,90,30,4 框前段,faults4=5,1/2/3/4 装入，1/2 命中，5 缺页；4 框缺页 5。,4 框前段更少。,STEPPABLE,DESIGN_TIMING
+AN-OS04-020,B04,90,120,30,3 框后半,faults3=9,1/2 命中，3/4/5 缺页，3 框总 9。,3 框最终 9。,STEPPABLE,DESIGN_TIMING
+AN-OS04-020,B05,120,150,30,4 框后半,faults4=10,5 换出 1 后，1/2/3/4/5 依次缺页，4 框总 10。,4 框反而多 1 次。,STEPPABLE,DESIGN_TIMING
+AN-OS04-020,B06,150,180,30,异常,anomaly,页框从 3 增到 4，缺页从 9 增到 10。,这就是 Belady 异常。,STEPPABLE,DESIGN_TIMING
+AN-OS04-020,B07,180,210,30,免疫算法,stack,LRU/OPT 是栈算法，增加页框不会增加缺页。,不是所有算法都异常。,STEPPABLE,DESIGN_TIMING
+AN-OS04-020,B08,210,240,30,小结,safe,更多页框不一定更好；FIFO 有异常。,比较算法要同一引用串。,STEPPABLE,DESIGN_TIMING

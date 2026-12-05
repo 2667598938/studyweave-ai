@@ -1,0 +1,9 @@
+animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-OS04-021,B01,0,30,30,初始,delta=4,"引用串 1,2,3,1,4,2,5；Δ=4。",工作集看最近窗口，不看全部历史。,STEPPABLE,DESIGN_TIMING
+AN-OS04-021,B02,30,60,30,窗口 1–4,|W|=3,"引用 1,2,3,1 → W={1,2,3}，大小 3。",重复 1 不增加集合大小。,STEPPABLE,DESIGN_TIMING
+AN-OS04-021,B03,60,90,30,窗口 2–5,|W|=4,"引用 2,3,1,4 → W={1,2,3,4}，大小 4。",窗口滑动，旧页可能退出。,STEPPABLE,DESIGN_TIMING
+AN-OS04-021,B04,90,120,30,窗口 4–7,|W|=4,"引用 1,4,2,5 → W={1,2,4,5}，大小 4。",3 已过期，5 进入。,STEPPABLE,DESIGN_TIMING
+AN-OS04-021,B05,120,150,30,含义,need=4,|W| 是该时刻需要的页框数下限。,驻留集应覆盖工作集。,STEPPABLE,DESIGN_TIMING
+AN-OS04-021,B06,150,180,30,分配,shortage,若只有 3 个页框 < |W|=4，会频繁缺页。,工作集大于页框→抖动风险。,STEPPABLE,DESIGN_TIMING
+AN-OS04-021,B07,180,210,30,Δ 选择,tradeoff,Δ 太小漏掉局部性，太大会把冷页也算进来。,Δ 是经验参数。,STEPPABLE,DESIGN_TIMING
+AN-OS04-021,B08,210,240,30,小结,safe,工作集=最近 Δ 次访问的页集合；大小指导分框。,滑动窗口不是全部页。,STEPPABLE,DESIGN_TIMING
