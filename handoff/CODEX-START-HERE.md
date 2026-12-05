@@ -10,6 +10,7 @@
 - [C6-00 合并回归证据](../project-management/c6/03-C6-00-MERGE-EVIDENCE.md)及 [R11 回执恢复](../project-management/c6/04-R11-GATEWAY-RECOVERY.md)
 - [R10 跨午夜及分周容量证据](../project-management/c6/05-R10-PLAN-CAPACITY.md)
 - [C5-TX 认证回执及事务恢复证据](../project-management/c6/06-C5-TX-AUTH-RECEIPTS.md)
+- [C5-EV 事件投影及缺口恢复证据](../project-management/c6/07-C5-EV-EVENT-PROJECTION.md)
 
 ## 继承基线
 
@@ -24,4 +25,4 @@
 
 双亲合并 `a76eac6a0c911a07b57c2a40aa23083f2f2e70e5`，共同基线 `51fde7a0009908ce09ba416e2bf492981c486b8b`。源分支远端和本任务目录可验证。其它执行方未发布的本地工作树未暴露给本会话。当前由 Codex 在独立工作树写入统一分支，原分支成果不被覆盖。
 
-R11 已完成隔离回执恢复，正式 Core/YC 权威接线仍开放。R10 跨午夜与分周容量已通过开发者实测，PLAN-03 整项仍待交付。C5-TX 在隔离 MySQL 验证了回执原子领取和提交结果未知时的恢复。下一切片处理 C5-EV 投影单调性、环境隔离、U64 边界与缺口恢复。每次实施前重核当前独立报告和授权边界。
+R11 已完成隔离回执恢复，正式 Core/YC 权威接线仍开放。R10 跨午夜与分周容量已通过开发者实测，PLAN-03 整项仍待交付。C5-TX 与 C5-EV 已完成隔离 MySQL 开发者实测，尚待独立复验。下一切片核对并修复 R8-07 计时单调性，随后处理学习日期和服务端未决操作。每次实施前重核当前独立报告和授权边界。

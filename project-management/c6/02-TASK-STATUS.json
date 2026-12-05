@@ -136,17 +136,20 @@
       "state": "PARTIAL_IMPLEMENTATION",
       "code_sources": [
         "apps/core/src/main/java/com/studyweave/a1/AuthService.java",
+        "apps/core/src/main/java/com/studyweave/a1/OutboxRelay.java",
         "apps/core/src/main/resources/db/migration-a1/V17__a1_atomic_receipt_intent.sql",
+        "apps/core/src/main/resources/db/migration-a1/V18__a1_scoped_event_projection.sql",
         "apps/web/src/views/AuthView.vue"
       ],
       "test_sources": [
         "apps/core/src/test/java/com/studyweave/a1/A1FlowIntegrationTest.java",
+        "apps/core/src/test/java/com/studyweave/a1/A1OutboxProjectionIntegrationTest.java",
         "apps/core/src/test/java/com/studyweave/a1/A1PlanOwnershipMigrationTest.java"
       ],
-      "evidence_commit": "5509435182c2c41582377ed2ffe6923f611ea0b6",
+      "evidence_commit": "4b356b533a9dc5cec16a6a0f1292c7244b1c92aa",
       "whole_task_tests": "PARTIAL",
       "independent_acceptance": "NOT_RUN",
-      "remaining": "C5-TX 回执原子领取与未知结果恢复已在隔离 MySQL 开发自测。C5-EV 投影单调性、环境隔离、U64 边界与缺口恢复仍待整改，原合同独立验收待执行。详见 project-management/c6/06-C5-TX-AUTH-RECEIPTS.md。"
+      "remaining": "C5-TX 回执与 C5-EV 事件投影已在隔离 MySQL 开发自测。AUTH-A1 原合同闭环及独立验收待执行。详见 project-management/c6/06-C5-TX-AUTH-RECEIPTS.md 与 project-management/c6/07-C5-EV-EVENT-PROJECTION.md。"
     },
     {
       "task_id": "AUTH-A2-3-STEPUP",
