@@ -1,0 +1,96 @@
+{
+ "schema": "w11d-ds05-manifest/v1",
+ "batch": "W11d",
+ "producer": "Doubao-Work-C",
+ "branch": "content/w11d-c-ds05-chapter-index",
+ "base_commit": "08449e5cb1e7a3bd33598e3d66a16cf44fdaaff6",
+ "generated_at": "2026-12-06T02:14:04+09:00",
+ "root": "content-assets/w11/work-c/DS05-all",
+ "file_count": 13,
+ "total_bytes_manifest": 19616,
+ "excludes": [
+  "manifest.json",
+  "SHA256SUMS.txt"
+ ],
+ "status": "MERGED_INDEX_ONLY / NOT_REVIEWED / NOT_IMPORTABLE",
+ "files": [
+  {
+   "path": "BATCH-RECORD.json",
+   "category": "root",
+   "bytes": 1528,
+   "sha256": "0dd6af44683a5441f45ba17979a7f4d124d32d343976b31a14828bcb5aaa187a"
+  },
+  {
+   "path": "HANDOFF-TO-CODEX.md",
+   "category": "root",
+   "bytes": 815,
+   "sha256": "7d4326134cb9481aa6aa2761c7eaf2fbe4969538221024cb51119bf8857f87b5"
+  },
+  {
+   "path": "README.md",
+   "category": "root",
+   "bytes": 1093,
+   "sha256": "14ba53fb9c3975dd055cc8555d5e0dca6d09c489266946f1db7e495e2d5e5d2f"
+  },
+  {
+   "path": "chapter-index.csv",
+   "category": "root",
+   "bytes": 5235,
+   "sha256": "bf8a215fbfbf135834bcb470d7a859f2d002ec692462a29b475df12be8e7e64e"
+  },
+  {
+   "path": "cross-pack-links.csv",
+   "category": "root",
+   "bytes": 627,
+   "sha256": "03d1482905e8c3f545b2be45a3dfb4508ee6db030e968c04c2c0a8ab38ba845e"
+  },
+  {
+   "path": "graph/README.md",
+   "category": "graph",
+   "bytes": 193,
+   "sha256": "2f75271a493f1d7f6e479eba46bfbc0dc5f2bdf1fc708a32b38f9086bd72ffd4"
+  },
+  {
+   "path": "graph/chapter-edges.csv",
+   "category": "graph",
+   "bytes": 1776,
+   "sha256": "e86cb5902e0ba33550ad70bec6cb02c11f4fa5994bb6c4c1eafb2128909b99d0"
+  },
+  {
+   "path": "graph/chapter-nodes.csv",
+   "category": "graph",
+   "bytes": 1776,
+   "sha256": "db052ba885b8bdeb0061596eb9ab392ca339379d50073a7465f855928c2a9022"
+  },
+  {
+   "path": "inventory/chapter-coverage.csv",
+   "category": "inventory",
+   "bytes": 2780,
+   "sha256": "1aa96b49197fafc734b558330b205ea820ab7956282e997990a49c02e8e9d254"
+  },
+  {
+   "path": "pack-coverage.csv",
+   "category": "root",
+   "bytes": 616,
+   "sha256": "970f118109f7203baf03123bdb9ab7889acad88a64c68db0e02bcde1bcc21090"
+  },
+  {
+   "path": "quality/chapter-backlog.csv",
+   "category": "quality",
+   "bytes": 541,
+   "sha256": "c900610a190409d8b899c90caad6ee6e658a8822b30245cb1bb2662f0f0a4afe"
+  },
+  {
+   "path": "quality/consolidation-validation.json",
+   "category": "quality",
+   "bytes": 1576,
+   "sha256": "b0b1c91cbfaa60c7ea0d3ffdc0c89d0a35a41437f41963c45519e0dc96923e6c"
+  },
+  {
+   "path": "quality/quality-report.md",
+   "category": "quality",
+   "bytes": 1060,
+   "sha256": "03eeddd7d1e3306ae64f336a959c42781ff0581386a84424e8fe88379730652f"
+  }
+ ]
+}

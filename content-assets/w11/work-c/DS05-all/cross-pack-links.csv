@@ -1,0 +1,5 @@
+﻿link_id,from_pack,to_pack,from_knowledge,to_knowledge,relation,rationale,status
+XL-DS05-001,W11a,W11b,K-DS05-007,K-DS05-008,顺序先修,十字链表之后进入无向图邻接多重表，形成链式存储闭环,INDEX_ONLY
+XL-DS05-002,W11b,W11c,K-DS05-013,K-DS05-014,顺序先修,最小生成树之后进入单源最短路,INDEX_ONLY
+XL-DS05-003,W11b,DS04,K-DS05-013,K-DS04-025,实现依赖,Kruskal 的判环依赖 DS04 并查集,TARGET_INDEX_ONLY
+XL-DS05-004,W11c,EXTERNAL,K-DS05-017,PROJECT-SCHEDULING,应用,AOE/关键路径可用于工程工期分析；目标章节未在仓库正式登记,TARGET_TOPIC_UNRESOLVED

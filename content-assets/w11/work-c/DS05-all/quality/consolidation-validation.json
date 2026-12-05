@@ -1,0 +1,81 @@
+{
+ "schema": "w11d-ds05-consolidation/v1",
+ "total": 12,
+ "pass": 12,
+ "fail": 0,
+ "checks": [
+  {
+   "check_id": "K19",
+   "description": "19 个知识点唯一",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "PACK3",
+   "description": "3 个 pack 覆盖 7/6/6",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "COMMITS",
+   "description": "3 个分支/提交已记录",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "FILES",
+   "description": "三包文件合计 222",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "BYTES",
+   "description": "三包 manifest 字节合计 589308",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "VAL",
+   "description": "三包格式校验 21/21/20/20",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "EDGES",
+   "description": "18 条顺序先修边",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "BOUNDARY",
+   "description": "2 条跨包边界边",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "NO_DUP_Q",
+   "description": "题目 ID 不重复（76 题）",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "STATUS",
+   "description": "全章未审核/不可导入",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "MAIN",
+   "description": "基准 main 未修改",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "INDEX_ONLY",
+   "description": "本包不复制正文/媒体",
+   "result": "PASS",
+   "detail": ""
+  }
+ ],
+ "status": "INDEX_ONLY / NOT_REVIEWED / NOT_IMPORTABLE"
+}
