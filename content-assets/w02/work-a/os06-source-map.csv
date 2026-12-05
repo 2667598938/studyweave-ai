@@ -1,0 +1,18 @@
+﻿map_id,knowledge_id,chapter,source_id,locator,section,printed_pages,evidence_level,supported_claim,verification_status,note
+W02A-SM-0096,K-OS06-001,OS06,W02A-SRC-001,第六章 6.1 I/O系统的功能、模型和接口 p.178-183；6.3 中断机构和中断处理程序 p.189-192,6.1 / 6.3,p.178-183 / 189-192,SECTION_TOC_ONLY,轮询/中断/DMA教材定位,TOC_ONLY,正文未取得
+W02A-SM-0097,K-OS06-001,OS06,W02A-SRC-014,Ch.36 §36.3 The Canonical Protocol p.448-449；§36.4 Lowering CPU Overhead with Interrupts p.449-450；§36.5 DMA p.450-451,36.3-36.5,p.448-451,PRIMARY_TEXT,轮询/中断/DMA三种设备交互方式,TEXT_READ,直接支持I/O控制方式
+W02A-SM-0098,K-OS06-001,OS06,W02A-SRC-019,xv6 Ch.5 Interrupts and device drivers p.49-53,5,p.49-53,IMPLEMENTATION_EXAMPLE,RISC-V中断与驱动,TEXT_READ,实现例证
+W02A-SM-0099,K-OS06-002,OS06,W02A-SRC-001,第六章 6.4 设备驱动程序 p.192-198,6.4,p.192-198,SECTION_TOC_ONLY,设备驱动教材定位,TOC_ONLY,正文未取得
+W02A-SM-0100,K-OS06-002,OS06,W02A-SRC-014,Ch.36 §36.7 Fitting Into the OS: The Device Driver p.452-453,36.7,p.452-453,PRIMARY_TEXT,驱动封装设备交互细节，向OS提供统一接口,TEXT_READ,直接支持驱动
+W02A-SM-0101,K-OS06-002,OS06,W02A-SRC-019,xv6 §5.1 Code: Console input p.49-50；§5.2 Console output p.50-51,5.1-5.2,p.49-51,IMPLEMENTATION_EXAMPLE,xv6控制台驱动,TEXT_READ,实现例证
+W02A-SM-0102,K-OS06-003,OS06,W02A-SRC-001,第六章 6.5 与设备无关的I/O软件 p.198-204,6.5,p.198-204,SECTION_TOC_ONLY,设备独立性教材定位,TOC_ONLY,正文未取得
+W02A-SM-0103,K-OS06-003,OS06,W02A-SRC-014,Ch.36 §36.7 Device Driver p.452-453,36.7,p.452-453,ADJACENT_TEXT,驱动抽象使上层少依赖具体设备,TEXT_READ,相邻概念
+W02A-SM-0104,K-OS06-003,OS06,W02A-SRC-021,VFS doc：file/inode objects,VFS Objects,web doc,ADJACENT_TEXT,统一文件接口屏蔽具体文件系统,TEXT_READ,相邻概念
+W02A-SM-0105,K-OS06-004,OS06,W02A-SRC-001,第六章 6.7 缓冲区管理 p.208-214,6.7,p.208-214,SECTION_TOC_ONLY,缓冲区管理教材定位,TOC_ONLY,正文未取得
+W02A-SM-0106,K-OS06-004,OS06,W02A-SRC-017,Ch.40 §40.7 Caching and Buffering p.536-538,40.7,p.536-538,ADJACENT_TEXT,页缓存把磁盘块缓存在内存,TEXT_READ,相邻概念，非通用I/O缓冲
+W02A-SM-0107,K-OS06-004,OS06,W02A-SRC-020,read(2)/write(2) DESCRIPTION（用户缓冲与内核复制）,read/write,man pages,IMPLEMENTATION_EXAMPLE,系统调用读写与内核缓冲,TEXT_READ,实现例证
+W02A-SM-0108,K-OS06-005,OS06,W02A-SRC-001,第六章 6.7 缓冲区管理 p.208-214,6.7,p.208-214,SECTION_TOC_ONLY,单/双/循环缓冲教材章节定位,TOC_ONLY,目录只有“缓冲区管理”，未列三种类型；正文未取得
+W02A-SM-0109,K-OS06-006,OS06,W02A-SRC-001,第六章 6.6 用户层的I/O软件 p.204-208,6.6,p.204-208,SECTION_TOC_ONLY,SPOOLing在用户层I/O软件章节,TOC_ONLY,正文未取得，目录未列SPOOLing子节
+W02A-SM-0110,K-OS06-007,OS06,W02A-SRC-001,第六章 6.5 与设备无关的I/O软件 p.198-204,6.5,p.198-204,SECTION_TOC_ONLY,设备分配教材定位,TOC_ONLY,正文未取得，目录未列设备分配子节
+W02A-SM-0111,K-OS06-008,OS06,W02A-SRC-001,第六章 6.8 磁盘存储器的性能和调度 p.214-220,6.8,p.214-220,SECTION_TOC_ONLY,磁盘缓存教材定位,TOC_ONLY,正文未取得
+W02A-SM-0112,K-OS06-008,OS06,W02A-SRC-017,Ch.40 §40.7 Caching and Buffering p.536-538,40.7,p.536-538,ADJACENT_TEXT,页缓存/缓冲缓存减少磁盘I/O,TEXT_READ,相邻概念

@@ -1,0 +1,19 @@
+﻿clue_id,formula_name,knowledge_ids,expression_clue,variables_zh,source_ids,locator,status,note
+W02A-FC-001,地址翻译,K-OS04-001;K-OS04-008;K-OS04-009,PA = PFN × 页大小 + 页内偏移,PFN=页框号；页大小=2^offset_bits；页内偏移=VA mod 页大小,W02A-SRC-008;W02A-SRC-019,OSTEP Ch.18 §18.1 p.199-203；xv6 §3.1 p.29-31,CLUE_ONLY,地址翻译基本式；未做数值复算。
+W02A-FC-002,页号与偏移拆分,K-OS04-008;K-OS04-009,VPN = VA / 页大小；Offset = VA mod 页大小,VPN=虚拟页号；Offset=页内偏移；页大小通常为4KB,W02A-SRC-008,OSTEP Ch.18 §18.1 p.199-203,CLUE_ONLY,整数除法/取模；需说明页大小为2的幂时可用移位。
+W02A-FC-003,页表项数,K-OS04-009;K-OS04-010,页表项数 = 2^VPN位数；页表字节 = 页表项数 × PTE字节,VPN位数=虚拟地址位数−offset位数；PTE字节因体系结构而异,W02A-SRC-008;W02A-SRC-010,OSTEP Ch.18 §18.2 p.203-204；Ch.20 §20.3 p.235,CLUE_ONLY,示例：32位VA、4KB页、4B PTE → 2^20项、4MiB单级页表；仅作自检示例。
+W02A-FC-004,多级页表空间,K-OS04-010,总页表空间 = 各级页表大小之和（只计已分配页表）,各级页表项数、PTE大小、已分配页目录数,W02A-SRC-010;W02A-SRC-019,OSTEP Ch.20 §20.3 p.235-243；xv6 §3.1 p.29-31,CLUE_ONLY,多级页表节省的是未分配部分的常驻空间，不是单次访问延迟。
+W02A-FC-005,TLB有效访问时间,K-OS04-011,EAT = h×(t_TLB+t_mem) + (1−h)×(t_TLB+2t_mem),h=TLB命中率；t_TLB=TLB查询时间；t_mem=一次内存访问时间,W02A-SRC-009,OSTEP Ch.19 §19.1 p.216-220,CLUE_ONLY,示例：h=0.9、t_TLB=1ns、t_mem=100ns → EAT=0.9×101+0.1×201=111ns；仅自检。
+W02A-FC-006,缺页有效访问时间,K-OS04-014;K-OS04-015,EAT = (1−p)×t_mem + p×t_fault,p=缺页率；t_mem=内存访问时间；t_fault=缺页处理时间,W02A-SRC-011;W02A-SRC-012,OSTEP Ch.21 §21.3 p.250；Ch.22 §22.1 p.259,CLUE_ONLY,缺页处理时间通常远大于内存访问；需给全假设。
+W02A-FC-007,缺页率,K-OS04-014;K-OS04-015;K-OS04-021,p = 缺页次数 / 总访问次数,缺页次数、总访问次数、统计窗口,W02A-SRC-012,OSTEP Ch.22 §22.1 p.259-260,CLUE_ONLY,访问串题必须声明统计窗口与初始页框内容。
+W02A-FC-008,置换命中率,K-OS04-016;K-OS04-017;K-OS04-018;K-OS04-019,命中率 = 1 − 缺页率,命中次数、缺页次数、总访问次数,W02A-SRC-012,OSTEP Ch.22 §22.2-22.5 p.260-266,CLUE_ONLY,不同算法必须使用同一访问串与同一初始条件。
+W02A-FC-009,Belady异常示例,K-OS04-020,页框数增加 → 缺页次数可能增加（FIFO）,访问串、页框数、初始页框内容、置换算法,W02A-SRC-012,OSTEP Ch.22 §22.6 p.266-269,CLUE_ONLY,必须用完整访问串复算；不得只给结论。
+W02A-FC-010,工作集,K-OS04-021,"W(t, Δ) = 最近Δ时间窗口内被访问的页集合",t=当前时刻；Δ=工作集窗口；访问串,W02A-SRC-001;W02A-SRC-012,汤小丹 5.4 p.169-172（目录）；OSTEP Ch.22 §22.11 p.272,CLUE_ONLY,教材正文缺口；Work B不得把窗口定义写成唯一权威。
+W02A-FC-011,抖动判据,K-OS04-022,Σ W_i > 可用页框数 → 抖动风险,各进程工作集大小W_i；可用页框数；缺页率,W02A-SRC-001;W02A-SRC-012,汤小丹 5.4 p.169-172（目录）；OSTEP Ch.22 §22.11 p.272,CLUE_ONLY,判据是教学简化；需说明多程序并发与局部性假设。
+W02A-FC-012,磁盘访问时间,K-OS05-014;K-OS05-015,T_access = T_seek + T_rotate + T_transfer,T_seek=寻道时间；T_rotate=旋转延迟；T_transfer=传输时间,W02A-SRC-015,OSTEP Ch.37 §37.4 p.464-468,CLUE_ONLY,忽略排队时间；题目需给转速、磁道数、块大小。
+W02A-FC-013,平均旋转延迟,K-OS05-014,T_rotate = 1/(2r),r=磁盘转速（转/秒）,W02A-SRC-015,OSTEP Ch.37 §37.4 p.464-468,CLUE_ONLY,示例：7200rpm=120rps → 1/(2×120)=4.17ms；仅自检。
+W02A-FC-014,传输时间,K-OS05-014;K-OS05-015,T_transfer = 数据量/(r×每磁道容量),r=转速；每磁道容量=每磁道字节数；数据量=字节数,W02A-SRC-015,OSTEP Ch.37 §37.4 p.464-468,CLUE_ONLY,示例：4KB、100MB/s → 0.041ms；仅自检，需统一单位。
+W02A-FC-015,磁盘调度总寻道,K-OS05-014,总寻道距离 = Σ|磁道_i − 磁道_{i−1}|,请求磁道序列、初始磁头位置、方向,W02A-SRC-015,OSTEP Ch.37 §37.5 p.468-472,CLUE_ONLY,FCFS/SSTF/SCAN/C-SCAN必须用同一请求序列比较。
+W02A-FC-016,空闲空间位图大小,K-OS05-009,位图字节 = ceil(磁盘块数 / 8),磁盘块数、每块1位,W02A-SRC-017;W02A-SRC-019,OSTEP Ch.40 §40.5 p.532；xv6 §8.7 p.87,CLUE_ONLY,示例：1000块 → ceil(1000/8)=125B；仅自检。
+W02A-FC-017,inode最大文件大小,K-OS05-005;K-OS05-008,最大文件 = 直接块数×块大小 + 一级间接×块大小 + 二级间接×...,直接块指针数、间接块指针数、块大小、指针大小,W02A-SRC-017;W02A-SRC-019,OSTEP Ch.40 §40.3 p.526-530；xv6 §8.10 p.90-91,CLUE_ONLY,必须给inode指针布局；不同文件系统不可套用。
+W02A-FC-018,单/双缓冲时间,K-OS06-004;K-OS06-005,"单缓冲 T≈max(C,T)+M；双缓冲 T≈max(C+M,T)",C=计算时间；T=输入/输出时间；M=缓冲区传送时间,W02A-SRC-001,汤小丹 6.7 p.208-214（目录，正文未取得）,CLUE_ONLY,HIGH风险：公式未由教材正文核实；Work B/C不得直接当作已验收公式。

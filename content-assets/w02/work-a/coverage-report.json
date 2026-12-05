@@ -1,0 +1,74 @@
+{
+  "batch": "W02",
+  "work": "A",
+  "scope": [
+    "OS04",
+    "OS05",
+    "OS06"
+  ],
+  "status": "DRAFT / NOT_REVIEWED / NOT_IMPORTABLE",
+  "counts": {
+    "knowledge_points": 47,
+    "chapters": 3,
+    "syllabus_items_2027": 32,
+    "source_registry": 30,
+    "source_verifications": 52,
+    "source_map_rows": 112,
+    "exam_questions": 25,
+    "terminology": 67,
+    "formula_clues": 18,
+    "taxonomy_rows": 47,
+    "gaps": 26
+  },
+  "source_quality": {
+    "primary": 29,
+    "partial": 12,
+    "toc_only": 6,
+    "map_levels": {
+      "SECTION_TOC_ONLY": 43,
+      "PRIMARY_TEXT": 36,
+      "IMPLEMENTATION_EXAMPLE": 15,
+      "ADJACENT_TEXT": 18
+    }
+  },
+  "syllabus_coverage": {
+    "exact": 22,
+    "partial": 6,
+    "no_candidate": 4,
+    "scope_match": {
+      "EXACT": 19,
+      "PARTIAL": 25,
+      "OUT_OF_SCOPE": 3
+    }
+  },
+  "exam_coverage": {
+    "direct": 19,
+    "supporting": 6,
+    "legacy_out_of_2027": 3,
+    "official_answer": 0
+  },
+  "taxonomy": {
+    "atom_exact": 25,
+    "atom_partial": 11,
+    "atom_missing": 11
+  },
+  "gaps": {
+    "HIGH": 12,
+    "MEDIUM": 10,
+    "LOW": 4
+  },
+  "key_claims": [
+    "2027 正式原件未取得；所有 2027 范围结论仅对转载件负责。",
+    "汤小丹正文未取得；只有出版社目录页。",
+    "47 点中 29 点有直接正文、12 点部分、6 点仅目录。",
+    "2027 删除磁盘组织与管理；03A K-OS05-014/015/016 标 LEGACY_EXAM_ONLY。",
+    "2027 新增 4 个无候选条目：文件操作、目录操作、设备基础、I/O 应用接口。",
+    "25 道真题仅 VISUAL_INSPECTED，无官方答案。",
+    "11 个 taxonomy 原子缺口以 PROPOSED-* 记录，未创建正式 ID。"
+  ],
+  "verification_ledger": {
+    "source_verification_sha256": "source-verification.jsonl",
+    "sha256_manifest": "SHA256SUMS.txt",
+    "checked_at": "2026-12-05"
+  }
+}

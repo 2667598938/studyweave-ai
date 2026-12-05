@@ -1,0 +1,68 @@
+﻿term_id,zh_term,en_term,aliases,definition_zh,related_knowledge_ids,source_ids,status,note
+W02A-TERM-001,逻辑地址,logical address,虚拟地址；程序地址,CPU生成、进程视角使用的地址，通常需经地址变换才能访问物理内存。,K-OS04-001,W02A-SYL-001;W02A-SRC-003,SYLLABUS_TERM,2027用“逻辑地址空间”；与虚拟地址在多数语境可互换，但分段语境需谨慎。
+W02A-TERM-002,物理地址,physical address,实地址；内存地址,内存单元在物理内存中的实际地址。,K-OS04-001,W02A-SYL-001;W02A-SRC-003,SYLLABUS_TERM,与逻辑地址成对出现。
+W02A-TERM-003,重定位,relocation,地址重定位；动态重定位,把程序中的地址引用转换为运行时物理地址的过程或机制。,K-OS04-002,W02A-SRC-001;W02A-SRC-005,SYLLABUS_TERM,2027用“地址变换”，未单列重定位。
+W02A-TERM-004,内存保护,memory protection,存储保护,限制进程只能访问其合法地址范围，越界或越权访问触发异常。,K-OS04-003,W02A-SYL-001;W02A-SRC-005,SYLLABUS_TERM,2027明确列内存保护。
+W02A-TERM-005,连续分配,contiguous allocation,连续内存分配；分区分配,为进程分配一段地址连续的内存分区。,K-OS04-004,W02A-SYL-001;W02A-SRC-001,SYLLABUS_TERM,定义改写；教材正文未取得。
+W02A-TERM-006,首次适应,first-fit,首次适配；first fit,从空闲分区链首开始，选择第一个容量足够的空闲分区。,K-OS04-005,W02A-SRC-001;W02A-SRC-007,SYLLABUS_TERM,教材正文缺口；OSTEP为通用分配器语境。
+W02A-TERM-007,最佳适应,best-fit,最佳适配；best fit,选择能满足请求且剩余空间最小的空闲分区。,K-OS04-006,W02A-SRC-001;W02A-SRC-007,SYLLABUS_TERM,教材正文缺口；易产生小碎片。
+W02A-TERM-008,内部碎片,internal fragmentation,内碎片,已分配给进程但未被实际使用的分区内部空间。,K-OS04-007,W02A-SRC-001;W02A-SRC-007,TEACHING_TERM,03A只写“碎片”，此处拆分；教材正文未取得。
+W02A-TERM-009,外部碎片,external fragmentation,外碎片,空闲空间总量足够，但因分散成小片而无法满足连续分配请求。,K-OS04-007,W02A-SRC-001;W02A-SRC-007,TEACHING_TERM,03A只写“碎片”，此处拆分；教材正文未取得。
+W02A-TERM-010,分页,paging,页式管理；页式存储管理,把逻辑地址空间划分为固定大小页，物理内存划分为同样大小页框。,K-OS04-008,W02A-SYL-001;W02A-SRC-008,SYLLABUS_TERM,2027“页式管理”。
+W02A-TERM-011,页框,page frame,物理页；帧；frame,物理内存中与页同大小的固定槽位。,K-OS04-008,W02A-SRC-008,TEACHING_TERM,中文教材常称“物理块/页框”。
+W02A-TERM-012,页表,page table,页映射表,记录页号到页框号映射及存在位、保护位等标志的表。,K-OS04-009,W02A-SRC-008;W02A-SRC-019,SYLLABUS_TERM,2027在页式管理下隐含。
+W02A-TERM-013,页表项,page table entry (PTE),PTE；页表条目,页表中的一项，含页框号、存在位、保护位、脏位等字段。,K-OS04-009,W02A-SRC-008;W02A-SRC-019,TEACHING_TERM,具体位布局因体系结构而异。
+W02A-TERM-014,多级页表,multi-level page table,多级页表；页目录,用多级索引表分层组织页表，减少大地址空间页表常驻内存开销。,K-OS04-010,W02A-SRC-010;W02A-SRC-019,SYLLABUS_TERM,2027在页式管理下隐含。
+W02A-TERM-015,快表,translation lookaside buffer (TLB),TLB；转换检测缓冲区,CPU内缓存页表项的高速小表，用于加速虚拟地址到物理地址的变换。,K-OS04-011,W02A-SRC-001;W02A-SRC-009,SYLLABUS_TERM,taxonomy缺TLB原子。
+W02A-TERM-016,分段,segmentation,段式管理；段式存储管理,按程序逻辑段划分可变长地址空间，段表记录段基址、段长与保护位。,K-OS04-012,W02A-SYL-001;W02A-SRC-006,SYLLABUS_TERM,2027“段式管理”。
+W02A-TERM-017,段表,segment table,段表项,记录段号到段基址、段长、保护位等信息的表。,K-OS04-012,W02A-SRC-006,TEACHING_TERM,分段地址变换的核心结构。
+W02A-TERM-018,段页式,segmentation with paging,段页式管理；段页式存储管理,先按逻辑段划分，再在段内分页的二级地址管理方式。,K-OS04-013,W02A-SYL-001;W02A-SRC-001,SYLLABUS_TERM,教材正文缺口；定义改写。
+W02A-TERM-019,请求分页,demand paging,请求页式管理；按需分页,只把当前需要的页装入内存，其余页留在外存，访问时再调入。,K-OS04-014,W02A-SYL-001;W02A-SRC-011,SYLLABUS_TERM,2027“请求分页管理”。
+W02A-TERM-020,缺页,page fault,缺页中断；页故障,访问的页不在内存时由硬件触发的异常，内核据此调入页。,K-OS04-015,W02A-SRC-011;W02A-SRC-019,SYLLABUS_TERM,2027在请求分页下隐含。
+W02A-TERM-021,最佳置换算法,optimal replacement (OPT),OPT；最优置换,淘汰未来最长时间不再被访问的页；理论最优但不可实现。,K-OS04-016,W02A-SRC-012,SYLLABUS_TERM,2027只写“页置换算法”。
+W02A-TERM-022,先进先出置换,first-in-first-out (FIFO),FIFO；先进先出,淘汰最早进入内存的页。,K-OS04-017,W02A-SRC-012,SYLLABUS_TERM,可能产生Belady异常。
+W02A-TERM-023,最近最少使用,least recently used (LRU),LRU；最近最久未使用,淘汰最近最久未被访问的页。,K-OS04-018,W02A-SRC-012,SYLLABUS_TERM,2025 Q26、2019 Q29直接考。
+W02A-TERM-024,时钟置换,clock replacement,CLOCK；时钟算法；二次机会,用环形扫描和引用位近似LRU的页置换算法。,K-OS04-019,W02A-SRC-001;W02A-SRC-012,SYLLABUS_TERM,教材正文缺口；OSTEP仅讲近似LRU。
+W02A-TERM-025,Belady异常,Belady's anomaly,Belady anomaly；Belady现象,FIFO下增加页框数反而使缺页次数增加的现象。,K-OS04-020,W02A-SRC-012,TEACHING_TERM,taxonomy缺原子。
+W02A-TERM-026,工作集,working set,工作集模型；WS,进程在最近Δ时间窗口内访问的页集合。,K-OS04-021,W02A-SRC-001;W02A-SRC-012,SYLLABUS_TERM,2027正文未显式写“工作集”。
+W02A-TERM-027,抖动,thrashing,系统颠簸；thrash,页框不足导致频繁换入换出、CPU利用率骤降的现象。,K-OS04-022,W02A-SRC-012,SYLLABUS_TERM,2027用“性能影响因素”概括。
+W02A-TERM-028,内存映射文件,memory-mapped file,mmap；映射文件,把文件内容映射到进程虚拟地址区域，以访存方式读写文件。,K-OS04-023,W02A-SYL-001;W02A-SRC-013;W02A-SRC-020,SYLLABUS_TERM,2027原文有“工”字衍文；taxonomy缺原子。
+W02A-TERM-029,文件逻辑结构,logical file structure,文件逻辑组织；记录结构,文件在用户视角下的记录组织方式，如顺序、索引、索引顺序。,K-OS05-001,W02A-SYL-001;W02A-SRC-016,SYLLABUS_TERM,与物理结构区分。
+W02A-TERM-030,顺序访问,sequential access,顺序存取,按记录顺序依次读写。,K-OS05-002,W02A-SRC-016,TEACHING_TERM,2027未逐字列“顺序访问”。
+W02A-TERM-031,直接访问,direct access,随机访问；直接存取,按记录号或字节偏移直接定位读写。,K-OS05-002,W02A-SRC-016,TEACHING_TERM,2027未逐字列“直接访问”。
+W02A-TERM-032,索引访问,indexed access,索引存取,通过索引表定位记录或文件块。,K-OS05-002,W02A-SRC-001;W02A-SRC-016,TEACHING_TERM,教材正文缺口。
+W02A-TERM-033,目录,directory,文件目录,文件名到文件控制信息或inode号的映射表。,K-OS05-003,W02A-SYL-001;W02A-SRC-016,SYLLABUS_TERM,2027含目录基本概念、树形目录、目录操作。
+W02A-TERM-034,文件控制块,file control block (FCB),FCB；文件控制信息,操作系统为每个文件保存的控制信息块；中文教材术语。,K-OS05-004,W02A-SRC-001;W02A-SRC-017,SYLLABUS_TERM,FCB与inode是否等同需学科裁决。
+W02A-TERM-035,索引节点,index node (inode),inode；i节点,Unix类文件系统中保存文件元数据与数据块指针的索引节点。,K-OS05-005,W02A-SYL-001;W02A-SRC-017;W02A-SRC-019,SYLLABUS_TERM,2025 Q29直接考。
+W02A-TERM-036,硬链接,hard link,硬连接,多个目录项指向同一inode，共享同一文件数据。,K-OS05-006,W02A-SYL-001;W02A-SRC-016;W02A-SRC-020,SYLLABUS_TERM,taxonomy缺原子。
+W02A-TERM-037,软链接,symbolic link,符号链接；symlink；软连接,含目标路径的特殊文件，解引用时再解析目标。,K-OS05-006,W02A-SYL-001;W02A-SRC-016;W02A-SRC-020,SYLLABUS_TERM,taxonomy缺原子。
+W02A-TERM-038,文件共享,file sharing,共享文件,多个进程或用户访问同一文件或同一文件数据。,K-OS05-007,W02A-SRC-001;W02A-SRC-016,SYLLABUS_TERM,2027只单列“文件的保护”。
+W02A-TERM-039,文件保护,file protection,文件访问控制,通过权限位、ACL等限制对文件的读/写/执行访问。,K-OS05-007,W02A-SYL-001;W02A-SRC-016;W02A-SRC-020,SYLLABUS_TERM,2027明确列文件的保护。
+W02A-TERM-040,连续分配（文件）,contiguous allocation,连续分配；连续存储,文件占用一段连续的磁盘块。,K-OS05-008,W02A-SRC-001,SYLLABUS_TERM,教材正文缺口。
+W02A-TERM-041,链接分配,linked allocation,链接分配；链式分配,文件块用指针链接，块可分散存放。,K-OS05-008,W02A-SRC-001,SYLLABUS_TERM,教材正文缺口。
+W02A-TERM-042,索引分配,indexed allocation,索引分配；索引结构,用索引块或索引表记录文件各块的块号。,K-OS05-008,W02A-SRC-001;W02A-SRC-017,SYLLABUS_TERM,OSTEP inode多级指针可作实现例证。
+W02A-TERM-043,空闲空间位图,free-space bitmap,位图；bitmap,每位表示一个磁盘块空闲或占用。,K-OS05-009,W02A-SRC-017;W02A-SRC-019,SYLLABUS_TERM,2027“外存空闲空间管理方法”。
+W02A-TERM-044,文件系统布局,file system layout,文件系统全局结构；layout,文件系统在磁盘与内存中的组织，如超级块、位图、inode表、数据区。,K-OS05-010,W02A-SYL-001;W02A-SRC-017;W02A-SRC-019,SYLLABUS_TERM,2027“全局结构（layout）”。
+W02A-TERM-045,虚拟文件系统,virtual file system (VFS),VFS；虚拟文件系统层,统一不同文件系统接口与对象模型的内核抽象层。,K-OS05-011,W02A-SYL-001;W02A-SRC-021,SYLLABUS_TERM,2025 Q28直接考。
+W02A-TERM-046,挂载,mount,mounting；挂接,把一个文件系统接入目录树的某个挂载点。,K-OS05-012,W02A-SYL-001;W02A-SRC-016;W02A-SRC-020,SYLLABUS_TERM,2027“文件系统挂载（mounting）”。
+W02A-TERM-047,打开文件表,open file table,系统打开文件表；文件描述符表,内核记录已打开文件状态的结构，连接进程fd、文件偏移与inode。,K-OS05-013,W02A-SRC-016;W02A-SRC-019,TEACHING_TERM,2027“文件系统在内存中的结构”可覆盖。
+W02A-TERM-048,磁盘调度,disk scheduling,磁盘调度算法,决定磁盘请求服务顺序，以优化寻道与旋转开销。,K-OS05-014,W02A-SRC-015,LEGACY_EXAM_TERM,2027正文未列磁盘管理；2024/2019考。
+W02A-TERM-049,先来先服务,first-come-first-served (FCFS),FCFS；FCFS调度,按请求到达顺序服务。,K-OS05-014,W02A-SRC-015,LEGACY_EXAM_TERM,磁盘调度基线。
+W02A-TERM-050,最短寻道时间优先,shortest seek time first (SSTF),SSTF；最短寻道,优先服务距当前磁头最近的请求。,K-OS05-014,W02A-SRC-015,LEGACY_EXAM_TERM,可能饥饿。
+W02A-TERM-051,扫描算法,SCAN,SCAN；电梯算法,磁头沿一个方向扫描并服务沿途请求，到端后反向。,K-OS05-014,W02A-SRC-015,LEGACY_EXAM_TERM,也称电梯算法。
+W02A-TERM-052,循环扫描,circular SCAN (C-SCAN),C-SCAN；循环扫描,磁头单向扫描服务，回返时不服务。,K-OS05-014,W02A-SRC-015,LEGACY_EXAM_TERM,2024 Q32直接考。
+W02A-TERM-053,磁盘格式化,disk formatting,低级格式化；物理格式化,划分扇区/磁道并建立文件系统元数据的初始化过程。,K-OS05-015,W02A-SRC-001;W02A-SRC-015,LEGACY_EXAM_TERM,2025 Q32、2019 Q20考；2027正文未列。
+W02A-TERM-054,磨损均衡,wear leveling,SSD磨损均衡；wear-leveling,把擦除/写入分散到不同闪存块，避免局部块过早耗尽。,K-OS05-016,W02A-SRC-018,LEGACY_EXAM_TERM,2025 Q32考；2027正文未列。
+W02A-TERM-055,I/O控制方式,I/O control method,输入输出控制方式,CPU、控制器与设备之间传送数据的控制方式，含轮询、中断、DMA。,K-OS06-001,W02A-SYL-001;W02A-SRC-014,SYLLABUS_TERM,2027明确列三种方式。
+W02A-TERM-056,轮询,polling,程序查询；忙等,CPU循环查询设备状态，就绪后再传送数据。,K-OS06-001,W02A-SRC-014,SYLLABUS_TERM,实现简单但浪费CPU。
+W02A-TERM-057,中断驱动,interrupt-driven I/O,中断方式；中断控制,设备完成后发中断，CPU转去处理，避免持续轮询。,K-OS06-001,W02A-SRC-014,SYLLABUS_TERM,每次数据/事件中断有开销。
+W02A-TERM-058,直接存储器访问,direct memory access (DMA),DMA；直接内存访问,控制器直接在设备与内存间传送数据块，CPU只在开始/结束时介入。,K-OS06-001,W02A-SYL-001;W02A-SRC-014;W02A-SRC-024,SYLLABUS_TERM,2025 Q21、2019 Q22考。
+W02A-TERM-059,设备驱动,device driver,驱动程序；driver,内核中封装具体设备操作、向上提供统一接口的模块。,K-OS06-002,W02A-SYL-001;W02A-SRC-014;W02A-SRC-019,SYLLABUS_TERM,2027“驱动程序”。
+W02A-TERM-060,设备独立性,device independence,设备无关性,上层软件不依赖具体设备型号与物理特性，使用统一接口。,K-OS06-003,W02A-SYL-001;W02A-SRC-014,SYLLABUS_TERM,2027“设备独立软件”。
+W02A-TERM-061,缓冲区,buffer,缓冲；buffer,用于平滑速度差异、暂存数据的中间存储区。,K-OS06-004,W02A-SYL-001;W02A-SRC-001,SYLLABUS_TERM,教材正文缺口。
+W02A-TERM-062,单缓冲,single buffering,单缓冲区,只有一个缓冲区，输入、计算、输出可能串行。,K-OS06-005,W02A-SRC-001,TEACHING_TERM,教材正文缺口；公式需Work B复核。
+W02A-TERM-063,双缓冲,double buffering,双缓冲区,两个缓冲区交替使用，使输入与计算/输出重叠。,K-OS06-005,W02A-SRC-001,TEACHING_TERM,教材正文缺口；公式需Work B复核。
+W02A-TERM-064,循环缓冲,circular buffer,环形缓冲；circular buffer,多个缓冲区组成环形队列，支持连续数据流。,K-OS06-005,W02A-SRC-001,TEACHING_TERM,教材正文缺口。
+W02A-TERM-065,假脱机,SPOOLing,SPOOLing；假脱机技术,用磁盘输入井/输出井把独占设备虚拟为共享设备。,K-OS06-006,W02A-SYL-001;W02A-SRC-001,SYLLABUS_TERM,教材正文缺口。
+W02A-TERM-066,设备分配,device allocation,设备分配与回收,按请求分配设备、控制器与通道，并在使用后回收。,K-OS06-007,W02A-SYL-001;W02A-SRC-001,SYLLABUS_TERM,教材正文缺口。
+W02A-TERM-067,磁盘缓存,disk cache,磁盘高速缓存；buffer cache,内存中缓存磁盘块，减少重复磁盘访问。,K-OS06-008,W02A-SRC-001;W02A-SRC-017,TEACHING_TERM,2027“缓冲区管理”可覆盖。

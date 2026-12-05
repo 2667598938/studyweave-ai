@@ -1,0 +1,27 @@
+﻿gap_id,severity,scope,issue,evidence,impact,owner,proposed_action,status,blocking
+W02A-GAP-001,HIGH,OS04-OS06,2027大纲正式出版物原件未取得,W02A-SYL-002书目页仅证明ISBN/页数/出版时间；W02A-SYL-001为第三方转载PDF,所有2027范围结论只能标CONFIRMED_AGAINST_REPRODUCTION；不能写“官方确认”,资料采购/Work A,购买或取得2027正式大纲原件；逐条替换转载件引用,OPEN,YES
+W02A-GAP-002,HIGH,OS04-OS06,汤小丹《计算机操作系统》第四版正文未取得,仅出版社目录页；W02A-SRC-001标注NO_ORIGINAL_COPY,47个知识点中6个TOC_ONLY、10个PARTIAL；教材定义/例题/插图无法核实,资料采购/Work A,购买正版教材；按章节做逐节页码与定义核对,OPEN,YES
+W02A-GAP-003,HIGH,OS04,首次适应/最佳适应的教材定义与实现细节无正文来源,K-OS04-005/006仅汤4.3目录；OSTEP Ch17为通用分配器语境,Work B若写算法步骤/例子，可能偏离408教材口径,Work A+学科,补教材4.3正文；或只写经OSTEP支持的通用策略并标注差异,OPEN,NO
+W02A-GAP-004,HIGH,OS04,段页式地址变换无教材正文来源,K-OS04-013仅汤4.6目录；OSTEP分段/分页为相邻内容,段页式地址拆分、段表/页表关系无法严谨复核,Work A+学科,补教材4.6正文；Work B暂标PARTIAL,OPEN,NO
+W02A-GAP-005,HIGH,OS04,CLOCK/改进CLOCK教材定义无正文来源,K-OS04-019仅汤5.3目录；OSTEP 22.8为近似LRU引用位,时钟算法扫描/修改位细节无法核实；Work C动画不得伪造,Work A+学科,补教材5.3正文；Work B/C标TOC_ONLY,OPEN,NO
+W02A-GAP-006,HIGH,OS05,连续/链接/索引三种文件物理结构无系统正文来源,K-OS05-008仅汤8.1目录；OSTEP Ch40以inode索引分配为主,三种结构的寻址计算、优缺点、例题无法完整复核,Work A+学科,补教材8.1正文；Work B分三小节并标PARTIAL,OPEN,NO
+W02A-GAP-007,HIGH,OS06,单缓冲/双缓冲/循环缓冲无教材正文来源,K-OS06-005仅汤6.7目录；无OSTEP对应章节,缓冲时序、重叠条件、公式无法核实；Work C实验不得给假轨迹,Work A+学科,补教材6.7正文；Work B/C暂缓该点动画与计算,OPEN,NO
+W02A-GAP-008,HIGH,OS06,SPOOLing结构无教材正文来源,K-OS06-006仅汤6.6目录；目录未列SPOOLing子节,输入井/输出井、守护进程、独占设备虚拟化细节无法核实,Work A+学科,补教材6.6正文；Work C只做概念级分镜,OPEN,NO
+W02A-GAP-009,HIGH,OS06,设备分配数据结构无教材正文来源,K-OS06-007仅汤6.5目录；目录未列设备分配子节,设备控制表/控制器控制表/通道控制表关系无法核实,Work A+学科,补教材6.5正文；Work B标PARTIAL,OPEN,NO
+W02A-GAP-010,HIGH,OS04-OS06,官方真题答案/评分标准未取得,W02A-SRC-025/026/027为学校仓库扫描件；答案状态NOT_OFFICIAL_VERIFIED,25道映射题只能做题目识别与知识点映射，不能给出官方答案,Work C/学科,获取官方答案或由学科独立解题并双人复核,OPEN,NO
+W02A-GAP-011,HIGH,OS05,磁盘调度/格式化/SSD磨损均衡与2027大纲正文冲突,2027四、文件管理未列磁盘组织与管理；03A K-OS05-014/015/016保留；2024 Q32、2025 Q32、2019 Q20仍考,无法判断2027是否仍考；Work B若写入正文可能超出2027范围,Work A+产品/学科,标LEGACY_EXAM_ONLY；不删除候选；等2027正式原件或命题说明,OPEN,YES
+W02A-GAP-012,HIGH,OS04,工作集/抖动在2027正文中未显式列名,2027三（二）6只写“虚拟存储器性能的影响因素及改进方法”；03A保留K-OS04-021/022,无法确认工作集/抖动是否仍作为独立考点,Work A+学科,保留候选并标PARTIAL；Work B用“性能影响因素”框架写入,OPEN,NO
+W02A-GAP-013,MEDIUM,OS05,FCB与inode是否等同无学科裁决,03A K-OS05-004/005分列；OSTEP Ch40只讲inode；汤7.3目录只给FCB章节,Work B若写“FCB=inode”可能误导,学科,由学科给出对应关系；Work B用“FCB（中文教材）/inode（Unix）”并列,OPEN,NO
+W02A-GAP-014,MEDIUM,OS05,打开文件表无独立03A候选,2027四（三）1含“文件系统在内存中的结构”；03A K-OS05-013借用文件系统布局原子,内存结构/打开文件表/文件描述符表关系可能被合并过度,Work A+学科,提议拆出“打开文件表”候选；Work B分小节,OPEN,NO
+W02A-GAP-015,MEDIUM,OS06,设备独立性无教材正文来源,K-OS06-003仅汤6.5目录；OSTEP 36.7为驱动抽象相邻内容,设备独立软件层次与实现无法严谨复核,Work A+学科,补教材6.5正文；Work B标PARTIAL,OPEN,NO
+W02A-GAP-016,MEDIUM,OS06,缓冲区管理无通用正文来源,K-OS06-004仅汤6.7目录；OSTEP 40.7为页缓存相邻内容,缓冲与缓存概念易混；Work B需先辨析,Work A+学科,补教材6.7；Work B先写概念辨析再写机制,OPEN,NO
+W02A-GAP-017,MEDIUM,OS06,磁盘缓存无独立03A候选,K-OS06-008借用缓冲区原子；2027只写“缓冲区管理”,磁盘缓存与页缓存/缓冲区的边界不清,Work A+学科,提议拆出“磁盘缓存”原子；Work B标PARTIAL,OPEN,NO
+W02A-GAP-018,MEDIUM,OS04-OS06,2027新增条目在03A无候选,内存共享、内存分配与回收、文件操作、目录操作、设备接口/端口、I/O应用接口、阻塞/非阻塞I/O均无03A key,7个2027条目无法落到现有知识ID；Work B无法直接开工,Work A+目录治理,按ISS-W02-05/06/07提议新候选；等批准后再建正式ID,OPEN,YES
+W02A-GAP-019,MEDIUM,OS04-OS06,taxonomy原子缺口11项,W02A-TX中11行atom_exists=N：碎片、TLB、Belady、内存映射文件、硬/软链接、VFS、挂载、SSD磨损、I/O控制方式、设备驱动、磁盘缓存,Work B/C无法用taxonomy原子做检索/图谱对齐,Work A+目录治理,提议PROPOSED-OS04/05/06-Axx；不创建正式ID,OPEN,NO
+W02A-GAP-020,MEDIUM,OS05,VFS/挂载来源为Linux实现文档,W02A-SRC-021为Linux VFS；OSTEP Ch39.17为Unix接口,不能把这些实现细节当作所有OS的通用规则,Work B,正文逐处标“Linux/Unix实现例证”,OPEN,NO
+W02A-GAP-021,MEDIUM,OS04-OS06,2025卷含“小红书”水印，来源真实性受限,W02A-SRC-025 PDF p.10；W01-A已登记,题目可作教学映射，不能作官方原卷证据,Work A/C,保留NOT_OFFICIAL_VERIFIED；不复制题面大段,OPEN,NO
+W02A-GAP-022,MEDIUM,OS04-OS06,教材插图/表格授权未取得,W02A-SRC-001版权状态COPYRIGHT_ALL_RIGHTS_RESERVED,Work C不能直接复用教材插图；只能原创重绘,Work C/法务,所有教学图原创；来源仅作结构参考,OPEN,NO
+W02A-GAP-023,LOW,OS04-OS06,OSTEP印刷页码与PDF页偏移可能不一致,W02A-SRC-003..018按toc.pdf印刷页码引用；PDF阅读器页序有前置页,页码引用可能差1-2页；不影响章节/节号定位,Work A,统一用“章/节+印刷页”双定位；回读时以节标题为准,OPEN,NO
+W02A-GAP-024,LOW,OS04-OS06,2027转载件存在排版/转写瑕疵,“方法和院里”“工内存映射文件”；W01-A已登记“方法和院里”,逐字引用时可能带入错字；范围判断不受影响,Work A,引用时用〔原文如此〕标注；不擅自改写,OPEN,NO
+W02A-GAP-025,LOW,OS04-OS06,man-pages页面许可未明示,W02A-SRC-020各页未显示再分发许可,只能链接/短引，不能复制整页,Work A/C,仅链接引用；不复制正文,OPEN,NO
+W02A-GAP-026,LOW,OS04-OS06,内核文档许可条款未逐字核验,W02A-SRC-021..024页面仅链接Licensing rules,不能推定CC/GPL覆盖文档正文；仅链接引用,Work A,需要时读license-rules.html再定,OPEN,NO

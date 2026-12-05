@@ -1,0 +1,42 @@
+﻿map_id,knowledge_id,chapter,source_id,locator,section,printed_pages,evidence_level,supported_claim,verification_status,note
+W02A-SM-0055,K-OS05-001,OS05,W02A-SRC-001,第七章 7.1 文件和文件系统 p.221-226；7.2 文件的逻辑结构 p.226-232,7.1-7.2,p.221-232,SECTION_TOC_ONLY,文件与逻辑结构教材定位,TOC_ONLY,正文未取得
+W02A-SM-0056,K-OS05-001,OS05,W02A-SRC-016,Ch.39 §39.1 Files and Directories p.493-495；§39.2 The File System Interface p.495,39.1-39.2,p.493-495,ADJACENT_TEXT,文件是字节数组，目录是文件索引；支持文件基本概念，不直接支持顺序/索引逻辑结构分类,TEXT_READ,相邻正文，非逻辑结构专节
+W02A-SM-0057,K-OS05-002,OS05,W02A-SRC-001,第七章 7.2 文件的逻辑结构 p.226-232,7.2,p.226-232,SECTION_TOC_ONLY,顺序/索引文件教材定位,TOC_ONLY,正文未取得
+W02A-SM-0058,K-OS05-002,OS05,W02A-SRC-016,"Ch.39 §39.4 Reading and Writing Files p.497-499；§39.5 Reading and Writing, But Not Sequentially p.499-501",39.4-39.5,p.497-501,ADJACENT_TEXT,顺序读写与lseek随机读写语义；不直接支持索引文件结构,TEXT_READ,相邻正文，非索引结构专节
+W02A-SM-0059,K-OS05-003,OS05,W02A-SRC-001,第七章 7.3 文件目录 p.232-240,7.3,p.232-240,SECTION_TOC_ONLY,目录结构教材定位,TOC_ONLY,正文未取得
+W02A-SM-0060,K-OS05-003,OS05,W02A-SRC-016,Ch.39 §39.11 Making Directories p.508-509；§39.12 Reading Directories p.509-510；§39.13 Deleting Directories p.510,39.11-39.13,p.508-510,PRIMARY_TEXT,目录项到inode的映射；目录操作,TEXT_READ,直接支持目录
+W02A-SM-0061,K-OS05-003,OS05,W02A-SRC-017,Ch.40 §40.4 Directory Organization p.530-532,40.4,p.530-532,PRIMARY_TEXT,目录作为特殊文件，存文件名→inode号,TEXT_READ,实现例证
+W02A-SM-0062,K-OS05-004,OS05,W02A-SRC-001,第七章 7.3 文件目录 p.232-240,7.3,p.232-240,SECTION_TOC_ONLY,FCB教材章节定位,TOC_ONLY,正文未取得
+W02A-SM-0063,K-OS05-004,OS05,W02A-SRC-017,Ch.40 §40.3 File Organization: The Inode p.526-530,40.3,p.526-530,ADJACENT_TEXT,inode保存文件元数据；FCB是中文教材的对应概念,TEXT_READ,相邻概念，不能直接等同
+W02A-SM-0064,K-OS05-004,OS05,W02A-SRC-019,xv6 §8.8 Inode layer p.87-89,8.8,p.87-89,IMPLEMENTATION_EXAMPLE,xv6 inode含类型/nlink/size/block指针,TEXT_READ,实现例证
+W02A-SM-0065,K-OS05-005,OS05,W02A-SRC-001,第七章 7.3 p.232-240,7.3,p.232-240,SECTION_TOC_ONLY,索引节点教材定位,TOC_ONLY,正文未取得
+W02A-SM-0066,K-OS05-005,OS05,W02A-SRC-017,Ch.40 §40.3 The Inode p.526-530；§40.6 Access Paths p.532-536,40.3 / 40.6,p.526-536,PRIMARY_TEXT,inode存元数据与数据块指针；路径解析逐级查目录项,TEXT_READ,直接支持inode
+W02A-SM-0067,K-OS05-005,OS05,W02A-SRC-019,xv6 §8.8 Inode layer p.87-89；§8.10 Inode content p.90-91,8.8 / 8.10,p.87-91,IMPLEMENTATION_EXAMPLE,xv6 inode与直接/间接块,TEXT_READ,实现例证
+W02A-SM-0068,K-OS05-006,OS05,W02A-SRC-001,第七章 7.4 文件共享 p.240-243,7.4,p.240-243,SECTION_TOC_ONLY,硬/软链接教材定位,TOC_ONLY,正文未取得
+W02A-SM-0069,K-OS05-006,OS05,W02A-SRC-016,Ch.39 §39.14 Hard Links p.510-512；§39.15 Symbolic Links p.512-514,39.14-39.15,p.510-514,PRIMARY_TEXT,硬链接增加inode引用计数；软链接是含路径的特殊文件,TEXT_READ,直接支持硬/软链接
+W02A-SM-0070,K-OS05-006,OS05,W02A-SRC-020,link(2) DESCRIPTION；symlink(2) DESCRIPTION；unlink(2) DESCRIPTION,link/symlink/unlink,man pages,PRIMARY_TEXT,Linux硬链接/软链接/删除语义,TEXT_READ,Linux实现语义
+W02A-SM-0071,K-OS05-007,OS05,W02A-SRC-001,第七章 7.4 文件共享 p.240-243；7.5 文件保护 p.243-249,7.4-7.5,p.240-249,SECTION_TOC_ONLY,共享与保护教材定位,TOC_ONLY,正文未取得
+W02A-SM-0072,K-OS05-007,OS05,W02A-SRC-016,Ch.39 §39.16 Permission Bits and Access Control Lists p.514-516,39.16,p.514-516,PRIMARY_TEXT,权限位与ACL控制访问,TEXT_READ,直接支持文件保护
+W02A-SM-0073,K-OS05-007,OS05,W02A-SRC-020,open(2) DESCRIPTION（access modes）；fcntl(2) DESCRIPTION,open/fcntl,man pages,PRIMARY_TEXT,Linux访问模式与文件控制,TEXT_READ,实现语义
+W02A-SM-0074,K-OS05-008,OS05,W02A-SRC-001,第八章 8.1 外存的组织方式 p.250-259,8.1,p.250-259,SECTION_TOC_ONLY,连续/链接/索引分配教材定位,TOC_ONLY,正文未取得
+W02A-SM-0075,K-OS05-008,OS05,W02A-SRC-017,Ch.40 §40.2 Overall Organization p.524-526；§40.3 Inode p.526-530,40.2-40.3,p.524-530,ADJACENT_TEXT,索引分配/inode多级指针；未系统讲连续/链接分配,TEXT_READ,相邻概念
+W02A-SM-0076,K-OS05-008,OS05,W02A-SRC-019,xv6 §8.10 Inode content p.90-91,8.10,p.90-91,IMPLEMENTATION_EXAMPLE,直接/间接块索引,TEXT_READ,实现例证
+W02A-SM-0077,K-OS05-009,OS05,W02A-SRC-001,第八章 8.2 文件存储空间的管理 p.259-263,8.2,p.259-263,SECTION_TOC_ONLY,空闲空间管理教材定位,TOC_ONLY,正文未取得
+W02A-SM-0078,K-OS05-009,OS05,W02A-SRC-017,Ch.40 §40.5 Free Space Management p.532,40.5,p.532,PRIMARY_TEXT,位图/空闲链表管理空闲块,TEXT_READ,直接支持位图
+W02A-SM-0079,K-OS05-009,OS05,W02A-SRC-019,xv6 §8.7 Code: Block allocator p.87,8.7,p.87,IMPLEMENTATION_EXAMPLE,xv6位图分配器,TEXT_READ,实现例证
+W02A-SM-0080,K-OS05-010,OS05,W02A-SRC-001,第七章 7.1 文件和文件系统 p.221-226；第八章 8.1 p.250,7.1 / 8.1,p.221-226 / 250,SECTION_TOC_ONLY,文件系统层次教材定位,TOC_ONLY,正文未取得
+W02A-SM-0081,K-OS05-010,OS05,W02A-SRC-017,Ch.40 §40.1 The Way to Think p.523-524；§40.2 Overall Organization p.524-526,40.1-40.2,p.523-526,PRIMARY_TEXT,文件系统外存布局：超级块、inode位图、数据位图、inode表、数据区,TEXT_READ,直接支持布局
+W02A-SM-0082,K-OS05-010,OS05,W02A-SRC-019,xv6 §8.1 Overview p.81-82,8.1,p.81-82,IMPLEMENTATION_EXAMPLE,xv6文件系统七层结构,TEXT_READ,实现例证
+W02A-SM-0083,K-OS05-011,OS05,W02A-SRC-021,Overview of the Linux Virtual File System：VFS Objects；Superblock/Inode/Dentry/File Objects,VFS Objects,web doc,PRIMARY_TEXT,VFS提供统一文件模型，抽象superblock/inode/dentry/file四类对象,TEXT_READ,Linux实现，通用VFS概念可迁移
+W02A-SM-0084,K-OS05-011,OS05,W02A-SRC-020,open(2)、stat(2)、mount(2) DESCRIPTION,open/stat/mount,man pages,IMPLEMENTATION_EXAMPLE,用户态统一系统调用接口,TEXT_READ,实现例证
+W02A-SM-0085,K-OS05-012,OS05,W02A-SRC-016,Ch.39 §39.17 Making and Mounting a File System p.516-518,39.17,p.516-518,PRIMARY_TEXT,挂载把文件系统接入统一命名空间,TEXT_READ,直接支持挂载
+W02A-SM-0086,K-OS05-012,OS05,W02A-SRC-020,mount(2) DESCRIPTION；umount(2) DESCRIPTION,mount/umount,man pages,PRIMARY_TEXT,Linux挂载/卸载系统调用,TEXT_READ,实现语义
+W02A-SM-0087,K-OS05-012,OS05,W02A-SRC-021,VFS doc：Mounting,Mounting,web doc,PRIMARY_TEXT,VFS挂载点与超级块,TEXT_READ,实现例证
+W02A-SM-0088,K-OS05-013,OS05,W02A-SRC-001,第七章 7.3 文件目录 p.232-240,7.3,p.232-240,SECTION_TOC_ONLY,打开文件表教材定位,TOC_ONLY,正文未取得
+W02A-SM-0089,K-OS05-013,OS05,W02A-SRC-016,Ch.39 §39.6 Shared File Table Entries: fork() and dup() p.501-504,39.6,p.501-504,PRIMARY_TEXT,进程文件描述符表→系统打开文件表→inode,TEXT_READ,直接支持打开文件表
+W02A-SM-0090,K-OS05-013,OS05,W02A-SRC-019,xv6 §8.13 File descriptor layer p.93-94,8.13,p.93-94,IMPLEMENTATION_EXAMPLE,xv6每进程ofile表与全局file表,TEXT_READ,实现例证
+W02A-SM-0091,K-OS05-014,OS05,W02A-SRC-001,第六章 6.8 磁盘存储器的性能和调度 p.214-220,6.8,p.214-220,SECTION_TOC_ONLY,磁盘调度教材定位,TOC_ONLY,正文未取得
+W02A-SM-0092,K-OS05-014,OS05,W02A-SRC-015,Ch.37 §37.5 Disk Scheduling p.468-472,37.5,p.468-472,PRIMARY_TEXT,FCFS/SSTF/SCAN/C-SCAN等磁盘调度策略,TEXT_READ,直接支持磁盘调度
+W02A-SM-0093,K-OS05-015,OS05,W02A-SRC-001,第八章 8.1 外存的组织方式 p.250-259,8.1,p.250-259,SECTION_TOC_ONLY,磁盘格式化教材定位,TOC_ONLY,正文未取得
+W02A-SM-0094,K-OS05-015,OS05,W02A-SRC-015,Ch.37 §37.1 The Interface p.459-460；§37.2 Basic Geometry p.460-461,37.1-37.2,p.459-461,ADJACENT_TEXT,扇区/磁道/柱面几何；未系统讲格式化,TEXT_READ,相邻概念
+W02A-SM-0095,K-OS05-016,OS05,W02A-SRC-018,Ch.44 §44.10 Wear Leveling p.609-611,44.10,p.609-611,PRIMARY_TEXT,FTL通过磨损均衡把擦除分散到全盘,TEXT_READ,直接支持磨损均衡
