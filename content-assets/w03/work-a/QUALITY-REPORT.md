@@ -4,7 +4,7 @@
 
 运行 `python3 tools/validate_w03.py`，检查：
 
-- 28 个必需文件存在；
+- 27 个必需文件存在（validator 的 REQUIRED 列表；另有 `tools/validate_w03.py`，总计 28 个文件）；
 - 12 个 CSV、1 个 JSONL 可解析；
 - 36 个知识点 ID 唯一、12 个 2027 条目 ID 唯一；
 - 来源/权利 11/11 闭合；
