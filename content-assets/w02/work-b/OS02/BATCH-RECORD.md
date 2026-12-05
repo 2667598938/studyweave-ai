@@ -9,7 +9,7 @@
 | 分支 | `content/w02-b-os02-editorial` |
 | 工作树 | `/home/user/Doubao/chats/38458477483895042/w02` |
 | 交付目录 | `content-assets/w02/work-b/OS02/` |
-| GitHub 内容提交 SHA | `PENDING_CONTENT_COMMIT` |
+| GitHub 内容提交 SHA | `662f59b46a0fc50e48dc2a1cff42b8700d798a36` |
 | 记录提交 SHA | 由推送后回读填写（见最终交接） |
 | 下一批 | `W02b`：K-OS02-006…010 |
 
@@ -92,7 +92,7 @@
 
 - 仓库内未找到 W01–W55 路线表；`W02=OS02` 为推断（依据 W01=OS01 与 Work A 交接）。最终审计若另有路线表，本批次需重编号。
 - 本子批只提交到 `content/w02-b-os02-editorial`，不改 `main`，不覆盖 `content-assets/batch-01-408-os/OS02`。
-- 内容提交与记录提交分开：内容提交包含全部交付；记录提交仅把本文件的 `PENDING_CONTENT_COMMIT` 替换为实际 SHA，并重建 manifest/SHA256。两次提交均推送后逐文件回读。
+- 内容提交与记录提交分开：内容提交包含全部交付；记录提交仅把本文件的 `662f59b46a0fc50e48dc2a1cff42b8700d798a36` 替换为实际 SHA，并重建 manifest/SHA256。两次提交均推送后逐文件回读。
 - 最终状态：`DRAFT / PARTIAL / NOT_REVIEWED / NOT_IMPORTABLE / NOT_ACCEPTED`。
 
 ## 七、下一批入口
