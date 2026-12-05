@@ -63,12 +63,13 @@
       ],
       "test_sources": [
         "apps/core/src/test/java/com/studyweave/a0/StudyweaveA0ApplicationTests.java",
-        "apps/core/src/test/java/com/studyweave/a0/A1IsolationGuardIntegrationTest.java"
+        "apps/core/src/test/java/com/studyweave/a0/A1IsolationGuardIntegrationTest.java",
+        "apps/core/src/test/java/com/studyweave/a0/IsolationGuardTableCoverageTest.java"
       ],
       "evidence_commit": "231b0e57e4dfc657758c63e3968198fb2a088361",
       "whole_task_tests": "PARTIAL",
       "independent_acceptance": "NOT_RUN",
-      "remaining": "已验证显式 A1 在 V18 迁移库重启，默认 A0 仍拒绝业务库。补齐 A0 原预检和 12 项独立验收证据。"
+      "remaining": "已验证显式 A1 在 V18 迁移库重启、默认 A0 拒绝业务库，以及真实主入口拒绝陌生表。补齐 A0 原预检和 12 项独立验收证据。"
     },
     {
       "task_id": "AUTH-A0-REVIEW",
