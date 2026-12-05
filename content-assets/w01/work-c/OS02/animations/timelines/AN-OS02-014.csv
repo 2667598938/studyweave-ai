@@ -1,0 +1,9 @@
+animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-OS02-014,B01,0,40,40,初始：D2 P1 时间轴，A=0、S=7,空,无执行段,周转、等待、响应，三个词不是同义词。,STEPPABLE,DESIGN_TIMING
+AN-OS02-014,B02,40,80,40,"FCFS：P1 [0,7)",P1 运行,S0=0，C=7,P1 立即开始：响应 0，等待 0。,STEPPABLE,DESIGN_TIMING
+AN-OS02-014,B03,80,130,50,标注 A/S0/C 与 W/R/T,结算,"T=7,W=0,R=0,T_w=1",四个数值从同一条时间轴读出。,STEPPABLE,DESIGN_TIMING
+AN-OS02-014,B04,130,190,60,"切到 RR q=2：P1 分三段 [0,2)[4,6)[11,13)[15,16)",P1 多段,S0=0，C=16,同一进程被切碎，完成变晚。,STEPPABLE,DESIGN_TIMING
+AN-OS02-014,B05,190,240,50,"RR 下 P1：T=16,W=9,R=0,T_w=16/7≈2.286",结算,等待 9,响应没变，等待变长；两者不是同一指标。,STEPPABLE,DESIGN_TIMING
+AN-OS02-014,B06,240,290,50,"对照 P3：FCFS [11,12)，RR [6,7)",P3 两版,W 7 vs 2,短作业在 RR 下反而更早开始、等待更短。,STEPPABLE,DESIGN_TIMING
+AN-OS02-014,B07,290,330,40,"D2 FCFS 平均：T=8.75,W=4.75,R=4.75",平均,四指标,平均周转减平均运行 = 平均等待。,STEPPABLE,DESIGN_TIMING
+AN-OS02-014,B08,330,360,30,"Little：λ=3,W=4 ⇒ L=12",估算,平均作业数,用到达率与平均等待估算平均在系统数。,STEPPABLE,DESIGN_TIMING

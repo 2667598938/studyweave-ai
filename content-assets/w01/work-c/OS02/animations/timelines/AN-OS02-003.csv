@@ -1,0 +1,9 @@
+animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-OS02-003,B01,0,30,30,初始：单根 P0，N=1,1 个进程,树：P0,一个进程连续 fork 三次，会有几个进程？,STEPPABLE,DESIGN_TIMING
+AN-OS02-003,B02,30,90,60,第 1 轮：P0 fork 出 P1,2 个进程,树：P0→P1；P0 返回 P1，P1 返回 0,每个现存进程都执行一次 fork，进程数翻倍。,STEPPABLE,DESIGN_TIMING
+AN-OS02-003,B03,90,150,60,第 2 轮：P0、P1 各 fork,4 个进程,树两层，4 节点,第二轮不是只由子进程 fork，父进程也会继续执行循环。,STEPPABLE,DESIGN_TIMING
+AN-OS02-003,B04,150,210,60,第 3 轮：4 个进程各 fork,8 个进程,树三层，8 节点,N(3)=2^3=8；后代 7。,STEPPABLE,DESIGN_TIMING
+AN-OS02-003,B05,210,270,60,条件分支：if(fork()==0){fork();},3 个进程,树：P0→C→G,父进程返回非 0，不进入 if；只有子进程再 fork 一次。,STEPPABLE,DESIGN_TIMING
+AN-OS02-003,B06,270,330,60,子进程 exit，父进程未 wait,3 个进程 + 1 僵尸,C 变灰，PCB 仍在,exit 不回收 PCB；僵尸不参与调度。,STEPPABLE,DESIGN_TIMING
+AN-OS02-003,B07,330,380,50,父进程 wait，回收僵尸,2 个进程,C 节点删除,wait 读取退出状态后才回收 PCB。,STEPPABLE,DESIGN_TIMING
+AN-OS02-003,B08,380,420,40,孤儿场景：父先退出,2 个进程（被收养）,P0 灰化，C 由 init 接管,孤儿是活进程，不是僵尸；收养进程负责 wait。,STEPPABLE,DESIGN_TIMING

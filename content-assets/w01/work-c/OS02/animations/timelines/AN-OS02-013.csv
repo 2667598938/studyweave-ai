@@ -1,0 +1,12 @@
+animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-OS02-013,B01,0,40,40,"初始：三级队列空，q=(1,2,4)，B=8",空,P1 尚未到达,MLFQ 没有唯一标准，先固定六条规则。,STEPPABLE,DESIGN_TIMING
+AN-OS02-013,B02,40,90,50,"P1(0,5) 到达 Q0，跑 [0,1)，rem=4，降 Q1",P1→Q1,Q0 空，Q1 P1,用完整片未完成就降级。,STEPPABLE,DESIGN_TIMING
+AN-OS02-013,B03,90,150,60,"P1 在 Q1 [1,3)，rem=2，降 Q2",P1→Q2,P2 于 t=2 到达 Q0,P2 在 Q0 高于 P1 的 Q1，应立即抢占。,STEPPABLE,DESIGN_TIMING
+AN-OS02-013,B04,150,200,50,"P2 Q0 [3,4)，rem=2，降 Q1",P2→Q1,P1 在 Q2 等待,P2 也只跑 1 就降级。,STEPPABLE,DESIGN_TIMING
+AN-OS02-013,B05,200,260,60,"P2 Q1 [4,6) 完成",P2 完成,P3 于 t=6 到达 Q0,P2 用满 Q1 的 2 完成。,STEPPABLE,DESIGN_TIMING
+AN-OS02-013,B06,260,310,50,"P3 Q0 [6,7)，rem=1，降 Q1",P3→Q1,P1 仍在 Q2,P3 继续降级。,STEPPABLE,DESIGN_TIMING
+AN-OS02-013,B07,310,360,50,"P3 Q1 [7,8) 完成",P3 完成,P1 在 Q2 等待,P3 完成。,STEPPABLE,DESIGN_TIMING
+AN-OS02-013,B08,360,420,60,t=8 提升：所有队列回 Q0,P1→Q0,P1 从 Q2 飞回 Q0,提升防止长作业饿死。,STEPPABLE,DESIGN_TIMING
+AN-OS02-013,B09,420,480,60,"P1 Q0 [8,9)，rem=1，降 Q1",P1→Q1,Q0 空,提升后仍按片长降级。,STEPPABLE,DESIGN_TIMING
+AN-OS02-013,B10,480,530,50,"P1 Q1 [9,10) 完成",P1 完成,全部完成,"C=(10,6,8)，avgW=2.0。",STEPPABLE,DESIGN_TIMING
+AN-OS02-013,B11,530,600,70,规则对照：关闭提升 B=0 → P1 等到最后,对照,P1 饿死风险,没有提升，长作业可能一直留在 Q2。,STEPPABLE,DESIGN_TIMING

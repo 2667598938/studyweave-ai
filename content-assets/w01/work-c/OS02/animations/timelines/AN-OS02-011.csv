@@ -1,0 +1,10 @@
+animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-OS02-011,B01,0,45,45,初始：P1(prio=3) 运行；P2(prio=1) 未到达,P1 运行,队列空,数值越小越高，还是越大越高？必须先声明。,STEPPABLE,DESIGN_TIMING
+AN-OS02-011,B02,45,100,55,t=2：P2 到达，prio=1 更高,比较,P2 进等待室,高优先级到达，会不会立刻抢占？,STEPPABLE,DESIGN_TIMING
+AN-OS02-011,B03,100,150,50,抢占：P1 保存上下文，P2 上 CPU,P2 运行,P1 回就绪,抢占式：更高优先级到达立即切换。,STEPPABLE,DESIGN_TIMING
+AN-OS02-011,B04,150,200,50,"P2 运行 [2,4) 完成",P2 完成,P1 等待 2,短高优先级作业先完成。,STEPPABLE,DESIGN_TIMING
+AN-OS02-011,B05,200,250,50,"P1 运行 [4,6) 完成",P1 完成,avgW=1.0,两个进程的平均等待 1.0。,STEPPABLE,DESIGN_TIMING
+AN-OS02-011,B06,250,310,60,切换方向：large=high，P1(3) > P2(1),P1 继续,P2 等待,方向翻转后，同一个数值含义相反。,STEPPABLE,DESIGN_TIMING
+AN-OS02-011,B07,310,380,70,老化：低优先级等待 1200 ms，prio 12→0,老化,计时条逐格减少,每 100 ms 提升一级，1200 ms 升到最高。,STEPPABLE,DESIGN_TIMING
+AN-OS02-011,B08,380,440,60,饥饿场景：持续高优先级到达,低优先级等待,等待条无限增长,静态优先级 + 持续高优先级到达 = 可能饥饿。,STEPPABLE,DESIGN_TIMING
+AN-OS02-011,B09,440,480,40,反转卡：H 等 L 释放锁，M 抢占 L,仅说明,H/L/M 三方,优先级反转需要锁；本参考模型不含锁，只作定性。,STEPPABLE,DESIGN_TIMING

@@ -1,0 +1,9 @@
+animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-OS02-010,B01,0,40,40,"初始：D4 P1(0,5)、P2(1,4)、P3(5,1)",t=0 仅 P1,R 柱初始 1.0,长作业会不会被短作业一直插队？,STEPPABLE,DESIGN_TIMING
+AN-OS02-010,B02,40,100,60,"P1 运行 [0,5)",P1 运行,P2 W 从 0 增到 4,t=0 只有 P1 到达，没有选择余地。,STEPPABLE,DESIGN_TIMING
+AN-OS02-010,B03,100,170,70,t=5 决策：算 R2、R3,决策点,R2=(4+4)/4=2.0；R3=(0+1)/1=1.0,长作业 P2 的响应比超过短作业 P3。,STEPPABLE,DESIGN_TIMING
+AN-OS02-010,B04,170,240,70,"选 P2 运行 [5,9)",P2 运行,R2 柱最高,等待项压过了运行时间的劣势。,STEPPABLE,DESIGN_TIMING
+AN-OS02-010,B05,240,300,60,"P3 运行 [9,10)",P3 运行,P3 完成,短作业最后运行，但没有被无限推迟。,STEPPABLE,DESIGN_TIMING
+AN-OS02-010,B06,300,350,50,结算：HRRN avgW=8/3≈2.667,完成,"W=(0,4,4)",HRRN 的平均等待比 SJF 高 1.0。,STEPPABLE,DESIGN_TIMING
+AN-OS02-010,B07,350,400,50,对照 SJF：P1→P3→P2，avgW=5/3≈1.667,对照,SJF 更小,HRRN 不是“更好的 SJF”，是不同目标。,STEPPABLE,DESIGN_TIMING
+AN-OS02-010,B08,400,420,20,边界：无限到达下无饥饿只有直觉论证,说明,有限集可证,不要把“无饥饿”无条件推广。,STEPPABLE,DESIGN_TIMING

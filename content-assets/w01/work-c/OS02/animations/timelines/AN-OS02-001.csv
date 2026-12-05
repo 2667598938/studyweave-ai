@@ -1,0 +1,10 @@
+animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-OS02-001,B01,0,20,20,初始：N=0，PCB 链表为空,ABSENT,N=0；空链表,进程的“身份证”放在用户空间还是内核空间？,STEPPABLE,DESIGN_TIMING
+AN-OS02-001,B02,20,60,40,创建 P1：分配 PCB、写入五类字段,READY,N=1；P1 节点高亮五类字段,创建先分配 PCB，再装入映像；PCB 不在用户地址空间。,STEPPABLE,DESIGN_TIMING
+AN-OS02-001,B03,60,120,60,创建 P2、P3,READY,N=3；链表 3 节点,每建一个进程就多一份常驻内核开销。,STEPPABLE,DESIGN_TIMING
+AN-OS02-001,B04,120,160,40,调度 P1,RUNNING,N=3；P1 变绿,被调度只是状态字段改变，PCB 不搬家。,STEPPABLE,DESIGN_TIMING
+AN-OS02-001,B05,160,220,60,P1 请求磁盘读，阻塞,BLOCKED,N=3；P1 变琥珀色，仍在链表,阻塞时 PCB 会消失吗？不会，否则无法被唤醒。,STEPPABLE,DESIGN_TIMING
+AN-OS02-001,B06,220,280,60,磁盘中断完成，P1 唤醒,READY,N=3；P1 回到就绪,唤醒只到就绪，不直接运行。,STEPPABLE,DESIGN_TIMING
+AN-OS02-001,B07,280,320,40,P1 退出，成为僵尸,ZOMBIE,N=3；P1 变灰，PCB 仍在,exit 回收内存与文件，但 PCB 与退出状态保留。,STEPPABLE,DESIGN_TIMING
+AN-OS02-001,B08,320,345,25,父进程 wait 读取退出状态,RECLAIMED,N=2；P1 节点删除，空位显示,回收发生在 wait 成功时；孤儿由收养进程 wait。,STEPPABLE,DESIGN_TIMING
+AN-OS02-001,B09,345,360,15,结算：容量公式与余量,—,N=3→2；公式面板,N_max=floor(K/(s+k))，剩余 4 KiB 不足以再放一个进程。,STEPPABLE,DESIGN_TIMING

@@ -1,0 +1,10 @@
+animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-OS02-015,B01,0,45,45,初始：双核空轨，任务 5/5/3/1，下界 7,空,load0=load1=0,两个核，总负载 14，理论下界 7；能刚好 7 吗？,STEPPABLE,DESIGN_TIMING
+AN-OS02-015,B02,45,110,65,"尝试 A：{5,1}=6 与 {5,3}=8",makespan 8,load 6/8,差距 2，8 大于下界 7。,STEPPABLE,DESIGN_TIMING
+AN-OS02-015,B03,110,170,60,"尝试 B：{5,5}=10 与 {3,1}=4",makespan 10,load 10/4,把两个长任务放一起更糟。,STEPPABLE,DESIGN_TIMING
+AN-OS02-015,B04,170,230,60,"尝试 C：{5,3}=8 与 {5,1}=6",makespan 8,load 8/6,最优仍是 8；下界 7 不可达。,STEPPABLE,DESIGN_TIMING
+AN-OS02-015,B05,230,290,60,枚举小规模分配，证明 8 最优,最优 8,所有划分,下界不是保证可达；要构造/枚举。,STEPPABLE,DESIGN_TIMING
+AN-OS02-015,B06,290,350,60,Amdahl：s=0.2，N=1/2/4/8/16,曲线,1/1.25/2.5/4/5,N=4 加速 2.5；上限 5。,STEPPABLE,DESIGN_TIMING
+AN-OS02-015,B07,350,410,60,双核不是 2 倍：并行比例与串行瓶颈,说明,"s=0.2,N=2→1.667",两个核理论上限 1/0.2=5，但 N=2 只有 1.667。,STEPPABLE,DESIGN_TIMING
+AN-OS02-015,B08,410,470,60,缓存亲和：任务固定在核上 vs 迁移,定性,热缓存/负载均衡,迁移能均衡负载，但可能丢失缓存热度。,STEPPABLE,DESIGN_TIMING
+AN-OS02-015,B09,470,540,70,结算：下界、最优、加速比三张卡,结算,8 / 2.5 / 5,分配看 makespan，加速看 Amdahl，两个问题不要混。,STEPPABLE,DESIGN_TIMING

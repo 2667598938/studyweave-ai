@@ -1,0 +1,12 @@
+animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-OS02-002,B01,0,25,25,初始：令牌在 new,new,"ready_n=0, running_n=0",新建进程还没有进入就绪队列。,STEPPABLE,DESIGN_TIMING
+AN-OS02-002,B02,25,60,35,创建 → 就绪,ready,ready_n=1,创建完成后置就绪，等待调度。,STEPPABLE,DESIGN_TIMING
+AN-OS02-002,B03,60,95,35,调度 → 运行,running,"ready_n=0, running_n=1",调度器只从就绪队列取进程。,STEPPABLE,DESIGN_TIMING
+AN-OS02-002,B04,95,140,45,时间片到期 → 就绪,ready,"ready_n=1, running_n=0",时间片到期是抢占，不是阻塞。,STEPPABLE,DESIGN_TIMING
+AN-OS02-002,B05,140,185,45,请求磁盘 I/O → 阻塞,blocked,"ready_n=1, running_n=0",主动请求 I/O 才进入阻塞。,STEPPABLE,DESIGN_TIMING
+AN-OS02-002,B06,185,230,45,磁盘中断完成 → 就绪,ready,ready_n=2,唤醒只到就绪，不直接运行。,STEPPABLE,DESIGN_TIMING
+AN-OS02-002,B07,230,270,40,再次调度 → 运行,running,ready_n=1,被唤醒的进程要重新排队。,STEPPABLE,DESIGN_TIMING
+AN-OS02-002,B08,270,310,40,exit → 终止,terminated,"ready_n=1, running_n=0",运行态可直接终止。,STEPPABLE,DESIGN_TIMING
+AN-OS02-002,B09,310,360,50,非法试探：blocked → running,blocked（拒绝）,轨迹不变,调度器不会从阻塞队列取人；这条边非法。,STEPPABLE,DESIGN_TIMING
+AN-OS02-002,B10,360,430,70,七态切换：挂起就绪/挂起阻塞,ready-susp,ready_n 减 1，suspend_n 加 1,挂起是映像换出，不改变等待原因。,STEPPABLE,DESIGN_TIMING
+AN-OS02-002,B11,430,480,50,激活回就绪,ready,ready_n 加 1，suspend_n 减 1,激活只是换入，仍需排队。,STEPPABLE,DESIGN_TIMING

@@ -1,0 +1,9 @@
+animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-OS02-007,B01,0,40,40,初始：后备 5、就绪 0、挂起 0,静止,backlog=5,谁决定哪个作业能进内存？,STEPPABLE,DESIGN_TIMING
+AN-OS02-007,B02,40,100,60,高级调度：J1 调入内存并创建进程,J1 就绪,"backlog=4, ready=1",高级调度管“进不进内存”，不是“谁拿 CPU”。,STEPPABLE,DESIGN_TIMING
+AN-OS02-007,B03,100,150,50,低级调度：J1 上 CPU,J1 运行,ready=0,低级调度才决定当前谁运行。,STEPPABLE,DESIGN_TIMING
+AN-OS02-007,B04,150,210,60,内存紧张：中级调度换出 J2,J2 挂起,ready 减 1，suspend 加 1,中级调度管换出/换入，频率介于两者之间。,STEPPABLE,DESIGN_TIMING
+AN-OS02-007,B05,210,260,50,内存缓解：激活 J2,J2 就绪,suspend 减 1，ready 加 1,激活后仍要排队，不直接运行。,STEPPABLE,DESIGN_TIMING
+AN-OS02-007,B06,260,320,60,时间片到期：低级调度选 J3,J3 运行,ready 减 1,时间片到期是低级调度的触发点之一。,STEPPABLE,DESIGN_TIMING
+AN-OS02-007,B07,320,380,60,指标窗口结算：T=10 s、N=20、B=8 s,结算,U=80%，X=2 作业/s,利用率看忙时间，吞吐量看完成数，两个口径。,STEPPABLE,DESIGN_TIMING
+AN-OS02-007,B08,380,420,40,扣除 0.4 s 切换：有效利用率 76%,结算,U_eff=76%,“忙”不一定等于“有效计算”。,STEPPABLE,DESIGN_TIMING

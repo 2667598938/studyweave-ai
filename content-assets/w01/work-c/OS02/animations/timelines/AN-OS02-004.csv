@@ -1,0 +1,10 @@
+animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-OS02-004,B01,0,40,40,初始：k=3，c=0，head=tail=0,空,c=0；空槽 3,缓冲空时，接收会怎样？,STEPPABLE,DESIGN_TIMING
+AN-OS02-004,B02,40,100,60,send 1：c=1,部分满,c=1；槽 1 亮,发送一条，占用一个槽。,STEPPABLE,DESIGN_TIMING
+AN-OS02-004,B03,100,160,60,send 2：c=2,部分满,c=2；槽 2 亮,还有 1 个空槽。,STEPPABLE,DESIGN_TIMING
+AN-OS02-004,B04,160,220,60,send 3：c=3,满,c=3；空槽 0,再发一条会阻塞吗？,STEPPABLE,DESIGN_TIMING
+AN-OS02-004,B05,220,300,80,send 4：阻塞,满,c=3；生产者琥珀色,c=k，阻塞发送必须睡眠，不能覆盖。,STEPPABLE,DESIGN_TIMING
+AN-OS02-004,B06,300,370,70,receive 1：c=2,部分满,c=2；tail 前移,取走一条，出现 1 个空槽；生产者仍未被调度。,STEPPABLE,DESIGN_TIMING
+AN-OS02-004,B07,370,440,70,receive 2：c=1，唤醒生产者,部分满,c=1；生产者转绿,两次接收后 c=1，发送条件满足。,STEPPABLE,DESIGN_TIMING
+AN-OS02-004,B08,440,500,60,send 4、send 5：c=3,满,c=3；槽全亮,被唤醒的生产者补发两条，缓冲再次满。,STEPPABLE,DESIGN_TIMING
+AN-OS02-004,B09,500,540,40,结算：阶梯图与不变量,—,0≤c≤k；阻塞点标红,终态 c=3；第 4 次发送是首次阻塞。,STEPPABLE,DESIGN_TIMING

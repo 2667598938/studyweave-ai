@@ -1,0 +1,9 @@
+animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-OS02-008,B01,0,30,30,初始：D1 四进程同时到达，队列 P1–P4,P1 队首,W 全 0,先来先服务公平吗？,STEPPABLE,DESIGN_TIMING
+AN-OS02-008,B02,30,90,60,"P1 运行 [0,8)",P1 运行,P2/P3/P4 等待条增长,长作业占队首，后面的短作业只能等。,STEPPABLE,DESIGN_TIMING
+AN-OS02-008,B03,90,140,50,"P2 运行 [8,12)",P2 运行,P2 W=8；P3/P4 继续等,P2 等了 8 个时间单位。,STEPPABLE,DESIGN_TIMING
+AN-OS02-008,B04,140,180,40,"P3 运行 [12,14)",P3 运行,P3 W=12,短作业 P3 只运行 2，却等了 12。,STEPPABLE,DESIGN_TIMING
+AN-OS02-008,B05,180,215,35,"P4 运行 [14,15)",P4 运行,P4 W=14,P4 运行 1，等了 14；护航效应最明显。,STEPPABLE,DESIGN_TIMING
+AN-OS02-008,B06,215,260,45,"结算：C=(8,12,14,15)，W=(0,8,12,14)",完成,avgW=8.5；avgT=12.25,平均等待 8.5，平均周转 12.25。,STEPPABLE,DESIGN_TIMING
+AN-OS02-008,B07,260,310,50,对照 SJF：P4→P3→P2→P1,SJF 完成,SJF avgW=2.75,同一组数据，SJF 把平均等待降到 2.75。,STEPPABLE,DESIGN_TIMING
+AN-OS02-008,B08,310,360,50,反例：错峰到达 D2 的 FCFS,D2 完成,avgW=4.75,FCFS 并非总是很差；要看到达与长度分布。,STEPPABLE,DESIGN_TIMING

@@ -1,0 +1,10 @@
+animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-OS02-009,B01,0,45,45,初始：FCFS 顺序 P1(8) 在 P2(4) 前,逆序,等待和 8+...,长作业在前、短作业在后，总等待能降吗？,STEPPABLE,DESIGN_TIMING
+AN-OS02-009,B02,45,120,75,取相邻 i=P1(8)、j=P2(4),选中,"p_i=8, p_j=4, t=0",只看这一对：交换后谁等得更少？,STEPPABLE,DESIGN_TIMING
+AN-OS02-009,B03,120,200,80,交换动画：j 移到 i 前,交换中,sumW 从 8 降到 4,交换后等待和减少 p_i−p_j。,STEPPABLE,DESIGN_TIMING
+AN-OS02-009,B04,200,270,70,继续消除逆序：P3(2)、P4(1) 前移,多次交换,逆序逐个消失,不断把更短的作业前移，直到完全升序。,STEPPABLE,DESIGN_TIMING
+AN-OS02-009,B05,270,340,70,SJF 甘特图 0–1–3–7–15,最优,"W=(0,1,3,7)，avg=2.75",同时到达时，升序使平均等待最小。,STEPPABLE,DESIGN_TIMING
+AN-OS02-009,B06,340,420,80,对照 FCFS：8.5 vs 2.75,对照,差距 5.75,差距全部来自队首长作业的等待面积。,STEPPABLE,DESIGN_TIMING
+AN-OS02-009,B07,420,500,80,错峰反例 D2：SJF 4.0，SRTF 3.0,条件失效,SRTF 抢占更优,SJF 只在同时到达时最优；错峰时它看不见未来。,STEPPABLE,DESIGN_TIMING
+AN-OS02-009,B08,500,560,60,指数平均预测 τ=αt+(1−α)τ,预测,"τ1=10,t1=6,α=0.5→8",真实系统不知道运行时间，只能预测。,STEPPABLE,DESIGN_TIMING
+AN-OS02-009,B09,560,600,40,结算：条件清单,—,同时/已知/非抢占/单CPU/无I/O,五个条件缺一，最优性结论就可能失效。,STEPPABLE,DESIGN_TIMING

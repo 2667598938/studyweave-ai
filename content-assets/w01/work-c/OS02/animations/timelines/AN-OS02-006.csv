@@ -1,0 +1,10 @@
+animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-OS02-006,B01,0,35,35,A 在用户态运行,RUN_A,q=10；c=0.2,先分清：中断只是进入内核，不一定要换进程。,STEPPABLE,DESIGN_TIMING
+AN-OS02-006,B02,35,70,35,时钟中断，模式切换到内核,MODE_SWITCH,当前进程仍是 A,中断处理仍属于 A 的上下文。,STEPPABLE,DESIGN_TIMING
+AN-OS02-006,B03,70,120,50,保存 A 的寄存器到 PCB A,SAVE_A,PC/PSW/SP/通用寄存器写入 A,保存的是“以后能继续 A”的最小状态。,STEPPABLE,DESIGN_TIMING
+AN-OS02-006,B04,120,160,40,调度器选择 B,SCHEDULE,就绪队列：A、B,调度是选谁，切换是执行。,STEPPABLE,DESIGN_TIMING
+AN-OS02-006,B05,160,210,50,从 PCB B 恢复寄存器,RESTORE_B,B 的 PC 指向其下一条指令,恢复后 B 才能继续。,STEPPABLE,DESIGN_TIMING
+AN-OS02-006,B06,210,250,40,切换到 B 的地址空间，TLB 失效,TLB_FLUSH,页表基址更换；TLB 清空,进程切换比线程切换多这一步。,STEPPABLE,DESIGN_TIMING
+AN-OS02-006,B07,250,300,50,B 在用户态运行,RUN_B,时间条进入下一片,一个时间片 10 ms，切换 0.2 ms。,STEPPABLE,DESIGN_TIMING
+AN-OS02-006,B08,300,330,30,拖动 q 到 1 ms,参数变更,U=1/1.2=83.33%；η=16.67%,时间片变小，开销占比上升，但不是线性翻倍。,STEPPABLE,DESIGN_TIMING
+AN-OS02-006,B09,330,360,30,反解 q_min 与结算,—,α=5%→3.8 ms；α=2%→9.8 ms,开销上限不是口号，可以反算最小时间片。,STEPPABLE,DESIGN_TIMING

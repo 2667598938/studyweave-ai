@@ -1,0 +1,8 @@
+animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-OS02-005,B01,0,50,50,初始：多对一，T1–T4→K1→CPU0,4 用户线程、1 内核线程,runnable={T1..T4}；并行度 1,四个用户线程，内核只看到一个调度实体。,STEPPABLE,DESIGN_TIMING
+AN-OS02-005,B02,50,120,70,T1 发起阻塞磁盘读,K1 阻塞，整个进程阻塞,runnable=∅；CPU0 空闲,多对一下，一个线程阻塞，整个进程停摆。,STEPPABLE,DESIGN_TIMING
+AN-OS02-005,B03,120,190,70,切换到一对一：T1–T4 各配 K1–K4,4 内核线程,"runnable={T2,T3,T4}；并行度 min(4,2)=2",一对一：只有 T1 的 KLT 阻塞，其他线程继续。,STEPPABLE,DESIGN_TIMING
+AN-OS02-005,B04,190,260,70,一对一下 T1 阻塞,T1 阻塞，T2–T4 可运行,CPU0/CPU1 各跑一个,阻塞范围从“整进程”缩小到“单线程”。,STEPPABLE,DESIGN_TIMING
+AN-OS02-005,B05,260,330,70,"切换到多对多：m=4,n=2",4 用户线程映射到 2 内核线程,runnable=3 用户线程，内核可运行 1,多对多受内核线程数限制，并行度不是 m。,STEPPABLE,DESIGN_TIMING
+AN-OS02-005,B06,330,400,70,T1 阻塞，另一个 KLT 继续,3 用户线程可运行，1 KLT 可用,并行度 1,m:n 下阻塞不会全停，但可运行数受 n 限制。,STEPPABLE,DESIGN_TIMING
+AN-OS02-005,B07,400,480,80,内存占用对照：每线程一进程 vs 同进程多线程,512800 KiB vs 106504 KiB,比值 4.8148,共享映像与页表带来约 4.8 倍差距，差距不在栈。,STEPPABLE,DESIGN_TIMING
