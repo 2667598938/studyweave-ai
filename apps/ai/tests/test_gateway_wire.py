@@ -20,7 +20,7 @@ from starlette.requests import ClientDisconnect
 from studyweave_ai.attempt_outbox import SQLiteAttemptOutbox
 from studyweave_ai.chat_usage import CacheReadMode, ChatTextUsageProfile
 from studyweave_ai.gateway_http import GatewayPrincipal, PublicModel, create_isolated_gateway
-from studyweave_ai.gateway_request import AttemptStatus, PreparedTextStream, ProviderStream, SendPermit
+from studyweave_ai.gateway_request import AttemptStatus, CoreEvidenceReceipt, PreparedTextStream, ProviderStream, SendPermit
 from studyweave_ai.routing import (
     Deployment, ExecutionKind, ModelRouter, PriceCeiling, Qualification, RoutePolicy,
     RouteRequest, RouteScope, RoutingOffer,
@@ -238,6 +238,20 @@ class GatewayWireTest(unittest.TestCase):
                 else:
                     self.assertNotIn(b"[DONE]", body)
                     self.assertIn(b"attempt_requires_reconciliation", body)
+
+    def test_quality_waiver_finishes_accounting_without_a_success_event(self):
+        class WaivedCore(_Core):
+            def record_attempt(self, evidence):
+                self.recordings.append(evidence)
+                return CoreEvidenceReceipt.FINAL_WITHOUT_DELIVERY
+
+        core = WaivedCore()
+        transport = _ScriptedTransport(core)
+        messages = asyncio.run(self._asgi_exchange(core, transport))
+        body = b"".join(message.get("body", b"") for message in messages)
+        self.assertIn(b"delivery_unavailable", body)
+        self.assertNotIn(b"[DONE]", body)
+        self.assertEqual((len(core.recordings), transport.opened, transport.closed), (1, 1, 1))
 
     async def _send_disconnect(self, failing_message):
         core = _Core()

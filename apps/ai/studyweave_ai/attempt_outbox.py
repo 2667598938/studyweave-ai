@@ -11,7 +11,7 @@ import sqlite3
 
 from .chat_stream import ChatStreamEvidence, StreamIssue
 from .chat_usage import ChatTextCounters, ChatUsageEvidence, UsageIssue
-from .gateway_request import AttemptEvidence, AttemptProposal, AttemptStatus, CoreSendAuthority, SendPermit
+from .gateway_request import AttemptEvidence, AttemptProposal, AttemptStatus, CoreEvidenceReceipt, CoreSendAuthority, SendPermit
 from .routing import AttemptFailure, Candidate, Deployment, DispatchOutcome, FailureCode, PriceCeiling, Reason
 from .routing import RouteDecision, RouteRequest, RouteScope
 
@@ -21,6 +21,7 @@ class ReceiptState(StrEnum):
     PENDING = "PENDING"
     UNKNOWN = "UNKNOWN"
     CONFIRMED = "CONFIRMED"
+    FINAL_WITHOUT_DELIVERY = "FINAL_WITHOUT_DELIVERY"
     CONFLICT = "CONFLICT"
 
 
@@ -169,17 +170,24 @@ class SQLiteAttemptOutbox:
         with self._write() as db:
             return EvidenceReceipt(attempt_id, permit_ref, ReceiptState(self._lookup(db, attempt_id, permit_ref)["state"]))
 
-    def deliver(self, attempt_id: str, permit_ref: str, authority: CoreSendAuthority) -> bool:
+    def deliver(self, attempt_id: str, permit_ref: str, authority: CoreSendAuthority) -> bool | CoreEvidenceReceipt:
         """Replay immutable evidence. A lost response is not a settlement receipt."""
         key = (attempt_id, permit_ref)
         with self._write() as db:
             row = self._lookup(db, *key)
+        if row["state"] == ReceiptState.FINAL_WITHOUT_DELIVERY:
+            return CoreEvidenceReceipt.FINAL_WITHOUT_DELIVERY
         if row["state"] == ReceiptState.CONFIRMED or row["evidence_json"] is None:
             return row["state"] == ReceiptState.CONFIRMED
         evidence = _decode(row["permit_json"], row["evidence_json"])
         try:
-            confirmed = authority.record_attempt(evidence) is True
-            state = ReceiptState.CONFIRMED if confirmed and evidence.status is AttemptStatus.USAGE_RECORDED else ReceiptState.PENDING
+            outcome = authority.record_attempt(evidence)
+            state = ReceiptState.PENDING
+            if evidence.status is AttemptStatus.USAGE_RECORDED:
+                if outcome is True:
+                    state = ReceiptState.CONFIRMED
+                elif outcome is CoreEvidenceReceipt.FINAL_WITHOUT_DELIVERY:
+                    state = ReceiptState.FINAL_WITHOUT_DELIVERY
         except OSError:
             state = ReceiptState.UNKNOWN
         except ValueError:
@@ -189,10 +197,13 @@ class SQLiteAttemptOutbox:
         with self._write() as db:
             db.execute(
                 """UPDATE gateway_attempt_outbox SET state = ?, deliveries = deliveries + 1
-                   WHERE attempt_id = ? AND permit_ref = ? AND state != ?""",
-                (state, *key, ReceiptState.CONFIRMED),
+                   WHERE attempt_id = ? AND permit_ref = ? AND state NOT IN (?, ?)""",
+                (state, *key, ReceiptState.CONFIRMED, ReceiptState.FINAL_WITHOUT_DELIVERY),
             )
-            return self._lookup(db, *key)["state"] == ReceiptState.CONFIRMED
+            final_state = self._lookup(db, *key)["state"]
+            if final_state == ReceiptState.FINAL_WITHOUT_DELIVERY:
+                return CoreEvidenceReceipt.FINAL_WITHOUT_DELIVERY
+            return final_state == ReceiptState.CONFIRMED
 
     def recover(self, authority: CoreSendAuthority, *, limit: int = 100) -> tuple[EvidenceReceipt, ...]:
         """Re-submit saved observations only; never re-claim permits or call a model."""

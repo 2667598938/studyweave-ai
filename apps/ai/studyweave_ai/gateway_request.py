@@ -55,6 +55,11 @@ class AttemptStatus(StrEnum):
     SEND_DENIED = "SEND_DENIED"
     AWAIT_RECONCILIATION = "AWAIT_RECONCILIATION"
     USAGE_RECORDED = "USAGE_RECORDED"
+    FINALIZED_WITHOUT_DELIVERY = "FINALIZED_WITHOUT_DELIVERY"
+
+
+class CoreEvidenceReceipt(StrEnum):
+    FINAL_WITHOUT_DELIVERY = "FINAL_WITHOUT_DELIVERY"
 
 
 @dataclass(frozen=True)
@@ -79,7 +84,7 @@ class CoreSendAdmission(Protocol):
 
 
 class CoreSendAuthority(CoreSendAdmission, Protocol):
-    def record_attempt(self, evidence: AttemptEvidence) -> bool:
+    def record_attempt(self, evidence: AttemptEvidence) -> bool | CoreEvidenceReceipt:
         """Idempotently confirm settlement; normalize missing replies to OSError."""
         ...
 
@@ -93,7 +98,7 @@ class AttemptEvidenceOutbox(Protocol):
         """Durably record an immutable provider observation."""
         ...
 
-    def deliver(self, attempt_id: str, permit_ref: str, authority: CoreSendAuthority) -> bool:
+    def deliver(self, attempt_id: str, permit_ref: str, authority: CoreSendAuthority) -> bool | CoreEvidenceReceipt:
         """Deliver staged evidence without touching provider transport."""
         ...
 
@@ -206,7 +211,9 @@ class OpenTextAttempt:
             pass
         finally:
             settled = self._record(outcome)
-        if outcome.status is AttemptStatus.USAGE_RECORDED and not settled:
+        if settled is CoreEvidenceReceipt.FINAL_WITHOUT_DELIVERY:
+            outcome = AttemptResult(AttemptStatus.FINALIZED_WITHOUT_DELIVERY, evidence=outcome.evidence)
+        elif outcome.status is AttemptStatus.USAGE_RECORDED and not settled:
             outcome = AttemptResult(AttemptStatus.AWAIT_RECONCILIATION, evidence=outcome.evidence)
         yield outcome
 
@@ -225,6 +232,6 @@ class OpenTextAttempt:
     def _observation(self, outcome: AttemptResult) -> AttemptEvidence:
         return AttemptEvidence(self._grant, self._provider_request_id, outcome.status, outcome.evidence)
 
-    def _record(self, outcome: AttemptResult) -> bool:
+    def _record(self, outcome: AttemptResult) -> bool | CoreEvidenceReceipt:
         self._outbox.stage(self._observation(outcome))
         return self._outbox.deliver(self._grant.proposal.attempt_id, self._grant.permit_ref, self._authority)

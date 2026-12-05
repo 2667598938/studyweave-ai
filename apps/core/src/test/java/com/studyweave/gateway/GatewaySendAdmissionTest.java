@@ -25,10 +25,12 @@ import java.util.concurrent.TimeUnit;
 import static org.assertj.core.api.Assertions.assertThat;
 
 @SpringBootTest(classes = StudyweaveA0Application.class, webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
-        properties = "studyweave.gateway-admission.service-key=isolated_gateway_shared_key_1234567890")
-@ActiveProfiles({"a1", "gateway-admission"})
+        properties = {"studyweave.gateway-admission.service-key=isolated_gateway_shared_key_1234567890",
+                "studyweave.yc-settlement.service-key=isolated_yc_adjudication_key_1234567890"})
+@ActiveProfiles({"a1", "gateway-admission", "yc-settlement"})
 class GatewaySendAdmissionTest {
     private static final String SERVICE_KEY = "isolated_gateway_shared_key_1234567890";
+    private static final String BILLING_KEY = "isolated_yc_adjudication_key_1234567890";
     private static final String DISPATCH = "a".repeat(64);
     private static final String CANONICAL = "b".repeat(64);
     private static final String WIRE = "c".repeat(64);
@@ -382,6 +384,118 @@ class GatewaySendAdmissionTest {
         assertThat(ycAmount("wallet-lot", "available_yc")).isEqualTo(5);
     }
 
+    @Test
+    void adjudicatedChargeUsesOriginalOrdinalsAndRoundsOnce() throws Exception {
+        prepareCharge(6);
+        String digest = stageVerifiedUsage();
+        assertThat(finalizeCharge("decision", digest, BILLING_KEY).getStatusCode().value()).isEqualTo(202);
+        authorizeCharge("decision", "VERIFIED_DELIVERY", digest);
+        assertThat(finalizeCharge("decision", digest, SERVICE_KEY).getStatusCode().value()).isEqualTo(401);
+        assertThat(finalizeCharge("decision", "d".repeat(64), BILLING_KEY).getStatusCode().value()).isEqualTo(409);
+
+        var responses = race(() -> finalizeCharge("decision", digest, BILLING_KEY),
+                () -> finalizeCharge("decision", digest, BILLING_KEY));
+        assertThat(responses).extracting(response -> response.getStatusCode().value()).containsExactly(200, 200);
+        assertThat(responses.getFirst().getBody()).isEqualTo(responses.getLast().getBody());
+        JsonNode receipt = responses.getFirst().getBody().path("receipt");
+        assertThat(receipt.path("base_yc").asText()).isEqualTo("3");
+        assertThat(receipt.path("charged_yc").asText()).isEqualTo("3");
+        assertThat(receipt.path("returned_yc").asText()).isEqualTo("3");
+        assertThat(ycAmount("lot-z-early", "consumed_yc")).isEqualTo(2);
+        assertThat(ycAmount("lot-a-never", "consumed_yc")).isEqualTo(1);
+        assertThat(ycAmount("lot-a-never", "available_yc")).isEqualTo(7);
+        assertThat(ycAmount("lot-a-never", "execution_held_yc")).isZero();
+        assertThat(journaled("first", "EXECUTION_DEBIT")).isEqualTo(3);
+        assertThat(journaled("first", "RELEASE_AVAILABLE")).isEqualTo(3);
+        assertThat(finalizeCharge("other-decision", digest, BILLING_KEY).getStatusCode().value()).isEqualTo(409);
+
+        JsonNode meteringReplay = postUsage(usage("first", "one")).getBody();
+        assertThat(meteringReplay.path("user_charge_state").asText()).isEqualTo("SETTLED");
+        assertThat(meteringReplay.path("user_charged_yc").asText()).isEqualTo("3");
+        assertThat(meteringReplay.path("user_quality_outcome").asText()).isEqualTo("VERIFIED_DELIVERY");
+        assertThat(amount("root", "settled")).isEqualByComparingTo("0.90");
+    }
+
+    @Test
+    void chargeCapAppliesEvenWhenPlatformCostExceededItsOwnReserve() {
+        wallet(actor);
+        lot(actor, "only", "lot", "LOCAL_MODEL", "standard", 10, null, false);
+        budget("root", "3");
+        permit("first", "0.70", 1, "root");
+        ycTerms("first", actor, "standard");
+        String digest = stageVerifiedUsage();
+        authorizeCharge("decision", "VERIFIED_DELIVERY", digest);
+        JsonNode receipt = finalizeCharge("decision", digest, BILLING_KEY).getBody().path("receipt");
+        assertThat(receipt.path("base_yc").asText()).isEqualTo("3");
+        assertThat(receipt.path("cap_waived_yc").asText()).isEqualTo("2");
+        assertThat(receipt.path("charged_yc").asText()).isEqualTo("1");
+        assertThat(amount("root", "overage")).isEqualByComparingTo("0.20");
+    }
+
+    @Test
+    void qualityWaiverExpiresTheUnusedPortionOfTheOriginalFiniteLot() throws Exception {
+        prepareCharge(6);
+        jdbc.update("""
+                UPDATE yc_lots SET expires_at=UTC_TIMESTAMP(6)+INTERVAL 5 SECOND
+                WHERE account_id=? AND lot_id='lot-z-early'
+                """, actor);
+        String digest = stageVerifiedUsage();
+        authorizeCharge("decision", "PLATFORM_NO_USABLE_RESULT", digest);
+        long deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(7);
+        while (Boolean.FALSE.equals(jdbc.queryForObject("""
+                SELECT original_expiry<=UTC_TIMESTAMP(6) FROM yc_execution_allocations
+                WHERE execution_id=? AND ordinal=1
+                """, Boolean.class, ref("execution-first")))) {
+            if (System.nanoTime() >= deadline) throw new AssertionError("Isolated lot did not expire");
+            Thread.sleep(50);
+        }
+        JsonNode result = finalizeCharge("decision", digest, BILLING_KEY).getBody();
+        assertThat(result.path("outcome").asText()).isEqualTo("SETTLED");
+        JsonNode receipt = result.path("receipt");
+        assertThat(receipt.path("charged_yc").asText()).isEqualTo("0");
+        assertThat(receipt.path("quality_waived_yc").asText()).isEqualTo("3");
+        assertThat(receipt.path("expired_yc").asText()).isEqualTo("2");
+        assertThat(receipt.path("returned_yc").asText()).isEqualTo("4");
+        assertThat(ycAmount("lot-z-early", "expired_yc")).isEqualTo(2);
+        assertThat(ycAmount("lot-z-early", "consumed_yc")).isZero();
+        assertThat(journaled("first", "RELEASE_EXPIRED")).isEqualTo(2);
+        assertThat(postUsage(usage("first", "one")).getBody().path("user_quality_outcome").asText())
+                .isEqualTo("PLATFORM_NO_USABLE_RESULT");
+    }
+
+    @Test
+    void conflictingPlatformEvidenceOrChangedUserRatesKeepsTheOriginalHold() {
+        prepareCharge(6);
+        String digest = stageVerifiedUsage();
+        authorizeCharge("decision", "VERIFIED_DELIVERY", digest);
+        jdbc.update("UPDATE yc_charge_quotes SET output_micro_yc=500000 WHERE permit_ref=?", ref("first"));
+        assertThat(finalizeCharge("decision", digest, BILLING_KEY).getStatusCode().value()).isEqualTo(409);
+        jdbc.update("UPDATE yc_charge_quotes SET output_micro_yc=600000 WHERE permit_ref=?", ref("first"));
+        var conflicting = usage("first", "one");
+        conflicting.put("provider_response_ref", "other-reply");
+        assertThat(postUsage(conflicting).getStatusCode().value()).isEqualTo(409);
+        assertThat(finalizeCharge("decision", digest, BILLING_KEY).getStatusCode().value()).isEqualTo(409);
+        assertThat(journaled("first", "EXECUTION_DEBIT")).isZero();
+        assertThat(ycAmount("lot-z-early", "execution_held_yc")).isEqualTo(2);
+    }
+
+    @Test
+    void failedLaterLotRollsBackDebitJournalAndReceipt() {
+        prepareCharge(6);
+        String digest = stageVerifiedUsage();
+        authorizeCharge("decision", "VERIFIED_DELIVERY", digest);
+        jdbc.update("""
+                UPDATE yc_lots SET execution_held_yc=execution_held_yc-1,available_yc=available_yc+1
+                WHERE account_id=? AND lot_id='lot-a-never'
+                """, actor);
+        assertThat(finalizeCharge("decision", digest, BILLING_KEY).getStatusCode().value()).isEqualTo(500);
+        assertThat(ycAmount("lot-z-early", "execution_held_yc")).isEqualTo(2);
+        assertThat(ycAmount("lot-z-early", "consumed_yc")).isZero();
+        assertThat(journaled("first", "EXECUTION_DEBIT")).isZero();
+        assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM yc_charge_receipts WHERE execution_id=?",
+                Integer.class, ref("execution-first"))).isZero();
+    }
+
     private java.util.List<ResponseEntity<JsonNode>> race(Callable<ResponseEntity<JsonNode>> first,
                                                           Callable<ResponseEntity<JsonNode>> second) throws Exception {
         var ready = new CountDownLatch(2);
@@ -488,6 +602,11 @@ class GatewaySendAdmissionTest {
                 VALUES ('test',?,?,?,'STUDENT_LEARNING','LOCAL_MODEL',?,UTC_TIMESTAMP(6)-INTERVAL 1 HOUR,
                     UTC_TIMESTAMP(6)+INTERVAL 10 MINUTE,'AUTHORIZED')
                 """, ref(permit), account, ref("terms-" + permit), path);
+        jdbc.update("""
+                INSERT INTO yc_charge_quotes(environment,permit_ref,price_path_ref,rate_version,billing_rule,
+                    input_micro_yc,cache_micro_yc,output_micro_yc)
+                VALUES ('test',?,?,'fixture-yc-rate-r1','UNADJUSTED_TEXT_R1',400000,50000,600000)
+                """, ref(permit), path);
     }
 
     private void lot(String account, String grant, String lot, String scope, String path, long amount,
@@ -505,15 +624,56 @@ class GatewaySendAdmissionTest {
     }
 
     private long ycAmount(String lot, String column) {
-        assertThat(column).isIn("available_yc", "execution_held_yc", "consumed_yc");
+        assertThat(column).isIn("available_yc", "execution_held_yc", "consumed_yc", "expired_yc");
         return jdbc.queryForObject("SELECT " + column + " FROM yc_lots WHERE environment='test' AND account_id=? AND lot_id=?",
                 Long.class, actor, lot);
     }
 
     private long journaled(String id) {
+        return journaled(id, "EXECUTION_HOLD");
+    }
+
+    private long journaled(String id, String kind) {
         return jdbc.queryForObject("""
-                SELECT COALESCE(SUM(amount_yc),0) FROM yc_execution_entries WHERE environment='test' AND execution_id=?
-                """, Long.class, ref("execution-" + id));
+                SELECT COALESCE(SUM(amount_yc),0) FROM yc_execution_entries
+                WHERE environment='test' AND execution_id=? AND entry_kind=?
+                """, Long.class, ref("execution-" + id), kind);
+    }
+
+    private void prepareCharge(long maximum) {
+        wallet(actor);
+        lot(actor, "early", "lot-z-early", "LOCAL_MODEL", "standard", 2, 30, false);
+        lot(actor, "late", "lot-a-never", "LOCAL_MODEL", "standard", 8, null, false);
+        budget("root", "3");
+        permit("first", "1", maximum, "root");
+        ycTerms("first", actor, "standard");
+    }
+
+    private String stageVerifiedUsage() {
+        assertThat(claim("first", "one").getStatusCode().value()).isEqualTo(200);
+        var usage = postUsage(usage("first", "one"));
+        assertThat(usage.getStatusCode().value()).isEqualTo(200);
+        assertThat(usage.getBody().path("user_charge_state").asText()).isEqualTo("HELD");
+        return jdbc.queryForObject("SELECT evidence_sha256 FROM gateway_usage_receipts WHERE permit_ref=?",
+                String.class, ref("first"));
+    }
+
+    private void authorizeCharge(String id, String quality, String usageDigest) {
+        jdbc.update("""
+                INSERT INTO yc_charge_decisions(environment,execution_id,decision_ref,usage_sha256,quote_sha256,
+                    quality_ref,quality_outcome,starts_at,expires_at,state)
+                SELECT 'test',?,?,?,?,?,?,UTC_TIMESTAMP(6)-INTERVAL 1 SECOND,UTC_TIMESTAMP(6)+INTERVAL 1 HOUR,'AUTHORIZED'
+                """, ref("execution-first"), ref(id), usageDigest,
+                jdbc.queryForObject("SELECT claimed_sha256 FROM yc_charge_quotes WHERE permit_ref=?", String.class, ref("first")),
+                ref("quality-evidence"), quality);
+    }
+
+    private ResponseEntity<JsonNode> finalizeCharge(String id, String digest, String bearer) {
+        var headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_JSON);
+        headers.setBearerAuth(bearer);
+        return http.postForEntity("/internal/billing/yc-settlements/" + ref("first"),
+                new HttpEntity<>(Map.of("decision_ref", ref(id), "usage_sha256", digest), headers), JsonNode.class);
     }
 
     private BigDecimal held(String id) {

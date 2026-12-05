@@ -7,7 +7,7 @@ from unittest.mock import patch
 from studyweave_ai.chat_stream import ChatStreamEvidence
 from studyweave_ai.chat_usage import ChatTextCounters, ChatUsageEvidence
 from studyweave_ai.core_admission_http import LoopbackCoreAdmission, dispatch_digest
-from studyweave_ai.gateway_request import AttemptEvidence, AttemptProposal, AttemptStatus, SendDenied, SendPermit
+from studyweave_ai.gateway_request import AttemptEvidence, AttemptProposal, AttemptStatus, CoreEvidenceReceipt, SendDenied, SendPermit
 from studyweave_ai.routing import Candidate, Deployment, ExecutionKind, PriceCeiling, Reason, RouteDecision, RouteRequest, RouteScope
 
 
@@ -100,6 +100,17 @@ class HttpAdmissionTest(unittest.TestCase):
                 **receipt, "decision": "SETTLED", "actual_cost": "0.70000000", "user_charge_state": "HELD",
             }).encode()
             self.assertFalse(port.record_attempt(evidence))
+
+            response.read.return_value = json.dumps({
+                **receipt, "decision": "SETTLED", "actual_cost": "0.70000000", "user_charge_state": "SETTLED",
+                "user_charged_yc": "3", "user_quality_outcome": "VERIFIED_DELIVERY",
+            }).encode()
+            self.assertTrue(port.record_attempt(evidence))
+            response.read.return_value = json.dumps({
+                **receipt, "decision": "SETTLED", "actual_cost": "0.70000000", "user_charge_state": "SETTLED",
+                "user_charged_yc": "0", "user_quality_outcome": "PLATFORM_NO_USABLE_RESULT",
+            }).encode()
+            self.assertIs(CoreEvidenceReceipt.FINAL_WITHOUT_DELIVERY, port.record_attempt(evidence))
 
             response.status = 202
             response.read.return_value = json.dumps({**receipt, "decision": "AWAIT_RECONCILIATION", "actual_cost": None}).encode()

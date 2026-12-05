@@ -77,7 +77,10 @@ final class IsolationGuard {
             "yc_execution_terms",
             "yc_execution_reservations",
             "yc_execution_allocations",
-            "yc_execution_entries");
+            "yc_execution_entries",
+            "yc_charge_quotes",
+            "yc_charge_decisions",
+            "yc_charge_receipts");
 
     private IsolationGuard() {}
 

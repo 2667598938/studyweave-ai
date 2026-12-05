@@ -118,6 +118,8 @@ def _delta(item: ChatTextDelta) -> dict:
 
 
 def _success(result: AttemptResult) -> tuple[str, dict]:
+    if result.status is AttemptStatus.FINALIZED_WITHOUT_DELIVERY:
+        raise _GatewayError(502, "delivery_unavailable")
     if result.status is not AttemptStatus.USAGE_RECORDED or result.evidence is None:
         raise _GatewayError(502, "attempt_requires_reconciliation")
     evidence = result.evidence

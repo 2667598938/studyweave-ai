@@ -8,7 +8,7 @@ from datetime import UTC, datetime
 from hashlib import sha256
 from http.client import HTTPConnection, HTTPException
 
-from .gateway_request import AttemptEvidence, AttemptProposal, SendDenied, SendPermit
+from .gateway_request import AttemptEvidence, AttemptProposal, CoreEvidenceReceipt, SendDenied, SendPermit
 from .routing import ExecutionKind
 
 
@@ -99,7 +99,7 @@ class LoopbackCoreAdmission:
             return SendDenied(decision.lower())
         raise OSError("Core claim outcome was not confirmed")
 
-    def record_attempt(self, evidence: AttemptEvidence) -> bool:
+    def record_attempt(self, evidence: AttemptEvidence) -> bool | CoreEvidenceReceipt:
         permit = evidence.permit
         proposal = permit.proposal
         selected = proposal.route.selected
@@ -136,6 +136,13 @@ class LoopbackCoreAdmission:
             user_charge = receipt.get("user_charge_state")
             if user_charge in ("NOT_REQUIRED", "HELD"):
                 return user_charge == "NOT_REQUIRED"
+            charged = receipt.get("user_charged_yc")
+            if user_charge == "SETTLED" and isinstance(charged, str) and re.fullmatch(r"[0-9]{1,19}", charged):
+                quality = receipt.get("user_quality_outcome")
+                if quality == "VERIFIED_DELIVERY":
+                    return True
+                if quality == "PLATFORM_NO_USABLE_RESULT" and charged == "0":
+                    return CoreEvidenceReceipt.FINAL_WITHOUT_DELIVERY
         raise OSError("Core usage settlement was not confirmed")
 
     def _post(self, path: str, data: dict) -> tuple[int, dict]:

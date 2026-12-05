@@ -100,3 +100,14 @@ spring:
 studyweave:
   gateway-admission:
     service-key: ${STUDYWEAVE_GATEWAY_SERVICE_KEY}
+
+---
+# The isolated adjudication consumer uses a service identity separate from the gateway writer.
+spring:
+  config:
+    activate:
+      on-profile: "a1 & gateway-admission & yc-settlement"
+
+studyweave:
+  yc-settlement:
+    service-key: ${STUDYWEAVE_YC_SETTLEMENT_KEY}

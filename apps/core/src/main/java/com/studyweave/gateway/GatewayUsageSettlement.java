@@ -39,9 +39,9 @@ public class GatewayUsageSettlement {
     }
 
     public record Receipt(Decision decision, String permitRef, String attemptId, String currency, String actualCost,
-                          String userChargeState) {
+                          String userChargeState, String userChargedYc, String userQualityOutcome) {
         static Receipt denied(Decision decision) {
-            return new Receipt(decision, null, null, null, null, null);
+            return new Receipt(decision, null, null, null, null, null, null, null);
         }
     }
 
@@ -56,6 +56,7 @@ public class GatewayUsageSettlement {
     }
 
     private record Saved(String digest, Decision state, BigDecimal cost) { }
+    private record UserCharge(String state, String charged, String quality) { }
 
     private record Counters(Long input, Long cached, Long output, Long reasoning) {
         private static final Set<String> FIELDS = Set.of("uncached_input", "cached_input", "output", "reasoning_in_output");
@@ -127,9 +128,7 @@ public class GatewayUsageSettlement {
                 rs.getString(5), rs.getString(6), rs.getBigDecimal(7), rs.getString(8), rs.getLong(9)),
                 permitRef).stream().findFirst().orElse(null);
         if (permit == null || !permit.matches(evidence)) return Receipt.denied(Decision.UNAUTHORIZED_EVIDENCE);
-        if (permit.maxYc() > 0 && !hasUserHold(permitRef, permit)) {
-            throw new IllegalStateException("YC reservation is missing for a positive execution");
-        }
+        UserCharge user = userCharge(permitRef, permit);
 
         String digest = GatewayTextTariff.digest(evidence.status(), evidence.providerRequestRef(),
                 evidence.providerResponseRef(), evidence.providerModel(), evidence.normalizerRevision(),
@@ -141,7 +140,7 @@ public class GatewayUsageSettlement {
                 """, (rs, row) -> new Saved(rs.getString(1), Decision.valueOf(rs.getString(2)), rs.getBigDecimal(3)),
                 permitRef).stream().findFirst().orElse(null);
         if (previous != null) {
-            if (previous.digest().equals(digest)) return receipt(evidence, permit, previous.state(), previous.cost());
+            if (previous.digest().equals(digest)) return receipt(evidence, permit, user, previous.state(), previous.cost());
             jdbc.update("""
                     INSERT INTO gateway_usage_conflicts(environment,permit_ref,evidence_sha256,observed_at)
                     VALUES ('test',?,?,UTC_TIMESTAMP(6))
@@ -149,6 +148,7 @@ public class GatewayUsageSettlement {
                     """, permitRef, digest);
             return Receipt.denied(Decision.EVIDENCE_CONFLICT);
         }
+        if ("SETTLED".equals(user.state())) throw new IllegalStateException("Missing usage for original YC settlement");
 
         GatewayTextTariff tariff = GatewayTextTariff.lock(jdbc, permitRef);
         var budgets = jdbc.queryForList("""
@@ -190,20 +190,26 @@ public class GatewayUsageSettlement {
                 evidence.providerResponseRef(), evidence.finishReason(), evidence.issue(), evidence.normalizerRevision(),
                 counters.input(), counters.cached(), counters.output(), counters.reasoning(), verified ? tariff.version() : null,
                 permit.currency(), cost, overage);
-        return receipt(evidence, permit, state, cost);
+        return receipt(evidence, permit, user, state, cost);
     }
 
-    private static Receipt receipt(Evidence evidence, Permit permit, Decision state, BigDecimal cost) {
+    private static Receipt receipt(Evidence evidence, Permit permit, UserCharge user, Decision state, BigDecimal cost) {
         return new Receipt(state, evidence.permitRef(), evidence.attemptId(), permit.currency(),
-                cost == null ? null : cost.toPlainString(), permit.maxYc() > 0 ? "HELD" : "NOT_REQUIRED");
+                cost == null ? null : cost.toPlainString(), user.state(), user.charged(), user.quality());
     }
 
-    private boolean hasUserHold(String permitRef, Permit permit) {
-        return !jdbc.queryForList("""
-                SELECT execution_id FROM yc_execution_reservations
-                WHERE environment='test' AND permit_ref=? AND execution_id=? AND account_id=?
-                  AND maximum_yc=? AND state='HELD'
-                """, String.class, permitRef, permit.executionId(), permit.actorId(), permit.maxYc()).isEmpty();
+    private UserCharge userCharge(String permitRef, Permit permit) {
+        if (permit.maxYc() == 0) return new UserCharge("NOT_REQUIRED", null, null);
+        UserCharge user = jdbc.query("""
+                SELECT r.state,c.charged_yc,c.quality_outcome FROM yc_execution_reservations r
+                LEFT JOIN yc_charge_receipts c ON c.environment=r.environment AND c.execution_id=r.execution_id
+                WHERE r.environment='test' AND r.permit_ref=? AND r.execution_id=? AND r.account_id=? AND r.maximum_yc=?
+                """, (rs, row) -> new UserCharge(rs.getString(1), rs.getString(2), rs.getString(3)),
+                permitRef, permit.executionId(), permit.actorId(), permit.maxYc()).stream().findFirst().orElse(null);
+        if (user == null || ("SETTLED".equals(user.state()) != (user.charged() != null && user.quality() != null))) {
+            throw new IllegalStateException("YC reservation or original receipt is inconsistent");
+        }
+        return user;
     }
 
     private static boolean optionalRef(String value) {

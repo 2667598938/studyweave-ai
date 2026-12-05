@@ -42,6 +42,10 @@ public class YcExecutionLedger {
                 """, (rs, row) -> new Terms(rs.getString(1), rs.getString(2), rs.getString(3), rs.getString(4)),
                 permitRef, actorId).stream().findFirst().orElse(null);
         if (terms == null) return Outcome.AUTHORITY_UNAVAILABLE;
+        YcChargeQuote quote = YcChargeQuote.lock(jdbc, permitRef);
+        if (quote == null || !quote.pricePath().equals(terms.pricePath()) || quote.claimedSha256() != null) {
+            return Outcome.AUTHORITY_UNAVAILABLE;
+        }
 
         // Every wallet mutation locks the same account row before touching lots.
         var wallet = jdbc.queryForList("""
@@ -95,10 +99,13 @@ public class YcExecutionLedger {
                     VALUES ('test',?,?,'EXECUTION_HOLD',?,UTC_TIMESTAMP(6))
                     """, executionId, ordinal, amount);
         }
+        jdbc.update("""
+                UPDATE yc_charge_quotes SET claimed_sha256=? WHERE environment='test' AND permit_ref=?
+                """, quote.fingerprint(), permitRef);
         return Outcome.HELD;
     }
 
-    private boolean conserved(String account) {
+    boolean conserved(String account) {
         return jdbc.queryForList("""
                 SELECT g.grant_id FROM yc_grants g LEFT JOIN yc_lots l
                   ON l.environment=g.environment AND l.account_id=g.account_id AND l.grant_id=g.grant_id
