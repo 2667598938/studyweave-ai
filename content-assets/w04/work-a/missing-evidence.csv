@@ -1,0 +1,14 @@
+﻿gap_id,severity,scope,issue,evidence,impact,owner,proposed_action,status,blocking
+W04A-GAP-001,HIGH,DS04,2027大纲正式出版物原件未取得,W04A-SYL-002仅书目页；W04A-SYL-001为第三方转载PDF,所有2027范围结论只能标CONFIRMED_AGAINST_REPRODUCTION；不能写“官方确认”,资料采购/Work A,购买或取得2027正式大纲原件，逐条替换转载件引用,OPEN,YES
+W04A-GAP-002,HIGH,DS04,严蔚敏《数据结构》第2版第6章目录/正文未取得,W04A-SRC-001目录页只到第5章；第6章无本地副本,树/二叉树/线索/森林/哈夫曼的中文教材定义与页码无法核对,资料采购/Work A,购买正版教材；补第6章逐节目录、定义、算法,OPEN,YES
+W04A-GAP-003,HIGH,DS04,线索二叉树无直接来源,OpenDSA目录/模块无线索二叉树；严蔚敏第6章未取得,K-DS04-014/015只能TOC/NONE；不能写线索化算法,Work A/Work B,补教材或权威课程来源；先登记范围,OPEN,NO
+W04A-GAP-004,MEDIUM,DS04,遍历序列重建无直接来源,现有来源只讲遍历，不讲唯一重建,K-DS04-013不能写构造步骤；只登记概念,Work B,补教材例题与反例,OPEN,NO
+W04A-GAP-005,MEDIUM,DS04,树/森林转换无直接来源,OpenDSA §17.1未讲转换算法,K-DS04-019只能TOC；不能写转换步骤,Work B,补教材转换规则与图示,OPEN,NO
+W04A-GAP-006,MEDIUM,DS04,二叉树性质未逐条取得,ODS §6.1只给外部结点n+1与height；n0=n2+1等未逐条取得,K-DS04-003只能PARTIAL；不能伪造公式,Work B,按教材补性质并逐条给证明,OPEN,NO
+W04A-GAP-007,MEDIUM,DS04,森林遍历与二叉树遍历对应关系未取得,OpenDSA §17.1.1.3讲一般树遍历，未讲与二叉树遍历对应,K-DS04-020只能PARTIAL,Work B,补对应关系表,OPEN,NO
+W04A-GAP-008,HIGH,DS04,2027“堆及其应用”无03A候选,2027 PDF p.3列“3．堆及其应用”；03A DS04只有26点，无堆,无正式知识ID；2024 Q9无法映射,Work A/Work B,提议PROPOSED-DS-HEAP；待批准后建正式ID,OPEN,NO
+W04A-GAP-009,MEDIUM,DS04,2024 Q9堆题无候选可映射,W04A-SRC-011 p.2 Q9,真题映射表保留NO_CANDIDATE行；不强行绑定,Work A,待堆ID批准后补映射,OPEN,NO
+W04A-GAP-010,MEDIUM,DS04,taxonomy缺遍历重建/WPL/堆/按秩/路径压缩原子,W04A-TX-013/022/025/026；taxonomy特殊树只有3原子,交叉表只能ATOM_MISSING/PARTIAL；不能伪造原子,Work A/工程,提议5个PROPOSED原子，待批准,OPEN,NO
+W04A-GAP-011,LOW,DS04,2027转载件“并查集机器应用”疑为“及其应用”,2027 PDF p.2原文,引用时保留原文并标勘误；不静默改写,Work A,取得正式原件后核对,OPEN,NO
+W04A-GAP-012,LOW,DS04,W03-W55正式路线表未取得,仓库只有03A章顺序，无55批映射,W04范围按03A连续顺序推断,Work A,等待上游路线表；按章文件可复用,OPEN,NO
+W04A-GAP-013,LOW,DS04,官方真题答案未取得,三卷均为扫描件，无官方答案,全部题目标NOT_OFFICIAL_VERIFIED,资料采购,购买官方解析或等待公开答案,OPEN,NO

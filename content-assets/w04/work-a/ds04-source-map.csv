@@ -1,0 +1,30 @@
+﻿map_id,knowledge_id,chapter,source_id,locator,section,printed_pages,evidence_level,supported_claim,verification_status,note
+W04A-SM-0001,K-DS04-001,DS04,W04A-SYL-001,PDF p.2 四（一）,四（一）,p.2,SECTION_TOC_ONLY,2027把树的基本概念列为独立上位条目,TOC_ONLY,仅范围；正文未取得
+W04A-SM-0002,K-DS04-001,DS04,W04A-SRC-001,§6.1 BinaryTree p.99–100,6.1,p.99–100,PRIMARY_TEXT,parent/child/ancestor/descendant/subtree/height/leaf等术语,TEXT_EXTRACTED,ODS英文术语与中文译名需Work B对齐
+W04A-SM-0003,K-DS04-002,DS04,W04A-SRC-001,§6.1 p.99–100,6.1,p.99–100,ADJACENT_TEXT,parent/child/height；未直接给“结点的度”定义,TEXT_EXTRACTED,中文“度”需教材补
+W04A-SM-0004,K-DS04-002,DS04,W04A-SRC-009,§17.1 General Trees,17.1,无页码,SECTION_TOC_ONLY,一般树的out degree（孩子数）,TEXT_EXTRACTED,无印刷页码
+W04A-SM-0005,K-DS04-003,DS04,W04A-SRC-001,§6.1 p.99,6.1,p.99,ADJACENT_TEXT,n个内部结点有n+1个外部结点；height定义,TEXT_EXTRACTED,n0=n2+1未逐条取得
+W04A-SM-0006,K-DS04-003,DS04,W04A-SRC-003,§11.4 The Full Binary Tree Theorem,11.4,无页码,SECTION_TOC_ONLY,全二叉树定理,TEXT_EXTRACTED,无印刷页码
+W04A-SM-0007,K-DS04-004,DS04,W04A-SRC-003,§11.4,11.4,无页码,PRIMARY_TEXT,full binary tree theorem,TEXT_EXTRACTED,英文full与中文“满”口径需核对
+W04A-SM-0008,K-DS04-005,DS04,W04A-SRC-005,§11.16,11.16,无页码,PRIMARY_TEXT,完全二叉树定义：除底层外填满，底层从左到右,TEXT_EXTRACTED,无印刷页码
+W04A-SM-0009,K-DS04-006,DS04,W04A-SRC-005,§11.16,11.16,无页码,PRIMARY_TEXT,完全二叉树数组实现,TEXT_EXTRACTED,非完全二叉树空位表示需教材补
+W04A-SM-0010,K-DS04-007,DS04,W04A-SRC-001,§6.1 p.100,6.1,p.100,PRIMARY_TEXT,BinaryTree用left/right子指针,TEXT_EXTRACTED,中文三域二叉链表需教材补
+W04A-SM-0011,K-DS04-008,DS04,W04A-SRC-004,§11.5 Preorder Traversal,11.5,无页码,PRIMARY_TEXT,前序遍历访问顺序,TEXT_EXTRACTED,无印刷页码
+W04A-SM-0012,K-DS04-009,DS04,W04A-SRC-004,§11.5 Inorder Traversal,11.5,无页码,PRIMARY_TEXT,中序遍历访问顺序,TEXT_EXTRACTED,无印刷页码
+W04A-SM-0013,K-DS04-010,DS04,W04A-SRC-004,§11.5 Postorder Traversal,11.5,无页码,PRIMARY_TEXT,后序遍历访问顺序,TEXT_EXTRACTED,无印刷页码
+W04A-SM-0014,K-DS04-011,DS04,W04A-SYL-001,PDF p.2 四（二）3,四（二）3,p.2,SECTION_TOC_ONLY,2027只列“二叉树的遍历”，未展开层序,TOC_ONLY,OpenDSA §11.5无层序；需Work B补
+W04A-SM-0015,K-DS04-012,DS04,W04A-SRC-006,§11.6 Implementing Tree Traversals,11.6,无页码,ADJACENT_TEXT,递归遍历实现与base case,TEXT_EXTRACTED,显式栈非递归未取得
+W04A-SM-0016,K-DS04-013,DS04,W04A-SYL-001,PDF p.2 四（二）3,四（二）3,p.2,NO_DIRECT_TEXT,2027条目只列“二叉树的遍历”,TOC_ONLY,无重建算法直接文本
+W04A-SM-0017,K-DS04-014,DS04,W04A-SYL-001,PDF p.2 四（二）4,四（二）4,p.2,NO_DIRECT_TEXT,2027列“线索二叉树的基本概念和构造”,TOC_ONLY,无直接正文
+W04A-SM-0018,K-DS04-015,DS04,W04A-SYL-001,PDF p.2 四（二）4,四（二）4,p.2,NO_DIRECT_TEXT,2027列线索二叉树构造,TOC_ONLY,无直接正文
+W04A-SM-0019,K-DS04-016,DS04,W04A-SRC-009,§17.1/§17.2 parent pointer,17.1–17.2,无页码,PRIMARY_TEXT,一般树父结点表示与parent pointer,TEXT_EXTRACTED,无印刷页码
+W04A-SM-0020,K-DS04-017,DS04,W04A-SRC-009,§17.1 child list/array,17.1,无页码,PRIMARY_TEXT,孩子列表/数组实现,TEXT_EXTRACTED,无印刷页码
+W04A-SM-0021,K-DS04-018,DS04,W04A-SRC-009,§17.1 leftmostChild/rightSibling,17.1,无页码,PRIMARY_TEXT,孩子兄弟接口,TEXT_EXTRACTED,无印刷页码
+W04A-SM-0022,K-DS04-019,DS04,W04A-SYL-001,PDF p.2 四（三）2,四（三）2,p.2,NO_DIRECT_TEXT,2027列森林与二叉树转换,TOC_ONLY,无转换算法直接文本
+W04A-SM-0023,K-DS04-020,DS04,W04A-SRC-009,§17.1.1.3 General Tree Traversals,17.1.1.3,无页码,PRIMARY_TEXT,一般树遍历,TEXT_EXTRACTED,与二叉树遍历对应需教材补
+W04A-SM-0024,K-DS04-021,DS04,W04A-SRC-007,§11.18 Huffman Coding Trees,11.18,无页码,PRIMARY_TEXT,Huffman树是full binary tree，叶权为频率,TEXT_EXTRACTED,无印刷页码
+W04A-SM-0025,K-DS04-022,DS04,W04A-SRC-007,§11.18 weighted path length,11.18,无页码,PRIMARY_TEXT,WPL=叶权×深度，目标最小化总和,TEXT_EXTRACTED,无印刷页码
+W04A-SM-0026,K-DS04-023,DS04,W04A-SRC-007,§11.18 Huffman coding,11.18,无页码,PRIMARY_TEXT,Huffman编码由Huffman树导出,TEXT_EXTRACTED,前缀码/最优性证明需教材补
+W04A-SM-0027,K-DS04-024,DS04,W04A-SRC-008,§17.2 Union/Find,17.2,无页码,PRIMARY_TEXT,并查集问题与parent pointer,TEXT_EXTRACTED,无印刷页码
+W04A-SM-0028,K-DS04-025,DS04,W04A-SRC-008,§17.2.1.3 Weighted Union,17.2.1.3,无页码,PRIMARY_TEXT,加权合并：小树接到大树,TEXT_EXTRACTED,中文“按秩”口径需核对
+W04A-SM-0029,K-DS04-026,DS04,W04A-SRC-008,§17.2.1.4 Path Compression,17.2.1.4,无页码,PRIMARY_TEXT,路径压缩在find时改父指针,TEXT_EXTRACTED,无印刷页码

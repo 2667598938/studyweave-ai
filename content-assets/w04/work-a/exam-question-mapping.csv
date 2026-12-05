@@ -1,0 +1,8 @@
+﻿mapping_id,exam_year,exam_code,question_no,question_type,pdf_page,stem_summary,question_topic,primary_knowledge_ids,secondary_knowledge_ids,relevance,mapping_confidence,exam_source_id,evidence_locator,verification_status,answer_status,scope_flag,note
+W04A-EQM-001,2025,408,3,单选,2,二叉树顺序存储数组R，用-1表示空结点，判断哪个数组不能表示一棵二叉树,二叉树顺序存储,K-DS04-006,K-DS04-005,DIRECT,HIGH,W04A-SRC-010,"PDF p.2, Q3",VISUAL_INSPECTED,NOT_OFFICIAL_VERIFIED,IN_2027_SCOPE,直接对应顺序存储与完全二叉树空位表示；不写答案。
+W04A-EQM-002,2025,408,4,单选,2,关于二叉树及森林的叙述，判断正确项,二叉树与森林转换/性质,K-DS04-019,K-DS04-004;K-DS04-005,DIRECT,HIGH,W04A-SRC-010,"PDF p.2, Q4",VISUAL_INSPECTED,NOT_OFFICIAL_VERIFIED,IN_2027_SCOPE,覆盖森林→二叉树、完全二叉树、分支/叶结点关系；不写答案。
+W04A-EQM-003,2025,408,5,单选,2,"字符集7个字符，频次2,3,4,6,10,11，构造哈夫曼编码，求编码长度不小于3的字符个数",哈夫曼编码,K-DS04-023,K-DS04-021;K-DS04-022,DIRECT,HIGH,W04A-SRC-010,"PDF p.2, Q5",VISUAL_INSPECTED,NOT_OFFICIAL_VERIFIED,IN_2027_SCOPE,直接对应Huffman树/WPL；不写答案与编码构造。
+W04A-EQM-004,2024,408,3,单选,1,"二叉树T中v有两个孩子，中序序列为p,v,q，判断p/q孩子情况",二叉树中序遍历,K-DS04-009,K-DS04-008;K-DS04-010,DIRECT,HIGH,W04A-SRC-011,"PDF p.1, Q3",VISUAL_INSPECTED,NOT_OFFICIAL_VERIFIED,IN_2027_SCOPE,直接对应中序前驱/后继与孩子关系；不写答案。
+W04A-EQM-005,2024,408,9,单选,2,已知关键字序列是大根堆，两次删除操作后得到的新堆,堆的删除/调整,,,NO_CANDIDATE,LOW,W04A-SRC-011,"PDF p.2, Q9",VISUAL_INSPECTED,NOT_OFFICIAL_VERIFIED,IN_2027_SCOPE,2027四（四）3列“堆及其应用”，但03A DS04无堆候选；不强行映射到Huffman/并查集，登记GAP-008。
+W04A-EQM-006,2019,408,2,单选,1,树T转成对应二叉树BT，问BT哪种遍历序列与T的后根遍历相同,树森林转换与遍历对应,K-DS04-019,K-DS04-020,DIRECT,HIGH,W04A-SRC-012,"PDF p.1, Q2",VISUAL_INSPECTED,NOT_OFFICIAL_VERIFIED,IN_2027_SCOPE,直接对应森林→二叉树及遍历对应；不写答案。
+W04A-EQM-007,2019,408,3,单选,1,n个互不相同符号构造哈夫曼树，共115个结点，求n,哈夫曼树结点数,K-DS04-021,K-DS04-023,DIRECT,HIGH,W04A-SRC-012,"PDF p.1, Q3",VISUAL_INSPECTED,NOT_OFFICIAL_VERIFIED,IN_2027_SCOPE,直接对应Huffman树结构；不写答案。

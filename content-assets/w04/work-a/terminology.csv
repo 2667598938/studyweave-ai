@@ -1,0 +1,31 @@
+﻿term_id,zh_term,en_term,aliases,definition_zh,related_knowledge_ids,source_ids,status,note
+W04A-TERM-001,树的术语,tree terminology,结点；子树；层次；高度,树由根、子树构成；结点有层次、高度等属性,K-DS04-001,W04A-SYL-001;W04A-SRC-001,SYLLABUS_TERM,术语集合，逐项定义由Work B补
+W04A-TERM-002,结点的度,degree of a node,度,结点拥有的子树数,K-DS04-002,W04A-SRC-009,TEXT_TERM,OpenDSA用out degree
+W04A-TERM-003,树的度,degree of a tree,—,树中各结点的度的最大值,K-DS04-002,W04A-SRC-009,DERIVED_TERM,由结点度定义派生
+W04A-TERM-004,叶子结点,leaf,叶结点,度为0的结点,K-DS04-001,W04A-SRC-001,TEXT_TERM,ODS leaf定义
+W04A-TERM-005,内部结点,internal node,分支结点,度不为0的结点,K-DS04-001,W04A-SRC-001,DERIVED_TERM,由leaf补集定义
+W04A-TERM-006,树的深度,height/depth,高度,结点层次最大值；根为第1层,K-DS04-001,W04A-SRC-001,TEXT_TERM,ODS height定义
+W04A-TERM-007,满二叉树,full binary tree,—,每一层结点数都达到最大的二叉树,K-DS04-004,W04A-SRC-003,TEXT_TERM,英文full口径需核对
+W04A-TERM-008,完全二叉树,complete binary tree,—,除底层外各层填满，底层从左到右连续,K-DS04-005,W04A-SRC-005,TEXT_TERM,
+W04A-TERM-009,二叉链表,binary linked list,左右孩子表示,每个结点含数据域和left/right指针,K-DS04-007,W04A-SRC-001,TEXT_TERM,三域结构由Work B补
+W04A-TERM-010,前序遍历,preorder traversal,先序遍历,根→左→右,K-DS04-008,W04A-SRC-004,TEXT_TERM,
+W04A-TERM-011,中序遍历,inorder traversal,—,左→根→右,K-DS04-009,W04A-SRC-004,TEXT_TERM,
+W04A-TERM-012,后序遍历,postorder traversal,—,左→右→根,K-DS04-010,W04A-SRC-004,TEXT_TERM,
+W04A-TERM-013,层序遍历,level-order traversal,层次遍历,按层从上到下、同层从左到右,K-DS04-011,W04A-SYL-001,SYLLABUS_TERM,OpenDSA §11.5无层序，无直接文本，GAP-007
+W04A-TERM-014,遍历序列重建,traversal reconstruction,—,由前序+中序或后序+中序唯一确定二叉树,K-DS04-013,W04A-SYL-001,SYLLABUS_TERM,无直接来源，GAP-004
+W04A-TERM-015,线索,thread,线索指针,利用空指针指向遍历前驱/后继,K-DS04-014,W04A-SYL-001,SYLLABUS_TERM,无直接来源，GAP-003
+W04A-TERM-016,前驱,predecessor,—,中序序列中某结点的前一个结点,K-DS04-015,W04A-SYL-001,SYLLABUS_TERM,无直接来源
+W04A-TERM-017,后继,successor,—,中序序列中某结点的后一个结点,K-DS04-015,W04A-SYL-001,SYLLABUS_TERM,无直接来源
+W04A-TERM-018,双亲表示法,parent pointer representation,父指针表示,每个结点存父结点下标/指针,K-DS04-016,W04A-SRC-009,TEXT_TERM,
+W04A-TERM-019,孩子表示法,child list representation,孩子链表,每个结点存孩子列表/链表,K-DS04-017,W04A-SRC-009,TEXT_TERM,
+W04A-TERM-020,孩子兄弟表示法,first-child/next-sibling,二叉链表表示,leftmostChild/rightSibling,K-DS04-018,W04A-SRC-009,TEXT_TERM,
+W04A-TERM-021,森林,forest,—,m棵互不相交的树,K-DS04-019,W04A-SRC-009,TEXT_TERM,转换算法无直接来源
+W04A-TERM-022,树的先根遍历,preorder of general tree,—,先访问根，再依次遍历子树,K-DS04-020,W04A-SRC-009,TEXT_TERM,
+W04A-TERM-023,树的后根遍历,postorder of general tree,—,先遍历子树，再访问根,K-DS04-020,W04A-SRC-009,TEXT_TERM,
+W04A-TERM-024,哈夫曼树,Huffman tree,最优二叉树,带权路径长度最小的二叉树,K-DS04-021,W04A-SRC-007,TEXT_TERM,
+W04A-TERM-025,带权路径长度,weighted path length,WPL,叶权×叶深度之和,K-DS04-022,W04A-SRC-007,TEXT_TERM,
+W04A-TERM-026,哈夫曼编码,Huffman coding,—,由哈夫曼树得到的前缀码,K-DS04-023,W04A-SRC-007,TEXT_TERM,
+W04A-TERM-027,并查集,union-find,不相交集,支持Find/Union的集合结构,K-DS04-024,W04A-SRC-008,TEXT_TERM,
+W04A-TERM-028,按秩合并,union by rank/weighted union,加权合并,小树接到大树，限制树高,K-DS04-025,W04A-SRC-008,TEXT_TERM,中文“秩”口径需核对
+W04A-TERM-029,路径压缩,path compression,—,Find时把路径上结点直接挂到根,K-DS04-026,W04A-SRC-008,TEXT_TERM,
+W04A-TERM-030,堆,heap,—,完全二叉树且满足堆序,,W04A-SRC-001;W04A-SYL-001,NO_CANDIDATE_TERM,2027列堆，03A无候选；仅术语预登记，GAP-008

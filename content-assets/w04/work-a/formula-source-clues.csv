@@ -1,0 +1,4 @@
+﻿clue_id,formula_name,knowledge_ids,expression_clue,variables_zh,source_ids,locator,status,note
+W04A-FC-001,外部结点数,K-DS04-003,E=n+1,E=外部结点数；n=内部/真实结点数,W04A-SRC-001,§6.1 p.99,TEXT_VERIFIED,ODS原文；n≥1
+W04A-FC-002,哈夫曼带权路径长度,K-DS04-022,WPL=Σ(w_i×l_i),w_i=叶权；l_i=叶深度,W04A-SRC-007,§11.18 weighted path length,TEXT_VERIFIED,按leaf weighted path length定义
+W04A-FC-003,完全二叉树数组下标,K-DS04-006,"left(i)=2i, right(i)=2i+1",i=1-based数组下标,W04A-SRC-005,§11.16,TEXT_VERIFIED,需Work B核对0/1-based口径
