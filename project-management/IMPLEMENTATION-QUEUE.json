@@ -1,9 +1,9 @@
 {
   "format_version": 1,
-  "revision": "D0-MUSE-CONTINUOUS-20261204",
+  "revision": "C6-20261205-CODEX-77",
   "source_parent": "9b8929b3108ca7fd142a08457cb50c52cbd8db60",
-  "authority": "Owner continuous implementation grant for approved product scope; verified source contracts, dependency evidence and release boundaries remain mandatory.",
-  "selection_rule": "Muse single executor. Verify latest control revision and grant blob plus no newer Owner stop, actual worktree, safety/isolation and fixed source refs. A0 preflight first. All CONDITIONAL implementation tasks are authorized for contract convergence and test preparation; code only when their slice's relevant contract and technical prerequisites are satisfied. Resolve contract gaps from approved sources and record actual evidence; no repeated Owner implementation grant. After applicable actual tests and required independent review, claim next eligible task automatically. While blocked continue eligible independent work. Never self-approve required independent audit; never interpret missing evidence as PASS. Ordinary CI/test evidence suffices where no independent review is required. Never deploy or use live external services. Push only named development branch if CI safety verified.",
+  "authority": "project-management/c6/01-AUTHORIZATION.md",
+  "selection_rule": "Codex 单一主要开发执行者。按原技术依赖、安全边界及已批准合同选择可测试切片。保留 A0 实际预检、独立验收和后续真实启用条件。无双 ACK 或旧领取审批。",
   "tasks": [
     {
       "id": "AUTH-A0",
@@ -79,14 +79,15 @@
       },
       "next_on_delivery": "AUTH-A0-REVIEW",
       "state_before_pause": "READY",
-      "executor": "Muse"
+      "executor": "Codex",
+      "previous_executor": "Muse"
     },
     {
       "id": "AUTH-A0-REVIEW",
       "priority": 20,
       "state": "WAITING_EVIDENCE",
       "scope": "Independent read-only audit of real A0 evidence; no business code. While waiting Muse may continue independent contract and static test preparation.",
-      "executor": "ChatGPT",
+      "executor": "Codex",
       "requires": [
         "actual code/diff and A0 test evidence"
       ],
@@ -102,7 +103,10 @@
           }
         ]
       },
-      "state_before_pause": "WAITING_EVIDENCE"
+      "state_before_pause": "WAITING_EVIDENCE",
+      "previous_executor": "ChatGPT",
+      "independent_reviewer": "ChatGPT",
+      "c6_execution_scope": "证据准备、缺陷整改及复验协助，不含独立签核。"
     },
     {
       "id": "AUTH-A1",
@@ -247,8 +251,9 @@
         }
       ],
       "state_before_pause": "BLOCKED",
-      "executor": "Muse",
-      "technical_preparation_allowed": true
+      "executor": "Codex",
+      "technical_preparation_allowed": true,
+      "previous_executor": "Muse"
     },
     {
       "id": "AUTH-A2-3-STEPUP",
@@ -302,8 +307,9 @@
         }
       ],
       "state_before_pause": "CANDIDATE",
-      "executor": "Muse",
-      "technical_preparation_allowed": true
+      "executor": "Codex",
+      "technical_preparation_allowed": true,
+      "previous_executor": "Muse"
     },
     {
       "id": "AUTH-A2-1-PASSWORD",
@@ -341,8 +347,9 @@
         }
       ],
       "state_before_pause": "CANDIDATE",
-      "executor": "Muse",
-      "technical_preparation_allowed": true
+      "executor": "Codex",
+      "technical_preparation_allowed": true,
+      "previous_executor": "Muse"
     },
     {
       "id": "AUTH-A2-2-RECOVERY",
@@ -380,8 +387,9 @@
         }
       ],
       "state_before_pause": "CANDIDATE",
-      "executor": "Muse",
-      "technical_preparation_allowed": true
+      "executor": "Codex",
+      "technical_preparation_allowed": true,
+      "previous_executor": "Muse"
     },
     {
       "id": "AUTH-A2-4-REBIND",
@@ -419,8 +427,9 @@
         }
       ],
       "state_before_pause": "CANDIDATE",
-      "executor": "Muse",
-      "technical_preparation_allowed": true
+      "executor": "Codex",
+      "technical_preparation_allowed": true,
+      "previous_executor": "Muse"
     },
     {
       "id": "AUTH-A2-5-HIGH-RISK",
@@ -462,8 +471,9 @@
         }
       ],
       "state_before_pause": "CANDIDATE",
-      "executor": "Muse",
-      "technical_preparation_allowed": true
+      "executor": "Codex",
+      "technical_preparation_allowed": true,
+      "previous_executor": "Muse"
     },
     {
       "id": "AUTH-A3",
@@ -492,8 +502,9 @@
         }
       ],
       "state_before_pause": "CANDIDATE",
-      "executor": "Muse",
-      "technical_preparation_allowed": true
+      "executor": "Codex",
+      "technical_preparation_allowed": true,
+      "previous_executor": "Muse"
     },
     {
       "id": "AUTH-A4",
@@ -526,14 +537,15 @@
         }
       ],
       "state_before_pause": "CANDIDATE",
-      "executor": "Muse",
-      "technical_preparation_allowed": true
+      "executor": "Codex",
+      "technical_preparation_allowed": true,
+      "previous_executor": "Muse"
     },
     {
       "id": "PLAN-01",
       "priority": 201,
       "state": "CONDITIONAL",
-      "executor": "Muse",
+      "executor": "Codex",
       "scope": "目标建档与考试范围：仅原签核批准部分",
       "owner_authorization": {
         "state": "APPROVED_CONTINUOUS_CONDITIONAL",
@@ -579,13 +591,14 @@
         }
       ],
       "technical_preparation_allowed": true,
-      "actual_acceptance": "NOT_RUN"
+      "actual_acceptance": "NOT_RUN",
+      "previous_executor": "Muse"
     },
     {
       "id": "PLAN-02",
       "priority": 202,
       "state": "CONDITIONAL",
-      "executor": "Muse",
+      "executor": "Codex",
       "scope": "前测与先修诊断：仅原签核批准部分",
       "owner_authorization": {
         "state": "APPROVED_CONTINUOUS_CONDITIONAL",
@@ -631,13 +644,14 @@
         }
       ],
       "technical_preparation_allowed": true,
-      "actual_acceptance": "NOT_RUN"
+      "actual_acceptance": "NOT_RUN",
+      "previous_executor": "Muse"
     },
     {
       "id": "PLAN-03",
       "priority": 203,
       "state": "CONDITIONAL",
-      "executor": "Muse",
+      "executor": "Codex",
       "scope": "阶段计划与约束：仅原签核批准部分",
       "owner_authorization": {
         "state": "APPROVED_CONTINUOUS_CONDITIONAL",
@@ -683,13 +697,14 @@
         }
       ],
       "technical_preparation_allowed": true,
-      "actual_acceptance": "NOT_RUN"
+      "actual_acceptance": "NOT_RUN",
+      "previous_executor": "Muse"
     },
     {
       "id": "PLAN-04",
       "priority": 204,
       "state": "CONDITIONAL",
-      "executor": "Muse",
+      "executor": "Codex",
       "scope": "今日执行与恢复：仅原签核批准部分",
       "owner_authorization": {
         "state": "APPROVED_CONTINUOUS_CONDITIONAL",
@@ -735,13 +750,14 @@
         }
       ],
       "technical_preparation_allowed": true,
-      "actual_acceptance": "NOT_RUN"
+      "actual_acceptance": "NOT_RUN",
+      "previous_executor": "Muse"
     },
     {
       "id": "PLAN-05",
       "priority": 205,
       "state": "CONDITIONAL",
-      "executor": "Muse",
+      "executor": "Codex",
       "scope": "专注计时与记录：仅原签核批准部分",
       "owner_authorization": {
         "state": "APPROVED_CONTINUOUS_CONDITIONAL",
@@ -787,13 +803,14 @@
         }
       ],
       "technical_preparation_allowed": true,
-      "actual_acceptance": "NOT_RUN"
+      "actual_acceptance": "NOT_RUN",
+      "previous_executor": "Muse"
     },
     {
       "id": "PLAN-06",
       "priority": 206,
       "state": "CONDITIONAL",
-      "executor": "Muse",
+      "executor": "Codex",
       "scope": "提醒与计划反馈：仅原签核批准部分",
       "owner_authorization": {
         "state": "APPROVED_CONTINUOUS_CONDITIONAL",
@@ -839,13 +856,14 @@
         }
       ],
       "technical_preparation_allowed": true,
-      "actual_acceptance": "NOT_RUN"
+      "actual_acceptance": "NOT_RUN",
+      "previous_executor": "Muse"
     },
     {
       "id": "LEARN-01",
       "priority": 401,
       "state": "CONDITIONAL",
-      "executor": "Muse",
+      "executor": "Codex",
       "scope": "七科知识中心：仅原签核批准部分",
       "owner_authorization": {
         "state": "APPROVED_CONTINUOUS_CONDITIONAL",
@@ -891,13 +909,14 @@
         }
       ],
       "technical_preparation_allowed": true,
-      "actual_acceptance": "NOT_RUN"
+      "actual_acceptance": "NOT_RUN",
+      "previous_executor": "Muse"
     },
     {
       "id": "LEARN-02",
       "priority": 402,
       "state": "CONDITIONAL",
-      "executor": "Muse",
+      "executor": "Codex",
       "scope": "知识详情与分层讲解：仅原签核批准部分",
       "owner_authorization": {
         "state": "APPROVED_CONTINUOUS_CONDITIONAL",
@@ -943,13 +962,14 @@
         }
       ],
       "technical_preparation_allowed": true,
-      "actual_acceptance": "NOT_RUN"
+      "actual_acceptance": "NOT_RUN",
+      "previous_executor": "Muse"
     },
     {
       "id": "LEARN-03",
       "priority": 403,
       "state": "CONDITIONAL",
-      "executor": "Muse",
+      "executor": "Codex",
       "scope": "主动学习会话：仅原签核批准部分",
       "owner_authorization": {
         "state": "APPROVED_CONTINUOUS_CONDITIONAL",
@@ -995,13 +1015,14 @@
         }
       ],
       "technical_preparation_allowed": true,
-      "actual_acceptance": "NOT_RUN"
+      "actual_acceptance": "NOT_RUN",
+      "previous_executor": "Muse"
     },
     {
       "id": "LEARN-04",
       "priority": 404,
       "state": "CONDITIONAL",
-      "executor": "Muse",
+      "executor": "Codex",
       "scope": "动画与真实计算实验：仅原签核批准部分",
       "owner_authorization": {
         "state": "APPROVED_CONTINUOUS_CONDITIONAL",
@@ -1047,13 +1068,14 @@
         }
       ],
       "technical_preparation_allowed": true,
-      "actual_acceptance": "NOT_RUN"
+      "actual_acceptance": "NOT_RUN",
+      "previous_executor": "Muse"
     },
     {
       "id": "LEARN-05",
       "priority": 405,
       "state": "CONDITIONAL",
-      "executor": "Muse",
+      "executor": "Codex",
       "scope": "微课与个性化解释：仅原签核批准部分",
       "owner_authorization": {
         "state": "APPROVED_CONTINUOUS_CONDITIONAL",
@@ -1099,13 +1121,14 @@
         }
       ],
       "technical_preparation_allowed": true,
-      "actual_acceptance": "NOT_RUN"
+      "actual_acceptance": "NOT_RUN",
+      "previous_executor": "Muse"
     },
     {
       "id": "LEARN-06",
       "priority": 406,
       "state": "CONDITIONAL",
-      "executor": "Muse",
+      "executor": "Codex",
       "scope": "学科专用练习入口：仅原签核批准部分",
       "owner_authorization": {
         "state": "APPROVED_CONTINUOUS_CONDITIONAL",
@@ -1151,13 +1174,14 @@
         }
       ],
       "technical_preparation_allowed": true,
-      "actual_acceptance": "NOT_RUN"
+      "actual_acceptance": "NOT_RUN",
+      "previous_executor": "Muse"
     },
     {
       "id": "PRACTICE-01",
       "priority": 501,
       "state": "CONDITIONAL",
-      "executor": "Muse",
+      "executor": "Codex",
       "scope": "题库与专项练习：仅原签核批准部分",
       "owner_authorization": {
         "state": "APPROVED_CONTINUOUS_CONDITIONAL",
@@ -1203,13 +1227,14 @@
         }
       ],
       "technical_preparation_allowed": true,
-      "actual_acceptance": "NOT_RUN"
+      "actual_acceptance": "NOT_RUN",
+      "previous_executor": "Muse"
     },
     {
       "id": "PRACTICE-02",
       "priority": 502,
       "state": "CONDITIONAL",
-      "executor": "Muse",
+      "executor": "Codex",
       "scope": "独立测验：仅原签核批准部分",
       "owner_authorization": {
         "state": "APPROVED_CONTINUOUS_CONDITIONAL",
@@ -1259,13 +1284,14 @@
         }
       ],
       "technical_preparation_allowed": true,
-      "actual_acceptance": "NOT_RUN"
+      "actual_acceptance": "NOT_RUN",
+      "previous_executor": "Muse"
     },
     {
       "id": "PRACTICE-03",
       "priority": 503,
       "state": "CONDITIONAL",
-      "executor": "Muse",
+      "executor": "Codex",
       "scope": "套卷与模考：仅原签核批准部分",
       "owner_authorization": {
         "state": "APPROVED_CONTINUOUS_CONDITIONAL",
@@ -1315,13 +1341,14 @@
         }
       ],
       "technical_preparation_allowed": true,
-      "actual_acceptance": "NOT_RUN"
+      "actual_acceptance": "NOT_RUN",
+      "previous_executor": "Muse"
     },
     {
       "id": "PRACTICE-04",
       "priority": 504,
       "state": "CONDITIONAL",
-      "executor": "Muse",
+      "executor": "Codex",
       "scope": "评分与争议复评：仅原签核批准部分",
       "owner_authorization": {
         "state": "APPROVED_CONTINUOUS_CONDITIONAL",
@@ -1371,13 +1398,14 @@
         }
       ],
       "technical_preparation_allowed": true,
-      "actual_acceptance": "NOT_RUN"
+      "actual_acceptance": "NOT_RUN",
+      "previous_executor": "Muse"
     },
     {
       "id": "PRACTICE-05",
       "priority": 505,
       "state": "CONDITIONAL",
-      "executor": "Muse",
+      "executor": "Codex",
       "scope": "错题、变式与复测：仅原签核批准部分",
       "owner_authorization": {
         "state": "APPROVED_CONTINUOUS_CONDITIONAL",
@@ -1427,13 +1455,14 @@
         }
       ],
       "technical_preparation_allowed": true,
-      "actual_acceptance": "NOT_RUN"
+      "actual_acceptance": "NOT_RUN",
+      "previous_executor": "Muse"
     },
     {
       "id": "PRACTICE-06",
       "priority": 506,
       "state": "CONDITIONAL",
-      "executor": "Muse",
+      "executor": "Codex",
       "scope": "学情与学习证据：仅原签核批准部分",
       "owner_authorization": {
         "state": "APPROVED_CONTINUOUS_CONDITIONAL",
@@ -1483,13 +1512,14 @@
         }
       ],
       "technical_preparation_allowed": true,
-      "actual_acceptance": "NOT_RUN"
+      "actual_acceptance": "NOT_RUN",
+      "previous_executor": "Muse"
     },
     {
       "id": "KNOW-01",
       "priority": 301,
       "state": "CONDITIONAL",
-      "executor": "Muse",
+      "executor": "Codex",
       "scope": "笔记与版本：仅原签核批准部分",
       "owner_authorization": {
         "state": "APPROVED_CONTINUOUS_CONDITIONAL",
@@ -1539,13 +1569,14 @@
         }
       ],
       "technical_preparation_allowed": true,
-      "actual_acceptance": "NOT_RUN"
+      "actual_acceptance": "NOT_RUN",
+      "previous_executor": "Muse"
     },
     {
       "id": "KNOW-02",
       "priority": 302,
       "state": "CONDITIONAL",
-      "executor": "Muse",
+      "executor": "Codex",
       "scope": "私人资料与临时附件：仅原签核批准部分",
       "owner_authorization": {
         "state": "APPROVED_CONTINUOUS_CONDITIONAL",
@@ -1595,13 +1626,14 @@
         }
       ],
       "technical_preparation_allowed": true,
-      "actual_acceptance": "NOT_RUN"
+      "actual_acceptance": "NOT_RUN",
+      "previous_executor": "Muse"
     },
     {
       "id": "KNOW-03",
       "priority": 303,
       "state": "CONDITIONAL",
-      "executor": "Muse",
+      "executor": "Codex",
       "scope": "PDF伴读与引用：仅原签核批准部分",
       "owner_authorization": {
         "state": "APPROVED_CONTINUOUS_CONDITIONAL",
@@ -1651,13 +1683,14 @@
         }
       ],
       "technical_preparation_allowed": true,
-      "actual_acceptance": "NOT_RUN"
+      "actual_acceptance": "NOT_RUN",
+      "previous_executor": "Muse"
     },
     {
       "id": "KNOW-04",
       "priority": 304,
       "state": "CONDITIONAL",
-      "executor": "Muse",
+      "executor": "Codex",
       "scope": "个人图谱与卡片：仅原签核批准部分",
       "owner_authorization": {
         "state": "APPROVED_CONTINUOUS_CONDITIONAL",
@@ -1707,13 +1740,14 @@
         }
       ],
       "technical_preparation_allowed": true,
-      "actual_acceptance": "NOT_RUN"
+      "actual_acceptance": "NOT_RUN",
+      "previous_executor": "Muse"
     },
     {
       "id": "KNOW-05",
       "priority": 305,
       "state": "CONDITIONAL",
-      "executor": "Muse",
+      "executor": "Codex",
       "scope": "删除与导出：仅原签核批准部分",
       "owner_authorization": {
         "state": "APPROVED_CONTINUOUS_CONDITIONAL",
@@ -1763,13 +1797,14 @@
         }
       ],
       "technical_preparation_allowed": true,
-      "actual_acceptance": "NOT_RUN"
+      "actual_acceptance": "NOT_RUN",
+      "previous_executor": "Muse"
     },
     {
       "id": "KNOW-06",
       "priority": 306,
       "state": "CONDITIONAL",
-      "executor": "Muse",
+      "executor": "Codex",
       "scope": "离线与设备同步：仅原签核批准部分",
       "owner_authorization": {
         "state": "APPROVED_CONTINUOUS_CONDITIONAL",
@@ -1819,13 +1854,14 @@
         }
       ],
       "technical_preparation_allowed": true,
-      "actual_acceptance": "NOT_RUN"
+      "actual_acceptance": "NOT_RUN",
+      "previous_executor": "Muse"
     },
     {
       "id": "AI-01",
       "priority": 601,
       "state": "CONDITIONAL",
-      "executor": "Muse",
+      "executor": "Codex",
       "scope": "全局导师与页面Copilot：仅原签核批准部分",
       "owner_authorization": {
         "state": "APPROVED_CONTINUOUS_CONDITIONAL",
@@ -1875,13 +1911,14 @@
         }
       ],
       "technical_preparation_allowed": true,
-      "actual_acceptance": "NOT_RUN"
+      "actual_acceptance": "NOT_RUN",
+      "previous_executor": "Muse"
     },
     {
       "id": "AI-02",
       "priority": 602,
       "state": "CONDITIONAL",
-      "executor": "Muse",
+      "executor": "Codex",
       "scope": "模型广场与选择：仅原签核批准部分",
       "owner_authorization": {
         "state": "APPROVED_CONTINUOUS_CONDITIONAL",
@@ -1931,13 +1968,14 @@
         }
       ],
       "technical_preparation_allowed": true,
-      "actual_acceptance": "NOT_RUN"
+      "actual_acceptance": "NOT_RUN",
+      "previous_executor": "Muse"
     },
     {
       "id": "AI-03",
       "priority": 603,
       "state": "CONDITIONAL",
-      "executor": "Muse",
+      "executor": "Codex",
       "scope": "上下文与记忆控制：仅原签核批准部分",
       "owner_authorization": {
         "state": "APPROVED_CONTINUOUS_CONDITIONAL",
@@ -1987,13 +2025,14 @@
         }
       ],
       "technical_preparation_allowed": true,
-      "actual_acceptance": "NOT_RUN"
+      "actual_acceptance": "NOT_RUN",
+      "previous_executor": "Muse"
     },
     {
       "id": "AI-04",
       "priority": 604,
       "state": "CONDITIONAL",
-      "executor": "Muse",
+      "executor": "Codex",
       "scope": "Agent任务与审批：仅原签核批准部分",
       "owner_authorization": {
         "state": "APPROVED_CONTINUOUS_CONDITIONAL",
@@ -2043,13 +2082,14 @@
         }
       ],
       "technical_preparation_allowed": true,
-      "actual_acceptance": "NOT_RUN"
+      "actual_acceptance": "NOT_RUN",
+      "previous_executor": "Muse"
     },
     {
       "id": "AI-05",
       "priority": 605,
       "state": "CONDITIONAL",
-      "executor": "Muse",
+      "executor": "Codex",
       "scope": "多模态与生成式交互：仅原签核批准部分",
       "owner_authorization": {
         "state": "APPROVED_CONTINUOUS_CONDITIONAL",
@@ -2099,13 +2139,14 @@
         }
       ],
       "technical_preparation_allowed": true,
-      "actual_acceptance": "NOT_RUN"
+      "actual_acceptance": "NOT_RUN",
+      "previous_executor": "Muse"
     },
     {
       "id": "AI-06",
       "priority": 606,
       "state": "CONDITIONAL",
-      "executor": "Muse",
+      "executor": "Codex",
       "scope": "可信答案与问题报告：仅原签核批准部分",
       "owner_authorization": {
         "state": "APPROVED_CONTINUOUS_CONDITIONAL",
@@ -2155,13 +2196,14 @@
         }
       ],
       "technical_preparation_allowed": true,
-      "actual_acceptance": "NOT_RUN"
+      "actual_acceptance": "NOT_RUN",
+      "previous_executor": "Muse"
     },
     {
       "id": "SERVICE-01",
       "priority": 701,
       "state": "CONDITIONAL",
-      "executor": "Muse",
+      "executor": "Codex",
       "scope": "院校与专业比较：仅原签核批准部分",
       "owner_authorization": {
         "state": "APPROVED_CONTINUOUS_CONDITIONAL",
@@ -2211,13 +2253,14 @@
         }
       ],
       "technical_preparation_allowed": true,
-      "actual_acceptance": "NOT_RUN"
+      "actual_acceptance": "NOT_RUN",
+      "previous_executor": "Muse"
     },
     {
       "id": "SERVICE-02",
       "priority": 702,
       "state": "CONDITIONAL",
-      "executor": "Muse",
+      "executor": "Codex",
       "scope": "招生变更与订阅：仅原签核批准部分",
       "owner_authorization": {
         "state": "APPROVED_CONTINUOUS_CONDITIONAL",
@@ -2267,13 +2310,14 @@
         }
       ],
       "technical_preparation_allowed": true,
-      "actual_acceptance": "NOT_RUN"
+      "actual_acceptance": "NOT_RUN",
+      "previous_executor": "Muse"
     },
     {
       "id": "SERVICE-03",
       "priority": 703,
       "state": "CONDITIONAL",
-      "executor": "Muse",
+      "executor": "Codex",
       "scope": "复试计划与规则计算：仅原签核批准部分",
       "owner_authorization": {
         "state": "APPROVED_CONTINUOUS_CONDITIONAL",
@@ -2323,13 +2367,14 @@
         }
       ],
       "technical_preparation_allowed": true,
-      "actual_acceptance": "NOT_RUN"
+      "actual_acceptance": "NOT_RUN",
+      "previous_executor": "Muse"
     },
     {
       "id": "SERVICE-04",
       "priority": 704,
       "state": "CONDITIONAL",
-      "executor": "Muse",
+      "executor": "Codex",
       "scope": "机试与模拟面试：仅原签核批准部分",
       "owner_authorization": {
         "state": "APPROVED_CONTINUOUS_CONDITIONAL",
@@ -2379,13 +2424,14 @@
         }
       ],
       "technical_preparation_allowed": true,
-      "actual_acceptance": "NOT_RUN"
+      "actual_acceptance": "NOT_RUN",
+      "previous_executor": "Muse"
     },
     {
       "id": "SERVICE-05",
       "priority": 705,
       "state": "CONDITIONAL",
-      "executor": "Muse",
+      "executor": "Codex",
       "scope": "调剂与材料准备：仅原签核批准部分",
       "owner_authorization": {
         "state": "APPROVED_CONTINUOUS_CONDITIONAL",
@@ -2435,13 +2481,14 @@
         }
       ],
       "technical_preparation_allowed": true,
-      "actual_acceptance": "NOT_RUN"
+      "actual_acceptance": "NOT_RUN",
+      "previous_executor": "Muse"
     },
     {
       "id": "SERVICE-06",
       "priority": 706,
       "state": "CONDITIONAL",
-      "executor": "Muse",
+      "executor": "Codex",
       "scope": "研友社区与授权分享：仅原签核批准部分",
       "owner_authorization": {
         "state": "APPROVED_CONTINUOUS_CONDITIONAL",
@@ -2491,13 +2538,14 @@
         }
       ],
       "technical_preparation_allowed": true,
-      "actual_acceptance": "NOT_RUN"
+      "actual_acceptance": "NOT_RUN",
+      "previous_executor": "Muse"
     },
     {
       "id": "SERVICE-07",
       "priority": 707,
       "state": "CONDITIONAL",
-      "executor": "Muse",
+      "executor": "Codex",
       "scope": "教师与班组：仅原签核批准部分",
       "owner_authorization": {
         "state": "APPROVED_CONTINUOUS_CONDITIONAL",
@@ -2547,13 +2595,14 @@
         }
       ],
       "technical_preparation_allowed": true,
-      "actual_acceptance": "NOT_RUN"
+      "actual_acceptance": "NOT_RUN",
+      "previous_executor": "Muse"
     },
     {
       "id": "ACCOUNT-01",
       "priority": 111,
       "state": "CONDITIONAL",
-      "executor": "Muse",
+      "executor": "Codex",
       "scope": "身份与恢复：仅原签核批准部分；复用AUTH权威，不重复实现",
       "owner_authorization": {
         "state": "APPROVED_CONTINUOUS_CONDITIONAL",
@@ -2603,13 +2652,14 @@
         }
       ],
       "technical_preparation_allowed": true,
-      "actual_acceptance": "NOT_RUN"
+      "actual_acceptance": "NOT_RUN",
+      "previous_executor": "Muse"
     },
     {
       "id": "ACCOUNT-02",
       "priority": 112,
       "state": "CONDITIONAL",
-      "executor": "Muse",
+      "executor": "Codex",
       "scope": "会员与权益：仅原签核批准部分",
       "owner_authorization": {
         "state": "APPROVED_CONTINUOUS_CONDITIONAL",
@@ -2655,13 +2705,14 @@
         }
       ],
       "technical_preparation_allowed": true,
-      "actual_acceptance": "NOT_RUN"
+      "actual_acceptance": "NOT_RUN",
+      "previous_executor": "Muse"
     },
     {
       "id": "ACCOUNT-03",
       "priority": 113,
       "state": "CONDITIONAL",
-      "executor": "Muse",
+      "executor": "Codex",
       "scope": "额度及支付预案：仅原签核批准部分",
       "owner_authorization": {
         "state": "APPROVED_CONTINUOUS_CONDITIONAL",
@@ -2707,13 +2758,14 @@
         }
       ],
       "technical_preparation_allowed": true,
-      "actual_acceptance": "NOT_RUN"
+      "actual_acceptance": "NOT_RUN",
+      "previous_executor": "Muse"
     },
     {
       "id": "ACCOUNT-04",
       "priority": 114,
       "state": "CONDITIONAL",
-      "executor": "Muse",
+      "executor": "Codex",
       "scope": "用量与账单申诉：仅原签核批准部分",
       "owner_authorization": {
         "state": "APPROVED_CONTINUOUS_CONDITIONAL",
@@ -2759,13 +2811,14 @@
         }
       ],
       "technical_preparation_allowed": true,
-      "actual_acceptance": "NOT_RUN"
+      "actual_acceptance": "NOT_RUN",
+      "previous_executor": "Muse"
     },
     {
       "id": "ACCOUNT-05",
       "priority": 115,
       "state": "CONDITIONAL",
-      "executor": "Muse",
+      "executor": "Codex",
       "scope": "隐私与数据控制：仅原签核批准部分",
       "owner_authorization": {
         "state": "APPROVED_CONTINUOUS_CONDITIONAL",
@@ -2811,13 +2864,14 @@
         }
       ],
       "technical_preparation_allowed": true,
-      "actual_acceptance": "NOT_RUN"
+      "actual_acceptance": "NOT_RUN",
+      "previous_executor": "Muse"
     },
     {
       "id": "ACCOUNT-06",
       "priority": 116,
       "state": "CONDITIONAL",
-      "executor": "Muse",
+      "executor": "Codex",
       "scope": "通知、反馈与帮助：仅原签核批准部分",
       "owner_authorization": {
         "state": "APPROVED_CONTINUOUS_CONDITIONAL",
@@ -2863,13 +2917,14 @@
         }
       ],
       "technical_preparation_allowed": true,
-      "actual_acceptance": "NOT_RUN"
+      "actual_acceptance": "NOT_RUN",
+      "previous_executor": "Muse"
     },
     {
       "id": "OWNER-01",
       "priority": 801,
       "state": "CONDITIONAL",
-      "executor": "Muse",
+      "executor": "Codex",
       "scope": "经营总览：仅原签核批准部分",
       "owner_authorization": {
         "state": "APPROVED_CONTINUOUS_CONDITIONAL",
@@ -2919,13 +2974,14 @@
         }
       ],
       "technical_preparation_allowed": true,
-      "actual_acceptance": "NOT_RUN"
+      "actual_acceptance": "NOT_RUN",
+      "previous_executor": "Muse"
     },
     {
       "id": "OWNER-02",
       "priority": 802,
       "state": "CONDITIONAL",
-      "executor": "Muse",
+      "executor": "Codex",
       "scope": "全局待办与审批：仅原签核批准部分；排除Q7",
       "owner_authorization": {
         "state": "APPROVED_CONTINUOUS_PARTIAL_EXCLUDE_Q7",
@@ -2975,13 +3031,14 @@
         }
       ],
       "technical_preparation_allowed": true,
-      "actual_acceptance": "NOT_RUN"
+      "actual_acceptance": "NOT_RUN",
+      "previous_executor": "Muse"
     },
     {
       "id": "OWNER-03",
       "priority": 803,
       "state": "CONDITIONAL",
-      "executor": "Muse",
+      "executor": "Codex",
       "scope": "用户与账号：仅原签核批准部分",
       "owner_authorization": {
         "state": "APPROVED_CONTINUOUS_CONDITIONAL",
@@ -3031,13 +3088,14 @@
         }
       ],
       "technical_preparation_allowed": true,
-      "actual_acceptance": "NOT_RUN"
+      "actual_acceptance": "NOT_RUN",
+      "previous_executor": "Muse"
     },
     {
       "id": "OWNER-04",
       "priority": 804,
       "state": "CONDITIONAL",
-      "executor": "Muse",
+      "executor": "Codex",
       "scope": "客服与申诉：仅原签核批准部分",
       "owner_authorization": {
         "state": "APPROVED_CONTINUOUS_CONDITIONAL",
@@ -3087,13 +3145,14 @@
         }
       ],
       "technical_preparation_allowed": true,
-      "actual_acceptance": "NOT_RUN"
+      "actual_acceptance": "NOT_RUN",
+      "previous_executor": "Muse"
     },
     {
       "id": "OWNER-05",
       "priority": 805,
       "state": "CONDITIONAL",
-      "executor": "Muse",
+      "executor": "Codex",
       "scope": "七科知识CMS：仅原签核批准部分",
       "owner_authorization": {
         "state": "APPROVED_CONTINUOUS_CONDITIONAL",
@@ -3143,13 +3202,14 @@
         }
       ],
       "technical_preparation_allowed": true,
-      "actual_acceptance": "NOT_RUN"
+      "actual_acceptance": "NOT_RUN",
+      "previous_executor": "Muse"
     },
     {
       "id": "OWNER-06",
       "priority": 806,
       "state": "CONDITIONAL",
-      "executor": "Muse",
+      "executor": "Codex",
       "scope": "题库与模考运营：仅原签核批准部分",
       "owner_authorization": {
         "state": "APPROVED_CONTINUOUS_CONDITIONAL",
@@ -3199,13 +3259,14 @@
         }
       ],
       "technical_preparation_allowed": true,
-      "actual_acceptance": "NOT_RUN"
+      "actual_acceptance": "NOT_RUN",
+      "previous_executor": "Muse"
     },
     {
       "id": "OWNER-07",
       "priority": 807,
       "state": "CONDITIONAL",
-      "executor": "Muse",
+      "executor": "Codex",
       "scope": "动画与视觉资产工厂：仅原签核批准部分",
       "owner_authorization": {
         "state": "APPROVED_CONTINUOUS_CONDITIONAL",
@@ -3255,13 +3316,14 @@
         }
       ],
       "technical_preparation_allowed": true,
-      "actual_acceptance": "NOT_RUN"
+      "actual_acceptance": "NOT_RUN",
+      "previous_executor": "Muse"
     },
     {
       "id": "OWNER-08",
       "priority": 808,
       "state": "CONDITIONAL",
-      "executor": "Muse",
+      "executor": "Codex",
       "scope": "教学质量事故：仅原签核批准部分",
       "owner_authorization": {
         "state": "APPROVED_CONTINUOUS_CONDITIONAL",
@@ -3311,13 +3373,14 @@
         }
       ],
       "technical_preparation_allowed": true,
-      "actual_acceptance": "NOT_RUN"
+      "actual_acceptance": "NOT_RUN",
+      "previous_executor": "Muse"
     },
     {
       "id": "OWNER-09",
       "priority": 809,
       "state": "CONDITIONAL",
-      "executor": "Muse",
+      "executor": "Codex",
       "scope": "院校与考纲情报：仅原签核批准部分",
       "owner_authorization": {
         "state": "APPROVED_CONTINUOUS_CONDITIONAL",
@@ -3367,13 +3430,14 @@
         }
       ],
       "technical_preparation_allowed": true,
-      "actual_acceptance": "NOT_RUN"
+      "actual_acceptance": "NOT_RUN",
+      "previous_executor": "Muse"
     },
     {
       "id": "OWNER-10",
       "priority": 810,
       "state": "CONDITIONAL",
-      "executor": "Muse",
+      "executor": "Codex",
       "scope": "社区与教师生态：仅原签核批准部分",
       "owner_authorization": {
         "state": "APPROVED_CONTINUOUS_CONDITIONAL",
@@ -3423,13 +3487,14 @@
         }
       ],
       "technical_preparation_allowed": true,
-      "actual_acceptance": "NOT_RUN"
+      "actual_acceptance": "NOT_RUN",
+      "previous_executor": "Muse"
     },
     {
       "id": "OWNER-11",
       "priority": 811,
       "state": "CONDITIONAL",
-      "executor": "Muse",
+      "executor": "Codex",
       "scope": "模型供应商与密钥：仅原签核批准部分",
       "owner_authorization": {
         "state": "APPROVED_CONTINUOUS_CONDITIONAL",
@@ -3479,13 +3544,14 @@
         }
       ],
       "technical_preparation_allowed": true,
-      "actual_acceptance": "NOT_RUN"
+      "actual_acceptance": "NOT_RUN",
+      "previous_executor": "Muse"
     },
     {
       "id": "OWNER-12",
       "priority": 812,
       "state": "CONDITIONAL",
-      "executor": "Muse",
+      "executor": "Codex",
       "scope": "模型路由与成本：仅原签核批准部分",
       "owner_authorization": {
         "state": "APPROVED_CONTINUOUS_CONDITIONAL",
@@ -3535,13 +3601,14 @@
         }
       ],
       "technical_preparation_allowed": true,
-      "actual_acceptance": "NOT_RUN"
+      "actual_acceptance": "NOT_RUN",
+      "previous_executor": "Muse"
     },
     {
       "id": "OWNER-13",
       "priority": 813,
       "state": "CONDITIONAL",
-      "executor": "Muse",
+      "executor": "Codex",
       "scope": "Agent与任务控制：仅原签核批准部分",
       "owner_authorization": {
         "state": "APPROVED_CONTINUOUS_CONDITIONAL",
@@ -3591,13 +3658,14 @@
         }
       ],
       "technical_preparation_allowed": true,
-      "actual_acceptance": "NOT_RUN"
+      "actual_acceptance": "NOT_RUN",
+      "previous_executor": "Muse"
     },
     {
       "id": "OWNER-14",
       "priority": 814,
       "state": "CONDITIONAL",
-      "executor": "Muse",
+      "executor": "Codex",
       "scope": "RAG与记忆治理：仅原签核批准部分",
       "owner_authorization": {
         "state": "APPROVED_CONTINUOUS_CONDITIONAL",
@@ -3647,13 +3715,14 @@
         }
       ],
       "technical_preparation_allowed": true,
-      "actual_acceptance": "NOT_RUN"
+      "actual_acceptance": "NOT_RUN",
+      "previous_executor": "Muse"
     },
     {
       "id": "OWNER-15",
       "priority": 815,
       "state": "CONDITIONAL",
-      "executor": "Muse",
+      "executor": "Codex",
       "scope": "模型与算法评测：仅原签核批准部分",
       "owner_authorization": {
         "state": "APPROVED_CONTINUOUS_CONDITIONAL",
@@ -3703,13 +3772,14 @@
         }
       ],
       "technical_preparation_allowed": true,
-      "actual_acceptance": "NOT_RUN"
+      "actual_acceptance": "NOT_RUN",
+      "previous_executor": "Muse"
     },
     {
       "id": "OWNER-16",
       "priority": 816,
       "state": "CONDITIONAL",
-      "executor": "Muse",
+      "executor": "Codex",
       "scope": "会员与价格商品：仅原签核批准部分",
       "owner_authorization": {
         "state": "APPROVED_CONTINUOUS_CONDITIONAL",
@@ -3759,13 +3829,14 @@
         }
       ],
       "technical_preparation_allowed": true,
-      "actual_acceptance": "NOT_RUN"
+      "actual_acceptance": "NOT_RUN",
+      "previous_executor": "Muse"
     },
     {
       "id": "OWNER-17",
       "priority": 817,
       "state": "CONDITIONAL",
-      "executor": "Muse",
+      "executor": "Codex",
       "scope": "订单退款与对账：仅原签核批准部分",
       "owner_authorization": {
         "state": "APPROVED_CONTINUOUS_CONDITIONAL",
@@ -3815,13 +3886,14 @@
         }
       ],
       "technical_preparation_allowed": true,
-      "actual_acceptance": "NOT_RUN"
+      "actual_acceptance": "NOT_RUN",
+      "previous_executor": "Muse"
     },
     {
       "id": "OWNER-18",
       "priority": 818,
       "state": "CONDITIONAL",
-      "executor": "Muse",
+      "executor": "Codex",
       "scope": "YC账本与额度：仅原签核批准部分",
       "owner_authorization": {
         "state": "APPROVED_CONTINUOUS_CONDITIONAL",
@@ -3871,13 +3943,14 @@
         }
       ],
       "technical_preparation_allowed": true,
-      "actual_acceptance": "NOT_RUN"
+      "actual_acceptance": "NOT_RUN",
+      "previous_executor": "Muse"
     },
     {
       "id": "OWNER-19",
       "priority": 819,
       "state": "CONDITIONAL",
-      "executor": "Muse",
+      "executor": "Codex",
       "scope": "产品功能与版本：仅原签核批准部分",
       "owner_authorization": {
         "state": "APPROVED_CONTINUOUS_CONDITIONAL",
@@ -3927,13 +4000,14 @@
         }
       ],
       "technical_preparation_allowed": true,
-      "actual_acceptance": "NOT_RUN"
+      "actual_acceptance": "NOT_RUN",
+      "previous_executor": "Muse"
     },
     {
       "id": "OWNER-20",
       "priority": 820,
       "state": "CONDITIONAL",
-      "executor": "Muse",
+      "executor": "Codex",
       "scope": "研发进度与验收：仅原签核批准部分",
       "owner_authorization": {
         "state": "APPROVED_CONTINUOUS_CONDITIONAL",
@@ -3983,13 +4057,14 @@
         }
       ],
       "technical_preparation_allowed": true,
-      "actual_acceptance": "NOT_RUN"
+      "actual_acceptance": "NOT_RUN",
+      "previous_executor": "Muse"
     },
     {
       "id": "OWNER-21",
       "priority": 821,
       "state": "CONDITIONAL",
-      "executor": "Muse",
+      "executor": "Codex",
       "scope": "平台系统监控：仅原签核批准部分",
       "owner_authorization": {
         "state": "APPROVED_CONTINUOUS_CONDITIONAL",
@@ -4039,13 +4114,14 @@
         }
       ],
       "technical_preparation_allowed": true,
-      "actual_acceptance": "NOT_RUN"
+      "actual_acceptance": "NOT_RUN",
+      "previous_executor": "Muse"
     },
     {
       "id": "OWNER-22",
       "priority": 822,
       "state": "CONDITIONAL",
-      "executor": "Muse",
+      "executor": "Codex",
       "scope": "权限与安全审计：仅原签核批准部分",
       "owner_authorization": {
         "state": "APPROVED_CONTINUOUS_CONDITIONAL",
@@ -4095,13 +4171,14 @@
         }
       ],
       "technical_preparation_allowed": true,
-      "actual_acceptance": "NOT_RUN"
+      "actual_acceptance": "NOT_RUN",
+      "previous_executor": "Muse"
     },
     {
       "id": "OWNER-23",
       "priority": 823,
       "state": "CONDITIONAL",
-      "executor": "Muse",
+      "executor": "Codex",
       "scope": "数据治理与隐私：仅原签核批准部分",
       "owner_authorization": {
         "state": "APPROVED_CONTINUOUS_CONDITIONAL",
@@ -4151,13 +4228,14 @@
         }
       ],
       "technical_preparation_allowed": true,
-      "actual_acceptance": "NOT_RUN"
+      "actual_acceptance": "NOT_RUN",
+      "previous_executor": "Muse"
     },
     {
       "id": "OWNER-24",
       "priority": 824,
       "state": "CONDITIONAL",
-      "executor": "Muse",
+      "executor": "Codex",
       "scope": "用户增长与实验：仅原签核批准部分",
       "owner_authorization": {
         "state": "APPROVED_CONTINUOUS_CONDITIONAL",
@@ -4207,21 +4285,22 @@
         }
       ],
       "technical_preparation_allowed": true,
-      "actual_acceptance": "NOT_RUN"
+      "actual_acceptance": "NOT_RUN",
+      "previous_executor": "Muse"
     }
   ],
   "restrictions": [
     "no production deployment/data/migration; no live mail/SMS/payment/external AI/real charges",
-    "only non-force push to named development branch after CI safety and permission check; no main or merge or destructive operation",
+    "ordinary merge of verified source heads and non-force push to development/codex-c6-unified authorized; no main changes, history rewrite or destructive operation",
     "no secret/private ZIP/G0/real user data in GitHub",
     "no self-approval of required independent acceptance; no bypass of applicable S7/security/quality gates",
     "new Owner stop overrides; no unapproved feature scope or substantive policy changes; OWNER-02 Q7 deferred",
-    "Muse sole business implementation executor; no new expansion research",
+    "Codex sole primary development executor; sources and original independent acceptance preserved",
     "preserve historical signoffs and technical evidence; do not mark untested as PASS"
   ],
-  "execution_mode": "SINGLE_TRACK_MUSE_CONTINUOUS",
+  "execution_mode": "SINGLE_TRACK_CODEX_CONTINUOUS",
   "implementation_enabled": true,
-  "pause_authority": "project-management/PRODUCT-RESEARCH-MODE.md",
+  "pause_authority": "project-management/c6/01-AUTHORIZATION.md",
   "allowed_implementation_task_ids": [
     "AUTH-A0",
     "AUTH-A1",
@@ -4301,14 +4380,13 @@
     "OWNER-24"
   ],
   "resume_authority": {
-    "path": "project-management/D0-MUSE-CONTINUOUS-DEVELOPMENT-20261204.md",
-    "git_blob_sha": "929ce9be96924334bbc042aa210fdeb836b5049c"
+    "path": "project-management/c6/01-AUTHORIZATION.md"
   },
-  "preparation_authority": "project-management/D0-MUSE-CONTINUOUS-DEVELOPMENT-20261204.md",
-  "future_executor": "Muse",
-  "active_executor": "Muse",
-  "handoff_authority": "handoff/MUSE-START-HERE.md",
-  "development_branch": "development/muse-continuous-20261204",
+  "preparation_authority": "project-management/c6/01-AUTHORIZATION.md",
+  "future_executor": "Codex",
+  "active_executor": "Codex",
+  "handoff_authority": "handoff/CODEX-START-HERE.md",
+  "development_branch": "development/codex-c6-unified",
   "control_branch": "research/archive-learn-cross-r1-r7-20261202",
   "state_semantics": {
     "READY": "authorized preflight available",
@@ -4325,5 +4403,35 @@
     "full_reported": 66,
     "partial_reported": 1
   },
-  "release_authorized": false
+  "release_authorized": false,
+  "historical_queue": {
+    "revision": "D0-MUSE-CONTINUOUS-20261204",
+    "authority": "Owner continuous implementation grant for approved product scope; verified source contracts, dependency evidence and release boundaries remain mandatory.",
+    "selection_rule": "Muse single executor. Verify latest control revision and grant blob plus no newer Owner stop, actual worktree, safety/isolation and fixed source refs. A0 preflight first. All CONDITIONAL implementation tasks are authorized for contract convergence and test preparation; code only when their slice's relevant contract and technical prerequisites are satisfied. Resolve contract gaps from approved sources and record actual evidence; no repeated Owner implementation grant. After applicable actual tests and required independent review, claim next eligible task automatically. While blocked continue eligible independent work. Never self-approve required independent audit; never interpret missing evidence as PASS. Ordinary CI/test evidence suffices where no independent review is required. Never deploy or use live external services. Push only named development branch if CI safety verified.",
+    "execution_mode": "SINGLE_TRACK_MUSE_CONTINUOUS",
+    "pause_authority": "project-management/PRODUCT-RESEARCH-MODE.md",
+    "resume_authority": {
+      "path": "project-management/D0-MUSE-CONTINUOUS-DEVELOPMENT-20261204.md",
+      "git_blob_sha": "929ce9be96924334bbc042aa210fdeb836b5049c"
+    },
+    "preparation_authority": "project-management/D0-MUSE-CONTINUOUS-DEVELOPMENT-20261204.md",
+    "future_executor": "Muse",
+    "active_executor": "Muse",
+    "handoff_authority": "handoff/MUSE-START-HERE.md",
+    "development_branch": "development/muse-continuous-20261204",
+    "control_branch": "research/archive-learn-cross-r1-r7-20261202",
+    "restrictions": [
+      "no production deployment/data/migration; no live mail/SMS/payment/external AI/real charges",
+      "only non-force push to named development branch after CI safety and permission check; no main or merge or destructive operation",
+      "no secret/private ZIP/G0/real user data in GitHub",
+      "no self-approval of required independent acceptance; no bypass of applicable S7/security/quality gates",
+      "new Owner stop overrides; no unapproved feature scope or substantive policy changes; OWNER-02 Q7 deferred",
+      "Muse sole business implementation executor; no new expansion research",
+      "preserve historical signoffs and technical evidence; do not mark untested as PASS"
+    ],
+    "source_commit": "bc666a598cbe6c830ebf8b635852d45a65bf2d6c",
+    "source_blob": "b19ed454d1b191917b3215d39c3bdbd05a154c92"
+  },
+  "progress_registry": "project-management/c6/02-TASK-STATUS.json",
+  "independent_audit_authority": "ChatGPT"
 }

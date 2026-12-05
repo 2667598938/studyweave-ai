@@ -1,0 +1,24 @@
+# StudyWeave-AI C6 开发交接
+
+当前集成与交付分支为 `development/codex-c6-unified`。Codex 负责原 77 项开发、测试和整改。ChatGPT 保持独立工程审计。由独立审核人确认原合同要求的签核。
+
+- [C6 Owner 指令登记](../project-management/c6/01-AUTHORIZATION.md)
+- [可执行任务池与原合同引用](../project-management/IMPLEMENTATION-QUEUE.json)
+- [77 项开发状态与代码证据](../project-management/c6/02-TASK-STATUS.json)
+- [职责登记](../project-management/c4/02-TASK-OWNERSHIP.json)及[文件归属](../project-management/c4/03-FILE-OWNERSHIP.md)
+- [历史工程交接](../project-management/c4/04-HANDOFF.md)及 [AI Gateway 交付](../c4-preparation/Codex/AI-GATEWAY-09.md)
+
+## 继承基线
+
+| 分支与角色 | 已核实起点 |
+|---|---|
+| 业务 `development/chatgpt-c4-core` | `bc666a598cbe6c830ebf8b635852d45a65bf2d6c` |
+| 网关 `development/codex-ai-gateway` | `7e8dc62931db71be5b9854e5662f2bcc4bf60d92` |
+| 独立审计 `audit/e01-e03-20261204` | `5e7d15a08ade635382c66fb897ef4801c3ccae56` |
+| 合同对照 `research/archive-learn-cross-r1-r7-20261202` | `d6b256c5e1abf688c99378def9e182da1c255b13` |
+| 历史 Muse `development/muse-continuous-20261204` | `48ed28b9c1d64e65b892addfbd039b532a81e593` |
+| 主分支 `main` | `08449e5cb1e7a3bd33598e3d66a16cf44fdaaff6` |
+
+双亲合并 `a76eac6a0c911a07b57c2a40aa23083f2f2e70e5`，共同基线 `51fde7a0009908ce09ba416e2bf492981c486b8b`。源分支远端和本任务目录可验证。其它执行方未发布的本地工作树未暴露给本会话。当前由 Codex 在独立工作树写入统一分支，原分支成果不被覆盖。
+
+后续先处理 R11 发送结算回执、R10 计划容量、TX/EV 原子性与恢复，再按可验证技术依赖推进。每次实施前重核当前独立报告，不将历史分工、合成夹具、审核研究或测试样例当作生产授权。

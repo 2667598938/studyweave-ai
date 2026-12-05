@@ -1,815 +1,1057 @@
 {
   "source_blob": "8e1255d49280c57c272360340ba784c2d2e637a5",
   "source_ref": "research/archive-learn-cross-r1-r7-20261202",
-  "semantics": "C5当前责任覆盖表，非新任务池；原状态、依赖、产品范围及验收不变；历史claim仅记录，不是开发审批。",
+  "semantics": "77 项开发职责覆盖。合同、原状态及验收保持历史来源；Codex 不自签独立复验。",
   "tasks": [
     {
       "id": "AUTH-A0",
       "original_state": "READY",
-      "lead": "Kuka-T",
-      "chatgpt": "复杂规则支持、合同对账及独立审计",
-      "claim": "UNCONFIRMED",
       "scope": "original isolated foundation; actual preflight and twelve checks required; development branch push permitted under new grant",
-      "previous_lead": "WorkBuddy",
-      "kuka_t": "主要工程实施、集成、测试及整改"
+      "lead": "Codex",
+      "c5_assignment": {
+        "lead": "Kuka-T",
+        "chatgpt": "复杂规则支持、合同对账及独立审计",
+        "claim": "UNCONFIRMED",
+        "previous_lead": "WorkBuddy",
+        "kuka_t": "主要工程实施、集成、测试及整改"
+      }
     },
     {
       "id": "AUTH-A0-REVIEW",
       "original_state": "WAITING_EVIDENCE",
-      "lead": "ChatGPT",
-      "chatgpt": "独立证据审计，不执行所审业务代码",
-      "claim": "UNCONFIRMED",
       "scope": "Independent read-only audit of real A0 evidence; no business code. While waiting Muse may continue independent contract and static test preparation.",
-      "previous_lead": "ChatGPT",
-      "kuka_t": "提交真实证据，不自签"
+      "lead": "Codex",
+      "c5_assignment": {
+        "lead": "ChatGPT",
+        "chatgpt": "独立证据审计，不执行所审业务代码",
+        "claim": "UNCONFIRMED",
+        "previous_lead": "ChatGPT",
+        "kuka_t": "提交真实证据，不自签"
+      },
+      "c6_execution_scope": "准备验收证据、整改缺陷、协助复验。ChatGPT 执行独立验收。"
     },
     {
       "id": "AUTH-A1",
       "original_state": "CONDITIONAL",
-      "lead": "Kuka-T",
-      "chatgpt": "复杂规则支持、合同对账及独立审计",
-      "claim": "UNCONFIRMED",
       "scope": "Approved email OTP/register/login/BFF; converge P3/P5/P6/P7 contracts; use simulated providers only",
-      "previous_lead": "WorkBuddy",
-      "kuka_t": "主要工程实施、集成、测试及整改"
+      "lead": "Codex",
+      "c5_assignment": {
+        "lead": "Kuka-T",
+        "chatgpt": "复杂规则支持、合同对账及独立审计",
+        "claim": "UNCONFIRMED",
+        "previous_lead": "WorkBuddy",
+        "kuka_t": "主要工程实施、集成、测试及整改"
+      }
     },
     {
       "id": "AUTH-A2-3-STEPUP",
       "original_state": "CONDITIONAL",
-      "lead": "Kuka-T",
-      "chatgpt": "复杂规则支持、合同对账及独立审计",
-      "claim": "UNCONFIRMED",
       "scope": "Approved original authentication slice only; resolve source and freeze applicable contract, mock external channels and preserve real-use gates",
-      "previous_lead": "ChatGPT",
-      "kuka_t": "主要工程实施、集成、测试及整改"
+      "lead": "Codex",
+      "c5_assignment": {
+        "lead": "Kuka-T",
+        "chatgpt": "复杂规则支持、合同对账及独立审计",
+        "claim": "UNCONFIRMED",
+        "previous_lead": "ChatGPT",
+        "kuka_t": "主要工程实施、集成、测试及整改"
+      }
     },
     {
       "id": "AUTH-A2-1-PASSWORD",
       "original_state": "CONDITIONAL",
-      "lead": "Kuka-T",
-      "chatgpt": "复杂规则支持、合同对账及独立审计",
-      "claim": "UNCONFIRMED",
       "scope": "Approved original authentication slice only; resolve source and freeze applicable contract, mock external channels and preserve real-use gates",
-      "previous_lead": "ChatGPT",
-      "kuka_t": "主要工程实施、集成、测试及整改"
+      "lead": "Codex",
+      "c5_assignment": {
+        "lead": "Kuka-T",
+        "chatgpt": "复杂规则支持、合同对账及独立审计",
+        "claim": "UNCONFIRMED",
+        "previous_lead": "ChatGPT",
+        "kuka_t": "主要工程实施、集成、测试及整改"
+      }
     },
     {
       "id": "AUTH-A2-2-RECOVERY",
       "original_state": "CONDITIONAL",
-      "lead": "Kuka-T",
-      "chatgpt": "复杂规则支持、合同对账及独立审计",
-      "claim": "UNCONFIRMED",
       "scope": "Approved original authentication slice only; resolve source and freeze applicable contract, mock external channels and preserve real-use gates",
-      "previous_lead": "ChatGPT",
-      "kuka_t": "主要工程实施、集成、测试及整改"
+      "lead": "Codex",
+      "c5_assignment": {
+        "lead": "Kuka-T",
+        "chatgpt": "复杂规则支持、合同对账及独立审计",
+        "claim": "UNCONFIRMED",
+        "previous_lead": "ChatGPT",
+        "kuka_t": "主要工程实施、集成、测试及整改"
+      }
     },
     {
       "id": "AUTH-A2-4-REBIND",
       "original_state": "CONDITIONAL",
-      "lead": "Kuka-T",
-      "chatgpt": "复杂规则支持、合同对账及独立审计",
-      "claim": "UNCONFIRMED",
       "scope": "Approved original authentication slice only; resolve source and freeze applicable contract, mock external channels and preserve real-use gates",
-      "previous_lead": "ChatGPT",
-      "kuka_t": "主要工程实施、集成、测试及整改"
+      "lead": "Codex",
+      "c5_assignment": {
+        "lead": "Kuka-T",
+        "chatgpt": "复杂规则支持、合同对账及独立审计",
+        "claim": "UNCONFIRMED",
+        "previous_lead": "ChatGPT",
+        "kuka_t": "主要工程实施、集成、测试及整改"
+      }
     },
     {
       "id": "AUTH-A2-5-HIGH-RISK",
       "original_state": "CONDITIONAL",
-      "lead": "Kuka-T",
-      "chatgpt": "复杂规则支持、合同对账及独立审计",
-      "claim": "UNCONFIRMED",
       "scope": "Approved original authentication slice only; resolve source and freeze applicable contract, mock external channels and preserve real-use gates",
-      "previous_lead": "ChatGPT",
-      "kuka_t": "主要工程实施、集成、测试及整改"
+      "lead": "Codex",
+      "c5_assignment": {
+        "lead": "Kuka-T",
+        "chatgpt": "复杂规则支持、合同对账及独立审计",
+        "claim": "UNCONFIRMED",
+        "previous_lead": "ChatGPT",
+        "kuka_t": "主要工程实施、集成、测试及整改"
+      }
     },
     {
       "id": "AUTH-A3",
       "original_state": "CONDITIONAL",
-      "lead": "Kuka-T",
-      "chatgpt": "复杂规则支持、合同对账及独立审计",
-      "claim": "UNCONFIRMED",
       "scope": "Approved original authentication slice only; resolve source and freeze applicable contract, mock external channels and preserve real-use gates",
-      "previous_lead": "WorkBuddy",
-      "kuka_t": "主要工程实施、集成、测试及整改"
+      "lead": "Codex",
+      "c5_assignment": {
+        "lead": "Kuka-T",
+        "chatgpt": "复杂规则支持、合同对账及独立审计",
+        "claim": "UNCONFIRMED",
+        "previous_lead": "WorkBuddy",
+        "kuka_t": "主要工程实施、集成、测试及整改"
+      }
     },
     {
       "id": "AUTH-A4",
       "original_state": "CONDITIONAL",
-      "lead": "Kuka-T",
-      "chatgpt": "复杂规则支持、合同对账及独立审计",
-      "claim": "UNCONFIRMED",
       "scope": "Approved original authentication slice only; resolve source and freeze applicable contract, mock external channels and preserve real-use gates",
-      "previous_lead": "ChatGPT",
-      "kuka_t": "主要工程实施、集成、测试及整改"
+      "lead": "Codex",
+      "c5_assignment": {
+        "lead": "Kuka-T",
+        "chatgpt": "复杂规则支持、合同对账及独立审计",
+        "claim": "UNCONFIRMED",
+        "previous_lead": "ChatGPT",
+        "kuka_t": "主要工程实施、集成、测试及整改"
+      }
     },
     {
       "id": "PLAN-01",
       "original_state": "CONDITIONAL",
-      "lead": "Kuka-T",
-      "chatgpt": "复杂规则支持、合同对账及独立审计",
-      "claim": "UNCONFIRMED",
       "scope": "目标建档与考试范围：仅原签核批准部分",
-      "previous_lead": "WorkBuddy",
-      "kuka_t": "主要工程实施、集成、测试及整改"
+      "lead": "Codex",
+      "c5_assignment": {
+        "lead": "Kuka-T",
+        "chatgpt": "复杂规则支持、合同对账及独立审计",
+        "claim": "UNCONFIRMED",
+        "previous_lead": "WorkBuddy",
+        "kuka_t": "主要工程实施、集成、测试及整改"
+      }
     },
     {
       "id": "PLAN-02",
       "original_state": "CONDITIONAL",
-      "lead": "Kuka-T",
-      "chatgpt": "复杂规则支持、合同对账及独立审计",
-      "claim": "UNCONFIRMED",
       "scope": "前测与先修诊断：仅原签核批准部分",
-      "previous_lead": "ChatGPT",
-      "kuka_t": "主要工程实施、集成、测试及整改"
+      "lead": "Codex",
+      "c5_assignment": {
+        "lead": "Kuka-T",
+        "chatgpt": "复杂规则支持、合同对账及独立审计",
+        "claim": "UNCONFIRMED",
+        "previous_lead": "ChatGPT",
+        "kuka_t": "主要工程实施、集成、测试及整改"
+      }
     },
     {
       "id": "PLAN-03",
       "original_state": "CONDITIONAL",
-      "lead": "Kuka-T",
-      "chatgpt": "复杂规则支持、合同对账及独立审计",
-      "claim": "UNCONFIRMED",
       "scope": "阶段计划与约束：仅原签核批准部分",
-      "previous_lead": "ChatGPT",
-      "kuka_t": "主要工程实施、集成、测试及整改"
+      "lead": "Codex",
+      "c5_assignment": {
+        "lead": "Kuka-T",
+        "chatgpt": "复杂规则支持、合同对账及独立审计",
+        "claim": "UNCONFIRMED",
+        "previous_lead": "ChatGPT",
+        "kuka_t": "主要工程实施、集成、测试及整改"
+      }
     },
     {
       "id": "PLAN-04",
       "original_state": "CONDITIONAL",
-      "lead": "Kuka-T",
-      "chatgpt": "复杂规则支持、合同对账及独立审计",
-      "claim": "UNCONFIRMED",
       "scope": "今日执行与恢复：仅原签核批准部分",
-      "previous_lead": "WorkBuddy",
-      "kuka_t": "主要工程实施、集成、测试及整改"
+      "lead": "Codex",
+      "c5_assignment": {
+        "lead": "Kuka-T",
+        "chatgpt": "复杂规则支持、合同对账及独立审计",
+        "claim": "UNCONFIRMED",
+        "previous_lead": "WorkBuddy",
+        "kuka_t": "主要工程实施、集成、测试及整改"
+      }
     },
     {
       "id": "PLAN-05",
       "original_state": "CONDITIONAL",
-      "lead": "Kuka-T",
-      "chatgpt": "复杂规则支持、合同对账及独立审计",
-      "claim": "UNCONFIRMED",
       "scope": "专注计时与记录：仅原签核批准部分",
-      "previous_lead": "WorkBuddy",
-      "kuka_t": "主要工程实施、集成、测试及整改"
+      "lead": "Codex",
+      "c5_assignment": {
+        "lead": "Kuka-T",
+        "chatgpt": "复杂规则支持、合同对账及独立审计",
+        "claim": "UNCONFIRMED",
+        "previous_lead": "WorkBuddy",
+        "kuka_t": "主要工程实施、集成、测试及整改"
+      }
     },
     {
       "id": "PLAN-06",
       "original_state": "CONDITIONAL",
-      "lead": "Kuka-T",
-      "chatgpt": "复杂规则支持、合同对账及独立审计",
-      "claim": "UNCONFIRMED",
       "scope": "提醒与计划反馈：仅原签核批准部分",
-      "previous_lead": "WorkBuddy",
-      "kuka_t": "主要工程实施、集成、测试及整改"
+      "lead": "Codex",
+      "c5_assignment": {
+        "lead": "Kuka-T",
+        "chatgpt": "复杂规则支持、合同对账及独立审计",
+        "claim": "UNCONFIRMED",
+        "previous_lead": "WorkBuddy",
+        "kuka_t": "主要工程实施、集成、测试及整改"
+      }
     },
     {
       "id": "LEARN-01",
       "original_state": "CONDITIONAL",
-      "lead": "Kuka-T",
-      "chatgpt": "复杂规则支持、合同对账及独立审计",
-      "claim": "UNCONFIRMED",
       "scope": "七科知识中心：仅原签核批准部分",
-      "previous_lead": "ChatGPT",
-      "kuka_t": "主要工程实施、集成、测试及整改"
+      "lead": "Codex",
+      "c5_assignment": {
+        "lead": "Kuka-T",
+        "chatgpt": "复杂规则支持、合同对账及独立审计",
+        "claim": "UNCONFIRMED",
+        "previous_lead": "ChatGPT",
+        "kuka_t": "主要工程实施、集成、测试及整改"
+      }
     },
     {
       "id": "LEARN-02",
       "original_state": "CONDITIONAL",
-      "lead": "Kuka-T",
-      "chatgpt": "复杂规则支持、合同对账及独立审计",
-      "claim": "UNCONFIRMED",
       "scope": "知识详情与分层讲解：仅原签核批准部分",
-      "previous_lead": "ChatGPT",
-      "kuka_t": "主要工程实施、集成、测试及整改"
+      "lead": "Codex",
+      "c5_assignment": {
+        "lead": "Kuka-T",
+        "chatgpt": "复杂规则支持、合同对账及独立审计",
+        "claim": "UNCONFIRMED",
+        "previous_lead": "ChatGPT",
+        "kuka_t": "主要工程实施、集成、测试及整改"
+      }
     },
     {
       "id": "LEARN-03",
       "original_state": "CONDITIONAL",
-      "lead": "Kuka-T",
-      "chatgpt": "复杂规则支持、合同对账及独立审计",
-      "claim": "UNCONFIRMED",
       "scope": "主动学习会话：仅原签核批准部分",
-      "previous_lead": "ChatGPT",
-      "kuka_t": "主要工程实施、集成、测试及整改"
+      "lead": "Codex",
+      "c5_assignment": {
+        "lead": "Kuka-T",
+        "chatgpt": "复杂规则支持、合同对账及独立审计",
+        "claim": "UNCONFIRMED",
+        "previous_lead": "ChatGPT",
+        "kuka_t": "主要工程实施、集成、测试及整改"
+      }
     },
     {
       "id": "LEARN-04",
       "original_state": "CONDITIONAL",
-      "lead": "ChatGPT",
-      "chatgpt": "核心领域设计、实现与验证，交付独立分支或补丁；不得自签独立验收",
-      "claim": "UNCONFIRMED",
       "scope": "动画与真实计算实验：仅原签核批准部分",
-      "previous_lead": "ChatGPT",
-      "kuka_t": "适配、UI、系统集成、运行验证及交叉审计，核心共享文件先协调"
+      "lead": "Codex",
+      "c5_assignment": {
+        "lead": "ChatGPT",
+        "chatgpt": "核心领域设计、实现与验证，交付独立分支或补丁；不得自签独立验收",
+        "claim": "UNCONFIRMED",
+        "previous_lead": "ChatGPT",
+        "kuka_t": "适配、UI、系统集成、运行验证及交叉审计，核心共享文件先协调"
+      }
     },
     {
       "id": "LEARN-05",
       "original_state": "CONDITIONAL",
-      "lead": "ChatGPT",
-      "chatgpt": "核心领域设计、实现与验证，交付独立分支或补丁；不得自签独立验收",
-      "claim": "UNCONFIRMED",
       "scope": "微课与个性化解释：仅原签核批准部分",
-      "previous_lead": "ChatGPT",
-      "kuka_t": "适配、UI、系统集成、运行验证及交叉审计，核心共享文件先协调"
+      "lead": "Codex",
+      "c5_assignment": {
+        "lead": "ChatGPT",
+        "chatgpt": "核心领域设计、实现与验证，交付独立分支或补丁；不得自签独立验收",
+        "claim": "UNCONFIRMED",
+        "previous_lead": "ChatGPT",
+        "kuka_t": "适配、UI、系统集成、运行验证及交叉审计，核心共享文件先协调"
+      }
     },
     {
       "id": "LEARN-06",
       "original_state": "CONDITIONAL",
-      "lead": "Kuka-T",
-      "chatgpt": "复杂规则支持、合同对账及独立审计",
-      "claim": "UNCONFIRMED",
       "scope": "学科专用练习入口：仅原签核批准部分",
-      "previous_lead": "WorkBuddy",
-      "kuka_t": "主要工程实施、集成、测试及整改"
+      "lead": "Codex",
+      "c5_assignment": {
+        "lead": "Kuka-T",
+        "chatgpt": "复杂规则支持、合同对账及独立审计",
+        "claim": "UNCONFIRMED",
+        "previous_lead": "WorkBuddy",
+        "kuka_t": "主要工程实施、集成、测试及整改"
+      }
     },
     {
       "id": "PRACTICE-01",
       "original_state": "CONDITIONAL",
-      "lead": "Kuka-T",
-      "chatgpt": "复杂规则支持、合同对账及独立审计",
-      "claim": "UNCONFIRMED",
       "scope": "题库与专项练习：仅原签核批准部分",
-      "previous_lead": "WorkBuddy",
-      "kuka_t": "主要工程实施、集成、测试及整改"
+      "lead": "Codex",
+      "c5_assignment": {
+        "lead": "Kuka-T",
+        "chatgpt": "复杂规则支持、合同对账及独立审计",
+        "claim": "UNCONFIRMED",
+        "previous_lead": "WorkBuddy",
+        "kuka_t": "主要工程实施、集成、测试及整改"
+      }
     },
     {
       "id": "PRACTICE-02",
       "original_state": "CONDITIONAL",
-      "lead": "Kuka-T",
-      "chatgpt": "复杂规则支持、合同对账及独立审计",
-      "claim": "UNCONFIRMED",
       "scope": "独立测验：仅原签核批准部分",
-      "previous_lead": "WorkBuddy",
-      "kuka_t": "主要工程实施、集成、测试及整改"
+      "lead": "Codex",
+      "c5_assignment": {
+        "lead": "Kuka-T",
+        "chatgpt": "复杂规则支持、合同对账及独立审计",
+        "claim": "UNCONFIRMED",
+        "previous_lead": "WorkBuddy",
+        "kuka_t": "主要工程实施、集成、测试及整改"
+      }
     },
     {
       "id": "PRACTICE-03",
       "original_state": "CONDITIONAL",
-      "lead": "ChatGPT",
-      "chatgpt": "核心领域设计、实现与验证，交付独立分支或补丁；不得自签独立验收",
-      "claim": "UNCONFIRMED",
       "scope": "套卷与模考：仅原签核批准部分",
-      "previous_lead": "ChatGPT",
-      "kuka_t": "适配、UI、系统集成、运行验证及交叉审计，核心共享文件先协调"
+      "lead": "Codex",
+      "c5_assignment": {
+        "lead": "ChatGPT",
+        "chatgpt": "核心领域设计、实现与验证，交付独立分支或补丁；不得自签独立验收",
+        "claim": "UNCONFIRMED",
+        "previous_lead": "ChatGPT",
+        "kuka_t": "适配、UI、系统集成、运行验证及交叉审计，核心共享文件先协调"
+      }
     },
     {
       "id": "PRACTICE-04",
       "original_state": "CONDITIONAL",
-      "lead": "ChatGPT",
-      "chatgpt": "核心领域设计、实现与验证，交付独立分支或补丁；不得自签独立验收",
-      "claim": "UNCONFIRMED",
       "scope": "评分与争议复评：仅原签核批准部分",
-      "previous_lead": "ChatGPT",
-      "kuka_t": "适配、UI、系统集成、运行验证及交叉审计，核心共享文件先协调"
+      "lead": "Codex",
+      "c5_assignment": {
+        "lead": "ChatGPT",
+        "chatgpt": "核心领域设计、实现与验证，交付独立分支或补丁；不得自签独立验收",
+        "claim": "UNCONFIRMED",
+        "previous_lead": "ChatGPT",
+        "kuka_t": "适配、UI、系统集成、运行验证及交叉审计，核心共享文件先协调"
+      }
     },
     {
       "id": "PRACTICE-05",
       "original_state": "CONDITIONAL",
-      "lead": "Kuka-T",
-      "chatgpt": "复杂规则支持、合同对账及独立审计",
-      "claim": "UNCONFIRMED",
       "scope": "错题、变式与复测：仅原签核批准部分",
-      "previous_lead": "ChatGPT",
-      "kuka_t": "主要工程实施、集成、测试及整改"
+      "lead": "Codex",
+      "c5_assignment": {
+        "lead": "Kuka-T",
+        "chatgpt": "复杂规则支持、合同对账及独立审计",
+        "claim": "UNCONFIRMED",
+        "previous_lead": "ChatGPT",
+        "kuka_t": "主要工程实施、集成、测试及整改"
+      }
     },
     {
       "id": "PRACTICE-06",
       "original_state": "CONDITIONAL",
-      "lead": "Kuka-T",
-      "chatgpt": "复杂规则支持、合同对账及独立审计",
-      "claim": "UNCONFIRMED",
       "scope": "学情与学习证据：仅原签核批准部分",
-      "previous_lead": "ChatGPT",
-      "kuka_t": "主要工程实施、集成、测试及整改"
+      "lead": "Codex",
+      "c5_assignment": {
+        "lead": "Kuka-T",
+        "chatgpt": "复杂规则支持、合同对账及独立审计",
+        "claim": "UNCONFIRMED",
+        "previous_lead": "ChatGPT",
+        "kuka_t": "主要工程实施、集成、测试及整改"
+      }
     },
     {
       "id": "KNOW-01",
       "original_state": "CONDITIONAL",
-      "lead": "Kuka-T",
-      "chatgpt": "复杂规则支持、合同对账及独立审计",
-      "claim": "UNCONFIRMED",
       "scope": "笔记与版本：仅原签核批准部分",
-      "previous_lead": "WorkBuddy",
-      "kuka_t": "主要工程实施、集成、测试及整改"
+      "lead": "Codex",
+      "c5_assignment": {
+        "lead": "Kuka-T",
+        "chatgpt": "复杂规则支持、合同对账及独立审计",
+        "claim": "UNCONFIRMED",
+        "previous_lead": "WorkBuddy",
+        "kuka_t": "主要工程实施、集成、测试及整改"
+      }
     },
     {
       "id": "KNOW-02",
       "original_state": "CONDITIONAL",
-      "lead": "Kuka-T",
-      "chatgpt": "复杂规则支持、合同对账及独立审计",
-      "claim": "UNCONFIRMED",
       "scope": "私人资料与临时附件：仅原签核批准部分",
-      "previous_lead": "WorkBuddy",
-      "kuka_t": "主要工程实施、集成、测试及整改"
+      "lead": "Codex",
+      "c5_assignment": {
+        "lead": "Kuka-T",
+        "chatgpt": "复杂规则支持、合同对账及独立审计",
+        "claim": "UNCONFIRMED",
+        "previous_lead": "WorkBuddy",
+        "kuka_t": "主要工程实施、集成、测试及整改"
+      }
     },
     {
       "id": "KNOW-03",
       "original_state": "CONDITIONAL",
-      "lead": "Kuka-T",
-      "chatgpt": "复杂规则支持、合同对账及独立审计",
-      "claim": "UNCONFIRMED",
       "scope": "PDF伴读与引用：仅原签核批准部分",
-      "previous_lead": "WorkBuddy",
-      "kuka_t": "主要工程实施、集成、测试及整改"
+      "lead": "Codex",
+      "c5_assignment": {
+        "lead": "Kuka-T",
+        "chatgpt": "复杂规则支持、合同对账及独立审计",
+        "claim": "UNCONFIRMED",
+        "previous_lead": "WorkBuddy",
+        "kuka_t": "主要工程实施、集成、测试及整改"
+      }
     },
     {
       "id": "KNOW-04",
       "original_state": "CONDITIONAL",
-      "lead": "Kuka-T",
-      "chatgpt": "复杂规则支持、合同对账及独立审计",
-      "claim": "UNCONFIRMED",
       "scope": "个人图谱与卡片：仅原签核批准部分",
-      "previous_lead": "ChatGPT",
-      "kuka_t": "主要工程实施、集成、测试及整改"
+      "lead": "Codex",
+      "c5_assignment": {
+        "lead": "Kuka-T",
+        "chatgpt": "复杂规则支持、合同对账及独立审计",
+        "claim": "UNCONFIRMED",
+        "previous_lead": "ChatGPT",
+        "kuka_t": "主要工程实施、集成、测试及整改"
+      }
     },
     {
       "id": "KNOW-05",
       "original_state": "CONDITIONAL",
-      "lead": "ChatGPT",
-      "chatgpt": "核心领域设计、实现与验证，交付独立分支或补丁；不得自签独立验收",
-      "claim": "UNCONFIRMED",
       "scope": "删除与导出：仅原签核批准部分",
-      "previous_lead": "ChatGPT",
-      "kuka_t": "适配、UI、系统集成、运行验证及交叉审计，核心共享文件先协调"
+      "lead": "Codex",
+      "c5_assignment": {
+        "lead": "ChatGPT",
+        "chatgpt": "核心领域设计、实现与验证，交付独立分支或补丁；不得自签独立验收",
+        "claim": "UNCONFIRMED",
+        "previous_lead": "ChatGPT",
+        "kuka_t": "适配、UI、系统集成、运行验证及交叉审计，核心共享文件先协调"
+      }
     },
     {
       "id": "KNOW-06",
       "original_state": "CONDITIONAL",
-      "lead": "ChatGPT",
-      "chatgpt": "核心领域设计、实现与验证，交付独立分支或补丁；不得自签独立验收",
-      "claim": "UNCONFIRMED",
       "scope": "离线与设备同步：仅原签核批准部分",
-      "previous_lead": "ChatGPT",
-      "kuka_t": "适配、UI、系统集成、运行验证及交叉审计，核心共享文件先协调"
+      "lead": "Codex",
+      "c5_assignment": {
+        "lead": "ChatGPT",
+        "chatgpt": "核心领域设计、实现与验证，交付独立分支或补丁；不得自签独立验收",
+        "claim": "UNCONFIRMED",
+        "previous_lead": "ChatGPT",
+        "kuka_t": "适配、UI、系统集成、运行验证及交叉审计，核心共享文件先协调"
+      }
     },
     {
       "id": "AI-01",
       "original_state": "CONDITIONAL",
-      "lead": "ChatGPT",
-      "chatgpt": "核心领域设计、实现与验证，交付独立分支或补丁；不得自签独立验收",
-      "claim": "UNCONFIRMED",
       "scope": "全局导师与页面Copilot：仅原签核批准部分",
-      "previous_lead": "ChatGPT",
-      "kuka_t": "适配、UI、系统集成、运行验证及交叉审计，核心共享文件先协调"
+      "lead": "Codex",
+      "c5_assignment": {
+        "lead": "ChatGPT",
+        "chatgpt": "核心领域设计、实现与验证，交付独立分支或补丁；不得自签独立验收",
+        "claim": "UNCONFIRMED",
+        "previous_lead": "ChatGPT",
+        "kuka_t": "适配、UI、系统集成、运行验证及交叉审计，核心共享文件先协调"
+      }
     },
     {
       "id": "AI-02",
       "original_state": "CONDITIONAL",
-      "lead": "ChatGPT",
-      "chatgpt": "核心领域设计、实现与验证，交付独立分支或补丁；不得自签独立验收",
-      "claim": "UNCONFIRMED",
       "scope": "模型广场与选择：仅原签核批准部分",
-      "previous_lead": "ChatGPT",
-      "kuka_t": "适配、UI、系统集成、运行验证及交叉审计，核心共享文件先协调"
+      "lead": "Codex",
+      "c5_assignment": {
+        "lead": "ChatGPT",
+        "chatgpt": "核心领域设计、实现与验证，交付独立分支或补丁；不得自签独立验收",
+        "claim": "UNCONFIRMED",
+        "previous_lead": "ChatGPT",
+        "kuka_t": "适配、UI、系统集成、运行验证及交叉审计，核心共享文件先协调"
+      }
     },
     {
       "id": "AI-03",
       "original_state": "CONDITIONAL",
-      "lead": "ChatGPT",
-      "chatgpt": "核心领域设计、实现与验证，交付独立分支或补丁；不得自签独立验收",
-      "claim": "UNCONFIRMED",
       "scope": "上下文与记忆控制：仅原签核批准部分",
-      "previous_lead": "ChatGPT",
-      "kuka_t": "适配、UI、系统集成、运行验证及交叉审计，核心共享文件先协调"
+      "lead": "Codex",
+      "c5_assignment": {
+        "lead": "ChatGPT",
+        "chatgpt": "核心领域设计、实现与验证，交付独立分支或补丁；不得自签独立验收",
+        "claim": "UNCONFIRMED",
+        "previous_lead": "ChatGPT",
+        "kuka_t": "适配、UI、系统集成、运行验证及交叉审计，核心共享文件先协调"
+      }
     },
     {
       "id": "AI-04",
       "original_state": "CONDITIONAL",
-      "lead": "ChatGPT",
-      "chatgpt": "核心领域设计、实现与验证，交付独立分支或补丁；不得自签独立验收",
-      "claim": "UNCONFIRMED",
       "scope": "Agent任务与审批：仅原签核批准部分",
-      "previous_lead": "ChatGPT",
-      "kuka_t": "适配、UI、系统集成、运行验证及交叉审计，核心共享文件先协调"
+      "lead": "Codex",
+      "c5_assignment": {
+        "lead": "ChatGPT",
+        "chatgpt": "核心领域设计、实现与验证，交付独立分支或补丁；不得自签独立验收",
+        "claim": "UNCONFIRMED",
+        "previous_lead": "ChatGPT",
+        "kuka_t": "适配、UI、系统集成、运行验证及交叉审计，核心共享文件先协调"
+      }
     },
     {
       "id": "AI-05",
       "original_state": "CONDITIONAL",
-      "lead": "ChatGPT",
-      "chatgpt": "核心领域设计、实现与验证，交付独立分支或补丁；不得自签独立验收",
-      "claim": "UNCONFIRMED",
       "scope": "多模态与生成式交互：仅原签核批准部分",
-      "previous_lead": "ChatGPT",
-      "kuka_t": "适配、UI、系统集成、运行验证及交叉审计，核心共享文件先协调"
+      "lead": "Codex",
+      "c5_assignment": {
+        "lead": "ChatGPT",
+        "chatgpt": "核心领域设计、实现与验证，交付独立分支或补丁；不得自签独立验收",
+        "claim": "UNCONFIRMED",
+        "previous_lead": "ChatGPT",
+        "kuka_t": "适配、UI、系统集成、运行验证及交叉审计，核心共享文件先协调"
+      }
     },
     {
       "id": "AI-06",
       "original_state": "CONDITIONAL",
-      "lead": "Kuka-T",
-      "chatgpt": "复杂规则支持、合同对账及独立审计",
-      "claim": "UNCONFIRMED",
       "scope": "可信答案与问题报告：仅原签核批准部分",
-      "previous_lead": "ChatGPT",
-      "kuka_t": "主要工程实施、集成、测试及整改"
+      "lead": "Codex",
+      "c5_assignment": {
+        "lead": "Kuka-T",
+        "chatgpt": "复杂规则支持、合同对账及独立审计",
+        "claim": "UNCONFIRMED",
+        "previous_lead": "ChatGPT",
+        "kuka_t": "主要工程实施、集成、测试及整改"
+      }
     },
     {
       "id": "SERVICE-01",
       "original_state": "CONDITIONAL",
-      "lead": "Kuka-T",
-      "chatgpt": "复杂规则支持、合同对账及独立审计",
-      "claim": "UNCONFIRMED",
       "scope": "院校与专业比较：仅原签核批准部分",
-      "previous_lead": "WorkBuddy",
-      "kuka_t": "主要工程实施、集成、测试及整改"
+      "lead": "Codex",
+      "c5_assignment": {
+        "lead": "Kuka-T",
+        "chatgpt": "复杂规则支持、合同对账及独立审计",
+        "claim": "UNCONFIRMED",
+        "previous_lead": "WorkBuddy",
+        "kuka_t": "主要工程实施、集成、测试及整改"
+      }
     },
     {
       "id": "SERVICE-02",
       "original_state": "CONDITIONAL",
-      "lead": "Kuka-T",
-      "chatgpt": "复杂规则支持、合同对账及独立审计",
-      "claim": "UNCONFIRMED",
       "scope": "招生变更与订阅：仅原签核批准部分",
-      "previous_lead": "WorkBuddy",
-      "kuka_t": "主要工程实施、集成、测试及整改"
+      "lead": "Codex",
+      "c5_assignment": {
+        "lead": "Kuka-T",
+        "chatgpt": "复杂规则支持、合同对账及独立审计",
+        "claim": "UNCONFIRMED",
+        "previous_lead": "WorkBuddy",
+        "kuka_t": "主要工程实施、集成、测试及整改"
+      }
     },
     {
       "id": "SERVICE-03",
       "original_state": "CONDITIONAL",
-      "lead": "ChatGPT",
-      "chatgpt": "核心领域设计、实现与验证，交付独立分支或补丁；不得自签独立验收",
-      "claim": "UNCONFIRMED",
       "scope": "复试计划与规则计算：仅原签核批准部分",
-      "previous_lead": "ChatGPT",
-      "kuka_t": "适配、UI、系统集成、运行验证及交叉审计，核心共享文件先协调"
+      "lead": "Codex",
+      "c5_assignment": {
+        "lead": "ChatGPT",
+        "chatgpt": "核心领域设计、实现与验证，交付独立分支或补丁；不得自签独立验收",
+        "claim": "UNCONFIRMED",
+        "previous_lead": "ChatGPT",
+        "kuka_t": "适配、UI、系统集成、运行验证及交叉审计，核心共享文件先协调"
+      }
     },
     {
       "id": "SERVICE-04",
       "original_state": "CONDITIONAL",
-      "lead": "Kuka-T",
-      "chatgpt": "复杂规则支持、合同对账及独立审计",
-      "claim": "UNCONFIRMED",
       "scope": "机试与模拟面试：仅原签核批准部分",
-      "previous_lead": "WorkBuddy",
-      "kuka_t": "主要工程实施、集成、测试及整改"
+      "lead": "Codex",
+      "c5_assignment": {
+        "lead": "Kuka-T",
+        "chatgpt": "复杂规则支持、合同对账及独立审计",
+        "claim": "UNCONFIRMED",
+        "previous_lead": "WorkBuddy",
+        "kuka_t": "主要工程实施、集成、测试及整改"
+      }
     },
     {
       "id": "SERVICE-05",
       "original_state": "CONDITIONAL",
-      "lead": "Kuka-T",
-      "chatgpt": "复杂规则支持、合同对账及独立审计",
-      "claim": "UNCONFIRMED",
       "scope": "调剂与材料准备：仅原签核批准部分",
-      "previous_lead": "WorkBuddy",
-      "kuka_t": "主要工程实施、集成、测试及整改"
+      "lead": "Codex",
+      "c5_assignment": {
+        "lead": "Kuka-T",
+        "chatgpt": "复杂规则支持、合同对账及独立审计",
+        "claim": "UNCONFIRMED",
+        "previous_lead": "WorkBuddy",
+        "kuka_t": "主要工程实施、集成、测试及整改"
+      }
     },
     {
       "id": "SERVICE-06",
       "original_state": "CONDITIONAL",
-      "lead": "Kuka-T",
-      "chatgpt": "复杂规则支持、合同对账及独立审计",
-      "claim": "UNCONFIRMED",
       "scope": "研友社区与授权分享：仅原签核批准部分",
-      "previous_lead": "WorkBuddy",
-      "kuka_t": "主要工程实施、集成、测试及整改"
+      "lead": "Codex",
+      "c5_assignment": {
+        "lead": "Kuka-T",
+        "chatgpt": "复杂规则支持、合同对账及独立审计",
+        "claim": "UNCONFIRMED",
+        "previous_lead": "WorkBuddy",
+        "kuka_t": "主要工程实施、集成、测试及整改"
+      }
     },
     {
       "id": "SERVICE-07",
       "original_state": "CONDITIONAL",
-      "lead": "Kuka-T",
-      "chatgpt": "复杂规则支持、合同对账及独立审计",
-      "claim": "UNCONFIRMED",
       "scope": "教师与班组：仅原签核批准部分",
-      "previous_lead": "WorkBuddy",
-      "kuka_t": "主要工程实施、集成、测试及整改"
+      "lead": "Codex",
+      "c5_assignment": {
+        "lead": "Kuka-T",
+        "chatgpt": "复杂规则支持、合同对账及独立审计",
+        "claim": "UNCONFIRMED",
+        "previous_lead": "WorkBuddy",
+        "kuka_t": "主要工程实施、集成、测试及整改"
+      }
     },
     {
       "id": "ACCOUNT-01",
       "original_state": "CONDITIONAL",
-      "lead": "Kuka-T",
-      "chatgpt": "复杂规则支持、合同对账及独立审计",
-      "claim": "UNCONFIRMED",
       "scope": "身份与恢复：仅原签核批准部分；复用AUTH权威，不重复实现",
-      "previous_lead": "WorkBuddy",
-      "kuka_t": "主要工程实施、集成、测试及整改"
+      "lead": "Codex",
+      "c5_assignment": {
+        "lead": "Kuka-T",
+        "chatgpt": "复杂规则支持、合同对账及独立审计",
+        "claim": "UNCONFIRMED",
+        "previous_lead": "WorkBuddy",
+        "kuka_t": "主要工程实施、集成、测试及整改"
+      }
     },
     {
       "id": "ACCOUNT-02",
       "original_state": "CONDITIONAL",
-      "lead": "ChatGPT",
-      "chatgpt": "核心领域设计、实现与验证，交付独立分支或补丁；不得自签独立验收",
-      "claim": "UNCONFIRMED",
       "scope": "会员与权益：仅原签核批准部分",
-      "previous_lead": "ChatGPT",
-      "kuka_t": "适配、UI、系统集成、运行验证及交叉审计，核心共享文件先协调"
+      "lead": "Codex",
+      "c5_assignment": {
+        "lead": "ChatGPT",
+        "chatgpt": "核心领域设计、实现与验证，交付独立分支或补丁；不得自签独立验收",
+        "claim": "UNCONFIRMED",
+        "previous_lead": "ChatGPT",
+        "kuka_t": "适配、UI、系统集成、运行验证及交叉审计，核心共享文件先协调"
+      }
     },
     {
       "id": "ACCOUNT-03",
       "original_state": "CONDITIONAL",
-      "lead": "ChatGPT",
-      "chatgpt": "核心领域设计、实现与验证，交付独立分支或补丁；不得自签独立验收",
-      "claim": "UNCONFIRMED",
       "scope": "额度及支付预案：仅原签核批准部分",
-      "previous_lead": "ChatGPT",
-      "kuka_t": "适配、UI、系统集成、运行验证及交叉审计，核心共享文件先协调"
+      "lead": "Codex",
+      "c5_assignment": {
+        "lead": "ChatGPT",
+        "chatgpt": "核心领域设计、实现与验证，交付独立分支或补丁；不得自签独立验收",
+        "claim": "UNCONFIRMED",
+        "previous_lead": "ChatGPT",
+        "kuka_t": "适配、UI、系统集成、运行验证及交叉审计，核心共享文件先协调"
+      }
     },
     {
       "id": "ACCOUNT-04",
       "original_state": "CONDITIONAL",
-      "lead": "ChatGPT",
-      "chatgpt": "核心领域设计、实现与验证，交付独立分支或补丁；不得自签独立验收",
-      "claim": "UNCONFIRMED",
       "scope": "用量与账单申诉：仅原签核批准部分",
-      "previous_lead": "ChatGPT",
-      "kuka_t": "适配、UI、系统集成、运行验证及交叉审计，核心共享文件先协调"
+      "lead": "Codex",
+      "c5_assignment": {
+        "lead": "ChatGPT",
+        "chatgpt": "核心领域设计、实现与验证，交付独立分支或补丁；不得自签独立验收",
+        "claim": "UNCONFIRMED",
+        "previous_lead": "ChatGPT",
+        "kuka_t": "适配、UI、系统集成、运行验证及交叉审计，核心共享文件先协调"
+      }
     },
     {
       "id": "ACCOUNT-05",
       "original_state": "CONDITIONAL",
-      "lead": "ChatGPT",
-      "chatgpt": "核心领域设计、实现与验证，交付独立分支或补丁；不得自签独立验收",
-      "claim": "UNCONFIRMED",
       "scope": "隐私与数据控制：仅原签核批准部分",
-      "previous_lead": "ChatGPT",
-      "kuka_t": "适配、UI、系统集成、运行验证及交叉审计，核心共享文件先协调"
+      "lead": "Codex",
+      "c5_assignment": {
+        "lead": "ChatGPT",
+        "chatgpt": "核心领域设计、实现与验证，交付独立分支或补丁；不得自签独立验收",
+        "claim": "UNCONFIRMED",
+        "previous_lead": "ChatGPT",
+        "kuka_t": "适配、UI、系统集成、运行验证及交叉审计，核心共享文件先协调"
+      }
     },
     {
       "id": "ACCOUNT-06",
       "original_state": "CONDITIONAL",
-      "lead": "Kuka-T",
-      "chatgpt": "复杂规则支持、合同对账及独立审计",
-      "claim": "UNCONFIRMED",
       "scope": "通知、反馈与帮助：仅原签核批准部分",
-      "previous_lead": "WorkBuddy",
-      "kuka_t": "主要工程实施、集成、测试及整改"
+      "lead": "Codex",
+      "c5_assignment": {
+        "lead": "Kuka-T",
+        "chatgpt": "复杂规则支持、合同对账及独立审计",
+        "claim": "UNCONFIRMED",
+        "previous_lead": "WorkBuddy",
+        "kuka_t": "主要工程实施、集成、测试及整改"
+      }
     },
     {
       "id": "OWNER-01",
       "original_state": "CONDITIONAL",
-      "lead": "Kuka-T",
-      "chatgpt": "复杂规则支持、合同对账及独立审计",
-      "claim": "UNCONFIRMED",
       "scope": "经营总览：仅原签核批准部分",
-      "previous_lead": "WorkBuddy",
-      "kuka_t": "主要工程实施、集成、测试及整改"
+      "lead": "Codex",
+      "c5_assignment": {
+        "lead": "Kuka-T",
+        "chatgpt": "复杂规则支持、合同对账及独立审计",
+        "claim": "UNCONFIRMED",
+        "previous_lead": "WorkBuddy",
+        "kuka_t": "主要工程实施、集成、测试及整改"
+      }
     },
     {
       "id": "OWNER-02",
       "original_state": "CONDITIONAL",
-      "lead": "Kuka-T",
-      "chatgpt": "复杂规则支持、合同对账及独立审计",
-      "claim": "UNCONFIRMED",
       "scope": "全局待办与审批：仅原签核批准部分；排除Q7",
-      "previous_lead": "WorkBuddy",
-      "kuka_t": "主要工程实施、集成、测试及整改"
+      "lead": "Codex",
+      "c5_assignment": {
+        "lead": "Kuka-T",
+        "chatgpt": "复杂规则支持、合同对账及独立审计",
+        "claim": "UNCONFIRMED",
+        "previous_lead": "WorkBuddy",
+        "kuka_t": "主要工程实施、集成、测试及整改"
+      }
     },
     {
       "id": "OWNER-03",
       "original_state": "CONDITIONAL",
-      "lead": "Kuka-T",
-      "chatgpt": "复杂规则支持、合同对账及独立审计",
-      "claim": "UNCONFIRMED",
       "scope": "用户与账号：仅原签核批准部分",
-      "previous_lead": "WorkBuddy",
-      "kuka_t": "主要工程实施、集成、测试及整改"
+      "lead": "Codex",
+      "c5_assignment": {
+        "lead": "Kuka-T",
+        "chatgpt": "复杂规则支持、合同对账及独立审计",
+        "claim": "UNCONFIRMED",
+        "previous_lead": "WorkBuddy",
+        "kuka_t": "主要工程实施、集成、测试及整改"
+      }
     },
     {
       "id": "OWNER-04",
       "original_state": "CONDITIONAL",
-      "lead": "Kuka-T",
-      "chatgpt": "复杂规则支持、合同对账及独立审计",
-      "claim": "UNCONFIRMED",
       "scope": "客服与申诉：仅原签核批准部分",
-      "previous_lead": "WorkBuddy",
-      "kuka_t": "主要工程实施、集成、测试及整改"
+      "lead": "Codex",
+      "c5_assignment": {
+        "lead": "Kuka-T",
+        "chatgpt": "复杂规则支持、合同对账及独立审计",
+        "claim": "UNCONFIRMED",
+        "previous_lead": "WorkBuddy",
+        "kuka_t": "主要工程实施、集成、测试及整改"
+      }
     },
     {
       "id": "OWNER-05",
       "original_state": "CONDITIONAL",
-      "lead": "Kuka-T",
-      "chatgpt": "复杂规则支持、合同对账及独立审计",
-      "claim": "UNCONFIRMED",
       "scope": "七科知识CMS：仅原签核批准部分",
-      "previous_lead": "WorkBuddy",
-      "kuka_t": "主要工程实施、集成、测试及整改"
+      "lead": "Codex",
+      "c5_assignment": {
+        "lead": "Kuka-T",
+        "chatgpt": "复杂规则支持、合同对账及独立审计",
+        "claim": "UNCONFIRMED",
+        "previous_lead": "WorkBuddy",
+        "kuka_t": "主要工程实施、集成、测试及整改"
+      }
     },
     {
       "id": "OWNER-06",
       "original_state": "CONDITIONAL",
-      "lead": "Kuka-T",
-      "chatgpt": "复杂规则支持、合同对账及独立审计",
-      "claim": "UNCONFIRMED",
       "scope": "题库与模考运营：仅原签核批准部分",
-      "previous_lead": "WorkBuddy",
-      "kuka_t": "主要工程实施、集成、测试及整改"
+      "lead": "Codex",
+      "c5_assignment": {
+        "lead": "Kuka-T",
+        "chatgpt": "复杂规则支持、合同对账及独立审计",
+        "claim": "UNCONFIRMED",
+        "previous_lead": "WorkBuddy",
+        "kuka_t": "主要工程实施、集成、测试及整改"
+      }
     },
     {
       "id": "OWNER-07",
       "original_state": "CONDITIONAL",
-      "lead": "ChatGPT",
-      "chatgpt": "核心领域设计、实现与验证，交付独立分支或补丁；不得自签独立验收",
-      "claim": "UNCONFIRMED",
       "scope": "动画与视觉资产工厂：仅原签核批准部分",
-      "previous_lead": "ChatGPT",
-      "kuka_t": "适配、UI、系统集成、运行验证及交叉审计，核心共享文件先协调"
+      "lead": "Codex",
+      "c5_assignment": {
+        "lead": "ChatGPT",
+        "chatgpt": "核心领域设计、实现与验证，交付独立分支或补丁；不得自签独立验收",
+        "claim": "UNCONFIRMED",
+        "previous_lead": "ChatGPT",
+        "kuka_t": "适配、UI、系统集成、运行验证及交叉审计，核心共享文件先协调"
+      }
     },
     {
       "id": "OWNER-08",
       "original_state": "CONDITIONAL",
-      "lead": "Kuka-T",
-      "chatgpt": "复杂规则支持、合同对账及独立审计",
-      "claim": "UNCONFIRMED",
       "scope": "教学质量事故：仅原签核批准部分",
-      "previous_lead": "ChatGPT",
-      "kuka_t": "主要工程实施、集成、测试及整改"
+      "lead": "Codex",
+      "c5_assignment": {
+        "lead": "Kuka-T",
+        "chatgpt": "复杂规则支持、合同对账及独立审计",
+        "claim": "UNCONFIRMED",
+        "previous_lead": "ChatGPT",
+        "kuka_t": "主要工程实施、集成、测试及整改"
+      }
     },
     {
       "id": "OWNER-09",
       "original_state": "CONDITIONAL",
-      "lead": "Kuka-T",
-      "chatgpt": "复杂规则支持、合同对账及独立审计",
-      "claim": "UNCONFIRMED",
       "scope": "院校与考纲情报：仅原签核批准部分",
-      "previous_lead": "WorkBuddy",
-      "kuka_t": "主要工程实施、集成、测试及整改"
+      "lead": "Codex",
+      "c5_assignment": {
+        "lead": "Kuka-T",
+        "chatgpt": "复杂规则支持、合同对账及独立审计",
+        "claim": "UNCONFIRMED",
+        "previous_lead": "WorkBuddy",
+        "kuka_t": "主要工程实施、集成、测试及整改"
+      }
     },
     {
       "id": "OWNER-10",
       "original_state": "CONDITIONAL",
-      "lead": "Kuka-T",
-      "chatgpt": "复杂规则支持、合同对账及独立审计",
-      "claim": "UNCONFIRMED",
       "scope": "社区与教师生态：仅原签核批准部分",
-      "previous_lead": "WorkBuddy",
-      "kuka_t": "主要工程实施、集成、测试及整改"
+      "lead": "Codex",
+      "c5_assignment": {
+        "lead": "Kuka-T",
+        "chatgpt": "复杂规则支持、合同对账及独立审计",
+        "claim": "UNCONFIRMED",
+        "previous_lead": "WorkBuddy",
+        "kuka_t": "主要工程实施、集成、测试及整改"
+      }
     },
     {
       "id": "OWNER-11",
       "original_state": "CONDITIONAL",
-      "lead": "Kuka-T",
-      "chatgpt": "复杂规则支持、合同对账及独立审计",
-      "claim": "UNCONFIRMED",
       "scope": "模型供应商与密钥：仅原签核批准部分",
-      "previous_lead": "WorkBuddy",
-      "kuka_t": "主要工程实施、集成、测试及整改"
+      "lead": "Codex",
+      "c5_assignment": {
+        "lead": "Kuka-T",
+        "chatgpt": "复杂规则支持、合同对账及独立审计",
+        "claim": "UNCONFIRMED",
+        "previous_lead": "WorkBuddy",
+        "kuka_t": "主要工程实施、集成、测试及整改"
+      }
     },
     {
       "id": "OWNER-12",
       "original_state": "CONDITIONAL",
-      "lead": "ChatGPT",
-      "chatgpt": "核心领域设计、实现与验证，交付独立分支或补丁；不得自签独立验收",
-      "claim": "UNCONFIRMED",
       "scope": "模型路由与成本：仅原签核批准部分",
-      "previous_lead": "ChatGPT",
-      "kuka_t": "适配、UI、系统集成、运行验证及交叉审计，核心共享文件先协调"
+      "lead": "Codex",
+      "c5_assignment": {
+        "lead": "ChatGPT",
+        "chatgpt": "核心领域设计、实现与验证，交付独立分支或补丁；不得自签独立验收",
+        "claim": "UNCONFIRMED",
+        "previous_lead": "ChatGPT",
+        "kuka_t": "适配、UI、系统集成、运行验证及交叉审计，核心共享文件先协调"
+      }
     },
     {
       "id": "OWNER-13",
       "original_state": "CONDITIONAL",
-      "lead": "ChatGPT",
-      "chatgpt": "核心领域设计、实现与验证，交付独立分支或补丁；不得自签独立验收",
-      "claim": "UNCONFIRMED",
       "scope": "Agent与任务控制：仅原签核批准部分",
-      "previous_lead": "ChatGPT",
-      "kuka_t": "适配、UI、系统集成、运行验证及交叉审计，核心共享文件先协调"
+      "lead": "Codex",
+      "c5_assignment": {
+        "lead": "ChatGPT",
+        "chatgpt": "核心领域设计、实现与验证，交付独立分支或补丁；不得自签独立验收",
+        "claim": "UNCONFIRMED",
+        "previous_lead": "ChatGPT",
+        "kuka_t": "适配、UI、系统集成、运行验证及交叉审计，核心共享文件先协调"
+      }
     },
     {
       "id": "OWNER-14",
       "original_state": "CONDITIONAL",
-      "lead": "ChatGPT",
-      "chatgpt": "核心领域设计、实现与验证，交付独立分支或补丁；不得自签独立验收",
-      "claim": "UNCONFIRMED",
       "scope": "RAG与记忆治理：仅原签核批准部分",
-      "previous_lead": "ChatGPT",
-      "kuka_t": "适配、UI、系统集成、运行验证及交叉审计，核心共享文件先协调"
+      "lead": "Codex",
+      "c5_assignment": {
+        "lead": "ChatGPT",
+        "chatgpt": "核心领域设计、实现与验证，交付独立分支或补丁；不得自签独立验收",
+        "claim": "UNCONFIRMED",
+        "previous_lead": "ChatGPT",
+        "kuka_t": "适配、UI、系统集成、运行验证及交叉审计，核心共享文件先协调"
+      }
     },
     {
       "id": "OWNER-15",
       "original_state": "CONDITIONAL",
-      "lead": "ChatGPT",
-      "chatgpt": "核心领域设计、实现与验证，交付独立分支或补丁；不得自签独立验收",
-      "claim": "UNCONFIRMED",
       "scope": "模型与算法评测：仅原签核批准部分",
-      "previous_lead": "ChatGPT",
-      "kuka_t": "适配、UI、系统集成、运行验证及交叉审计，核心共享文件先协调"
+      "lead": "Codex",
+      "c5_assignment": {
+        "lead": "ChatGPT",
+        "chatgpt": "核心领域设计、实现与验证，交付独立分支或补丁；不得自签独立验收",
+        "claim": "UNCONFIRMED",
+        "previous_lead": "ChatGPT",
+        "kuka_t": "适配、UI、系统集成、运行验证及交叉审计，核心共享文件先协调"
+      }
     },
     {
       "id": "OWNER-16",
       "original_state": "CONDITIONAL",
-      "lead": "ChatGPT",
-      "chatgpt": "核心领域设计、实现与验证，交付独立分支或补丁；不得自签独立验收",
-      "claim": "UNCONFIRMED",
       "scope": "会员与价格商品：仅原签核批准部分",
-      "previous_lead": "ChatGPT",
-      "kuka_t": "适配、UI、系统集成、运行验证及交叉审计，核心共享文件先协调"
+      "lead": "Codex",
+      "c5_assignment": {
+        "lead": "ChatGPT",
+        "chatgpt": "核心领域设计、实现与验证，交付独立分支或补丁；不得自签独立验收",
+        "claim": "UNCONFIRMED",
+        "previous_lead": "ChatGPT",
+        "kuka_t": "适配、UI、系统集成、运行验证及交叉审计，核心共享文件先协调"
+      }
     },
     {
       "id": "OWNER-17",
       "original_state": "CONDITIONAL",
-      "lead": "ChatGPT",
-      "chatgpt": "核心领域设计、实现与验证，交付独立分支或补丁；不得自签独立验收",
-      "claim": "UNCONFIRMED",
       "scope": "订单退款与对账：仅原签核批准部分",
-      "previous_lead": "ChatGPT",
-      "kuka_t": "适配、UI、系统集成、运行验证及交叉审计，核心共享文件先协调"
+      "lead": "Codex",
+      "c5_assignment": {
+        "lead": "ChatGPT",
+        "chatgpt": "核心领域设计、实现与验证，交付独立分支或补丁；不得自签独立验收",
+        "claim": "UNCONFIRMED",
+        "previous_lead": "ChatGPT",
+        "kuka_t": "适配、UI、系统集成、运行验证及交叉审计，核心共享文件先协调"
+      }
     },
     {
       "id": "OWNER-18",
       "original_state": "CONDITIONAL",
-      "lead": "ChatGPT",
-      "chatgpt": "核心领域设计、实现与验证，交付独立分支或补丁；不得自签独立验收",
-      "claim": "UNCONFIRMED",
       "scope": "YC账本与额度：仅原签核批准部分",
-      "previous_lead": "ChatGPT",
-      "kuka_t": "适配、UI、系统集成、运行验证及交叉审计，核心共享文件先协调"
+      "lead": "Codex",
+      "c5_assignment": {
+        "lead": "ChatGPT",
+        "chatgpt": "核心领域设计、实现与验证，交付独立分支或补丁；不得自签独立验收",
+        "claim": "UNCONFIRMED",
+        "previous_lead": "ChatGPT",
+        "kuka_t": "适配、UI、系统集成、运行验证及交叉审计，核心共享文件先协调"
+      }
     },
     {
       "id": "OWNER-19",
       "original_state": "CONDITIONAL",
-      "lead": "Kuka-T",
-      "chatgpt": "复杂规则支持、合同对账及独立审计",
-      "claim": "UNCONFIRMED",
       "scope": "产品功能与版本：仅原签核批准部分",
-      "previous_lead": "ChatGPT",
-      "kuka_t": "主要工程实施、集成、测试及整改"
+      "lead": "Codex",
+      "c5_assignment": {
+        "lead": "Kuka-T",
+        "chatgpt": "复杂规则支持、合同对账及独立审计",
+        "claim": "UNCONFIRMED",
+        "previous_lead": "ChatGPT",
+        "kuka_t": "主要工程实施、集成、测试及整改"
+      }
     },
     {
       "id": "OWNER-20",
       "original_state": "CONDITIONAL",
-      "lead": "Kuka-T",
-      "chatgpt": "复杂规则支持、合同对账及独立审计",
-      "claim": "UNCONFIRMED",
       "scope": "研发进度与验收：仅原签核批准部分",
-      "previous_lead": "ChatGPT",
-      "kuka_t": "主要工程实施、集成、测试及整改"
+      "lead": "Codex",
+      "c5_assignment": {
+        "lead": "Kuka-T",
+        "chatgpt": "复杂规则支持、合同对账及独立审计",
+        "claim": "UNCONFIRMED",
+        "previous_lead": "ChatGPT",
+        "kuka_t": "主要工程实施、集成、测试及整改"
+      }
     },
     {
       "id": "OWNER-21",
       "original_state": "CONDITIONAL",
-      "lead": "Kuka-T",
-      "chatgpt": "复杂规则支持、合同对账及独立审计",
-      "claim": "UNCONFIRMED",
       "scope": "平台系统监控：仅原签核批准部分",
-      "previous_lead": "WorkBuddy",
-      "kuka_t": "主要工程实施、集成、测试及整改"
+      "lead": "Codex",
+      "c5_assignment": {
+        "lead": "Kuka-T",
+        "chatgpt": "复杂规则支持、合同对账及独立审计",
+        "claim": "UNCONFIRMED",
+        "previous_lead": "WorkBuddy",
+        "kuka_t": "主要工程实施、集成、测试及整改"
+      }
     },
     {
       "id": "OWNER-22",
       "original_state": "CONDITIONAL",
-      "lead": "ChatGPT",
-      "chatgpt": "核心领域设计、实现与验证，交付独立分支或补丁；不得自签独立验收",
-      "claim": "UNCONFIRMED",
       "scope": "权限与安全审计：仅原签核批准部分",
-      "previous_lead": "ChatGPT",
-      "kuka_t": "适配、UI、系统集成、运行验证及交叉审计，核心共享文件先协调"
+      "lead": "Codex",
+      "c5_assignment": {
+        "lead": "ChatGPT",
+        "chatgpt": "核心领域设计、实现与验证，交付独立分支或补丁；不得自签独立验收",
+        "claim": "UNCONFIRMED",
+        "previous_lead": "ChatGPT",
+        "kuka_t": "适配、UI、系统集成、运行验证及交叉审计，核心共享文件先协调"
+      }
     },
     {
       "id": "OWNER-23",
       "original_state": "CONDITIONAL",
-      "lead": "ChatGPT",
-      "chatgpt": "核心领域设计、实现与验证，交付独立分支或补丁；不得自签独立验收",
-      "claim": "UNCONFIRMED",
       "scope": "数据治理与隐私：仅原签核批准部分",
-      "previous_lead": "ChatGPT",
-      "kuka_t": "适配、UI、系统集成、运行验证及交叉审计，核心共享文件先协调"
+      "lead": "Codex",
+      "c5_assignment": {
+        "lead": "ChatGPT",
+        "chatgpt": "核心领域设计、实现与验证，交付独立分支或补丁；不得自签独立验收",
+        "claim": "UNCONFIRMED",
+        "previous_lead": "ChatGPT",
+        "kuka_t": "适配、UI、系统集成、运行验证及交叉审计，核心共享文件先协调"
+      }
     },
     {
       "id": "OWNER-24",
       "original_state": "CONDITIONAL",
-      "lead": "Kuka-T",
-      "chatgpt": "复杂规则支持、合同对账及独立审计",
-      "claim": "UNCONFIRMED",
       "scope": "用户增长与实验：仅原签核批准部分",
-      "previous_lead": "WorkBuddy",
-      "kuka_t": "主要工程实施、集成、测试及整改"
+      "lead": "Codex",
+      "c5_assignment": {
+        "lead": "Kuka-T",
+        "chatgpt": "复杂规则支持、合同对账及独立审计",
+        "claim": "UNCONFIRMED",
+        "previous_lead": "WorkBuddy",
+        "kuka_t": "主要工程实施、集成、测试及整改"
+      }
     }
   ],
-  "revision": "C5-20261205-KUKA-T-50-27",
-  "owner_authorization": "2026-12-05 Owner确认更换执行模型：Kuka-T继承GLM原50项，ChatGPT保留27项；沿C5独立开发分支交接授权，不改main。",
-  "previous_ownership_blob": "dce5f31057fff00afbf71c224aa002522d1fbc6d",
-  "development_baseline": "51fde7a0009908ce09ba416e2bf492981c486b8b",
+  "revision": "C6-20261205-CODEX-77",
+  "owner_authorization": "project-management/c6/01-AUTHORIZATION.md",
+  "previous_ownership_blob": "e9785051c6855b670d80add1b9bbdda56e53fef6",
+  "development_baseline": "a76eac6a0c911a07b57c2a40aa23083f2f2e70e5",
   "counts": {
-    "Kuka-T": 50,
-    "ChatGPT": 27
+    "Codex": 77
   },
-  "transferred_from_chatgpt": [
-    "AUTH-A2-1-PASSWORD",
-    "AUTH-A2-2-RECOVERY",
-    "AUTH-A2-3-STEPUP",
-    "AUTH-A2-4-REBIND",
-    "AUTH-A2-5-HIGH-RISK",
-    "AUTH-A4",
-    "PLAN-02",
-    "PLAN-03",
-    "LEARN-01",
-    "LEARN-02",
-    "LEARN-03",
-    "PRACTICE-05",
-    "PRACTICE-06",
-    "KNOW-04",
-    "AI-06",
-    "OWNER-08",
-    "OWNER-19",
-    "OWNER-20"
-  ],
   "previous_assignment": {
-    "revision": "C5-20261204-GLM-50-27",
+    "revision": "C5-20261205-KUKA-T-50-27",
     "counts": {
-      "GLM": 50,
+      "Kuka-T": 50,
       "ChatGPT": 27
     },
-    "owner_authorization": "2026-12-04 Owner明确批准GLM50项、ChatGPT27项；独立开发分支入库授权，不改main",
-    "previous_ownership_blob": "d0d01d86271d37dec17d116a2b5e6ae2896f1091",
-    "development_baseline": "dfbbe01839d0351e90518528ee465c93f84251c7"
+    "source_commit": "bc666a598cbe6c830ebf8b635852d45a65bf2d6c",
+    "source_blob": "e9785051c6855b670d80add1b9bbdda56e53fef6",
+    "owner_authorization": "2026-12-05 Owner确认更换执行模型：Kuka-T继承GLM原50项，ChatGPT保留27项；沿C5独立开发分支交接授权，不改main。",
+    "development_baseline": "51fde7a0009908ce09ba416e2bf492981c486b8b",
+    "prior_history": {
+      "revision": "C5-20261204-GLM-50-27",
+      "counts": {
+        "GLM": 50,
+        "ChatGPT": 27
+      },
+      "owner_authorization": "2026-12-04 Owner明确批准GLM50项、ChatGPT27项；独立开发分支入库授权，不改main",
+      "previous_ownership_blob": "d0d01d86271d37dec17d116a2b5e6ae2896f1091",
+      "development_baseline": "dfbbe01839d0351e90518528ee465c93f84251c7"
+    },
+    "transferred_from_chatgpt": [
+      "AUTH-A2-1-PASSWORD",
+      "AUTH-A2-2-RECOVERY",
+      "AUTH-A2-3-STEPUP",
+      "AUTH-A2-4-REBIND",
+      "AUTH-A2-5-HIGH-RISK",
+      "AUTH-A4",
+      "PLAN-02",
+      "PLAN-03",
+      "LEARN-01",
+      "LEARN-02",
+      "LEARN-03",
+      "PRACTICE-05",
+      "PRACTICE-06",
+      "KNOW-04",
+      "AI-06",
+      "OWNER-08",
+      "OWNER-19",
+      "OWNER-20"
+    ]
   }
 }

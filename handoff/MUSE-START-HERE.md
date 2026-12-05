@@ -1,4 +1,6 @@
-# Muse 当前唯一入口 · 全量已批准功能自主连续开发
+# Muse 历史开发入口
+
+现行执行入口为 [Codex C6](CODEX-START-HERE.md)。下列 Muse 交接保留为合同、前期工作与历史授权的追溯来源。
 先核[Owner新授权](../project-management/D0-MUSE-CONTINUOUS-DEVELOPMENT-20261204.md)及[机器队列](../project-management/IMPLEMENTATION-QUEUE.json) revision=D0-MUSE-CONTINUOUS-20261204、授权blob匹配、无更新Owner停令；条件不符不得按新模式实施。控制分支 research/archive-learn-cross-r1-r7-20261202；独立开发分支 development/muse-continuous-20261204。先A0真实预检与12项验收；然后按依赖和可测试冻结合同连续开发所有已批准功能，无需重复Owner审批。等待独审时继续不依赖其结果的合同与测试准备，安全门不得自批。每切片真实测试、提交开发分支、远端核验、领取下一合格任务。未决Q7、生产、真实收费及真实外呼仍禁止；main不改。下列P0–P17历史交接只作为合同及证据来源，旧暂停、仅A0和禁止开发分支推送文字由新授权覆盖，技术及验收要求保留。
 
 # P17 最终准入 · 当前唯一执行入口

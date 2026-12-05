@@ -1,0 +1,1845 @@
+{
+  "revision": "C6-00-20261205",
+  "authoritative_task_pool": "project-management/IMPLEMENTATION-QUEUE.json",
+  "total_tasks": 77,
+  "source_heads": {
+    "business": "bc666a598cbe6c830ebf8b635852d45a65bf2d6c",
+    "gateway": "7e8dc62931db71be5b9854e5662f2bcc4bf60d92",
+    "audit": "5e7d15a08ade635382c66fb897ef4801c3ccae56",
+    "control": "d6b256c5e1abf688c99378def9e182da1c255b13",
+    "merge": "a76eac6a0c911a07b57c2a40aa23083f2f2e70e5"
+  },
+  "metric_basis": "口径为 77 项原任务。仅整个任务达到标准才进分子，切片、部分或历史通过不计任务完成。",
+  "state_counts": {
+    "PARTIAL_IMPLEMENTATION": 17,
+    "BLOCKED": 1,
+    "NOT_STARTED": 59
+  },
+  "whole_task_progress": {
+    "development_complete": {
+      "count": 0,
+      "of": 77
+    },
+    "developer_tests_complete": {
+      "count": 0,
+      "of": 77
+    },
+    "independent_acceptance_complete": {
+      "count": 0,
+      "of": 77
+    }
+  },
+  "tasks": [
+    {
+      "task_id": "AUTH-A0",
+      "executor": "Codex",
+      "scope": "original isolated foundation; actual preflight and twelve checks required; development branch push permitted under new grant",
+      "contract_refs": [
+        {
+          "path": "engineering-spec/product-freeze/reviews/AUTH-A0-implementation-handoff-R4.md",
+          "git_blob_sha": "26758d58850b2c961fb065ba83be20ce87d808e4"
+        },
+        {
+          "path": "engineering-spec/product-freeze/reviews/AUTH-A0-owner-authorization.md",
+          "git_blob_sha": "73fa3f5da69d46f9743e61a3bc673ab68f1c50e3"
+        },
+        {
+          "path": "engineering-spec/product-freeze/reviews/AUTH-A0-acceptance-R4.csv",
+          "git_blob_sha": "6ef3454dac6d5f1bce86608a8efadd6312c46017"
+        },
+        {
+          "path": "engineering-spec/product-freeze/reviews/AUTH-G0-review-R4.md",
+          "git_blob_sha": "436252c696701159fe49690648c548f05684b065"
+        },
+        {
+          "path": "engineering-spec/product-freeze/reviews/AUTH-G0-conflict-crosswalk-R4.csv",
+          "git_blob_sha": "89903dda249fca8c59038e39a5b3df73e5aa8dd6"
+        }
+      ],
+      "state": "PARTIAL_IMPLEMENTATION",
+      "code_sources": [
+        "apps/core/src/main/java/com/studyweave/a0/IsolationGuard.java"
+      ],
+      "test_sources": [
+        "apps/core/src/test/java/com/studyweave/a0/StudyweaveA0ApplicationTests.java"
+      ],
+      "evidence_commit": "bc666a598cbe6c830ebf8b635852d45a65bf2d6c",
+      "whole_task_tests": "PARTIAL",
+      "independent_acceptance": "NOT_RUN",
+      "remaining": "补齐 A0 原预检和 12 项独立验收证据，复核配置生效和证据完整性。"
+    },
+    {
+      "task_id": "AUTH-A0-REVIEW",
+      "executor": "Codex",
+      "scope": "Independent read-only audit of real A0 evidence; no business code. While waiting Muse may continue independent contract and static test preparation.",
+      "contract_refs": [
+        {
+          "path": "engineering-spec/product-freeze/reviews/AUTH-A0-acceptance-R4.csv",
+          "git_blob_sha": "6ef3454dac6d5f1bce86608a8efadd6312c46017"
+        }
+      ],
+      "state": "BLOCKED",
+      "code_sources": [],
+      "test_sources": [],
+      "evidence_commit": null,
+      "whole_task_tests": "NOT_RUN",
+      "independent_acceptance": "NOT_RUN",
+      "remaining": "Codex 准备并整改可核验的 12 项证据；ChatGPT 按原合同独立复验，Codex 无签核权。"
+    },
+    {
+      "task_id": "AUTH-A1",
+      "executor": "Codex",
+      "scope": "Approved email OTP/register/login/BFF; converge P3/P5/P6/P7 contracts; use simulated providers only",
+      "contract_refs": [
+        {
+          "path": "engineering-spec/product-freeze/reviews/AUTH-A1-R8-openapi-merged-candidate.json",
+          "git_blob_sha": "c9314a0464bc06befd53eb5a18409659a98b0fe1"
+        },
+        {
+          "path": "engineering-spec/product-freeze/reviews/AUTH-A1-R8-field-consolidation.csv",
+          "git_blob_sha": "d7edbaa8415e714319f7033ed92bc4d6973f7d0a"
+        },
+        {
+          "path": "engineering-spec/product-freeze/reviews/AUTH-A1-R8-merge-notes.md",
+          "git_blob_sha": "3461b3d0c4be9576482998ab4e1efb9dfae1989b"
+        },
+        {
+          "path": "engineering-spec/product-freeze/reviews/AUTH-A1-R8-static-checks.csv",
+          "git_blob_sha": "10afb6db09c750aaf7731f10bde19a59d15b88c7"
+        },
+        {
+          "path": "engineering-spec/product-freeze/reviews/AUTH-A1-R9-contract-convergence.md",
+          "git_blob_sha": "7889c5ee3f6d82619684c394cf35211f3ee871a1"
+        },
+        {
+          "path": "engineering-spec/product-freeze/reviews/AUTH-A1-R9-physical-map.csv",
+          "git_blob_sha": "c4e18ea5e4301bfe65d03dfef51837410594cc05"
+        },
+        {
+          "path": "engineering-spec/product-freeze/reviews/AUTH-A1-R9-error-candidates.csv",
+          "git_blob_sha": "4ad1385883767b4ae17975ff98d01f6a43cf0590"
+        },
+        {
+          "path": "engineering-spec/product-freeze/reviews/AUTH-A1-R9-event-candidates.csv",
+          "git_blob_sha": "5c191ea9dad1244fa2a320ac8c450e15659e7922"
+        },
+        {
+          "path": "engineering-spec/product-freeze/reviews/AUTH-A1-R9-acceptance.csv",
+          "git_blob_sha": "f4661cafa7c08dfb37c9b8dc5cf263be1677b004"
+        },
+        {
+          "path": "engineering-spec/product-freeze/reviews/AUTH-R9-lock-candidates.csv",
+          "git_blob_sha": "4ba5b7eaa333d5e9695d540f2866dc5a5fb3a39c"
+        }
+      ],
+      "state": "PARTIAL_IMPLEMENTATION",
+      "code_sources": [
+        "apps/core/src/main/java/com/studyweave/a1/AuthService.java",
+        "apps/web/src/views/AuthView.vue"
+      ],
+      "test_sources": [
+        "apps/core/src/test/java/com/studyweave/a1/A1FlowIntegrationTest.java"
+      ],
+      "evidence_commit": "bc666a598cbe6c830ebf8b635852d45a65bf2d6c",
+      "whole_task_tests": "PARTIAL",
+      "independent_acceptance": "NOT_RUN",
+      "remaining": "完成 TX/EV 恢复、并发、环境隔离及完整原合同独立验收。"
+    },
+    {
+      "task_id": "AUTH-A2-3-STEPUP",
+      "executor": "Codex",
+      "scope": "Approved original authentication slice only; resolve source and freeze applicable contract, mock external channels and preserve real-use gates",
+      "contract_refs": [
+        {
+          "path": "engineering-spec/product-freeze/reviews/AUTH-A2-R1-engineering-scope.md",
+          "git_blob_sha": "a188326873ad522af769a949fc86f55368fcccaa"
+        },
+        {
+          "path": "engineering-spec/product-freeze/reviews/AUTH-A2-R1-slice-register.csv",
+          "git_blob_sha": "083d75ee99cef878be7ebcddf897cfaf3bc1390f"
+        },
+        {
+          "path": "engineering-spec/product-freeze/reviews/AUTH-A2-R2-stepup-contract.md",
+          "git_blob_sha": "57597116a26580f42ee853dd4d1178dc5728eee8"
+        },
+        {
+          "path": "engineering-spec/product-freeze/reviews/AUTH-A2-R2-stepup-fields.csv",
+          "git_blob_sha": "cda3d3568af3f80a6ab1042ba0d8a4cdccf54162"
+        },
+        {
+          "path": "engineering-spec/product-freeze/reviews/AUTH-A2-R2-stepup-acceptance.csv",
+          "git_blob_sha": "b20ae0e8e5eae6e06145ab239d13e6a1562ea75f"
+        },
+        {
+          "path": "engineering-spec/product-freeze/reviews/AUTH-R9-lock-candidates.csv",
+          "git_blob_sha": "4ba5b7eaa333d5e9695d540f2866dc5a5fb3a39c"
+        }
+      ],
+      "state": "NOT_STARTED",
+      "code_sources": [],
+      "test_sources": [],
+      "evidence_commit": null,
+      "whole_task_tests": "NOT_RUN",
+      "independent_acceptance": "NOT_RUN",
+      "remaining": "未在两条开发基线核实该任务的运行源码与已执行证据。按原任务队列及引用合同落实，全量测试和独立验收待执行。"
+    },
+    {
+      "task_id": "AUTH-A2-1-PASSWORD",
+      "executor": "Codex",
+      "scope": "Approved original authentication slice only; resolve source and freeze applicable contract, mock external channels and preserve real-use gates",
+      "contract_refs": [
+        {
+          "path": "engineering-spec/product-freeze/reviews/AUTH-A2-R1-engineering-scope.md",
+          "git_blob_sha": "a188326873ad522af769a949fc86f55368fcccaa"
+        },
+        {
+          "path": "engineering-spec/product-freeze/reviews/AUTH-A2-R1-slice-register.csv",
+          "git_blob_sha": "083d75ee99cef878be7ebcddf897cfaf3bc1390f"
+        }
+      ],
+      "state": "NOT_STARTED",
+      "code_sources": [],
+      "test_sources": [],
+      "evidence_commit": null,
+      "whole_task_tests": "NOT_RUN",
+      "independent_acceptance": "NOT_RUN",
+      "remaining": "未在两条开发基线核实该任务的运行源码与已执行证据。按原任务队列及引用合同落实，全量测试和独立验收待执行。"
+    },
+    {
+      "task_id": "AUTH-A2-2-RECOVERY",
+      "executor": "Codex",
+      "scope": "Approved original authentication slice only; resolve source and freeze applicable contract, mock external channels and preserve real-use gates",
+      "contract_refs": [
+        {
+          "path": "engineering-spec/product-freeze/reviews/AUTH-A2-R1-engineering-scope.md",
+          "git_blob_sha": "a188326873ad522af769a949fc86f55368fcccaa"
+        },
+        {
+          "path": "engineering-spec/product-freeze/reviews/AUTH-A2-R1-slice-register.csv",
+          "git_blob_sha": "083d75ee99cef878be7ebcddf897cfaf3bc1390f"
+        }
+      ],
+      "state": "NOT_STARTED",
+      "code_sources": [],
+      "test_sources": [],
+      "evidence_commit": null,
+      "whole_task_tests": "NOT_RUN",
+      "independent_acceptance": "NOT_RUN",
+      "remaining": "未在两条开发基线核实该任务的运行源码与已执行证据。按原任务队列及引用合同落实，全量测试和独立验收待执行。"
+    },
+    {
+      "task_id": "AUTH-A2-4-REBIND",
+      "executor": "Codex",
+      "scope": "Approved original authentication slice only; resolve source and freeze applicable contract, mock external channels and preserve real-use gates",
+      "contract_refs": [
+        {
+          "path": "engineering-spec/product-freeze/reviews/AUTH-A2-R1-engineering-scope.md",
+          "git_blob_sha": "a188326873ad522af769a949fc86f55368fcccaa"
+        },
+        {
+          "path": "engineering-spec/product-freeze/reviews/AUTH-A2-R1-slice-register.csv",
+          "git_blob_sha": "083d75ee99cef878be7ebcddf897cfaf3bc1390f"
+        }
+      ],
+      "state": "NOT_STARTED",
+      "code_sources": [],
+      "test_sources": [],
+      "evidence_commit": null,
+      "whole_task_tests": "NOT_RUN",
+      "independent_acceptance": "NOT_RUN",
+      "remaining": "未在两条开发基线核实该任务的运行源码与已执行证据。按原任务队列及引用合同落实，全量测试和独立验收待执行。"
+    },
+    {
+      "task_id": "AUTH-A2-5-HIGH-RISK",
+      "executor": "Codex",
+      "scope": "Approved original authentication slice only; resolve source and freeze applicable contract, mock external channels and preserve real-use gates",
+      "contract_refs": [
+        {
+          "path": "engineering-spec/product-freeze/reviews/AUTH-A2-R1-engineering-scope.md",
+          "git_blob_sha": "a188326873ad522af769a949fc86f55368fcccaa"
+        },
+        {
+          "path": "engineering-spec/product-freeze/reviews/AUTH-A2-R1-slice-register.csv",
+          "git_blob_sha": "083d75ee99cef878be7ebcddf897cfaf3bc1390f"
+        }
+      ],
+      "state": "NOT_STARTED",
+      "code_sources": [],
+      "test_sources": [],
+      "evidence_commit": null,
+      "whole_task_tests": "NOT_RUN",
+      "independent_acceptance": "NOT_RUN",
+      "remaining": "未在两条开发基线核实该任务的运行源码与已执行证据。按原任务队列及引用合同落实，全量测试和独立验收待执行。"
+    },
+    {
+      "task_id": "AUTH-A3",
+      "executor": "Codex",
+      "scope": "Approved original authentication slice only; resolve source and freeze applicable contract, mock external channels and preserve real-use gates",
+      "contract_refs": [],
+      "state": "NOT_STARTED",
+      "code_sources": [],
+      "test_sources": [],
+      "evidence_commit": null,
+      "whole_task_tests": "NOT_RUN",
+      "independent_acceptance": "NOT_RUN",
+      "remaining": "未在两条开发基线核实该任务的运行源码与已执行证据。按原任务队列及引用合同落实，全量测试和独立验收待执行。"
+    },
+    {
+      "task_id": "AUTH-A4",
+      "executor": "Codex",
+      "scope": "Approved original authentication slice only; resolve source and freeze applicable contract, mock external channels and preserve real-use gates",
+      "contract_refs": [],
+      "state": "NOT_STARTED",
+      "code_sources": [],
+      "test_sources": [],
+      "evidence_commit": null,
+      "whole_task_tests": "NOT_RUN",
+      "independent_acceptance": "NOT_RUN",
+      "remaining": "未在两条开发基线核实该任务的运行源码与已执行证据。按原任务队列及引用合同落实，全量测试和独立验收待执行。"
+    },
+    {
+      "task_id": "PLAN-01",
+      "executor": "Codex",
+      "scope": "目标建档与考试范围：仅原签核批准部分",
+      "contract_refs": [
+        {
+          "path": "engineering-spec/product-freeze/reviews/PLAN-01-final-signoff.md",
+          "git_blob_sha": "21e4115b9eb0c43a62bb7a23008315840e5f90f9",
+          "evidence_kind": "DIRECT_SIGNOFF_PATH"
+        }
+      ],
+      "state": "PARTIAL_IMPLEMENTATION",
+      "code_sources": [
+        "apps/core/src/main/java/com/studyweave/plan/PlanService.java",
+        "apps/web/src/views/PlanView.vue"
+      ],
+      "test_sources": [
+        "apps/core/src/test/java/com/studyweave/plan/PlanFlowIntegrationTest.java"
+      ],
+      "evidence_commit": "bc666a598cbe6c830ebf8b635852d45a65bf2d6c",
+      "whole_task_tests": "PARTIAL",
+      "independent_acceptance": "NOT_RUN",
+      "remaining": "补齐考试范围和全部目标状态，核查对应浏览器及正式验收。"
+    },
+    {
+      "task_id": "PLAN-02",
+      "executor": "Codex",
+      "scope": "前测与先修诊断：仅原签核批准部分",
+      "contract_refs": [
+        {
+          "path": "engineering-spec/product-freeze/reviews/PLAN-02-final-signoff.md",
+          "git_blob_sha": "08b3dcce0d1c28289b6896291e76a91386ec40af",
+          "evidence_kind": "DIRECT_SIGNOFF_PATH"
+        }
+      ],
+      "state": "NOT_STARTED",
+      "code_sources": [],
+      "test_sources": [],
+      "evidence_commit": null,
+      "whole_task_tests": "NOT_RUN",
+      "independent_acceptance": "NOT_RUN",
+      "remaining": "未在两条开发基线核实该任务的运行源码与已执行证据。按原任务队列及引用合同落实，全量测试和独立验收待执行。"
+    },
+    {
+      "task_id": "PLAN-03",
+      "executor": "Codex",
+      "scope": "阶段计划与约束：仅原签核批准部分",
+      "contract_refs": [
+        {
+          "path": "engineering-spec/product-freeze/reviews/PLAN-03-final-signoff.md",
+          "git_blob_sha": "083c6f678a5a40beb91d10eaae98b3f114e783bc",
+          "evidence_kind": "DIRECT_SIGNOFF_PATH"
+        }
+      ],
+      "state": "PARTIAL_IMPLEMENTATION",
+      "code_sources": [
+        "apps/core/src/main/java/com/studyweave/plan/PlanCapacity.java"
+      ],
+      "test_sources": [
+        "apps/core/src/test/java/com/studyweave/plan/PlanCapacityTest.java"
+      ],
+      "evidence_commit": "bc666a598cbe6c830ebf8b635852d45a65bf2d6c",
+      "whole_task_tests": "PARTIAL",
+      "independent_acceptance": "NOT_RUN",
+      "remaining": "完成 R10 跨午夜及容量口径整改，补齐真实阶段排程、不可行解释与重排。"
+    },
+    {
+      "task_id": "PLAN-04",
+      "executor": "Codex",
+      "scope": "今日执行与恢复：仅原签核批准部分",
+      "contract_refs": [
+        {
+          "path": "engineering-spec/product-freeze/reviews/PLAN-04-final-signoff.md",
+          "git_blob_sha": "338553f80ffe18ac651616c743e3431dd75e17ef",
+          "evidence_kind": "DIRECT_SIGNOFF_PATH"
+        }
+      ],
+      "state": "PARTIAL_IMPLEMENTATION",
+      "code_sources": [
+        "apps/core/src/main/java/com/studyweave/plan/PlanService.java",
+        "apps/web/src/views/PlanView.vue"
+      ],
+      "test_sources": [
+        "apps/core/src/test/java/com/studyweave/plan/PlanEvidenceIntegrationTest.java"
+      ],
+      "evidence_commit": "bc666a598cbe6c830ebf8b635852d45a65bf2d6c",
+      "whole_task_tests": "PARTIAL",
+      "independent_acceptance": "NOT_RUN",
+      "remaining": "补齐今日计划恢复、任务调度和完整学习证据。"
+    },
+    {
+      "task_id": "PLAN-05",
+      "executor": "Codex",
+      "scope": "专注计时与记录：仅原签核批准部分",
+      "contract_refs": [
+        {
+          "path": "engineering-spec/product-freeze/reviews/PLAN-05-final-signoff.md",
+          "git_blob_sha": "90ed77ccc26b1c3c2b68d9fe051c5f738bab6aa3",
+          "evidence_kind": "DIRECT_SIGNOFF_PATH"
+        }
+      ],
+      "state": "PARTIAL_IMPLEMENTATION",
+      "code_sources": [
+        "apps/web/src/stores/focus.ts",
+        "apps/core/src/main/java/com/studyweave/plan/PlanService.java"
+      ],
+      "test_sources": [
+        "apps/web/src/stores/focus.test.ts",
+        "apps/core/src/test/java/com/studyweave/plan/PlanEvidenceIntegrationTest.java"
+      ],
+      "evidence_commit": "bc666a598cbe6c830ebf8b635852d45a65bf2d6c",
+      "whole_task_tests": "PARTIAL",
+      "independent_acceptance": "NOT_RUN",
+      "remaining": "补齐单调时钟、服务端未决恢复与独立复验。"
+    },
+    {
+      "task_id": "PLAN-06",
+      "executor": "Codex",
+      "scope": "提醒与计划反馈：仅原签核批准部分",
+      "contract_refs": [
+        {
+          "path": "engineering-spec/product-freeze/reviews/PLAN-06-final-signoff.md",
+          "git_blob_sha": "6890108b872fcd70e34187dba151b794bee982a5",
+          "evidence_kind": "DIRECT_SIGNOFF_PATH"
+        }
+      ],
+      "state": "NOT_STARTED",
+      "code_sources": [],
+      "test_sources": [],
+      "evidence_commit": null,
+      "whole_task_tests": "NOT_RUN",
+      "independent_acceptance": "NOT_RUN",
+      "remaining": "未在两条开发基线核实该任务的运行源码与已执行证据。按原任务队列及引用合同落实，全量测试和独立验收待执行。"
+    },
+    {
+      "task_id": "LEARN-01",
+      "executor": "Codex",
+      "scope": "七科知识中心：仅原签核批准部分",
+      "contract_refs": [
+        {
+          "path": "engineering-spec/product-freeze/reviews/LEARN-01-final-signoff.md",
+          "git_blob_sha": "5e6eb69831b1fca17dffb3c2f02359d9d7eb2884",
+          "evidence_kind": "DIRECT_SIGNOFF_PATH"
+        }
+      ],
+      "state": "NOT_STARTED",
+      "code_sources": [],
+      "test_sources": [],
+      "evidence_commit": null,
+      "whole_task_tests": "NOT_RUN",
+      "independent_acceptance": "NOT_RUN",
+      "remaining": "未在两条开发基线核实该任务的运行源码与已执行证据。按原任务队列及引用合同落实，全量测试和独立验收待执行。"
+    },
+    {
+      "task_id": "LEARN-02",
+      "executor": "Codex",
+      "scope": "知识详情与分层讲解：仅原签核批准部分",
+      "contract_refs": [
+        {
+          "path": "engineering-spec/product-freeze/reviews/LEARN-02-final-signoff.md",
+          "git_blob_sha": "1012f9cd2f4e29ab9d4c0d68f1a6d84c4086d6b9",
+          "evidence_kind": "DIRECT_SIGNOFF_PATH"
+        }
+      ],
+      "state": "NOT_STARTED",
+      "code_sources": [],
+      "test_sources": [],
+      "evidence_commit": null,
+      "whole_task_tests": "NOT_RUN",
+      "independent_acceptance": "NOT_RUN",
+      "remaining": "未在两条开发基线核实该任务的运行源码与已执行证据。按原任务队列及引用合同落实，全量测试和独立验收待执行。"
+    },
+    {
+      "task_id": "LEARN-03",
+      "executor": "Codex",
+      "scope": "主动学习会话：仅原签核批准部分",
+      "contract_refs": [
+        {
+          "path": "engineering-spec/product-freeze/reviews/LEARN-03-final-signoff.md",
+          "git_blob_sha": "bbae415880d98213ef43549106aa494c3e77d8d3",
+          "evidence_kind": "DIRECT_SIGNOFF_PATH"
+        }
+      ],
+      "state": "NOT_STARTED",
+      "code_sources": [],
+      "test_sources": [],
+      "evidence_commit": null,
+      "whole_task_tests": "NOT_RUN",
+      "independent_acceptance": "NOT_RUN",
+      "remaining": "未在两条开发基线核实该任务的运行源码与已执行证据。按原任务队列及引用合同落实，全量测试和独立验收待执行。"
+    },
+    {
+      "task_id": "LEARN-04",
+      "executor": "Codex",
+      "scope": "动画与真实计算实验：仅原签核批准部分",
+      "contract_refs": [
+        {
+          "path": "engineering-spec/product-freeze/reviews/LEARN-04-final-signoff.md",
+          "git_blob_sha": "53e15ef71b4ea0f9b718b7e8c3702bd05e010896",
+          "evidence_kind": "DIRECT_SIGNOFF_PATH"
+        }
+      ],
+      "state": "NOT_STARTED",
+      "code_sources": [],
+      "test_sources": [],
+      "evidence_commit": null,
+      "whole_task_tests": "NOT_RUN",
+      "independent_acceptance": "NOT_RUN",
+      "remaining": "未在两条开发基线核实该任务的运行源码与已执行证据。按原任务队列及引用合同落实，全量测试和独立验收待执行。"
+    },
+    {
+      "task_id": "LEARN-05",
+      "executor": "Codex",
+      "scope": "微课与个性化解释：仅原签核批准部分",
+      "contract_refs": [
+        {
+          "path": "engineering-spec/product-freeze/reviews/LEARN-05-final-signoff.md",
+          "git_blob_sha": "04c91f5a5100daa7282ba5432bf90ef74f18072f",
+          "evidence_kind": "DIRECT_SIGNOFF_PATH"
+        }
+      ],
+      "state": "NOT_STARTED",
+      "code_sources": [],
+      "test_sources": [],
+      "evidence_commit": null,
+      "whole_task_tests": "NOT_RUN",
+      "independent_acceptance": "NOT_RUN",
+      "remaining": "未在两条开发基线核实该任务的运行源码与已执行证据。按原任务队列及引用合同落实，全量测试和独立验收待执行。"
+    },
+    {
+      "task_id": "LEARN-06",
+      "executor": "Codex",
+      "scope": "学科专用练习入口：仅原签核批准部分",
+      "contract_refs": [
+        {
+          "path": "engineering-spec/product-freeze/reviews/LEARN-06-final-signoff.md",
+          "git_blob_sha": "43515151ed27f1f58585faf5de7a1c77afcef817",
+          "evidence_kind": "DIRECT_SIGNOFF_PATH"
+        }
+      ],
+      "state": "NOT_STARTED",
+      "code_sources": [],
+      "test_sources": [],
+      "evidence_commit": null,
+      "whole_task_tests": "NOT_RUN",
+      "independent_acceptance": "NOT_RUN",
+      "remaining": "未在两条开发基线核实该任务的运行源码与已执行证据。按原任务队列及引用合同落实，全量测试和独立验收待执行。"
+    },
+    {
+      "task_id": "PRACTICE-01",
+      "executor": "Codex",
+      "scope": "题库与专项练习：仅原签核批准部分",
+      "contract_refs": [
+        {
+          "path": "research-archive/product-mainline/PRACTICE-01-R1/owner-signoff.md",
+          "git_blob_sha": "657b7bde7d9771c7be42d5e60e4a1b176759404b",
+          "evidence_kind": "DIRECT_SIGNOFF_PATH"
+        }
+      ],
+      "state": "NOT_STARTED",
+      "code_sources": [],
+      "test_sources": [],
+      "evidence_commit": null,
+      "whole_task_tests": "NOT_RUN",
+      "independent_acceptance": "NOT_RUN",
+      "remaining": "未在两条开发基线核实该任务的运行源码与已执行证据。按原任务队列及引用合同落实，全量测试和独立验收待执行。"
+    },
+    {
+      "task_id": "PRACTICE-02",
+      "executor": "Codex",
+      "scope": "独立测验：仅原签核批准部分",
+      "contract_refs": [
+        {
+          "path": "research-archive/product-mainline/PRACTICE-03-R1/original/00-PRACTICE-02-owner-signoff.md",
+          "git_blob_sha": "8af47bf90ee59b47526a2c62f6ba3523391d2595",
+          "evidence_kind": "NEXT_PACKAGE_SIGNOFF_COPY"
+        },
+        {
+          "path": "research-archive/product-mainline/PRACTICE-02-R1/original/01-product-contract.md",
+          "git_blob_sha": "a9401e5fa7db24513d7f21d9c421199932e2bcb9"
+        }
+      ],
+      "state": "NOT_STARTED",
+      "code_sources": [],
+      "test_sources": [],
+      "evidence_commit": null,
+      "whole_task_tests": "NOT_RUN",
+      "independent_acceptance": "NOT_RUN",
+      "remaining": "未在两条开发基线核实该任务的运行源码与已执行证据。按原任务队列及引用合同落实，全量测试和独立验收待执行。"
+    },
+    {
+      "task_id": "PRACTICE-03",
+      "executor": "Codex",
+      "scope": "套卷与模考：仅原签核批准部分",
+      "contract_refs": [
+        {
+          "path": "research-archive/product-mainline/PRACTICE-04-R1/original/00-PRACTICE-03-owner-signoff.md",
+          "git_blob_sha": "8420bf39b5c5b51deaf6353c8069426cc25b5889",
+          "evidence_kind": "NEXT_PACKAGE_SIGNOFF_COPY"
+        },
+        {
+          "path": "research-archive/product-mainline/PRACTICE-03-R1/original/01-product-contract.md",
+          "git_blob_sha": "6d4388806b19337399ff3d6bc40ba1802ad515ad"
+        }
+      ],
+      "state": "NOT_STARTED",
+      "code_sources": [],
+      "test_sources": [],
+      "evidence_commit": null,
+      "whole_task_tests": "NOT_RUN",
+      "independent_acceptance": "NOT_RUN",
+      "remaining": "未在两条开发基线核实该任务的运行源码与已执行证据。按原任务队列及引用合同落实，全量测试和独立验收待执行。"
+    },
+    {
+      "task_id": "PRACTICE-04",
+      "executor": "Codex",
+      "scope": "评分与争议复评：仅原签核批准部分",
+      "contract_refs": [
+        {
+          "path": "research-archive/product-mainline/PRACTICE-05-R1/original/00-PRACTICE-04-owner-signoff.md",
+          "git_blob_sha": "91e33b35d485deeadfb5402da601d2b2b77696b6",
+          "evidence_kind": "NEXT_PACKAGE_SIGNOFF_COPY"
+        },
+        {
+          "path": "research-archive/product-mainline/PRACTICE-04-R1/original/01-product-contract.md",
+          "git_blob_sha": "1d7a48a01f020058703d4e92769a224a73106c2b"
+        }
+      ],
+      "state": "NOT_STARTED",
+      "code_sources": [],
+      "test_sources": [],
+      "evidence_commit": null,
+      "whole_task_tests": "NOT_RUN",
+      "independent_acceptance": "NOT_RUN",
+      "remaining": "未在两条开发基线核实该任务的运行源码与已执行证据。按原任务队列及引用合同落实，全量测试和独立验收待执行。"
+    },
+    {
+      "task_id": "PRACTICE-05",
+      "executor": "Codex",
+      "scope": "错题、变式与复测：仅原签核批准部分",
+      "contract_refs": [
+        {
+          "path": "research-archive/product-mainline/PRACTICE-05-R1/owner-signoff.md",
+          "git_blob_sha": "00964037a2258bfe7beb4951ab5866aec8ea7df6",
+          "evidence_kind": "DIRECT_SIGNOFF_PATH"
+        },
+        {
+          "path": "research-archive/product-mainline/PRACTICE-05-R1/original/01-product-contract.md",
+          "git_blob_sha": "2457dc0b0434955c6612b263442f10171b2cd788"
+        }
+      ],
+      "state": "NOT_STARTED",
+      "code_sources": [],
+      "test_sources": [],
+      "evidence_commit": null,
+      "whole_task_tests": "NOT_RUN",
+      "independent_acceptance": "NOT_RUN",
+      "remaining": "未在两条开发基线核实该任务的运行源码与已执行证据。按原任务队列及引用合同落实，全量测试和独立验收待执行。"
+    },
+    {
+      "task_id": "PRACTICE-06",
+      "executor": "Codex",
+      "scope": "学情与学习证据：仅原签核批准部分",
+      "contract_refs": [
+        {
+          "path": "research-archive/product-mainline/KNOW-01-R1/original/00-PRACTICE-06-owner-signoff.md",
+          "git_blob_sha": "f0c3c70ea113ac8104d4fb5e0cf89fc4f6a7236d",
+          "evidence_kind": "NEXT_PACKAGE_SIGNOFF_COPY"
+        },
+        {
+          "path": "research-archive/product-mainline/PRACTICE-06-R1/original/01-product-contract.md",
+          "git_blob_sha": "8865f597d8aac03767ccf788f8b0c6e683cfaaa9"
+        }
+      ],
+      "state": "NOT_STARTED",
+      "code_sources": [],
+      "test_sources": [],
+      "evidence_commit": null,
+      "whole_task_tests": "NOT_RUN",
+      "independent_acceptance": "NOT_RUN",
+      "remaining": "未在两条开发基线核实该任务的运行源码与已执行证据。按原任务队列及引用合同落实，全量测试和独立验收待执行。"
+    },
+    {
+      "task_id": "KNOW-01",
+      "executor": "Codex",
+      "scope": "笔记与版本：仅原签核批准部分",
+      "contract_refs": [
+        {
+          "path": "research-archive/product-mainline/KNOW-01-R1/owner-signoff.md",
+          "git_blob_sha": "0d8cdc7430f61f44412c4a3bdc2c4681114d0dba",
+          "evidence_kind": "DIRECT_SIGNOFF_PATH"
+        },
+        {
+          "path": "research-archive/product-mainline/KNOW-01-R1/original/01-product-contract.md",
+          "git_blob_sha": "87aa6a31e3cb4185dd752416437feb1dedb6e67d"
+        }
+      ],
+      "state": "NOT_STARTED",
+      "code_sources": [],
+      "test_sources": [],
+      "evidence_commit": null,
+      "whole_task_tests": "NOT_RUN",
+      "independent_acceptance": "NOT_RUN",
+      "remaining": "未在两条开发基线核实该任务的运行源码与已执行证据。按原任务队列及引用合同落实，全量测试和独立验收待执行。"
+    },
+    {
+      "task_id": "KNOW-02",
+      "executor": "Codex",
+      "scope": "私人资料与临时附件：仅原签核批准部分",
+      "contract_refs": [
+        {
+          "path": "research-archive/product-mainline/KNOW-03-R1/original/00-KNOW-02-owner-signoff.md",
+          "git_blob_sha": "ac323ddcee8c152528e451308600a21c8bfdc197",
+          "evidence_kind": "NEXT_PACKAGE_SIGNOFF_COPY"
+        },
+        {
+          "path": "research-archive/product-mainline/KNOW-02-R1/original/01-product-contract.md",
+          "git_blob_sha": "b716d843cc7a948d1078075f600d88e6709f9f12"
+        }
+      ],
+      "state": "NOT_STARTED",
+      "code_sources": [],
+      "test_sources": [],
+      "evidence_commit": null,
+      "whole_task_tests": "NOT_RUN",
+      "independent_acceptance": "NOT_RUN",
+      "remaining": "未在两条开发基线核实该任务的运行源码与已执行证据。按原任务队列及引用合同落实，全量测试和独立验收待执行。"
+    },
+    {
+      "task_id": "KNOW-03",
+      "executor": "Codex",
+      "scope": "PDF伴读与引用：仅原签核批准部分",
+      "contract_refs": [
+        {
+          "path": "research-archive/product-mainline/KNOW-03-R1/owner-signoff.md",
+          "git_blob_sha": "e04369eb4063838fc81c902f1777672159953ff9",
+          "evidence_kind": "DIRECT_SIGNOFF_PATH"
+        },
+        {
+          "path": "research-archive/product-mainline/KNOW-03-R1/original/01-product-contract.md",
+          "git_blob_sha": "d74ce10e415194bab3db0f450a373c8121da74c7"
+        }
+      ],
+      "state": "NOT_STARTED",
+      "code_sources": [],
+      "test_sources": [],
+      "evidence_commit": null,
+      "whole_task_tests": "NOT_RUN",
+      "independent_acceptance": "NOT_RUN",
+      "remaining": "未在两条开发基线核实该任务的运行源码与已执行证据。按原任务队列及引用合同落实，全量测试和独立验收待执行。"
+    },
+    {
+      "task_id": "KNOW-04",
+      "executor": "Codex",
+      "scope": "个人图谱与卡片：仅原签核批准部分",
+      "contract_refs": [
+        {
+          "path": "research-archive/product-mainline/KNOW-04-R1/owner-signoff.md",
+          "git_blob_sha": "5ad5b7fe0cc71c5782be6ad39b962e4cfc1f62e4",
+          "evidence_kind": "DIRECT_SIGNOFF_PATH"
+        },
+        {
+          "path": "research-archive/product-mainline/KNOW-04-R1/original/01-product-contract.md",
+          "git_blob_sha": "f3d6f9251cc6363acf8f239a6993a9f9a2884e48"
+        }
+      ],
+      "state": "NOT_STARTED",
+      "code_sources": [],
+      "test_sources": [],
+      "evidence_commit": null,
+      "whole_task_tests": "NOT_RUN",
+      "independent_acceptance": "NOT_RUN",
+      "remaining": "未在两条开发基线核实该任务的运行源码与已执行证据。按原任务队列及引用合同落实，全量测试和独立验收待执行。"
+    },
+    {
+      "task_id": "KNOW-05",
+      "executor": "Codex",
+      "scope": "删除与导出：仅原签核批准部分",
+      "contract_refs": [
+        {
+          "path": "research-archive/product-mainline/KNOW-05-R1/owner-signoff.md",
+          "git_blob_sha": "15e42dd58901766b4bfdab1e544e94a8dc0ec993",
+          "evidence_kind": "DIRECT_SIGNOFF_PATH"
+        },
+        {
+          "path": "research-archive/product-mainline/KNOW-05-R1/original/01-product-contract.md",
+          "git_blob_sha": "8955d6db64d940151aa85aa6c4b0ea42e2b2d27c"
+        }
+      ],
+      "state": "NOT_STARTED",
+      "code_sources": [],
+      "test_sources": [],
+      "evidence_commit": null,
+      "whole_task_tests": "NOT_RUN",
+      "independent_acceptance": "NOT_RUN",
+      "remaining": "未在两条开发基线核实该任务的运行源码与已执行证据。按原任务队列及引用合同落实，全量测试和独立验收待执行。"
+    },
+    {
+      "task_id": "KNOW-06",
+      "executor": "Codex",
+      "scope": "离线与设备同步：仅原签核批准部分",
+      "contract_refs": [
+        {
+          "path": "research-archive/product-mainline/KNOW-06-R1/owner-signoff.md",
+          "git_blob_sha": "5341d0c351091d1c3e40fe7277a7b881f02c60c2",
+          "evidence_kind": "DIRECT_SIGNOFF_PATH"
+        },
+        {
+          "path": "research-archive/product-mainline/KNOW-06-R1/original/01-product-contract.md",
+          "git_blob_sha": "59585a31e4d9ba62e3e2c0974910b463bb62b8c5"
+        }
+      ],
+      "state": "NOT_STARTED",
+      "code_sources": [],
+      "test_sources": [],
+      "evidence_commit": null,
+      "whole_task_tests": "NOT_RUN",
+      "independent_acceptance": "NOT_RUN",
+      "remaining": "未在两条开发基线核实该任务的运行源码与已执行证据。按原任务队列及引用合同落实，全量测试和独立验收待执行。"
+    },
+    {
+      "task_id": "AI-01",
+      "executor": "Codex",
+      "scope": "全局导师与页面Copilot：仅原签核批准部分",
+      "contract_refs": [
+        {
+          "path": "research-archive/product-mainline/AI-02-R1/original/00-AI-01-owner-signoff.md",
+          "git_blob_sha": "dbf26e6bfb02d802f2d9cf5b9b90766c2a853dbd",
+          "evidence_kind": "NEXT_PACKAGE_SIGNOFF_COPY"
+        },
+        {
+          "path": "research-archive/product-mainline/AI-01-R1/original/01-product-contract.md",
+          "git_blob_sha": "e410dccc0b17269c3254b09c50cfab5dcb9fa66f"
+        }
+      ],
+      "state": "PARTIAL_IMPLEMENTATION",
+      "code_sources": [
+        "apps/ai/studyweave_ai/gateway_http.py"
+      ],
+      "test_sources": [
+        "apps/ai/tests/test_gateway_http.py"
+      ],
+      "evidence_commit": "7e8dc62931db71be5b9854e5662f2bcc4bf60d92",
+      "whole_task_tests": "PARTIAL",
+      "independent_acceptance": "NOT_RUN",
+      "remaining": "已具备隔离文本传输基座。全局导师、页面 Copilot 和原动作联动尚待实现。"
+    },
+    {
+      "task_id": "AI-02",
+      "executor": "Codex",
+      "scope": "模型广场与选择：仅原签核批准部分",
+      "contract_refs": [
+        {
+          "path": "research-archive/product-mainline/AI-02-R1/owner-signoff.md",
+          "git_blob_sha": "5151b4b9461d585aa4b9b77518516b58ef9250e6",
+          "evidence_kind": "DIRECT_SIGNOFF_PATH"
+        },
+        {
+          "path": "research-archive/product-mainline/AI-02-R1/original/01-product-contract.md",
+          "git_blob_sha": "769e743f97c89441ad51541b0365740a4d419036"
+        }
+      ],
+      "state": "PARTIAL_IMPLEMENTATION",
+      "code_sources": [
+        "apps/ai/studyweave_ai/gateway_http.py",
+        "apps/ai/studyweave_ai/discovery.py"
+      ],
+      "test_sources": [
+        "apps/ai/tests/test_gateway_http.py",
+        "apps/ai/tests/test_discovery.py"
+      ],
+      "evidence_commit": "7e8dc62931db71be5b9854e5662f2bcc4bf60d92",
+      "whole_task_tests": "PARTIAL",
+      "independent_acceptance": "NOT_RUN",
+      "remaining": "生产 Java 权威目录、模型广场、价格和外部授权适配仍待接通。"
+    },
+    {
+      "task_id": "AI-03",
+      "executor": "Codex",
+      "scope": "上下文与记忆控制：仅原签核批准部分",
+      "contract_refs": [
+        {
+          "path": "research-archive/product-mainline/AI-03-R1/owner-signoff.md",
+          "git_blob_sha": "15fdc75badfcbe9120788cd3697c37cbe97d0b05",
+          "evidence_kind": "DIRECT_SIGNOFF_PATH"
+        },
+        {
+          "path": "research-archive/product-mainline/AI-03-R1/original/01-product-contract.md",
+          "git_blob_sha": "c96bc2b2a280478ea446f25e28d2bab584c09a82"
+        }
+      ],
+      "state": "PARTIAL_IMPLEMENTATION",
+      "code_sources": [
+        "apps/ai/studyweave_ai/project_context.py",
+        "apps/ai/studyweave_ai/handoff.py"
+      ],
+      "test_sources": [
+        "apps/ai/tests/test_project_context.py",
+        "apps/ai/tests/test_handoff.py"
+      ],
+      "evidence_commit": "7e8dc62931db71be5b9854e5662f2bcc4bf60d92",
+      "whole_task_tests": "PARTIAL",
+      "independent_acceptance": "NOT_RUN",
+      "remaining": "上下文及交接候选已验证。生产知识存储、用户控制和权限接线待实现。"
+    },
+    {
+      "task_id": "AI-04",
+      "executor": "Codex",
+      "scope": "Agent任务与审批：仅原签核批准部分",
+      "contract_refs": [
+        {
+          "path": "research-archive/product-mainline/AI-04-R1/owner-signoff.md",
+          "git_blob_sha": "56ff9dbb9bc53e5022e4c7809e787bbd6a3eb57f",
+          "evidence_kind": "DIRECT_SIGNOFF_PATH"
+        },
+        {
+          "path": "research-archive/product-mainline/AI-04-R1/original/01-product-contract.md",
+          "git_blob_sha": "4ad43d4842c9e5be86c1f8170d55c9ac0872161a"
+        }
+      ],
+      "state": "PARTIAL_IMPLEMENTATION",
+      "code_sources": [
+        "apps/ai/studyweave_ai/agent_routing.py",
+        "apps/ai/studyweave_ai/handoff.py",
+        "apps/ai/studyweave_ai/redis_admission.py"
+      ],
+      "test_sources": [
+        "apps/ai/tests/test_agent_routing.py",
+        "apps/ai/tests/test_redis_admission.py"
+      ],
+      "evidence_commit": "7e8dc62931db71be5b9854e5662f2bcc4bf60d92",
+      "whole_task_tests": "PARTIAL",
+      "independent_acceptance": "NOT_RUN",
+      "remaining": "待接真实执行器、陈旧写入拒绝、独立审批及故障恢复。"
+    },
+    {
+      "task_id": "AI-05",
+      "executor": "Codex",
+      "scope": "多模态与生成式交互：仅原签核批准部分",
+      "contract_refs": [
+        {
+          "path": "research-archive/product-mainline/AI-05-R1/owner-signoff.md",
+          "git_blob_sha": "302c48d736746d6bebbb81b06f6e50aa01efa1b6",
+          "evidence_kind": "DIRECT_SIGNOFF_PATH"
+        },
+        {
+          "path": "research-archive/product-mainline/AI-05-R1/original/01-product-contract.md",
+          "git_blob_sha": "a36ed98651ea2bb7ac766d2cd892ed0dcd3312a9"
+        }
+      ],
+      "state": "NOT_STARTED",
+      "code_sources": [],
+      "test_sources": [],
+      "evidence_commit": null,
+      "whole_task_tests": "NOT_RUN",
+      "independent_acceptance": "NOT_RUN",
+      "remaining": "未在两条开发基线核实该任务的运行源码与已执行证据。按原任务队列及引用合同落实，全量测试和独立验收待执行。"
+    },
+    {
+      "task_id": "AI-06",
+      "executor": "Codex",
+      "scope": "可信答案与问题报告：仅原签核批准部分",
+      "contract_refs": [
+        {
+          "path": "research-archive/product-mainline/AI-06-R1/owner-signoff.md",
+          "git_blob_sha": "3689175d30df5b4e7ed8c59d2580ab39c16b5bdc",
+          "evidence_kind": "DIRECT_SIGNOFF_PATH"
+        },
+        {
+          "path": "research-archive/product-mainline/AI-06-R1/original/01-product-contract.md",
+          "git_blob_sha": "529cf5c5d93d2e55c4abe60d517f8e17952aab40"
+        }
+      ],
+      "state": "NOT_STARTED",
+      "code_sources": [],
+      "test_sources": [],
+      "evidence_commit": null,
+      "whole_task_tests": "NOT_RUN",
+      "independent_acceptance": "NOT_RUN",
+      "remaining": "未在两条开发基线核实该任务的运行源码与已执行证据。按原任务队列及引用合同落实，全量测试和独立验收待执行。"
+    },
+    {
+      "task_id": "SERVICE-01",
+      "executor": "Codex",
+      "scope": "院校与专业比较：仅原签核批准部分",
+      "contract_refs": [
+        {
+          "path": "research-archive/product-mainline/SERVICE-01-R1/owner-signoff.md",
+          "git_blob_sha": "7cacc954eb25e89ba0c27d5eab44e0a07f6b795e",
+          "evidence_kind": "DIRECT_SIGNOFF_PATH"
+        },
+        {
+          "path": "research-archive/product-mainline/SERVICE-01-R1/original/01-product-contract.md",
+          "git_blob_sha": "d5d780116eba9d93e1bc0071dde7b726ae53339c"
+        }
+      ],
+      "state": "NOT_STARTED",
+      "code_sources": [],
+      "test_sources": [],
+      "evidence_commit": null,
+      "whole_task_tests": "NOT_RUN",
+      "independent_acceptance": "NOT_RUN",
+      "remaining": "未在两条开发基线核实该任务的运行源码与已执行证据。按原任务队列及引用合同落实，全量测试和独立验收待执行。"
+    },
+    {
+      "task_id": "SERVICE-02",
+      "executor": "Codex",
+      "scope": "招生变更与订阅：仅原签核批准部分",
+      "contract_refs": [
+        {
+          "path": "research-archive/product-mainline/SERVICE-02-R1/owner-signoff.md",
+          "git_blob_sha": "3c56c3987c96febf882d062dedce0ae735b195a2",
+          "evidence_kind": "DIRECT_SIGNOFF_PATH"
+        },
+        {
+          "path": "research-archive/product-mainline/SERVICE-02-R1/original/01-product-contract.md",
+          "git_blob_sha": "ce2919e7aed82c5ab87b3122fb0a4ce69f910fe0"
+        }
+      ],
+      "state": "NOT_STARTED",
+      "code_sources": [],
+      "test_sources": [],
+      "evidence_commit": null,
+      "whole_task_tests": "NOT_RUN",
+      "independent_acceptance": "NOT_RUN",
+      "remaining": "未在两条开发基线核实该任务的运行源码与已执行证据。按原任务队列及引用合同落实，全量测试和独立验收待执行。"
+    },
+    {
+      "task_id": "SERVICE-03",
+      "executor": "Codex",
+      "scope": "复试计划与规则计算：仅原签核批准部分",
+      "contract_refs": [
+        {
+          "path": "research-archive/product-mainline/SERVICE-03-R1/owner-signoff.md",
+          "git_blob_sha": "cce7e5f89dbe69cb63c78fce9a82efa4868e2fd6",
+          "evidence_kind": "DIRECT_SIGNOFF_PATH"
+        },
+        {
+          "path": "research-archive/product-mainline/SERVICE-03-R1/original/01-product-contract.md",
+          "git_blob_sha": "82ddb8b81a30a291ab083539d6e93e7cea23d2b1"
+        }
+      ],
+      "state": "NOT_STARTED",
+      "code_sources": [],
+      "test_sources": [],
+      "evidence_commit": null,
+      "whole_task_tests": "NOT_RUN",
+      "independent_acceptance": "NOT_RUN",
+      "remaining": "未在两条开发基线核实该任务的运行源码与已执行证据。按原任务队列及引用合同落实，全量测试和独立验收待执行。"
+    },
+    {
+      "task_id": "SERVICE-04",
+      "executor": "Codex",
+      "scope": "机试与模拟面试：仅原签核批准部分",
+      "contract_refs": [
+        {
+          "path": "research-archive/product-mainline/SERVICE-04-R1/owner-signoff.md",
+          "git_blob_sha": "3d446e70c8a7c295bdb4c21f2ab2bf476d8e1f3e",
+          "evidence_kind": "DIRECT_SIGNOFF_PATH"
+        },
+        {
+          "path": "research-archive/product-mainline/SERVICE-04-R1/original/01-product-contract.md",
+          "git_blob_sha": "a3b5ac14e40470892ad64a061946797cec494ec7"
+        }
+      ],
+      "state": "NOT_STARTED",
+      "code_sources": [],
+      "test_sources": [],
+      "evidence_commit": null,
+      "whole_task_tests": "NOT_RUN",
+      "independent_acceptance": "NOT_RUN",
+      "remaining": "未在两条开发基线核实该任务的运行源码与已执行证据。按原任务队列及引用合同落实，全量测试和独立验收待执行。"
+    },
+    {
+      "task_id": "SERVICE-05",
+      "executor": "Codex",
+      "scope": "调剂与材料准备：仅原签核批准部分",
+      "contract_refs": [
+        {
+          "path": "research-archive/product-mainline/SERVICE-05-R1/owner-signoff.md",
+          "git_blob_sha": "0494f7bd51008a7e2f6de21c69e3584c4232b0ec",
+          "evidence_kind": "DIRECT_SIGNOFF_PATH"
+        },
+        {
+          "path": "research-archive/product-mainline/SERVICE-05-R1/original/01-product-contract.md",
+          "git_blob_sha": "c7eaf4608ac2ea6305f59fd70f9eb401baa39d67"
+        }
+      ],
+      "state": "NOT_STARTED",
+      "code_sources": [],
+      "test_sources": [],
+      "evidence_commit": null,
+      "whole_task_tests": "NOT_RUN",
+      "independent_acceptance": "NOT_RUN",
+      "remaining": "未在两条开发基线核实该任务的运行源码与已执行证据。按原任务队列及引用合同落实，全量测试和独立验收待执行。"
+    },
+    {
+      "task_id": "SERVICE-06",
+      "executor": "Codex",
+      "scope": "研友社区与授权分享：仅原签核批准部分",
+      "contract_refs": [
+        {
+          "path": "research-archive/product-mainline/SERVICE-06-R1/owner-signoff.md",
+          "git_blob_sha": "2bfaf543ec881677cc0a6ca3617d80178528ae5e",
+          "evidence_kind": "DIRECT_SIGNOFF_PATH"
+        },
+        {
+          "path": "research-archive/product-mainline/SERVICE-06-R1/original/01-product-contract.md",
+          "git_blob_sha": "4c5f68e70104e4534a18a7c22a7f0cee5c09090b"
+        }
+      ],
+      "state": "NOT_STARTED",
+      "code_sources": [],
+      "test_sources": [],
+      "evidence_commit": null,
+      "whole_task_tests": "NOT_RUN",
+      "independent_acceptance": "NOT_RUN",
+      "remaining": "未在两条开发基线核实该任务的运行源码与已执行证据。按原任务队列及引用合同落实，全量测试和独立验收待执行。"
+    },
+    {
+      "task_id": "SERVICE-07",
+      "executor": "Codex",
+      "scope": "教师与班组：仅原签核批准部分",
+      "contract_refs": [
+        {
+          "path": "research-archive/product-mainline/SERVICE-07-R1/owner-signoff.md",
+          "git_blob_sha": "4710a30ae903384395ab4b57a6c096e34b1351ba",
+          "evidence_kind": "DIRECT_SIGNOFF_PATH"
+        },
+        {
+          "path": "research-archive/product-mainline/SERVICE-07-R1/original/01-product-contract.md",
+          "git_blob_sha": "87cac54c5b87302a7f542f64ab9c97714c8a54f2"
+        }
+      ],
+      "state": "NOT_STARTED",
+      "code_sources": [],
+      "test_sources": [],
+      "evidence_commit": null,
+      "whole_task_tests": "NOT_RUN",
+      "independent_acceptance": "NOT_RUN",
+      "remaining": "未在两条开发基线核实该任务的运行源码与已执行证据。按原任务队列及引用合同落实，全量测试和独立验收待执行。"
+    },
+    {
+      "task_id": "ACCOUNT-01",
+      "executor": "Codex",
+      "scope": "身份与恢复：仅原签核批准部分；复用AUTH权威，不重复实现",
+      "contract_refs": [
+        {
+          "path": "engineering-spec/product-freeze/reviews/ACCOUNT-01-final-signoff.md",
+          "git_blob_sha": "8274c9becc6a457a670c2d51ba7e704c9587def0",
+          "evidence_kind": "DIRECT_SIGNOFF_PATH"
+        }
+      ],
+      "state": "PARTIAL_IMPLEMENTATION",
+      "code_sources": [
+        "apps/core/src/main/java/com/studyweave/a1/AuthService.java",
+        "apps/web/src/views/AuthView.vue"
+      ],
+      "test_sources": [
+        "apps/core/src/test/java/com/studyweave/a1/A1FlowIntegrationTest.java"
+      ],
+      "evidence_commit": "bc666a598cbe6c830ebf8b635852d45a65bf2d6c",
+      "whole_task_tests": "PARTIAL",
+      "independent_acceptance": "NOT_RUN",
+      "remaining": "复用 AUTH 权威，完成身份、恢复和账户管理的完整闭环。"
+    },
+    {
+      "task_id": "ACCOUNT-02",
+      "executor": "Codex",
+      "scope": "会员与权益：仅原签核批准部分",
+      "contract_refs": [
+        {
+          "path": "engineering-spec/product-freeze/reviews/ACCOUNT-02-final-signoff.md",
+          "git_blob_sha": "e4c5cead156e73ec83c93ba9ac6f4dc833a5129d",
+          "evidence_kind": "DIRECT_SIGNOFF_PATH"
+        }
+      ],
+      "state": "NOT_STARTED",
+      "code_sources": [],
+      "test_sources": [],
+      "evidence_commit": null,
+      "whole_task_tests": "NOT_RUN",
+      "independent_acceptance": "NOT_RUN",
+      "remaining": "未在两条开发基线核实该任务的运行源码与已执行证据。按原任务队列及引用合同落实，全量测试和独立验收待执行。"
+    },
+    {
+      "task_id": "ACCOUNT-03",
+      "executor": "Codex",
+      "scope": "额度及支付预案：仅原签核批准部分",
+      "contract_refs": [
+        {
+          "path": "engineering-spec/product-freeze/reviews/ACCOUNT-03-final-signoff.md",
+          "git_blob_sha": "653c8ccdc569a93d1c34431d307059a70c8aa0ec",
+          "evidence_kind": "DIRECT_SIGNOFF_PATH"
+        }
+      ],
+      "state": "NOT_STARTED",
+      "code_sources": [],
+      "test_sources": [],
+      "evidence_commit": null,
+      "whole_task_tests": "NOT_RUN",
+      "independent_acceptance": "NOT_RUN",
+      "remaining": "未在两条开发基线核实该任务的运行源码与已执行证据。按原任务队列及引用合同落实，全量测试和独立验收待执行。"
+    },
+    {
+      "task_id": "ACCOUNT-04",
+      "executor": "Codex",
+      "scope": "用量与账单申诉：仅原签核批准部分",
+      "contract_refs": [
+        {
+          "path": "engineering-spec/product-freeze/reviews/ACCOUNT-04-final-signoff.md",
+          "git_blob_sha": "de76c53a0680c3306412152f90831c2e0bcd0184",
+          "evidence_kind": "DIRECT_SIGNOFF_PATH"
+        }
+      ],
+      "state": "NOT_STARTED",
+      "code_sources": [],
+      "test_sources": [],
+      "evidence_commit": null,
+      "whole_task_tests": "NOT_RUN",
+      "independent_acceptance": "NOT_RUN",
+      "remaining": "未在两条开发基线核实该任务的运行源码与已执行证据。按原任务队列及引用合同落实，全量测试和独立验收待执行。"
+    },
+    {
+      "task_id": "ACCOUNT-05",
+      "executor": "Codex",
+      "scope": "隐私与数据控制：仅原签核批准部分",
+      "contract_refs": [
+        {
+          "path": "engineering-spec/product-freeze/reviews/ACCOUNT-05-final-signoff.md",
+          "git_blob_sha": "9697746f637b573eae5ce7372944e34a0a422af0",
+          "evidence_kind": "DIRECT_SIGNOFF_PATH"
+        }
+      ],
+      "state": "NOT_STARTED",
+      "code_sources": [],
+      "test_sources": [],
+      "evidence_commit": null,
+      "whole_task_tests": "NOT_RUN",
+      "independent_acceptance": "NOT_RUN",
+      "remaining": "未在两条开发基线核实该任务的运行源码与已执行证据。按原任务队列及引用合同落实，全量测试和独立验收待执行。"
+    },
+    {
+      "task_id": "ACCOUNT-06",
+      "executor": "Codex",
+      "scope": "通知、反馈与帮助：仅原签核批准部分",
+      "contract_refs": [
+        {
+          "path": "engineering-spec/product-freeze/reviews/ACCOUNT-06-final-signoff.md",
+          "git_blob_sha": "ecb345ca100407ef1c3c07d4e96f8dea64069787",
+          "evidence_kind": "DIRECT_SIGNOFF_PATH"
+        }
+      ],
+      "state": "NOT_STARTED",
+      "code_sources": [],
+      "test_sources": [],
+      "evidence_commit": null,
+      "whole_task_tests": "NOT_RUN",
+      "independent_acceptance": "NOT_RUN",
+      "remaining": "未在两条开发基线核实该任务的运行源码与已执行证据。按原任务队列及引用合同落实，全量测试和独立验收待执行。"
+    },
+    {
+      "task_id": "OWNER-01",
+      "executor": "Codex",
+      "scope": "经营总览：仅原签核批准部分",
+      "contract_refs": [
+        {
+          "path": "research-archive/product-mainline/OWNER-01-R1/owner-signoff.md",
+          "git_blob_sha": "1a9001d248ce8b410bec9be1b09eeacd3eebd06d",
+          "evidence_kind": "DIRECT_SIGNOFF_PATH"
+        },
+        {
+          "path": "research-archive/product-mainline/OWNER-01-R1/original/01-product-contract.md",
+          "git_blob_sha": "e3e118a122c04e0f729cc386aa4bf5a6cf519680"
+        }
+      ],
+      "state": "NOT_STARTED",
+      "code_sources": [],
+      "test_sources": [],
+      "evidence_commit": null,
+      "whole_task_tests": "NOT_RUN",
+      "independent_acceptance": "NOT_RUN",
+      "remaining": "未在两条开发基线核实该任务的运行源码与已执行证据。按原任务队列及引用合同落实，全量测试和独立验收待执行。"
+    },
+    {
+      "task_id": "OWNER-02",
+      "executor": "Codex",
+      "scope": "全局待办与审批：仅原签核批准部分；排除Q7",
+      "contract_refs": [
+        {
+          "path": "research-archive/product-mainline/OWNER-02-R1/owner-signoff.md",
+          "git_blob_sha": "84ca91d8ec5bfa43bf68b7f4c33924c6b40a864e",
+          "evidence_kind": "DIRECT_SIGNOFF_PATH"
+        },
+        {
+          "path": "research-archive/product-mainline/OWNER-02-R1/original/01-product-contract.md",
+          "git_blob_sha": "2e0c898c585c68e8e118ed945550e9db5249c332"
+        }
+      ],
+      "state": "NOT_STARTED",
+      "code_sources": [],
+      "test_sources": [],
+      "evidence_commit": null,
+      "whole_task_tests": "NOT_RUN",
+      "independent_acceptance": "NOT_RUN",
+      "remaining": "仅执行原批准部分。Q7 维持暂缓，须保留原审批及权限边界。"
+    },
+    {
+      "task_id": "OWNER-03",
+      "executor": "Codex",
+      "scope": "用户与账号：仅原签核批准部分",
+      "contract_refs": [
+        {
+          "path": "research-archive/product-mainline/OWNER-03-R1/owner-signoff.md",
+          "git_blob_sha": "bbb2ea79078b6e1be3d5baa56f9166994beedf27",
+          "evidence_kind": "DIRECT_SIGNOFF_PATH"
+        },
+        {
+          "path": "research-archive/product-mainline/OWNER-03-R1/original/01-product-contract.md",
+          "git_blob_sha": "c201d3926967edaf17c383c4d434b761e9feeeac"
+        }
+      ],
+      "state": "NOT_STARTED",
+      "code_sources": [],
+      "test_sources": [],
+      "evidence_commit": null,
+      "whole_task_tests": "NOT_RUN",
+      "independent_acceptance": "NOT_RUN",
+      "remaining": "未在两条开发基线核实该任务的运行源码与已执行证据。按原任务队列及引用合同落实，全量测试和独立验收待执行。"
+    },
+    {
+      "task_id": "OWNER-04",
+      "executor": "Codex",
+      "scope": "客服与申诉：仅原签核批准部分",
+      "contract_refs": [
+        {
+          "path": "research-archive/product-mainline/OWNER-04-R1/owner-signoff.md",
+          "git_blob_sha": "622562b9486f2ee97abdcd522abb51f80b8d6703",
+          "evidence_kind": "DIRECT_SIGNOFF_PATH"
+        },
+        {
+          "path": "research-archive/product-mainline/OWNER-04-R1/original/01-product-contract.md",
+          "git_blob_sha": "bd013fce45be77b7109f7f58b247fa6e2389add2"
+        }
+      ],
+      "state": "NOT_STARTED",
+      "code_sources": [],
+      "test_sources": [],
+      "evidence_commit": null,
+      "whole_task_tests": "NOT_RUN",
+      "independent_acceptance": "NOT_RUN",
+      "remaining": "未在两条开发基线核实该任务的运行源码与已执行证据。按原任务队列及引用合同落实，全量测试和独立验收待执行。"
+    },
+    {
+      "task_id": "OWNER-05",
+      "executor": "Codex",
+      "scope": "七科知识CMS：仅原签核批准部分",
+      "contract_refs": [
+        {
+          "path": "research-archive/product-mainline/OWNER-05-R1/owner-signoff.md",
+          "git_blob_sha": "e26a5282b6c6d2a2b217310c5998b400a7574e29",
+          "evidence_kind": "DIRECT_SIGNOFF_PATH"
+        },
+        {
+          "path": "research-archive/product-mainline/OWNER-05-R1/original/01-product-contract.md",
+          "git_blob_sha": "a6bf00359d02710ac94ba81c1c54366a2d802b6f"
+        }
+      ],
+      "state": "NOT_STARTED",
+      "code_sources": [],
+      "test_sources": [],
+      "evidence_commit": null,
+      "whole_task_tests": "NOT_RUN",
+      "independent_acceptance": "NOT_RUN",
+      "remaining": "未在两条开发基线核实该任务的运行源码与已执行证据。按原任务队列及引用合同落实，全量测试和独立验收待执行。"
+    },
+    {
+      "task_id": "OWNER-06",
+      "executor": "Codex",
+      "scope": "题库与模考运营：仅原签核批准部分",
+      "contract_refs": [
+        {
+          "path": "research-archive/product-mainline/OWNER-06-R1/owner-signoff.md",
+          "git_blob_sha": "cdbc19bd3190d2b43382358e21a084fafa7790cf",
+          "evidence_kind": "DIRECT_SIGNOFF_PATH"
+        },
+        {
+          "path": "research-archive/product-mainline/OWNER-06-R1/original/01-product-contract.md",
+          "git_blob_sha": "e649aba00ad25128d34ba1496ce8c63d4983b3f0"
+        }
+      ],
+      "state": "NOT_STARTED",
+      "code_sources": [],
+      "test_sources": [],
+      "evidence_commit": null,
+      "whole_task_tests": "NOT_RUN",
+      "independent_acceptance": "NOT_RUN",
+      "remaining": "未在两条开发基线核实该任务的运行源码与已执行证据。按原任务队列及引用合同落实，全量测试和独立验收待执行。"
+    },
+    {
+      "task_id": "OWNER-07",
+      "executor": "Codex",
+      "scope": "动画与视觉资产工厂：仅原签核批准部分",
+      "contract_refs": [
+        {
+          "path": "research-archive/product-mainline/OWNER-07-R1/owner-signoff.md",
+          "git_blob_sha": "3648201869497026db7a9c34764a724d2dfec70b",
+          "evidence_kind": "DIRECT_SIGNOFF_PATH"
+        },
+        {
+          "path": "research-archive/product-mainline/OWNER-07-R1/original/01-product-contract.md",
+          "git_blob_sha": "5fecf3523d648598c732a4d297625302b0cdc6a1"
+        }
+      ],
+      "state": "NOT_STARTED",
+      "code_sources": [],
+      "test_sources": [],
+      "evidence_commit": null,
+      "whole_task_tests": "NOT_RUN",
+      "independent_acceptance": "NOT_RUN",
+      "remaining": "未在两条开发基线核实该任务的运行源码与已执行证据。按原任务队列及引用合同落实，全量测试和独立验收待执行。"
+    },
+    {
+      "task_id": "OWNER-08",
+      "executor": "Codex",
+      "scope": "教学质量事故：仅原签核批准部分",
+      "contract_refs": [
+        {
+          "path": "research-archive/product-mainline/OWNER-08-R1/owner-signoff.md",
+          "git_blob_sha": "5db68c40c4757204a000cd68216bd67d9111717b",
+          "evidence_kind": "DIRECT_SIGNOFF_PATH"
+        },
+        {
+          "path": "research-archive/product-mainline/OWNER-08-R1/original/01-product-contract.md",
+          "git_blob_sha": "2d40b6a0a01a4f5eef4ed04f94f69eb995d57d9e"
+        }
+      ],
+      "state": "NOT_STARTED",
+      "code_sources": [],
+      "test_sources": [],
+      "evidence_commit": null,
+      "whole_task_tests": "NOT_RUN",
+      "independent_acceptance": "NOT_RUN",
+      "remaining": "未在两条开发基线核实该任务的运行源码与已执行证据。按原任务队列及引用合同落实，全量测试和独立验收待执行。"
+    },
+    {
+      "task_id": "OWNER-09",
+      "executor": "Codex",
+      "scope": "院校与考纲情报：仅原签核批准部分",
+      "contract_refs": [
+        {
+          "path": "research-archive/product-mainline/OWNER-09-R1/owner-signoff.md",
+          "git_blob_sha": "385fe7e43e15667702a44fe21f023345d11aa8d4",
+          "evidence_kind": "DIRECT_SIGNOFF_PATH"
+        },
+        {
+          "path": "research-archive/product-mainline/OWNER-09-R1/original/01-product-contract.md",
+          "git_blob_sha": "3ebeebbe620d63cd1582609ffb6bd0e3765d412c"
+        }
+      ],
+      "state": "NOT_STARTED",
+      "code_sources": [],
+      "test_sources": [],
+      "evidence_commit": null,
+      "whole_task_tests": "NOT_RUN",
+      "independent_acceptance": "NOT_RUN",
+      "remaining": "未在两条开发基线核实该任务的运行源码与已执行证据。按原任务队列及引用合同落实，全量测试和独立验收待执行。"
+    },
+    {
+      "task_id": "OWNER-10",
+      "executor": "Codex",
+      "scope": "社区与教师生态：仅原签核批准部分",
+      "contract_refs": [
+        {
+          "path": "research-archive/product-mainline/OWNER-10-R1/owner-signoff.md",
+          "git_blob_sha": "beed453c861cd3b7fbfe5d07d50a03c8b05b0828",
+          "evidence_kind": "DIRECT_SIGNOFF_PATH"
+        },
+        {
+          "path": "research-archive/product-mainline/OWNER-10-R1/original/01-product-contract.md",
+          "git_blob_sha": "88ac2c398bc7698ffccfd31026f3c58b30bb2246"
+        }
+      ],
+      "state": "NOT_STARTED",
+      "code_sources": [],
+      "test_sources": [],
+      "evidence_commit": null,
+      "whole_task_tests": "NOT_RUN",
+      "independent_acceptance": "NOT_RUN",
+      "remaining": "未在两条开发基线核实该任务的运行源码与已执行证据。按原任务队列及引用合同落实，全量测试和独立验收待执行。"
+    },
+    {
+      "task_id": "OWNER-11",
+      "executor": "Codex",
+      "scope": "模型供应商与密钥：仅原签核批准部分",
+      "contract_refs": [
+        {
+          "path": "research-archive/product-mainline/OWNER-11-R1/owner-signoff.md",
+          "git_blob_sha": "1a540a410bb6499340db6510e2963de5922481f8",
+          "evidence_kind": "DIRECT_SIGNOFF_PATH"
+        },
+        {
+          "path": "research-archive/product-mainline/OWNER-11-R1/original/01-product-contract.md",
+          "git_blob_sha": "0276ab0be0895b4f7b445e111c017eea5f30cef7"
+        }
+      ],
+      "state": "PARTIAL_IMPLEMENTATION",
+      "code_sources": [
+        "apps/ai/studyweave_ai/discovery.py"
+      ],
+      "test_sources": [
+        "apps/ai/tests/test_discovery.py"
+      ],
+      "evidence_commit": "7e8dc62931db71be5b9854e5662f2bcc4bf60d92",
+      "whole_task_tests": "PARTIAL",
+      "independent_acceptance": "NOT_RUN",
+      "remaining": "发现差异领域候选已测。供应商、凭据加密、发布资料和管理入口待实现。"
+    },
+    {
+      "task_id": "OWNER-12",
+      "executor": "Codex",
+      "scope": "模型路由与成本：仅原签核批准部分",
+      "contract_refs": [
+        {
+          "path": "research-archive/product-mainline/OWNER-12-R1/owner-signoff.md",
+          "git_blob_sha": "0f5f7beaeeb3f7f0e2a940466aacc3cf4aabfb31",
+          "evidence_kind": "DIRECT_SIGNOFF_PATH"
+        },
+        {
+          "path": "research-archive/product-mainline/OWNER-12-R1/original/01-product-contract.md",
+          "git_blob_sha": "d5cc9c2e50b92e3ad9558b1e379c3f9e60c0701c"
+        }
+      ],
+      "state": "PARTIAL_IMPLEMENTATION",
+      "code_sources": [
+        "apps/ai/studyweave_ai/routing.py",
+        "apps/ai/studyweave_ai/budget.py",
+        "apps/ai/studyweave_ai/gateway_request.py"
+      ],
+      "test_sources": [
+        "apps/ai/tests/test_routing.py",
+        "apps/ai/tests/test_gateway_http.py"
+      ],
+      "evidence_commit": "7e8dc62931db71be5b9854e5662f2bcc4bf60d92",
+      "whole_task_tests": "PARTIAL",
+      "independent_acceptance": "NOT_RUN",
+      "remaining": "落实 R11-01，接通 Core 原子预占、费用及真实模型许可。"
+    },
+    {
+      "task_id": "OWNER-13",
+      "executor": "Codex",
+      "scope": "Agent与任务控制：仅原签核批准部分",
+      "contract_refs": [
+        {
+          "path": "research-archive/product-mainline/OWNER-13-R1/owner-signoff.md",
+          "git_blob_sha": "53abc303be2cff485ba392d1e40ba99f111f73e2",
+          "evidence_kind": "DIRECT_SIGNOFF_PATH"
+        },
+        {
+          "path": "research-archive/product-mainline/OWNER-13-R1/original/01-product-contract.md",
+          "git_blob_sha": "a244c4eb618fb9eef392e6efadf4ebbde4a82dac"
+        }
+      ],
+      "state": "PARTIAL_IMPLEMENTATION",
+      "code_sources": [
+        "apps/ai/studyweave_ai/redis_admission.py",
+        "apps/ai/studyweave_ai/handoff.py"
+      ],
+      "test_sources": [
+        "apps/ai/tests/test_redis_admission.py",
+        "apps/ai/tests/test_handoff.py"
+      ],
+      "evidence_commit": "7e8dc62931db71be5b9854e5662f2bcc4bf60d92",
+      "whole_task_tests": "PARTIAL",
+      "independent_acceptance": "NOT_RUN",
+      "remaining": "接通实际执行器、文件栅栏、可信释放和分布式恢复。"
+    },
+    {
+      "task_id": "OWNER-14",
+      "executor": "Codex",
+      "scope": "RAG与记忆治理：仅原签核批准部分",
+      "contract_refs": [
+        {
+          "path": "research-archive/product-mainline/OWNER-14-R1/owner-signoff.md",
+          "git_blob_sha": "a4af3460e372643f717337b867b72fa88e973b8b",
+          "evidence_kind": "DIRECT_SIGNOFF_PATH"
+        },
+        {
+          "path": "research-archive/product-mainline/OWNER-14-R1/original/01-product-contract.md",
+          "git_blob_sha": "d59e15f1ceaa04e23adbea81ef253df3546c02de"
+        }
+      ],
+      "state": "PARTIAL_IMPLEMENTATION",
+      "code_sources": [
+        "apps/ai/studyweave_ai/project_context.py"
+      ],
+      "test_sources": [
+        "apps/ai/tests/test_project_context.py"
+      ],
+      "evidence_commit": "7e8dc62931db71be5b9854e5662f2bcc4bf60d92",
+      "whole_task_tests": "PARTIAL",
+      "independent_acceptance": "NOT_RUN",
+      "remaining": "建立生产资料检索和配置、授权治理及 Owner 可操作界面。"
+    },
+    {
+      "task_id": "OWNER-15",
+      "executor": "Codex",
+      "scope": "模型与算法评测：仅原签核批准部分",
+      "contract_refs": [
+        {
+          "path": "research-archive/product-mainline/OWNER-15-R1/owner-signoff.md",
+          "git_blob_sha": "10447e391c50371f4b7f871a45040c1eb331dc80",
+          "evidence_kind": "DIRECT_SIGNOFF_PATH"
+        },
+        {
+          "path": "research-archive/product-mainline/OWNER-15-R1/original/01-product-contract.md",
+          "git_blob_sha": "b3a086d6dd5afc75ee0b2e695d621f86e6bba3d0"
+        }
+      ],
+      "state": "PARTIAL_IMPLEMENTATION",
+      "code_sources": [
+        "apps/ai/studyweave_ai/capability.py"
+      ],
+      "test_sources": [
+        "apps/ai/tests/test_capability.py"
+      ],
+      "evidence_commit": "7e8dc62931db71be5b9854e5662f2bcc4bf60d92",
+      "whole_task_tests": "PARTIAL",
+      "independent_acceptance": "NOT_RUN",
+      "remaining": "完成真实能力探测、评测流程、运营界面和证据版本控制。"
+    },
+    {
+      "task_id": "OWNER-16",
+      "executor": "Codex",
+      "scope": "会员与价格商品：仅原签核批准部分",
+      "contract_refs": [
+        {
+          "path": "research-archive/product-mainline/OWNER-16-R1/owner-signoff.md",
+          "git_blob_sha": "9c0fef0c66a8a3545ade60c1fc92413bbed240f2",
+          "evidence_kind": "DIRECT_SIGNOFF_PATH"
+        },
+        {
+          "path": "research-archive/product-mainline/OWNER-16-R1/original/01-product-contract.md",
+          "git_blob_sha": "2214978810fc6a888e499da77a772e4f7ca9a7b1"
+        }
+      ],
+      "state": "NOT_STARTED",
+      "code_sources": [],
+      "test_sources": [],
+      "evidence_commit": null,
+      "whole_task_tests": "NOT_RUN",
+      "independent_acceptance": "NOT_RUN",
+      "remaining": "未在两条开发基线核实该任务的运行源码与已执行证据。按原任务队列及引用合同落实，全量测试和独立验收待执行。"
+    },
+    {
+      "task_id": "OWNER-17",
+      "executor": "Codex",
+      "scope": "订单退款与对账：仅原签核批准部分",
+      "contract_refs": [
+        {
+          "path": "research-archive/product-mainline/OWNER-17-R1/owner-signoff.md",
+          "git_blob_sha": "e249851f296875c1d0a94a37fda3218c3a9236ca",
+          "evidence_kind": "DIRECT_SIGNOFF_PATH"
+        },
+        {
+          "path": "research-archive/product-mainline/OWNER-17-R1/original/01-product-contract.md",
+          "git_blob_sha": "520219e583c29968ac1f4d2002b4cc0419c7a945"
+        }
+      ],
+      "state": "NOT_STARTED",
+      "code_sources": [],
+      "test_sources": [],
+      "evidence_commit": null,
+      "whole_task_tests": "NOT_RUN",
+      "independent_acceptance": "NOT_RUN",
+      "remaining": "未在两条开发基线核实该任务的运行源码与已执行证据。按原任务队列及引用合同落实，全量测试和独立验收待执行。"
+    },
+    {
+      "task_id": "OWNER-18",
+      "executor": "Codex",
+      "scope": "YC账本与额度：仅原签核批准部分",
+      "contract_refs": [
+        {
+          "path": "research-archive/product-mainline/OWNER-18-R1/owner-signoff.md",
+          "git_blob_sha": "af1e579af4e4187205aa7ce551a9826ac901ad97",
+          "evidence_kind": "DIRECT_SIGNOFF_PATH"
+        },
+        {
+          "path": "research-archive/product-mainline/OWNER-18-R1/original/01-product-contract.md",
+          "git_blob_sha": "f546a6fedc4609f3ef523922146db821bd3f03e2"
+        }
+      ],
+      "state": "PARTIAL_IMPLEMENTATION",
+      "code_sources": [
+        "apps/ai/studyweave_ai/budget.py",
+        "apps/ai/studyweave_ai/gateway_request.py"
+      ],
+      "test_sources": [
+        "apps/ai/tests/test_isolated_core.py",
+        "apps/ai/tests/test_gateway_http.py"
+      ],
+      "evidence_commit": "7e8dc62931db71be5b9854e5662f2bcc4bf60d92",
+      "whole_task_tests": "PARTIAL",
+      "independent_acceptance": "NOT_RUN",
+      "remaining": "SQLite 仿真只证明接口语义。建设单一 Java Core 预算/权益/YC 权威并做 MySQL 实测。"
+    },
+    {
+      "task_id": "OWNER-19",
+      "executor": "Codex",
+      "scope": "产品功能与版本：仅原签核批准部分",
+      "contract_refs": [
+        {
+          "path": "research-archive/product-mainline/OWNER-19-R1/owner-signoff.md",
+          "git_blob_sha": "18448829e8edc0c7423f985c4b194e2ba3a9da8e",
+          "evidence_kind": "DIRECT_SIGNOFF_PATH"
+        },
+        {
+          "path": "research-archive/product-mainline/OWNER-19-R1/original/01-product-contract.md",
+          "git_blob_sha": "f5463416ae1f5aac8d527d9ef1dcddc8395a4cdf"
+        }
+      ],
+      "state": "NOT_STARTED",
+      "code_sources": [],
+      "test_sources": [],
+      "evidence_commit": null,
+      "whole_task_tests": "NOT_RUN",
+      "independent_acceptance": "NOT_RUN",
+      "remaining": "未在两条开发基线核实该任务的运行源码与已执行证据。按原任务队列及引用合同落实，全量测试和独立验收待执行。"
+    },
+    {
+      "task_id": "OWNER-20",
+      "executor": "Codex",
+      "scope": "研发进度与验收：仅原签核批准部分",
+      "contract_refs": [
+        {
+          "path": "research-archive/product-mainline/OWNER-20-R1/owner-signoff.md",
+          "git_blob_sha": "3c9bb9e1da1bc0156b68afb664a2b8298e36aae4",
+          "evidence_kind": "DIRECT_SIGNOFF_PATH"
+        },
+        {
+          "path": "research-archive/product-mainline/OWNER-20-R1/original/01-product-contract.md",
+          "git_blob_sha": "87017b885ca921c9e86469ef92a06d7e34be2d8f"
+        }
+      ],
+      "state": "NOT_STARTED",
+      "code_sources": [],
+      "test_sources": [],
+      "evidence_commit": null,
+      "whole_task_tests": "NOT_RUN",
+      "independent_acceptance": "NOT_RUN",
+      "remaining": "未在两条开发基线核实该任务的运行源码与已执行证据。按原任务队列及引用合同落实，全量测试和独立验收待执行。"
+    },
+    {
+      "task_id": "OWNER-21",
+      "executor": "Codex",
+      "scope": "平台系统监控：仅原签核批准部分",
+      "contract_refs": [
+        {
+          "path": "research-archive/product-mainline/OWNER-21-R1/owner-signoff.md",
+          "git_blob_sha": "caa75cc5c950993890f429e6bc16c5d6ed7212ef",
+          "evidence_kind": "DIRECT_SIGNOFF_PATH"
+        },
+        {
+          "path": "research-archive/product-mainline/OWNER-21-R1/original/01-product-contract.md",
+          "git_blob_sha": "d2ba50acdc92fc07eb436a8511a1bbb830148519"
+        }
+      ],
+      "state": "NOT_STARTED",
+      "code_sources": [],
+      "test_sources": [],
+      "evidence_commit": null,
+      "whole_task_tests": "NOT_RUN",
+      "independent_acceptance": "NOT_RUN",
+      "remaining": "未在两条开发基线核实该任务的运行源码与已执行证据。按原任务队列及引用合同落实，全量测试和独立验收待执行。"
+    },
+    {
+      "task_id": "OWNER-22",
+      "executor": "Codex",
+      "scope": "权限与安全审计：仅原签核批准部分",
+      "contract_refs": [
+        {
+          "path": "research-archive/product-mainline/OWNER-22-R1/owner-signoff.md",
+          "git_blob_sha": "37d241cc5eb02ef40f62e8d277781a0f29afb9cd",
+          "evidence_kind": "DIRECT_SIGNOFF_PATH"
+        },
+        {
+          "path": "research-archive/product-mainline/OWNER-22-R1/original/01-product-contract.md",
+          "git_blob_sha": "fd1d54017ba9e38117640cf82381dd6616a89d6d"
+        }
+      ],
+      "state": "NOT_STARTED",
+      "code_sources": [],
+      "test_sources": [],
+      "evidence_commit": null,
+      "whole_task_tests": "NOT_RUN",
+      "independent_acceptance": "NOT_RUN",
+      "remaining": "未在两条开发基线核实该任务的运行源码与已执行证据。按原任务队列及引用合同落实，全量测试和独立验收待执行。"
+    },
+    {
+      "task_id": "OWNER-23",
+      "executor": "Codex",
+      "scope": "数据治理与隐私：仅原签核批准部分",
+      "contract_refs": [
+        {
+          "path": "research-archive/product-mainline/OWNER-23-R1/owner-signoff.md",
+          "git_blob_sha": "a901f5404f08db13e51efe11d57a07805634097a",
+          "evidence_kind": "DIRECT_SIGNOFF_PATH"
+        },
+        {
+          "path": "research-archive/product-mainline/OWNER-23-R1/original/01-product-contract.md",
+          "git_blob_sha": "fa0503210281efecceceb88a5ed56e4164d99c2e"
+        }
+      ],
+      "state": "NOT_STARTED",
+      "code_sources": [],
+      "test_sources": [],
+      "evidence_commit": null,
+      "whole_task_tests": "NOT_RUN",
+      "independent_acceptance": "NOT_RUN",
+      "remaining": "未在两条开发基线核实该任务的运行源码与已执行证据。按原任务队列及引用合同落实，全量测试和独立验收待执行。"
+    },
+    {
+      "task_id": "OWNER-24",
+      "executor": "Codex",
+      "scope": "用户增长与实验：仅原签核批准部分",
+      "contract_refs": [
+        {
+          "path": "research-archive/product-mainline/OWNER-24-R1/owner-signoff.md",
+          "git_blob_sha": "05b3bf403a65f20dc34fb350cbe0b5d321a35d81",
+          "evidence_kind": "DIRECT_SIGNOFF_PATH"
+        },
+        {
+          "path": "research-archive/product-mainline/OWNER-24-R1/original/01-product-contract.md",
+          "git_blob_sha": "c3611ffa1ef557b88e023b940f522ba771eaea3d"
+        }
+      ],
+      "state": "NOT_STARTED",
+      "code_sources": [],
+      "test_sources": [],
+      "evidence_commit": null,
+      "whole_task_tests": "NOT_RUN",
+      "independent_acceptance": "NOT_RUN",
+      "remaining": "未在两条开发基线核实该任务的运行源码与已执行证据。按原任务队列及引用合同落实，全量测试和独立验收待执行。"
+    }
+  ]
+}

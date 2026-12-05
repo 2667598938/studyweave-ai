@@ -1,4 +1,8 @@
-# D0/P4 当前生效 · Muse正式开发首切片交接
+# StudyWeave-AI C6 开发入口
+
+当前集成分支为 `development/codex-c6-unified`。由 Codex 实施和交付，ChatGPT 独立审计。查阅 [C6 入口](handoff/CODEX-START-HERE.md)及 [77 项任务状态](project-management/c6/02-TASK-STATUS.json)。
+
+## D0/P4 历史记录 · Muse 正式开发首切片交接
 [Muse唯一入口](handoff/MUSE-START-HERE.md) · [最终交接](project-management/preparation/P4-MUSE-FINAL-HANDOFF.md)。ChatGPT首切片准备结束；Muse仅可领取A0并先通过本地预检。其他模块未授权；原件、风险、扩展冻结及发布门保持。
 
 ## 历史记录（以下旧状态不作为现行执行授权）
