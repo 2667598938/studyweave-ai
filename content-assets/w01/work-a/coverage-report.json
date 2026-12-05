@@ -71,19 +71,20 @@
   },
   "syllabus": {
     "items_2027": 31,
+    "items_total_including_historical": 32,
     "mapping_rows": 46,
     "knowledge_points": 42,
     "exact": 26,
     "partial": 19,
-    "historical": 1,
-    "items_total_including_historical": 32
+    "historical": 1
   },
   "os01": {
+    "point_count": 10,
     "points": [
       {
         "knowledge_id": "K-OS01-001",
         "formal_name_zh": "操作系统功能",
-        "coverage_status": "SYLLABUS_ONLY",
+        "coverage_status": "SYLLABUS_PLUS_TOC",
         "sources": [
           "W01A-SRC-001",
           "W01A-SYL-001"
@@ -97,7 +98,7 @@
       {
         "knowledge_id": "K-OS01-002",
         "formal_name_zh": "批处理、分时与实时系统",
-        "coverage_status": "SYLLABUS_ONLY",
+        "coverage_status": "SYLLABUS_PLUS_TOC",
         "sources": [
           "W01A-SRC-001",
           "W01A-SYL-001"
@@ -249,6 +250,7 @@
     "primary_sources": 5
   },
   "os02": {
+    "point_count": 15,
     "points": [
       {
         "knowledge_id": "K-OS02-001",
@@ -362,9 +364,11 @@
     "formulas": 18,
     "formulas_with_source_field": 0,
     "formulas_unresolved": 3,
+    "formulas_without_direct_source": 5,
     "exam_points_with_repost_evidence": 8
   },
   "os03": {
+    "point_count": 17,
     "points": [
       {
         "knowledge_id": "K-OS03-001",
@@ -541,7 +545,7 @@
       {
         "knowledge_id": "K-OS03-012",
         "formal_name_zh": "死锁基本概念与必要条件",
-        "coverage_status": "PRIMARY_VERIFIED",
+        "coverage_status": "SYLLABUS_PLUS_TOC",
         "sources": [
           "W01A-SRC-001",
           "W01A-SYL-001"
@@ -555,7 +559,7 @@
       {
         "knowledge_id": "K-OS03-013",
         "formal_name_zh": "资源分配图",
-        "coverage_status": "PRIMARY_VERIFIED",
+        "coverage_status": "SYLLABUS_PLUS_TOC",
         "sources": [
           "W01A-SRC-001",
           "W01A-SYL-001"
@@ -569,7 +573,7 @@
       {
         "knowledge_id": "K-OS03-014",
         "formal_name_zh": "死锁预防",
-        "coverage_status": "PRIMARY_VERIFIED",
+        "coverage_status": "SYLLABUS_PLUS_TOC",
         "sources": [
           "W01A-SRC-001",
           "W01A-SYL-001"
@@ -583,7 +587,7 @@
       {
         "knowledge_id": "K-OS03-015",
         "formal_name_zh": "银行家算法",
-        "coverage_status": "PRIMARY_VERIFIED",
+        "coverage_status": "SYLLABUS_PLUS_TOC",
         "sources": [
           "W01A-SRC-001",
           "W01A-SYL-001"
@@ -597,7 +601,7 @@
       {
         "knowledge_id": "K-OS03-016",
         "formal_name_zh": "安全状态与安全序列",
-        "coverage_status": "PRIMARY_VERIFIED",
+        "coverage_status": "SYLLABUS_PLUS_TOC",
         "sources": [
           "W01A-SRC-001",
           "W01A-SYL-001"
@@ -627,6 +631,7 @@
     ],
     "rows": 45,
     "text_level_points": 12,
+    "toc_only_points": 5,
     "exam_questions": 4,
     "historical_points": 1
   },
@@ -662,6 +667,7 @@
     "medium": 15,
     "low": 5
   },
+  "terms": 62,
   "verification_ledger": [
     {
       "metric": "来源条目",
