@@ -526,15 +526,6 @@ onMounted(() => {
         <!-- PLAN-03 capacity preview (read-only; no auto scheduling) -->
         <CapacityPlanner />
 
-        <!-- Focus timer (PLAN-05) -->
-        <section class="card">
-          <h2>专注计时</h2>
-          <FocusTimer />
-          <p v-if="pendingEvidence" class="note">
-            有一段 {{ evidenceText }} 的计时证据待使用：点任务上的「记录完成」会优先采用这段精确秒数。
-          </p>
-        </section>
-
         <!-- Heatmap -->
         <section class="card">
           <h2>最近 28 天</h2>
@@ -542,5 +533,13 @@ onMounted(() => {
         </section>
       </template>
     </template>
+
+    <section class="card">
+      <h2>专注计时</h2>
+      <FocusTimer />
+      <p v-if="pendingEvidence && today?.tasks.some(task => task.state === 'TODO')" class="note">
+        有一段 {{ evidenceText }} 的计时证据待使用。可在任务上选择「记录完成」。
+      </p>
+    </section>
   </div>
 </template>
