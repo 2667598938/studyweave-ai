@@ -1,0 +1,13 @@
+﻿gap_id,severity,scope,issue,evidence,impact,owner,proposed_action,status,blocking
+W08A-GAP-001,HIGH,CO01,2027大纲正式出版物原件未取得,W08A-SYL-002仅书目页；W08A-SYL-001为第三方转载,2027范围只能CONFIRMED_AGAINST_REPRODUCTION,资料采购/Work A,购买2027正式原件,OPEN,YES
+W08A-GAP-002,HIGH,CO01,唐朔飞《计算机组成原理》第1章正文未取得,W08A-SRC-003只有17页前言/目录，无第1章正文；W08A-SRC-001仅书目页,冯·诺依曼/层次/机器字长/CPI的中文教材原文与页码不可核,资料采购/Work A,购买正版教材补第1章,OPEN,YES
+W08A-GAP-003,MEDIUM,CO01,层次结构级数口径不一致,XUST p.11为M0-M5六级；Cathy p.31为0-6七级,K-CO01-002只能PARTIAL；Work B不得写死级数,Work B,以唐朔飞/袁春风教材核定,OPEN,NO
+W08A-GAP-004,MEDIUM,CO01,机器字长不在2027/2013考纲条目,2027一（二）与2013（三）均未列机器字长；唐朔飞1.3.1与XUST p.39有,K-CO01-004标OUT_OF_SCOPE，不生产,Work A,待路线表确认是否作扩展,OPEN,NO
+W08A-GAP-005,MEDIUM,CO01,加速比/Amdahl不在考纲条目,2027/2013性能指标均未列加速比；Toronto讲义有Amdahl,K-CO01-010标OUT_OF_SCOPE，不生产,Work A,待路线表确认是否作扩展,OPEN,NO
+W08A-GAP-006,MEDIUM,CO01,2027“分析和应用”之前的性能指标未给公式,2027只列指标名，无定义/公式,Work B需补公式与单位换算,Work B,补权威教材/课程,OPEN,NO
+W08A-GAP-007,MEDIUM,CO01,2027未单列“链接”,2027（一）4只写高级语言与机器语言转换、执行；XUST只到源→目标,K-CO01-011含链接但只能PARTIAL,Work B,以教材编译/链接章节补,OPEN,NO
+W08A-GAP-008,LOW,CO01,FLOPS只到MFLOPS有正文，G~Z仅SI前缀,XUST p.47只给MFLOPS；2027列到ZFLOPS；NIST给前缀,G~Z定义只能按SI前缀+名称，无计算机性能语境正文,Work B,补教材/厂商文档,OPEN,NO
+W08A-GAP-009,LOW,CO01,taxonomy无CO01细原子,W01仅结构节点：计算机系统概述/性能计算；atoms为概览,2 PARTIAL+4 MISSING，需PROPOSED-CO-*,Work A,待批准,OPEN,NO
+W08A-GAP-010,LOW,CO01,官方真题答案未取得,2025卷仅扫描件；2024/2019未发现CO01题,2题NOT_OFFICIAL_VERIFIED,资料采购,购买官方解析,OPEN,NO
+W08A-GAP-011,LOW,CO01,W01–W55正式路线表未取得,仓库只有03A章顺序,W08范围按CO01推断,Work A,等待路线表,OPEN,NO
+W08A-GAP-012,LOW,CO01,课程PDF/教材样本许可未核实,XUST/DLUTCI/Cathy/Toronto无明确许可；Tang样本非官方,引用只能LINK_ONLY，不得再分发,Work A,补许可与正式出版信息,OPEN,NO

@@ -1,0 +1,7 @@
+﻿clue_id,formula_name,knowledge_ids,expression_clue,variables_zh,source_ids,locator,status,note
+W08A-FC-001,CPU执行时间,K-CO01-009,T_CPU=IN×CPI×T_C=IN×CPI/f,IN=指令数，CPI=每指令周期数，f=主频,W08A-SRC-004,1.5.3,TEXT_VERIFIED,
+W08A-FC-002,CPI定义,K-CO01-006,CPI=(执行程序所需时钟周期数)/IN,IN=指令总数,W08A-SRC-004,1.5.3,TEXT_VERIFIED,
+W08A-FC-003,平均CPI,K-CO01-006,CPI=Σ(CPI_i×I_i/IN),I_i=第i类指令数,W08A-SRC-004,1.5.3,TEXT_VERIFIED,
+W08A-FC-004,MIPS,K-CO01-007,MIPS=IN/(T_E×10^6)=f/(CPI×10^6),IN=指令数，T_E=执行时间,W08A-SRC-004,1.5.4,TEXT_VERIFIED,
+W08A-FC-005,MFLOPS,K-CO01-008,MFLOPS=浮点操作数/(执行时间×10^6),浮点操作数=程序浮点操作总数,W08A-SRC-008,Performance,TEXT_VERIFIED,
+W08A-FC-006,加速比,K-CO01-010,S=T_old/T_new,T=执行时间,W08A-SRC-008,Amdahl,TEXT_VERIFIED,2027未列

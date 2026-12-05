@@ -1,0 +1,12 @@
+﻿row_id,knowledge_id,label,sw_chapter,taxonomy_node_id,taxonomy_atom,atom_exists,match_type,mapping_grade,confidence,action,proposed_id,note
+W08A-TX-001,K-CO01-001,冯诺依曼结构,CO01,408-CO|计算机组成原理|计算机系统概述,冯·诺依曼结构,Y,ATOM_EXACT,A,HIGH,KEEP,,唐朔飞目录1.2.1“冯·诺依曼计算机的特点”；XUST p.5-8存储程序/五大功能。
+W08A-TX-002,K-CO01-002,层次结构,CO01,408-CO|计算机组成原理|计算机系统概述,软硬件层次,Y,ATOM_PARTIAL,B,MEDIUM,KEEP_PARTIAL,PROPOSED-CO-HIERARCHY-LEVELS,XUST p.11给M0-M5六级；Cathy p.31给0-6七级；层级数不一致，只登记结构。
+W08A-TX-003,K-CO01-003,硬件软件接口,CO01,408-CO|计算机组成原理|计算机系统概述,软硬件层次,Y,ATOM_PARTIAL,B,MEDIUM,KEEP_PARTIAL,PROPOSED-CO-HW-SW-INTERFACE,2027“软件和硬件的关系”；Plantz以ISA为程序员看到的硬件接口；XUST p.21逻辑等价。
+W08A-TX-004,K-CO01-004,机器字长,CO01,408-CO|计算机组成原理|性能计算,机器字长,N,ATOM_MISSING,C,LOW,PROPOSE_NEW_ATOM,PROPOSED-CO-MACHINE-WORD-LENGTH,2027/2013性能指标均未列机器字长；唐朔飞1.3.1与XUST p.39有，属教材概念非考纲条目。
+W08A-TX-005,K-CO01-005,主频,CO01,408-CO|计算机组成原理|性能计算,主频,N,ATOM_MISSING,C,LOW,PROPOSE_NEW_ATOM,PROPOSED-CO-CLOCK-FREQUENCY,XUST p.39：主频=CPU时钟频率，倒数=时钟周期；2027列CPU时钟周期、主频。
+W08A-TX-006,K-CO01-006,CPI,CO01,408-CO|计算机组成原理|性能计算,CPI,Y,ATOM_EXACT,A,HIGH,KEEP,,XUST p.44 CPI=总时钟周期/指令数；Toronto p.12-17。
+W08A-TX-007,K-CO01-007,MIPS,CO01,408-CO|计算机组成原理|性能计算,MIPS,Y,ATOM_EXACT,A,HIGH,KEEP,,XUST p.47 MIPS=IN/(TE×10^6)=f/(CPI×10^6)。
+W08A-TX-008,K-CO01-008,FLOPS,CO01,408-CO|计算机组成原理|性能计算,FLOPS,Y,ATOM_EXACT,A,HIGH,KEEP,,2027列MFLOPS~ZFLOPS；XUST p.47给MFLOPS；NIST给G/T/P/E/Z十进前缀。
+W08A-TX-009,K-CO01-009,执行时间,CO01,408-CO|计算机组成原理|性能计算,CPU执行时间,Y,ATOM_EXACT,A,HIGH,KEEP,,XUST p.44 TCPU=IN×CPI×TC=IN×CPI/f；Toronto CPU Time。
+W08A-TX-010,K-CO01-010,加速比,CO01,408-CO|计算机组成原理|性能计算,加速比,N,ATOM_MISSING,C,LOW,PROPOSE_NEW_ATOM,PROPOSED-CO-SPEEDUP,2027/2013性能指标均未列加速比；Toronto讲Amdahl，属扩展。
+W08A-TX-011,K-CO01-011,程序翻译与链接,CO01,408-CO|计算机组成原理|计算机系统概述,程序翻译,N,ATOM_MISSING,C,LOW,PROPOSE_NEW_ATOM,PROPOSED-CO-PROGRAM-TRANSLATION,2027（一）4：高级语言程序与机器语言程序转换、程序和指令执行；XUST p.11源程序→目标程序。链接未单列。
