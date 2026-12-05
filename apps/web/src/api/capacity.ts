@@ -7,6 +7,8 @@
  */
 import { request } from './http'
 
+export const MAX_CAPACITY_PREVIEW_DAYS = 31
+
 export interface CapacityInterval {
   start: string // HH:MM
   end: string // HH:MM; end < start means crossing midnight
@@ -49,6 +51,7 @@ export interface CapacityWeekResult {
   unknown_dates: string[]
   conflicts: string[]
   days: CapacityDayResult[]
+  weeks?: { from: string; to: string; net_minutes: number; complete: boolean }[]
 }
 
 export const capacityApi = {
@@ -83,7 +86,7 @@ export function addDaysIso(fromIso: string, offset: number): string {
   return isoDate(date)
 }
 
-/** Build 1..7 contiguous day rows starting at an explicit plan date. */
+/** Build contiguous day rows starting at an explicit plan date. */
 export function createDayDrafts(startDate: string, count: number): DayDraft[] {
   const rows: DayDraft[] = []
   for (let i = 0; i < count; i++) {

@@ -362,4 +362,31 @@ class PlanEvidenceIntegrationTest {
         assertThat(duplicate.getResponse().getStatus()).isEqualTo(400);
         assertThat(body(duplicate).get("code").asText()).isEqualTo("INVALID_REQUEST");
     }
+
+    @Test
+    void capacityPreviewAppliesWeeklyCapsAndAcceptsEndOfDayOnFinalDate() throws Exception {
+        List<Map<String, Object>> days = new ArrayList<>();
+        for (int day = 7; day <= 13; day++) {
+            days.add(Map.of("date", "2026-12-%02d".formatted(day), "daily_budget_minutes", 60));
+        }
+        days.add(Map.of("date", "2026-12-14",
+                "available", List.of(Map.of("start", "23:00", "end", "00:00")),
+                "occupied", List.of(Map.of("start", "23:45", "end", "00:00"))));
+        String payload = json.writeValueAsString(Map.of(
+                "days", days, "weekly_limit_minutes", 120, "requested_minutes", 180));
+
+        MvcResult result = mvc.perform(post("/plan/capacity/preview")
+                .cookie(new Cookie("sw_a1_session", signUp()))
+                .contentType(MediaType.APPLICATION_JSON).content(payload)).andReturn();
+
+        assertThat(result.getResponse().getStatus()).isEqualTo(200);
+        JsonNode response = body(result);
+        assertThat(response.get("net_minutes").asInt()).isEqualTo(165);
+        assertThat(response.get("unscheduled_minutes").asInt()).isEqualTo(15);
+        assertThat(response.get("weeks").size()).isEqualTo(2);
+        assertThat(response.at("/weeks/0/net_minutes").asInt()).isEqualTo(120);
+        assertThat(response.at("/weeks/1/from").asText()).isEqualTo("2026-12-14");
+        assertThat(response.at("/weeks/1/net_minutes").asInt()).isEqualTo(45);
+        assertThat(response.at("/days/7/occupied_minutes").asInt()).isEqualTo(15);
+    }
 }

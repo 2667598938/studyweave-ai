@@ -4,6 +4,7 @@ import org.junit.jupiter.api.Test;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.stream.IntStream;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -79,6 +80,34 @@ class PlanCapacityTest {
     }
 
     @Test
+    void windowsEndingAtMidnightDoNotNeedAnotherDate() {
+        PlanCapacity.DayFacts last = new PlanCapacity.DayFacts(D,
+                PlanCapacity.intervals(23 * 60, 0),
+                PlanCapacity.intervals(23 * 60 + 45, 0), null, null);
+
+        PlanCapacity.WeekCapacity result = PlanCapacity.week(List.of(last), null, 0);
+        assertThat(result.days().getFirst().grossAvailableMinutes()).isEqualTo(60);
+        assertThat(result.days().getFirst().occupiedMinutes()).isEqualTo(15);
+        assertThat(result.netMinutes()).isEqualTo(45);
+
+        PlanCapacity.DayFacts next = new PlanCapacity.DayFacts(D.plusDays(1), null, null, null, null);
+        assertThat(PlanCapacity.week(List.of(last, next), null, 0).unknownDates())
+                .containsExactly(next.date().toString());
+    }
+
+    @Test
+    void nonemptyMidnightSpillNeedsAnotherDate() {
+        List<PlanCapacity.Interval> spill = PlanCapacity.intervals(23 * 60, 30);
+        for (PlanCapacity.DayFacts facts : List.of(
+                new PlanCapacity.DayFacts(D, spill, List.of(), null, null),
+                new PlanCapacity.DayFacts(D, List.of(), spill, null, 0))) {
+            assertThatThrownBy(() -> PlanCapacity.week(List.of(facts), null, 0))
+                    .isInstanceOf(IllegalArgumentException.class)
+                    .hasMessageContaining("needs the next date");
+        }
+    }
+
+    @Test
     void dailyAndWeeklyLimitsAreHardAndNeverRelaxed() {
         List<PlanCapacity.DayFacts> days = List.of(
                 day(D, 300, 180),
@@ -93,6 +122,26 @@ class PlanCapacityTest {
         assertThat(week.conflicts()).anyMatch(c -> c.startsWith("WEEKLY_LIMIT_CLAMPED"));
         assertThat(week.conflicts()).anyMatch(c -> c.startsWith("INSUFFICIENT_CAPACITY"));
         assertThat(week.days()).allMatch(d -> d.netMinutes() <= 180);
+    }
+
+    @Test
+    void eachPreviewWeekIsCappedFromTheRequestedStartAcrossNewYear() {
+        LocalDate from = LocalDate.of(2026, 12, 27);
+        List<PlanCapacity.DayFacts> days = IntStream.range(0, 31)
+                .mapToObj(offset -> day(from.plusDays(offset), 100, null)).toList();
+
+        PlanCapacity.WeekCapacity result = PlanCapacity.week(days, 600, 2800);
+
+        assertThat(result.weeks()).hasSize(5);
+        assertThat(result.weeks().getFirst()).isEqualTo(new PlanCapacity.WeekWindow(
+                from, LocalDate.of(2027, 1, 2), 600, true));
+        assertThat(result.weeks().get(1).from()).isEqualTo(LocalDate.of(2027, 1, 3));
+        assertThat(result.weeks()).extracting(PlanCapacity.WeekWindow::netMinutes)
+                .containsExactly(600L, 600L, 600L, 600L, 300L);
+        assertThat(result.netMinutes()).isEqualTo(2700);
+        assertThat(result.unscheduledMinutes()).isEqualTo(100);
+        assertThat(result.conflicts()).filteredOn(c -> c.startsWith("WEEKLY_LIMIT_CLAMPED"))
+                .hasSize(4);
     }
 
     @Test

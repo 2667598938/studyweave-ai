@@ -3,6 +3,7 @@ import { computed, ref } from 'vue'
 import {
   buildCapacityRequest,
   createDayDrafts,
+  MAX_CAPACITY_PREVIEW_DAYS,
   type CapacityWeekResult,
   type DayDraft,
   type DayKind,
@@ -32,7 +33,9 @@ const kinds: { value: DayKind; label: string }[] = [
 ]
 
 function rebuildRows() {
-  rows.value = createDayDrafts(startDate.value, Math.min(7, Math.max(1, dayCount.value)))
+  if (!startDate.value) return
+  dayCount.value = Math.min(MAX_CAPACITY_PREVIEW_DAYS, Math.max(1, Math.trunc(dayCount.value)))
+  rows.value = createDayDrafts(startDate.value, dayCount.value)
   result.value = null
 }
 
@@ -87,13 +90,14 @@ function formatMinutes(value: number): string {
           class="input"
           type="number"
           min="1"
-          max="7"
+          :max="MAX_CAPACITY_PREVIEW_DAYS"
           @change="rebuildRows"
         />
       </label>
       <label class="field">
         <span class="field-label">每周净上限（分钟，可空）</span>
         <input v-model.number="weeklyLimit" class="input" type="number" min="0" max="10080" />
+        <small class="muted">从开始日期每 7 天为一周，最后不足 7 天也适用。</small>
       </label>
       <label class="field">
         <span class="field-label">拟安排任务（分钟）</span>
@@ -189,6 +193,13 @@ function formatMinutes(value: number): string {
       <p v-if="!result.complete" class="capacity-warning" role="status">
         有 {{ result.unknown_dates.length }} 天容量未知；以上仅为已知下界，不能据此判定一定排不下。
       </p>
+
+      <ul v-if="(result.weeks?.length ?? 0) > 1" class="capacity-day-results" aria-label="分周净容量">
+        <li v-for="week in result.weeks" :key="week.from">
+          <span>{{ week.from }} 至 {{ week.to }}</span>
+          <span>{{ week.complete ? '净可用' : '已知下界' }} {{ formatMinutes(week.net_minutes) }}</span>
+        </li>
+      </ul>
 
       <ul class="capacity-day-results">
         <li v-for="day in result.days" :key="day.date">

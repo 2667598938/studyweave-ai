@@ -31,9 +31,11 @@ import java.util.Set;
  */
 public final class PlanCapacity {
 
+    private static final int DAYS_PER_WEEK = 7;
+
     /** A day has at most 24h; limits above a week are rejected as implausible. */
     public static final int MAX_DAY_MINUTES = 24 * 60;
-    public static final int MAX_WEEK_MINUTES = 7 * MAX_DAY_MINUTES;
+    public static final int MAX_WEEK_MINUTES = DAYS_PER_WEEK * MAX_DAY_MINUTES;
     public static final int MAX_DAYS = 31;
 
     private PlanCapacity() {
@@ -41,9 +43,9 @@ public final class PlanCapacity {
 
     /**
      * A local-time interval. End before start means it crosses midnight and is
-     * split into [start,24:00] on its anchor date and [00:00,end] on the next
-     * date for both availability and occupancy. Seconds are rejected because
-     * the capacity contract is whole minutes.
+     * split into [start,24:00) on its anchor date and a nonempty [00:00,end)
+     * on the next date for both availability and occupancy. The capacity
+     * contract uses whole minutes.
      */
     public record Interval(LocalTime start, LocalTime end, boolean endOfDay) {
         public Interval {
@@ -94,6 +96,9 @@ public final class PlanCapacity {
             List<String> conflicts) {
     }
 
+    public record WeekWindow(LocalDate from, LocalDate to, long netMinutes, boolean complete) {
+    }
+
     /**
      * @param complete false when at least one day is UNKNOWN: {@code netMinutes}
      *                 is then a known lower bound and no definitive
@@ -103,6 +108,7 @@ public final class PlanCapacity {
             LocalDate from,
             LocalDate to,
             List<DayCapacity> days,
+            List<WeekWindow> weeks,
             Integer weeklyLimitMinutes,
             long netMinutes,
             long requestedMinutes,
@@ -163,9 +169,9 @@ public final class PlanCapacity {
     }
 
     /**
-     * Apply the weekly net cap. Duplicate dates are rejected: the caller must
-     * merge repeated facts for the same date first. Days are sorted by date
-     * and the requested range must be contiguous (at most one entry per date).
+     * Apply the net cap to each seven-date preview window, starting with the
+     * earliest supplied date. A final partial window has the same upper limit.
+     * Days are sorted and must be contiguous with one entry per date.
      */
     public static WeekCapacity week(List<DayFacts> days, Integer weeklyLimitMinutes,
                                     long requestedMinutes) {
@@ -206,21 +212,37 @@ public final class PlanCapacity {
         List<DayFacts> normalized = splitMidnightPortions(sorted);
         List<DayCapacity> computed = new ArrayList<>();
         List<String> unknownDates = new ArrayList<>();
-        long total = 0;
         for (DayFacts facts : normalized) {
             DayCapacity capacity = day(facts);
             computed.add(capacity);
-            total = Math.addExact(total, capacity.netMinutes());
             conflicts.addAll(capacity.conflicts());
             if (capacity.unknown()) unknownDates.add(capacity.date().toString());
         }
 
-        boolean complete = unknownDates.isEmpty();
-        long capped = total;
-        if (weeklyLimitMinutes != null && total > weeklyLimitMinutes) {
-            conflicts.add("WEEKLY_LIMIT_CLAMPED:" + total + ">" + weeklyLimitMinutes);
-            capped = weeklyLimitMinutes;
+        List<WeekWindow> weeks = new ArrayList<>();
+        long capped = 0;
+        for (int start = 0; start < computed.size(); start += DAYS_PER_WEEK) {
+            int end = Math.min(start + DAYS_PER_WEEK, computed.size());
+            List<DayCapacity> window = computed.subList(start, end);
+            LocalDate from = window.getFirst().date();
+            LocalDate to = window.getLast().date();
+            long net = 0;
+            boolean windowComplete = true;
+            for (DayCapacity capacity : window) {
+                net = Math.addExact(net, capacity.netMinutes());
+                windowComplete &= !capacity.unknown();
+            }
+            if (weeklyLimitMinutes != null && net > weeklyLimitMinutes) {
+                String clamp = "WEEKLY_LIMIT_CLAMPED:" + net + ">" + weeklyLimitMinutes;
+                if (computed.size() > DAYS_PER_WEEK) clamp += ":" + from + ".." + to;
+                conflicts.add(clamp);
+                net = weeklyLimitMinutes;
+            }
+            weeks.add(new WeekWindow(from, to, net, windowComplete));
+            capped = Math.addExact(capped, net);
         }
+
+        boolean complete = unknownDates.isEmpty();
         long unscheduled = Math.max(0, requestedMinutes - capped);
         if (unscheduled > 0) {
             if (complete) {
@@ -232,57 +254,49 @@ public final class PlanCapacity {
             }
         }
         return new WeekCapacity(computed.get(0).date(), computed.get(computed.size() - 1).date(),
-                List.copyOf(computed), weeklyLimitMinutes, capped,
+                List.copyOf(computed), List.copyOf(weeks), weeklyLimitMinutes, capped,
                 requestedMinutes, unscheduled, complete, List.copyOf(unknownDates),
                 List.copyOf(conflicts));
     }
 
     /**
-     * Move the post-midnight half of every crossing interval (availability AND
-     * occupancy) onto the following day's facts. Input is date-unique and
-     * contiguous, so a next day always exists; a crossing interval on the LAST
-     * day is rejected because its second half has no date in the requested
-     * range. Non-crossing intervals stay untouched.
+     * Move nonempty post-midnight portions onto the following day's facts.
+     * A window extending past the requested range needs the next date.
      */
     private static List<DayFacts> splitMidnightPortions(List<DayFacts> sorted) {
-        Map<LocalDate, List<Interval>> extraAvailable = new java.util.HashMap<>();
-        Map<LocalDate, List<Interval>> extraOccupied = new java.util.HashMap<>();
         List<DayFacts> out = new ArrayList<>();
-        for (int i = 0; i < sorted.size(); i++) {
-            DayFacts facts = sorted.get(i);
-            LocalDate next = facts.date().plusDays(1);
-            List<Interval> avail = new ArrayList<>(facts.available() == null
-                    ? List.of() : facts.available());
-            List<Interval> occupied = new ArrayList<>(facts.occupied() == null
-                    ? List.of() : facts.occupied());
-
-            List<Interval> crossAvail = avail.stream().filter(Interval::crossesMidnight).toList();
-            List<Interval> crossBusy = occupied.stream().filter(Interval::crossesMidnight).toList();
-            if ((!crossAvail.isEmpty() || !crossBusy.isEmpty()) && i == sorted.size() - 1) {
-                throw new IllegalArgumentException(
-                        "cross-midnight interval on last day needs the next date in range");
-            }
-            for (Interval interval : crossAvail) {
-                avail.remove(interval);
-                avail.add(Interval.toEndOfDay(interval.start()));
-                extraAvailable.computeIfAbsent(next, d -> new ArrayList<>())
-                        .add(new Interval(LocalTime.MIDNIGHT, interval.end()));
-            }
-            for (Interval interval : crossBusy) {
-                occupied.remove(interval);
-                // Keep the pre-midnight half on this day as [start,24:00).
-                occupied.add(Interval.toEndOfDay(interval.start()));
-                extraOccupied.computeIfAbsent(next, d -> new ArrayList<>())
-                        .add(new Interval(LocalTime.MIDNIGHT, interval.end()));
-            }
-            List<Interval> mergedAvail = new ArrayList<>(avail);
-            mergedAvail.addAll(extraAvailable.getOrDefault(facts.date(), List.of()));
-            List<Interval> mergedBusy = new ArrayList<>(occupied);
-            mergedBusy.addAll(extraOccupied.getOrDefault(facts.date(), List.of()));
-            out.add(new DayFacts(facts.date(), mergedAvail, mergedBusy,
+        List<Interval> nextAvailable = new ArrayList<>();
+        List<Interval> nextOccupied = new ArrayList<>();
+        for (DayFacts facts : sorted) {
+            List<Interval> available = nextAvailable;
+            List<Interval> occupied = nextOccupied;
+            nextAvailable = new ArrayList<>();
+            nextOccupied = new ArrayList<>();
+            splitIntervals(facts.available(), available, nextAvailable);
+            splitIntervals(facts.occupied(), occupied, nextOccupied);
+            out.add(new DayFacts(facts.date(), available, occupied,
                     facts.dailyLimit(), facts.dailyBudget()));
         }
+        if (!nextAvailable.isEmpty() || !nextOccupied.isEmpty()) {
+            throw new IllegalArgumentException(
+                    "cross-midnight interval on last day needs the next date in range");
+        }
         return out;
+    }
+
+    private static void splitIntervals(List<Interval> intervals, List<Interval> current,
+                                       List<Interval> next) {
+        if (intervals == null) return;
+        for (Interval interval : intervals) {
+            if (!interval.crossesMidnight()) {
+                current.add(interval);
+                continue;
+            }
+            current.add(Interval.toEndOfDay(interval.start()));
+            if (!interval.end().equals(LocalTime.MIDNIGHT)) {
+                next.add(new Interval(LocalTime.MIDNIGHT, interval.end()));
+            }
+        }
     }
 
     /** Union of interval minutes on ONE date, including midnight-split halves. */
@@ -398,6 +412,9 @@ public final class PlanCapacity {
         out.put("complete", week.complete());
         out.put("unknown_dates", week.unknownDates());
         out.put("conflicts", week.conflicts());
+        out.put("weeks", week.weeks().stream().map(window -> Map.of(
+                "from", window.from().toString(), "to", window.to().toString(),
+                "net_minutes", window.netMinutes(), "complete", window.complete())).toList());
         List<Map<String, Object>> days = new ArrayList<>();
         for (DayCapacity d : week.days()) {
             Map<String, Object> day = new LinkedHashMap<>();

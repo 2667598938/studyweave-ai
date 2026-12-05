@@ -21,7 +21,9 @@ import java.util.Map;
  * PLAN-03 read-only capacity preview.
  *
  * <p>The caller supplies explicit availability/occupancy facts; Core returns
- * the deterministic net minutes and hard-limit conflicts. Nothing is stored,
+ * the deterministic net minutes and hard-limit conflicts. The weekly cap
+ * applies to each seven-date window anchored on the earliest supplied date.
+ * Nothing is stored,
  * no schedule is generated, and unknown windows are reported as unknown
  * rather than treated as all-day availability. This is the arithmetic core
  * that a later draft-preview UI can use; it is NOT plan activation.
