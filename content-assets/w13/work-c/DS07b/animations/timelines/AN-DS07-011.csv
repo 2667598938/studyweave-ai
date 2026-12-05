@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS07-011,B01,0,45,45,"个位：3,5,2,9",digit1,digit1,"个位：3,5,2,9",STEPPABLE,DESIGN_TIMING
+AN-DS07-011,B02,45,90,45,桶2:12，3:23，5:45，9:9,buckets,buckets,桶2:12，3:23，5:45，9:9,STEPPABLE,DESIGN_TIMING
+AN-DS07-011,B03,90,135,45,"收集 [12,23,45,9]",pass1,pass1,"收集 [12,23,45,9]",STEPPABLE,DESIGN_TIMING
+AN-DS07-011,B04,135,180,45,"十位：1,2,4,0",digit2,digit2,"十位：1,2,4,0",STEPPABLE,DESIGN_TIMING
+AN-DS07-011,B05,180,225,45,桶0:9，1:12，2:23，4:45,buckets2,buckets2,桶0:9，1:12，2:23，4:45,STEPPABLE,DESIGN_TIMING
+AN-DS07-011,B06,225,270,45,"收集 [9,12,23,45]",sorted,sorted,"收集 [9,12,23,45]",STEPPABLE,DESIGN_TIMING
+AN-DS07-011,B07,270,315,45,O(d(n+r)),complexity,complexity,O(d(n+r)),STEPPABLE,DESIGN_TIMING
+AN-DS07-011,B08,315,360,45,每轮稳定,stable,stable,每轮稳定,STEPPABLE,DESIGN_TIMING

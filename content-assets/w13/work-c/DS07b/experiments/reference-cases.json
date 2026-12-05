@@ -1,0 +1,225 @@
+{
+ "schema": "w13b-ds07-reference-cases/v1",
+ "cases": [
+  {
+   "case_id": "RC-DS07-007-1",
+   "experiment_id": "EX-DS07-007",
+   "knowledge_id": "K-DS07-007",
+   "case_type": "REFERENCE",
+   "inputs": "5,1",
+   "expected": "10次比较",
+   "derivation": "select min from suffix; swap to i; comparisons fixed",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS07-007-2",
+   "experiment_id": "EX-DS07-007",
+   "knowledge_id": "K-DS07-007",
+   "case_type": "REFERENCE",
+   "inputs": "5,2",
+   "expected": "交换次数",
+   "derivation": "select min from suffix; swap to i; comparisons fixed",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS07-007-3",
+   "experiment_id": "EX-DS07-007",
+   "knowledge_id": "K-DS07-007",
+   "case_type": "REFERENCE",
+   "inputs": "8,1",
+   "expected": "按数组模拟",
+   "derivation": "select min from suffix; swap to i; comparisons fixed",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS07-007-4",
+   "experiment_id": "EX-DS07-007",
+   "knowledge_id": "K-DS07-007",
+   "case_type": "BOUNDARY",
+   "inputs": "相等元素远距离交换破坏稳定；交换次数与比较次数分开。",
+   "expected": "按指导书边界规则拒绝或单独处理",
+   "derivation": "select min from suffix; swap to i; comparisons fixed",
+   "source": "INTERNAL_RECONSTRUCT",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS07-008-1",
+   "experiment_id": "EX-DS07-008",
+   "knowledge_id": "K-DS07-008",
+   "case_type": "REFERENCE",
+   "inputs": "5,1",
+   "expected": "[6,4,3,2,1]",
+   "derivation": "complete binary tree array; parent>=children; bottom-up siftDown O(n)",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS07-008-2",
+   "experiment_id": "EX-DS07-008",
+   "knowledge_id": "K-DS07-008",
+   "case_type": "REFERENCE",
+   "inputs": "5,2",
+   "expected": "检查堆性质",
+   "derivation": "complete binary tree array; parent>=children; bottom-up siftDown O(n)",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS07-008-3",
+   "experiment_id": "EX-DS07-008",
+   "knowledge_id": "K-DS07-008",
+   "case_type": "REFERENCE",
+   "inputs": "8,1",
+   "expected": "按数组建堆",
+   "derivation": "complete binary tree array; parent>=children; bottom-up siftDown O(n)",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS07-008-4",
+   "experiment_id": "EX-DS07-008",
+   "knowledge_id": "K-DS07-008",
+   "case_type": "BOUNDARY",
+   "inputs": "下标从0还是1开始需统一；最小堆方向相反。",
+   "expected": "按指导书边界规则拒绝或单独处理",
+   "derivation": "complete binary tree array; parent>=children; bottom-up siftDown O(n)",
+   "source": "INTERNAL_RECONSTRUCT",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS07-009-1",
+   "experiment_id": "EX-DS07-009",
+   "knowledge_id": "K-DS07-009",
+   "case_type": "REFERENCE",
+   "inputs": "5,1",
+   "expected": "首轮输出6",
+   "derivation": "max-heap; swap root to end; shrink; siftDown; O(n log n)",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS07-009-2",
+   "experiment_id": "EX-DS07-009",
+   "knowledge_id": "K-DS07-009",
+   "case_type": "REFERENCE",
+   "inputs": "5,2",
+   "expected": "完整排序",
+   "derivation": "max-heap; swap root to end; shrink; siftDown; O(n log n)",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS07-009-3",
+   "experiment_id": "EX-DS07-009",
+   "knowledge_id": "K-DS07-009",
+   "case_type": "REFERENCE",
+   "inputs": "8,1",
+   "expected": "按堆模拟",
+   "derivation": "max-heap; swap root to end; shrink; siftDown; O(n log n)",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS07-009-4",
+   "experiment_id": "EX-DS07-009",
+   "knowledge_id": "K-DS07-009",
+   "case_type": "BOUNDARY",
+   "inputs": "原地排序但递归/迭代下沉；相等元素可能换序。",
+   "expected": "按指导书边界规则拒绝或单独处理",
+   "derivation": "max-heap; swap root to end; shrink; siftDown; O(n log n)",
+   "source": "INTERNAL_RECONSTRUCT",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS07-010-1",
+   "experiment_id": "EX-DS07-010",
+   "knowledge_id": "K-DS07-010",
+   "case_type": "REFERENCE",
+   "inputs": "5,1",
+   "expected": "[1,2,3,4,5]",
+   "derivation": "divide; recursively sort halves; merge with stable tie-break left",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS07-010-2",
+   "experiment_id": "EX-DS07-010",
+   "knowledge_id": "K-DS07-010",
+   "case_type": "REFERENCE",
+   "inputs": "5,2",
+   "expected": "合并比较次数",
+   "derivation": "divide; recursively sort halves; merge with stable tie-break left",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS07-010-3",
+   "experiment_id": "EX-DS07-010",
+   "knowledge_id": "K-DS07-010",
+   "case_type": "REFERENCE",
+   "inputs": "8,1",
+   "expected": "按数组模拟",
+   "derivation": "divide; recursively sort halves; merge with stable tie-break left",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS07-010-4",
+   "experiment_id": "EX-DS07-010",
+   "knowledge_id": "K-DS07-010",
+   "case_type": "BOUNDARY",
+   "inputs": "辅助空间 O(n)；递归深度 O(log n)；相等取左保持稳定。",
+   "expected": "按指导书边界规则拒绝或单独处理",
+   "derivation": "divide; recursively sort halves; merge with stable tie-break left",
+   "source": "INTERNAL_RECONSTRUCT",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS07-011-1",
+   "experiment_id": "EX-DS07-011",
+   "knowledge_id": "K-DS07-011",
+   "case_type": "REFERENCE",
+   "inputs": "4,10,1",
+   "expected": "[9,12,23,45]",
+   "derivation": "least significant digit first; distribute to r buckets; stable collect each pass",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS07-011-2",
+   "experiment_id": "EX-DS07-011",
+   "knowledge_id": "K-DS07-011",
+   "case_type": "REFERENCE",
+   "inputs": "4,10,2",
+   "expected": "两轮桶序",
+   "derivation": "least significant digit first; distribute to r buckets; stable collect each pass",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS07-011-3",
+   "experiment_id": "EX-DS07-011",
+   "knowledge_id": "K-DS07-011",
+   "case_type": "REFERENCE",
+   "inputs": "8,10,1",
+   "expected": "按数组模拟",
+   "derivation": "least significant digit first; distribute to r buckets; stable collect each pass",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS07-011-4",
+   "experiment_id": "EX-DS07-011",
+   "knowledge_id": "K-DS07-011",
+   "case_type": "BOUNDARY",
+   "inputs": "负数/不同位数需补位；每轮不稳定会错。",
+   "expected": "按指导书边界规则拒绝或单独处理",
+   "derivation": "least significant digit first; distribute to r buckets; stable collect each pass",
+   "source": "INTERNAL_RECONSTRUCT",
+   "review": "NOT_REVIEWED"
+  }
+ ]
+}

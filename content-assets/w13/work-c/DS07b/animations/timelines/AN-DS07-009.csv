@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS07-009,B01,0,45,45,堆顶6最大,root6,root6,堆顶6最大,STEPPABLE,DESIGN_TIMING
+AN-DS07-009,B02,45,90,45,6 与末尾1交换,"[1,4,3,2,6]","[1,4,3,2,6]",6 与末尾1交换,STEPPABLE,DESIGN_TIMING
+AN-DS07-009,B03,90,135,45,堆缩到4，下沉1,"[4,2,3,1,6]","[4,2,3,1,6]",堆缩到4，下沉1,STEPPABLE,DESIGN_TIMING
+AN-DS07-009,B04,135,180,45,4 与1交换,"[1,2,3,4,6]","[1,2,3,4,6]",4 与1交换,STEPPABLE,DESIGN_TIMING
+AN-DS07-009,B5,180,225,45,"下沉得 [3,2,1,4,6]",heap,heap,"下沉得 [3,2,1,4,6]",STEPPABLE,DESIGN_TIMING
+AN-DS07-009,B6,225,270,45,"继续输出3,2,1",sorted,sorted,"继续输出3,2,1",STEPPABLE,DESIGN_TIMING
+AN-DS07-009,B07,270,315,45,所有情况Θ(nlogn),complexity,complexity,所有情况Θ(nlogn),STEPPABLE,DESIGN_TIMING
+AN-DS07-009,B08,315,360,45,不稳定,unstable,unstable,不稳定,STEPPABLE,DESIGN_TIMING

@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS07-008,B01,0,45,45,n=5，从 i=2 开始,i=2,i=2,n=5，从 i=2 开始,STEPPABLE,DESIGN_TIMING
+AN-DS07-008,B02,45,90,45,"1 的孩子 2,6，换6","[4,6,3,2,1]","[4,6,3,2,1]","1 的孩子 2,6，换6",STEPPABLE,DESIGN_TIMING
+AN-DS07-008,B03,90,135,45,"i=1，4 的孩子6,3，换6","[6,4,3,2,1]","[6,4,3,2,1]","i=1，4 的孩子6,3，换6",STEPPABLE,DESIGN_TIMING
+AN-DS07-008,B04,135,180,45,检查父≥孩子,max-heap,max-heap,检查父≥孩子,STEPPABLE,DESIGN_TIMING
+AN-DS07-008,B05,180,225,45,堆顶6最大,root6,root6,堆顶6最大,STEPPABLE,DESIGN_TIMING
+AN-DS07-008,B06,225,270,45,建堆 O(n),linear,linear,建堆 O(n),STEPPABLE,DESIGN_TIMING
+AN-DS07-008,B07,270,315,45,逐个插入才 O(n log n),contrast,contrast,逐个插入才 O(n log n),STEPPABLE,DESIGN_TIMING
+AN-DS07-008,B08,315,360,45,数组即完全树,done,done,数组即完全树,STEPPABLE,DESIGN_TIMING

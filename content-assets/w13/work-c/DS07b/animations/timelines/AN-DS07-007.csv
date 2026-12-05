@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS07-007,B01,0,45,45,"扫描 5,2,4,6,1 找最小",min=5,min=5,"扫描 5,2,4,6,1 找最小",STEPPABLE,DESIGN_TIMING
+AN-DS07-007,B02,45,90,45,1 最小，与5交换,"[1,2,4,6,5]","[1,2,4,6,5]",1 最小，与5交换,STEPPABLE,DESIGN_TIMING
+AN-DS07-007,B03,90,135,45,i=2，2最小不动,"[1,2,4,6,5]","[1,2,4,6,5]",i=2，2最小不动,STEPPABLE,DESIGN_TIMING
+AN-DS07-007,B04,135,180,45,i=3，4最小不动,"[1,2,4,6,5]","[1,2,4,6,5]",i=3，4最小不动,STEPPABLE,DESIGN_TIMING
+AN-DS07-007,B05,180,225,45,i=4，5与6交换,"[1,2,4,5,6]","[1,2,4,5,6]",i=4，5与6交换,STEPPABLE,DESIGN_TIMING
+AN-DS07-007,B06,225,270,45,比较约10次,n(n−1)/2,n(n−1)/2,比较约10次,STEPPABLE,DESIGN_TIMING
+AN-DS07-007,B07,270,315,45,交换≤4次,swaps,swaps,交换≤4次,STEPPABLE,DESIGN_TIMING
+AN-DS07-007,B08,315,360,45,不稳定,unstable,unstable,不稳定,STEPPABLE,DESIGN_TIMING

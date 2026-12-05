@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS07-010,B01,0,45,45,"分左右 [5,2] [4,1,3]",divide,divide,"分左右 [5,2] [4,1,3]",STEPPABLE,DESIGN_TIMING
+AN-DS07-010,B02,45,90,45,"左排序 [2,5]",left,left,"左排序 [2,5]",STEPPABLE,DESIGN_TIMING
+AN-DS07-010,B03,90,135,45,"右排序 [1,3,4]",right,right,"右排序 [1,3,4]",STEPPABLE,DESIGN_TIMING
+AN-DS07-010,B04,135,180,45,合并：1 最小,out1,out1,合并：1 最小,STEPPABLE,DESIGN_TIMING
+AN-DS07-010,B05,180,225,45,取2，再3,"out2,3","out2,3",取2，再3,STEPPABLE,DESIGN_TIMING
+AN-DS07-010,B06,225,270,45,"取4,5","out4,5","out4,5","取4,5",STEPPABLE,DESIGN_TIMING
+AN-DS07-010,B07,270,315,45,Θ(nlogn),complexity,complexity,Θ(nlogn),STEPPABLE,DESIGN_TIMING
+AN-DS07-010,B08,315,360,45,稳定：相等取左,stable,stable,稳定：相等取左,STEPPABLE,DESIGN_TIMING
