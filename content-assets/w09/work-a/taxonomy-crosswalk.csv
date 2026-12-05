@@ -1,0 +1,22 @@
+﻿row_id,knowledge_id,label,sw_chapter,taxonomy_node_id,taxonomy_atom,atom_exists,match_type,mapping_grade,confidence,action,proposed_id,note
+W09A-TX-001,K-CO02-001,进制转换,CO02,408-CO|计算机组成原理|进制与编码,进位计数制,Y,ATOM_PARTIAL,B,MEDIUM,KEEP_PARTIAL,PROPOSED-CO-BASE-CONVERSION,Tongji p.2-12：二/十/十六进制互转；NJU p.2-4进制。
+W09A-TX-002,K-CO02-002,原码,CO02,408-CO|计算机组成原理|定点数,原码,Y,ATOM_EXACT,A,HIGH,KEEP,,NJU p.3-6原码符号位+绝对值；Tongji定义。
+W09A-TX-003,K-CO02-003,反码,CO02,408-CO|计算机组成原理|定点数,反码,Y,ATOM_EXACT,A,HIGH,KEEP,,NJU/Tongji：负数数值位取反。
+W09A-TX-004,K-CO02-004,补码,CO02,408-CO|计算机组成原理|定点数,补码,Y,ATOM_EXACT,A,HIGH,KEEP,,NJU p.4-8；Tongji：负数反码+1。
+W09A-TX-005,K-CO02-005,移码,CO02,408-CO|计算机组成原理|定点数,移码,Y,ATOM_EXACT,A,HIGH,KEEP,,NJU：移码用于阶码，偏置。
+W09A-TX-006,K-CO02-006,定点数范围,CO02,408-CO|计算机组成原理|定点数,表示范围,Y,ATOM_EXACT,A,HIGH,KEEP,,NJU给n位补码范围；Tsinghua §3.1.3溢出范围。
+W09A-TX-007,K-CO02-007,符号扩展,CO02,408-CO|计算机组成原理|整数运算,符号扩展,Y,ATOM_EXACT,A,HIGH,KEEP,,NJU整数扩展；Tsinghua补码运算。
+W09A-TX-008,K-CO02-008,补码加减,CO02,408-CO|计算机组成原理|整数运算,加减法,Y,ATOM_EXACT,A,HIGH,KEEP,,Tsinghua §3.1补码加减；NJU。
+W09A-TX-009,K-CO02-009,溢出判断,CO02,408-CO|计算机组成原理|整数运算,溢出判断,Y,ATOM_EXACT,A,HIGH,KEEP,,Tsinghua §3.1.3双进位/双符号；NJU。
+W09A-TX-010,K-CO02-010,逻辑运算,CO02,408-CO|计算机组成原理|ALU,算术逻辑运算,Y,ATOM_EXACT,A,HIGH,KEEP,,NJU07 ALU And/Or；Tsinghua ALU。
+W09A-TX-011,K-CO02-011,移位运算,CO02,408-CO|计算机组成原理|整数运算,移位,Y,ATOM_PARTIAL,B,MEDIUM,KEEP_PARTIAL,PROPOSED-CO-SHIFT-RULES,Tsinghua §3.2.1原码/补码移位；2027未单列移位。
+W09A-TX-012,K-CO02-012,加法器,CO02,408-CO|计算机组成原理|ALU,加法器,Y,ATOM_EXACT,A,HIGH,KEEP,,Tsinghua 039231全加器/串行/CLA；NJU07。
+W09A-TX-013,K-CO02-013,乘法运算,CO02,408-CO|计算机组成原理|整数运算,乘除法,Y,ATOM_EXACT,A,HIGH,KEEP,,Tsinghua §3.2原码一位/Booth/阵列乘法；NJU整数乘法。
+W09A-TX-014,K-CO02-014,除法运算,CO02,408-CO|计算机组成原理|整数运算,乘除法,Y,ATOM_EXACT,A,HIGH,KEEP,,Tsinghua §3.3恢复余数/不恢复余数/阵列除法。
+W09A-TX-015,K-CO02-015,IEEE754单精度,CO02,408-CO|计算机组成原理|浮点数,IEEE 754,Y,ATOM_EXACT,A,HIGH,KEEP,,NJU p.20-30单精度1+8+23；IEEE标准页。
+W09A-TX-016,K-CO02-016,浮点规格化,CO02,408-CO|计算机组成原理|浮点数,规格化,Y,ATOM_EXACT,A,HIGH,KEEP,,NJU规格化；Tsinghua §3.4规格化。
+W09A-TX-017,K-CO02-017,浮点加减,CO02,408-CO|计算机组成原理|浮点数,浮点运算,Y,ATOM_EXACT,A,HIGH,KEEP,,Tsinghua §3.4.1对阶/尾数加减/规格化/舍入/溢出。
+W09A-TX-018,K-CO02-018,舍入,CO02,408-CO|计算机组成原理|浮点数,舍入,Y,ATOM_PARTIAL,B,MEDIUM,KEEP_PARTIAL,PROPOSED-CO-ROUNDING-MODES,Tsinghua §3.2.1四种舍入；2027未单列舍入。
+W09A-TX-019,K-CO02-019,大小端,CO02,408-CO|计算机组成原理|指令系统,大小端,N,ATOM_MISSING,C,LOW,PROPOSE_NEW_ATOM,PROPOSED-CO-ENDIAN,2027把对齐/大小端放在四、指令系统（四）；不属本章。
+W09A-TX-020,K-CO02-020,边界对齐,CO02,408-CO|计算机组成原理|指令系统,对齐,N,ATOM_MISSING,C,LOW,PROPOSE_NEW_ATOM,PROPOSED-CO-ALIGNMENT,2027四（四）数据的对齐；不属本章。
+W09A-TX-021,K-CO02-021,字符编码,CO02,408-CO|计算机组成原理|进制与编码,字符编码,Y,ATOM_EXACT,A,HIGH,KEEP,,2013有字符与字符串；2027二（一）未列字符编码，03A候选保留为范围外。

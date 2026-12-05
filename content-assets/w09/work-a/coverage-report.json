@@ -1,0 +1,68 @@
+{
+  "batch": "W09",
+  "work": "A",
+  "scope": [
+    "CO02"
+  ],
+  "status": "DRAFT / NOT_REVIEWED / NOT_IMPORTABLE",
+  "knowledge": {
+    "total": 21,
+    "exact": 16,
+    "partial": 2,
+    "out_of_scope": 3
+  },
+  "source": {
+    "total": 19,
+    "primary": 18,
+    "partial": 0,
+    "toc_only": 3,
+    "none": 0,
+    "states": {
+      "EXCERPT_VERIFIED": 13,
+      "TOC_ONLY": 1,
+      "BIBLIO_VERIFIED": 3,
+      "LOCATED": 2
+    }
+  },
+  "source_map": {
+    "total": 38,
+    "levels": {
+      "PRIMARY_TEXT": 23,
+      "ADJACENT_TEXT": 11,
+      "BIBLIO_TEXT": 1,
+      "SYLLABUS_TEXT": 3
+    }
+  },
+  "syllabus_coverage": {
+    "exact": 9,
+    "partial": 0,
+    "no_candidate": 0
+  },
+  "exam_coverage": {
+    "direct": 6,
+    "supporting": 0,
+    "no_candidate": 0,
+    "official_answers": 0
+  },
+  "taxonomy": {
+    "exact": 16,
+    "partial": 3,
+    "missing": 2
+  },
+  "gaps": {
+    "high": 3,
+    "medium": 5,
+    "low": 6
+  },
+  "provenance": {
+    "producer": "Doubao-Work-A",
+    "branch": "content/w09-a-co02-research",
+    "base_commit": "b623439ead6f6ceb6b08917f8bb444ec8d9ef601",
+    "content_commit": "PENDING",
+    "record_commit": "PENDING"
+  },
+  "notes": [
+    "DRAFT / NOT_REVIEWED / NOT_IMPORTABLE",
+    "All counts derived from files; no fabricated coverage."
+  ]
+}

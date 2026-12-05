@@ -1,0 +1,45 @@
+﻿term_id,zh_term,en_term,aliases,definition_zh,related_knowledge_ids,source_ids,status,note
+W09A-TERM-001,进位计数制,positional numeral system,—,按基数进位计数的数制,K-CO02-001,W09A-SRC-006,TEXT_TERM,
+W09A-TERM-002,基数,radix,—,数制中数码的个数,K-CO02-001,W09A-SRC-006,TEXT_TERM,
+W09A-TERM-003,位权,weight,—,各位数码所代表的权值,K-CO02-001,W09A-SRC-006,TEXT_TERM,
+W09A-TERM-004,真值,true value,—,带符号数的实际数值,K-CO02-002,W09A-SRC-004,TEXT_TERM,
+W09A-TERM-005,机器数,machine number,—,计算机中编码表示的带符号数,K-CO02-002,W09A-SRC-004,TEXT_TERM,
+W09A-TERM-006,原码,sign-magnitude,—,符号位+绝对值,K-CO02-002,W09A-SRC-004,TEXT_TERM,
+W09A-TERM-007,反码,ones' complement,—,负数数值位逐位取反,K-CO02-003,W09A-SRC-004,TEXT_TERM,
+W09A-TERM-008,补码,two's complement,—,负数反码末位加1；模运算编码,K-CO02-004,W09A-SRC-004,TEXT_TERM,
+W09A-TERM-009,移码,biased notation,—,真值加偏置的编码，用于阶码,K-CO02-005,W09A-SRC-004,TEXT_TERM,
+W09A-TERM-010,定点数,fixed-point number,—,小数点位置固定的数,K-CO02-006,W09A-SRC-004,TEXT_TERM,
+W09A-TERM-011,无符号整数,unsigned integer,—,全部位表示数值的整数,K-CO02-006,W09A-SRC-004,TEXT_TERM,
+W09A-TERM-012,带符号整数,signed integer,—,最高位为符号位的整数,K-CO02-007,W09A-SRC-004,TEXT_TERM,
+W09A-TERM-013,符号扩展,sign extension,—,扩展时复制符号位,K-CO02-007,W09A-SRC-004,TEXT_TERM,
+W09A-TERM-014,溢出,overflow,—,结果超出机器可表示范围,K-CO02-009,W09A-SRC-001,TEXT_TERM,
+W09A-TERM-015,全加器,full adder,—,实现一位带进位加法,K-CO02-012,W09A-SRC-002,TEXT_TERM,
+W09A-TERM-016,串行进位,ripple carry,行波进位,进位逐级传递,K-CO02-012,W09A-SRC-002,TEXT_TERM,
+W09A-TERM-017,并行进位,carry lookahead,先行进位,各位进位同时形成,K-CO02-012,W09A-SRC-002,TEXT_TERM,
+W09A-TERM-018,算术逻辑单元,arithmetic logic unit (ALU),ALU,完成算术/逻辑运算的部件,K-CO02-010,W09A-SRC-005,TEXT_TERM,
+W09A-TERM-019,逻辑运算,logical operation,—,与/或/非/异或等,K-CO02-010,W09A-SRC-005,TEXT_TERM,
+W09A-TERM-020,移位运算,shift operation,—,左移/右移,K-CO02-011,W09A-SRC-001,TEXT_TERM,2027未单列
+W09A-TERM-021,算术右移,arithmetic right shift,—,符号位不变，右移补符号,K-CO02-011,W09A-SRC-001,TEXT_TERM,
+W09A-TERM-022,逻辑右移,logical right shift,—,右移补0,K-CO02-011,W09A-SRC-001,TEXT_TERM,
+W09A-TERM-023,乘法器,multiplier,—,实现乘法运算的部件,K-CO02-013,W09A-SRC-001,TEXT_TERM,
+W09A-TERM-024,阵列乘法器,array multiplier,—,用全加器阵列并行相乘,K-CO02-013,W09A-SRC-001,TEXT_TERM,
+W09A-TERM-025,Booth算法,Booth's algorithm,补码一位乘法,根据C0/C-1决定加/减被乘数,K-CO02-013,W09A-SRC-001,TEXT_TERM,
+W09A-TERM-026,除法器,divider,—,实现除法运算的部件,K-CO02-014,W09A-SRC-001,TEXT_TERM,
+W09A-TERM-027,恢复余数法,restoring division,—,余数为负时加回除数,K-CO02-014,W09A-SRC-001,TEXT_TERM,
+W09A-TERM-028,不恢复余数法,non-restoring division,加减交替法,余数为负时下一步改加除数,K-CO02-014,W09A-SRC-001,TEXT_TERM,
+W09A-TERM-029,浮点数,floating-point number,—,阶码+尾数的表示,K-CO02-015,W09A-SRC-004,TEXT_TERM,
+W09A-TERM-030,阶码,exponent,—,表示小数点位置/范围,K-CO02-015,W09A-SRC-004,TEXT_TERM,
+W09A-TERM-031,尾数,significand,—,表示有效数字/精度,K-CO02-015,W09A-SRC-004,TEXT_TERM,
+W09A-TERM-032,规格化,normalization,—,尾数最高位为1的表示,K-CO02-016,W09A-SRC-004,TEXT_TERM,
+W09A-TERM-033,IEEE 754,IEEE 754 standard,—,浮点格式与运算的国际标准,K-CO02-015,W09A-SRC-008,STANDARD_TERM,
+W09A-TERM-034,单精度,single precision,—,1符号+8阶码+23尾数,K-CO02-015,W09A-SRC-004,TEXT_TERM,
+W09A-TERM-035,双精度,double precision,—,1符号+11阶码+52尾数,K-CO02-015,W09A-SRC-004,TEXT_TERM,
+W09A-TERM-036,偏置,bias,—,阶码加偏置后无符号存储,K-CO02-015,W09A-SRC-004,TEXT_TERM,
+W09A-TERM-037,隐藏位,hidden bit,—,规格化尾数隐含的最高位1,K-CO02-016,W09A-SRC-004,TEXT_TERM,
+W09A-TERM-038,舍入,rounding,—,尾数超出位数时的处理,K-CO02-018,W09A-SRC-001,TEXT_TERM,2027未单列
+W09A-TERM-039,就近舍入,round to nearest,—,类似四舍五入，平局取偶,K-CO02-018,W09A-SRC-001,TEXT_TERM,
+W09A-TERM-040,大小端,endianness,—,多字节数据在内存中的存放顺序,K-CO02-019,W09A-SYL-001,SYLLABUS_TERM,2027 CO04
+W09A-TERM-041,边界对齐,alignment,—,数据地址按边界对齐,K-CO02-020,W09A-SYL-001,SYLLABUS_TERM,2027 CO04
+W09A-TERM-042,字符编码,character encoding,—,字符的二进制编码,K-CO02-021,W09A-SYL-001,SYLLABUS_TERM,2027未列
+W09A-TERM-043,BCD码,binary-coded decimal,—,用4位二进制表示1位十进制,K-CO02-021,W09A-SRC-006,TEXT_TERM,2013有，2027未列
+W09A-TERM-044,校验码,check code,—,用于检测/纠正错误的编码,K-CO02-021,W09A-SYL-003,SYLLABUS_TERM,2013有，2027未列

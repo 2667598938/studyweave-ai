@@ -1,0 +1,15 @@
+﻿gap_id,severity,scope,issue,evidence,impact,owner,proposed_action,status,blocking
+W09A-GAP-001,HIGH,CO02,2027大纲正式出版物原件未取得,W09A-SYL-002仅书目页；W09A-SYL-001为第三方转载,2027范围只能CONFIRMED_AGAINST_REPRODUCTION,资料采购/Work A,购买2027正式原件,OPEN,YES
+W09A-GAP-002,HIGH,CO02,唐朔飞第6章“计算机的运算方法”正文未取得,W09A-SRC-009仅书目页；无第6章正文,定点/浮点中文教材原文与页码不可核,资料采购/Work A,购买正版教材补第6章,OPEN,YES
+W09A-GAP-003,HIGH,CO02,2013的BCD/字符/校验码在2027被删,2013二（一）3-5有BCD/字符/校验；2027二（一）无,K-CO02-021只能OUT_OF_SCOPE；术语保留为历史,Work A,待路线表确认是否扩展,OPEN,YES
+W09A-GAP-004,MEDIUM,CO02,大小端/边界对齐属2027 CO04,2027四（四）列对齐/大小端；03A放在CO02,K-CO02-019/020标OUT_OF_SCOPE，转W?? CO04,Work A,转交CO04批次,OPEN,NO
+W09A-GAP-005,MEDIUM,CO02,2027新增“整数表示和运算”，03A无独立无符号运算候选,2027二（三）1-2；03A只有逻辑/移位,K-CO02-010/011只能部分覆盖,Work B,补无符号/带符号整数运算,OPEN,NO
+W09A-GAP-006,MEDIUM,CO02,移位运算2027未单列,2027二（三）只写整数表示和运算；03A K-011,K-CO02-011标PARTIAL,Work B,补移位规则并标扩展,OPEN,NO
+W09A-GAP-007,MEDIUM,CO02,舍入2027未单列,2027二（四）1只IEEE754；03A K-018,K-CO02-018标PARTIAL,Work B,补四种舍入,OPEN,NO
+W09A-GAP-008,MEDIUM,CO02,2027“标志位的生成”未列具体标志,2027二（二）2只写标志位；03A只K-009溢出,ZF/CF/SF/OF未逐项建点,Work B,补标志位定义,OPEN,NO
+W09A-GAP-009,LOW,CO02,IEEE754标准全文未取得,W09A-SRC-008仅标准页/摘要,特殊值/NaN/舍入模式只能据课程讲义,资料采购,购买标准或教材,OPEN,NO
+W09A-GAP-010,LOW,CO02,乘法/除法电路图只有文字/讲义,Tsinghua样本为文本；NJU为幻灯片,电路结构细节需Work B补图,Work B,补电路图,OPEN,NO
+W09A-GAP-011,LOW,CO02,官方真题答案未取得,2025/2024扫描件；2019未发现CO02题,6题NOT_OFFICIAL_VERIFIED,资料采购,购买官方解析,OPEN,NO
+W09A-GAP-012,LOW,CO02,taxonomy只有结构节点，3 PARTIAL+2 MISSING,W01 CO02节点：进制与编码/定点数/整数运算/浮点数/ALU,需PROPOSED-CO-*细化,Work A,待批准,OPEN,NO
+W09A-GAP-013,LOW,CO02,W01–W55正式路线表未取得,仓库只有03A章顺序,W09范围按CO02推断,Work A,等待路线表,OPEN,NO
+W09A-GAP-014,LOW,CO02,课程PDF/教材样本许可未核实,NJU/Tongji/WeiWang无明确许可；Tsinghua为出版社样本,引用只能LINK_ONLY,Work A,补许可,OPEN,NO
