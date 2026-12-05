@@ -2,6 +2,7 @@ package com.studyweave.gateway;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.studyweave.a0.StudyweaveA0Application;
+import com.studyweave.a1.Ulid;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -26,11 +27,13 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 @SpringBootTest(classes = StudyweaveA0Application.class, webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
         properties = {"studyweave.gateway-admission.service-key=isolated_gateway_shared_key_1234567890",
-                "studyweave.yc-settlement.service-key=isolated_yc_adjudication_key_1234567890"})
-@ActiveProfiles({"a1", "gateway-admission", "yc-settlement"})
+                "studyweave.yc-settlement.service-key=isolated_yc_adjudication_key_1234567890",
+                "studyweave.yc-issuance.service-key=isolated_yc_fulfillment_key_1234567890"})
+@ActiveProfiles({"a1", "gateway-admission", "yc-settlement", "yc-issuance"})
 class GatewaySendAdmissionTest {
     private static final String SERVICE_KEY = "isolated_gateway_shared_key_1234567890";
     private static final String BILLING_KEY = "isolated_yc_adjudication_key_1234567890";
+    private static final String ISSUE_KEY = "isolated_yc_fulfillment_key_1234567890";
     private static final String DISPATCH = "a".repeat(64);
     private static final String CANONICAL = "b".repeat(64);
     private static final String WIRE = "c".repeat(64);
@@ -39,7 +42,42 @@ class GatewaySendAdmissionTest {
     @Autowired private JdbcTemplate jdbc;
 
     private final String run = UUID.randomUUID().toString();
-    private final String actor = run + "-actor";
+    private final String actor = Ulid.next();
+
+    @Test
+    void verifiedMembershipGrantFundsTheExistingGatewayHoldAndFinalCharge() {
+        jdbc.update("""
+                INSERT INTO a1_users(id,environment,public_id,status,created_at)
+                VALUES (?,'local',?,'ACTIVE',UTC_TIMESTAMP(6))
+                """, UUID.randomUUID().getMostSignificantBits() & Long.MAX_VALUE, actor);
+        jdbc.update("""
+                INSERT INTO yc_membership_terms(environment,contract_ref,account_id,basis_kind,basis_ref,policy_version,
+                    price_path_ref,contract_months,monthly_yc,authorization_state)
+                VALUES ('test',?,?,'VERIFIED_PAYMENT',?,'fixture-membership','standard',1,10,'VERIFIED')
+                """, ref("member"), actor, ref("isolated-payment-evidence"));
+        var headers = new HttpHeaders();
+        String issueUrl = "/internal/billing/yc-memberships/" + ref("member") + "/periods/0";
+        headers.setBearerAuth(SERVICE_KEY);
+        assertThat(http.postForEntity(issueUrl, new HttpEntity<>(headers), JsonNode.class).getStatusCode().value()).isEqualTo(401);
+        headers.setBearerAuth(ISSUE_KEY);
+        var issued = http.postForEntity(issueUrl, new HttpEntity<>(headers), JsonNode.class);
+        assertThat(issued.getStatusCode().value()).isEqualTo(200);
+        String lot = issued.getBody().path("receipt").path("grant_id").asText();
+        assertThat(ycAmount(lot, "available_yc")).isEqualTo(10);
+
+        budget("root", "3");
+        permit("first", "1", 7, "root");
+        ycTerms("first", actor, "standard");
+        String digest = stageVerifiedUsage();
+        assertThat(ycAmount(lot, "execution_held_yc")).isEqualTo(7);
+        authorizeCharge("ok", "VERIFIED_DELIVERY", digest);
+        assertThat(finalizeCharge("ok", digest, BILLING_KEY).getStatusCode().value()).isEqualTo(200);
+        assertThat(ycAmount(lot, "execution_held_yc")).isZero();
+        assertThat(ycAmount(lot, "consumed_yc")).isEqualTo(3);
+        assertThat(ycAmount(lot, "available_yc")).isEqualTo(7);
+        assertThat(http.postForEntity(issueUrl, new HttpEntity<>(headers), JsonNode.class).getBody()).isEqualTo(issued.getBody());
+        assertThat(ycAmount(lot, "available_yc")).isEqualTo(7);
+    }
 
     @Test
     void aPermitCommitsOneGrantAndCannotBeReplayed() throws Exception {

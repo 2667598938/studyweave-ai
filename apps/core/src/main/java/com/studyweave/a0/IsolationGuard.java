@@ -80,7 +80,9 @@ final class IsolationGuard {
             "yc_execution_entries",
             "yc_charge_quotes",
             "yc_charge_decisions",
-            "yc_charge_receipts");
+            "yc_charge_receipts",
+            "yc_membership_terms",
+            "yc_membership_receipts");
 
     private IsolationGuard() {}
 

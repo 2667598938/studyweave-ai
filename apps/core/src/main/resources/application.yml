@@ -111,3 +111,14 @@ spring:
 studyweave:
   yc-settlement:
     service-key: ${STUDYWEAVE_YC_SETTLEMENT_KEY}
+
+---
+# Isolated consumer of committed membership terms.
+spring:
+  config:
+    activate:
+      on-profile: "a1 & yc-issuance"
+
+studyweave:
+  yc-issuance:
+    service-key: ${STUDYWEAVE_YC_ISSUANCE_KEY}
