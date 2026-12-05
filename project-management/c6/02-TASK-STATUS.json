@@ -1225,15 +1225,17 @@
       "state": "PARTIAL_IMPLEMENTATION",
       "code_sources": [
         "apps/core/src/main/java/com/studyweave/yc/YcExecutionLedger.java",
-        "apps/core/src/main/resources/db/migration-a1/V24__yc_execution_reservations.sql"
+        "apps/core/src/main/java/com/studyweave/yc/YcChargeSettlement.java",
+        "apps/core/src/main/resources/db/migration-a1/V24__yc_execution_reservations.sql",
+        "apps/core/src/main/resources/db/migration-a1/V25__yc_user_charge_settlement.sql"
       ],
       "test_sources": [
         "apps/core/src/test/java/com/studyweave/gateway/GatewaySendAdmissionTest.java"
       ],
-      "evidence_commit": "0a50cd13a2a2484474f54d049463f8fa4dc9e7fe",
+      "evidence_commit": "96fe7b4a70db6b7cd2baad03a61d0e38a3809ff8",
       "whole_task_tests": "PARTIAL",
       "independent_acceptance": "NOT_RUN",
-      "remaining": "隔离环境已实现 YC 批次账本与统一发送预占。支付、正式发行、用户最终结算、退款和独立验收仍待完成。详见 project-management/c6/18-C03-YC-EXECUTION-HOLD.md。"
+      "remaining": "隔离环境已实测 YC 批次预占与获批文本用量的最终结算。资格和正式发行、支付、退款、调节计量和独立验收待完成。详见 project-management/c6/19-C03-YC-USER-SETTLEMENT.md。"
     },
     {
       "task_id": "ACCOUNT-04",
@@ -1246,13 +1248,19 @@
           "evidence_kind": "DIRECT_SIGNOFF_PATH"
         }
       ],
-      "state": "NOT_STARTED",
-      "code_sources": [],
-      "test_sources": [],
-      "evidence_commit": null,
-      "whole_task_tests": "NOT_RUN",
+      "state": "PARTIAL_IMPLEMENTATION",
+      "code_sources": [
+        "apps/core/src/main/java/com/studyweave/gateway/GatewayUsageSettlement.java",
+        "apps/core/src/main/java/com/studyweave/yc/YcChargeSettlement.java"
+      ],
+      "test_sources": [
+        "apps/core/src/test/java/com/studyweave/gateway/GatewaySendAdmissionTest.java",
+        "apps/ai/tests/test_gateway_wire.py"
+      ],
+      "evidence_commit": "96fe7b4a70db6b7cd2baad03a61d0e38a3809ff8",
+      "whole_task_tests": "PARTIAL",
       "independent_acceptance": "NOT_RUN",
-      "remaining": "未在两条开发基线核实该任务的运行源码与已执行证据。按原任务队列及引用合同落实，全量测试和独立验收待执行。"
+      "remaining": "隔离环境已实测使用原用量和质量证据结算并重读原收费回执。正式质量裁决生产者、未知结果对账、用户回执查询和导出、共同工单、申诉退款及独立验收仍待完成。"
     },
     {
       "task_id": "ACCOUNT-05",
@@ -1736,18 +1744,21 @@
         "apps/ai/studyweave_ai/gateway_request.py",
         "apps/ai/studyweave_ai/attempt_outbox.py",
         "apps/core/src/main/java/com/studyweave/yc/YcExecutionLedger.java",
-        "apps/core/src/main/resources/db/migration-a1/V24__yc_execution_reservations.sql"
+        "apps/core/src/main/java/com/studyweave/yc/YcChargeSettlement.java",
+        "apps/core/src/main/resources/db/migration-a1/V24__yc_execution_reservations.sql",
+        "apps/core/src/main/resources/db/migration-a1/V25__yc_user_charge_settlement.sql"
       ],
       "test_sources": [
         "apps/ai/tests/test_isolated_core.py",
         "apps/ai/tests/test_gateway_http.py",
         "apps/ai/tests/test_gateway_request.py",
+        "apps/ai/tests/test_gateway_wire.py",
         "apps/core/src/test/java/com/studyweave/gateway/GatewaySendAdmissionTest.java"
       ],
-      "evidence_commit": "0a50cd13a2a2484474f54d049463f8fa4dc9e7fe",
+      "evidence_commit": "96fe7b4a70db6b7cd2baad03a61d0e38a3809ff8",
       "whole_task_tests": "PARTIAL",
       "independent_acceptance": "NOT_RUN",
-      "remaining": "隔离 Java Core 已实测唯一钱包、合格批次、原子预占与不可重复分配。实扣和原批次余量释放、正式发行、退款和独立验收仍待完成。详见 project-management/c6/18-C03-YC-EXECUTION-HOLD.md。"
+      "remaining": "隔离 Java Core 已实测唯一钱包、原子预占、依质量证据幂等实扣与原批次余量释放。正式发行、权益、退款、Owner 操作闭环及独立验收仍待完成。详见 project-management/c6/19-C03-YC-USER-SETTLEMENT.md。"
     },
     {
       "task_id": "OWNER-19",
