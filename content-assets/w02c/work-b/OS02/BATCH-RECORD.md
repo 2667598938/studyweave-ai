@@ -10,9 +10,9 @@
 | 分支 | `content/w02c-b-os02-editorial` |
 | 专属目录 | `content-assets/w02c/work-b/OS02` |
 | 内容提交 SHA | `68460848e20c009fa509709e24b1e7fe2fcb5ccb` |
-| 记录提交 SHA | 由推送后回读填写（本文件无法自引用自身提交） |
-| 推送状态 | PENDING_PUSH |
-| 回读核验 | PENDING_READBACK |
+| 记录提交 SHA | 见推送后回读记录（本文件无法自引用自身提交） |
+| 推送状态 | PUSHED（`content/w02c-b-os02-editorial`） |
+| 回读核验 | PASS：35/35 blob 与本地一致；`main` 仍 `08449e5`；W02a `785fef2`、W02b `7157cae` 未变 |
 | 下一批 | W03（OS03 同步与互斥；以仓库路线表为准） |
 
 ## 一、交付文件与数量
