@@ -1,0 +1,624 @@
+{
+  "schema": "sw.os02.formulas.v1",
+  "chapter_id": "OS02",
+  "chapter_title": "进程、线程与调度（W02c 子集）",
+  "version": "R2",
+  "updated_at": "2026-12-05",
+  "status": "DRAFT",
+  "check_policy": "SELF_CHECK_ONLY_NOT_INDEPENDENT_REVIEW",
+  "scope_note": "仅覆盖 K-OS02-011…015；001…005 见 W02a，006…010 见 W02b，编号延续，不重定义。",
+  "formulas": [
+    {
+      "label": "F-OS02-011",
+      "knowledge_id": "K-OS02-011",
+      "title": "线性老化的等待上界",
+      "tex": "W_i\\le (p_i-p_{\\min})\\Delta t",
+      "variables": [
+        {
+          "symbol": "p_i",
+          "meaning": "进程初始优先级（数值越小越高）",
+          "unit": "级"
+        },
+        {
+          "symbol": "p_min",
+          "meaning": "最高优先级数值（本包为 0）",
+          "unit": "级"
+        },
+        {
+          "symbol": "Δt",
+          "meaning": "每提升一级所需等待时间",
+          "unit": "时间单位"
+        },
+        {
+          "symbol": "W_i",
+          "meaning": "等待上界",
+          "unit": "时间单位"
+        }
+      ],
+      "conditions": "线性提升；抢占式；无持续更高优先级到达；p_i≥p_min；提升不越过最高级。",
+      "derivation_summary": "每 Δt 数值减 1；从 p_i 到 p_min 需 p_i−p_min 次；故最长等待为差值乘以 Δt。",
+      "unit_note": "符号单位见 variables；比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "代数推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS02-011-03"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS02-011b",
+      "knowledge_id": "K-OS02-011",
+      "title": "时刻 t 的有效优先级",
+      "tex": "p_i^{\\mathrm{eff}}(t)=\\max\\left(p_{\\min},\\ p_i-\\left\\lfloor\\frac{t-A_i}{\\Delta t}\\right\\rfloor\\right)",
+      "variables": [
+        {
+          "symbol": "p_i",
+          "meaning": "初始优先级",
+          "unit": "级"
+        },
+        {
+          "symbol": "A_i",
+          "meaning": "到达时刻",
+          "unit": "时间单位"
+        },
+        {
+          "symbol": "t",
+          "meaning": "当前时刻",
+          "unit": "时间单位"
+        },
+        {
+          "symbol": "Δt",
+          "meaning": "提升步长",
+          "unit": "时间单位"
+        },
+        {
+          "symbol": "p_eff",
+          "meaning": "有效优先级",
+          "unit": "级"
+        }
+      ],
+      "conditions": "等待期间未阻塞；阻塞是否计入老化按题面；Δ>0。",
+      "derivation_summary": "已等待 t−A_i；每 Δt 提升一级，提升级数为 floor((t−A_i)/Δt)；原值减级数且不低于 p_min。",
+      "unit_note": "符号单位见 variables；比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "代数推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS02-011-03"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS02-011c",
+      "knowledge_id": "K-OS02-011",
+      "title": "优先级继承的临时提升",
+      "tex": "p_L'=\\min(p_L,p_H)",
+      "variables": [
+        {
+          "symbol": "p_L",
+          "meaning": "L 的原优先级",
+          "unit": "级"
+        },
+        {
+          "symbol": "p_H",
+          "meaning": "H 的优先级",
+          "unit": "级"
+        },
+        {
+          "symbol": "p_L'",
+          "meaning": "L 持有锁期间的临时优先级",
+          "unit": "级"
+        }
+      ],
+      "conditions": "单层继承；数值越小越高；L 持有 H 所需锁；释放后恢复 p_L。",
+      "derivation_summary": "继承目标是让 L 不低于 H（数值不大于 H），故取 min；若 L 原本更高则不变。",
+      "unit_note": "符号单位见 variables；比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "代数推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS02-011-04"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS02-012",
+      "knowledge_id": "K-OS02-012",
+      "title": "RR 响应时间上界",
+      "tex": "W_{\\mathrm{resp}}\\le nq",
+      "variables": [
+        {
+          "symbol": "n",
+          "meaning": "就绪进程数上界",
+          "unit": "个"
+        },
+        {
+          "symbol": "q",
+          "meaning": "时间片",
+          "unit": "时间单位"
+        },
+        {
+          "symbol": "W_resp",
+          "meaning": "响应上界",
+          "unit": "时间单位"
+        }
+      ],
+      "conditions": "单 CPU；无更高优先级抢占；无阻塞；当前运行者剩余不超过 q。",
+      "derivation_summary": "最坏情形：前面 n−1 个各至多 q，当前剩余至多 q，合计 nq。",
+      "unit_note": "符号单位见 variables；比例类为无量纲。",
+      "source_refs": [
+        "SRC-002#Ch.7-7.7"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "代数推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS02-012-04"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS02-012b",
+      "knowledge_id": "K-OS02-012",
+      "title": "RR 退化为 FCFS 的条件",
+      "tex": "q\\ge\\max_i p_i\\ \\Longrightarrow\\ \\text{RR 顺序}=\\text{FCFS}",
+      "variables": [
+        {
+          "symbol": "q",
+          "meaning": "时间片",
+          "unit": "时间单位"
+        },
+        {
+          "symbol": "p_i",
+          "meaning": "进程运行时间",
+          "unit": "时间单位"
+        }
+      ],
+      "conditions": "单 CPU；无阻塞；无优先级变体；同时到达按入队序。",
+      "derivation_summary": "若 q 不小于最长作业，每个进程首次获得 CPU 即完成，不会回队尾；顺序等于到达顺序。",
+      "unit_note": "符号单位见 variables；比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "代数推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS02-012-03"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS02-012c",
+      "knowledge_id": "K-OS02-012",
+      "title": "给定响应目标的时间片上界",
+      "tex": "q\\le\\frac{R_{\\max}}{n}",
+      "variables": [
+        {
+          "symbol": "R_max",
+          "meaning": "允许的最大响应时间",
+          "unit": "时间单位"
+        },
+        {
+          "symbol": "n",
+          "meaning": "队列长度上界",
+          "unit": "个"
+        },
+        {
+          "symbol": "q",
+          "meaning": "时间片",
+          "unit": "时间单位"
+        }
+      ],
+      "conditions": "最坏情形估算；未计切换开销与阻塞；n≥1。",
+      "derivation_summary": "由 nq≤R_max 解出 q；实际还需为切换开销留余量。",
+      "unit_note": "符号单位见 variables；比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "代数推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS02-012-04"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS02-013",
+      "knowledge_id": "K-OS02-013",
+      "title": "提升周期的单次等待上界",
+      "tex": "W_{\\mathrm{boost}}\\le B",
+      "variables": [
+        {
+          "symbol": "B",
+          "meaning": "提升周期",
+          "unit": "时间单位"
+        },
+        {
+          "symbol": "W_boost",
+          "meaning": "最低队列单次连续等待上界",
+          "unit": "时间单位"
+        }
+      ],
+      "conditions": "提升全局生效；进程未被阻塞；B>0；B=∞ 时无此界。",
+      "derivation_summary": "提升点位于 B,2B,…；任意时刻进入最低队列，到下一提升点不超过 B。",
+      "unit_note": "符号单位见 variables；比例类为无量纲。",
+      "source_refs": [
+        "SRC-002#Ch.8-8.3"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "代数推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS02-013-02"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS02-013b",
+      "knowledge_id": "K-OS02-013",
+      "title": "降到第 k 级前的累计时间片",
+      "tex": "Q_k=\\sum_{i=0}^{k}q_i",
+      "variables": [
+        {
+          "symbol": "q_i",
+          "meaning": "第 i 级时间片",
+          "unit": "时间单位"
+        },
+        {
+          "symbol": "k",
+          "meaning": "目标队列级",
+          "unit": "级"
+        },
+        {
+          "symbol": "Q_k",
+          "meaning": "累计服务上界",
+          "unit": "时间单位"
+        }
+      ],
+      "conditions": "每级只降一次；无提升；无阻塞；从 Q0 开始。",
+      "derivation_summary": "从 Q0 到 Qk 依次用完 q0…qk；每级只降一次，故为求和。",
+      "unit_note": "符号单位见 variables；比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "代数推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS02-013-01"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS02-013c",
+      "knowledge_id": "K-OS02-013",
+      "title": "配额降级条件",
+      "tex": "u_i(t)\\ge Q_i^{\\mathrm{quota}}\\ \\Longrightarrow\\ \\text{降级}",
+      "variables": [
+        {
+          "symbol": "u_i(t)",
+          "meaning": "当前队列累计使用时间",
+          "unit": "时间单位"
+        },
+        {
+          "symbol": "Q_i_quota",
+          "meaning": "当前队列配额",
+          "unit": "时间单位"
+        }
+      ],
+      "conditions": "配额规则启用；主动让出不重置计数；降级后计数清零。",
+      "derivation_summary": "配额限制该队列累计使用；达到即降级，与本次是否用完时间片无关。",
+      "unit_note": "符号单位见 variables；比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "代数推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS02-013-03"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS02-014",
+      "knowledge_id": "K-OS02-014",
+      "title": "调度四指标定义",
+      "tex": "T_i=C_i-A_i,\\quad W_i=T_i-p_i,\\quad R_i=S_{i0}-A_i,\\quad T_{wi}=\\frac{T_i}{p_i}",
+      "variables": [
+        {
+          "symbol": "A_i",
+          "meaning": "到达时间",
+          "unit": "时间单位"
+        },
+        {
+          "symbol": "S_i0",
+          "meaning": "首次开始时间",
+          "unit": "时间单位"
+        },
+        {
+          "symbol": "C_i",
+          "meaning": "完成时间",
+          "unit": "时间单位"
+        },
+        {
+          "symbol": "p_i",
+          "meaning": "运行时间",
+          "unit": "时间单位"
+        },
+        {
+          "symbol": "T_i",
+          "meaning": "周转",
+          "unit": "时间单位"
+        },
+        {
+          "symbol": "W_i",
+          "meaning": "等待",
+          "unit": "时间单位"
+        },
+        {
+          "symbol": "R_i",
+          "meaning": "响应",
+          "unit": "时间单位"
+        },
+        {
+          "symbol": "T_wi",
+          "meaning": "带权周转",
+          "unit": "无量纲"
+        }
+      ],
+      "conditions": "单机；无阻塞时 W=T−p；有阻塞需分就绪等待/阻塞等待；p_i>0。",
+      "derivation_summary": "周转为完成减到达；等待为周转减运行；响应为首次开始减到达；带权周转为周转除以运行。",
+      "unit_note": "符号单位见 variables；比例类为无量纲。",
+      "source_refs": [
+        "SRC-001#3.1",
+        "SRC-002#Ch.7"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "代数推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS02-014-01"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS02-014b",
+      "knowledge_id": "K-OS02-014",
+      "title": "Little 定律",
+      "tex": "L=\\lambda W",
+      "variables": [
+        {
+          "symbol": "L",
+          "meaning": "系统内平均作业数",
+          "unit": "个"
+        },
+        {
+          "symbol": "λ",
+          "meaning": "平均到达率",
+          "unit": "个/时间单位"
+        },
+        {
+          "symbol": "W",
+          "meaning": "平均停留时间",
+          "unit": "时间单位"
+        }
+      ],
+      "conditions": "稳态；长窗口；到达与离开平衡；λ、W 同窗口统计。",
+      "derivation_summary": "每秒到达 λ 个、每个平均停留 W 秒，则平均在系统内 λW 个；量纲自洽。",
+      "unit_note": "符号单位见 variables；比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "代数推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS02-014-04"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS02-014c",
+      "knowledge_id": "K-OS02-014",
+      "title": "加权周转的 Smith 顺序",
+      "tex": "\\frac{p_i}{w_i}\\ \\text{升序}\\ \\Longrightarrow\\ \\sum_i w_iC_i\\ \\text{最小}",
+      "variables": [
+        {
+          "symbol": "p_i",
+          "meaning": "运行时间",
+          "unit": "时间单位"
+        },
+        {
+          "symbol": "w_i",
+          "meaning": "权重，>0",
+          "unit": "无量纲"
+        },
+        {
+          "symbol": "C_i",
+          "meaning": "完成时间",
+          "unit": "时间单位"
+        }
+      ],
+      "conditions": "单机；非抢占；同时到达；无阻塞；w_i>0。",
+      "derivation_summary": "相邻逆序交换使加权完成和下降；反复交换到 p/w 升序即最优。",
+      "unit_note": "符号单位见 variables；比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "代数推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS02-014-03"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS02-015",
+      "knowledge_id": "K-OS02-015",
+      "title": "Amdahl 加速比与上限",
+      "tex": "S(N)=\\frac{1}{s+\\frac{1-s}{N}},\\qquad \\lim_{N\\to\\infty}S(N)=\\frac1s",
+      "variables": [
+        {
+          "symbol": "s",
+          "meaning": "串行比例，0≤s≤1",
+          "unit": "无量纲"
+        },
+        {
+          "symbol": "N",
+          "meaning": "核数",
+          "unit": "个"
+        },
+        {
+          "symbol": "S(N)",
+          "meaning": "加速比",
+          "unit": "无量纲"
+        }
+      ],
+      "conditions": "固定问题规模；理想并行；无通信/同步开销；同构核。",
+      "derivation_summary": "总时间=sT1+(1−s)T1/N；加速比=T1/总时间；N→∞ 时并行项趋 0，上限 1/s。",
+      "unit_note": "符号单位见 variables；比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "代数推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS02-015-01"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS02-015b",
+      "knowledge_id": "K-OS02-015",
+      "title": "同构核 makespan 下界",
+      "tex": "C_{\\max}\\ge\\max\\left(\\max_i p_i,\\ \\frac{\\sum_i p_i}{m}\\right)",
+      "variables": [
+        {
+          "symbol": "p_i",
+          "meaning": "任务处理时间",
+          "unit": "时间单位"
+        },
+        {
+          "symbol": "m",
+          "meaning": "核数",
+          "unit": "个"
+        },
+        {
+          "symbol": "C_max",
+          "meaning": "makespan",
+          "unit": "时间单位"
+        }
+      ],
+      "conditions": "同构核；任务不可拆分；每核一次一个任务；非抢占。",
+      "derivation_summary": "最长任务不可拆分，至少 max p；总工作量由 m 核分担，至少 sum p/m；取大。",
+      "unit_note": "符号单位见 variables；比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "代数推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS02-015-02",
+        "E-OS02-015-03"
+      ],
+      "layer": "E"
+    },
+    {
+      "label": "F-OS02-015c",
+      "knowledge_id": "K-OS02-015",
+      "title": "LPT 的 Graham 界",
+      "tex": "\\frac{C_{\\max}^{\\mathrm{LPT}}}{C_{\\max}^{\\mathrm{OPT}}}\\le\\frac43-\\frac{1}{3m}",
+      "variables": [
+        {
+          "symbol": "C_LPT",
+          "meaning": "LPT 的 makespan",
+          "unit": "时间单位"
+        },
+        {
+          "symbol": "C_OPT",
+          "meaning": "最优 makespan",
+          "unit": "时间单位"
+        },
+        {
+          "symbol": "m",
+          "meaning": "核数",
+          "unit": "个"
+        }
+      ],
+      "conditions": "同构核；任务不可拆分；非抢占；界为最坏比。",
+      "derivation_summary": "关键核上最后任务不超过平均；交换论证给出最坏比 4/3−1/(3m)。",
+      "unit_note": "符号单位见 variables；比例类为无量纲。",
+      "source_refs": [
+        "ORIGINAL_DERIVATION"
+      ],
+      "origin_type": "ORIGINAL_DERIVATION",
+      "check": {
+        "method": "代数推导 + 数值复算",
+        "status": "SELF_CHECKED",
+        "independent_review": "NOT_ASSIGNED"
+      },
+      "related_examples": [
+        "E-OS02-015-04"
+      ],
+      "layer": "E"
+    }
+  ]
+}

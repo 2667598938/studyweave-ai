@@ -1,0 +1,30 @@
+{"card_id": "FC-OS02-011-01", "knowledge_id": "K-OS02-011", "front": "本包优先级数值方向？", "back": "数值越小优先级越高；题面相反则按题面重算。", "tags": ["优先级", "高频"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS02-011-02", "knowledge_id": "K-OS02-011", "front": "抢占与非抢占优先级的分界？", "back": "新到达是否比较优先级并立即切换；非抢占只在终止/阻塞时选。", "tags": ["抢占", "辨析"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS02-011-03", "knowledge_id": "K-OS02-011", "front": "线性老化的等待上界？", "back": "W≤(p_i−p_min)Δt；本包 p_min=0。", "tags": ["老化", "公式"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS02-011-04", "knowledge_id": "K-OS02-011", "front": "优先级反转的三条件？", "back": "共享锁、可抢占、M 的优先级介于 H 与 L 之间。", "tags": ["反转", "高频"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS02-011-05", "knowledge_id": "K-OS02-011", "front": "继承是永久提升吗？", "back": "不是；L 释放锁后恢复原优先级。", "tags": ["继承", "易错"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS02-011-06", "knowledge_id": "K-OS02-011", "front": "同优先级为什么必须 tie-break？", "back": "否则执行顺序与平均等待不唯一。", "tags": ["tie-break", "易错"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS02-012-01", "knowledge_id": "K-OS02-012", "front": "RR 的抢占点在哪里？", "back": "时间片到期；新到达只入队。", "tags": ["RR", "高频"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS02-012-02", "knowledge_id": "K-OS02-012", "front": "RR 响应上界？", "back": "W_resp≤nq；非紧界。", "tags": ["响应", "公式"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS02-012-03", "knowledge_id": "K-OS02-012", "front": "RR 何时退化为 FCFS？", "back": "q≥max p_i 时顺序等于 FCFS。", "tags": ["退化", "定理"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS02-012-04", "knowledge_id": "K-OS02-012", "front": "q 越大平均等待越小吗？", "back": "不是；平均等待对 q 非单调，D1 q=7 比 q=8 差。", "tags": ["非单调", "易错"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS02-012-05", "knowledge_id": "K-OS02-012", "front": "q→0 的代价？", "back": "切换频繁，U=q/(q+c)→0，有效工作趋近 0。", "tags": ["时间片", "极限"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS02-012-06", "knowledge_id": "K-OS02-012", "front": "同一时刻新到达与到期如何入队？", "back": "本包约定新到达先入队、到期者后入队；题面相反则重算。", "tags": ["队列约定", "易错"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS02-013-01", "knowledge_id": "K-OS02-013", "front": "MLQ 与 MLFQ 的核心区别？", "back": "MLQ 固定归属；MLFQ 按行为动态迁移。", "tags": ["MLQ", "MLFQ", "高频"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS02-013-02", "knowledge_id": "K-OS02-013", "front": "本包 MLFQ 的 6 条规则？", "back": "高队列优先、同队列 FIFO、新进程 Q0、用完降级、让出保持、周期提升。", "tags": ["规则", "记忆"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS02-013-03", "knowledge_id": "K-OS02-013", "front": "提升周期 B 给出什么上界？", "back": "最低队列单次连续等待≤B；不是完成时间上界。", "tags": ["提升", "公式"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS02-013-04", "knowledge_id": "K-OS02-013", "front": "配额如何修复钻空子？", "back": "按当前队列累计使用量降级，而不是看本次是否用完。", "tags": ["配额", "机制"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS02-013-05", "knowledge_id": "K-OS02-013", "front": "MLFQ 有标准实现吗？", "back": "没有；队列数、q、B、配额因系统而异，题面必须给规则。", "tags": ["实现", "易错"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS02-013-06", "knowledge_id": "K-OS02-013", "front": "提升后还会降级吗？", "back": "会；提升只回 Q0，用完片仍按 R4 降级。", "tags": ["提升", "易错"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS02-014-01", "knowledge_id": "K-OS02-014", "front": "四指标定义？", "back": "T=C−A；W=T−p；R=S0−A；T_w=T/p。", "tags": ["指标", "高频"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS02-014-02", "knowledge_id": "K-OS02-014", "front": "平均周转与平均等待的关系？", "back": "固定作业集下 Tbar=Wbar+pbar。", "tags": ["平均", "公式"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS02-014-03", "knowledge_id": "K-OS02-014", "front": "带权周转为什么对短作业敏感？", "back": "分母 p 小，同样延迟被放大。", "tags": ["带权", "辨析"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS02-014-04", "knowledge_id": "K-OS02-014", "front": "Smith 规则的条件？", "back": "同时到达、非抢占、单机、目标 ΣwC；按 p/w 升序。", "tags": ["Smith", "条件"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS02-014-05", "knowledge_id": "K-OS02-014", "front": "Little 定律？", "back": "L=λW；需稳态/长窗口。", "tags": ["Little", "公式"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS02-014-06", "knowledge_id": "K-OS02-014", "front": "响应与等待何时相等？", "back": "非抢占、无阻塞的简单模型；抢占式通常 R≤W。", "tags": ["响应", "易错"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS02-015-01", "knowledge_id": "K-OS02-015", "front": "全局队列与每核队列的权衡？", "back": "全局均衡好但锁竞争/亲和差；每核亲和好但需均衡。", "tags": ["多核", "高频"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS02-015-02", "knowledge_id": "K-OS02-015", "front": "软亲和与硬亲和？", "back": "软是尽量留原核；硬是掩码限定只能某些核。", "tags": ["亲和", "辨析"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS02-015-03", "knowledge_id": "K-OS02-015", "front": "Amdahl 公式与上限？", "back": "S=1/(s+(1−s)/N)；上限 1/s。", "tags": ["Amdahl", "公式"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS02-015-04", "knowledge_id": "K-OS02-015", "front": "makespan 下界？", "back": "max(max p_i, Σp_i/m)；不一定可达。", "tags": ["下界", "公式"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS02-015-05", "knowledge_id": "K-OS02-015", "front": "LPT 的最坏比？", "back": "4/3−1/(3m)；是最坏比，不是平均比。", "tags": ["LPT", "定理"], "layer": "E", "difficulty": "基础"}
+{"card_id": "FC-OS02-015-06", "knowledge_id": "K-OS02-015", "front": "成组调度解决什么问题？", "back": "协同任务部分运行导致同步空转；代价是整组等待。", "tags": ["成组", "机制"], "layer": "E", "difficulty": "基础"}

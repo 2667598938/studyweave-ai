@@ -1,0 +1,1906 @@
+{
+  "schema": "sw.validation.v1",
+  "pack_id": "W02c-408-OS02",
+  "generated_at": "2026-12-05",
+  "tool": "tools/validate_pack.py",
+  "scope": "格式/编号/外键/计数/哈希；不含教学正确性、版权合规、独立审稿",
+  "summary": {
+    "total": 315,
+    "passed": 315,
+    "errors": 0,
+    "warnings": 0,
+    "status": "FORMAT_VALID"
+  },
+  "checks": [
+    {
+      "check": "ENC-01 UTF-8/无 BOM/无替换字符",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "全部通过"
+    },
+    {
+      "check": "JSON-formula/formulas.json",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "可解析"
+    },
+    {
+      "check": "JSON-examples/examples.json",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "可解析"
+    },
+    {
+      "check": "JSON-manifest.json",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "可解析"
+    },
+    {
+      "check": "JSONL-knowledge/structured-blocks.jsonl",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "105 行可解析"
+    },
+    {
+      "check": "JSONL-knowledge/retrieval-chunks.jsonl",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "129 行可解析"
+    },
+    {
+      "check": "JSONL-review/flashcards.jsonl",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "30 行可解析"
+    },
+    {
+      "check": "CSV-knowledge/knowledge-points.csv",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "5 行可解析"
+    },
+    {
+      "check": "CSV-terminology/terms.csv",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "40 行可解析"
+    },
+    {
+      "check": "CSV-review/misconceptions.csv",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "35 行可解析"
+    },
+    {
+      "check": "CSV-relations/prerequisites.csv",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "11 行可解析"
+    },
+    {
+      "check": "CSV-relations/cross-chapter-links.csv",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "14 行可解析"
+    },
+    {
+      "check": "CSV-sources/source-references.csv",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "5 行可解析"
+    },
+    {
+      "check": "CSV-media/teaching-requirements.csv",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "20 行可解析"
+    },
+    {
+      "check": "CSV-import/field-mapping.csv",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "26 行可解析"
+    },
+    {
+      "check": "CSV-quality/editorial-checklist.csv",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "108 行可解析"
+    },
+    {
+      "check": "KP-01 数量",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "5 行"
+    },
+    {
+      "check": "KP-02 ID 唯一",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "K-OS02-011,K-OS02-012,K-OS02-013,K-OS02-014,K-OS02-015"
+    },
+    {
+      "check": "KP-03 ID 集合",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "K-OS02-011,K-OS02-012,K-OS02-013,K-OS02-014,K-OS02-015"
+    },
+    {
+      "check": "KP-04 正文覆盖",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "K-OS02-011,K-OS02-012,K-OS02-013,K-OS02-014,K-OS02-015"
+    },
+    {
+      "check": "KP-05 K-OS02-011 目标非空",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "非空"
+    },
+    {
+      "check": "KP-05 K-OS02-012 目标非空",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "非空"
+    },
+    {
+      "check": "KP-05 K-OS02-013 目标非空",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "非空"
+    },
+    {
+      "check": "KP-05 K-OS02-014 目标非空",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "非空"
+    },
+    {
+      "check": "KP-05 K-OS02-015 目标非空",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "非空"
+    },
+    {
+      "check": "LESSON-K-OS02-011 B01–B21",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "21 块"
+    },
+    {
+      "check": "LESSON-K-OS02-011 状态口径",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "DRAFT/NOT_REVIEWED/未复制声明"
+    },
+    {
+      "check": "LESSON-K-OS02-011 字符量",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "9106 字符"
+    },
+    {
+      "check": "LESSON-K-OS02-012 B01–B21",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "21 块"
+    },
+    {
+      "check": "LESSON-K-OS02-012 状态口径",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "DRAFT/NOT_REVIEWED/未复制声明"
+    },
+    {
+      "check": "LESSON-K-OS02-012 字符量",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "8771 字符"
+    },
+    {
+      "check": "LESSON-K-OS02-013 B01–B21",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "21 块"
+    },
+    {
+      "check": "LESSON-K-OS02-013 状态口径",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "DRAFT/NOT_REVIEWED/未复制声明"
+    },
+    {
+      "check": "LESSON-K-OS02-013 字符量",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "8983 字符"
+    },
+    {
+      "check": "LESSON-K-OS02-014 B01–B21",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "21 块"
+    },
+    {
+      "check": "LESSON-K-OS02-014 状态口径",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "DRAFT/NOT_REVIEWED/未复制声明"
+    },
+    {
+      "check": "LESSON-K-OS02-014 字符量",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "8974 字符"
+    },
+    {
+      "check": "LESSON-K-OS02-015 B01–B21",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "21 块"
+    },
+    {
+      "check": "LESSON-K-OS02-015 状态口径",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "DRAFT/NOT_REVIEWED/未复制声明"
+    },
+    {
+      "check": "LESSON-K-OS02-015 字符量",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "8527 字符"
+    },
+    {
+      "check": "BLK-01 数量",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "105 块"
+    },
+    {
+      "check": "BLK-02 ID 唯一",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "105 唯一"
+    },
+    {
+      "check": "BLK-03 K-OS02-011 21 块",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "21 块"
+    },
+    {
+      "check": "BLK-03 K-OS02-012 21 块",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "21 块"
+    },
+    {
+      "check": "BLK-03 K-OS02-013 21 块",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "21 块"
+    },
+    {
+      "check": "BLK-03 K-OS02-014 21 块",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "21 块"
+    },
+    {
+      "check": "BLK-03 K-OS02-015 21 块",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "21 块"
+    },
+    {
+      "check": "CHK-01 数量",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "129 片"
+    },
+    {
+      "check": "CHK-02 ID 唯一",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "129 唯一"
+    },
+    {
+      "check": "CHK-03 父块存在",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "全部存在"
+    },
+    {
+      "check": "CHK-04 每块有分片",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "105/105"
+    },
+    {
+      "check": "CHK-05 token 区间",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "min=51 max=412"
+    },
+    {
+      "check": "BLK-04 K-OS02-011-B01 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "cef6371eaff7f1dedff3d809c74590f4"
+    },
+    {
+      "check": "BLK-04 K-OS02-011-B02 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "fb49cc9cb4db7bc1c809b13b5b0f3d1e"
+    },
+    {
+      "check": "BLK-04 K-OS02-011-B03 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "6d6e915ef4f811adfb988fb8bf256a3f"
+    },
+    {
+      "check": "BLK-04 K-OS02-011-B04 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "f57938767cac7c5ba6874571c94bdbb0"
+    },
+    {
+      "check": "BLK-04 K-OS02-011-B05 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "a7e550c87c61c9296f8f7a4a3b43b12a"
+    },
+    {
+      "check": "BLK-04 K-OS02-011-B06 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "4b1e647dfefbebabbd1bd0ba788faa97"
+    },
+    {
+      "check": "BLK-04 K-OS02-011-B07 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "5252477aacacc5d193beb551e721650d"
+    },
+    {
+      "check": "BLK-04 K-OS02-011-B08 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "9e5e032a53adc2085a2144975c60750e"
+    },
+    {
+      "check": "BLK-04 K-OS02-011-B09 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "9747105fe797b68903c01b37d9570213"
+    },
+    {
+      "check": "BLK-04 K-OS02-011-B10 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "221649090675e1ac559f90b4d5f63d4a"
+    },
+    {
+      "check": "BLK-04 K-OS02-011-B11 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "a558bdf0875c076aeb3a551aeeef32cb"
+    },
+    {
+      "check": "BLK-04 K-OS02-011-B12 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "b3452735cc5823969ffc7dddcbb51e62"
+    },
+    {
+      "check": "BLK-04 K-OS02-011-B13 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "f8e792a6a4c71dc4eeb5b2b997945968"
+    },
+    {
+      "check": "BLK-04 K-OS02-011-B14 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "63792c6d1707e9e0d6f59abaed54c8b6"
+    },
+    {
+      "check": "BLK-04 K-OS02-011-B15 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "22af558de7ca9a7b5f7567705312bac1"
+    },
+    {
+      "check": "BLK-04 K-OS02-011-B16 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "f2fa4ce0ab72297651792b98d8dfe022"
+    },
+    {
+      "check": "BLK-04 K-OS02-011-B17 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "3b5d5145116178e13a6c3d8053cc117a"
+    },
+    {
+      "check": "BLK-04 K-OS02-011-B18 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "3a313d9e86afceb647375b7c9e812a35"
+    },
+    {
+      "check": "BLK-04 K-OS02-011-B19 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "f607650e5f8972b0fca9f64f23302696"
+    },
+    {
+      "check": "BLK-04 K-OS02-011-B20 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "547d79024a73d16cbdff0f0efee47993"
+    },
+    {
+      "check": "BLK-04 K-OS02-011-B21 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "4470cfb2d7571fd99628fd976c6c2269"
+    },
+    {
+      "check": "BLK-04 K-OS02-012-B01 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "706474b7f0215984ad03524b1aa02985"
+    },
+    {
+      "check": "BLK-04 K-OS02-012-B02 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "e66f48c4b4159b9fe2b346a3f6d67a82"
+    },
+    {
+      "check": "BLK-04 K-OS02-012-B03 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "6e9c9899cb2d2b4cae70fdb9ad52429c"
+    },
+    {
+      "check": "BLK-04 K-OS02-012-B04 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "975ad8e99b014a8fbb26bcae8af7ba9d"
+    },
+    {
+      "check": "BLK-04 K-OS02-012-B05 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "515fa6441188680b91ea1758fdbb3265"
+    },
+    {
+      "check": "BLK-04 K-OS02-012-B06 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "47315d057ea1032028d4c4fd03414543"
+    },
+    {
+      "check": "BLK-04 K-OS02-012-B07 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "a87ec119362a1853615addbd4af4d52a"
+    },
+    {
+      "check": "BLK-04 K-OS02-012-B08 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "8264367592303fed8eea398be6fadead"
+    },
+    {
+      "check": "BLK-04 K-OS02-012-B09 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "fa7642475acd99293d2ef33131abae72"
+    },
+    {
+      "check": "BLK-04 K-OS02-012-B10 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "547df412f20850f6848b62da1529ce70"
+    },
+    {
+      "check": "BLK-04 K-OS02-012-B11 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "745504917e1e89e7f1329aa83178aaaf"
+    },
+    {
+      "check": "BLK-04 K-OS02-012-B12 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "344a85a5854bff0676aed104406c7e5d"
+    },
+    {
+      "check": "BLK-04 K-OS02-012-B13 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "1f70671f8a7b54e0b54be003dca6ac08"
+    },
+    {
+      "check": "BLK-04 K-OS02-012-B14 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "9cf041ee6037de122ca24821c67629b6"
+    },
+    {
+      "check": "BLK-04 K-OS02-012-B15 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "c58e8ee3d71274b0e1d963fb6fbe79bb"
+    },
+    {
+      "check": "BLK-04 K-OS02-012-B16 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "2ff00d2e9523499350523f3903437d3d"
+    },
+    {
+      "check": "BLK-04 K-OS02-012-B17 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "b8b4c115d34f1267887d9eaea50d66b0"
+    },
+    {
+      "check": "BLK-04 K-OS02-012-B18 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "6cad8d8e41576c0e7d1c35a9f1a44eb1"
+    },
+    {
+      "check": "BLK-04 K-OS02-012-B19 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "4a0e67ea5e2e9ca59aaf773e1d573e98"
+    },
+    {
+      "check": "BLK-04 K-OS02-012-B20 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "cc32e6ab4702b8fd500d8375c959d1b9"
+    },
+    {
+      "check": "BLK-04 K-OS02-012-B21 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "c3875ee0a0e8def3196f97a9b3c55025"
+    },
+    {
+      "check": "BLK-04 K-OS02-013-B01 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "8e9feda564c0e9d5b584a4b5da2bd493"
+    },
+    {
+      "check": "BLK-04 K-OS02-013-B02 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "30490cbe507efec66856716c79f4ede5"
+    },
+    {
+      "check": "BLK-04 K-OS02-013-B03 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "037e0aa7a1ade9cd2a83ed7674231270"
+    },
+    {
+      "check": "BLK-04 K-OS02-013-B04 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "1b2bc7f9f2d59b78f1ca8e617e3a6a90"
+    },
+    {
+      "check": "BLK-04 K-OS02-013-B05 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "3e730ba3a9f5361f9495ce635ebc702b"
+    },
+    {
+      "check": "BLK-04 K-OS02-013-B06 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "44c5587456035cb5ecaf160d7402d7a5"
+    },
+    {
+      "check": "BLK-04 K-OS02-013-B07 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "a3c131e7079c27a05b34c7a1777b8e68"
+    },
+    {
+      "check": "BLK-04 K-OS02-013-B08 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "c03898e8eaf1886a11c9ea20e68427f1"
+    },
+    {
+      "check": "BLK-04 K-OS02-013-B09 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "4fd49c2e8092acb42e90903ca73da64d"
+    },
+    {
+      "check": "BLK-04 K-OS02-013-B10 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "3d6259ccc6fcc1b7eb67441216f26a3d"
+    },
+    {
+      "check": "BLK-04 K-OS02-013-B11 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "917367723d23bc73f9b2b597704e4176"
+    },
+    {
+      "check": "BLK-04 K-OS02-013-B12 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "1fbeee7f3962325be450c3201a579972"
+    },
+    {
+      "check": "BLK-04 K-OS02-013-B13 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "728ba12d0fe4abfabdaff58ab962b959"
+    },
+    {
+      "check": "BLK-04 K-OS02-013-B14 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "4538c91ef6b4da72381bd7acba474dad"
+    },
+    {
+      "check": "BLK-04 K-OS02-013-B15 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "ab4f19102c0532937bd64112cbf7c192"
+    },
+    {
+      "check": "BLK-04 K-OS02-013-B16 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "f084709a4ffcd1dc04dc1efbfb329cd4"
+    },
+    {
+      "check": "BLK-04 K-OS02-013-B17 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "10c584089850527ec701d710f91d3fa5"
+    },
+    {
+      "check": "BLK-04 K-OS02-013-B18 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "240cbcc371e33dfabf8f0617a1b83a49"
+    },
+    {
+      "check": "BLK-04 K-OS02-013-B19 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "4c3a5f39f8f37f181f9e6d8bebc94bca"
+    },
+    {
+      "check": "BLK-04 K-OS02-013-B20 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "16fbd6989878d0b9368cf7e045e1bdfe"
+    },
+    {
+      "check": "BLK-04 K-OS02-013-B21 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "80fd0182567dafd55b76a5341db4ec57"
+    },
+    {
+      "check": "BLK-04 K-OS02-014-B01 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "f796e9074733faf3636985e98b009f42"
+    },
+    {
+      "check": "BLK-04 K-OS02-014-B02 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "0bc5cab8431ce338ad2bcd75fa9af742"
+    },
+    {
+      "check": "BLK-04 K-OS02-014-B03 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "bc4e0288bc01fcd3ab9d0da3e3ca072c"
+    },
+    {
+      "check": "BLK-04 K-OS02-014-B04 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "6ff3c9291438d9f1c094f59e9513fe4e"
+    },
+    {
+      "check": "BLK-04 K-OS02-014-B05 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "220a176d225d1ec0e667d35f05f82127"
+    },
+    {
+      "check": "BLK-04 K-OS02-014-B06 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "aaf848e5eb19670b443fd6b3e2a403d2"
+    },
+    {
+      "check": "BLK-04 K-OS02-014-B07 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "837e62f44f9ccb12f4abc6a782a3c015"
+    },
+    {
+      "check": "BLK-04 K-OS02-014-B08 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "aee35f8a517aef12baa07dd350c47a14"
+    },
+    {
+      "check": "BLK-04 K-OS02-014-B09 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "b0de9454f039446e7fedabccc2542300"
+    },
+    {
+      "check": "BLK-04 K-OS02-014-B10 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "b1eefb7cb972e59776f63d0b895997f7"
+    },
+    {
+      "check": "BLK-04 K-OS02-014-B11 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "e7b1f2f5d590bbdede183366d723001e"
+    },
+    {
+      "check": "BLK-04 K-OS02-014-B12 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "2d9393f61d58333b1ab13086f2f603cd"
+    },
+    {
+      "check": "BLK-04 K-OS02-014-B13 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "f2b45da1d6553730d07583988b09da5c"
+    },
+    {
+      "check": "BLK-04 K-OS02-014-B14 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "995a2b375a037828b6a357b4b6773de0"
+    },
+    {
+      "check": "BLK-04 K-OS02-014-B15 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "fea113320bd6ca08bc5e081c69566b10"
+    },
+    {
+      "check": "BLK-04 K-OS02-014-B16 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "7c90ff05922498011fa48ec98964cba6"
+    },
+    {
+      "check": "BLK-04 K-OS02-014-B17 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "ab46ff430d877656e58ce7181628814b"
+    },
+    {
+      "check": "BLK-04 K-OS02-014-B18 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "4623c361e41ccf111362773bebc7ce55"
+    },
+    {
+      "check": "BLK-04 K-OS02-014-B19 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "3d0b7e063edbc9bf8cff7826b6554860"
+    },
+    {
+      "check": "BLK-04 K-OS02-014-B20 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "b6a13c9450a9a0c1330157a4ec67d882"
+    },
+    {
+      "check": "BLK-04 K-OS02-014-B21 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "bee52e0948808031cd4f6b7eab9f7d61"
+    },
+    {
+      "check": "BLK-04 K-OS02-015-B01 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "d7568ea0a8b873605148f08655262435"
+    },
+    {
+      "check": "BLK-04 K-OS02-015-B02 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "db721f9b7a4c07675bbaff1f2f39cf1b"
+    },
+    {
+      "check": "BLK-04 K-OS02-015-B03 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "9393f136f0e7ddf8d383868da8c83d50"
+    },
+    {
+      "check": "BLK-04 K-OS02-015-B04 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "97df4ed8548bdfe99700a22f3995da69"
+    },
+    {
+      "check": "BLK-04 K-OS02-015-B05 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "93cd8af1176727fee4e2b0e3c1f09451"
+    },
+    {
+      "check": "BLK-04 K-OS02-015-B06 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "7ed3e5663bb396d74de9174b36dd4bf6"
+    },
+    {
+      "check": "BLK-04 K-OS02-015-B07 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "2a73a4cddf38f9de4b019d9e4e394921"
+    },
+    {
+      "check": "BLK-04 K-OS02-015-B08 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "0ef9360dd76834110ab6d197833e60c7"
+    },
+    {
+      "check": "BLK-04 K-OS02-015-B09 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "3a3daadd774a138e01bc83d3e09f9557"
+    },
+    {
+      "check": "BLK-04 K-OS02-015-B10 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "3faacad6ff862ad11b0661e1a9ec85cd"
+    },
+    {
+      "check": "BLK-04 K-OS02-015-B11 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "343c56e78f0650ede0c01112a2d68a36"
+    },
+    {
+      "check": "BLK-04 K-OS02-015-B12 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "eabee43fbeec1079c17c0c982454b2ff"
+    },
+    {
+      "check": "BLK-04 K-OS02-015-B13 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "d91ca204703a06b2117d691a46490374"
+    },
+    {
+      "check": "BLK-04 K-OS02-015-B14 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "6a5c23b1a8a0c6b62de8a64da6e80ff2"
+    },
+    {
+      "check": "BLK-04 K-OS02-015-B15 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "51831d6417ea141aff4ae95ad3fce1eb"
+    },
+    {
+      "check": "BLK-04 K-OS02-015-B16 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "2a12e0889f7bbf86a23ab6785ab9a00e"
+    },
+    {
+      "check": "BLK-04 K-OS02-015-B17 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "3c6d9fe63bede185db5ca33795538cc6"
+    },
+    {
+      "check": "BLK-04 K-OS02-015-B18 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "4ecb17e4b69ad6bb033f63cf2f377f18"
+    },
+    {
+      "check": "BLK-04 K-OS02-015-B19 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "aece5a72f750a5082bf53d60984a845e"
+    },
+    {
+      "check": "BLK-04 K-OS02-015-B20 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "74b661d4ba0bb04f577ab5551ae39a1b"
+    },
+    {
+      "check": "BLK-04 K-OS02-015-B21 哈希",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "157bbac78c45ea0e6faf32dcc43d4011"
+    },
+    {
+      "check": "FRM-01 数量",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "15 条"
+    },
+    {
+      "check": "FRM-02 标签唯一",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "F-OS02-011,F-OS02-011b,F-OS02-011c,F-OS02-012,F-OS02-012b,F-OS02-012c,F-OS02-013,F-OS02-013b,F-OS02-013c,F-OS02-014,F-OS02-014b,F-OS02-014c,F-OS02-015,F-OS02-015b,F-OS02-015c"
+    },
+    {
+      "check": "FRM-03 F-OS02-011 知识ID",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "K-OS02-011"
+    },
+    {
+      "check": "FRM-04 F-OS02-011 变量非空",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "4 变量"
+    },
+    {
+      "check": "FRM-05 F-OS02-011 来源/原创",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "['ORIGINAL_DERIVATION']"
+    },
+    {
+      "check": "FRM-06 F-OS02-011 条件",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "非空"
+    },
+    {
+      "check": "FRM-03 F-OS02-011b 知识ID",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "K-OS02-011"
+    },
+    {
+      "check": "FRM-04 F-OS02-011b 变量非空",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "5 变量"
+    },
+    {
+      "check": "FRM-05 F-OS02-011b 来源/原创",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "['ORIGINAL_DERIVATION']"
+    },
+    {
+      "check": "FRM-06 F-OS02-011b 条件",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "非空"
+    },
+    {
+      "check": "FRM-03 F-OS02-011c 知识ID",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "K-OS02-011"
+    },
+    {
+      "check": "FRM-04 F-OS02-011c 变量非空",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "3 变量"
+    },
+    {
+      "check": "FRM-05 F-OS02-011c 来源/原创",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "['ORIGINAL_DERIVATION']"
+    },
+    {
+      "check": "FRM-06 F-OS02-011c 条件",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "非空"
+    },
+    {
+      "check": "FRM-03 F-OS02-012 知识ID",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "K-OS02-012"
+    },
+    {
+      "check": "FRM-04 F-OS02-012 变量非空",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "3 变量"
+    },
+    {
+      "check": "FRM-05 F-OS02-012 来源/原创",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "['SRC-002#Ch.7-7.7']"
+    },
+    {
+      "check": "FRM-06 F-OS02-012 条件",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "非空"
+    },
+    {
+      "check": "FRM-03 F-OS02-012b 知识ID",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "K-OS02-012"
+    },
+    {
+      "check": "FRM-04 F-OS02-012b 变量非空",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "2 变量"
+    },
+    {
+      "check": "FRM-05 F-OS02-012b 来源/原创",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "['ORIGINAL_DERIVATION']"
+    },
+    {
+      "check": "FRM-06 F-OS02-012b 条件",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "非空"
+    },
+    {
+      "check": "FRM-03 F-OS02-012c 知识ID",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "K-OS02-012"
+    },
+    {
+      "check": "FRM-04 F-OS02-012c 变量非空",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "3 变量"
+    },
+    {
+      "check": "FRM-05 F-OS02-012c 来源/原创",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "['ORIGINAL_DERIVATION']"
+    },
+    {
+      "check": "FRM-06 F-OS02-012c 条件",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "非空"
+    },
+    {
+      "check": "FRM-03 F-OS02-013 知识ID",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "K-OS02-013"
+    },
+    {
+      "check": "FRM-04 F-OS02-013 变量非空",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "2 变量"
+    },
+    {
+      "check": "FRM-05 F-OS02-013 来源/原创",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "['SRC-002#Ch.8-8.3']"
+    },
+    {
+      "check": "FRM-06 F-OS02-013 条件",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "非空"
+    },
+    {
+      "check": "FRM-03 F-OS02-013b 知识ID",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "K-OS02-013"
+    },
+    {
+      "check": "FRM-04 F-OS02-013b 变量非空",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "3 变量"
+    },
+    {
+      "check": "FRM-05 F-OS02-013b 来源/原创",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "['ORIGINAL_DERIVATION']"
+    },
+    {
+      "check": "FRM-06 F-OS02-013b 条件",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "非空"
+    },
+    {
+      "check": "FRM-03 F-OS02-013c 知识ID",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "K-OS02-013"
+    },
+    {
+      "check": "FRM-04 F-OS02-013c 变量非空",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "2 变量"
+    },
+    {
+      "check": "FRM-05 F-OS02-013c 来源/原创",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "['ORIGINAL_DERIVATION']"
+    },
+    {
+      "check": "FRM-06 F-OS02-013c 条件",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "非空"
+    },
+    {
+      "check": "FRM-03 F-OS02-014 知识ID",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "K-OS02-014"
+    },
+    {
+      "check": "FRM-04 F-OS02-014 变量非空",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "8 变量"
+    },
+    {
+      "check": "FRM-05 F-OS02-014 来源/原创",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "['SRC-001#3.1', 'SRC-002#Ch.7']"
+    },
+    {
+      "check": "FRM-06 F-OS02-014 条件",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "非空"
+    },
+    {
+      "check": "FRM-03 F-OS02-014b 知识ID",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "K-OS02-014"
+    },
+    {
+      "check": "FRM-04 F-OS02-014b 变量非空",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "3 变量"
+    },
+    {
+      "check": "FRM-05 F-OS02-014b 来源/原创",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "['ORIGINAL_DERIVATION']"
+    },
+    {
+      "check": "FRM-06 F-OS02-014b 条件",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "非空"
+    },
+    {
+      "check": "FRM-03 F-OS02-014c 知识ID",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "K-OS02-014"
+    },
+    {
+      "check": "FRM-04 F-OS02-014c 变量非空",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "3 变量"
+    },
+    {
+      "check": "FRM-05 F-OS02-014c 来源/原创",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "['ORIGINAL_DERIVATION']"
+    },
+    {
+      "check": "FRM-06 F-OS02-014c 条件",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "非空"
+    },
+    {
+      "check": "FRM-03 F-OS02-015 知识ID",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "K-OS02-015"
+    },
+    {
+      "check": "FRM-04 F-OS02-015 变量非空",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "3 变量"
+    },
+    {
+      "check": "FRM-05 F-OS02-015 来源/原创",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "['ORIGINAL_DERIVATION']"
+    },
+    {
+      "check": "FRM-06 F-OS02-015 条件",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "非空"
+    },
+    {
+      "check": "FRM-03 F-OS02-015b 知识ID",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "K-OS02-015"
+    },
+    {
+      "check": "FRM-04 F-OS02-015b 变量非空",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "3 变量"
+    },
+    {
+      "check": "FRM-05 F-OS02-015b 来源/原创",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "['ORIGINAL_DERIVATION']"
+    },
+    {
+      "check": "FRM-06 F-OS02-015b 条件",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "非空"
+    },
+    {
+      "check": "FRM-03 F-OS02-015c 知识ID",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "K-OS02-015"
+    },
+    {
+      "check": "FRM-04 F-OS02-015c 变量非空",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "3 变量"
+    },
+    {
+      "check": "FRM-05 F-OS02-015c 来源/原创",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "['ORIGINAL_DERIVATION']"
+    },
+    {
+      "check": "FRM-06 F-OS02-015c 条件",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "非空"
+    },
+    {
+      "check": "FRM-07 正文引用存在",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "全部存在"
+    },
+    {
+      "check": "EX-01 数量",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "20 题"
+    },
+    {
+      "check": "EX-02 ID 唯一",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "20 唯一"
+    },
+    {
+      "check": "EX-03 全部原创",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "ORIGINAL"
+    },
+    {
+      "check": "EX-04 E-OS02-011-01 知识ID",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "K-OS02-011"
+    },
+    {
+      "check": "EX-05 E-OS02-011-01 答案",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "非空"
+    },
+    {
+      "check": "EX-04 E-OS02-011-02 知识ID",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "K-OS02-011"
+    },
+    {
+      "check": "EX-05 E-OS02-011-02 答案",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "非空"
+    },
+    {
+      "check": "EX-04 E-OS02-011-03 知识ID",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "K-OS02-011"
+    },
+    {
+      "check": "EX-05 E-OS02-011-03 答案",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "非空"
+    },
+    {
+      "check": "EX-04 E-OS02-011-04 知识ID",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "K-OS02-011"
+    },
+    {
+      "check": "EX-05 E-OS02-011-04 答案",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "非空"
+    },
+    {
+      "check": "EX-04 E-OS02-012-01 知识ID",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "K-OS02-012"
+    },
+    {
+      "check": "EX-05 E-OS02-012-01 答案",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "非空"
+    },
+    {
+      "check": "EX-04 E-OS02-012-02 知识ID",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "K-OS02-012"
+    },
+    {
+      "check": "EX-05 E-OS02-012-02 答案",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "非空"
+    },
+    {
+      "check": "EX-04 E-OS02-012-03 知识ID",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "K-OS02-012"
+    },
+    {
+      "check": "EX-05 E-OS02-012-03 答案",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "非空"
+    },
+    {
+      "check": "EX-04 E-OS02-012-04 知识ID",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "K-OS02-012"
+    },
+    {
+      "check": "EX-05 E-OS02-012-04 答案",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "非空"
+    },
+    {
+      "check": "EX-04 E-OS02-013-01 知识ID",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "K-OS02-013"
+    },
+    {
+      "check": "EX-05 E-OS02-013-01 答案",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "非空"
+    },
+    {
+      "check": "EX-04 E-OS02-013-02 知识ID",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "K-OS02-013"
+    },
+    {
+      "check": "EX-05 E-OS02-013-02 答案",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "非空"
+    },
+    {
+      "check": "EX-04 E-OS02-013-03 知识ID",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "K-OS02-013"
+    },
+    {
+      "check": "EX-05 E-OS02-013-03 答案",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "非空"
+    },
+    {
+      "check": "EX-04 E-OS02-013-04 知识ID",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "K-OS02-013"
+    },
+    {
+      "check": "EX-05 E-OS02-013-04 答案",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "非空"
+    },
+    {
+      "check": "EX-04 E-OS02-014-01 知识ID",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "K-OS02-014"
+    },
+    {
+      "check": "EX-05 E-OS02-014-01 答案",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "非空"
+    },
+    {
+      "check": "EX-04 E-OS02-014-02 知识ID",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "K-OS02-014"
+    },
+    {
+      "check": "EX-05 E-OS02-014-02 答案",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "非空"
+    },
+    {
+      "check": "EX-04 E-OS02-014-03 知识ID",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "K-OS02-014"
+    },
+    {
+      "check": "EX-05 E-OS02-014-03 答案",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "非空"
+    },
+    {
+      "check": "EX-04 E-OS02-014-04 知识ID",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "K-OS02-014"
+    },
+    {
+      "check": "EX-05 E-OS02-014-04 答案",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "非空"
+    },
+    {
+      "check": "EX-04 E-OS02-015-01 知识ID",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "K-OS02-015"
+    },
+    {
+      "check": "EX-05 E-OS02-015-01 答案",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "非空"
+    },
+    {
+      "check": "EX-04 E-OS02-015-02 知识ID",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "K-OS02-015"
+    },
+    {
+      "check": "EX-05 E-OS02-015-02 答案",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "非空"
+    },
+    {
+      "check": "EX-04 E-OS02-015-03 知识ID",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "K-OS02-015"
+    },
+    {
+      "check": "EX-05 E-OS02-015-03 答案",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "非空"
+    },
+    {
+      "check": "EX-04 E-OS02-015-04 知识ID",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "K-OS02-015"
+    },
+    {
+      "check": "EX-05 E-OS02-015-04 答案",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "非空"
+    },
+    {
+      "check": "EX-06 K-OS02-011 ≥3 题",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "4"
+    },
+    {
+      "check": "EX-06 K-OS02-012 ≥3 题",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "4"
+    },
+    {
+      "check": "EX-06 K-OS02-013 ≥3 题",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "4"
+    },
+    {
+      "check": "EX-06 K-OS02-014 ≥3 题",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "4"
+    },
+    {
+      "check": "EX-06 K-OS02-015 ≥3 题",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "4"
+    },
+    {
+      "check": "EX-07 正文块引用例题存在",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "20 个引用全部存在"
+    },
+    {
+      "check": "TRM-01 数量",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "40 条"
+    },
+    {
+      "check": "TRM-02 ID 唯一",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "40 唯一"
+    },
+    {
+      "check": "TRM-03 引用/定义",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "全部通过"
+    },
+    {
+      "check": "MIS-01 数量",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "35 条"
+    },
+    {
+      "check": "MIS-02 ID 唯一",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "35 唯一"
+    },
+    {
+      "check": "MIS-03 知识ID",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "全部存在"
+    },
+    {
+      "check": "MIS-04 每点≥6",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "{'K-OS02-011': 7, 'K-OS02-012': 7, 'K-OS02-013': 7, 'K-OS02-014': 7, 'K-OS02-015': 7}"
+    },
+    {
+      "check": "FC-01 数量",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "30 张"
+    },
+    {
+      "check": "FC-02 ID 唯一",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "30 唯一"
+    },
+    {
+      "check": "FC-03 知识ID",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "全部存在"
+    },
+    {
+      "check": "PRE-01 数量",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "11 边"
+    },
+    {
+      "check": "PRE-02 ID 唯一",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "11 唯一"
+    },
+    {
+      "check": "PRE-03 端点",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "全部合法"
+    },
+    {
+      "check": "PRE-04 无环",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "DAG"
+    },
+    {
+      "check": "CRS-01 数量",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "14 条"
+    },
+    {
+      "check": "CRS-02 ID 唯一",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "14 唯一"
+    },
+    {
+      "check": "CRS-03 端点",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "全部合法"
+    },
+    {
+      "check": "CRS-04 目标状态",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "状态受控"
+    },
+    {
+      "check": "SRC-01 数量",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "5 条"
+    },
+    {
+      "check": "SRC-02 ID 唯一",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "SRC-001,SRC-002,SRC-003,SRC-004,SRC-005"
+    },
+    {
+      "check": "SRC-03 URL",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "全部 http(s)"
+    },
+    {
+      "check": "SRC-04 无原件复制",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "NO_ORIGINAL_COPY"
+    },
+    {
+      "check": "SRC-05 页面核验口径",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "目录已核/正文未核"
+    },
+    {
+      "check": "MED-01 数量",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "20 条"
+    },
+    {
+      "check": "MED-02 ID 唯一",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "20 唯一"
+    },
+    {
+      "check": "MED-03 知识ID",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "全部存在"
+    },
+    {
+      "check": "MED-04 类型",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "ANIMATION,EXPERIMENT,QUESTION_BANK,VIDEO"
+    },
+    {
+      "check": "MAP-01 数量",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "26 条"
+    },
+    {
+      "check": "MAP-02 ID 唯一",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "26 唯一"
+    },
+    {
+      "check": "MAP-03 候选状态",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "全部 CANDIDATE"
+    },
+    {
+      "check": "MAP-04 未宣称可导入",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "备注齐备"
+    },
+    {
+      "check": "EC-01 数量",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "108 条"
+    },
+    {
+      "check": "EC-02 ID 唯一",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "108 唯一"
+    },
+    {
+      "check": "EC-03 知识ID",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "全部存在"
+    },
+    {
+      "check": "EC-04 非人工宣称",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "无 PASS_MANUAL"
+    },
+    {
+      "check": "MAN-01 知识点",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "5"
+    },
+    {
+      "check": "MAN-02 块",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "105"
+    },
+    {
+      "check": "MAN-03 片",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "129"
+    },
+    {
+      "check": "MAN-04 公式",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "15"
+    },
+    {
+      "check": "MAN-05 例题",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "20"
+    },
+    {
+      "check": "MAN-06 状态",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "{'content': 'DRAFT', 'source': 'PARTIAL', 'review': 'NOT_REVIEWED', 'import': 'NOT_IMPORTABLE', 'publication': 'NOT_PUBLISHED', 'acceptance': 'NOT_ACCEPTED'}"
+    },
+    {
+      "check": "MAN-07 真题 0",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "0"
+    },
+    {
+      "check": "SHA-01 覆盖",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "listed=32 disk=32 缺失=[] 多余=[]"
+    },
+    {
+      "check": "SHA-02 哈希一致",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "32 文件一致"
+    },
+    {
+      "check": "EXAM-01 槽位",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "5 个槽位"
+    },
+    {
+      "check": "EXAM-02 已核 0",
+      "ok": true,
+      "level": "ERROR",
+      "detail": "K-006 声明 0"
+    }
+  ]
+}

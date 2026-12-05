@@ -1,0 +1,473 @@
+{
+  "schema": "sw.os02.examples.v1",
+  "chapter_id": "OS02",
+  "chapter_title": "进程、线程与调度（W02c 子集）",
+  "version": "R2",
+  "updated_at": "2026-12-05",
+  "status": "DRAFT",
+  "source_policy": "ALL_EXAMPLES_ARE_ORIGINAL_NOT_PAST_EXAM_QUESTIONS",
+  "scope_note": "仅 K-OS02-011…015，共 20 题；真题映射另行登记，不混入本题集。",
+  "items": [
+    {
+      "example_id": "E-OS02-011-01",
+      "knowledge_id": "K-OS02-011",
+      "title": "优先级同时到达",
+      "type": "calculation",
+      "layer": "E",
+      "difficulty": "基础",
+      "stem": "P1(0,4,prio3)、P2(0,3,prio1)、P3(0,2,prio2)，数值小者高，非抢占。求顺序与平均等待。",
+      "answer": "顺序 P2,P3,P1；平均等待 8/3≈2.667。",
+      "solution_steps": [
+        "优先级 P2(1)>P3(2)>P1(3)。",
+        "段 P2[0,3),P3[3,5),P1[5,9)。",
+        "等待 0,3,5；平均 8/3≈2.667。"
+      ],
+      "formula_refs": [
+        "F-OS02-011"
+      ],
+      "misconception_targets": [
+        "M-OS02-011-01"
+      ],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 6
+    },
+    {
+      "example_id": "E-OS02-011-02",
+      "knowledge_id": "K-OS02-011",
+      "title": "抢占与非抢占的响应差异",
+      "type": "calculation",
+      "layer": "E",
+      "difficulty": "进阶",
+      "stem": "P1(0,4,prio3)、P2(2,2,prio1)。比较非抢占与抢占的平均等待与 P2 响应。",
+      "answer": "两种平均等待都是 1；P2 响应非抢占 2、抢占 0。",
+      "solution_steps": [
+        "非抢占 P1[0,4),P2[4,6)：等待 0,2，平均 1；P2 响应 2。",
+        "抢占 P2[2,4),P1[4,6)：等待 2,0，平均 1；P2 响应 0。",
+        "抢占改善高优先级响应，但增加一次切换并推迟 P1。"
+      ],
+      "formula_refs": [
+        "F-OS02-011"
+      ],
+      "misconception_targets": [
+        "M-OS02-011-02"
+      ],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 6
+    },
+    {
+      "example_id": "E-OS02-011-03",
+      "knowledge_id": "K-OS02-011",
+      "title": "老化上界",
+      "type": "calculation",
+      "layer": "E",
+      "difficulty": "基础",
+      "stem": "优先级 0–15，当前 12，每 100 ms 提升一级。求最长等待；若每 50 ms 呢？",
+      "answer": "1200 ms；600 ms。",
+      "solution_steps": [
+        "W≤(12−0)×100=1200 ms。",
+        "Δ=50 时 W≤12×50=600 ms。",
+        "提升越快，上界越小，但优先级语义被更快稀释。"
+      ],
+      "formula_refs": [
+        "F-OS02-011",
+        "F-OS02-011b"
+      ],
+      "misconception_targets": [
+        "M-OS02-011-03"
+      ],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 6
+    },
+    {
+      "example_id": "E-OS02-011-04",
+      "knowledge_id": "K-OS02-011",
+      "title": "优先级反转与继承",
+      "type": "analysis",
+      "layer": "E",
+      "difficulty": "进阶",
+      "stem": "L 持锁，M 抢占 L，H 等锁。画出等待链；继承后谁不能抢占？",
+      "answer": "链 H→L（锁），L 被 M 抢占，H 间接等 M；继承后 L 临时到 H，M 不能抢占 L。",
+      "solution_steps": [
+        "H 需要 L 持有的锁，进入阻塞。",
+        "M 优先级高于 L，抢占 L，L 无法释放锁。",
+        "继承把 L 提到 H；M 低于 L，不能抢占；L 释放后恢复。"
+      ],
+      "formula_refs": [
+        "F-OS02-011c"
+      ],
+      "misconception_targets": [
+        "M-OS02-011-04"
+      ],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 6
+    },
+    {
+      "example_id": "E-OS02-012-01",
+      "knowledge_id": "K-OS02-012",
+      "title": "RR q=2 推演",
+      "type": "calculation",
+      "layer": "E",
+      "difficulty": "进阶",
+      "stem": "P1(0,7)、P2(2,4)、P3(4,1)、P4(5,4)，RR q=2，新到达先入队。求平均等待。",
+      "answer": "平均等待 5.0。",
+      "solution_steps": [
+        "段 P1[0,2),P2[2,4),P1[4,6),P3[6,7),P2[7,9),P4[9,11),P1[11,13),P4[13,15),P1[15,16)。",
+        "完成 16,9,7,15；等待 9,3,2,6。",
+        "平均 20/4=5.0。"
+      ],
+      "formula_refs": [
+        "F-OS02-012"
+      ],
+      "misconception_targets": [
+        "M-OS02-012-01"
+      ],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 6
+    },
+    {
+      "example_id": "E-OS02-012-02",
+      "knowledge_id": "K-OS02-012",
+      "title": "q=7 与 q=8 的非单调",
+      "type": "calculation",
+      "layer": "E",
+      "difficulty": "进阶",
+      "stem": "p=(8,4,2,1) 同时到达，比较 q=7 与 q=8 的平均等待。",
+      "answer": "q=7 为 9.5；q=8 为 8.5，q 更大反而更好。",
+      "solution_steps": [
+        "q=8 等价 FCFS，等待 0,8,12,14，平均 8.5。",
+        "q=7：P1 分 7+1；段 P1[0,7),P2[7,11),P3[11,13),P4[13,14),P1[14,15)。",
+        "等待 7,7,11,13，平均 9.5。"
+      ],
+      "formula_refs": [
+        "F-OS02-012b"
+      ],
+      "misconception_targets": [
+        "M-OS02-012-02"
+      ],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 6
+    },
+    {
+      "example_id": "E-OS02-012-03",
+      "knowledge_id": "K-OS02-012",
+      "title": "退化判断",
+      "type": "analysis",
+      "layer": "E",
+      "difficulty": "基础",
+      "stem": "p=(8,4,2,1)，q=9。RR 的执行顺序是什么？",
+      "answer": "P1,P2,P3,P4，等价 FCFS。",
+      "solution_steps": [
+        "q=9≥max p=8。",
+        "每个进程首次获得 CPU 即完成。",
+        "顺序等于到达顺序（同时到达按输入序）。"
+      ],
+      "formula_refs": [
+        "F-OS02-012b"
+      ],
+      "misconception_targets": [
+        "M-OS02-012-03"
+      ],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 6
+    },
+    {
+      "example_id": "E-OS02-012-04",
+      "knowledge_id": "K-OS02-012",
+      "title": "响应目标反解时间片",
+      "type": "calculation",
+      "layer": "E",
+      "difficulty": "基础",
+      "stem": "响应不超过 40 ms，队列最多 8 个进程，求 q 上界。",
+      "answer": "q≤5 ms。",
+      "solution_steps": [
+        "W_resp≤nq≤40。",
+        "n=8 得 q≤5。",
+        "若切换开销 1 ms，应按 n(q+c) 重新估算。"
+      ],
+      "formula_refs": [
+        "F-OS02-012",
+        "F-OS02-012c"
+      ],
+      "misconception_targets": [
+        "M-OS02-012-04"
+      ],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 6
+    },
+    {
+      "example_id": "E-OS02-013-01",
+      "knowledge_id": "K-OS02-013",
+      "title": "MLFQ D5 推演",
+      "type": "calculation",
+      "layer": "E",
+      "difficulty": "进阶",
+      "stem": "三级 MLFQ，q=(1,2,4)，B=8；P1(0,5)、P2(2,3)、P3(6,2)。求完成与平均等待。",
+      "answer": "完成 10/6/8；平均等待 2.0。",
+      "solution_steps": [
+        "段 P1[0,1) Q0，P1[1,3) Q1，P2[3,4) Q0，P2[4,6) Q1，P3[6,7) Q0，P3[7,8) Q1。",
+        "t=8 提升，P1[8,9) Q0、P1[9,10) Q1。",
+        "C=(10,6,8)；W=(5,1,0)，平均 2.0。"
+      ],
+      "formula_refs": [
+        "F-OS02-013",
+        "F-OS02-013b"
+      ],
+      "misconception_targets": [
+        "M-OS02-013-01"
+      ],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 6
+    },
+    {
+      "example_id": "E-OS02-013-02",
+      "knowledge_id": "K-OS02-013",
+      "title": "取消提升的后果",
+      "type": "analysis",
+      "layer": "E",
+      "difficulty": "基础",
+      "stem": "上例 B=∞，P1 会怎样？",
+      "answer": "P1 降到低优先级后不再被提升，完成时间晚于 10，可能长期饥饿。",
+      "solution_steps": [
+        "无提升时 P1 在 Q1 用完 2 后降到 Q2。",
+        "P2 在 Q0 优先，P1 继续被推后。",
+        "B 控制长作业饥饿风险；B 越小响应越好，但短优先被削弱。"
+      ],
+      "formula_refs": [
+        "F-OS02-013"
+      ],
+      "misconception_targets": [
+        "M-OS02-013-02"
+      ],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 6
+    },
+    {
+      "example_id": "E-OS02-013-03",
+      "knowledge_id": "K-OS02-013",
+      "title": "配额修复钻空子",
+      "type": "analysis",
+      "layer": "E",
+      "difficulty": "进阶",
+      "stem": "长作业每次用 0.5 个时间片就主动 I/O 让出，q0=1。只有 R5 会怎样？加配额 2 呢？",
+      "answer": "只有 R5 会一直留在 Q0；加配额后累计 2 即降级。",
+      "solution_steps": [
+        "R5 只看本次是否用完，0.5<1 故保持。",
+        "反复让出可无限占用 Q0。",
+        "配额按累计使用，达到 2 降级，修复钻空子。"
+      ],
+      "formula_refs": [
+        "F-OS02-013c"
+      ],
+      "misconception_targets": [
+        "M-OS02-013-03"
+      ],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 6
+    },
+    {
+      "example_id": "E-OS02-013-04",
+      "knowledge_id": "K-OS02-013",
+      "title": "MLQ 与 MLFQ 判断",
+      "type": "classification",
+      "layer": "E",
+      "difficulty": "基础",
+      "stem": "交互与批处理进程固定分属两个队列，运行中不迁移。这是 MLQ 还是 MLFQ？",
+      "answer": "MLQ。",
+      "solution_steps": [
+        "归属固定，无降级/提升。",
+        "MLFQ 会按行为迁移。",
+        "MLQ 的关键是静态归属；MLFQ 的关键是动态反馈。"
+      ],
+      "formula_refs": [],
+      "misconception_targets": [
+        "M-OS02-013-04"
+      ],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 6
+    },
+    {
+      "example_id": "E-OS02-014-01",
+      "knowledge_id": "K-OS02-014",
+      "title": "FCFS 四指标",
+      "type": "calculation",
+      "layer": "E",
+      "difficulty": "基础",
+      "stem": "p=(8,4,2,1) 同时到达，FCFS。求平均 T/W/R/T_w。",
+      "answer": "12.25 / 8.5 / 8.5 / 6.5。",
+      "solution_steps": [
+        "C=(8,12,14,15)；T=(8,12,14,15)，平均 12.25。",
+        "W=(0,8,12,14)，平均 8.5；R 同 W。",
+        "T_w=(1,3,7,15)，平均 6.5。"
+      ],
+      "formula_refs": [
+        "F-OS02-014"
+      ],
+      "misconception_targets": [
+        "M-OS02-014-01"
+      ],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 6
+    },
+    {
+      "example_id": "E-OS02-014-02",
+      "knowledge_id": "K-OS02-014",
+      "title": "SJF 对照",
+      "type": "calculation",
+      "layer": "E",
+      "difficulty": "基础",
+      "stem": "上例改 SJF，求平均 T/W。",
+      "answer": "平均 T=6.5；平均 W=2.75。",
+      "solution_steps": [
+        "顺序 P4,P3,P2,P1；C=(15,7,3,1)。",
+        "T=(15,7,3,1)，平均 6.5。",
+        "W=(7,3,1,0)，平均 2.75。"
+      ],
+      "formula_refs": [
+        "F-OS02-014"
+      ],
+      "misconception_targets": [
+        "M-OS02-014-02"
+      ],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 6
+    },
+    {
+      "example_id": "E-OS02-014-03",
+      "knowledge_id": "K-OS02-014",
+      "title": "加权周转的 Smith 顺序",
+      "type": "calculation",
+      "layer": "E",
+      "difficulty": "进阶",
+      "stem": "同时到达 P1(p=3,w=1)、P2(p=2,w=2)、P3(p=1,w=3)，目标 ΣwC。求顺序与加权和。",
+      "answer": "P3,P2,P1；加权和 15。",
+      "solution_steps": [
+        "p/w=(3,1,1/3)，升序 P3,P2,P1。",
+        "C=(6,3,1)。",
+        "加权和 1×6+2×3+3×1=15；对照原序 31。"
+      ],
+      "formula_refs": [
+        "F-OS02-014c"
+      ],
+      "misconception_targets": [
+        "M-OS02-014-03"
+      ],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 6
+    },
+    {
+      "example_id": "E-OS02-014-04",
+      "knowledge_id": "K-OS02-014",
+      "title": "Little 定律",
+      "type": "calculation",
+      "layer": "E",
+      "difficulty": "基础",
+      "stem": "到达率 2 个/秒，平均停留 5 秒。求平均系统内作业数；若停留降到 2 秒呢？",
+      "answer": "10 个；4 个。",
+      "solution_steps": [
+        "L=λW=2×5=10。",
+        "W=2 时 L=2×2=4。",
+        "要降低并发需提高处理率或缩短停留。"
+      ],
+      "formula_refs": [
+        "F-OS02-014b"
+      ],
+      "misconception_targets": [
+        "M-OS02-014-04"
+      ],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 6
+    },
+    {
+      "example_id": "E-OS02-015-01",
+      "knowledge_id": "K-OS02-015",
+      "title": "Amdahl 加速比",
+      "type": "calculation",
+      "layer": "E",
+      "difficulty": "基础",
+      "stem": "s=0.2，求 N=4,8,16 的加速比与上限。",
+      "answer": "2.5、3.333、4.0；上限 5。",
+      "solution_steps": [
+        "S(4)=1/(0.2+0.8/4)=2.5。",
+        "S(8)=1/(0.2+0.1)=3.333。",
+        "S(16)=1/(0.2+0.05)=4.0；上限 1/0.2=5。"
+      ],
+      "formula_refs": [
+        "F-OS02-015"
+      ],
+      "misconception_targets": [
+        "M-OS02-015-01"
+      ],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 6
+    },
+    {
+      "example_id": "E-OS02-015-02",
+      "knowledge_id": "K-OS02-015",
+      "title": "下界可达",
+      "type": "calculation",
+      "layer": "E",
+      "difficulty": "基础",
+      "stem": "p=(4,3,2,1)，m=2。求下界并给出达到下界的分配。",
+      "answer": "下界 5；{4,1}/{3,2}。",
+      "solution_steps": [
+        "总 10，平均 5；最长 4。",
+        "下界 max(4,5)=5。",
+        "分配 {4,1} 与 {3,2} 各 5，达到。"
+      ],
+      "formula_refs": [
+        "F-OS02-015b"
+      ],
+      "misconception_targets": [
+        "M-OS02-015-02"
+      ],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 6
+    },
+    {
+      "example_id": "E-OS02-015-03",
+      "knowledge_id": "K-OS02-015",
+      "title": "下界不可达",
+      "type": "analysis",
+      "layer": "E",
+      "difficulty": "进阶",
+      "stem": "p=(5,5,3,1)，m=2。下界是多少？最优分配？",
+      "answer": "下界 7，但最优 8。",
+      "solution_steps": [
+        "总 14，平均 7；最长 5；下界 7。",
+        "5+3=8、5+1=6，无法两核都 ≤7。",
+        "最优 {5,3}/{5,1} → 8；下界只是下界。"
+      ],
+      "formula_refs": [
+        "F-OS02-015b"
+      ],
+      "misconception_targets": [
+        "M-OS02-015-03"
+      ],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 6
+    },
+    {
+      "example_id": "E-OS02-015-04",
+      "knowledge_id": "K-OS02-015",
+      "title": "LPT 界",
+      "type": "calculation",
+      "layer": "E",
+      "difficulty": "进阶",
+      "stem": "对 p=(5,5,3,1)、m=2 执行 LPT，求 makespan 并验证界。",
+      "answer": "makespan 8；比值 8/7≈1.143≤7/6≈1.167。",
+      "solution_steps": [
+        "LPT：5→A，5→B，3→A(8)，1→B(6)。",
+        "makespan=8。",
+        "界 4/3−1/6=7/6；8/7≈1.143 满足。"
+      ],
+      "formula_refs": [
+        "F-OS02-015c"
+      ],
+      "misconception_targets": [
+        "M-OS02-015-04"
+      ],
+      "source_type": "ORIGINAL",
+      "estimated_minutes": 6
+    }
+  ]
+}

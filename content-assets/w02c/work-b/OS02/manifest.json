@@ -1,0 +1,252 @@
+{
+  "schema": "sw.offline.manifest.v1",
+  "pack_id": "W02c-408-OS02",
+  "title": "StudyWeave W02c Work-B：408 操作系统 OS02 进程、线程与调度（K-OS02-011…015）",
+  "produced_at": "2026-12-05",
+  "baseline": {
+    "repository": "2667598938/studyweave-ai",
+    "branch": "content/w02c-b-os02-editorial",
+    "verified_commit": "7157cae2cf8721dee8dccc78bfaaeab3bed2d5f7",
+    "base_content_branch": "content/w02b-b-os02-editorial",
+    "read_mode": "WORKTREE_WRITE_SCOPED_TO_THIS_PACK",
+    "main_modified": false,
+    "original_os02_package_modified": false,
+    "w02a_package_modified": false,
+    "w02b_package_modified": false
+  },
+  "producer": {
+    "role": "AI_CONTENT_PRODUCTION_AGENT",
+    "work": "Work B",
+    "batch": "W02c",
+    "parent_batch": "W02",
+    "human_reviewer": null,
+    "subject_expert_review": "NOT_ASSIGNED",
+    "owner_publication_approval": "NOT_OBTAINED"
+  },
+  "status": {
+    "content": "DRAFT",
+    "source": "PARTIAL",
+    "review": "NOT_REVIEWED",
+    "import": "NOT_IMPORTABLE",
+    "publication": "NOT_PUBLISHED",
+    "acceptance": "NOT_ACCEPTED"
+  },
+  "route_note": "W01–W55 路线表未在仓库中找到；W02=OS02 系依据 W01=OS01 与 Work A 交接推断，待最终审计核对。",
+  "sub_batch_split": {
+    "W02a": "K-OS02-001…005（已提交）",
+    "W02b": "K-OS02-006…010（已提交）",
+    "W02c": "K-OS02-011…015（本包）"
+  },
+  "counts": {
+    "knowledge_points": 5,
+    "lesson_files": 5,
+    "lesson_characters": 44361,
+    "structured_blocks": 105,
+    "retrieval_chunks": 129,
+    "formulas": 15,
+    "formulas_not_applicable": 0,
+    "examples": 20,
+    "terms": 40,
+    "misconceptions": 35,
+    "flashcards": 30,
+    "prerequisite_edges": 11,
+    "cross_chapter_links": 14,
+    "media_requirements": 20,
+    "sources": 5,
+    "field_mappings": 26,
+    "editorial_checks": 108,
+    "exam_mapping_slots": 5,
+    "verified_exam_questions": 0,
+    "files": 32,
+    "total_bytes": 616917
+  },
+  "quality": {
+    "format_validation": "quality/format-validation.json",
+    "format_status": "SEE_QUALITY_REPORT",
+    "gates": {
+      "G0_SOURCE": "PARTIAL_BIBLIO_ONLY",
+      "G1_GRANULARITY": "SELF_CHECKED",
+      "G2_CORE_FACTS": "SELF_CHECKED",
+      "G3_COMPUTATION": "SELF_CHECKED",
+      "G4_FORMAT_MEDIA": "PARTIAL_MACHINE",
+      "G5_QUESTIONS": "NOT_RUN_NO_OFFICIAL_PAPER",
+      "G6_EXPERT_REVIEW": "NOT_ASSIGNED"
+    }
+  },
+  "blockers": [
+    "GAP-01 blocks 无结构契约（OPEN）",
+    "GAP-02 chunks 无分片契约（OPEN）",
+    "GAP-03 公式 schema 未批准（OPEN）",
+    "GAP-04 例题 schema 未批准（OPEN）",
+    "GAP-06 2027 官方大纲原件未取得（OPEN）",
+    "GAP-09 knowledge_edges 外键文档与实表不一致（OPEN）",
+    "GAP-11 无官方原卷与答案（OPEN）",
+    "GAP-13 教材正文未取得（OPEN）"
+  ],
+  "generated_reports_excluded_from_hash": [
+    "quality/format-validation.json"
+  ],
+  "contract_note": "structured-blocks.jsonl / retrieval-chunks.jsonl / 公式 / 例题字段为候选（CANDIDATE_UNPUBLISHED），不是获批导入协议。",
+  "files": [
+    {
+      "path": "BATCH-RECORD.md",
+      "bytes": 4485,
+      "sha256": "bd2440a1597766880d2d2c3ac4fd00c5bb005efe86cbec2440d5f9d7cface4cf"
+    },
+    {
+      "path": "HANDOFF-TO-WORK-C.md",
+      "bytes": 3003,
+      "sha256": "601eb32c808a22ebc0ec5b2b52914b4b3a97d1fb97c2b9110538a57295ecc08f"
+    },
+    {
+      "path": "README.md",
+      "bytes": 4689,
+      "sha256": "88df2982d3f2f5f98ef9d2185f8868c06ed56e3ee10f755d9cfc14be9a7e5082"
+    },
+    {
+      "path": "comparison/concept-comparisons.md",
+      "bytes": 2698,
+      "sha256": "e45a1535275abab76e964186743952e662cbe52b66f9137db99b8555a778afd9"
+    },
+    {
+      "path": "examples/examples.json",
+      "bytes": 14945,
+      "sha256": "97d159aa200b724df72d671813a6727f3770c9be66a5625c76a16702256c37bb"
+    },
+    {
+      "path": "formula/formulas.json",
+      "bytes": 19328,
+      "sha256": "cd24c70702d8357aa32bfc4fafe6c9ee595e31506fdd7834d7c61fc9511261a8"
+    },
+    {
+      "path": "import/field-mapping.csv",
+      "bytes": 5364,
+      "sha256": "3da10184dad2ce7fffbe047ac61c234849e3853cccc5ea4b387e088433348a0c"
+    },
+    {
+      "path": "import/open-issues.md",
+      "bytes": 3372,
+      "sha256": "f5377561bad6364fa33ee0a83fd9c3dd85be2c6f601efe690b8a34dcc37589a3"
+    },
+    {
+      "path": "knowledge/knowledge-points.csv",
+      "bytes": 3167,
+      "sha256": "2d061398845dfaa6864ae754bdf940e5feb202da7aa47b918c36c76658ab5324"
+    },
+    {
+      "path": "knowledge/retrieval-chunks.jsonl",
+      "bytes": 145242,
+      "sha256": "c39bed55fa97a38bf164f7d03f103acc7f985918bd8a97a32ff065bff86debc5"
+    },
+    {
+      "path": "knowledge/structured-blocks.jsonl",
+      "bytes": 152088,
+      "sha256": "3740c6b733cbee9154cad182f7732fca1b42f0088134a356bfd0d29d5e4f99f9"
+    },
+    {
+      "path": "lessons/K-OS02-011.md",
+      "bytes": 19064,
+      "sha256": "4c27ac40fe77970f8e755a79bc9d4bd27854847b60ae47d1269cc678ed6a0697"
+    },
+    {
+      "path": "lessons/K-OS02-012.md",
+      "bytes": 17460,
+      "sha256": "c502f9368fa1e56bcf5cdcf1164f94544d67123eac23d25ccde2199252fe5375"
+    },
+    {
+      "path": "lessons/K-OS02-013.md",
+      "bytes": 18750,
+      "sha256": "71d08454bfaa27e401afa3eb3eee70903d1d79e0c30dd01ebab78c89429f6c10"
+    },
+    {
+      "path": "lessons/K-OS02-014.md",
+      "bytes": 17111,
+      "sha256": "991c9051c5bf4256465f0e596b0ee7a5d566ce7167836e5310c67e947c8f080d"
+    },
+    {
+      "path": "lessons/K-OS02-015.md",
+      "bytes": 16900,
+      "sha256": "4ef0b631f283bb714d59a2a2450fb088231f31180d349e550dcf04d6b29d86bb"
+    },
+    {
+      "path": "media/teaching-requirements.csv",
+      "bytes": 8822,
+      "sha256": "9a7f61daea57682d4d31f9dafcddffd12b8795ca31572722ebc96f560e90cb40"
+    },
+    {
+      "path": "quality/editorial-checklist.csv",
+      "bytes": 26386,
+      "sha256": "ff776fd6e8499511ba0184e0ab3864ba060134a8314aabe7e4b6468676f0e211"
+    },
+    {
+      "path": "quality/quality-report.md",
+      "bytes": 2547,
+      "sha256": "18ddb69de1384e8fb4c53ed9c4f13dcf10698f6dc09b37f4b25e3a1b5c5c1c27"
+    },
+    {
+      "path": "relations/cross-chapter-links.csv",
+      "bytes": 3184,
+      "sha256": "2f3389a0808bd0687b754614faae5db147c7b670cdd8f592c44be2c7a6b3cb70"
+    },
+    {
+      "path": "relations/prerequisites.csv",
+      "bytes": 1751,
+      "sha256": "3638a3bca69673ea3ee7d14571a6a42168c4c938b4d2019d3ad41ca1f11f2764"
+    },
+    {
+      "path": "review/chapter-summary.md",
+      "bytes": 2128,
+      "sha256": "6641d6a535e8abf386df51463b20d5f5a2f0b0c6a9438f6e65fd98dca4d9da8e"
+    },
+    {
+      "path": "review/flashcards.jsonl",
+      "bytes": 7111,
+      "sha256": "ed1983de8bd827e2912bad256cc64c89b0d254a3b4d96677961740dc8af9eb62"
+    },
+    {
+      "path": "review/misconceptions.csv",
+      "bytes": 5141,
+      "sha256": "add5e9ad333d94a3a614853118cfd935408a145383d5742174ded5c5095e5e47"
+    },
+    {
+      "path": "review/study-route.md",
+      "bytes": 1643,
+      "sha256": "9057239bb45af4fd21d9a4b0d053c2428c845cd0949b5d897be87271fd26fd29"
+    },
+    {
+      "path": "sources/source-references.csv",
+      "bytes": 3921,
+      "sha256": "25be62a5cf758f7126c2642bab6dbd3e65ea3adf9bc99198e1c999fbd7fd5ed7"
+    },
+    {
+      "path": "terminology/terms.csv",
+      "bytes": 9116,
+      "sha256": "291b2f649fe688057856e9e6321762dc59a47e77ae5bbb81de0bddfbb3266ecc"
+    },
+    {
+      "path": "tools/build_assets.py",
+      "bytes": 36200,
+      "sha256": "497c078479d23951e023e79c48ccf83b4c5f5e4608429c64cb89f476d0a5e9da"
+    },
+    {
+      "path": "tools/build_blocks.py",
+      "bytes": 7502,
+      "sha256": "8791f8b189f8994826b91a106ce80ccbaa7249617565a30ab5027338f2b16a3a"
+    },
+    {
+      "path": "tools/build_manifest.py",
+      "bytes": 6350,
+      "sha256": "0f57ec9302c7d5dd9209d9df6f4b003e2aa80ca21961e9f040464aa1840d9d11"
+    },
+    {
+      "path": "tools/build_meta.py",
+      "bytes": 30588,
+      "sha256": "933e655ebb8439ab33432f51be794c5bde331741cfb456a32950f22f92dd851d"
+    },
+    {
+      "path": "tools/validate_pack.py",
+      "bytes": 16861,
+      "sha256": "b44bd8dccf59175a9685a6d956a844549e917e5e0bff09f99ca051b5971bc81c"
+    }
+  ]
+}
