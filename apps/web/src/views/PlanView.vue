@@ -2,6 +2,7 @@
 import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import FocusTimer from '../components/FocusTimer.vue'
+import CapacityPlanner from '../components/CapacityPlanner.vue'
 import Heatmap from '../components/Heatmap.vue'
 import StatePanel from '../components/StatePanel.vue'
 import { planApi } from '../api/plan'
@@ -521,6 +522,9 @@ onMounted(() => {
             </li>
           </ul>
         </section>
+
+        <!-- PLAN-03 capacity preview (read-only; no auto scheduling) -->
+        <CapacityPlanner />
 
         <!-- Focus timer (PLAN-05) -->
         <section class="card">

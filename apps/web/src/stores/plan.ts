@@ -3,6 +3,7 @@ import { computed, ref, watch } from 'vue'
 import { ApiError } from '../api/http'
 import { newRequestKey } from '../api/http'
 import { planApi, type Goal, type GoalInput, type Overview, type Task, type TaskInput } from '../api/plan'
+import { capacityApi, type CapacityWeekInput, type CapacityWeekResult } from '../api/capacity'
 import { useSessionStore } from './session'
 
 export type LoadState = 'idle' | 'loading' | 'error' | 'empty' | 'ready'
@@ -95,6 +96,38 @@ export const usePlanStore = defineStore('plan', () => {
     run<Task>('createTask', (csrf) => planApi.createTask(goalId, input, csrf))
 
   /**
+   * PLAN-03 read-only capacity preview. Uses a CSRF token because it is a POST
+   * but does not persist anything or refresh the plan.
+   */
+  async function previewCapacity(input: CapacityWeekInput): Promise<CapacityWeekResult | null> {
+    actionError.value = ''
+    pendingAction.value = 'capacityPreview'
+    const gen = generation
+    const userId = currentUserId()
+    try {
+      const csrf = await session.ensureCsrf()
+      let result: CapacityWeekResult
+      try {
+        result = await capacityApi.preview(input, csrf)
+      } finally {
+        session.consumeCsrf()
+      }
+      if (!identityMatches(gen, userId)) return null
+      return result
+    } catch (error) {
+      if (!identityMatches(gen, userId)) return null
+      if (error instanceof ApiError && error.unauthenticated) {
+        session.expire()
+        return null
+      }
+      actionError.value = error instanceof ApiError ? error.message : '容量测算失败，请检查输入'
+      return null
+    } finally {
+      if (gen === generation) pendingAction.value = ''
+    }
+  }
+
+  /**
    * Complete a task.
    *
    * `requestKey` is supplied by the caller and MUST stay the same across
@@ -175,6 +208,7 @@ export const usePlanStore = defineStore('plan', () => {
     refresh,
     createGoal,
     createTask,
+    previewCapacity,
     completeTask,
     reset,
   }
