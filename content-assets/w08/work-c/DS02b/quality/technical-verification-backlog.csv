@@ -1,0 +1,12 @@
+﻿backlog_id,knowledge_id,area,issue,severity,owner,status
+TVB-W08B-001,ALL,Work B 正文,DS02 007–012 正文/公式未推送，block_id 全空,HIGH,Work B,OPEN
+TVB-W08B-002,K-DS02-007,来源,双链表教材 §2.3.2 只有目录；插入四步/尾删除靠 ODS 旁证,HIGH,Work B,OPEN
+TVB-W08B-003,K-DS02-008,来源,"循环链表/约瑟夫环教材正文未取得；n=5,m=3 顺序需复核",HIGH,Work B/学科专家,OPEN
+TVB-W08B-004,K-DS02-009,口径,静态链表 0 哨兵/头结点口径未与教材统一；容量固定需确认,MEDIUM,Work B,OPEN
+TVB-W08B-005,K-DS02-010,公式,比较次数 5 次/O(m+n) 为推导，无正式公式卡；稳定性规则待确认,MEDIUM,Work B,OPEN
+TVB-W08B-006,K-DS02-011,来源,逆置教材正文未取得；三指针/递归空间为通行算法,HIGH,Work B/学科专家,OPEN
+TVB-W08B-007,K-DS02-012,推导,环入口推导、偶数中点取第二个中间需学科确认,HIGH,学科专家,OPEN
+TVB-W08B-008,ALL,题库,24 题未专家审核；约瑟夫/比较次数/入口未独立复算,HIGH,学科专家,OPEN
+TVB-W08B-009,ALL,媒体,6 动画未渲染、6 实验未实现、6 视频未拍摄,MEDIUM,工程/媒体,OPEN
+TVB-W08B-010,ALL,导入,无 blocks/scene/API 契约，NOT_IMPORTABLE,HIGH,工程,OPEN
+TVB-W08B-011,ALL,范围,只覆盖 DS02 007–012；001–006 在 W08a,HIGH,Work C,OPEN

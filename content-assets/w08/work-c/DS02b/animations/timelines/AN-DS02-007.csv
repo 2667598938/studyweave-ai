@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS02-007,B01,0,45,45,初始,n=3,N1⇄N2⇄N3；每个结点有 prior 和 next 两条链。,双向不是两条单链。,STEPPABLE,DESIGN_TIMING
+AN-DS02-007,B02,45,90,45,结点,node,结点=prior+data+next；头 prior 空、尾 next 空。,两端各缺一条。,STEPPABLE,DESIGN_TIMING
+AN-DS02-007,B03,90,135,45,插入①,S,s->prior=p；s->next=p->next。先把 S 接上。,先接新结点。,STEPPABLE,DESIGN_TIMING
+AN-DS02-007,B04,135,180,45,插入②,q,若 p 有后继 q，q->prior=s；再 p->next=s。,后继的反向链也要改。,STEPPABLE,DESIGN_TIMING
+AN-DS02-007,B05,180,225,45,反例,wrong,先 p->next=s 再取 p->next->prior，原后继已丢。,顺序会丢链。,STEPPABLE,DESIGN_TIMING
+AN-DS02-007,B06,225,270,45,删除,delete,q->prior->next=q->next；q->next->prior=q->prior；free(q)。,两条链都要断。,STEPPABLE,DESIGN_TIMING
+AN-DS02-007,B07,270,315,45,复杂度,O(1)/O(n),已知结点 O(1)；按位查找 O(n)；指针空间翻倍。,快但更占空间。,STEPPABLE,DESIGN_TIMING
+AN-DS02-007,B08,315,360,45,小结,safe,插入四步、删除三步；每次同时顾 prior 和 next。,双向要对称。,STEPPABLE,DESIGN_TIMING

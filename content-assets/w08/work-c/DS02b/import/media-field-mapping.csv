@@ -1,0 +1,16 @@
+﻿mapping_id,media_type,source_contract,source_field,target_runtime_field,transform,status
+MFM-DS02-001,ANIMATION,W08b 分镜,AN-DS02-0xx,animations/animation-index.csv: animation_id,scene_id,A-DS02→AN-DS02；保留 predesign 标记
+MFM-DS02-002,ANIMATION,W08b 分镜,初始画面,initial_frame,props.initial_frame,文字转图层清单
+MFM-DS02-003,ANIMATION,W08b 分镜,状态变量,state_variables[],props.state[],补 type/init/range
+MFM-DS02-004,ANIMATION,W08b 分镜,逐拍旁白,scenes[].narration,steps[].narration,按拍切分
+MFM-DS02-005,ANIMATION,W08b 分镜,交互节点,interaction_nodes[],steps[].interaction,补 correct/wrong feedback
+MFM-DS02-006,EXPERIMENT,W08b 指导书,参数表,parameters[],props.parameters[],补 unit/range/default
+MFM-DS02-007,EXPERIMENT,W08b 指导书,参考用例,reference_case_id,props.reference_case_id,登记到 reference-cases.json
+MFM-DS02-008,EXPERIMENT,W08b 指导书,验证要求,validation_requirement_id,software_acceptance,登记 VR-*
+MFM-DS02-009,VIDEO,W08b 脚本,分镜/时间码,scenes[],无运行时组件,设计时间，不是实测
+MFM-DS02-010,VIDEO,W08b 字幕,cue,subtitles[],无运行时组件,SRT/VTT 双份
+MFM-DS02-011,QUESTION,W08b 题库,题目 ID,question_id,无运行时组件,24 题新 ID
+MFM-DS02-012,QUESTION,W08b rubric,criteria[],rubric_id,无运行时组件,10 分制
+MFM-DS02-013,GRAPH,W08b 图谱,relation_type,relation_code,无运行时组件,补 direction/strength
+MFM-DS02-014,GRAPH,W08b 图谱,pending,pending-relations.csv,无运行时组件,6 条 W08b 目标
+MFM-DS02-015,IMPORT,W08b 包,status,NOT_IMPORTABLE,无运行时组件,无 blocks/scene/API

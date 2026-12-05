@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS02-011,B01,0,45,45,初始,n=4,1→2→3→4；目标 4→3→2→1，不新建结点。,就地翻转。,STEPPABLE,DESIGN_TIMING
+AN-DS02-011,B02,45,90,45,三指针,prev/cur/next,prev=null、cur=head、next 暂存 cur 后继。,先定义三个角色。,STEPPABLE,DESIGN_TIMING
+AN-DS02-011,B03,90,135,45,第一步,step,next=cur->next；cur->next=prev；prev=cur；cur=next。,先存后继再改链。,STEPPABLE,DESIGN_TIMING
+AN-DS02-011,B04,135,180,45,推进,2,cur 走到 2；重复四步，已逆置段变 1。,每轮接一个。,STEPPABLE,DESIGN_TIMING
+AN-DS02-011,B05,180,225,45,边界,empty/single,空表返回空；单结点返回自身，next 置空。,边界先处理。,STEPPABLE,DESIGN_TIMING
+AN-DS02-011,B06,225,270,45,收尾,prev,cur 为空时 prev 是新表头；原 head 已成尾，next 为空。,返回 prev。,STEPPABLE,DESIGN_TIMING
+AN-DS02-011,B07,270,315,45,复杂度,O(n)/O(1),时间 O(n)，迭代空间 O(1)；递归版栈空间 O(n)。,就地省空间。,STEPPABLE,DESIGN_TIMING
+AN-DS02-011,B08,315,360,45,小结,safe,存后继→改指向→推 prev→推 cur；返回 prev。,顺序不能乱。,STEPPABLE,DESIGN_TIMING

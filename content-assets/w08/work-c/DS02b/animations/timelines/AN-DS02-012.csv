@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS02-012,B01,0,48,48,初始,slow/fast,slow+1、fast+2，同从头出发；先看有环会怎样。,速度差 1。,STEPPABLE,DESIGN_TIMING
+AN-DS02-012,B02,48,95,47,无环,null,fast 到 NULL 或 fast->next 为 NULL 时停止，无环。,先判空。,STEPPABLE,DESIGN_TIMING
+AN-DS02-012,B03,95,142,47,有环,meet,fast 先入环，slow 后入；相对速度 1，必相遇。,环内追上。,STEPPABLE,DESIGN_TIMING
+AN-DS02-012,B04,142,190,48,入口,entry,相遇后一指针回 head，两者同速 1 步，再遇即入口。,不是相遇点。,STEPPABLE,DESIGN_TIMING
+AN-DS02-012,B05,190,238,48,中点,mid,fast 到链尾时 slow 在中点；n=4→3，n=5→3。,偶数取第二个中间。,STEPPABLE,DESIGN_TIMING
+AN-DS02-012,B06,238,285,47,复杂度,O(n)/O(1),slow 最多走 n 步，时间 O(n)，空间 O(1)。,很快很省。,STEPPABLE,DESIGN_TIMING
+AN-DS02-012,B07,285,332,47,边界,edge,空表/单结点无环；单结点自环要能检测。,小链别漏。,STEPPABLE,DESIGN_TIMING
+AN-DS02-012,B08,332,380,48,小结,safe,判环看相遇、入口回 head 同速、中点看 fast 到尾。,三种用法。,STEPPABLE,DESIGN_TIMING

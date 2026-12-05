@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS02-008,B01,0,45,45,初始,n=3,N1→N2→N3→N1；尾结点 next 指回头，不是 NULL。,先看闭环。,STEPPABLE,DESIGN_TIMING
+AN-DS02-008,B02,45,90,45,结构,empty,循环单链表尾 next=head；带头结点空表 head->next=head。,空表也要闭环。,STEPPABLE,DESIGN_TIMING
+AN-DS02-008,B03,90,135,45,遍历,stop,从 head 出发，回到 head 停止；空表先判断，避免死循环。,终止靠回到起点。,STEPPABLE,DESIGN_TIMING
+AN-DS02-008,B04,135,180,45,rear,O(1),rear->next 是表头，rear 是表尾；取头/尾 O(1)。,尾指针很有用。,STEPPABLE,DESIGN_TIMING
+AN-DS02-008,B05,180,225,45,插入,insert,在 rear 后插入 s：s->next=rear->next；rear->next=s；rear=s。,仍在环内。,STEPPABLE,DESIGN_TIMING
+AN-DS02-008,B06,225,270,45,约瑟夫,"3,1,5,2,4","n=5、m=3，从 1 起数：3,1,5,2,4 依次出列。",报数到 m 出列。,STEPPABLE,DESIGN_TIMING
+AN-DS02-008,B07,270,315,45,边界,single,删除唯一结点后要形成空环；不能留野指针。,单结点特殊。,STEPPABLE,DESIGN_TIMING
+AN-DS02-008,B08,315,360,45,小结,safe,尾回头、遍历回到起点、空表先判；rear 取头尾 O(1)。,无 NULL 终止。,STEPPABLE,DESIGN_TIMING

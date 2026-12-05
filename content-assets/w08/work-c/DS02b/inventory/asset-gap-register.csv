@@ -1,0 +1,13 @@
+﻿gap_id,knowledge_id,asset_type,gap_type,description,impact,severity,proposed_action,owner,dependency,status
+GAP-W08B-001,ALL,教学正文,DEPENDENCY,Work B 的 DS02 007–012 正文/公式尚未推送；6 个知识点均无 B01–B11 块。,题解/脚本无法绑定 block_id,HIGH,先按 W03A 来源图预设计；Work B 推送后回填,Work C + Work B,W08b,OPEN
+GAP-W08B-002,ALL,来源,TOC_ONLY,教材 §2.3.2–§2.3.6 多处只有目录；双链表/循环/静态/归并/逆置/快慢指针无完整正文。,不能称“教材原文”,HIGH,只作概念/邻近例证；正文到达再复核,Work A,W08b,OPEN
+GAP-W08B-003,K-DS02-007,来源,ADJACENT,双链表插入/删除主要靠 ODS 哨兵双链旁证；教材 §2.3.2 只有目录。,四步改链/尾边界需复核,HIGH,Work B 正文到达后逐句复核,Work B,W08b,OPEN
+GAP-W08B-004,K-DS02-008,来源,TOC_ONLY,循环链表与约瑟夫环教材正文未取得；ODS 只有尾部回环旁证。,遍历终止/出列顺序需复核,HIGH,Work B/学科确认,Work B,W08b,OPEN
+GAP-W08B-005,K-DS02-009,来源,ADJACENT,静态链表教材 §2.3.4 只有目录；ODS 只有数组模拟链式结构概述。,0 哨兵口径/空闲回收需复核,HIGH,Work B 正文到达后复核,Work B,W08b,OPEN
+GAP-W08B-006,K-DS02-010,来源,ADJACENT,有序表合并教材 §2.4 只有目录；ODS 有归并两 SLList 的邻近说明。,比较次数/稳定性需复核,MEDIUM,Work B 正文到达后复核,Work B,W08b,OPEN
+GAP-W08B-007,K-DS02-011,来源,TOC_ONLY,链表逆置教材正文未取得；ODS 有反转的邻近说明。,三指针顺序/递归空间需复核,HIGH,Work B/学科确认,Work B,W08b,OPEN
+GAP-W08B-008,K-DS02-012,来源,TOC_ONLY,快慢指针/环入口教材正文未取得；ODS 只有环检测/中点邻近说明。,入口推导/中点口径需复核,HIGH,Work B/学科确认,Work B,W08b,OPEN
+GAP-W08B-009,ALL,动画/实验/视频,IMPLEMENTATION,6 动画未渲染、6 实验未实现、6 视频未拍摄。,无法验收画面/交互/成片,MEDIUM,按分镜/指导书/脚本实现并留回执,工程/媒体,W08b,OPEN
+GAP-W08B-010,ALL,题库,EXPERT_REVIEW,24 题未专家审核、未试测；约瑟夫顺序/比较次数/入口推导需独立复算。,可能争议,HIGH,学科专家逐题审,学科专家,W08b,OPEN
+GAP-W08B-011,ALL,图谱,EXPERT_REVIEW,38 条边为教学整理，未经学科确认。,图谱口径可能争议,MEDIUM,学科审核边方向/强度,学科专家,W08b,OPEN
+GAP-W08B-012,ALL,导入,CONTRACT,无 blocks/scene/API 契约；DS02 无 Work B 正文块。,NOT_IMPORTABLE,HIGH,等工程冻结,工程,W08b,OPEN

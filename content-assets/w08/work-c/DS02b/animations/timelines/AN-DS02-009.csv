@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS02-009,B01,0,45,45,初始,cap=8,连续数组里放 data 和 next；next 是下标不是地址。,数组模拟链。,STEPPABLE,DESIGN_TIMING
+AN-DS02-009,B02,45,90,45,空指针,0,next=0 表示空；头指针也是下标；0 的口径要固定。,0 是哨兵。,STEPPABLE,DESIGN_TIMING
+AN-DS02-009,B03,90,135,45,遍历,i,i=head；沿 next[i] 走，直到 0；计数不超过 used。,像链表一样走。,STEPPABLE,DESIGN_TIMING
+AN-DS02-009,B04,135,180,45,插入,insert,取空闲 j；data[j]=x；next[j]=next[i]；next[i]=j。,先接后改。,STEPPABLE,DESIGN_TIMING
+AN-DS02-009,B05,180,225,45,删除,delete,next[i]=next[q]；把 q 挂回空闲链；used−1。,回收下标。,STEPPABLE,DESIGN_TIMING
+AN-DS02-009,B06,225,270,45,判满,full,free==0 时不能插入；容量固定，必要时扩容复制。,先判满。,STEPPABLE,DESIGN_TIMING
+AN-DS02-009,B07,270,315,45,对比,compare,无 malloc/free、缓存友好；但不能动态增长。,各有取舍。,STEPPABLE,DESIGN_TIMING
+AN-DS02-009,B08,315,360,45,小结,safe,0 空、下标改链、空闲回收、插入前判满。,下标即指针。,STEPPABLE,DESIGN_TIMING
