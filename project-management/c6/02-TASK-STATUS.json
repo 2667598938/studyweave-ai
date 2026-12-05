@@ -7,7 +7,8 @@
     "gateway": "7e8dc62931db71be5b9854e5662f2bcc4bf60d92",
     "audit": "5e7d15a08ade635382c66fb897ef4801c3ccae56",
     "control": "d6b256c5e1abf688c99378def9e182da1c255b13",
-    "merge": "a76eac6a0c911a07b57c2a40aa23083f2f2e70e5"
+    "merge": "a76eac6a0c911a07b57c2a40aa23083f2f2e70e5",
+    "r11_recovery": "b1de572a1ac2eca76dae15f5b4d52ed014a05107"
   },
   "metric_basis": "口径为 77 项原任务。仅整个任务达到标准才进分子，切片、部分或历史通过不计任务完成。",
   "state_counts": {
@@ -1534,16 +1535,18 @@
       "code_sources": [
         "apps/ai/studyweave_ai/routing.py",
         "apps/ai/studyweave_ai/budget.py",
-        "apps/ai/studyweave_ai/gateway_request.py"
+        "apps/ai/studyweave_ai/gateway_request.py",
+        "apps/ai/studyweave_ai/attempt_outbox.py"
       ],
       "test_sources": [
         "apps/ai/tests/test_routing.py",
-        "apps/ai/tests/test_gateway_http.py"
+        "apps/ai/tests/test_gateway_http.py",
+        "apps/ai/tests/test_gateway_request.py"
       ],
-      "evidence_commit": "7e8dc62931db71be5b9854e5662f2bcc4bf60d92",
+      "evidence_commit": "b1de572a1ac2eca76dae15f5b4d52ed014a05107",
       "whole_task_tests": "PARTIAL",
       "independent_acceptance": "NOT_RUN",
-      "remaining": "落实 R11-01，接通 Core 原子预占、费用及真实模型许可。"
+      "remaining": "R11-01 ?????????????????????? Java Core ?????????? YC ???????????????????"
     },
     {
       "task_id": "OWNER-13",
@@ -1692,16 +1695,18 @@
       "state": "PARTIAL_IMPLEMENTATION",
       "code_sources": [
         "apps/ai/studyweave_ai/budget.py",
-        "apps/ai/studyweave_ai/gateway_request.py"
+        "apps/ai/studyweave_ai/gateway_request.py",
+        "apps/ai/studyweave_ai/attempt_outbox.py"
       ],
       "test_sources": [
         "apps/ai/tests/test_isolated_core.py",
-        "apps/ai/tests/test_gateway_http.py"
+        "apps/ai/tests/test_gateway_http.py",
+        "apps/ai/tests/test_gateway_request.py"
       ],
-      "evidence_commit": "7e8dc62931db71be5b9854e5662f2bcc4bf60d92",
+      "evidence_commit": "b1de572a1ac2eca76dae15f5b4d52ed014a05107",
       "whole_task_tests": "PARTIAL",
       "independent_acceptance": "NOT_RUN",
-      "remaining": "SQLite 仿真只证明接口语义。建设单一 Java Core 预算/权益/YC 权威并做 MySQL 实测。"
+      "remaining": "R11-01 ?????????????????????? Java Core ?????????? YC ???????????????????"
     },
     {
       "task_id": "OWNER-19",

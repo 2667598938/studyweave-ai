@@ -7,6 +7,7 @@
 - [77 项开发状态与代码证据](../project-management/c6/02-TASK-STATUS.json)
 - [职责登记](../project-management/c4/02-TASK-OWNERSHIP.json)及[文件归属](../project-management/c4/03-FILE-OWNERSHIP.md)
 - [历史工程交接](../project-management/c4/04-HANDOFF.md)及 [AI Gateway 交付](../c4-preparation/Codex/AI-GATEWAY-09.md)
+- [C6-00 合并回归证据](../project-management/c6/03-C6-00-MERGE-EVIDENCE.md)及 [R11 回执恢复](../project-management/c6/04-R11-GATEWAY-RECOVERY.md)
 
 ## 继承基线
 
@@ -21,4 +22,4 @@
 
 双亲合并 `a76eac6a0c911a07b57c2a40aa23083f2f2e70e5`，共同基线 `51fde7a0009908ce09ba416e2bf492981c486b8b`。源分支远端和本任务目录可验证。其它执行方未发布的本地工作树未暴露给本会话。当前由 Codex 在独立工作树写入统一分支，原分支成果不被覆盖。
 
-后续先处理 R11 发送结算回执、R10 计划容量、TX/EV 原子性与恢复，再按可验证技术依赖推进。每次实施前重核当前独立报告，不将历史分工、合成夹具、审核研究或测试样例当作生产授权。
+R11 已完成隔离回执恢复，正式 Core/YC 权威接线仍开放。后续先处理 R10 计划容量、TX/EV 原子性与恢复，再按可验证技术依赖推进。每次实施前重核当前独立报告，不将历史分工、合成夹具、审核研究或测试样例当作生产授权。
