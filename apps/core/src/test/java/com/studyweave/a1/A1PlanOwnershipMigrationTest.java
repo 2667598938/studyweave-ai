@@ -107,6 +107,36 @@ class A1PlanOwnershipMigrationTest {
         }
     }
 
+    @Test
+    void v17KeepsLegacyUnknownNonReplayableAndPreservesTerminalReceipts() throws Exception {
+        try (Schema schema = new Schema()) {
+            schema.migrateTo("16");
+            try (Connection connection = schema.connect(); Statement s = connection.createStatement()) {
+                s.executeUpdate("""
+                        INSERT INTO a1_auth_receipts
+                          (environment, request_key, request_id, command, state, result_code,
+                           original_http_status, created_at)
+                        VALUES
+                          ('migtest','legacy-unknown','00000000000000000000000001','register',
+                           'UNKNOWN',NULL,NULL,UTC_TIMESTAMP(6)),
+                          ('migtest','legacy-committed','00000000000000000000000002','register',
+                           'CREATED','CREATED',201,UTC_TIMESTAMP(6))
+                        """);
+            }
+            schema.migrateHead();
+            try (Connection connection = schema.connect(); Statement s = connection.createStatement()) {
+                assertThat(count(s, """
+                        SELECT COUNT(*) FROM a1_auth_receipts WHERE request_key='legacy-unknown'
+                        AND state='UNKNOWN' AND atomic_work=FALSE AND original_http_status IS NULL
+                        """)).isEqualTo(1);
+                assertThat(count(s, """
+                        SELECT COUNT(*) FROM a1_auth_receipts WHERE request_key='legacy-committed'
+                        AND state='CREATED' AND atomic_work=FALSE AND original_http_status=201
+                        """)).isEqualTo(1);
+            }
+        }
+    }
+
     // --------------------------------------------------------------- schema
 
     private static final class Schema implements AutoCloseable {

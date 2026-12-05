@@ -6,7 +6,8 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.TransactionDefinition;
-import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.support.TransactionSynchronization;
+import org.springframework.transaction.support.TransactionSynchronizationManager;
 import org.springframework.transaction.support.TransactionTemplate;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 
@@ -22,6 +23,7 @@ import java.util.HexFormat;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.function.Function;
 
 /**
  * AUTH-A1 email-OTP auth slice (C5 autonomous candidate implementation).
@@ -49,7 +51,6 @@ public class AuthService {
     // 5 issues per email per hour and 10 per day, 10 concurrent sessions,
     // normal session 24h absolute / 2h idle, keep-signed-in 30d / 7d.
     private static final Duration CHALLENGE_TTL = Duration.ofMinutes(5);
-    private static final Duration RESEND_DELAY = Duration.ofSeconds(60);
     private static final Duration PROOF_TTL = Duration.ofMinutes(10);
     private static final Duration REPLACEMENT_TTL = Duration.ofMinutes(10);
     private static final Duration SESSION_IDLE = Duration.ofHours(2);
@@ -70,11 +71,6 @@ public class AuthService {
     private final String environment;
     private final String pepper;
     private final Duration resendDelay;
-    /**
-     * Runs a single statement in its own transaction so a failed attempt counter
-     * survives the outer rollback (C5-A1-01). Spring's @Transactional cannot be
-     * used for this from inside the same bean: the self-call bypasses the proxy.
-     */
     private final TransactionTemplate independentTx;
 
     private record Proof(String emailDigest, String emailDisplay) {
@@ -118,13 +114,6 @@ public class AuthService {
 
     // ------------------------------------------------------------------ issue
 
-    /**
-     * Issue is deliberately NOT @Transactional. Holding one connection for the
-     * whole request made concurrent callers queue on a two-connection pool and
-     * turned a rate-limit rejection into a 500 (audit C5-R3-02). Each statement
-     * below is short and autocommits; the receipt row still records intent before
-     * any side effect, so a crash leaves a truthful UNKNOWN.
-     */
     public A1Dtos.IssueResponse issue(A1Dtos.IssueRequest req) {
         require(req != null, "INVALID_REQUEST", "body is required");
         require(req.email() != null && !req.email().isBlank(), "INVALID_REQUEST", "email is required");
@@ -137,15 +126,22 @@ public class AuthService {
         String email = normalizeEmail(req.email());
         String digest = sha256("email:" + email);
         String binding = requestDigest(email, req.purpose());
-        verifyBinding(req.requestKey(), "issue", binding);
+        return executeRequest(req.requestKey(), "issue", binding,
+                prior -> issue(req, email, digest, prior));
+    }
 
-        Optional<A1Dtos.IssueResponse> replay = replayIssue(req.requestKey());
-        if (replay.isPresent()) {
-            return replay.get();
+    private A1Dtos.IssueResponse issue(A1Dtos.IssueRequest req, String email, String digest,
+                                      ReceiptRow prior) {
+        if (prior.terminal()) {
+            return jdbc.queryForObject("""
+                    SELECT expires_at, resend_at FROM a1_email_challenges
+                    WHERE environment = ? AND id = ?
+                    """, (row, number) -> new A1Dtos.IssueResponse(prior.requestId(),
+                            prior.resultRef(), "ACCEPTED", toInstant(row.getObject("expires_at")),
+                            toInstant(row.getObject("resend_at"))), environment, prior.resultRef());
         }
-        beginReceipt(req.requestKey(), "issue", binding);
 
-        Instant now = Instant.now();
+        Instant now = Instant.now().truncatedTo(ChronoUnit.MICROS);
         // C5-R3-03: the cooldown check and the occupancy write run under the
         // same per-email row lock, so two concurrent requests cannot both pass.
         claimResendCooldown(digest, now);
@@ -175,11 +171,16 @@ public class AuthService {
                 sha256("otp:" + challengeId + ":" + code + ":" + pepper),
                 toDb(expiresAt), toDb(resendAt), toDb(now), req.requestKey());
 
-        // Simulated channel only: the code never leaves the process and is not logged.
-        mail.deliver(email, challengeId, code);
+        // Publish the in-memory test delivery only after the challenge is committed.
+        TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
+            @Override
+            public void afterCommit() {
+                mail.deliver(email, challengeId, code);
+            }
+        });
 
         A1Dtos.IssueResponse response = new A1Dtos.IssueResponse(
-                requestIdOf(req.requestKey()), challengeId, "ACCEPTED", expiresAt, resendAt);
+                prior.requestId(), challengeId, "ACCEPTED", expiresAt, resendAt);
         completeReceipt(req.requestKey(), "ACCEPTED", challengeId, "ACCEPTED", 202);
         return response;
     }
@@ -195,51 +196,30 @@ public class AuthService {
             return;
         }
         jdbc.update("""
-                INSERT IGNORE INTO a1_auth_resend_guards
+                INSERT INTO a1_auth_resend_guards
                   (environment, email_digest, purpose, last_issued_at)
                 VALUES (?,?,?,?)
+                ON DUPLICATE KEY UPDATE last_issued_at = a1_auth_resend_guards.last_issued_at
                 """, environment, emailDigest, "IDENTITY_DISCOVERY", toDb(Instant.EPOCH));
 
-        independentTx.executeWithoutResult(status -> {
-            List<Map<String, Object>> rows = jdbc.queryForList("""
-                    SELECT last_issued_at FROM a1_auth_resend_guards
-                    WHERE environment = ? AND email_digest = ? AND purpose = ?
-                    FOR UPDATE
-                    """, environment, emailDigest, "IDENTITY_DISCOVERY");
-            if (rows.isEmpty()) {
-                throw new IllegalStateException("resend guard row disappeared");
-            }
-            Instant last = toInstant(rows.get(0).get("last_issued_at"));
-            // EPOCH marks a never-issued address; it must not be compared as a
-            // real timestamp (1970 + 60s is always in the past anyway).
-            if (last.toEpochMilli() > 0 && now.isBefore(last.plus(resendDelay))) {
-                throw new A1Exception("RESEND_TOO_SOON",
-                        "a challenge was issued recently; retry after "
-                                + last.plus(resendDelay), 429);
-            }
-            jdbc.update("""
-                    UPDATE a1_auth_resend_guards SET last_issued_at = ?
-                    WHERE environment = ? AND email_digest = ? AND purpose = ?
-                    """, toDb(now), environment, emailDigest, "IDENTITY_DISCOVERY");
-        });
-    }
-
-    private Optional<A1Dtos.IssueResponse> replayIssue(String requestKey) {
-        return terminalReceipt(requestKey).map(r -> new A1Dtos.IssueResponse(
-                r.requestId(), r.resultRef(), "ACCEPTED",
-                Instant.now().plus(CHALLENGE_TTL), Instant.now().plus(RESEND_DELAY)));
+        Object stored = jdbc.queryForObject("""
+                SELECT last_issued_at FROM a1_auth_resend_guards
+                WHERE environment = ? AND email_digest = ? AND purpose = ?
+                FOR UPDATE
+                """, Object.class, environment, emailDigest, "IDENTITY_DISCOVERY");
+        Instant last = toInstant(stored);
+        if (last.isAfter(Instant.EPOCH) && now.isBefore(last.plus(resendDelay))) {
+            throw new A1Exception("RESEND_TOO_SOON", "a challenge was issued recently; retry after "
+                    + last.plus(resendDelay), 429);
+        }
+        jdbc.update("""
+                UPDATE a1_auth_resend_guards SET last_issued_at = ?
+                WHERE environment = ? AND email_digest = ? AND purpose = ?
+                """, toDb(now), environment, emailDigest, "IDENTITY_DISCOVERY");
     }
 
     // ------------------------------------------------------------------ verify
 
-    /**
-     * Verify is deliberately NOT @Transactional. C5-R3-01/02: the old version
-     * held an outer transaction and then opened a REQUIRES_NEW transaction for
-     * the failure counter, so a burst of wrong codes could exhaust the pool and
-     * leave the counter racing the success transition. Both transitions are now
-     * single conditional UPDATEs that arbitrate in the database, and each
-     * statement autocommits.
-     */
     public A1Dtos.VerifyResponse verify(String challengeId, A1Dtos.VerifyRequest req) {
         require(Ulid.isValid(challengeId), "INVALID_REQUEST", "challenge id is invalid");
         require(req != null && req.code() != null && req.code().matches("[0-9]{6}"),
@@ -248,17 +228,16 @@ public class AuthService {
                 "INVALID_REQUEST", "request_key is required");
 
         String binding = requestDigest(challengeId, req.code());
-        verifyBinding(req.requestKey(), "verify", binding);
+        return executeRequest(req.requestKey(), "verify", binding, prior -> verify(challengeId, req, prior));
+    }
 
-        Optional<A1Dtos.ReceiptResponse> replay = terminalReceipt(req.requestKey());
-        if (replay.isPresent() && "VERIFIED".equals(replay.get().state())) {
+    private A1Dtos.VerifyResponse verify(String challengeId, A1Dtos.VerifyRequest req, ReceiptRow prior) {
+        if (prior.terminal()) {
             // A1R9-10: replaying a verify must not hand out another proof.
             return new A1Dtos.VerifyResponse(
-                    replay.get().requestId(),
-                    replay.get().resultCode() == null ? "LOGIN" : replay.get().resultCode(),
+                    prior.requestId(), prior.resultCode() == null ? "LOGIN" : prior.resultCode(),
                     null, Instant.now().plus(PROOF_TTL));
         }
-        beginReceipt(req.requestKey(), "verify", binding);
 
         List<Map<String, Object>> rows = jdbc.queryForList("""
                 SELECT email_digest, email_display, code_hash, attempts, state, expires_at
@@ -327,7 +306,7 @@ public class AuthService {
         String next = existing ? "LOGIN" : "CONFIRM_CREATE_OR_BIND";
 
         A1Dtos.VerifyResponse response =
-                new A1Dtos.VerifyResponse(requestIdOf(req.requestKey()), next, proofRef, proofExpiry);
+                new A1Dtos.VerifyResponse(prior.requestId(), next, proofRef, proofExpiry);
         // result_ref must stay a 26-char ULID per the contract; the proof itself
         // is deliberately not persisted in the receipt.
         completeReceipt(req.requestKey(), "VERIFIED", challengeId, next, 200);
@@ -361,7 +340,6 @@ public class AuthService {
 
     // ------------------------------------------------------------------ register
 
-    @Transactional
     public A1Dtos.RegisterResponse register(A1Dtos.RegisterRequest req) {
         require(req != null, "INVALID_REQUEST", "body is required");
         require(req.requestKey() != null && req.requestKey().length() >= 16,
@@ -375,19 +353,18 @@ public class AuthService {
 
         String binding = requestDigest(req.proofRef(), req.termsVersion(),
                 req.privacyNoticeVersion(), req.confirmCreate());
-        verifyBinding(req.requestKey(), "register", binding);
+        return executeRequest(req.requestKey(), "register", binding, prior -> register(req, prior));
+    }
 
-        Optional<A1Dtos.ReceiptResponse> replay = terminalReceipt(req.requestKey());
-        if (replay.isPresent()) {
-            A1Dtos.ReceiptResponse r = replay.get();
-            boolean created = Integer.valueOf(201).equals(r.originalHttpStatus());
-            return new A1Dtos.RegisterResponse(r.requestId(),
+    private A1Dtos.RegisterResponse register(A1Dtos.RegisterRequest req, ReceiptRow prior) {
+        if (prior.terminal()) {
+            boolean created = Integer.valueOf(201).equals(prior.httpStatus());
+            return new A1Dtos.RegisterResponse(prior.requestId(),
                     created ? "CREATED" : "ALREADY_CREATED",
-                    "NOT_CREATED", r.resultRef(),
+                    created ? "NOT_CREATED" : "REAUTH_REQUIRED", prior.resultRef(),
                     created ? null : "reauth");
         }
 
-        beginReceipt(req.requestKey(), "register", binding);
         Proof proof = consumeProof(req.proofRef());
         // C5-R6-02: hold the identity namespace before the existence check, so
         // two different proofs for one address cannot both decide "no account".
@@ -395,10 +372,9 @@ public class AuthService {
 
         Optional<Identity> existing = identity(proof.emailDigest());
         if (existing.isPresent()) {
-            String requestId = requestIdOf(req.requestKey());
             completeReceipt(req.requestKey(), "ALREADY_CREATED",
                     existing.get().publicId(), "ALREADY_CREATED", 200);
-            return new A1Dtos.RegisterResponse(requestId, "ALREADY_CREATED",
+            return new A1Dtos.RegisterResponse(prior.requestId(), "ALREADY_CREATED",
                     "REAUTH_REQUIRED", existing.get().publicId(), "reauth");
         }
 
@@ -426,31 +402,30 @@ public class AuthService {
             // ALREADY_CREATED here used to commit the user row without any
             // identity, leaving an account that can neither log in nor register.
             throw new A1Exception("REGISTRATION_CONFLICT",
-                    "identity namespace changed concurrently; retry the request", 409);
+                    "identity namespace changed concurrently; submit a new request", 409);
         }
 
-        String requestId = requestIdOf(req.requestKey());
         completeReceipt(req.requestKey(), "CREATED", publicId, "CREATED", 201);
         enqueue("USER", publicId, 1, "USER_REGISTERED",
                 Map.of("user_id", publicId, "provider", PROVIDER));
-        return new A1Dtos.RegisterResponse(requestId, "CREATED", "NOT_CREATED", publicId, null);
+        return new A1Dtos.RegisterResponse(prior.requestId(), "CREATED", "NOT_CREATED", publicId, null);
     }
 
     // ------------------------------------------------------------------ login
 
-    @Transactional
     public LoginOutcome login(A1Dtos.LoginRequest req) {
         require(req != null && req.requestKey() != null && req.requestKey().length() >= 16,
                 "INVALID_REQUEST", "request_key is required");
 
         String binding = requestDigest(req.proofRef(), req.keepSignedIn());
-        verifyBinding(req.requestKey(), "login", binding);
+        return executeRequest(req.requestKey(), "login", binding, prior -> login(req, prior));
+    }
 
-        Optional<A1Dtos.ReceiptResponse> replay = terminalReceipt(req.requestKey());
-        if (replay.isPresent()) {
+    private LoginOutcome login(A1Dtos.LoginRequest req, ReceiptRow prior) {
+        if (prior.terminal()) {
             // A1R9-10: a replay must never mint a new session secret.
-            if ("REPLACEMENT_REQUIRED".equals(replay.get().state())) {
-                String digest = replay.get().resultRef();
+            if ("REPLACEMENT_REQUIRED".equals(prior.state())) {
+                String digest = prior.resultRef();
                 // C5-R5-05 / R6-04: only the digest is stored, so the raw ref
                 // cannot be read back. Re-arm the same intent with a fresh ref
                 // (single use, short lived, same account and identity) instead
@@ -458,14 +433,13 @@ public class AuthService {
                 requireReplacementIntentValid(digest);
                 String ref = rotateReplacementRef(req.requestKey(), digest);
                 return new LoginOutcome(new A1Dtos.LoginResponse(
-                        replay.get().requestId(), "REPLACEMENT_REQUIRED", ref,
+                        prior.requestId(), "REPLACEMENT_REQUIRED", ref,
                         sessionsForReplacement(sha256("replacement:" + ref))), null);
             }
             return new LoginOutcome(new A1Dtos.LoginResponse(
-                    replay.get().requestId(), "SESSION_CREATED", null, List.of()), null);
+                    prior.requestId(), "SESSION_CREATED", null, List.of()), null);
         }
 
-        beginReceipt(req.requestKey(), "login", binding);
         Proof proof = consumeProof(req.proofRef());
         Identity identity = identity(proof.emailDigest())
                 .orElseThrow(() -> new A1Exception("IDENTITY_NOT_FOUND",
@@ -498,11 +472,10 @@ public class AuthService {
                     VALUES (?,?,?,?,?, 'OPEN', ?, ?)
                     """, environment, replacementDigest, identity.userId(), identity.id(),
                     keep, toDb(now.plus(REPLACEMENT_TTL)), toDb(now));
-            String requestId = requestIdOf(req.requestKey());
             completeReceipt(req.requestKey(), "REPLACEMENT_REQUIRED",
                     replacementDigest, "REPLACEMENT_REQUIRED", 200);
             return new LoginOutcome(new A1Dtos.LoginResponse(
-                    requestId, "REPLACEMENT_REQUIRED", replacementRef,
+                    prior.requestId(), "REPLACEMENT_REQUIRED", replacementRef,
                     toSummaries(active, false)), null);
         }
 
@@ -524,12 +497,11 @@ public class AuthService {
         List<A1Dtos.SessionSummary> sessions = new ArrayList<>();
         sessions.add(new A1Dtos.SessionSummary(sessionId, now, idle, true));
 
-        String requestId = requestIdOf(req.requestKey());
         completeReceipt(req.requestKey(), "SESSION_CREATED", sessionId, "SESSION_CREATED", 200);
         enqueue("SESSION", sessionId, 1, "SESSION_CREATED",
                 Map.of("user_id", identity.publicId(), "strength", "EMAIL_LOW"));
         return new LoginOutcome(
-                new A1Dtos.LoginResponse(requestId, "SESSION_CREATED", null, sessions),
+                new A1Dtos.LoginResponse(prior.requestId(), "SESSION_CREATED", null, sessions),
                 secret);
     }
 
@@ -541,7 +513,6 @@ public class AuthService {
      * transaction. The intent is single-use and short-lived; cancelling simply
      * lets it expire and changes nothing.
      */
-    @Transactional
     public ReplacementOutcome replace(A1Dtos.ReplaceRequest req) {
         require(req != null, "INVALID_REQUEST", "body is required");
         require(req.replacementRef() != null && !req.replacementRef().isBlank(),
@@ -552,16 +523,16 @@ public class AuthService {
                 "INVALID_REQUEST", "request_key is required");
 
         String binding = requestDigest(req.replacementRef(), req.selectedSessionId());
-        verifyBinding(req.requestKey(), "replace", binding);
+        return executeRequest(req.requestKey(), "replace", binding, prior -> replace(req, prior));
+    }
 
-        Optional<A1Dtos.ReceiptResponse> replay = terminalReceipt(req.requestKey());
-        if (replay.isPresent()) {
+    private ReplacementOutcome replace(A1Dtos.ReplaceRequest req, ReceiptRow prior) {
+        if (prior.terminal()) {
             return new ReplacementOutcome(new A1Dtos.ReplaceResponse(
-                    replay.get().requestId(),
-                    replay.get().resultCode() == null ? "SESSION_CREATED" : replay.get().resultCode()),
+                    prior.requestId(),
+                    prior.resultCode() == null ? "SESSION_CREATED" : prior.resultCode()),
                     null, false);
         }
-        beginReceipt(req.requestKey(), "replace", binding);
 
         // C5-R6-04: the presented ref is converted to the stored digest before
         // any lookup, so the raw credential is never used as a database key.
@@ -640,14 +611,13 @@ public class AuthService {
                  WHERE environment = ? AND replacement_digest = ? AND state = 'OPEN'
                 """, toDb(now), environment, replacementDigest);
 
-        String requestId = requestIdOf(req.requestKey());
         completeReceipt(req.requestKey(), "SESSION_CREATED", sessionId, "SESSION_CREATED", 200);
         enqueue("SESSION", req.selectedSessionId(), 2, "SESSION_REVOKED",
                 Map.of("reason", "replaced"));
         enqueue("SESSION", sessionId, 1, "SESSION_CREATED",
                 Map.of("user_id", publicId, "strength", "EMAIL_LOW"));
         return new ReplacementOutcome(
-                new A1Dtos.ReplaceResponse(requestId, "SESSION_CREATED"), secret, keep);
+                new A1Dtos.ReplaceResponse(prior.requestId(), "SESSION_CREATED"), secret, keep);
     }
 
     public record ReplacementOutcome(A1Dtos.ReplaceResponse body,
@@ -710,24 +680,23 @@ public class AuthService {
 
     // ------------------------------------------------------------------ logout
 
-    @Transactional
     public A1Dtos.LogoutResponse logout(String cookieSecret, A1Dtos.LogoutRequest req) {
         require(req != null && req.requestKey() != null && req.requestKey().length() >= 16,
                 "INVALID_REQUEST", "request_key is required");
 
-        verifyBinding(req.requestKey(), "logout", requestDigest("logout"));
+        String binding = requestDigest("logout", cookieSecret);
+        return executeRequest(req.requestKey(), "logout", binding, prior -> logout(cookieSecret, req, prior));
+    }
 
-        Optional<A1Dtos.ReceiptResponse> replay = terminalReceipt(req.requestKey());
-        if (replay.isPresent()) {
-            return new A1Dtos.LogoutResponse(replay.get().requestId(),
-                    replay.get().resultCode() == null ? "ALREADY_REVOKED" : replay.get().resultCode());
+    private A1Dtos.LogoutResponse logout(String cookieSecret, A1Dtos.LogoutRequest req, ReceiptRow prior) {
+        if (prior.terminal()) {
+            return new A1Dtos.LogoutResponse(prior.requestId(),
+                    prior.resultCode() == null ? "ALREADY_REVOKED" : prior.resultCode());
         }
 
-        beginReceipt(req.requestKey(), "logout", requestDigest("logout"));
-        String requestId = requestIdOf(req.requestKey());
         if (cookieSecret == null || cookieSecret.isBlank()) {
             completeReceipt(req.requestKey(), "ALREADY_REVOKED", null, "ALREADY_REVOKED", 200);
-            return new A1Dtos.LogoutResponse(requestId, "ALREADY_REVOKED");
+            return new A1Dtos.LogoutResponse(prior.requestId(), "ALREADY_REVOKED");
         }
 
         String digest = sha256("session:" + cookieSecret);
@@ -751,7 +720,7 @@ public class AuthService {
             enqueue("SESSION", sessionId, 2, "SESSION_REVOKED",
                     Map.of("reason", "logout"));
         }
-        return new A1Dtos.LogoutResponse(requestId, state);
+        return new A1Dtos.LogoutResponse(prior.requestId(), state);
     }
 
     // ------------------------------------------------------------------ receipt
@@ -930,10 +899,12 @@ public class AuthService {
                 """, freshDigest, environment, currentDigest);
         require(rotated == 1, "REPLACEMENT_INVALID",
                 "replacement intent is no longer valid; authenticate again", 409);
-        jdbc.update("""
+        int receiptUpdated = jdbc.update("""
                 UPDATE a1_auth_receipts SET result_ref = ?
                  WHERE environment = ? AND request_key = ?
-                """, freshDigest, environment, requestKey);
+                   AND state = 'REPLACEMENT_REQUIRED' AND result_ref = ?
+                """, freshDigest, environment, requestKey, currentDigest);
+        if (receiptUpdated != 1) throw new IllegalStateException("replacement receipt changed");
         return fresh;
     }
 
@@ -968,14 +939,13 @@ public class AuthService {
         String digest = sha256("bucket:" + key);
         Instant windowEnd = windowStart.plus(window);
 
-        // INSERT IGNORE + conditional UPDATE instead of ON DUPLICATE KEY UPDATE:
-        // MariaDB raises "Record has changed since last read" for the upsert when
-        // two callers race, while two short autocommit statements serialize on the
-        // row lock and keep the cap exact on both MySQL and MariaDB.
+        // Acquire an exclusive lock even for an existing bucket. A shared lock
+        // from an ignored duplicate would need upgrading before the increment.
         jdbc.update("""
-                INSERT IGNORE INTO a1_auth_limit_buckets
+                INSERT INTO a1_auth_limit_buckets
                   (environment, bucket_digest, window_start, window_end, used, held, cap)
                 VALUES (?,?,?,?,0,0,?)
+                ON DUPLICATE KEY UPDATE used = a1_auth_limit_buckets.used
                 """, environment, digest, toDb(windowStart), toDb(windowEnd), cap);
 
         int bumped = jdbc.update("""
@@ -1001,46 +971,70 @@ public class AuthService {
                 version, eventType, json, toDb(Instant.now()));
     }
 
-    /**
-     * A receipt that reached a terminal state. An UNKNOWN row means a previous
-     * attempt did not finish, so it must not be replayed as if it were the answer
-     * (A1R9-08: UNKNOWN carries no original HTTP status, code or result ref).
-     */
-    private Optional<A1Dtos.ReceiptResponse> terminalReceipt(String requestKey) {
-        return receipt(requestKey).filter(r -> !"UNKNOWN".equals(r.state()));
-    }
-
     private record ReceiptRow(String requestId, String command, String state,
                               String resultRef, String resultCode, Integer httpStatus,
-                              String digest) {
+                              String digest, boolean atomicWork) {
+        boolean terminal() {
+            return !"UNKNOWN".equals(state);
+        }
+    }
+
+    private record RequestOutcome<T>(T body, A1Exception rejection) {
     }
 
     /**
-     * Record intent before doing any work, so a crash leaves a visible UNKNOWN.
-     * C5-TX-01/02 remain open: a true atomic claim with owner token, lease and
-     * failure classification needs its own receipt-state migration; changing
-     * the INSERT result handling without that would break legitimate retries
-     * after definitive 4xx failures in the non-transactional issue/verify
-     * flows. Do not pretend this is solved.
+     * Commit the intent first. The next transaction holds its row lock until
+     * both business effects and the terminal receipt commit. An available row
+     * lock plus an atomic UNKNOWN proves no prior business transaction committed.
      */
-    private void beginReceipt(String requestKey, String command, String digest) {
-        jdbc.update("""
-                INSERT IGNORE INTO a1_auth_receipts
-                  (environment, request_key, request_id, command, request_digest, state, created_at)
-                VALUES (?,?,?,?,?,'UNKNOWN',?)
-                """, environment, requestKey, Ulid.next(), command, digest, toDb(Instant.now()));
-    }
+    private <T> T executeRequest(String requestKey, String command, String digest,
+                                 Function<ReceiptRow, T> work) {
+        require(requestKey.length() <= 128, "INVALID_REQUEST", "request_key must be 16..128 chars");
+        if (receiptRow(requestKey, false).isEmpty()) {
+            try {
+                independentTx.executeWithoutResult(status -> jdbc.update("""
+                        INSERT INTO a1_auth_receipts
+                          (environment, request_key, request_id, command, request_digest,
+                           state, created_at, atomic_work)
+                        VALUES (?,?,?,?,?,'UNKNOWN',?,TRUE)
+                        """, environment, requestKey, Ulid.next(), command, digest, toDb(Instant.now())));
+            } catch (DuplicateKeyException alreadyClaimed) {
+                // The concurrent insert won. Binding and outcome are read under its row lock.
+            }
+        }
 
-    /**
-     * C5-TX-03: the authoritative request id is the one stored on the receipt.
-     * First responses and replays must expose the same value, so callers read
-     * it back after beginReceipt instead of minting a second ULID.
-     */
-    private String requestIdOf(String requestKey) {
-        return receiptRow(requestKey)
-                .orElseThrow(() -> new A1Exception("RECEIPT_NOT_FOUND",
-                        "receipt intent disappeared", 500))
-                .requestId();
+        RequestOutcome<T> result = independentTx.execute(status -> {
+            ReceiptRow row = receiptRow(requestKey, true).orElseThrow(
+                    () -> new IllegalStateException("receipt intent disappeared"));
+            verifyBinding(row, command, digest);
+            if ("REJECTED".equals(row.state())) {
+                throw new A1Exception(row.resultCode(), "request was rejected", row.httpStatus(), row.requestId());
+            }
+            if (row.terminal()) {
+                return new RequestOutcome<>(work.apply(row), null);
+            }
+            if (!row.atomicWork()) {
+                throw new A1Exception("REAUTH_REQUIRED", "outcome of the previous request is unknown", 409);
+            }
+
+            Object workStart = status.createSavepoint();
+            try {
+                return new RequestOutcome<>(work.apply(row), null);
+            } catch (A1Exception failure) {
+                if (failure.httpStatus() < 400 || failure.httpStatus() >= 500) throw failure;
+                // A wrong OTP consumes one legitimate attempt. Other known
+                // refusals discard intermediate changes before storing the outcome.
+                if (!("verify".equals(command) && "INVALID_CODE".equals(failure.code()))) {
+                    status.rollbackToSavepoint(workStart);
+                }
+                completeReceipt(requestKey, "REJECTED", null, failure.code(), failure.httpStatus());
+                A1Exception rejection = new A1Exception(failure.code(), failure.getMessage(),
+                        failure.httpStatus(), row.requestId());
+                return new RequestOutcome<>(null, rejection);
+            }
+        });
+        if (result.rejection() != null) throw result.rejection();
+        return result.body();
     }
 
     /**
@@ -1048,38 +1042,32 @@ public class AuthService {
      * key for a different command or body must fail loudly instead of returning
      * another request's outcome.
      */
-    private void verifyBinding(String requestKey, String command, String digest) {
-        receiptRow(requestKey).ifPresent(row -> {
-            if (!command.equals(row.command())) {
-                throw new A1Exception("COMMAND_MISMATCH",
-                        "request_key was used for a different command", 409);
-            }
-            if (row.digest() != null && !digest.equals(row.digest())) {
-                throw new A1Exception("IDEMPOTENCY_KEY_REUSED",
-                        "request_key was used with a different payload", 409);
-            }
-        });
+    private void verifyBinding(ReceiptRow row, String command, String digest) {
+        if (!command.equals(row.command())) {
+            throw new A1Exception("COMMAND_MISMATCH",
+                    "request_key was used for a different command", 409);
+        }
+        boolean legacyLogout = !row.atomicWork() && "logout".equals(command)
+                && requestDigest("logout").equals(row.digest());
+        if (row.digest() != null && !digest.equals(row.digest()) && !legacyLogout) {
+            throw new A1Exception("IDEMPOTENCY_KEY_REUSED",
+                    "request_key was used with a different payload", 409);
+        }
     }
 
-    private Optional<ReceiptRow> receiptRow(String requestKey) {
-        List<Map<String, Object>> rows = jdbc.queryForList("""
+    private Optional<ReceiptRow> receiptRow(String requestKey, boolean lock) {
+        String query = """
                 SELECT request_id, command, state, result_ref, result_code,
-                       original_http_status, request_digest
+                       original_http_status, request_digest, atomic_work
                 FROM a1_auth_receipts WHERE environment = ? AND request_key = ?
-                """, environment, requestKey);
-        if (rows.isEmpty()) {
-            return Optional.empty();
-        }
-        Map<String, Object> r = rows.get(0);
-        Number status = (Number) r.get("original_http_status");
-        return Optional.of(new ReceiptRow(
-                String.valueOf(r.get("request_id")),
-                String.valueOf(r.get("command")),
-                String.valueOf(r.get("state")),
-                (String) r.get("result_ref"),
-                (String) r.get("result_code"),
-                status == null ? null : status.intValue(),
-                (String) r.get("request_digest")));
+                """;
+        if (lock) query += "FOR UPDATE";
+        return jdbc.query(query, (row, number) -> new ReceiptRow(
+                row.getString("request_id"), row.getString("command"), row.getString("state"),
+                row.getString("result_ref"), row.getString("result_code"),
+                row.getObject("original_http_status", Integer.class),
+                row.getString("request_digest"), row.getBoolean("atomic_work")),
+                environment, requestKey).stream().findFirst();
     }
 
     /** Stable digest over the command inputs; order is fixed per call site. */
@@ -1094,30 +1082,18 @@ public class AuthService {
     /** Promote the intent row to its terminal outcome. */
     private void completeReceipt(String requestKey, String state,
                                  String resultRef, String resultCode, int httpStatus) {
-        jdbc.update("""
+        int changed = jdbc.update("""
                 UPDATE a1_auth_receipts
                 SET state = ?, result_ref = ?, result_code = ?, original_http_status = ?
-                WHERE environment = ? AND request_key = ?
+                WHERE environment = ? AND request_key = ? AND state = 'UNKNOWN' AND atomic_work = TRUE
                 """, state, resultRef, resultCode, httpStatus, environment, requestKey);
+        if (changed != 1) throw new IllegalStateException("receipt is no longer eligible for completion");
     }
 
     private Optional<A1Dtos.ReceiptResponse> receipt(String requestKey) {
-        List<Map<String, Object>> rows = jdbc.queryForList("""
-                SELECT request_id, command, state, result_ref, result_code, original_http_status
-                FROM a1_auth_receipts WHERE environment = ? AND request_key = ?
-                """, environment, requestKey);
-        if (rows.isEmpty()) {
-            return Optional.empty();
-        }
-        Map<String, Object> r = rows.get(0);
-        Number status = (Number) r.get("original_http_status");
-        return Optional.of(new A1Dtos.ReceiptResponse(
-                String.valueOf(r.get("request_id")),
-                String.valueOf(r.get("command")),
-                String.valueOf(r.get("state")),
-                (String) r.get("result_ref"),
-                (String) r.get("result_code"),
-                status == null ? null : status.intValue()));
+        return receiptRow(requestKey, false).map(row -> new A1Dtos.ReceiptResponse(
+                row.requestId(), row.command(), row.state(), row.terminal() ? row.resultRef() : null,
+                row.terminal() ? row.resultCode() : null, row.terminal() ? row.httpStatus() : null));
     }
 
     private static String normalizeEmail(String raw) {

@@ -11,10 +11,16 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.datasource.DataSourceUtils;
 import org.springframework.mock.web.MockHttpServletResponse;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
+import org.springframework.transaction.PlatformTransactionManager;
+import org.springframework.transaction.support.TransactionSynchronization;
+import org.springframework.transaction.support.TransactionSynchronizationManager;
 
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -25,6 +31,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatCode;
@@ -65,7 +72,16 @@ class A1FlowIntegrationTest {
     private OutboxRelay relay;
 
     @Autowired
-    private org.springframework.jdbc.core.JdbcTemplate jdbc;
+    private JdbcTemplate jdbc;
+
+    @Autowired
+    private AuthService auth;
+
+    @Autowired
+    private CsrfService csrfService;
+
+    @Autowired
+    private PlatformTransactionManager transactions;
 
     private static final String EMAIL =
             "it-" + UUID.randomUUID().toString().substring(0, 12) + "@example.com";
@@ -318,9 +334,8 @@ class A1FlowIntegrationTest {
     }
 
     /**
-     * A1R9-08: an UNKNOWN outcome must expose no original HTTP status, result code
-     * or result ref. The row is inserted directly because a real crash cannot be
-     * simulated in-process; the shape contract is what this asserts.
+     * A1R9-08: a legacy UNKNOWN exposes no outcome and cannot be replayed as
+     * an atomic intent without evidence about its original execution.
      */
     @Test
     @Order(7)
@@ -341,6 +356,12 @@ class A1FlowIntegrationTest {
         assertThat(body.get("result_code").isNull()).as("no result_code for UNKNOWN").isTrue();
         assertThat(body.get("original_http_status").isNull())
                 .as("no original status for UNKNOWN").isTrue();
+        A1Dtos.RegisterRequest sameKey = new A1Dtos.RegisterRequest(
+                "unused-proof", Ulid.next(), Ulid.next(), true, key);
+        assertThatThrownBy(() -> auth.register(sameKey))
+                .isInstanceOfSatisfying(A1Exception.class,
+                        error -> assertThat(error.code()).isEqualTo("REAUTH_REQUIRED"));
+        assertThat(auth.receiptFor(key).state()).isEqualTo("UNKNOWN");
     }
 
     /**
@@ -1133,6 +1154,161 @@ class A1FlowIntegrationTest {
         assertThat(receiptRequestId(verifyKey))
                 .as("verify response request_id is the receipt's authoritative id")
                 .isEqualTo(body(verified).get("request_id").asText());
+    }
+
+    @Test
+    void interruptedRegistrationBeforeCommitKeepsIntentAndAllowsSafeResume() {
+        String email = "tx-rollback-" + requestKey() + "@example.com";
+        A1Dtos.RegisterRequest request = registrationIntent(email);
+        AtomicBoolean connectionAborted = new AtomicBoolean();
+        AuthService interrupted = authAtReceiptCommit(request.requestKey(), new TransactionSynchronization() {
+            @Override
+            public void beforeCommit(boolean readOnly) {
+                try {
+                    DataSourceUtils.getConnection(jdbc.getDataSource()).abort(Runnable::run);
+                    connectionAborted.set(true);
+                } catch (SQLException failure) {
+                    throw new IllegalStateException("failed to interrupt the test connection", failure);
+                }
+            }
+        });
+
+        assertThatThrownBy(() -> interrupted.register(request)).isInstanceOf(RuntimeException.class);
+        assertThat(connectionAborted).isTrue();
+        A1Dtos.ReceiptResponse receipt = auth.receiptFor(request.requestKey());
+        assertThat(receipt.state()).isEqualTo("UNKNOWN");
+        assertThat(receipt.originalHttpStatus()).isNull();
+        assertThat(receipt.resultRef()).isNull();
+        assertThat(receipt.resultCode()).isNull();
+        assertThat(identityCount(email)).isZero();
+
+        A1Dtos.RegisterResponse recovered = auth.register(request);
+        assertThat(recovered.requestId()).isEqualTo(receipt.requestId());
+        assertThat(recovered.accountState()).isEqualTo("CREATED");
+        assertOneRegistration(email, recovered.userId());
+    }
+
+    @Test
+    void interruptedRegistrationAfterCommitReadsTheOriginalOutcome() {
+        String email = "tx-committed-" + requestKey() + "@example.com";
+        A1Dtos.RegisterRequest request = registrationIntent(email);
+        AuthService interrupted = authAtReceiptCommit(request.requestKey(), new TransactionSynchronization() {
+            @Override
+            public void afterCommit() {
+                throw new IllegalStateException("response lost after commit");
+            }
+        });
+
+        assertThatThrownBy(() -> interrupted.register(request)).hasMessage("response lost after commit");
+        A1Dtos.ReceiptResponse receipt = auth.receiptFor(request.requestKey());
+        assertThat(receipt.originalHttpStatus()).isEqualTo(201);
+        A1Dtos.RegisterResponse recovered = auth.register(request);
+        assertThat(recovered.requestId()).isEqualTo(receipt.requestId());
+        assertThat(recovered.userId()).isEqualTo(receipt.resultRef());
+        assertOneRegistration(email, recovered.userId());
+    }
+
+    @Test
+    void concurrentRegistrationForOneKeyCommitsOneResult() throws Exception {
+        String email = "tx-concurrent-" + requestKey() + "@example.com";
+        A1Dtos.RegisterRequest request = registrationIntent(email);
+        CountDownLatch firstBeforeCommit = new CountDownLatch(1);
+        CountDownLatch allowCommit = new CountDownLatch(1);
+        CountDownLatch secondStarted = new CountDownLatch(1);
+        AuthService first = authAtReceiptCommit(request.requestKey(), new TransactionSynchronization() {
+            @Override
+            public void beforeCommit(boolean readOnly) {
+                firstBeforeCommit.countDown();
+                try {
+                    if (!allowCommit.await(10, TimeUnit.SECONDS)) throw new IllegalStateException("commit wait timed out");
+                } catch (InterruptedException interrupted) {
+                    Thread.currentThread().interrupt();
+                    throw new IllegalStateException(interrupted);
+                }
+            }
+        });
+
+        try (ExecutorService executor = Executors.newFixedThreadPool(2)) {
+            Future<A1Dtos.RegisterResponse> original = executor.submit(() -> first.register(request));
+            Future<A1Dtos.RegisterResponse> duplicate;
+            try {
+                assertThat(firstBeforeCommit.await(10, TimeUnit.SECONDS)).isTrue();
+                duplicate = executor.submit(() -> {
+                    secondStarted.countDown();
+                    return auth.register(request);
+                });
+                assertThat(secondStarted.await(10, TimeUnit.SECONDS)).isTrue();
+                assertThat(auth.receiptFor(request.requestKey()).state()).isEqualTo("UNKNOWN");
+                assertThat(identityCount(email)).isZero();
+            } finally {
+                allowCommit.countDown();
+            }
+            A1Dtos.RegisterResponse committed = original.get(10, TimeUnit.SECONDS);
+            assertThat(duplicate.get(10, TimeUnit.SECONDS)).isEqualTo(committed);
+            assertOneRegistration(email, committed.userId());
+        }
+    }
+
+    @Test
+    void repeatedRejectedVerificationRecordsOneAttempt() throws Exception {
+        String email = "tx-rejected-" + requestKey() + "@example.com";
+        A1Dtos.IssueResponse issue = auth.issue(new A1Dtos.IssueRequest(email, "IDENTITY_DISCOVERY", requestKey()));
+        String wrongCode = "100000".equals(mail.latest(email).code()) ? "100001" : "100000";
+        String key = requestKey();
+        String payload = json.writeValueAsString(Map.of("code", wrongCode, "request_key", key));
+        List<String> responseRequestIds = new ArrayList<>();
+
+        for (int i = 0; i < 2; i++) {
+            MvcResult rejected = mvc.perform(post("/auth/email/challenges/" + issue.challengeId() + "/verify")
+                    .contentType(MediaType.APPLICATION_JSON).content(payload)).andReturn();
+            assertThat(status(rejected)).isEqualTo(401);
+            assertThat(body(rejected).get("code").asText()).isEqualTo("INVALID_CODE");
+            responseRequestIds.add(body(rejected).get("request_id").asText());
+        }
+
+        A1Dtos.ReceiptResponse receipt = auth.receiptFor(key);
+        assertThat(receipt.state()).isEqualTo("REJECTED");
+        assertThat(receipt.originalHttpStatus()).isEqualTo(401);
+        assertThat(receipt.resultCode()).isEqualTo("INVALID_CODE");
+        assertThat(responseRequestIds).containsExactly(receipt.requestId(), receipt.requestId());
+        assertThat(jdbc.queryForObject("""
+                SELECT attempts FROM a1_email_challenges WHERE environment = 'local' AND id = ?
+                """, Integer.class, issue.challengeId())).isEqualTo(1);
+    }
+
+    private A1Dtos.RegisterRequest registrationIntent(String email) {
+        A1Dtos.IssueResponse issue = auth.issue(new A1Dtos.IssueRequest(email, "IDENTITY_DISCOVERY", requestKey()));
+        A1Dtos.VerifyResponse proof = auth.verify(issue.challengeId(),
+                new A1Dtos.VerifyRequest(mail.latest(email).code(), requestKey()));
+        return new A1Dtos.RegisterRequest(proof.proofRef(), Ulid.next(), Ulid.next(), true, requestKey());
+    }
+
+    private AuthService authAtReceiptCommit(String key, TransactionSynchronization fault) {
+        JdbcTemplate instrumented = new JdbcTemplate(jdbc.getDataSource()) {
+            @Override
+            public int update(String sql, Object... args) {
+                int changed = super.update(sql, args);
+                if (sql.stripLeading().startsWith("UPDATE a1_auth_receipts") && key.equals(args[args.length - 1])) {
+                    TransactionSynchronizationManager.registerSynchronization(fault);
+                }
+                return changed;
+            }
+        };
+        return new AuthService(instrumented, mail, csrfService, transactions, "local", null, 0);
+    }
+
+    private int identityCount(String email) {
+        return jdbc.queryForObject("""
+                SELECT COUNT(*) FROM a1_login_identities WHERE environment = 'local' AND email_display = ?
+                """, Integer.class, email);
+    }
+
+    private void assertOneRegistration(String email, String userId) {
+        assertThat(identityCount(email)).isEqualTo(1);
+        assertThat(jdbc.queryForObject("""
+                SELECT COUNT(*) FROM a1_outbox
+                WHERE environment = 'local' AND aggregate_id = ? AND event_type = 'USER_REGISTERED'
+                """, Integer.class, userId)).isEqualTo(1);
     }
 
     @Test

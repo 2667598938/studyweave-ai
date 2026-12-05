@@ -21,8 +21,9 @@ public class A1ErrorHandler {
 
     @ExceptionHandler(A1Exception.class)
     public ResponseEntity<A1Dtos.ErrorResponse> onA1(A1Exception ex) {
+        String requestId = ex.requestId() == null ? Ulid.next() : ex.requestId();
         return ResponseEntity.status(ex.httpStatus())
-                .body(new A1Dtos.ErrorResponse(ex.code(), ex.getMessage(), Ulid.next()));
+                .body(new A1Dtos.ErrorResponse(ex.code(), ex.getMessage(), requestId));
     }
 
     /**
