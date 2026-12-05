@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS05-007,B01,0,45,45,建 4 个顶点结点,V=4,V=4,建 4 个顶点结点,STEPPABLE,DESIGN_TIMING
+AN-DS05-007,B02,45,90,45,插入 A→B：尾链、头链,arc1,arc1,插入 A→B：尾链、头链,STEPPABLE,DESIGN_TIMING
+AN-DS05-007,B03,90,135,45,插入 A→C：A 尾链延长,arc2,arc2,插入 A→C：A 尾链延长,STEPPABLE,DESIGN_TIMING
+AN-DS05-007,B04,135,180,45,插入 B→C：C 头链延长,arc3,arc3,插入 B→C：C 头链延长,STEPPABLE,DESIGN_TIMING
+AN-DS05-007,B05,180,225,45,插入 C→A：闭环,arc4,arc4,插入 C→A：闭环,STEPPABLE,DESIGN_TIMING
+AN-DS05-007,B06,225,270,45,每条弧一个结点,arcs=4,arcs=4,每条弧一个结点,STEPPABLE,DESIGN_TIMING
+AN-DS05-007,B07,270,315,45,查 A 的出边/入边,two chains,two chains,查 A 的出边/入边,STEPPABLE,DESIGN_TIMING
+AN-DS05-007,B08,315,360,45,总结 O(V+E),done,done,总结 O(V+E),STEPPABLE,DESIGN_TIMING

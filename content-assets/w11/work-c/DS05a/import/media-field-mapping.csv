@@ -1,0 +1,16 @@
+﻿mapping_id,media_type,source_contract,source_field,target_design_field,target_runtime_field,transform,required,status,note
+MFM-DS05-001,ANIMATION,media/design.md 动画卡,编号,animations/animation-index.csv: animation_id,scene_id/component_id,AN-DS05-00x；legacy 空,是,MAPPED,旧 DS05 无正式媒体卡，本包为预设计
+MFM-DS05-002,ANIMATION,media/design.md 动画卡,状态变量,props.state[],steps[].state,补类型/初值/范围,是,PROVISIONAL,子结构未冻结
+MFM-DS05-003,ANIMATION,media/design.md 动画卡,图层,props.layers[],props.layers[],layer_id/z_index/visible,是,PROVISIONAL,schema 未冻结
+MFM-DS05-004,ANIMATION,media/design.md 动画卡,交互,props.interaction[],steps[].interaction,correct/wrong/lock,是,PROVISIONAL,协议未冻结
+MFM-DS05-005,EXPERIMENT,media/design.md 实验卡,参数,props.parameters[],props.parameters[],name/unit/min/max/default,是,PROVISIONAL,参数 schema 未冻结
+MFM-DS05-006,EXPERIMENT,media/design.md 实验卡,参考用例,reference_case_id,props.reference_case_id,登记 RC-DS05-xxx,是,MAPPED,NOT_REVIEWED
+MFM-DS05-007,EXPERIMENT,media/design.md 实验卡,验证要求,validation_requirement_id,software_acceptance,VR-DS05-xxx,是,MAPPED,NOT_RUN
+MFM-DS05-008,VIDEO,media/design.md 视频卡,脚本/时间码,videos/scripts,无运行时组件,设计时间,是,MAPPED,非实测
+MFM-DS05-009,VIDEO,media/design.md 视频卡,字幕,videos/subtitles,无运行时组件,SRT/VTT 8 cue,是,MAPPED,设计时间
+MFM-DS05-010,QUESTION,questions.csv,题目 ID,questions-revised.jsonl,无运行时组件,保留原 ID，修订 -R2,是,MAPPED,不覆盖原题
+MFM-DS05-011,QUESTION,answers.json,rubric,rubrics.jsonl,无运行时组件,归一化 10 分制,是,MAPPED,总分=10
+MFM-DS05-012,QUESTION,questions.csv,曝光,assessment/*.jsonl,无运行时组件,前测/练习/独立/迁移/延迟,是,MAPPED,用后锁定
+MFM-DS05-013,GRAPH,graph/edges.csv,edge_type,relation_code,无运行时组件,中文→代码,是,MAPPED,补方向/强度
+MFM-DS05-014,GRAPH,graph/edges.csv,note,rationale,无运行时组件,原样保留,是,MAPPED,证据不足标 MEDIUM
+MFM-DS05-015,FORMULA,formula/*,公式文本,formula_refs,props.formula_refs,只引用，不复制,是,MAPPED,Work B 未推送

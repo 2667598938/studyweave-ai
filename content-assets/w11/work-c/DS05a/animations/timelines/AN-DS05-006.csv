@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS05-006,B01,0,45,45,建 4 个头结点,heads,heads,建 4 个头结点,STEPPABLE,DESIGN_TIMING
+AN-DS05-006,B02,45,90,45,AB 加入 A、B 链,2 nodes,2 nodes,AB 加入 A、B 链,STEPPABLE,DESIGN_TIMING
+AN-DS05-006,B03,90,135,45,AC、BC 加入,4 nodes,4 nodes,AC、BC 加入,STEPPABLE,DESIGN_TIMING
+AN-DS05-006,B04,135,180,45,CD 加入,6 nodes,6 nodes,CD 加入,STEPPABLE,DESIGN_TIMING
+AN-DS05-006,B05,180,225,45,无向共 2E=8,8 nodes,8 nodes,无向共 2E=8,STEPPABLE,DESIGN_TIMING
+AN-DS05-006,B06,225,270,45,"查 A 的邻居：B,C",O(deg),O(deg),"查 A 的邻居：B,C",STEPPABLE,DESIGN_TIMING
+AN-DS05-006,B07,270,315,45,查边 AB：沿链,O(deg),O(deg),查边 AB：沿链,STEPPABLE,DESIGN_TIMING
+AN-DS05-006,B08,315,360,45,有向只存一次,E nodes,E nodes,有向只存一次,STEPPABLE,DESIGN_TIMING

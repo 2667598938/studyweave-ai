@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS05-004,B01,0,45,45,无向图 A-B-C 连通,component1,component1,无向图 A-B-C 连通,STEPPABLE,DESIGN_TIMING
+AN-DS05-004,B02,45,90,45,D 孤立成第二分量,components=2,components=2,D 孤立成第二分量,STEPPABLE,DESIGN_TIMING
+AN-DS05-004,B03,90,135,45,切换有向图,directed,directed,切换有向图,STEPPABLE,DESIGN_TIMING
+AN-DS05-004,B04,135,180,45,A→B→C→A 互相可达,strong,strong,A→B→C→A 互相可达,STEPPABLE,DESIGN_TIMING
+AN-DS05-004,B05,180,225,45,D 与环不互达,not strong,not strong,D 与环不互达,STEPPABLE,DESIGN_TIMING
+AN-DS05-004,B06,225,270,45,"强连通分量 {A,B,C}、{D}",SCC,SCC,"强连通分量 {A,B,C}、{D}",STEPPABLE,DESIGN_TIMING
+AN-DS05-004,B07,270,315,45,对照单向链 A→B→C,not strong,not strong,对照单向链 A→B→C,STEPPABLE,DESIGN_TIMING
+AN-DS05-004,B08,315,360,45,总结双向可达,done,done,总结双向可达,STEPPABLE,DESIGN_TIMING

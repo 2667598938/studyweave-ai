@@ -1,0 +1,313 @@
+{
+ "schema": "w11a-ds05-reference-cases/v1",
+ "cases": [
+  {
+   "case_id": "RC-DS05-001-1",
+   "experiment_id": "EX-DS05-001",
+   "knowledge_id": "K-DS05-001",
+   "case_type": "REFERENCE",
+   "inputs": "4,4,1",
+   "expected": "无向，简单",
+   "derivation": "undirected edge={u,v}; directed arc=(u,v); simple if no loop/multi",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS05-001-2",
+   "experiment_id": "EX-DS05-001",
+   "knowledge_id": "K-DS05-001",
+   "case_type": "REFERENCE",
+   "inputs": "4,4,2",
+   "expected": "有向，简单",
+   "derivation": "undirected edge={u,v}; directed arc=(u,v); simple if no loop/multi",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS05-001-3",
+   "experiment_id": "EX-DS05-001",
+   "knowledge_id": "K-DS05-001",
+   "case_type": "REFERENCE",
+   "inputs": "3,4,2",
+   "expected": "有平行边，非简单",
+   "derivation": "undirected edge={u,v}; directed arc=(u,v); simple if no loop/multi",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS05-001-4",
+   "experiment_id": "EX-DS05-001",
+   "knowledge_id": "K-DS05-001",
+   "case_type": "BOUNDARY",
+   "inputs": "自环使图非简单；空图 |E|=0 仍是图。",
+   "expected": "按指导书边界规则拒绝或单独处理",
+   "derivation": "undirected edge={u,v}; directed arc=(u,v); simple if no loop/multi",
+   "source": "INTERNAL_RECONSTRUCT",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS05-002-1",
+   "experiment_id": "EX-DS05-002",
+   "knowledge_id": "K-DS05-002",
+   "case_type": "REFERENCE",
+   "inputs": "4,4,1",
+   "expected": "8",
+   "derivation": "undirected: sum deg=2m; directed: sum out=sum in=m",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS05-002-2",
+   "experiment_id": "EX-DS05-002",
+   "knowledge_id": "K-DS05-002",
+   "case_type": "REFERENCE",
+   "inputs": "5,6,1",
+   "expected": "12",
+   "derivation": "undirected: sum deg=2m; directed: sum out=sum in=m",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS05-002-3",
+   "experiment_id": "EX-DS05-002",
+   "knowledge_id": "K-DS05-002",
+   "case_type": "REFERENCE",
+   "inputs": "4,4,2",
+   "expected": "出4/入4",
+   "derivation": "undirected: sum deg=2m; directed: sum out=sum in=m",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS05-002-4",
+   "experiment_id": "EX-DS05-002",
+   "knowledge_id": "K-DS05-002",
+   "case_type": "BOUNDARY",
+   "inputs": "孤立点度为 0；空图度和 0。",
+   "expected": "按指导书边界规则拒绝或单独处理",
+   "derivation": "undirected: sum deg=2m; directed: sum out=sum in=m",
+   "source": "INTERNAL_RECONSTRUCT",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS05-003-1",
+   "experiment_id": "EX-DS05-003",
+   "knowledge_id": "K-DS05-003",
+   "case_type": "REFERENCE",
+   "inputs": "4,3,1",
+   "expected": "简单路径",
+   "derivation": "walk: v0,e1,v1...; simple: vertices distinct; cycle: v0=vk",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS05-003-2",
+   "experiment_id": "EX-DS05-003",
+   "knowledge_id": "K-DS05-003",
+   "case_type": "REFERENCE",
+   "inputs": "4,3,2",
+   "expected": "简单回路",
+   "derivation": "walk: v0,e1,v1...; simple: vertices distinct; cycle: v0=vk",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS05-003-3",
+   "experiment_id": "EX-DS05-003",
+   "knowledge_id": "K-DS05-003",
+   "case_type": "REFERENCE",
+   "inputs": "4,3,3",
+   "expected": "有重复，非简单",
+   "derivation": "walk: v0,e1,v1...; simple: vertices distinct; cycle: v0=vk",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS05-003-4",
+   "experiment_id": "EX-DS05-003",
+   "knowledge_id": "K-DS05-003",
+   "case_type": "BOUNDARY",
+   "inputs": "长度 0 的路径只有一个顶点；自环是长度 1 的回路。",
+   "expected": "按指导书边界规则拒绝或单独处理",
+   "derivation": "walk: v0,e1,v1...; simple: vertices distinct; cycle: v0=vk",
+   "source": "INTERNAL_RECONSTRUCT",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS05-004-1",
+   "experiment_id": "EX-DS05-004",
+   "knowledge_id": "K-DS05-004",
+   "case_type": "REFERENCE",
+   "inputs": "4,4,1",
+   "expected": "无向 2 分量",
+   "derivation": "undirected: BFS/DFS reach; directed: reach both ways for strong",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS05-004-2",
+   "experiment_id": "EX-DS05-004",
+   "knowledge_id": "K-DS05-004",
+   "case_type": "REFERENCE",
+   "inputs": "4,4,2",
+   "expected": "有向 2 SCC",
+   "derivation": "undirected: BFS/DFS reach; directed: reach both ways for strong",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS05-004-3",
+   "experiment_id": "EX-DS05-004",
+   "knowledge_id": "K-DS05-004",
+   "case_type": "REFERENCE",
+   "inputs": "3,3,2",
+   "expected": "单向链，非强连通",
+   "derivation": "undirected: BFS/DFS reach; directed: reach both ways for strong",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS05-004-4",
+   "experiment_id": "EX-DS05-004",
+   "knowledge_id": "K-DS05-004",
+   "case_type": "BOUNDARY",
+   "inputs": "单点图连通且强连通；空图无分量定义需约定。",
+   "expected": "按指导书边界规则拒绝或单独处理",
+   "derivation": "undirected: BFS/DFS reach; directed: reach both ways for strong",
+   "source": "INTERNAL_RECONSTRUCT",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS05-005-1",
+   "experiment_id": "EX-DS05-005",
+   "knowledge_id": "K-DS05-005",
+   "case_type": "REFERENCE",
+   "inputs": "4,4,1",
+   "expected": "8 个 1，对称",
+   "derivation": "A[i][j]=1 if edge; undirected set both; weight or INF",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS05-005-2",
+   "experiment_id": "EX-DS05-005",
+   "knowledge_id": "K-DS05-005",
+   "case_type": "REFERENCE",
+   "inputs": "4,4,2",
+   "expected": "4 个 1，有向",
+   "derivation": "A[i][j]=1 if edge; undirected set both; weight or INF",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS05-005-3",
+   "experiment_id": "EX-DS05-005",
+   "knowledge_id": "K-DS05-005",
+   "case_type": "REFERENCE",
+   "inputs": "5,6,1",
+   "expected": "12 个 1，无向",
+   "derivation": "A[i][j]=1 if edge; undirected set both; weight or INF",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS05-005-4",
+   "experiment_id": "EX-DS05-005",
+   "knowledge_id": "K-DS05-005",
+   "case_type": "BOUNDARY",
+   "inputs": "无自环时对角线 0；带权无边用 INF。",
+   "expected": "按指导书边界规则拒绝或单独处理",
+   "derivation": "A[i][j]=1 if edge; undirected set both; weight or INF",
+   "source": "INTERNAL_RECONSTRUCT",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS05-006-1",
+   "experiment_id": "EX-DS05-006",
+   "knowledge_id": "K-DS05-006",
+   "case_type": "REFERENCE",
+   "inputs": "4,4,1",
+   "expected": "8 节点",
+   "derivation": "heads[v] -> list of neighbors; undirected insert twice",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS05-006-2",
+   "experiment_id": "EX-DS05-006",
+   "knowledge_id": "K-DS05-006",
+   "case_type": "REFERENCE",
+   "inputs": "4,4,2",
+   "expected": "4 节点（有向）",
+   "derivation": "heads[v] -> list of neighbors; undirected insert twice",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS05-006-3",
+   "experiment_id": "EX-DS05-006",
+   "knowledge_id": "K-DS05-006",
+   "case_type": "REFERENCE",
+   "inputs": "5,6,1",
+   "expected": "12 节点",
+   "derivation": "heads[v] -> list of neighbors; undirected insert twice",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS05-006-4",
+   "experiment_id": "EX-DS05-006",
+   "knowledge_id": "K-DS05-006",
+   "case_type": "BOUNDARY",
+   "inputs": "孤立点头指针为空；无向自环需约定存一次或两次。",
+   "expected": "按指导书边界规则拒绝或单独处理",
+   "derivation": "heads[v] -> list of neighbors; undirected insert twice",
+   "source": "INTERNAL_RECONSTRUCT",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS05-007-1",
+   "experiment_id": "EX-DS05-007",
+   "knowledge_id": "K-DS05-007",
+   "case_type": "REFERENCE",
+   "inputs": "4,4",
+   "expected": "4 弧结点",
+   "derivation": "arc={tail,head,hlink,tlink}; vertex={firstin,firstout}",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS05-007-2",
+   "experiment_id": "EX-DS05-007",
+   "knowledge_id": "K-DS05-007",
+   "case_type": "REFERENCE",
+   "inputs": "5,6",
+   "expected": "6 弧结点",
+   "derivation": "arc={tail,head,hlink,tlink}; vertex={firstin,firstout}",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS05-007-3",
+   "experiment_id": "EX-DS05-007",
+   "knowledge_id": "K-DS05-007",
+   "case_type": "REFERENCE",
+   "inputs": "3,3",
+   "expected": "3 弧结点",
+   "derivation": "arc={tail,head,hlink,tlink}; vertex={firstin,firstout}",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS05-007-4",
+   "experiment_id": "EX-DS05-007",
+   "knowledge_id": "K-DS05-007",
+   "case_type": "BOUNDARY",
+   "inputs": "孤立点 firstin/firstout 为空；无向图不直接用十字链表。",
+   "expected": "按指导书边界规则拒绝或单独处理",
+   "derivation": "arc={tail,head,hlink,tlink}; vertex={firstin,firstout}",
+   "source": "INTERNAL_RECONSTRUCT",
+   "review": "NOT_REVIEWED"
+  }
+ ]
+}

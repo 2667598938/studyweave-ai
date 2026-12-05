@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS05-001,B01,0,45,45,无向图：AB 无箭头,undirected,undirected,无向图：AB 无箭头,STEPPABLE,DESIGN_TIMING
+AN-DS05-001,B02,45,90,45,沿 AB 双向可走,A↔B,A↔B,沿 AB 双向可走,STEPPABLE,DESIGN_TIMING
+AN-DS05-001,B03,90,135,45,有向图：A→B 单向,directed,directed,有向图：A→B 单向,STEPPABLE,DESIGN_TIMING
+AN-DS05-001,B04,135,180,45,只能 A 到 B,A→B only,A→B only,只能 A 到 B,STEPPABLE,DESIGN_TIMING
+AN-DS05-001,B05,180,225,45,切换边 AB 方向,B→A,B→A,切换边 AB 方向,STEPPABLE,DESIGN_TIMING
+AN-DS05-001,B06,225,270,45,平行边/自环标记,multi/self,multi/self,平行边/自环标记,STEPPABLE,DESIGN_TIMING
+AN-DS05-001,B07,270,315,45,简单图判定,simple,simple,简单图判定,STEPPABLE,DESIGN_TIMING
+AN-DS05-001,B08,315,360,45,总结：有序对 vs 无序对,done,done,总结：有序对 vs 无序对,STEPPABLE,DESIGN_TIMING

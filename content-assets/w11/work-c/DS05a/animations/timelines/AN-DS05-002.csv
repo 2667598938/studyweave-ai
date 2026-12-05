@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS05-002,B01,0,45,45,逐点标度：A2 B2 C3 D1,degrees,degrees,逐点标度：A2 B2 C3 D1,STEPPABLE,DESIGN_TIMING
+AN-DS05-002,B02,45,90,45,累加度和 8,sum=8,sum=8,累加度和 8,STEPPABLE,DESIGN_TIMING
+AN-DS05-002,B03,90,135,45,对照 2E=8,2E,2E,对照 2E=8,STEPPABLE,DESIGN_TIMING
+AN-DS05-002,B04,135,180,45,切换到有向图,directed,directed,切换到有向图,STEPPABLE,DESIGN_TIMING
+AN-DS05-002,B05,180,225,45,"标出度：A2,B1,C1,D0",out,out,"标出度：A2,B1,C1,D0",STEPPABLE,DESIGN_TIMING
+AN-DS05-002,B06,225,270,45,"标入度：A0,B1,C1,D1",in,in,"标入度：A0,B1,C1,D1",STEPPABLE,DESIGN_TIMING
+AN-DS05-002,B07,270,315,45,出度和=入度和=4,E,E,出度和=入度和=4,STEPPABLE,DESIGN_TIMING
+AN-DS05-002,B08,315,360,45,总结握手定理,done,done,总结握手定理,STEPPABLE,DESIGN_TIMING

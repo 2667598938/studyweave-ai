@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS05-005,B01,0,45,45,初始化 4×4 零矩阵,zeros,zeros,初始化 4×4 零矩阵,STEPPABLE,DESIGN_TIMING
+AN-DS05-005,B02,45,90,45,AB 置 1，对称置 BA,A[0][1]=A[1][0]=1,A[0][1]=A[1][0]=1,AB 置 1，对称置 BA,STEPPABLE,DESIGN_TIMING
+AN-DS05-005,B03,90,135,45,AC、BC、CD 置 1,edges,edges,AC、BC、CD 置 1,STEPPABLE,DESIGN_TIMING
+AN-DS05-005,B04,135,180,45,无向矩阵对称,symmetric,symmetric,无向矩阵对称,STEPPABLE,DESIGN_TIMING
+AN-DS05-005,B05,180,225,45,查 AB O(1),A[0][1],A[0][1],查 AB O(1),STEPPABLE,DESIGN_TIMING
+AN-DS05-005,B06,225,270,45,遍历 A 的邻居 O(4),row scan,row scan,遍历 A 的邻居 O(4),STEPPABLE,DESIGN_TIMING
+AN-DS05-005,B07,270,315,45,有向图只置单向,asymmetric,asymmetric,有向图只置单向,STEPPABLE,DESIGN_TIMING
+AN-DS05-005,B08,315,360,45,空间 16,done,done,空间 16,STEPPABLE,DESIGN_TIMING
