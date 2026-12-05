@@ -1,0 +1,5 @@
+﻿finding_id,severity,area,finding,evidence,action
+F-OS02-REC-01,P0,CLAIM,W01c README 声称 18 条公式，但包内无 formula/formulas.json；实际公式正文在 Work B W02/W02b/W02c（15+15+15=45 条）。,"W01c 124 files / 906,069 B；Work B 45 labels",以 Work B 45 条为准，W01c 的 18 条只能作旧口径对照
+F-OS02-REC-02,P0,SOURCE,Work A 审计的 18 条旧公式全部无 source_refs/source_id 字段。,W01A-AUD-022..039,按 Work B 45 条重挂来源，旧 18 条逐条映射
+F-OS02-REC-03,P1,COVERAGE,18 条旧公式均能在 Work B 45 条中找到同名 label；但不能据此认为 45 条已被旧包覆盖。,18/18 exact label match; 45 total,W01c 需补 27 条新公式的展示/题目关联
+F-OS02-REC-04,P1,SCOPE,Work A 对 K-OS02-006、009b、014b、015 等条目存在 UNRESOLVED 来源线索；Work B 的 source_refs 也不能自动升级为独立审核。,W01A-AUD-026/031/037/038,保留 RESEARCH_ONLY；补正文级 locator 后再升级

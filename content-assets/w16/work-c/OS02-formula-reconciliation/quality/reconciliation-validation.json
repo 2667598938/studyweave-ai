@@ -1,0 +1,69 @@
+{
+ "schema": "w16-os02-formula-reconciliation/v1",
+ "total": 10,
+ "pass": 10,
+ "fail": 0,
+ "checks": [
+  {
+   "check_id": "LEGACY18",
+   "description": "旧审计公式 18 条",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "WORKB45",
+   "description": "Work B 公式 45 条",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "LABELS",
+   "description": "45 条 label 唯一",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "MATCH18",
+   "description": "旧 18 条均有 Work B 同名 label",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "NOFORMULA",
+   "description": "W01c 包内无 formula 文件",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "SOURCE0",
+   "description": "旧 18 条 source 字段为 0",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "P15",
+   "description": "15 个知识点均有 Work B 公式",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "REF",
+   "description": "45 条 Work B 公式均有 source_refs 字段",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "STATUS",
+   "description": "旧包不冒充已验收",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "MAIN",
+   "description": "基准 main 未修改",
+   "result": "PASS",
+   "detail": ""
+  }
+ ],
+ "status": "RECONCILIATION_ONLY / NOT_REVIEWED / NOT_IMPORTABLE"
+}

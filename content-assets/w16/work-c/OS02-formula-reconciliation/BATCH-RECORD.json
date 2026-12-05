@@ -1,0 +1,55 @@
+{
+ "schema": "studyweave-batch-record/v1",
+ "batch": "W16",
+ "subject": "OS02-formula-reconciliation",
+ "scope": "K-OS02-001..015 formula claims",
+ "producer": "Doubao-Work-C",
+ "base_commit": "08449e5cb1e7a3bd33598e3d66a16cf44fdaaff6",
+ "branch": "content/w16-c-os02-formula-reconciliation",
+ "delivery_root": "content-assets/w16/work-c/OS02-formula-reconciliation",
+ "file_count_manifest": 0,
+ "total_bytes_manifest": 0,
+ "actual_quantities": {
+  "knowledge_points": 15,
+  "legacy_formulas": 18,
+  "workb_formulas": 45,
+  "legacy_mapped": 18,
+  "legacy_source_field_zero": 18,
+  "findings": 4,
+  "backlog_items": 4,
+  "validation_checks": 10
+ },
+ "completed_tasks": [
+  "旧 18 条审计公式清点",
+  "Work B 45 条公式清单",
+  "18/18 同名映射",
+  "15 点公式覆盖",
+  "4 条对账发现"
+ ],
+ "unfinished_tasks": [
+  "45 条公式逐条来源/独立复核",
+  "W01c 旧 18 条差异说明",
+  "60 题公式引用核对",
+  "导入契约"
+ ],
+ "pending_review": [
+  "18 条旧映射",
+  "45 条 Work B 公式",
+  "4 条发现"
+ ],
+ "dependency_gaps": [
+  "Work B 公式 RESEARCH_ONLY",
+  "W01c 旧包无 formula 文件",
+  "独立审核未分配",
+  "导入契约未冻结"
+ ],
+ "validation": {
+  "file": "quality/reconciliation-validation.json",
+  "total": 10,
+  "passed": 10,
+  "failed": 0,
+  "scope": "公式对账一致性；不含学科验收"
+ },
+ "status": "RECONCILIATION_ONLY / NOT_REVIEWED / NOT_IMPORTABLE",
+ "next_batch": "W17：OS02 题目-公式引用核对"
+}
