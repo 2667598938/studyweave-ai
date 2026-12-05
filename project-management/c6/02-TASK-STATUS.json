@@ -138,20 +138,24 @@
       "state": "PARTIAL_IMPLEMENTATION",
       "code_sources": [
         "apps/core/src/main/java/com/studyweave/a1/AuthService.java",
+        "apps/core/src/main/java/com/studyweave/a1/AuthFlowService.java",
+        "apps/core/src/main/java/com/studyweave/a1/web/AuthController.java",
         "apps/core/src/main/java/com/studyweave/a1/OutboxRelay.java",
         "apps/core/src/main/resources/db/migration-a1/V17__a1_atomic_receipt_intent.sql",
         "apps/core/src/main/resources/db/migration-a1/V18__a1_scoped_event_projection.sql",
+        "apps/core/src/main/resources/db/migration-a1/V21__a1_auth_receipt_flow_scope.sql",
         "apps/web/src/views/AuthView.vue"
       ],
       "test_sources": [
         "apps/core/src/test/java/com/studyweave/a1/A1FlowIntegrationTest.java",
+        "apps/core/src/test/java/com/studyweave/a1/A1BrowserBindingIntegrationTest.java",
         "apps/core/src/test/java/com/studyweave/a1/A1OutboxProjectionIntegrationTest.java",
         "apps/core/src/test/java/com/studyweave/a1/A1PlanOwnershipMigrationTest.java"
       ],
-      "evidence_commit": "4b356b533a9dc5cec16a6a0f1292c7244b1c92aa",
+      "evidence_commit": "8198758d8a4f4a8d1b5f2312269c3577d86177a8",
       "whole_task_tests": "PARTIAL",
       "independent_acceptance": "NOT_RUN",
-      "remaining": "C5-TX 回执与 C5-EV 事件投影已在隔离 MySQL 开发自测。AUTH-A1 原合同闭环及独立验收待执行。详见 project-management/c6/06-C5-TX-AUTH-RECEIPTS.md 与 project-management/c6/07-C5-EV-EVENT-PROJECTION.md。"
+      "remaining": "原浏览器回执与凭据绑定已通过隔离 MySQL 和 Chrome 开发自测。前端超时后的稳定请求键与回执查询、真实邮件渠道、正式 HTTPS Cookie 配置及独立验收仍待完成。详见 project-management/c6/11-C5-A1-BROWSER-BINDING.md。"
     },
     {
       "task_id": "AUTH-A2-3-STEPUP",
