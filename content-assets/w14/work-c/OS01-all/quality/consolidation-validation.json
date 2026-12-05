@@ -1,0 +1,87 @@
+{
+ "schema": "w14c-os01-consolidation/v1",
+ "total": 13,
+ "pass": 13,
+ "fail": 0,
+ "checks": [
+  {
+   "check_id": "K10",
+   "description": "10 个知识点唯一",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "PACK2",
+   "description": "2 个 pack 覆盖 5/5",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "COMMITS",
+   "description": "2 个分支/提交已记录",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "FILES",
+   "description": "两包文件合计 132",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "BYTES",
+   "description": "两包 manifest 字节合计 317281",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "VAL",
+   "description": "两包格式校验 19/19",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "EDGES",
+   "description": "9 条顺序先修边",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "BOUNDARY",
+   "description": "1 条跨包边界边",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "Q40",
+   "description": "40 个题目 ID 不重复",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "PENDING3",
+   "description": "3 条来源/内容待补登记",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "STATUS",
+   "description": "全章未审核/不可导入",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "MAIN",
+   "description": "基准 main 未修改",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "INDEX_ONLY",
+   "description": "本包不复制正文/媒体",
+   "result": "PASS",
+   "detail": ""
+  }
+ ],
+ "status": "INDEX_ONLY / NOT_REVIEWED / NOT_IMPORTABLE"
+}
