@@ -1,0 +1,18 @@
+﻿row_id,knowledge_id,label,sw_chapter,taxonomy_node_id,taxonomy_atom,atom_exists,match_type,mapping_grade,confidence,action,proposed_id,note
+W07A-TX-001,K-DS07-001,稳定性,DS07,408-DS|数据结构|综合算法,稳定性,Y,ATOM_EXACT,A,HIGH,KEEP,,OpenDSA §100定义稳定：相同关键字记录相对次序不变。
+W07A-TX-002,K-DS07-002,直接插入排序,DS07,408-DS|数据结构|插入排序,直接插入,Y,ATOM_EXACT,A,HIGH,KEEP,,OpenDSA §101：直接插入、逆序对、平均/最坏Θ(n^2)、稳定。
+W07A-TX-003,K-DS07-003,折半插入排序,DS07,408-DS|数据结构|插入排序,折半插入,Y,ATOM_EXACT,A,HIGH,KEEP,,2027单列折半插入；OpenDSA §101只讲直接插入，折半插入需Work B补。
+W07A-TX-004,K-DS07-004,希尔排序,DS07,408-DS|数据结构|插入排序,希尔排序,Y,ATOM_EXACT,A,HIGH,KEEP,,OpenDSA §111：增量序列、平均Θ(n^1.5)、不稳定；与插入排序关系相邻。
+W07A-TX-005,K-DS07-005,冒泡排序,DS07,408-DS|数据结构|交换排序,冒泡排序,Y,ATOM_EXACT,A,HIGH,KEEP,,OpenDSA §102：起泡/交换次数、最好/平均/最坏。
+W07A-TX-006,K-DS07-006,快速排序划分,DS07,408-DS|数据结构|交换排序,快速排序,Y,ATOM_EXACT,A,HIGH,KEEP,,OpenDSA §114：pivot、划分、平均Θ(n log n)/最坏Θ(n^2)、不稳定。
+W07A-TX-007,K-DS07-007,简单选择排序,DS07,408-DS|数据结构|选择排序,简单选择,Y,ATOM_EXACT,A,HIGH,KEEP,,OpenDSA §103：选择最小、交换次数少、Θ(n^2)比较、不稳定。
+W07A-TX-008,K-DS07-008,堆与建堆,DS07,408-DS|数据结构|选择排序,堆排序,Y,ATOM_PARTIAL,B,MEDIUM,KEEP_PARTIAL,PROPOSED-DS-HEAP-BUILD,OpenDSA §115讲heapsort与堆；02A候选“堆与建堆”在03A中无独立堆原子，只到堆排序。
+W07A-TX-009,K-DS07-009,堆排序,DS07,408-DS|数据结构|选择排序,堆排序,Y,ATOM_EXACT,A,HIGH,KEEP,,OpenDSA §115：所有情况Θ(n log n)、不稳定、原地。
+W07A-TX-010,K-DS07-010,二路归并排序,DS07,408-DS|数据结构|其他排序,归并排序,Y,ATOM_EXACT,A,HIGH,KEEP,,OpenDSA §112：分治、二路归并、稳定、Θ(n log n)、需辅助空间。
+W07A-TX-011,K-DS07-011,基数排序,DS07,408-DS|数据结构|其他排序,基数排序,Y,ATOM_EXACT,A,HIGH,KEEP,,OpenDSA §117：按位分配/收集、桶、稳定。
+W07A-TX-012,K-DS07-012,计数排序扩展,DS07,408-DS|数据结构|其他排序,基数排序,N,ATOM_MISSING,C,LOW,PROPOSE_NEW_ATOM,PROPOSED-DS-COUNTING-SORT,2027七、排序无“计数排序”；03A保留为扩展候选，本批OUT_OF_SCOPE，不生产。
+W07A-TX-013,K-DS07-013,排序复杂度比较,DS07,408-DS|数据结构|综合算法,复杂度比较,Y,ATOM_EXACT,A,HIGH,KEEP,,OpenDSA §118经验比较、§119比较排序下界Ω(n log n)。
+W07A-TX-014,K-DS07-014,外部排序,DS07,408-DS|数据结构|其他排序,外部排序,Y,ATOM_EXACT,A,HIGH,KEEP,,OpenDSA §126：初始归并段+多路归并两阶段、I/O主导。
+W07A-TX-015,K-DS07-015,多路归并,DS07,408-DS|数据结构|其他排序,外部排序,Y,ATOM_PARTIAL,B,MEDIUM,KEEP_PARTIAL,PROPOSED-DS-MULTIWAY-MERGE,OpenDSA §126讲multiway merging；中文k路归并与虚段计算需Work B补。
+W07A-TX-016,K-DS07-016,败者树,DS07,408-DS|数据结构|其他排序,败者树,Y,ATOM_EXACT,A,HIGH,KEEP,,GitHub社区实现README仅说明用败者树做外部归并；无算法正文/许可。
+W07A-TX-017,K-DS07-017,置换选择,DS07,408-DS|数据结构|其他排序,外部排序,Y,ATOM_PARTIAL,B,MEDIUM,KEEP_PARTIAL,PROPOSED-DS-REPLACEMENT-SELECTION,OpenDSA §126.1.3 Replacement Selection：用堆生成更大初始归并段。

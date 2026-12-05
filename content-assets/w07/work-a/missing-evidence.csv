@@ -1,0 +1,13 @@
+﻿gap_id,severity,scope,issue,evidence,impact,owner,proposed_action,status,blocking
+W07A-GAP-001,HIGH,DS07,2027大纲正式出版物原件未取得,W07A-SYL-002仅书目页；W07A-SYL-001为第三方转载PDF,2027范围只能标CONFIRMED_AGAINST_REPRODUCTION,资料采购/Work A,购买2027正式原件,OPEN,YES
+W07A-GAP-002,HIGH,DS07,严蔚敏《数据结构》第2版第8章排序未取得,第8章无本地副本,折半插入、希尔增量、外部排序/败者树中文定义与页码不可核,资料采购/Work A,购买正版教材补第8章,OPEN,YES
+W07A-GAP-003,HIGH,DS07,败者树无直接算法正文,OpenDSA §126未讲loser tree；GitHub README仅一句实现说明,K-DS07-016只能PARTIAL；不能写败者树调整过程,Work B,补教材/权威课程败者树节,OPEN,YES
+W07A-GAP-004,MEDIUM,DS07,折半插入无直接正文,OpenDSA §101只讲直接插入；2027单列折半插入,K-DS07-003只能PARTIAL；不能写折半定位插入算法,Work B,补教材折半插入节,OPEN,NO
+W07A-GAP-005,MEDIUM,DS07,计数排序候选超出2027范围,2027七、排序无计数排序；03A有K-DS07-012,标OUT_OF_SCOPE，不生产、不映射,Work A,待路线表确认是否保留扩展,OPEN,NO
+W07A-GAP-006,MEDIUM,DS07,k路归并虚段计算无直接正文,2019 Q11考120段/12路虚段；OpenDSA未给虚段公式,K-DS07-015不能写虚段计算公式,Work B,补外部排序最佳归并/虚段推导,OPEN,NO
+W07A-GAP-007,MEDIUM,DS07,希尔排序平均复杂度只给结论,OpenDSA §111称平均Θ(n^1.5)但“accept without proof”,不能写增量序列证明,Work B,补证明或标注结论,OPEN,NO
+W07A-GAP-008,LOW,DS07,taxonomy缺建堆/计数/多路归并/置换选择原子,W01 taxonomy只到堆排序/外部排序/败者树/归并等粗原子,1 MISSING + 3 PARTIAL，提议PROPOSED-DS-*,Work A,待批准,OPEN,NO
+W07A-GAP-009,LOW,DS07,2027“分析应用”合并2013“比较+应用”两条,2013有（十一）比较、（十二）应用；2027只有（十二）分析应用,B12只映射013复杂度；应用面需Work B扩,Work A,待正式原件核对,OPEN,NO
+W07A-GAP-010,LOW,DS07,官方真题答案未取得,三卷均扫描件，无官方答案,9题全部NOT_OFFICIAL_VERIFIED,资料采购,购买官方解析,OPEN,NO
+W07A-GAP-011,LOW,DS07,W01–W55正式路线表未取得,仓库只有03A章顺序,W07范围按DS06后连续顺序推断,Work A,等待路线表,OPEN,NO
+W07A-GAP-012,LOW,DS07,OpenDSA无印刷页码/许可未核实；GitHub仓库无LICENSE,模块仅节号；README无许可声明,locator/引用只能到节号；不得再分发,Work A,补许可与印刷版,OPEN,NO

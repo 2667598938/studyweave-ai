@@ -1,0 +1,31 @@
+﻿term_id,zh_term,en_term,aliases,definition_zh,related_knowledge_ids,source_ids,status,note
+W07A-TERM-001,排序,sorting,—,把记录按关键字有序排列,K-DS07-001,W07A-SRC-001,TEXT_TERM,
+W07A-TERM-002,稳定性,stability,—,相同关键字记录相对次序不变,K-DS07-001,W07A-SRC-002,TEXT_TERM,
+W07A-TERM-003,内部排序,internal sorting,—,数据全在内存的排序,K-DS07-001,W07A-SRC-001,TEXT_TERM,
+W07A-TERM-004,外部排序,external sorting,—,数据在外存、需分批归并,K-DS07-014,W07A-SRC-011,TEXT_TERM,
+W07A-TERM-005,直接插入排序,direct insertion sort,—,逐个插入已排序段,K-DS07-002,W07A-SRC-003,TEXT_TERM,
+W07A-TERM-006,折半插入排序,binary insertion sort,—,用折半查找定位插入点,K-DS07-003,W07A-SYL-001,SYLLABUS_TERM,无直接正文
+W07A-TERM-007,希尔排序,Shellsort,—,按增量分组插入,K-DS07-004,W07A-SRC-006,TEXT_TERM,
+W07A-TERM-008,增量序列,increment sequence,—,希尔排序的分组间隔序列,K-DS07-004,W07A-SRC-006,TEXT_TERM,
+W07A-TERM-009,起泡排序,bubble sort,冒泡排序,相邻逆序交换,K-DS07-005,W07A-SRC-004,TEXT_TERM,
+W07A-TERM-010,快速排序,quicksort,—,按pivot划分后递归,K-DS07-006,W07A-SRC-008,TEXT_TERM,
+W07A-TERM-011,枢轴,pivot,基准,划分用的关键字,K-DS07-006,W07A-SRC-008,TEXT_TERM,
+W07A-TERM-012,划分,partition,—,把小于/大于pivot的记录分到两侧,K-DS07-006,W07A-SRC-008,TEXT_TERM,
+W07A-TERM-013,简单选择排序,simple selection sort,—,每趟选最小放前面,K-DS07-007,W07A-SRC-005,TEXT_TERM,
+W07A-TERM-014,堆,heap,—,完全二叉树且父≥子（大根堆）,K-DS07-008,W07A-SRC-009,TEXT_TERM,
+W07A-TERM-015,大根堆,max heap,最大堆,父结点关键字≥孩子,K-DS07-008,W07A-SRC-009,TEXT_TERM,
+W07A-TERM-016,建堆,heapify,—,把无序数组调整为堆,K-DS07-008,W07A-SRC-009,TEXT_TERM,
+W07A-TERM-017,堆排序,heapsort,—,建堆后反复取堆顶调整,K-DS07-009,W07A-SRC-009,TEXT_TERM,
+W07A-TERM-018,二路归并,two-way merge,—,合并两个有序段,K-DS07-010,W07A-SRC-007,TEXT_TERM,
+W07A-TERM-019,归并排序,mergesort,—,分治+二路归并,K-DS07-010,W07A-SRC-007,TEXT_TERM,
+W07A-TERM-020,基数排序,radix sort,—,按位分配/收集,K-DS07-011,W07A-SRC-010,TEXT_TERM,
+W07A-TERM-021,桶,bin,—,基数排序的分配容器,K-DS07-011,W07A-SRC-010,TEXT_TERM,
+W07A-TERM-022,计数排序,counting sort,—,按关键字计数直接定址,K-DS07-012,W07A-SYL-001,OUT_OF_SCOPE,2027未列
+W07A-TERM-023,初始归并段,initial run,—,外部排序第一阶段生成的有序段,K-DS07-014,W07A-SRC-011,TEXT_TERM,
+W07A-TERM-024,多路归并,multiway merge,k-way merge,同时合并k个有序段,K-DS07-015,W07A-SRC-011,TEXT_TERM,
+W07A-TERM-025,败者树,loser tree,—,多路归并选择最小头的树结构,K-DS07-016,W07A-SRC-014,COMMUNITY_TERM,无算法正文
+W07A-TERM-026,置换选择,replacement selection,—,用堆生成更大初始归并段,K-DS07-017,W07A-SRC-011,TEXT_TERM,
+W07A-TERM-027,虚段,dummy run,—,为凑满k路归并补的空归并段,K-DS07-015,W07A-SYL-001,SYLLABUS_TERM,2019 Q11；无直接正文
+W07A-TERM-028,比较排序下界,comparison lower bound,—,比较排序至少Ω(n log n),K-DS07-013,W07A-SRC-013,TEXT_TERM,
+W07A-TERM-029,原地排序,in-place sort,—,只用O(1)辅助空间,K-DS07-009,W07A-SRC-009,TEXT_TERM,
+W07A-TERM-030,辅助空间,auxiliary space,—,排序额外使用的空间,K-DS07-010,W07A-SRC-007,TEXT_TERM,

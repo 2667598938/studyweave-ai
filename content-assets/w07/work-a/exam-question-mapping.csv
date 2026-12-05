@@ -1,0 +1,10 @@
+﻿mapping_id,exam_year,exam_code,question_no,question_type,pdf_page,stem_summary,question_topic,primary_knowledge_ids,secondary_knowledge_ids,relevance,mapping_confidence,exam_source_id,evidence_locator,verification_status,answer_status,scope_flag,note
+W07A-EQM-001,2025,408,10,单选,2,下列排序算法中，最坏情况下元素移动最少的是：起泡/直接插入/快速/简单选择,排序算法移动次数,K-DS07-013,K-DS07-005;K-DS07-007,DIRECT,HIGH,W07A-SRC-015,"PDF p.2, Q10",VISUAL_INSPECTED,NOT_OFFICIAL_VERIFIED,IN_2027_SCOPE,最坏移动次数比较；不写答案。
+W07A-EQM-002,2025,408,11,单选,2,9个关键字序列两趟排序后的变化表，判断采用的排序算法：希尔/基数/归并/折半插入,排序过程识别,K-DS07-004,K-DS07-013,DIRECT,HIGH,W07A-SRC-015,"PDF p.2, Q11",VISUAL_INSPECTED,NOT_OFFICIAL_VERIFIED,IN_2027_SCOPE,按趟序列识别算法；不写答案。
+W07A-EQM-003,2024,408,8,单选,2,快速排序第一趟将除枢轴外n-1个元素划分为非空P、Q两块，判断P/Q性质,快速排序划分,K-DS07-006,K-DS07-013,DIRECT,HIGH,W07A-SRC-016,"PDF p.2, Q8",VISUAL_INSPECTED,NOT_OFFICIAL_VERIFIED,IN_2027_SCOPE,划分性质；不写答案。
+W07A-EQM-004,2024,408,9,单选,2,"关键字序列28,22,20,19,8,12,15,5是大根堆，两次删除后得到的新堆",堆删除/调整,K-DS07-008,K-DS07-009,DIRECT,HIGH,W07A-SRC-016,"PDF p.2, Q9",VISUAL_INSPECTED,NOT_OFFICIAL_VERIFIED,IN_2027_SCOPE,堆调整；不写答案。
+W07A-EQM-005,2024,408,10,单选,2,"3个有序序列(3,5)、(7,9)、(6)，按从左至右选择有序序列进行二路归并，总比较次数",二路归并比较次数,K-DS07-010,K-DS07-013,DIRECT,HIGH,W07A-SRC-016,"PDF p.2, Q10",VISUAL_INSPECTED,NOT_OFFICIAL_VERIFIED,IN_2027_SCOPE,归并比较；不写答案。
+W07A-EQM-006,2024,408,11,单选,2,外排序中用败者树对初始升序归并段多路归并，败者树记录“冠军”的结点保存的是：最大/最小关键字或所在归并段号,败者树冠军结点,K-DS07-016,K-DS07-015,DIRECT,HIGH,W07A-SRC-016,"PDF p.2, Q11",VISUAL_INSPECTED,NOT_OFFICIAL_VERIFIED,IN_2027_SCOPE,败者树结构；不写答案。
+W07A-EQM-007,2019,408,7,单选,1,选择排序算法时，除时空效率外还需考虑的因素,排序算法选择,K-DS07-013,K-DS07-001,DIRECT,HIGH,W07A-SRC-017,"PDF p.1, Q7",VISUAL_INSPECTED,NOT_OFFICIAL_VERIFIED,IN_2027_SCOPE,稳定性/数据规模/存储等；不写答案。
+W07A-EQM-008,2019,408,10,单选,2,排序过程中对未确定最终位置的所有元素处理一遍为一趟；判断不可能是快速排序第二趟结果的序列,快速排序趟次,K-DS07-006,K-DS07-013,DIRECT,HIGH,W07A-SRC-017,"PDF p.2, Q10",VISUAL_INSPECTED,NOT_OFFICIAL_VERIFIED,IN_2027_SCOPE,快排趟次性质；不写答案。
+W07A-EQM-009,2019,408,11,单选,2,外存120个初始归并段，12路归并，为实现最佳归并需补充的虚段数,外部排序虚段,K-DS07-015,K-DS07-014,DIRECT,HIGH,W07A-SRC-017,"PDF p.2, Q11",VISUAL_INSPECTED,NOT_OFFICIAL_VERIFIED,IN_2027_SCOPE,k路归并虚段；不写答案。
