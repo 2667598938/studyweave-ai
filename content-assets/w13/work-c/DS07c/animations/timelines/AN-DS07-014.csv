@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS07-014,B01,0,45,45,数据 10GB，内存1GB,disk,disk,数据 10GB，内存1GB,STEPPABLE,DESIGN_TIMING
+AN-DS07-014,B02,45,90,45,生成10个初始段,runs,runs,生成10个初始段,STEPPABLE,DESIGN_TIMING
+AN-DS07-014,B03,90,135,45,3路归并第一趟,pass1,pass1,3路归并第一趟,STEPPABLE,DESIGN_TIMING
+AN-DS07-014,B04,135,180,45,段数 10→4,reduce,reduce,段数 10→4,STEPPABLE,DESIGN_TIMING
+AN-DS07-014,B05,180,225,45,第二趟 4→2,pass2,pass2,第二趟 4→2,STEPPABLE,DESIGN_TIMING
+AN-DS07-014,B6,225,270,45,第三趟 2→1,pass3,pass3,第三趟 2→1,STEPPABLE,DESIGN_TIMING
+AN-DS07-014,B07,270,315,45,I/O 是瓶颈,io,io,I/O 是瓶颈,STEPPABLE,DESIGN_TIMING
+AN-DS07-014,B08,315,360,45,增大k/加长run,opt,opt,增大k/加长run,STEPPABLE,DESIGN_TIMING

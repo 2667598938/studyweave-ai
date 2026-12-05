@@ -1,0 +1,225 @@
+{
+ "schema": "w13c-ds07-reference-cases/v1",
+ "cases": [
+  {
+   "case_id": "RC-DS07-013-1",
+   "experiment_id": "EX-DS07-013",
+   "knowledge_id": "K-DS07-013",
+   "case_type": "REFERENCE",
+   "inputs": "1e5,0",
+   "expected": "快排/堆/归并",
+   "derivation": "compare time/space/stability; lower bound comparison sort Ω(n log n)",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS07-013-2",
+   "experiment_id": "EX-DS07-013",
+   "knowledge_id": "K-DS07-013",
+   "case_type": "REFERENCE",
+   "inputs": "1e5,1",
+   "expected": "归并",
+   "derivation": "compare time/space/stability; lower bound comparison sort Ω(n log n)",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS07-013-3",
+   "experiment_id": "EX-DS07-013",
+   "knowledge_id": "K-DS07-013",
+   "case_type": "REFERENCE",
+   "inputs": "1e3,1",
+   "expected": "插入也可",
+   "derivation": "compare time/space/stability; lower bound comparison sort Ω(n log n)",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS07-013-4",
+   "experiment_id": "EX-DS07-013",
+   "knowledge_id": "K-DS07-013",
+   "case_type": "BOUNDARY",
+   "inputs": "基数受关键字位数/范围限制；快排最坏退化需随机/三数取中。",
+   "expected": "按指导书边界规则拒绝或单独处理",
+   "derivation": "compare time/space/stability; lower bound comparison sort Ω(n log n)",
+   "source": "INTERNAL_RECONSTRUCT",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS07-014-1",
+   "experiment_id": "EX-DS07-014",
+   "knowledge_id": "K-DS07-014",
+   "case_type": "REFERENCE",
+   "inputs": "10,1,3",
+   "expected": "3趟",
+   "derivation": "generate runs; k-way merge passes; I/O dominant",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS07-014-2",
+   "experiment_id": "EX-DS07-014",
+   "knowledge_id": "K-DS07-014",
+   "case_type": "REFERENCE",
+   "inputs": "10,1,4",
+   "expected": "2趟",
+   "derivation": "generate runs; k-way merge passes; I/O dominant",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS07-014-3",
+   "experiment_id": "EX-DS07-014",
+   "knowledge_id": "K-DS07-014",
+   "case_type": "REFERENCE",
+   "inputs": "100,4,8",
+   "expected": "2趟",
+   "derivation": "generate runs; k-way merge passes; I/O dominant",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS07-014-4",
+   "experiment_id": "EX-DS07-014",
+   "knowledge_id": "K-DS07-014",
+   "case_type": "BOUNDARY",
+   "inputs": "k 越大比较/缓冲开销越大；run 长度受内存限制。",
+   "expected": "按指导书边界规则拒绝或单独处理",
+   "derivation": "generate runs; k-way merge passes; I/O dominant",
+   "source": "INTERNAL_RECONSTRUCT",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS07-015-1",
+   "experiment_id": "EX-DS07-015",
+   "knowledge_id": "K-DS07-015",
+   "case_type": "REFERENCE",
+   "inputs": "3,9",
+   "expected": "1..9",
+   "derivation": "k sorted runs; select min head; heap/loser tree O(log k) per output",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS07-015-2",
+   "experiment_id": "EX-DS07-015",
+   "knowledge_id": "K-DS07-015",
+   "case_type": "REFERENCE",
+   "inputs": "2,8",
+   "expected": "两段合并",
+   "derivation": "k sorted runs; select min head; heap/loser tree O(log k) per output",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS07-015-3",
+   "experiment_id": "EX-DS07-015",
+   "knowledge_id": "K-DS07-015",
+   "case_type": "REFERENCE",
+   "inputs": "4,16",
+   "expected": "四段",
+   "derivation": "k sorted runs; select min head; heap/loser tree O(log k) per output",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS07-015-4",
+   "experiment_id": "EX-DS07-015",
+   "knowledge_id": "K-DS07-015",
+   "case_type": "BOUNDARY",
+   "inputs": "k 受缓冲区/内存限制；段空后候选减少。",
+   "expected": "按指导书边界规则拒绝或单独处理",
+   "derivation": "k sorted runs; select min head; heap/loser tree O(log k) per output",
+   "source": "INTERNAL_RECONSTRUCT",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS07-016-1",
+   "experiment_id": "EX-DS07-016",
+   "knowledge_id": "K-DS07-016",
+   "case_type": "REFERENCE",
+   "inputs": "4,1",
+   "expected": "冠军4",
+   "derivation": "complete tree leaves=runs; internal nodes store loser; winner to root; replay path",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS07-016-2",
+   "experiment_id": "EX-DS07-016",
+   "knowledge_id": "K-DS07-016",
+   "case_type": "REFERENCE",
+   "inputs": "8,1",
+   "expected": "8路败者树",
+   "derivation": "complete tree leaves=runs; internal nodes store loser; winner to root; replay path",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS07-016-3",
+   "experiment_id": "EX-DS07-016",
+   "knowledge_id": "K-DS07-016",
+   "case_type": "REFERENCE",
+   "inputs": "4,2",
+   "expected": "输出后路径",
+   "derivation": "complete tree leaves=runs; internal nodes store loser; winner to root; replay path",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS07-016-4",
+   "experiment_id": "EX-DS07-016",
+   "knowledge_id": "K-DS07-016",
+   "case_type": "BOUNDARY",
+   "inputs": "需要哨兵处理段空；树大小 2k；输出后只重赛一条路径。",
+   "expected": "按指导书边界规则拒绝或单独处理",
+   "derivation": "complete tree leaves=runs; internal nodes store loser; winner to root; replay path",
+   "source": "INTERNAL_RECONSTRUCT",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS07-017-1",
+   "experiment_id": "EX-DS07-017",
+   "knowledge_id": "K-DS07-017",
+   "case_type": "REFERENCE",
+   "inputs": "3,10",
+   "expected": "段长可>3",
+   "derivation": "heap size m; output min; new>=last stays current else next run; avg 2m",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS07-017-2",
+   "experiment_id": "EX-DS07-017",
+   "knowledge_id": "K-DS07-017",
+   "case_type": "REFERENCE",
+   "inputs": "8,30",
+   "expected": "平均2m",
+   "derivation": "heap size m; output min; new>=last stays current else next run; avg 2m",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS07-017-3",
+   "experiment_id": "EX-DS07-017",
+   "knowledge_id": "K-DS07-017",
+   "case_type": "REFERENCE",
+   "inputs": "3,1",
+   "expected": "边界",
+   "derivation": "heap size m; output min; new>=last stays current else next run; avg 2m",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS07-017-4",
+   "experiment_id": "EX-DS07-017",
+   "knowledge_id": "K-DS07-017",
+   "case_type": "BOUNDARY",
+   "inputs": "输入有序度影响段长；需要两个堆/段缓冲管理。",
+   "expected": "按指导书边界规则拒绝或单独处理",
+   "derivation": "heap size m; output min; new>=last stays current else next run; avg 2m",
+   "source": "INTERNAL_RECONSTRUCT",
+   "review": "NOT_REVIEWED"
+  }
+ ]
+}

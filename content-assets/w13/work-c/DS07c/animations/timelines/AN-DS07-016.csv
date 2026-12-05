@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS07-016,B01,0,45,45,"叶子 7,5,6,4",leaves,leaves,"叶子 7,5,6,4",STEPPABLE,DESIGN_TIMING
+AN-DS07-016,B02,45,90,45,7 vs5，5胜，记败者7,node,node,7 vs5，5胜，记败者7,STEPPABLE,DESIGN_TIMING
+AN-DS07-016,B03,90,135,45,6 vs4，4胜，记败者6,node,node,6 vs4，4胜，记败者6,STEPPABLE,DESIGN_TIMING
+AN-DS07-016,B04,135,180,45,5 vs4，4胜，记败者5,root,root,5 vs4，4胜，记败者5,STEPPABLE,DESIGN_TIMING
+AN-DS07-016,B05,180,225,45,根冠军4输出,out4,out4,根冠军4输出,STEPPABLE,DESIGN_TIMING
+AN-DS07-016,B06,225,270,45,叶子4换下一元素9,replace,replace,叶子4换下一元素9,STEPPABLE,DESIGN_TIMING
+AN-DS07-016,B07,270,315,45,沿路径重赛 O(logk),replay,replay,沿路径重赛 O(logk),STEPPABLE,DESIGN_TIMING
+AN-DS07-016,B08,315,360,45,根更新为5,next,next,根更新为5,STEPPABLE,DESIGN_TIMING

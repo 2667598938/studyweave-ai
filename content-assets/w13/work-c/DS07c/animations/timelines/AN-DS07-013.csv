@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS07-013,B01,0,45,45,插入：最好n，最坏n²，稳定,insert,insert,插入：最好n，最坏n²，稳定,STEPPABLE,DESIGN_TIMING
+AN-DS07-013,B02,45,90,45,选择：Θ(n²)，不稳定,select,select,选择：Θ(n²)，不稳定,STEPPABLE,DESIGN_TIMING
+AN-DS07-013,B03,90,135,45,冒泡：最好n，稳定,bubble,bubble,冒泡：最好n，稳定,STEPPABLE,DESIGN_TIMING
+AN-DS07-013,B04,135,180,45,希尔：依赖增量，不稳定,shell,shell,希尔：依赖增量，不稳定,STEPPABLE,DESIGN_TIMING
+AN-DS07-013,B05,180,225,45,快排：平均nlogn，最坏n²,quick,quick,快排：平均nlogn，最坏n²,STEPPABLE,DESIGN_TIMING
+AN-DS07-013,B06,225,270,45,堆：Θ(nlogn)，不稳定,heap,heap,堆：Θ(nlogn)，不稳定,STEPPABLE,DESIGN_TIMING
+AN-DS07-013,B07,270,315,45,归并：Θ(nlogn)，稳定，O(n),merge,merge,归并：Θ(nlogn)，稳定，O(n),STEPPABLE,DESIGN_TIMING
+AN-DS07-013,B08,315,360,45,基数：O(d(n+r))，稳定,radix,radix,基数：O(d(n+r))，稳定,STEPPABLE,DESIGN_TIMING

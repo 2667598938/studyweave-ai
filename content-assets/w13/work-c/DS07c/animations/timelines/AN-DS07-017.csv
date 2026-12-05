@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS07-017,B01,0,45,45,"容量3，输入4,2,7,1,9",input,input,"容量3，输入4,2,7,1,9",STEPPABLE,DESIGN_TIMING
+AN-DS07-017,B02,45,90,45,建堆输出2,out2,out2,建堆输出2,STEPPABLE,DESIGN_TIMING
+AN-DS07-017,B03,90,135,45,输出4,out4,out4,输出4,STEPPABLE,DESIGN_TIMING
+AN-DS07-017,B04,135,180,45,输出7,out7,out7,输出7,STEPPABLE,DESIGN_TIMING
+AN-DS07-017,B05,180,225,45,新1<7，留到下一段,next,next,新1<7，留到下一段,STEPPABLE,DESIGN_TIMING
+AN-DS07-017,B06,225,270,45,"继续读9,5…",stream,stream,"继续读9,5…",STEPPABLE,DESIGN_TIMING
+AN-DS07-017,B07,270,315,45,当前段可超过m,run>m,run>m,当前段可超过m,STEPPABLE,DESIGN_TIMING
+AN-DS07-017,B08,315,360,45,平均段长≈2m,2m,2m,平均段长≈2m,STEPPABLE,DESIGN_TIMING

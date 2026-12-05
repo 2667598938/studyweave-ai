@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS07-015,B01,0,45,45,"三段 [1,4,7],[2,5,8],[3,6,9]",runs,runs,"三段 [1,4,7],[2,5,8],[3,6,9]",STEPPABLE,DESIGN_TIMING
+AN-DS07-015,B02,45,90,45,"段首 1,2,3，取1",out1,out1,"段首 1,2,3，取1",STEPPABLE,DESIGN_TIMING
+AN-DS07-015,B03,90,135,45,"段首4,2,3，取2",out2,out2,"段首4,2,3，取2",STEPPABLE,DESIGN_TIMING
+AN-DS07-015,B04,135,180,45,取3,out3,out3,取3,STEPPABLE,DESIGN_TIMING
+AN-DS07-015,B05,180,225,45,"取4,5,6",out4-6,out4-6,"取4,5,6",STEPPABLE,DESIGN_TIMING
+AN-DS07-015,B06,225,270,45,"取7,8,9",out7-9,out7-9,"取7,8,9",STEPPABLE,DESIGN_TIMING
+AN-DS07-015,B07,270,315,45,朴素 O(nk),naive,naive,朴素 O(nk),STEPPABLE,DESIGN_TIMING
+AN-DS07-015,B08,315,360,45,选择树 O(nlogk),tree,tree,选择树 O(nlogk),STEPPABLE,DESIGN_TIMING
