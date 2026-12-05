@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS01-003,B01,0,45,45,初始,ADT,先写“能做什么”，不要一上来写数组或链表。,接口先行。,STEPPABLE,DESIGN_TIMING
+AN-DS01-003,B02,45,90,45,D 与 S,D/S,ADT 规格先声明数据对象 D 与关系 S：线性表是有限序列。,对象与关系先定。,STEPPABLE,DESIGN_TIMING
+AN-DS01-003,B03,90,135,45,操作 P,P,操作集：Init、Length、Get、Insert、Delete；每个都有前置/后置条件。,操作要有契约。,STEPPABLE,DESIGN_TIMING
+AN-DS01-003,B04,135,180,45,前置条件,pre,Get(i) 要求 1≤i≤Length；Insert(i) 要求 1≤i≤Length+1。,不满足就拒绝。,STEPPABLE,DESIGN_TIMING
+AN-DS01-003,B05,180,225,45,实现分离,impl,数组版和链表版都能实现同一 ADT；换实现不改接口。,ADT 不等于实现。,STEPPABLE,DESIGN_TIMING
+AN-DS01-003,B06,225,270,45,代价差异,cost,同一操作在不同实现下复杂度不同：数组 Get O(1)，链表 Get O(n)。,接口同，代价可不同。,STEPPABLE,DESIGN_TIMING
+AN-DS01-003,B07,270,315,45,边界,bound,"ADT 不是类；教材三元组 (D,S,P) 是规格描述，不绑定语言。",别把 ADT 当 class。,STEPPABLE,DESIGN_TIMING
+AN-DS01-003,B08,315,360,45,小结,safe,D+S+P 说清楚，再选实现；前置/后置条件不能漏。,先契约，后代码。,STEPPABLE,DESIGN_TIMING

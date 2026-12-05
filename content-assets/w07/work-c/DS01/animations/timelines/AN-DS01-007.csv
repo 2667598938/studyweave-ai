@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS01-007,B01,0,50,50,初始,T(n),同样叫递归，factorial 是 O(n)，朴素 Fibonacci 却指数爆炸。,先画调用树。,STEPPABLE,DESIGN_TIMING
+AN-DS01-007,B02,50,100,50,线性递归,factorial,T(n)=T(n−1)+O(1)：每层一个子调用，树是一条链，O(n)。,链状树线性。,STEPPABLE,DESIGN_TIMING
+AN-DS01-007,B03,100,150,50,每层 O(n),n^2,若 T(n)=T(n−1)+O(n)，总工作 1+2+…+n=O(n^2)。,每层工作量要乘。,STEPPABLE,DESIGN_TIMING
+AN-DS01-007,B04,150,200,50,二分递归,merge,T(n)=2T(n/2)+O(n)：每层总工作 O(n)，共 log n 层→O(n log n)。,分叉+每层线性。,STEPPABLE,DESIGN_TIMING
+AN-DS01-007,B05,200,250,50,指数递归,fib,T(n)=T(n−1)+T(n−2)+O(1) 的调用树大量重复，增长约 φ^n=O(2^n)。,重复子问题爆炸。,STEPPABLE,DESIGN_TIMING
+AN-DS01-007,B06,250,300,50,记忆化,memo,缓存已算子问题后，每个 n 只算一次→O(n)；空间 O(n)。,用空间换时间。,STEPPABLE,DESIGN_TIMING
+AN-DS01-007,B07,300,350,50,主定理边界,master,主定理只适用 T(n)=aT(n/b)+f(n) 且满足条件；不适用就展开/画树。,别硬套。,STEPPABLE,DESIGN_TIMING
+AN-DS01-007,B08,350,400,50,小结,safe,先写递推式，再画树，再求和；分叉与重复决定阶。,树+递推式一起看。,STEPPABLE,DESIGN_TIMING

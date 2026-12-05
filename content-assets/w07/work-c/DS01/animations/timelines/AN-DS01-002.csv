@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS01-002,B01,0,45,45,初始,a1..a4,同一个逻辑序列 a1→a2→a3→a4，可以用数组或链表存。,逻辑关系先于存储。,STEPPABLE,DESIGN_TIMING
+AN-DS01-002,B02,45,90,45,逻辑结构,logical,逻辑结构只描述元素间关系：这里是线性关系。,与内存布局无关。,STEPPABLE,DESIGN_TIMING
+AN-DS01-002,B03,90,135,45,顺序存储,seq,数组用连续地址保存，逻辑相邻靠物理相邻。,地址可计算。,STEPPABLE,DESIGN_TIMING
+AN-DS01-002,B04,135,180,45,链式存储,linked,链表结点存数据域+指针域，逻辑相邻靠指针。,指针保存关系。,STEPPABLE,DESIGN_TIMING
+AN-DS01-002,B05,180,225,45,同一逻辑,same,两种实现都满足 a1→a2→a3→a4 的逻辑关系。,一对多实现。,STEPPABLE,DESIGN_TIMING
+AN-DS01-002,B06,225,270,45,操作差异,cost,顺序表按下标 O(1) 访问、插入删除要移动；链表插入删除改指针、按位查找要遍历。,存储影响操作代价。,STEPPABLE,DESIGN_TIMING
+AN-DS01-002,B07,270,315,45,边界,bound,逻辑结构不变，换存储会改变空间开销与实现细节，但不改变“线性”定义。,别把实现当逻辑。,STEPPABLE,DESIGN_TIMING
+AN-DS01-002,B08,315,360,45,小结,safe,先定逻辑关系，再选存储实现，再算操作代价。,逻辑→存储→操作。,STEPPABLE,DESIGN_TIMING

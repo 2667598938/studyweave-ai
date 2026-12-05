@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS01-001,B01,0,45,45,初始,3×4,一张学生表：3 行记录，每行有学号、姓名、性别、班级 4 个字段。,先看整体，再拆层次。,STEPPABLE,DESIGN_TIMING
+AN-DS01-001,B02,45,90,45,数据,data,数据是信息载体；不只数值，还包括字符、图像、声音。,数据不是“数字”的同义词。,STEPPABLE,DESIGN_TIMING
+AN-DS01-001,B03,90,135,45,数据对象,object,性质相同的数据元素集合：全体学生记录构成一个数据对象。,对象强调同质集合。,STEPPABLE,DESIGN_TIMING
+AN-DS01-001,B04,135,180,45,数据元素,element,一条学生记录是数据元素，是参加处理的基本单位。,元素是整体处理单位。,STEPPABLE,DESIGN_TIMING
+AN-DS01-001,B05,180,225,45,数据项,item,学号/姓名/性别/班级是数据项，是不可分割的最小单位。,项是最小字段。,STEPPABLE,DESIGN_TIMING
+AN-DS01-001,B06,225,270,45,层次,hierarchy,数据 ⊇ 数据对象 ⊇ 数据元素 ⊇ 数据项；包含关系不是同质集合运算。,从上到下逐层细化。,STEPPABLE,DESIGN_TIMING
+AN-DS01-001,B07,270,315,45,反例,counter,把一名学生叫“数据项”会混淆元素与项；把字符数据排除在“数据”外也不对。,用例子校正用词。,STEPPABLE,DESIGN_TIMING
+AN-DS01-001,B08,315,360,45,小结,safe,先问“整体是什么”，再问“最小字段是什么”。,元素与项要分清。,STEPPABLE,DESIGN_TIMING

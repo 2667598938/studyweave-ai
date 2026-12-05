@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS01-006,B01,0,45,45,初始,n=100,同样处理 n 个元素，有的算法只用几个变量，有的再开 n 个数组。,先分输入与辅助。,STEPPABLE,DESIGN_TIMING
+AN-DS01-006,B02,45,90,45,输入不计,input,输入数组本身是问题规模的一部分，比较算法时通常不计入辅助空间。,别把输入算进去。,STEPPABLE,DESIGN_TIMING
+AN-DS01-006,B03,90,135,45,辅助数组,aux,复制一个长度 n 的数组：S(n)=O(n)；这是额外空间。,额外数组要记账。,STEPPABLE,DESIGN_TIMING
+AN-DS01-006,B04,135,180,45,递归栈,stack,递归深度 d，每帧常数空间：S(n)=O(d)；深递归会吃栈。,栈也是空间。,STEPPABLE,DESIGN_TIMING
+AN-DS01-006,B05,180,225,45,原地,inplace,辅助空间 O(1) 不等于不用变量；少量局部变量仍是常数。,O(1) 是常数。,STEPPABLE,DESIGN_TIMING
+AN-DS01-006,B06,225,270,45,权衡,tradeoff,用辅助数组换时间（如归并），或用原地交换省空间但可能更慢。,时间-空间权衡。,STEPPABLE,DESIGN_TIMING
+AN-DS01-006,B07,270,315,45,边界,bound,输入/输出是否计入要统一口径；本包按“辅助空间”口径。,口径先声明。,STEPPABLE,DESIGN_TIMING
+AN-DS01-006,B08,315,360,45,小结,safe,空间账本=辅助数组+递归栈+常数变量；输入单列。,先问额外开了什么。,STEPPABLE,DESIGN_TIMING

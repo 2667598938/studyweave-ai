@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS01-005,B01,0,50,50,初始,n=10/100,n=10 时曲线差不多；n=100 时差距拉开。,先看大 n。,STEPPABLE,DESIGN_TIMING
+AN-DS01-005,B02,50,100,50,O(1),O(1),常数时间与 n 无关；哈希理想查找可近似 O(1)。,常数不是零时间。,STEPPABLE,DESIGN_TIMING
+AN-DS01-005,B03,100,150,50,O(log n),log,二分查找每轮减半：n→n/2→…→1，约 log2 n 次。,减半产生对数。,STEPPABLE,DESIGN_TIMING
+AN-DS01-005,B04,150,200,50,O(n),n,单层循环访问 n 个元素，操作数随 n 线性增长。,一层线性。,STEPPABLE,DESIGN_TIMING
+AN-DS01-005,B05,200,250,50,O(n log n),n log n,归并/堆排序量级；每层 O(n)，共 log n 层。,线性乘对数。,STEPPABLE,DESIGN_TIMING
+AN-DS01-005,B06,250,300,50,O(n^2),n^2,双层全遍历：n=100 时约 10000 次；n 翻倍操作数约 4 倍。,平方增长最快。,STEPPABLE,DESIGN_TIMING
+AN-DS01-005,B07,300,350,50,忽略项,drop,3n^2+5n+7 仍记 O(n^2)；常数与低阶项不改变阶。,只留最高阶。,STEPPABLE,DESIGN_TIMING
+AN-DS01-005,B08,350,400,50,小结,safe,先定 n，再看最高阶；最坏/平均要分开标。,看趋势，不看单点。,STEPPABLE,DESIGN_TIMING

@@ -1,0 +1,702 @@
+{
+ "total": 99,
+ "pass": 99,
+ "fail": 0,
+ "checks": [
+  {
+   "check_id": "F-README.md",
+   "area": "files",
+   "description": "存在 README.md",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "F-HANDOFF-TO-CODEX.m",
+   "area": "files",
+   "description": "存在 HANDOFF-TO-CODEX.md",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "F-BATCH-RECORD.json",
+   "area": "files",
+   "description": "存在 BATCH-RECORD.json",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "F-existing-assets.cs",
+   "area": "files",
+   "description": "存在 inventory/existing-assets.csv",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "F-asset-gap-register",
+   "area": "files",
+   "description": "存在 inventory/asset-gap-register.csv",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "F-source-consumption",
+   "area": "files",
+   "description": "存在 inventory/source-consumption.csv",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "F-dependency-report.",
+   "area": "files",
+   "description": "存在 inventory/dependency-report.md",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "F-animation-index.cs",
+   "area": "files",
+   "description": "存在 animations/animation-index.csv",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "F-experiment-index.c",
+   "area": "files",
+   "description": "存在 experiments/experiment-index.csv",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "F-reference-cases.js",
+   "area": "files",
+   "description": "存在 experiments/reference-cases.json",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "F-validation-require",
+   "area": "files",
+   "description": "存在 experiments/validation-requirements.csv",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "F-video-index.csv",
+   "area": "files",
+   "description": "存在 videos/video-index.csv",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "F-question-review.cs",
+   "area": "files",
+   "description": "存在 questions/question-review.csv",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "F-questions-revised.",
+   "area": "files",
+   "description": "存在 questions/questions-revised.jsonl",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "F-answers-revised.js",
+   "area": "files",
+   "description": "存在 questions/answers-revised.jsonl",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "F-rubrics.jsonl",
+   "area": "files",
+   "description": "存在 questions/rubrics.jsonl",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "F-hints.jsonl",
+   "area": "files",
+   "description": "存在 questions/hints.jsonl",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "F-revision-map.csv",
+   "area": "files",
+   "description": "存在 questions/revision-map.csv",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "F-README.md",
+   "area": "files",
+   "description": "存在 questions/README.md",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "F-pretest.jsonl",
+   "area": "files",
+   "description": "存在 assessment/pretest.jsonl",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "F-independent-test.j",
+   "area": "files",
+   "description": "存在 assessment/independent-test.jsonl",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "F-transfer.jsonl",
+   "area": "files",
+   "description": "存在 assessment/transfer.jsonl",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "F-delayed-retest.jso",
+   "area": "files",
+   "description": "存在 assessment/delayed-retest.jsonl",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "F-blueprint.csv",
+   "area": "files",
+   "description": "存在 assessment/blueprint.csv",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "F-nodes.csv",
+   "area": "files",
+   "description": "存在 graph/nodes.csv",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "F-edges.csv",
+   "area": "files",
+   "description": "存在 graph/edges.csv",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "F-pending-relations.",
+   "area": "files",
+   "description": "存在 graph/pending-relations.csv",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "F-scaffolded-hints.j",
+   "area": "files",
+   "description": "存在 ai-teaching/scaffolded-hints.jsonl",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "F-error-diagnosis.js",
+   "area": "files",
+   "description": "存在 ai-teaching/error-diagnosis.jsonl",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "F-media-field-mappin",
+   "area": "files",
+   "description": "存在 import/media-field-mapping.csv",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "F-README.md",
+   "area": "files",
+   "description": "存在 import/README.md",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "F-quality-report.md",
+   "area": "files",
+   "description": "存在 quality/quality-report.md",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "F-technical-verifica",
+   "area": "files",
+   "description": "存在 quality/technical-verification-backlog.csv",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "C-inventory-existing-ass",
+   "area": "counts",
+   "description": "inventory/existing-assets.csv=70",
+   "result": "PASS",
+   "detail": "实际 70"
+  },
+  {
+   "check_id": "C-inventory-asset-gap-re",
+   "area": "counts",
+   "description": "inventory/asset-gap-register.csv=14",
+   "result": "PASS",
+   "detail": "实际 14"
+  },
+  {
+   "check_id": "C-inventory-source-consu",
+   "area": "counts",
+   "description": "inventory/source-consumption.csv=7",
+   "result": "PASS",
+   "detail": "实际 7"
+  },
+  {
+   "check_id": "C-animations-animation-i",
+   "area": "counts",
+   "description": "animations/animation-index.csv=7",
+   "result": "PASS",
+   "detail": "实际 7"
+  },
+  {
+   "check_id": "C-experiments-experiment",
+   "area": "counts",
+   "description": "experiments/experiment-index.csv=7",
+   "result": "PASS",
+   "detail": "实际 7"
+  },
+  {
+   "check_id": "C-videos-video-index.csv",
+   "area": "counts",
+   "description": "videos/video-index.csv=7",
+   "result": "PASS",
+   "detail": "实际 7"
+  },
+  {
+   "check_id": "C-questions-question-rev",
+   "area": "counts",
+   "description": "questions/question-review.csv=28",
+   "result": "PASS",
+   "detail": "实际 28"
+  },
+  {
+   "check_id": "C-questions-revision-map",
+   "area": "counts",
+   "description": "questions/revision-map.csv=28",
+   "result": "PASS",
+   "detail": "实际 28"
+  },
+  {
+   "check_id": "C-graph-nodes.csv",
+   "area": "counts",
+   "description": "graph/nodes.csv=7",
+   "result": "PASS",
+   "detail": "实际 7"
+  },
+  {
+   "check_id": "C-graph-edges.csv",
+   "area": "counts",
+   "description": "graph/edges.csv=44",
+   "result": "PASS",
+   "detail": "实际 44"
+  },
+  {
+   "check_id": "C-graph-pending-relation",
+   "area": "counts",
+   "description": "graph/pending-relations.csv=0",
+   "result": "PASS",
+   "detail": "实际 0"
+  },
+  {
+   "check_id": "C-import-media-field-map",
+   "area": "counts",
+   "description": "import/media-field-mapping.csv=15",
+   "result": "PASS",
+   "detail": "实际 15"
+  },
+  {
+   "check_id": "C-assessment-blueprint.c",
+   "area": "counts",
+   "description": "assessment/blueprint.csv=7",
+   "result": "PASS",
+   "detail": "实际 7"
+  },
+  {
+   "check_id": "C-inv2",
+   "area": "counts",
+   "description": "7 知识点 × 10 类 = 70 组合",
+   "result": "PASS",
+   "detail": "70"
+  },
+  {
+   "check_id": "C-gap2",
+   "area": "counts",
+   "description": "14 个缺口 ID 唯一",
+   "result": "PASS",
+   "detail": "14"
+  },
+  {
+   "check_id": "C-an",
+   "area": "counts",
+   "description": "7 分镜 + 7 时间轴",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "C-ex",
+   "area": "counts",
+   "description": "7 指导书",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "C-vd",
+   "area": "counts",
+   "description": "7 脚本 + 7 SRT + 7 VTT",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "J-questions-revised.",
+   "area": "jsonl",
+   "description": "questions/questions-revised.jsonl=28 且 question_id 唯一",
+   "result": "PASS",
+   "detail": "实际 28"
+  },
+  {
+   "check_id": "J-answers-revised.js",
+   "area": "jsonl",
+   "description": "questions/answers-revised.jsonl=28 且 answer_id 唯一",
+   "result": "PASS",
+   "detail": "实际 28"
+  },
+  {
+   "check_id": "J-rubrics.jsonl",
+   "area": "jsonl",
+   "description": "questions/rubrics.jsonl=28 且 rubric_id 唯一",
+   "result": "PASS",
+   "detail": "实际 28"
+  },
+  {
+   "check_id": "J-hints.jsonl",
+   "area": "jsonl",
+   "description": "questions/hints.jsonl=28 且 hint_id 唯一",
+   "result": "PASS",
+   "detail": "实际 28"
+  },
+  {
+   "check_id": "J-pretest.jsonl",
+   "area": "jsonl",
+   "description": "assessment/pretest.jsonl=7 且 assessment_id 唯一",
+   "result": "PASS",
+   "detail": "实际 7"
+  },
+  {
+   "check_id": "J-independent-test.j",
+   "area": "jsonl",
+   "description": "assessment/independent-test.jsonl=7 且 assessment_id 唯一",
+   "result": "PASS",
+   "detail": "实际 7"
+  },
+  {
+   "check_id": "J-transfer.jsonl",
+   "area": "jsonl",
+   "description": "assessment/transfer.jsonl=7 且 assessment_id 唯一",
+   "result": "PASS",
+   "detail": "实际 7"
+  },
+  {
+   "check_id": "J-delayed-retest.jso",
+   "area": "jsonl",
+   "description": "assessment/delayed-retest.jsonl=7 且 assessment_id 唯一",
+   "result": "PASS",
+   "detail": "实际 7"
+  },
+  {
+   "check_id": "J-scaffolded-hints.j",
+   "area": "jsonl",
+   "description": "ai-teaching/scaffolded-hints.jsonl=7 且 hint_set_id 唯一",
+   "result": "PASS",
+   "detail": "实际 7"
+  },
+  {
+   "check_id": "J-error-diagnosis.js",
+   "area": "jsonl",
+   "description": "ai-teaching/error-diagnosis.jsonl=14 且 diagnosis_id 唯一",
+   "result": "PASS",
+   "detail": "实际 14"
+  },
+  {
+   "check_id": "A-ref",
+   "area": "questions",
+   "description": "answer_ref/rubric_ref 可解析",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "A-sum",
+   "area": "questions",
+   "description": "28 条 rubric 总分=10",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "G-nodes",
+   "area": "graph",
+   "description": "7 节点唯一",
+   "result": "PASS",
+   "detail": "7"
+  },
+  {
+   "check_id": "G-edges",
+   "area": "graph",
+   "description": "44 边唯一",
+   "result": "PASS",
+   "detail": "44"
+  },
+  {
+   "check_id": "G-refs",
+   "area": "graph",
+   "description": "知识边端点可解析",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "G-codes",
+   "area": "graph",
+   "description": "关系代码合法",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "G-assets",
+   "area": "graph",
+   "description": "每知识点有题目/动画/实验/视频/公式边",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "G-pending",
+   "area": "graph",
+   "description": "0 条 pending",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "T-001",
+   "area": "timeline",
+   "description": "AN-DS01-001.csv 单调无缝",
+   "result": "PASS",
+   "detail": "8 拍"
+  },
+  {
+   "check_id": "T-002",
+   "area": "timeline",
+   "description": "AN-DS01-002.csv 单调无缝",
+   "result": "PASS",
+   "detail": "8 拍"
+  },
+  {
+   "check_id": "T-003",
+   "area": "timeline",
+   "description": "AN-DS01-003.csv 单调无缝",
+   "result": "PASS",
+   "detail": "8 拍"
+  },
+  {
+   "check_id": "T-004",
+   "area": "timeline",
+   "description": "AN-DS01-004.csv 单调无缝",
+   "result": "PASS",
+   "detail": "8 拍"
+  },
+  {
+   "check_id": "T-005",
+   "area": "timeline",
+   "description": "AN-DS01-005.csv 单调无缝",
+   "result": "PASS",
+   "detail": "8 拍"
+  },
+  {
+   "check_id": "T-006",
+   "area": "timeline",
+   "description": "AN-DS01-006.csv 单调无缝",
+   "result": "PASS",
+   "detail": "8 拍"
+  },
+  {
+   "check_id": "T-007",
+   "area": "timeline",
+   "description": "AN-DS01-007.csv 单调无缝",
+   "result": "PASS",
+   "detail": "8 拍"
+  },
+  {
+   "check_id": "S-an",
+   "area": "storyboard",
+   "description": "7 份分镜含 17 章节",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "S-ex",
+   "area": "experiment",
+   "description": "7 份指导书含 20 章节",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "S-vd",
+   "area": "video",
+   "description": "7 份脚本含 14 章节",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "SRT-001",
+   "area": "subtitle",
+   "description": "VD-DS01-001.srt 8 cue",
+   "result": "PASS",
+   "detail": "8"
+  },
+  {
+   "check_id": "SRT-002",
+   "area": "subtitle",
+   "description": "VD-DS01-002.srt 8 cue",
+   "result": "PASS",
+   "detail": "8"
+  },
+  {
+   "check_id": "SRT-003",
+   "area": "subtitle",
+   "description": "VD-DS01-003.srt 8 cue",
+   "result": "PASS",
+   "detail": "8"
+  },
+  {
+   "check_id": "SRT-004",
+   "area": "subtitle",
+   "description": "VD-DS01-004.srt 8 cue",
+   "result": "PASS",
+   "detail": "8"
+  },
+  {
+   "check_id": "SRT-005",
+   "area": "subtitle",
+   "description": "VD-DS01-005.srt 8 cue",
+   "result": "PASS",
+   "detail": "8"
+  },
+  {
+   "check_id": "SRT-006",
+   "area": "subtitle",
+   "description": "VD-DS01-006.srt 8 cue",
+   "result": "PASS",
+   "detail": "8"
+  },
+  {
+   "check_id": "SRT-007",
+   "area": "subtitle",
+   "description": "VD-DS01-007.srt 8 cue",
+   "result": "PASS",
+   "detail": "8"
+  },
+  {
+   "check_id": "VTT-001",
+   "area": "subtitle",
+   "description": "VD-DS01-001.vtt WEBVTT+8 cue",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "VTT-002",
+   "area": "subtitle",
+   "description": "VD-DS01-002.vtt WEBVTT+8 cue",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "VTT-003",
+   "area": "subtitle",
+   "description": "VD-DS01-003.vtt WEBVTT+8 cue",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "VTT-004",
+   "area": "subtitle",
+   "description": "VD-DS01-004.vtt WEBVTT+8 cue",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "VTT-005",
+   "area": "subtitle",
+   "description": "VD-DS01-005.vtt WEBVTT+8 cue",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "VTT-006",
+   "area": "subtitle",
+   "description": "VD-DS01-006.vtt WEBVTT+8 cue",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "VTT-007",
+   "area": "subtitle",
+   "description": "VD-DS01-007.vtt WEBVTT+8 cue",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "X-q",
+   "area": "cross",
+   "description": "题目知识点覆盖 001–007",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "X-media",
+   "area": "cross",
+   "description": "媒体 ID 21 个唯一",
+   "result": "PASS",
+   "detail": "21"
+  },
+  {
+   "check_id": "X-pretest.jsonl",
+   "area": "cross",
+   "description": "assessment/pretest.jsonl item_ref 可解析",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "X-independent-test",
+   "area": "cross",
+   "description": "assessment/independent-test.jsonl item_ref 可解析",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "X-transfer.jsonl",
+   "area": "cross",
+   "description": "assessment/transfer.jsonl item_ref 可解析",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "X-dr",
+   "area": "cross",
+   "description": "延迟变式 variant_of 可解析",
+   "result": "PASS",
+   "detail": ""
+  }
+ ],
+ "root": "/home/user/Doubao/chats/38458495058272258/repo/content-assets/w07/work-c/DS01",
+ "status": "FORMAT_OK_PREDESIGN_WORK_B_PENDING"
+}

@@ -1,0 +1,15 @@
+﻿gap_id,knowledge_id,asset_type,gap_type,description,impact,severity,proposed_action,owner,dependency,status
+GAP-W07-001,ALL,教学正文,DEPENDENCY,Work B 的 DS01 正文/公式尚未推送；7 个知识点均无 B01–B11 块。,题解/脚本无法绑定 block_id,HIGH,先按 W03A 来源图预设计；Work B 推送后回填,Work C + Work B,W07,OPEN
+GAP-W07-002,ALL,来源,TOC_ONLY,教材 §1.2–§1.4 多处只有目录；DS01 定义/算法特性/空间/递归均无正文。,不能称“教材原文”,HIGH,只作概念/邻近例证；正文到达再复核,Work A,W07,OPEN
+GAP-W07-003,K-DS01-001,来源,TOC_ONLY,教材 §1.2 只有目录，数据/元素/项/对象的严格定义未取得。,四层定义只能按通行口径概括,HIGH,Work A 补正文后再细化,Work A,W07,OPEN
+GAP-W07-004,K-DS01-002,来源,TOC_ONLY,教材 §1.2 只有目录，逻辑/存储结构分类需通行口径。,分类边界可能争议,MEDIUM,Work B 定义到达后复核,Work B,W07,OPEN
+GAP-W07-005,K-DS01-003,来源,TOC_ONLY,"教材 §1.3 ADT 只有目录；三元组 (D,S,P) 取自通行表述，未逐字核对。",ADT 规格表述可能差异,HIGH,Work B 正文到达后复核,Work B,W07,OPEN
+GAP-W07-006,K-DS01-004,来源,TOC_ONLY,教材 §1.4.1–1.4.2 只有目录；五性与设计要求未取得正文。,五性表述只能按通行口径,MEDIUM,Work B 正文到达后复核,Work B,W07,OPEN
+GAP-W07-007,K-DS01-005,公式,NO_FORMULA_CARD,DS01 无正式公式卡；ODS §1.2.3 只支持 O/Ω/Θ 定义，求和/对数界为推导。,复杂度结论只能标 DERIVED,HIGH,Work B 公式卡推送后对齐,Work B,W07,OPEN
+GAP-W07-008,K-DS01-006,来源,TOC_ONLY,教材 §1.4.4 只有目录；辅助空间口径未取得正文。,空间统计口径需说明为本包口径,MEDIUM,Work B 正文到达后复核,Work B,W07,OPEN
+GAP-W07-009,K-DS01-007,来源,TOC_ONLY,教材 §1.4.3 未单列递归，无递归式正文；主定理不在本批来源。,递归/主定理只能作教学推导，不称教材公式,HIGH,Work B/学科确认；主定理标“扩展”,Work B,W07,OPEN
+GAP-W07-010,K-DS01-002,公式,CLUE_ONLY,一维数组地址公式来自 W03A-FC-001，样张版本未匹配，1-based/0-based 待核。,地址公式只能作线索,MEDIUM,Work B 核实起止口径,Work B,W07,OPEN
+GAP-W07-011,ALL,动画/实验/视频,IMPLEMENTATION,7 动画未渲染、7 实验未实现、7 视频未拍摄。,无法验收画面/交互/成片,MEDIUM,按分镜/指导书/脚本实现并留回执,工程/媒体,W07,OPEN
+GAP-W07-012,ALL,题库,EXPERT_REVIEW,28 题未专家审核、未试测；复杂度/递归数值需独立复算。,可能争议,HIGH,学科专家逐题审,学科专家,W07,OPEN
+GAP-W07-013,ALL,图谱,EXPERT_REVIEW,44 条边为教学整理，未经学科确认；前置关系可能过粗。,图谱口径可能争议,MEDIUM,学科审核边方向/强度,学科专家,W07,OPEN
+GAP-W07-014,ALL,导入,CONTRACT,无 blocks/scene/API 契约；DS01 无 Work B 正文块。,NOT_IMPORTABLE,HIGH,等工程冻结,工程,W07,OPEN

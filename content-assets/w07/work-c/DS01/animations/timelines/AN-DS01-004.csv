@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS01-004,B01,0,45,45,初始,3 cases,三个过程：有限循环求和、无限等待、随机输出。谁算算法？,先用闸门筛。,STEPPABLE,DESIGN_TIMING
+AN-DS01-004,B02,45,90,45,有穷性,finite,无限循环不满足有穷性；程序可以长期运行，但算法必须有限步结束。,有穷是第一闸。,STEPPABLE,DESIGN_TIMING
+AN-DS01-004,B03,90,135,45,确定性,deterministic,同样输入必须同样路径/结果；未定义随机种子会破坏确定性。,无二义。,STEPPABLE,DESIGN_TIMING
+AN-DS01-004,B04,135,180,45,可行性,feasible,每步必须能由基本运算有限次完成；“调用 oracle 一步解决”不算。,可实现。,STEPPABLE,DESIGN_TIMING
+AN-DS01-004,B05,180,225,45,输入,input,输入可有 0 个（如生成固定表），但必须明确。,零输入也可。,STEPPABLE,DESIGN_TIMING
+AN-DS01-004,B06,225,270,45,输出,output,必须有一个或多个输出，且与输入有确定关系。,无输出不算。,STEPPABLE,DESIGN_TIMING
+AN-DS01-004,B07,270,315,45,算法 vs 程序,program,程序是算法的语言实现；程序可不有穷（如服务器循环），算法不可。,两者不等。,STEPPABLE,DESIGN_TIMING
+AN-DS01-004,B08,315,360,45,小结,safe,五性全过才是算法；正确性还要另证。,五闸门逐项检查。,STEPPABLE,DESIGN_TIMING
