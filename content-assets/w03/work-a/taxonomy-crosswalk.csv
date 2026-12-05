@@ -1,0 +1,37 @@
+﻿row_id,knowledge_id,label,sw_chapter,taxonomy_node_id,taxonomy_atom,atom_exists,match_type,mapping_grade,confidence,action,proposed_id,note
+W03A-TX-001,K-DS01-001,数据与数据元素,DS01,408-DS|数据结构|基础概念,数据;数据元素,Y,ATOM_EXACT,A,HIGH,KEEP,,2027只给上位条目；严蔚敏目录§1.2 p.4可定位，正文未取得。
+W03A-TX-002,K-DS01-002,逻辑结构与存储结构,DS01,408-DS|数据结构|基础概念,逻辑结构;存储结构,Y,ATOM_EXACT,A,HIGH,KEEP,,2027只给上位条目；严蔚敏目录§1.2 p.4。
+W03A-TX-003,K-DS01-003,抽象数据类型,DS01,408-DS|数据结构|基础概念,抽象数据类型,Y,ATOM_EXACT,A,HIGH,KEEP,,2027正文未逐字点名ADT；03A保留为基本概念子点。
+W03A-TX-004,K-DS01-004,算法特性,DS01,408-DS|数据结构|算法基础,算法特性,Y,ATOM_EXACT,A,HIGH,KEEP,,严蔚敏§1.4.1–1.4.2 p.16–17；正文未取得。
+W03A-TX-005,K-DS01-005,渐近时间复杂度,DS01,408-DS|数据结构|算法基础,时间复杂度;渐进分析,Y,ATOM_EXACT,A,HIGH,KEEP,,ODS §1.2.3 p.6直接讲渐近记号；2025 Q1、2019 Q1直接考。
+W03A-TX-006,K-DS01-006,空间复杂度,DS01,408-DS|数据结构|算法基础,空间复杂度,Y,ATOM_EXACT,A,HIGH,KEEP,,严蔚敏§1.4.4 p.20；ODS 0.1无独立空间复杂度节，正文未取得。
+W03A-TX-007,K-DS01-007,递归复杂度,DS01,408-DS|数据结构|算法基础,递归复杂度,Y,ATOM_EXACT,A,HIGH,KEEP,,严蔚敏§1.4.3 p.17只有目录；递归式求解未取得直接文本。
+W03A-TX-008,K-DS02-001,线性表定义,DS02,408-DS|数据结构|顺序表,线性表定义,N,ATOM_MISSING,C,LOW,PROPOSE_NEW_ATOM,PROPOSED-DS-LINEARLIST-DEF,ODS §1.1.2 p.2给出List线性序列接口；taxonomy无“线性表定义”原子。
+W03A-TX-009,K-DS02-002,顺序表插入,DS02,408-DS|数据结构|顺序表,插入,Y,ATOM_EXACT,A,HIGH,KEEP,,ODS §2.1 p.16 ArrayStack add/remove；严蔚敏§2.2 p.25。
+W03A-TX-010,K-DS02-003,顺序表删除,DS02,408-DS|数据结构|顺序表,删除,Y,ATOM_EXACT,A,HIGH,KEEP,,ODS §2.1 p.16；删除需移动元素。
+W03A-TX-011,K-DS02-004,顺序表查找,DS02,408-DS|数据结构|顺序表,查找,Y,ATOM_EXACT,A,HIGH,KEEP,,ODS §2.1 p.16只讲get/set O(1)，未展开按值查找O(n)；严蔚敏§2.2 p.25。
+W03A-TX-012,K-DS02-005,单链表构造,DS02,408-DS|数据结构|链表,单链表,Y,ATOM_EXACT,A,HIGH,KEEP,,ODS §3.1 p.43 SLList；严蔚敏§2.3.1 p.34。
+W03A-TX-013,K-DS02-006,单链表插入删除,DS02,408-DS|数据结构|链表,单链表,Y,ATOM_PARTIAL,B,MEDIUM,DEEPEN,,ODS §3.1 p.43只展开头尾push/pop；任意位置插入删除需严蔚敏§2.3.1 p.34正文。2024 Q1直接考指针改链。
+W03A-TX-014,K-DS02-007,双链表,DS02,408-DS|数据结构|链表,双链表,Y,ATOM_EXACT,A,HIGH,KEEP,,ODS §3.2 p.46 DLList；严蔚敏§2.3.3 p.40。
+W03A-TX-015,K-DS02-008,循环链表,DS02,408-DS|数据结构|链表,循环链表,Y,ATOM_EXACT,A,HIGH,KEEP,,严蔚敏§2.3.2 p.39只有目录；ODS不覆盖循环链表。
+W03A-TX-016,K-DS02-009,静态链表,DS02,408-DS|数据结构|链表,静态链表,Y,ATOM_EXACT,A,HIGH,KEEP,,严蔚敏§2.3.4“线性链表新的实现”p.42未必等同静态链表；需Work B核正文，暂标PARTIAL。
+W03A-TX-017,K-DS02-010,有序表合并,DS02,408-DS|数据结构|链表,合并,Y,ATOM_EXACT,A,HIGH,KEEP,,严蔚敏§2.4 p.43是“一元多项式的表示及相加”，不是有序表合并的直接节；只能邻接定位。
+W03A-TX-018,K-DS02-011,链表逆置,DS02,408-DS|数据结构|链表,逆置,Y,ATOM_EXACT,A,HIGH,KEEP,,taxonomy有“逆置”原子；严蔚敏第2章目录未单列逆置，需Work B补算法正文。
+W03A-TX-019,K-DS02-012,快慢指针,DS02,408-DS|数据结构|链表,快慢指针,N,ATOM_MISSING,C,LOW,PROPOSE_NEW_ATOM,PROPOSED-DS-FAST-SLOW,2027“线性表的应用”可涵盖；严蔚敏目录与ODS均未直接讲快慢指针。
+W03A-TX-020,K-DS03-001,顺序栈,DS03,408-DS|数据结构|栈,顺序栈,Y,ATOM_EXACT,A,HIGH,KEEP,,ODS §2.1 p.16 ArrayStack；严蔚敏§3.1.2 p.49。
+W03A-TX-021,K-DS03-002,链栈,DS03,408-DS|数据结构|栈,链栈,Y,ATOM_EXACT,A,HIGH,KEEP,,ODS §3.1 p.43 SLList可作链栈；严蔚敏§3.1.2 p.49。
+W03A-TX-022,K-DS03-003,共享栈,DS03,408-DS|数据结构|栈,共享栈,Y,ATOM_EXACT,A,HIGH,KEEP,,严蔚敏§3.1.2 p.49只有目录；未取得共享栈正文。
+W03A-TX-023,K-DS03-004,括号匹配,DS03,408-DS|数据结构|栈,括号匹配,Y,ATOM_EXACT,A,HIGH,KEEP,,严蔚敏§3.2.2 p.52；2025 Q2直接考栈容量3的括号匹配。
+W03A-TX-024,K-DS03-005,中缀后缀转换,DS03,408-DS|数据结构|栈与队列应用,中缀后缀转换,Y,ATOM_EXACT,A,HIGH,KEEP,,严蔚敏§3.2.5 p.57；2024 Q2直接考中缀转后缀。
+W03A-TX-025,K-DS03-006,后缀表达式求值,DS03,408-DS|数据结构|栈与队列应用,表达式求值,Y,ATOM_EXACT,A,HIGH,KEEP,,严蔚敏§3.2.5 p.57只有目录；后缀求值正文未取得。
+W03A-TX-026,K-DS03-007,递归调用栈,DS03,408-DS|数据结构|栈与队列应用,递归,Y,ATOM_EXACT,A,HIGH,KEEP,,严蔚敏§3.3 p.60只有目录；递归工作栈正文未取得。
+W03A-TX-027,K-DS03-008,顺序队列,DS03,408-DS|数据结构|队列,顺序队列,Y,ATOM_EXACT,A,HIGH,KEEP,,ODS §2.3 p.21 ArrayQueue；严蔚敏§3.4.3 p.70。
+W03A-TX-028,K-DS03-009,循环队列判空判满,DS03,408-DS|数据结构|队列,循环队列,Y,ATOM_EXACT,A,HIGH,KEEP,,ODS §2.3 p.21循环数组队列；严蔚敏§3.4.3 p.70。
+W03A-TX-029,K-DS03-010,链队列,DS03,408-DS|数据结构|队列,链队列,Y,ATOM_EXACT,A,HIGH,KEEP,,ODS §3.1.1 p.45 SLList队列操作；严蔚敏§3.4.2 p.68。
+W03A-TX-030,K-DS03-011,双端队列,DS03,408-DS|数据结构|队列,双端队列,Y,ATOM_EXACT,A,HIGH,KEEP,,ODS §2.4 p.25 ArrayDeque；2027未逐字点名双端队列，归入队列应用。
+W03A-TX-031,K-DS03-012,栈队列互相实现,DS03,408-DS|数据结构|栈与队列应用,栈队列互相实现,N,ATOM_MISSING,C,LOW,PROPOSE_NEW_ATOM,PROPOSED-DS-STACK-QUEUE-MUTUAL,2027“栈、队列和数组的应用”可涵盖；现有来源无直接文本。
+W03A-TX-032,K-DS03-013,数组地址计算,DS03,408-DS|数据结构|数组,地址计算,Y,ATOM_EXACT,A,HIGH,KEEP,,严蔚敏§5.2 p.105；样张§5.1.2 p.99给出一维/二维行优先、列优先公式，但样张版本未匹配。
+W03A-TX-033,K-DS03-014,对称矩阵压缩,DS03,408-DS|数据结构|数组,特殊矩阵压缩存储,Y,ATOM_PARTIAL,B,MEDIUM,DEEPEN,,严蔚敏§5.3.1 p.109；样张§5.2.1 p.100–102给公式(5-4)，版本未匹配。
+W03A-TX-034,K-DS03-015,三角矩阵压缩,DS03,408-DS|数据结构|数组,特殊矩阵压缩存储,Y,ATOM_PARTIAL,B,MEDIUM,DEEPEN,,严蔚敏§5.3.1 p.109；样张§5.2.1 p.103给公式(5-5)(5-6)，版本未匹配。
+W03A-TX-035,K-DS03-016,三对角矩阵压缩,DS03,408-DS|数据结构|数组,特殊矩阵压缩存储,Y,ATOM_PARTIAL,B,MEDIUM,DEEPEN,,严蔚敏§5.3.1 p.109；样张只泛论“对角矩阵”，未给三对角显式公式。
+W03A-TX-036,K-DS03-017,稀疏矩阵存储,DS03,408-DS|数据结构|数组,稀疏矩阵,Y,ATOM_EXACT,A,HIGH,KEEP,,严蔚敏§5.3.2 p.110；样张§5.2.2 p.104–105讲三元组表/稀疏因子，版本未匹配。

@@ -1,0 +1,30 @@
+﻿map_id,knowledge_id,chapter,source_id,locator,section,printed_pages,evidence_level,supported_claim,verification_status,note
+W03A-SM-0028,K-DS03-001,DS03,W03A-SRC-001,§3.1.2 栈的表示和实现 p.49,3.1.2,p.49,SECTION_TOC_ONLY,顺序栈在3.1.2,TOC_ONLY,只有目录，正文未取得
+W03A-SM-0029,K-DS03-001,DS03,W03A-SRC-003,Ch.2 §2.1 ArrayStack p.16,2.1,p.16,PRIMARY_TEXT,用数组实现栈，push/pop在末端O(1),TEXT_READ,直接支持顺序栈
+W03A-SM-0030,K-DS03-002,DS03,W03A-SRC-001,§3.1.2 栈的表示和实现 p.49,3.1.2,p.49,SECTION_TOC_ONLY,链栈在3.1.2,TOC_ONLY,只有目录，正文未取得
+W03A-SM-0031,K-DS03-002,DS03,W03A-SRC-003,Ch.3 §3.1 SLList p.43,3.1,p.43,PRIMARY_TEXT,SLList头部push/pop即链栈操作，O(1),TEXT_READ,直接支持链栈
+W03A-SM-0032,K-DS03-003,DS03,W03A-SRC-001,§3.1.2 栈的表示和实现 p.49,3.1.2,p.49,SECTION_TOC_ONLY,共享栈属栈的顺序表示，但目录未单列,TOC_ONLY,只有目录，正文未取得
+W03A-SM-0033,K-DS03-004,DS03,W03A-SRC-001,§3.2.2 括号匹配的检验 p.52,3.2.2,p.52,SECTION_TOC_ONLY,括号匹配在3.2.2,TOC_ONLY,只有目录，正文未取得
+W03A-SM-0034,K-DS03-004,DS03,W03A-SRC-004,PDF p.2 Q2,Q2,p.2,EXAM_QUESTION,用初始空栈检查括号，栈容量3，判断不能处理的串,VISUAL_INSPECTED,真题直接考栈的括号匹配；无官方答案
+W03A-SM-0035,K-DS03-005,DS03,W03A-SRC-001,§3.2.5 表达式求值 p.57,3.2.5,p.57,SECTION_TOC_ONLY,表达式求值含中缀转后缀,TOC_ONLY,只有目录，正文未取得
+W03A-SM-0036,K-DS03-005,DS03,W03A-SRC-005,PDF p.1 Q2,Q2,p.1,EXAM_QUESTION,把中缀表达式 x+y*(z-u)/v 转成后缀表达式,VISUAL_INSPECTED,真题直接考中缀转后缀；无官方答案
+W03A-SM-0037,K-DS03-006,DS03,W03A-SRC-001,§3.2.5 表达式求值 p.57,3.2.5,p.57,SECTION_TOC_ONLY,后缀表达式求值在3.2.5,TOC_ONLY,只有目录，正文未取得
+W03A-SM-0038,K-DS03-007,DS03,W03A-SRC-001,§3.3 栈与递归的实现 p.60,3.3,p.60,SECTION_TOC_ONLY,递归调用栈在3.3,TOC_ONLY,只有目录，正文未取得
+W03A-SM-0039,K-DS03-008,DS03,W03A-SRC-001,§3.4.3 循环队列——队列的顺序表示和实现 p.70,3.4.3,p.70,SECTION_TOC_ONLY,顺序队列/循环队列在3.4.3,TOC_ONLY,只有目录，正文未取得
+W03A-SM-0040,K-DS03-008,DS03,W03A-SRC-003,Ch.2 §2.3 ArrayQueue p.21,2.3,p.21,PRIMARY_TEXT,用数组实现FIFO队列，add/remove均摊O(1),TEXT_READ,直接支持顺序队列
+W03A-SM-0041,K-DS03-009,DS03,W03A-SRC-001,§3.4.3 循环队列——队列的顺序表示和实现 p.70,3.4.3,p.70,SECTION_TOC_ONLY,循环队列判空判满在3.4.3,TOC_ONLY,只有目录，正文未取得
+W03A-SM-0042,K-DS03-009,DS03,W03A-SRC-003,Ch.2 §2.3 ArrayQueue p.21,2.3,p.21,PRIMARY_TEXT,用循环数组避免搬移，维护front/back与元素数n,TEXT_READ,直接支持循环队列
+W03A-SM-0043,K-DS03-010,DS03,W03A-SRC-001,§3.4.2 链队列——队列的链式表示和实现 p.68,3.4.2,p.68,SECTION_TOC_ONLY,链队列在3.4.2,TOC_ONLY,只有目录，正文未取得
+W03A-SM-0044,K-DS03-010,DS03,W03A-SRC-003,Ch.3 §3.1.1 Queue Operations p.45,3.1.1,p.45,PRIMARY_TEXT,SLList用head/tail实现FIFO add/remove,TEXT_READ,直接支持链队列
+W03A-SM-0045,K-DS03-011,DS03,W03A-SRC-003,Ch.2 §2.4 ArrayDeque p.25,2.4,p.25,PRIMARY_TEXT,用循环数组实现双端队列，两端add/remove均摊O(1),TEXT_READ,直接支持双端队列
+W03A-SM-0046,K-DS03-012,DS03,W03A-SRC-003,Ch.2–3（无栈队列互相实现节）,2–3,p.15–62,NO_DIRECT_TEXT,ODS未讲用栈实现队列/用队列实现栈；不能据此声称已覆盖,GAP_RECORDED,仅登记缺口，不作证据
+W03A-SM-0047,K-DS03-013,DS03,W03A-SRC-001,§5.2 数组的顺序表示和实现 p.105,5.2,p.105,SECTION_TOC_ONLY,多维数组顺序表示与地址计算在5.2,TOC_ONLY,只有目录，正文未取得
+W03A-SM-0048,K-DS03-013,DS03,W03A-SRC-002,样张§5.1.2 数组的存储结构 p.99；式(5-1)(5-2)(5-3),5.1.2,p.99,ADJACENT_TEXT,样张给出一维、二维行优先/列优先地址公式,TEXT_READ,样张版本与2025第2版目录不一致，只能作公式旁证
+W03A-SM-0049,K-DS03-014,DS03,W03A-SRC-001,§5.3.1 特殊矩阵 p.109,5.3.1,p.109,SECTION_TOC_ONLY,对称矩阵压缩属特殊矩阵节,TOC_ONLY,只有目录，正文未取得
+W03A-SM-0050,K-DS03-014,DS03,W03A-SRC-002,样张§5.2.1 特殊矩阵的压缩存储 p.100–102；式(5-4),5.2.1,p.100–102,ADJACENT_TEXT,"样张给出对称矩阵一维数组下标k与i,j的分段公式",TEXT_READ,样张版本未匹配，公式需Work B复核
+W03A-SM-0051,K-DS03-015,DS03,W03A-SRC-001,§5.3.1 特殊矩阵 p.109,5.3.1,p.109,SECTION_TOC_ONLY,三角矩阵压缩属特殊矩阵节,TOC_ONLY,只有目录，正文未取得
+W03A-SM-0052,K-DS03-015,DS03,W03A-SRC-002,样张§5.2.1 特殊矩阵的压缩存储 p.103；式(5-5)(5-6),5.2.1,p.103,ADJACENT_TEXT,样张给出上/下三角矩阵下标公式与常数c位置,TEXT_READ,样张版本未匹配，公式需Work B复核
+W03A-SM-0053,K-DS03-016,DS03,W03A-SRC-001,§5.3.1 特殊矩阵 p.109,5.3.1,p.109,SECTION_TOC_ONLY,三对角矩阵属特殊矩阵节，但目录未单列,TOC_ONLY,只有目录，正文未取得
+W03A-SM-0054,K-DS03-016,DS03,W03A-SRC-002,样张§5.2.1 3.对角矩阵 p.103–104,5.2.1,p.103–104,ADJACENT_TEXT,样张只泛论对角矩阵带状区域，未给三对角显式下标公式,TEXT_READ,只能旁证“带状压缩”概念，不能证明三对角公式
+W03A-SM-0055,K-DS03-017,DS03,W03A-SRC-001,§5.3.2 稀疏矩阵 p.110,5.3.2,p.110,SECTION_TOC_ONLY,稀疏矩阵压缩在5.3.2,TOC_ONLY,只有目录，正文未取得
+W03A-SM-0056,K-DS03-017,DS03,W03A-SRC-002,样张§5.2.2 稀疏矩阵的压缩存储 p.104–105,5.2.2,p.104–105,ADJACENT_TEXT,"样张给出稀疏因子δ=t/(m×n)与三元组表(行,列,值)",TEXT_READ,样张版本未匹配，需Work B复核

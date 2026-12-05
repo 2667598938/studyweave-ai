@@ -1,0 +1,6 @@
+﻿mapping_id,exam_year,exam_code,question_no,question_type,pdf_page,stem_summary,question_topic,primary_knowledge_ids,secondary_knowledge_ids,relevance,mapping_confidence,exam_source_id,evidence_locator,verification_status,answer_status,scope_flag,note
+W03A-EQM-001,2025,408,1,单选,2,下列程序段的时间复杂度：双重循环 i*i<=n，内层 j<=i,渐近时间复杂度,K-DS01-005,,DIRECT,HIGH,W03A-SRC-004,"PDF p.2, Q1",VISUAL_INSPECTED,NOT_OFFICIAL_VERIFIED,IN_2027_SCOPE,题面只要求判断时间复杂度阶；本批不写答案与推导。
+W03A-EQM-002,2025,408,2,单选,2,用初始空栈检查括号，栈容量3，判断不能处理的括号串,栈的括号匹配,K-DS03-004,,DIRECT,HIGH,W03A-SRC-004,"PDF p.2, Q2",VISUAL_INSPECTED,NOT_OFFICIAL_VERIFIED,IN_2027_SCOPE,直接对应括号匹配与栈容量；不写官方答案。
+W03A-EQM-003,2024,408,1,单选,1,带头结点单链表L，指针p、q执行改链语句后的结果,单链表插入/删除与指针改链,K-DS02-006,,DIRECT,HIGH,W03A-SRC-005,"PDF p.1, Q1",VISUAL_INSPECTED,NOT_OFFICIAL_VERIFIED,IN_2027_SCOPE,直接对应单链表指针改链；不写官方答案。
+W03A-EQM-004,2024,408,2,单选,1,与中缀表达式 x+y*(z-u)/v 等价的后缀表达式,中缀转后缀,K-DS03-005,,DIRECT,HIGH,W03A-SRC-005,"PDF p.1, Q2",VISUAL_INSPECTED,NOT_OFFICIAL_VERIFIED,IN_2027_SCOPE,直接对应中缀后缀转换；不写官方答案。
+W03A-EQM-005,2019,408,1,单选,1,while (n >= (x+1)*(x+1)) 程序段的时间复杂度,渐近时间复杂度,K-DS01-005,,DIRECT,HIGH,W03A-SRC-006,"PDF p.1, Q1",VISUAL_INSPECTED,NOT_OFFICIAL_VERIFIED,IN_2027_SCOPE,直接对应渐近时间复杂度；不写官方答案。

@@ -1,0 +1,71 @@
+{
+  "batch": "W03",
+  "work": "A",
+  "scope": [
+    "DS01",
+    "DS02",
+    "DS03"
+  ],
+  "status": "DRAFT / NOT_REVIEWED / NOT_IMPORTABLE",
+  "counts": {
+    "knowledge_points": 36,
+    "chapters": 3,
+    "syllabus_items_2027": 12,
+    "source_registry": 11,
+    "source_verifications": 11,
+    "source_map_rows": 56,
+    "exam_questions": 5,
+    "terminology": 51,
+    "formula_clues": 6,
+    "taxonomy_rows": 36,
+    "gaps": 14
+  },
+  "source_quality": {
+    "primary": 12,
+    "partial": 11,
+    "toc_only": 11,
+    "none": 2,
+    "map_levels": {
+      "SECTION_TOC_ONLY": 31,
+      "PRIMARY_TEXT": 12,
+      "ADJACENT_TEXT": 9,
+      "NO_DIRECT_TEXT": 2,
+      "EXAM_QUESTION": 2
+    }
+  },
+  "syllabus_coverage": {
+    "exact": 6,
+    "partial": 6,
+    "no_candidate": 0,
+    "scope_match": {
+      "EXACT": 26,
+      "PARTIAL": 10
+    }
+  },
+  "exam_coverage": {
+    "direct": 5,
+    "supporting": 0,
+    "legacy_out_of_2027": 0,
+    "official_answer": 0
+  },
+  "taxonomy": {
+    "atom_exact": 29,
+    "atom_partial": 4,
+    "atom_missing": 3
+  },
+  "gaps": {
+    "HIGH": 6,
+    "MEDIUM": 5,
+    "LOW": 3
+  },
+  "key_claims": [
+    "2027数据结构共12条；本批36个候选点全部落在DS01–DS03范围内，EXACT 26、PARTIAL 10、OUT_OF_SCOPE 0。",
+    "2027条目映射：EXACT 6、PARTIAL 6、NO_CANDIDATE 0；没有完全无候选的2027条目，但“栈和队列的基本概念”只有实现类候选。",
+    "来源深度：PRIMARY 12、PARTIAL 11、TOC_ONLY 11、NONE 2；PRIMARY主要来自ODS正文与5道真题。",
+    "与2013相比，2027新增“基本概念”章与“多维数组的存储”；DS01–DS03没有实质删除，主要是重组与新增。",
+    "5道真题均为扫描件目检，DIRECT 5、SUPPORTING 0、官方答案0。",
+    "taxonomy：ATOM_EXACT 29、ATOM_PARTIAL 4、ATOM_MISSING 3；缺口为线性表定义、快慢指针、栈队列互相实现。",
+    "6个HIGH缺口：2027原件、严蔚敏正文、样张版本、静态链表、快慢指针、栈队列互相实现。",
+    "所有资产保持DRAFT / NOT_REVIEWED / NOT_IMPORTABLE，等待55批统一审计。"
+  ]
+}

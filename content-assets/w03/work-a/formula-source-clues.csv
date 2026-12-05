@@ -1,0 +1,7 @@
+﻿clue_id,formula_name,knowledge_ids,expression_clue,variables_zh,source_ids,locator,status,note
+W03A-FC-001,一维数组地址,K-DS03-013,LOC(ai)=LOC(a0)+i×L,i=下标；L=每个元素占用存储单元数；LOC(a0)=首地址,W03A-SRC-002,样张§5.1.2 p.99 式(5-1),CLUE_ONLY_VERSION_UNMATCHED,样张版本未匹配；1-based/0-based需Work B按教材口径确认。
+W03A-FC-002,二维数组行优先地址,K-DS03-013,LOC(aij)=LOC(a00)+(i×n+j)×L,i=行下标；j=列下标；n=列数；L=元素大小,W03A-SRC-002,样张§5.1.2 p.99 式(5-2),CLUE_ONLY_VERSION_UNMATCHED,样张原文用n；按“m行n列”口径定义n为列数。
+W03A-FC-003,二维数组列优先地址,K-DS03-013,LOC(aij)=LOC(a00)+(j×m+i)×L,i=行下标；j=列下标；m=行数；L=元素大小,W03A-SRC-002,样张§5.1.2 p.99 式(5-3),CLUE_ONLY_VERSION_UNMATCHED,样张原文用m；按“m行n列”口径定义m为行数。
+W03A-FC-004,对称矩阵压缩下标,K-DS03-014,i≥j: k=i(i-1)/2+j-1；i<j: k=j(j-1)/2+i-1,"i,j=1-based下标；k=一维数组下标（0-based）",W03A-SRC-002,样张§5.2.1 p.101–102 式(5-4),CLUE_ONLY_VERSION_UNMATCHED,"只存主对角线+下三角；需复核i,j与k的起止口径。"
+W03A-FC-005,上三角矩阵压缩下标,K-DS03-015,i≤j: k=(i-1)(2n-i+2)/2+j-i；i>j: k=n(n+1)/2,"i,j=1-based；n=阶数；k=0-based；常数c存最后位置",W03A-SRC-002,样张§5.2.1 p.103 式(5-5),CLUE_ONLY_VERSION_UNMATCHED,需复核公式排版与n的阶数定义。
+W03A-FC-006,下三角矩阵压缩下标,K-DS03-015,i≥j: k=i(i-1)/2+j-1；i<j: k=n(n+1)/2,"i,j=1-based；n=阶数；k=0-based；常数c存最后位置",W03A-SRC-002,样张§5.2.1 p.103 式(5-6),CLUE_ONLY_VERSION_UNMATCHED,需复核公式排版与n的阶数定义。

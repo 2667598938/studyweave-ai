@@ -1,0 +1,20 @@
+﻿map_id,knowledge_id,chapter,source_id,locator,section,printed_pages,evidence_level,supported_claim,verification_status,note
+W03A-SM-0009,K-DS02-001,DS02,W03A-SRC-001,§2.1 线性表的类型定义 p.22,2.1,p.22,SECTION_TOC_ONLY,线性表类型定义在2.1,TOC_ONLY,只有目录，正文未取得
+W03A-SM-0010,K-DS02-001,DS02,W03A-SRC-003,Ch.1 §1.1.2 The List Interface p.2,1.1.2,p.2,PRIMARY_TEXT,List是线性序列接口，支持get/set/add/remove,TEXT_READ,直接支持线性表抽象
+W03A-SM-0011,K-DS02-002,DS02,W03A-SRC-001,§2.2 线性表的顺序表示和实现 p.25,2.2,p.25,SECTION_TOC_ONLY,顺序表插入在2.2,TOC_ONLY,只有目录，正文未取得
+W03A-SM-0012,K-DS02-002,DS02,W03A-SRC-003,Ch.2 §2.1 ArrayStack p.16,2.1,p.16,PRIMARY_TEXT,"数组栈add(i,x)在i处插入需移动n-i个元素，最坏O(n)",TEXT_READ,直接支持顺序表插入代价
+W03A-SM-0013,K-DS02-003,DS02,W03A-SRC-001,§2.2 线性表的顺序表示和实现 p.25,2.2,p.25,SECTION_TOC_ONLY,顺序表删除在2.2,TOC_ONLY,只有目录，正文未取得
+W03A-SM-0014,K-DS02-003,DS02,W03A-SRC-003,Ch.2 §2.1 ArrayStack p.16,2.1,p.16,PRIMARY_TEXT,remove(i)删除后需左移后续元素，最坏O(n),TEXT_READ,直接支持顺序表删除代价
+W03A-SM-0015,K-DS02-004,DS02,W03A-SRC-001,§2.2 线性表的顺序表示和实现 p.25,2.2,p.25,SECTION_TOC_ONLY,顺序表查找在2.2,TOC_ONLY,只有目录，正文未取得
+W03A-SM-0016,K-DS02-004,DS02,W03A-SRC-003,Ch.2 §2.1 ArrayStack p.16,2.1,p.16,ADJACENT_TEXT,"ArrayStack的get(i)/set(i,x)是O(1)，但未展开按值查找",TEXT_READ,只能旁证随机存取，不直接支持按值查找O(n)
+W03A-SM-0017,K-DS02-005,DS02,W03A-SRC-001,§2.3.1 线性链表 p.34,2.3.1,p.34,SECTION_TOC_ONLY,单链表构造在2.3.1,TOC_ONLY,只有目录，正文未取得
+W03A-SM-0018,K-DS02-005,DS02,W03A-SRC-003,Ch.3 §3.1 SLList p.43,3.1,p.43,PRIMARY_TEXT,SLList由Node链成，head/tail维护首尾，支持push/pop,TEXT_READ,直接支持单链表构造
+W03A-SM-0019,K-DS02-006,DS02,W03A-SRC-001,§2.3.1 线性链表 p.34,2.3.1,p.34,SECTION_TOC_ONLY,单链表插入删除在2.3.1,TOC_ONLY,只有目录，任意位置改链正文未取得
+W03A-SM-0020,K-DS02-006,DS02,W03A-SRC-003,Ch.3 §3.1 SLList p.43,3.1,p.43,ADJACENT_TEXT,SLList只展开头部push/pop与尾部add/remove，未展开任意位置插入删除,TEXT_READ,只能旁证单链表指针改链，不覆盖全部插入删除情形
+W03A-SM-0021,K-DS02-007,DS02,W03A-SRC-001,§2.3.3 双向链表 p.40,2.3.3,p.40,SECTION_TOC_ONLY,双链表在2.3.3,TOC_ONLY,只有目录，正文未取得
+W03A-SM-0022,K-DS02-007,DS02,W03A-SRC-003,Ch.3 §3.2 DLList p.46,3.2,p.46,PRIMARY_TEXT,DLList节点含prev/next，支持双向遍历与O(1)端点增删,TEXT_READ,直接支持双链表
+W03A-SM-0023,K-DS02-008,DS02,W03A-SRC-001,§2.3.2 循环链表 p.39,2.3.2,p.39,SECTION_TOC_ONLY,循环链表在2.3.2,TOC_ONLY,只有目录，正文未取得；ODS不覆盖循环链表
+W03A-SM-0024,K-DS02-009,DS02,W03A-SRC-001,§2.3.4 线性链表新的实现 p.42,2.3.4,p.42,SECTION_TOC_ONLY,教材有“线性链表新的实现”一节，但是否为静态链表待核,TOC_ONLY,不得把节名直接等同静态链表
+W03A-SM-0025,K-DS02-010,DS02,W03A-SRC-001,§2.4 一元多项式的表示及相加 p.43,2.4,p.43,ADJACENT_TEXT,2.4是一元多项式相加，不是有序表合并的直接节,TOC_ONLY,只能邻接定位，需Work B补有序合并算法
+W03A-SM-0026,K-DS02-011,DS02,W03A-SRC-001,§2.3 线性表的链式表示和实现 p.34,2.3,p.34,ADJACENT_TEXT,第2章链式表示含链表操作，但目录未单列逆置,TOC_ONLY,taxonomy有“逆置”原子，教材目录无直接节
+W03A-SM-0027,K-DS02-012,DS02,W03A-SRC-003,Ch.3 §3.4 Discussion and Exercises p.62（无快慢指针节）,3.4,p.62,NO_DIRECT_TEXT,ODS未讲快慢指针；不能据此声称已覆盖,GAP_RECORDED,仅登记缺口，不作证据

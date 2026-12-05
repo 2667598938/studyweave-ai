@@ -1,0 +1,15 @@
+﻿gap_id,severity,scope,issue,evidence,impact,owner,proposed_action,status,blocking
+W03A-GAP-001,HIGH,DS01-DS03,2027大纲正式出版物原件未取得,W03A-SYL-002仅书目页；W03A-SYL-001为第三方转载PDF,所有2027范围结论只能标CONFIRMED_AGAINST_REPRODUCTION；不能写“官方确认”,资料采购/Work A,购买或取得2027正式大纲原件，逐条替换转载件引用,OPEN,YES
+W03A-GAP-002,HIGH,DS01-DS03,严蔚敏《数据结构》第2版正文未取得,W03A-SRC-001仅出版社目录；正文无本地副本,DS01/DS02大量定义、算法描述只能TOC_ONLY；不能引用教材正文页码内容,资料采购/Work A,购买正版教材；按章节做逐节页码、定义、算法核对,OPEN,YES
+W03A-GAP-003,HIGH,DS03-013..017,第5章样张版本未匹配,W03A-SRC-002样张5.1数组/5.2矩阵，与2025第2版5.1数组的定义/5.2数组的顺序表示和实现/5.3矩阵的压缩存储目录不一致,数组/矩阵公式只能作旁证；不得写成“2025第2版正文已核”,Work A/Work B,取得2025第2版第5章正文，按官方目录核对公式与页码,OPEN,YES
+W03A-GAP-004,HIGH,DS02-009,静态链表缺少直接来源,严蔚敏目录§2.3.4“线性链表新的实现”未证明等同静态链表；ODS不覆盖,静态链表定义/实现无法核实；taxonomy原子存在但内容空缺,Work B/Work A,用正版教材§2.3.4正文核实；若节名不符，另找权威来源,OPEN,YES
+W03A-GAP-005,HIGH,DS02-012,快慢指针无直接来源,严蔚敏目录、ODS正文均无快慢指针节,该应用点只能标SOURCE_GAP；Work B不得凭空写算法细节,Work B/Work A,补充权威算法教材或公开课程；给出可核对的算法步骤,OPEN,YES
+W03A-GAP-006,HIGH,DS03-012,栈队列互相实现无直接来源,严蔚敏目录、ODS正文均无“用栈实现队列/用队列实现栈”节,该应用点只能标SOURCE_GAP,Work B/Work A,补充权威来源；或经专家确认后作为推导性内容并标注,OPEN,YES
+W03A-GAP-007,MEDIUM,DS02-010,有序表合并没有直接节,严蔚敏§2.4是一元多项式相加；不是有序表合并,只能邻接定位；合并算法需Work B补,Work B,用正版教材/权威算法教材补有序合并；与多项式相加区分,OPEN,NO
+W03A-GAP-008,MEDIUM,DS03-016,三对角矩阵无显式公式,W03A-SRC-002只泛论对角矩阵，未给三对角公式；2025第2版正文未取得,不能提供可核对的压缩下标公式,Work B/Work A,"取得正版教材§5.3.1正文；复核三对角公式的i,j,k口径",OPEN,NO
+W03A-GAP-009,MEDIUM,DS01-003,ADT未被2027逐字点名,2027一（一）只写“数据结构的基本概念”；严蔚敏§1.3有ADT,scope_match只能PARTIAL；不能声称2027单独考ADT,Work A/Work B,保留为基本概念子点；Work B在正文中说明ADT是教材概念而非2027独立条目,OPEN,NO
+W03A-GAP-010,MEDIUM,DS03-S01,栈/队列基本概念缺独立候选,03A只有顺序栈/顺序队列，无“栈/队列定义”候选,2027三（一）只能PARTIAL；定义内容需Work B补,Work B,补栈/队列定义、LIFO/FIFO、基本操作；不新建冲突ID，作为已有点的前置说明,OPEN,NO
+W03A-GAP-011,MEDIUM,DS02/DS03,中文教材特有结构覆盖不足,ODS不覆盖循环链表、静态链表、共享栈、三对角矩阵、栈队列互相实现,8个点依赖严蔚敏目录或样张旁证，正文深度不足,Work A/Work B,采购正版教材；或补充其他权威中文来源并登记权利,OPEN,NO
+W03A-GAP-012,LOW,DS01-DS03,官方真题答案未取得,三卷均为Quark扫描件；无官方答案/评分标准,5道题只能VISUAL_INSPECTED + NOT_OFFICIAL_VERIFIED；不得写官方答案,Work A,取得官方答案或权威解析；逐题复核,OPEN,NO
+W03A-GAP-013,LOW,DS01-DS03,2027转载件存在文字瑕疵,DS段末尾“并查集机器应用”疑为“及其应用”,不影响DS01-DS03条目，但引用时需保留原文并加注,Work A,以正式原件替换转载件；逐字校对,OPEN,NO
+W03A-GAP-014,LOW,W03,仓库无W01-W55逐批路线表,docs/ROADMAP.md只到R3/Batch/03A-03F；无55批映射,W03按DS01-DS03推断；若上游有正式路线表需重编号,Work A/项目所有者,取得正式55批路线表；本批文件可按章复用,OPEN,NO
