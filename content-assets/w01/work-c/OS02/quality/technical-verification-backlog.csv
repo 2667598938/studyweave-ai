@@ -1,0 +1,19 @@
+backlog_id,area,item,evidence,owner,priority,blocking,acceptance,status
+TV-01,ANIMATION,实现并渲染 15 个动画组件,"animations/storyboards/AN-OS02-001..015.md；animations/timelines/*.csv",Codex+前端,P1,"C02 为设计稿，无运行时",15/15 组件可加载、时间轴逐步播放、交互反馈与分镜一致、截图归档,NOT_STARTED
+TV-02,EXPERIMENT,为已有参考模型的实验接入运行时,"experiments/guides/EX-OS02-001/003/006/007/008/009/010/012/013/014.md；reference-cases.json",Codex,P1,"指导书未运行",参数校验、轨迹、参考用例误差在容差内、错误反馈可触发,NOT_STARTED
+TV-03,EXPERIMENT,补 E-002/E-004/E-005/E-011/E-015 计算模型,"experiment-index.csv 状态 GUIDE_ONLY_NOT_IMPLEMENTED",Codex+学科,P1,"无运行时/无锁与亲和模型",五个实验各有过审模型与至少 3 组参考用例,NOT_STARTED
+TV-04,SCHEMA,冻结 scene layers/state/interaction 子结构,"baseline/.../contracts/scene.schema.json 仅给 props 容器",架构组,P0,"字段映射标 PROVISIONAL",schema 版本化、迁移说明、旧字段映射通过,NOT_STARTED
+TV-05,VIDEO,录制/合成 15 个视频并实测字幕,"videos/scripts/*.md；videos/subtitles/*.srt|vtt",视频组,P2,"0/15 生成；时间为设计值",15 个视频产出、字幕实测时间回填、音画同步抽检,NOT_STARTED
+TV-06,FORMULA,将 18 条公式从 RESEARCH_ONLY 升为可运行公式,"formula/formulas.json",学科+Codex,P0,"全部 RESEARCH_ONLY",逐条符号/边界/单位复核并给出适用条件,NOT_STARTED
+TV-07,QUESTION,60 题学科专家审核,"questions/question-review.csv；revision-map.csv",学科编辑,P1,"仅 AI 自审",双人背靠背审核、分歧裁决记录、签字,NOT_STARTED
+TV-08,RUBRIC,60 条 rubric 评分员培训与一致性,"questions/rubrics.jsonl",测评组,P1,"未做评分员信度",双评 Spearman/Kappa 达阈值、争议样例校准,NOT_STARTED
+TV-09,ASSESSMENT,题库难度/区分度试测,"assessment/blueprint.csv",测评组,P2,"无学生数据",每知识点至少 30 份答卷、难度/区分度报告,NOT_STARTED
+TV-10,GRAPH,解析 10 条跨章待定关系,"graph/pending-relations.csv",课程架构组,P1,"目标章节点未生产",目标节点正式生产后解析、无伪造节点、全图连通性检查,NOT_STARTED
+TV-11,IMPORT,建立 blocks 批量导入契约与 API,"import/open-issues.md；import/media-field-mapping.csv",平台组,P0,"NOT_IMPORTABLE",批量导入 47+ 资产、幂等、失败可回滚、审计日志,NOT_STARTED
+TV-12,IMPORT,媒体字段映射落地,"import/media-field-mapping.csv 中 PROVISIONAL 行",平台+Codex,P1,"子结构未冻结",25 条映射全部有目标字段与转换测试,NOT_STARTED
+TV-13,ACCESSIBILITY,色令牌/字体/对比度对齐 LEARN-04,"C02 颜色语义；LEARN-04 冻结规范",设计系统组,P2,"未逐像素对齐",对比度≥4.5:1、色盲模拟通过、字体令牌一致,NOT_STARTED
+TV-14,MODEL,复核参考模型与教材表述冲突,"C03 指导书；scheduler_sim.py；quant_models.py",学科+Codex,P1,"RR q=2 已修一处，仍可能有口径差",逐算法对照表、差异裁决、模型版本号,NOT_STARTED
+TV-15,CONTENT,修订原文已知错误（K-012 B03 缺 q=3 行、K-003 例 2 表述）,"inventory/asset-gap-register.csv",学科编辑,P2,"原文件按任务要求只读",出 patch 或 R2 正文、旧版可追溯,NOT_STARTED
+TV-16,PILOT,一个班次教学试点,"本包全部设计资产",教研组,P2,"未试教",前测/后测/延迟复测数据、课堂观察、修订清单,NOT_STARTED
+TV-17,RELEASE,manifest/SHA 可复现,"manifest.json；SHA256SUMS.txt",Codex,P1,"manifest 不含自身与 SHA",两条命令可复现、哈希全匹配、无自引用旧值,NOT_STARTED
+TV-18,QUALITY,建立学科验收门禁,"quality/quality-report.md",教研+平台,P1,"格式校验≠学科验收",学科签字、运行证据、导入回执三类门禁,NOT_STARTED
