@@ -5,7 +5,7 @@ import OtpInput from '../components/OtpInput.vue'
 import StatePanel from '../components/StatePanel.vue'
 import { authApi, type DevMailboxDelivery, type IssueResponse } from '../api/auth'
 import { ApiError, describeError, newRequestKey } from '../api/http'
-import { checkAuthReceipt, pendingAuth, savePendingAuth, type RecoverableAuthCommand } from '../api/auth-receipt'
+import { checkAuthReceipt, needsAuthReceipt, pendingAuth, savePendingAuth, type RecoverableAuthCommand } from '../api/auth-receipt'
 import { useSessionStore } from '../stores/session'
 
 type Step = 'email' | 'code' | 'register' | 'signed-in'
@@ -217,11 +217,6 @@ function setPendingRequest(command: RecoverableAuthCommand, key: string | null) 
   receiptUnavailable.value = false
   acceptedChallengeId.value = ''
   savePendingAuth(command, key)
-}
-
-function needsAuthReceipt(error: unknown) {
-  return !(error instanceof ApiError) || error.status < 400 || error.status >= 500
-    || error.status === 408 || ['REAUTH_REQUIRED', 'CSRF_INVALID'].includes(error.code)
 }
 
 async function recoverAuth() {

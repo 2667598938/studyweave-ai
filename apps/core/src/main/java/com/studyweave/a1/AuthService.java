@@ -728,7 +728,7 @@ public class AuthService {
         boolean publicResult = ("issue".equals(row.command()) && "ACCEPTED".equals(projection))
                 || ("register".equals(row.command()) && "COMMITTED".equals(projection));
         String resultRef = publicResult ? row.resultRef() : null;
-        if ("login".equals(command) && "SESSION_CREATED".equals(row.resultCode())
+        if (("login".equals(command) || "replace".equals(command)) && "SESSION_CREATED".equals(row.resultCode())
                 && ownsActiveSession(originalSession, row.resultRef())) {
             resultRef = row.resultRef();
         }

@@ -18,8 +18,8 @@ const visibleNav = computed(() => nav.filter((item) => !item.requiresAuth || ses
 
 async function signOut() {
   try {
-    await session.signOut()
-    await router.push({ name: 'auth' })
+    const confirmed = await session.signOut()
+    await router.push({ name: confirmed ? 'auth' : 'sessions' })
   } catch (error) {
     if (error instanceof ApiError && error.unauthenticated) {
       session.expire()
@@ -56,10 +56,13 @@ function isActive(name: string) {
       </nav>
 
       <div class="header-actions">
-        <span v-if="session.status === 'unknown'" class="session-pill">会话恢复中…</span>
+        <RouterLink v-if="session.deviceAction" :to="{ name: 'sessions' }" class="btn btn-ghost btn-sm">
+          查看设备操作结果
+        </RouterLink>
+        <span v-else-if="session.status === 'unknown'" class="session-pill">会话恢复中…</span>
         <template v-else-if="session.authenticated">
           <span class="session-pill signed-in">已登录</span>
-          <button class="btn btn-ghost btn-sm" type="button" @click="signOut">退出登录</button>
+          <button class="btn btn-ghost btn-sm" type="button" :disabled="session.deviceWriteInFlight" @click="signOut">退出登录</button>
         </template>
         <RouterLink v-else :to="{ name: 'auth' }" class="btn btn-primary btn-sm">登录 / 注册</RouterLink>
       </div>

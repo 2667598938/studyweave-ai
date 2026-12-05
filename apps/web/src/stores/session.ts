@@ -1,7 +1,8 @@
 import { defineStore } from 'pinia'
 import { computed, ref } from 'vue'
-import { ApiError } from '../api/http'
+import { ApiError, newRequestKey } from '../api/http'
 import { authApi, type SessionInfo, type SessionSummary } from '../api/auth'
+import { needsAuthReceipt, pendingDeviceAction, savePendingAuth, type DeviceCommand } from '../api/auth-receipt'
 
 export type SessionStatus = 'unknown' | 'authenticated' | 'anonymous'
 
@@ -23,6 +24,8 @@ export const useSessionStore = defineStore('session', () => {
   const termsVersion = ref('')
   const privacyNoticeVersion = ref('')
   const restoreError = ref('')
+  const deviceAction = ref(pendingDeviceAction())
+  const deviceWriteInFlight = ref(false)
   const replacementContext = ref<{ reference: string; sessions: SessionSummary[] } | null>(null)
   let pendingBootstrap: Promise<string> | null = null
 
@@ -52,6 +55,10 @@ export const useSessionStore = defineStore('session', () => {
   }
 
   async function restore() {
+    if (deviceAction.value?.command === 'logout') {
+      expire()
+      return
+    }
     status.value = 'unknown'
     restoreError.value = ''
     try {
@@ -79,16 +86,34 @@ export const useSessionStore = defineStore('session', () => {
     return true
   }
 
-  async function signOut(): Promise<void> {
-    const csrf = await ensureCsrf()
+  function saveDeviceAction(command: DeviceCommand, key: string | null) {
+    deviceAction.value = key ? { command, key } : null
+    savePendingAuth(command, key)
+  }
+
+  async function signOut(): Promise<boolean> {
+    if (deviceWriteInFlight.value || deviceAction.value) return false
+    deviceWriteInFlight.value = true
     try {
-      await authApi.logout(csrf)
+      const csrf = await ensureCsrf()
+      const key = newRequestKey()
+      saveDeviceAction('logout', key)
+      expire()
+      try {
+        const result = await authApi.logout(csrf, key)
+        if (result?.state !== 'REVOKED' && result?.state !== 'ALREADY_REVOKED') return false
+      } catch (error) {
+        if (needsAuthReceipt(error)) return false
+        saveDeviceAction('logout', null)
+        await restore()
+        throw error
+      }
+      saveDeviceAction('logout', null)
+      return true
     } finally {
       consumeCsrf()
+      deviceWriteInFlight.value = false
     }
-    status.value = 'anonymous'
-    profile.value = null
-    clearReplacement()
   }
 
   /** The server rejected the session mid-flight: drop local state truthfully. */
@@ -120,6 +145,8 @@ export const useSessionStore = defineStore('session', () => {
     termsVersion,
     privacyNoticeVersion,
     restoreError,
+    deviceAction,
+    deviceWriteInFlight,
     authenticated,
     replacementContext,
     beginReplacement,
@@ -129,6 +156,7 @@ export const useSessionStore = defineStore('session', () => {
     restore,
     acceptSession,
     signOut,
+    saveDeviceAction,
     expire,
   }
 })

@@ -53,6 +53,7 @@ const router = createRouter({
 
 router.beforeEach(async (to) => {
   const session = useSessionStore()
+  if (session.deviceAction && (to.meta.requiresAuth || to.meta.guestOnly)) return { name: 'sessions' }
   // One real probe against /auth/session decides everything; a protected page is
   // never rendered on a guessed state.
   if (session.status === 'unknown') {

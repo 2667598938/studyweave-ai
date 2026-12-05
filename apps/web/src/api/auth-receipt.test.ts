@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { authApi, type ReceiptResponse } from './auth'
 import { ApiError } from './http'
-import { checkAuthReceipt, pendingAuth, savePendingAuth } from './auth-receipt'
+import { checkAuthReceipt, pendingAuth, pendingDeviceAction, savePendingAuth } from './auth-receipt'
 
 vi.mock('./auth', () => ({ authApi: { receipt: vi.fn() } }))
 
@@ -96,5 +96,21 @@ describe('authentication receipts', () => {
     expect(await checkAuthReceipt(verify)).toEqual({ state: 'REJECTED', code: 'INVALID_CODE' })
     expect(await checkAuthReceipt(verify)).toEqual({ state: 'REAUTH_REQUIRED' })
     expect(await checkAuthReceipt(verify)).toEqual({ state: 'REAUTH_REQUIRED' })
+  })
+
+  it('keeps device receipts separate from sign-in and confirms only their own outcomes', async () => {
+    const logout = { command: 'logout', key } as const
+    const replace = { command: 'replace', key } as const
+    savePendingAuth('logout', key)
+    expect(pendingDeviceAction()).toEqual(logout)
+    expect(pendingAuth()).toBeNull()
+    expect(Object.values(sessionStorage)).toEqual([key])
+    vi.mocked(authApi.receipt)
+      .mockResolvedValueOnce({ ...receipt, command: 'logout', original_http_status: 200, result_code: 'ALREADY_REVOKED' })
+      .mockResolvedValueOnce({ ...receipt, command: 'login', original_http_status: 200, result_code: 'SESSION_CREATED' })
+      .mockResolvedValueOnce({ ...receipt, command: 'replace', original_http_status: 200, result_code: 'SESSION_CREATED' })
+    expect(await checkAuthReceipt(logout)).toEqual({ state: 'REVOKED' })
+    expect(await checkAuthReceipt(replace)).toEqual({ state: 'UNKNOWN' })
+    expect(await checkAuthReceipt(replace)).toEqual({ state: 'SESSION_CREATED', sessionId: 'user' })
   })
 })

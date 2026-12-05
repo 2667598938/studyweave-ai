@@ -1,5 +1,5 @@
 /** AUTH-A1 wire types and calls. Field names match the frozen OpenAPI candidate exactly. */
-import { ApiError, newRequestKey, request } from './http'
+import { ApiError, request } from './http'
 
 export interface BootstrapResponse {
   request_id: string
@@ -116,24 +116,24 @@ export const authApi = {
 
   session: () => request<SessionInfo>('/auth/session'),
 
-  logout: (csrf: string) =>
+  logout: (csrf: string, requestKey: string) =>
     request<LogoutResponse>('/auth/logout', {
       method: 'POST',
       csrf,
-      body: { request_key: newRequestKey() },
+      body: { request_key: requestKey },
     }),
 
   receipt: (requestKey: string, command: AuthReceiptCommand) =>
     request<ReceiptResponse>(`/auth/receipts/${requestKey}?command=${command}`),
 
-  replace: (replacementRef: string, selectedSessionId: string, csrf: string) =>
+  replace: (replacementRef: string, selectedSessionId: string, csrf: string, requestKey: string) =>
     request<{ request_id: string; state: string }>('/auth/session-replacement', {
       method: 'POST',
       csrf,
       body: {
         replacement_ref: replacementRef,
         selected_session_id: selectedSessionId,
-        request_key: newRequestKey(),
+        request_key: requestKey,
       },
     }),
 

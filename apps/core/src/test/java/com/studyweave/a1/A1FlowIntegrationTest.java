@@ -707,10 +707,26 @@ class A1FlowIntegrationTest {
         assertThat(fullBody.get("sessions").size()).isEqualTo(10);
         String selected = fullBody.get("sessions").get(0).get("session_id").asText();
 
-        MvcResult replaced = replace(replacementRef, selected);
+        String replacementKey = requestKey();
+        MvcResult replaced = replaceWithKey(replacementRef, selected, replacementKey);
         assertThat(status(replaced)).isEqualTo(200);
         assertThat(body(replaced).get("state").asText()).isEqualTo("SESSION_CREATED");
         assertThat(replaced.getResponse().getHeader("Set-Cookie")).isNotNull();
+        Cookie installed = new Cookie("sw_a1_session", extractCookie(replaced.getResponse().getHeader("Set-Cookie")));
+        String replacementPath = "/auth/receipts/" + replacementKey;
+        MvcResult minimalReceipt = mvc.perform(get(replacementPath).param("command", "replace")).andReturn();
+        assertThat(body(minimalReceipt).get("result_code").asText()).isEqualTo("SESSION_CREATED");
+        assertThat(body(minimalReceipt).get("result_ref").isNull()).isTrue();
+        MvcResult session = mvc.perform(get("/auth/session").cookie(installed)).andReturn();
+        MvcResult ownedReceipt = mvc.perform(get(replacementPath).param("command", "replace").cookie(installed)).andReturn();
+        assertThat(body(ownedReceipt).get("result_ref")).isEqualTo(body(session).get("session_id"));
+        assertThat(ownedReceipt.getResponse().getHeader("Set-Cookie")).isNull();
+        assertThat(status(mvc.perform(get(replacementPath).param("command", "replace")
+                .cookie(otherBrowser(), installed)).andReturn())).isEqualTo(404);
+        MvcResult replacementReplay = replaceWithKey(replacementRef, selected, replacementKey);
+        assertThat(status(replacementReplay)).isEqualTo(409);
+        assertThat(body(replacementReplay).get("code").asText()).isEqualTo("REAUTH_REQUIRED");
+        assertThat(replacementReplay.getResponse().getHeader("Set-Cookie")).isNull();
 
         Integer active = jdbc.queryForObject("""
                 SELECT COUNT(*) FROM a1_auth_sessions
@@ -736,13 +752,17 @@ class A1FlowIntegrationTest {
     }
 
     private MvcResult replace(String replacementRef, String selectedSessionId) throws Exception {
+        return replaceWithKey(replacementRef, selectedSessionId, requestKey());
+    }
+
+    private MvcResult replaceWithKey(String replacementRef, String selectedSessionId, String key) throws Exception {
         return mvc.perform(post("/auth/session-replacement")
                         .header("X-CSRF-Token", csrf())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(json.writeValueAsString(Map.of(
                                 "replacement_ref", replacementRef,
                                 "selected_session_id", selectedSessionId,
-                                "request_key", requestKey()))))
+                                "request_key", key))))
                 .andReturn();
     }
 
