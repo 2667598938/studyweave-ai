@@ -59,8 +59,29 @@ public class PlanService {
     // ------------------------------------------------------------------ read
 
     public PlanDtos.OverviewResponse overview(String cookieSecret) {
+        return overview(cookieSecret, null);
+    }
+
+    /**
+     * @param timezone IANA zone explicitly confirmed by the user/device. When
+     *                 absent or invalid the server falls back to UTC and
+     *                 reports timezoneConfirmed=false rather than silently
+     *                 claiming the user's local day (R8-13).
+     */
+    public PlanDtos.OverviewResponse overview(String cookieSecret, String timezone) {
         long userId = auth.requireUserId(cookieSecret);
-        LocalDate today = LocalDate.now(ZoneOffset.UTC);
+        java.time.ZoneId zone = java.time.ZoneOffset.UTC;
+        boolean confirmed = false;
+        if (timezone != null && !timezone.isBlank()) {
+            try {
+                zone = java.time.ZoneId.of(timezone.trim());
+                confirmed = true;
+            } catch (java.time.DateTimeException invalid) {
+                throw new A1Exception("INVALID_TIMEZONE",
+                        "timezone must be a valid IANA zone such as Asia/Shanghai", 400);
+            }
+        }
+        LocalDate today = LocalDate.now(zone);
 
         List<PlanDtos.GoalResponse> goals = goals(userId, today);
         List<PlanDtos.TaskResponse> todayTasks = tasksForDay(userId, today);
@@ -68,12 +89,13 @@ public class PlanService {
         List<PlanDtos.HeatmapCell> heatmap = heatmap(userId, today);
 
         long todaySeconds = todayTasks.stream().mapToLong(PlanDtos.TaskResponse::spentSeconds).sum();
+        String zoneId = zone.equals(java.time.ZoneOffset.UTC) ? "UTC" : zone.getId();
         return new PlanDtos.OverviewResponse(
                 goals,
                 new PlanDtos.DaySummary(today, todayTasks,
                         todayTasks.stream().mapToInt(PlanDtos.TaskResponse::plannedMinutes).sum(),
                         (int) (todaySeconds / 60), todaySeconds),
-                stats, heatmap, today);
+                stats, heatmap, today, zoneId, confirmed, "PLAN_DUE_DATE");
     }
 
     public List<PlanDtos.TaskResponse> tasksForDay(String cookieSecret, LocalDate date) {

@@ -95,6 +95,15 @@ public final class PlanDtos {
             DaySummary today,
             Stats stats,
             List<HeatmapCell> heatmap,
-            LocalDate serverDate) {
+            LocalDate serverDate,
+            String timezone,
+            boolean timezoneConfirmed,
+            /**
+             * Heatmap/streak/goal counts are grouped by the PLAN attribution
+             * day (tasks.due_date), not by completed_at or evidence occurrence
+             * time. The approved contract keeps those semantics distinct
+             * (R8-13); this label makes the basis explicit to clients.
+             */
+            String dateBasis) {
     }
 }

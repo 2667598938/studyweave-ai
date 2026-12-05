@@ -5,6 +5,9 @@
 - R9-03：任一日未知时 `complete=false`，`net_minutes` 仅为已知下界，返回 `unknown_dates`；只发 `POSSIBLE_SHORTFALL_UNKNOWN_DAYS`，不再输出确定性 `INSUFFICIENT_CAPACITY`。
 - R9-04：跨午夜可用与占用区间自动拆到次日（前半夜 `[start,24:00)` + 后半夜 `[00:00,end)`），末日跨午夜因范围不完整直接拒绝；秒级精度输入拒绝（合同为整分钟）。DST 仍按原合同推迟。
 - 测试：`PlanCapacityTest` 12 项 + `PlanEvidenceIntegrationTest` 5 项（含真实 HTTP 重复日期 400）；全量后端 **84/84**，0 失败/错误/跳过（MariaDB 10.11.14）。开发自测，不构成独立验收。
+- MySQL 8 复验：提交 `3198be4` 证据目录 `tests/evidence/run-tests-mysql8-*-r9/`，真实 `8.0.46-0ubuntu0.24.04.5` 全量 84/84，含 V15/V16 故障注入。
+- PLAN-03 前端工作台：`CapacityPlanner.vue` 真实接入 `/plan/capacity/preview`，未知/0/时段三态、日/周上限、已知下界与冲突展示；不自动排课、不持久化；前端 vitest 30/30（含请求映射 3 项）。
+- R8-13（部分闭合）：overview 支持显式 IANA `timezone` 参数并回显 `timezone_confirmed`，缺失回退 UTC 且明确未确认；新增 `date_basis=PLAN_DUE_DATE` 标注热力图/连续天数按计划归属日（due_date），未擅自改为完成日或证据发生日。前端刷新传设备 IANA 时区。**实际完成时点/证据发生日的独立统计口径仍需原合同进一步冻结**。后端 85/85。
 
 ---
 

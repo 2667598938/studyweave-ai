@@ -14,6 +14,9 @@ const overviewA = {
   stats: { total_tasks: 1, completed_tasks: 0, streak_days: 0, total_minutes: 0, active_goals: 1, total_seconds: 0 },
   heatmap: [],
   server_date: '2026-12-05',
+  timezone: 'UTC',
+  timezone_confirmed: false,
+  date_basis: 'PLAN_DUE_DATE',
 }
 const overviewB = {
   ...overviewA,

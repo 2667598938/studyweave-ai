@@ -36,6 +36,16 @@ export const usePlanStore = defineStore('plan', () => {
     return session.profile?.user_id ?? ''
   }
 
+  /** Explicit device zone; the server still reports whether it was confirmed. */
+  function deviceTimezone(): string | undefined {
+    try {
+      const zone = Intl.DateTimeFormat().resolvedOptions().timeZone
+      return zone || undefined
+    } catch {
+      return undefined
+    }
+  }
+
   function identityMatches(gen: number, userId: string): boolean {
     return gen === generation && userId === currentUserId() && userId !== ''
   }
@@ -47,7 +57,7 @@ export const usePlanStore = defineStore('plan', () => {
     loadState.value = 'loading'
     errorMessage.value = ''
     try {
-      const next = await planApi.overview()
+      const next = await planApi.overview(deviceTimezone())
       if (!identityMatches(gen, userId)) return // stale account response
       overview.value = next
       loadState.value = hasContent.value ? 'ready' : 'empty'

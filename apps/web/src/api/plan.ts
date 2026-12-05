@@ -58,6 +58,10 @@ export interface Overview {
   stats: Stats
   heatmap: HeatmapCell[]
   server_date: string
+  timezone: string
+  timezone_confirmed: boolean
+  /** 'PLAN_DUE_DATE': heatmap/streak use task attribution day, not completed_at. */
+  date_basis: string
 }
 
 export interface GoalInput {
@@ -77,7 +81,8 @@ export interface TaskInput {
 }
 
 export const planApi = {
-  overview: () => request<Overview>('/plan/overview'),
+  overview: (timezone?: string) =>
+    request<Overview>(`/plan/overview${timezone ? `?timezone=${encodeURIComponent(timezone)}` : ''}`),
 
   createGoal: (input: GoalInput, csrf: string) =>
     request<Goal>('/plan/goals', {

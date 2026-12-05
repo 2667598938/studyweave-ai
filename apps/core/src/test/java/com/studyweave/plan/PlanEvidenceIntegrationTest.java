@@ -293,6 +293,31 @@ class PlanEvidenceIntegrationTest {
     }
 
     @Test
+    void overviewValidatesAndReportsExplicitTimezone() throws Exception {
+        String cookie = signUp();
+
+        MvcResult fallback = mvc.perform(get("/plan/overview")
+                .cookie(new Cookie("sw_a1_session", cookie))).andReturn();
+        assertThat(fallback.getResponse().getStatus()).isEqualTo(200);
+        assertThat(body(fallback).get("timezone").asText()).isEqualTo("UTC");
+        assertThat(body(fallback).get("timezone_confirmed").asBoolean()).isFalse();
+        assertThat(body(fallback).get("date_basis").asText()).isEqualTo("PLAN_DUE_DATE");
+
+        MvcResult valid = mvc.perform(get("/plan/overview")
+                .param("timezone", "Asia/Shanghai")
+                .cookie(new Cookie("sw_a1_session", cookie))).andReturn();
+        assertThat(valid.getResponse().getStatus()).isEqualTo(200);
+        assertThat(body(valid).get("timezone").asText()).isEqualTo("Asia/Shanghai");
+        assertThat(body(valid).get("timezone_confirmed").asBoolean()).isTrue();
+
+        MvcResult invalid = mvc.perform(get("/plan/overview")
+                .param("timezone", "Not/AZone")
+                .cookie(new Cookie("sw_a1_session", cookie))).andReturn();
+        assertThat(invalid.getResponse().getStatus()).isEqualTo(400);
+        assertThat(body(invalid).get("code").asText()).isEqualTo("INVALID_TIMEZONE");
+    }
+
+    @Test
     void capacityPreviewRequiresSessionAndReturnsDeterministicNetMinutes() throws Exception {
         String payload = json.writeValueAsString(Map.of(
                 "days", List.of(Map.of(

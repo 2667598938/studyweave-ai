@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -43,8 +44,9 @@ public class PlanController {
 
     @GetMapping("/overview")
     public PlanDtos.OverviewResponse overview(
-            @CookieValue(name = COOKIE, required = false) String secret) {
-        return plan.overview(secret);
+            @CookieValue(name = COOKIE, required = false) String secret,
+            @RequestParam(value = "timezone", required = false) String timezone) {
+        return plan.overview(secret, timezone);
     }
 
     @GetMapping("/tasks")
