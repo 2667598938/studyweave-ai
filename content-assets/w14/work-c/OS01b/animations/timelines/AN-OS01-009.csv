@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-OS01-009,B01,0,45,45,编译/汇编,compile,compile,编译/汇编,STEPPABLE,DESIGN_TIMING
+AN-OS01-009,B02,45,90,45,链接解析符号,link,link,链接解析符号,STEPPABLE,DESIGN_TIMING
+AN-OS01-009,B03,90,135,45,静态链接复制库,static,static,静态链接复制库,STEPPABLE,DESIGN_TIMING
+AN-OS01-009,B04,135,180,45,动态链接共享库,dynamic,dynamic,动态链接共享库,STEPPABLE,DESIGN_TIMING
+AN-OS01-009,B05,180,225,45,绝对装入,absolute,absolute,绝对装入,STEPPABLE,DESIGN_TIMING
+AN-OS01-009,B06,225,270,45,静态重定位,relocate,relocate,静态重定位,STEPPABLE,DESIGN_TIMING
+AN-OS01-009,B07,270,315,45,动态运行时重定位,runtime,runtime,动态运行时重定位,STEPPABLE,DESIGN_TIMING
+AN-OS01-009,B08,315,360,45,共享库节省,share,share,共享库节省,STEPPABLE,DESIGN_TIMING

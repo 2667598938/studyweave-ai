@@ -1,0 +1,225 @@
+{
+ "schema": "w14b-os01-reference-cases/v1",
+ "cases": [
+  {
+   "case_id": "RC-OS01-006-1",
+   "experiment_id": "EX-OS01-006",
+   "knowledge_id": "K-OS01-006",
+   "case_type": "REFERENCE",
+   "inputs": "mono",
+   "expected": "1 trap",
+   "derivation": "mono vs micro service path; IPC count; isolation",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-OS01-006-2",
+   "experiment_id": "EX-OS01-006",
+   "knowledge_id": "K-OS01-006",
+   "case_type": "REFERENCE",
+   "inputs": "micro",
+   "expected": "2 IPC",
+   "derivation": "mono vs micro service path; IPC count; isolation",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-OS01-006-3",
+   "experiment_id": "EX-OS01-006",
+   "knowledge_id": "K-OS01-006",
+   "case_type": "REFERENCE",
+   "inputs": "exo",
+   "expected": "库+保护",
+   "derivation": "mono vs micro service path; IPC count; isolation",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-OS01-006-4",
+   "experiment_id": "EX-OS01-006",
+   "knowledge_id": "K-OS01-006",
+   "case_type": "BOUNDARY",
+   "inputs": "路径比较不含缓存；微内核不一定慢在吞吐；混合结构常见。",
+   "expected": "按指导书边界规则拒绝或单独处理",
+   "derivation": "mono vs micro service path; IPC count; isolation",
+   "source": "INTERNAL_RECONSTRUCT",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-OS01-007-1",
+   "experiment_id": "EX-OS01-007",
+   "knowledge_id": "K-OS01-007",
+   "case_type": "REFERENCE",
+   "inputs": "2,3,5,10",
+   "expected": "20s",
+   "derivation": "four-stage sum; parallel fraction speedup",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-OS01-007-2",
+   "experiment_id": "EX-OS01-007",
+   "knowledge_id": "K-OS01-007",
+   "case_type": "REFERENCE",
+   "inputs": "p=.5",
+   "expected": "Smax=2",
+   "derivation": "four-stage sum; parallel fraction speedup",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-OS01-007-3",
+   "experiment_id": "EX-OS01-007",
+   "knowledge_id": "K-OS01-007",
+   "case_type": "REFERENCE",
+   "inputs": "p=.8",
+   "expected": "Smax=5",
+   "derivation": "four-stage sum; parallel fraction speedup",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-OS01-007-4",
+   "experiment_id": "EX-OS01-007",
+   "knowledge_id": "K-OS01-007",
+   "case_type": "BOUNDARY",
+   "inputs": "Amdahl 假设固定工作量、无协调开销；fast boot 另算。",
+   "expected": "按指导书边界规则拒绝或单独处理",
+   "derivation": "four-stage sum; parallel fraction speedup",
+   "source": "INTERNAL_RECONSTRUCT",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-OS01-008-1",
+   "experiment_id": "EX-OS01-008",
+   "knowledge_id": "K-OS01-008",
+   "case_type": "REFERENCE",
+   "inputs": "100,2,3",
+   "expected": "500us",
+   "derivation": "native + exits*(exit+emu); Type1/2; EPT",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-OS01-008-2",
+   "experiment_id": "EX-OS01-008",
+   "knowledge_id": "K-OS01-008",
+   "case_type": "REFERENCE",
+   "inputs": "0,2,3",
+   "expected": "0",
+   "derivation": "native + exits*(exit+emu); Type1/2; EPT",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-OS01-008-3",
+   "experiment_id": "EX-OS01-008",
+   "knowledge_id": "K-OS01-008",
+   "case_type": "REFERENCE",
+   "inputs": "300,2,3",
+   "expected": "1.5ms",
+   "derivation": "native + exits*(exit+emu); Type1/2; EPT",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-OS01-008-4",
+   "experiment_id": "EX-OS01-008",
+   "knowledge_id": "K-OS01-008",
+   "case_type": "BOUNDARY",
+   "inputs": "exit 开销受硬件影响；容器无 VM exit；内存超分另算。",
+   "expected": "按指导书边界规则拒绝或单独处理",
+   "derivation": "native + exits*(exit+emu); Type1/2; EPT",
+   "source": "INTERNAL_RECONSTRUCT",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-OS01-009-1",
+   "experiment_id": "EX-OS01-009",
+   "knowledge_id": "K-OS01-009",
+   "case_type": "REFERENCE",
+   "inputs": "0x400,0x200",
+   "expected": "0x600",
+   "derivation": "PA=LA+delta; p/d offset; shared lib savings",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-OS01-009-2",
+   "experiment_id": "EX-OS01-009",
+   "knowledge_id": "K-OS01-009",
+   "case_type": "REFERENCE",
+   "inputs": "3,500",
+   "expected": "1MB",
+   "derivation": "PA=LA+delta; p/d offset; shared lib savings",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-OS01-009-3",
+   "experiment_id": "EX-OS01-009",
+   "knowledge_id": "K-OS01-009",
+   "case_type": "REFERENCE",
+   "inputs": "n=1",
+   "expected": "0",
+   "derivation": "PA=LA+delta; p/d offset; shared lib savings",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-OS01-009-4",
+   "experiment_id": "EX-OS01-009",
+   "knowledge_id": "K-OS01-009",
+   "case_type": "BOUNDARY",
+   "inputs": "动态链接不等于运行时装入整个程序；共享库数据段私有。",
+   "expected": "按指导书边界规则拒绝或单独处理",
+   "derivation": "PA=LA+delta; p/d offset; shared lib savings",
+   "source": "INTERNAL_RECONSTRUCT",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-OS01-010-1",
+   "experiment_id": "EX-OS01-010",
+   "knowledge_id": "K-OS01-010",
+   "case_type": "REFERENCE",
+   "inputs": "32,12,4",
+   "expected": "4MB",
+   "derivation": "regions sum; 2^n address space; 2^(n-k)*e page table",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-OS01-010-2",
+   "experiment_id": "EX-OS01-010",
+   "knowledge_id": "K-OS01-010",
+   "case_type": "REFERENCE",
+   "inputs": "32,12,8",
+   "expected": "8MB",
+   "derivation": "regions sum; 2^n address space; 2^(n-k)*e page table",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-OS01-010-3",
+   "experiment_id": "EX-OS01-010",
+   "knowledge_id": "K-OS01-010",
+   "case_type": "REFERENCE",
+   "inputs": "48,12,8",
+   "expected": "2GB",
+   "derivation": "regions sum; 2^n address space; 2^(n-k)*e page table",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-OS01-010-4",
+   "experiment_id": "EX-OS01-010",
+   "knowledge_id": "K-OS01-010",
+   "case_type": "BOUNDARY",
+   "inputs": "布局随架构/OS 变化；多级页表节省；RSS 不等于虚拟大小。",
+   "expected": "按指导书边界规则拒绝或单独处理",
+   "derivation": "regions sum; 2^n address space; 2^(n-k)*e page table",
+   "source": "INTERNAL_RECONSTRUCT",
+   "review": "NOT_REVIEWED"
+  }
+ ]
+}

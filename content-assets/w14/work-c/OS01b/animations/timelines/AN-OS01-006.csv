@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-OS01-006,B01,0,45,45,分层：逐层调用,layer,layer,分层：逐层调用,STEPPABLE,DESIGN_TIMING
+AN-OS01-006,B02,45,90,45,模块化：按需加载,module,module,模块化：按需加载,STEPPABLE,DESIGN_TIMING
+AN-OS01-006,B03,90,135,45,宏内核：大内核,mono,mono,宏内核：大内核,STEPPABLE,DESIGN_TIMING
+AN-OS01-006,B04,135,180,45,微内核：最小机制,micro,micro,微内核：最小机制,STEPPABLE,DESIGN_TIMING
+AN-OS01-006,B05,180,225,45,服务在用户态,user,user,服务在用户态,STEPPABLE,DESIGN_TIMING
+AN-OS01-006,B06,225,270,45,两次 IPC,ipc,ipc,两次 IPC,STEPPABLE,DESIGN_TIMING
+AN-OS01-006,B07,270,315,45,外核：资源保护,exo,exo,外核：资源保护,STEPPABLE,DESIGN_TIMING
+AN-OS01-006,B08,315,360,45,混合结构常见,hybrid,hybrid,混合结构常见,STEPPABLE,DESIGN_TIMING

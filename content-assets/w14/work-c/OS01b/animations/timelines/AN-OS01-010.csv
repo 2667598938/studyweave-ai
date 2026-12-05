@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-OS01-010,B01,0,45,45,text 只读代码,text,text,text 只读代码,STEPPABLE,DESIGN_TIMING
+AN-OS01-010,B02,45,90,45,rodata 只读常量,rodata,rodata,rodata 只读常量,STEPPABLE,DESIGN_TIMING
+AN-OS01-010,B03,90,135,45,data 有初值,data,data,data 有初值,STEPPABLE,DESIGN_TIMING
+AN-OS01-010,B04,135,180,45,bss 零初值不占文件,bss,bss,bss 零初值不占文件,STEPPABLE,DESIGN_TIMING
+AN-OS01-010,B05,180,225,45,heap 向高地址增长,heap,heap,heap 向高地址增长,STEPPABLE,DESIGN_TIMING
+AN-OS01-010,B06,225,270,45,stack 向低地址增长,stack,stack,stack 向低地址增长,STEPPABLE,DESIGN_TIMING
+AN-OS01-010,B07,270,315,45,mmap 共享库/文件,mmap,mmap,mmap 共享库/文件,STEPPABLE,DESIGN_TIMING
+AN-OS01-010,B08,315,360,45,虚拟≠RSS,rss,rss,虚拟≠RSS,STEPPABLE,DESIGN_TIMING

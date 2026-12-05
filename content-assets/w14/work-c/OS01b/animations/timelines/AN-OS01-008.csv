@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-OS01-008,B01,0,45,45,Type-1：VMM 在硬件上,type1,type1,Type-1：VMM 在硬件上,STEPPABLE,DESIGN_TIMING
+AN-OS01-008,B02,45,90,45,Type-2：VMM 在宿主OS上,type2,type2,Type-2：VMM 在宿主OS上,STEPPABLE,DESIGN_TIMING
+AN-OS01-008,B03,90,135,45,全虚拟化：陷出/翻译,full,full,全虚拟化：陷出/翻译,STEPPABLE,DESIGN_TIMING
+AN-OS01-008,B04,135,180,45,半虚拟化：改 guest,para,para,半虚拟化：改 guest,STEPPABLE,DESIGN_TIMING
+AN-OS01-008,B05,180,225,45,硬件辅助 VT-x,hw,hw,硬件辅助 VT-x,STEPPABLE,DESIGN_TIMING
+AN-OS01-008,B06,225,270,45,敏感指令→VM exit,exit,exit,敏感指令→VM exit,STEPPABLE,DESIGN_TIMING
+AN-OS01-008,B07,270,315,45,影子页表/EPT,mmu,mmu,影子页表/EPT,STEPPABLE,DESIGN_TIMING
+AN-OS01-008,B08,315,360,45,容器≠轻量VM,container,container,容器≠轻量VM,STEPPABLE,DESIGN_TIMING

@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-OS01-007,B01,0,45,45,加电自检,post,post,加电自检,STEPPABLE,DESIGN_TIMING
+AN-OS01-007,B02,45,90,45,固件初始化,fw,fw,固件初始化,STEPPABLE,DESIGN_TIMING
+AN-OS01-007,B03,90,135,45,读 bootloader,loader,loader,读 bootloader,STEPPABLE,DESIGN_TIMING
+AN-OS01-007,B04,135,180,45,加载内核,kernel,kernel,加载内核,STEPPABLE,DESIGN_TIMING
+AN-OS01-007,B05,180,225,45,内核初始化,kinit,kinit,内核初始化,STEPPABLE,DESIGN_TIMING
+AN-OS01-007,B06,225,270,45,启动 init,init,init,启动 init,STEPPABLE,DESIGN_TIMING
+AN-OS01-007,B07,270,315,45,BIOS/MBR vs UEFI/GPT,compare,compare,BIOS/MBR vs UEFI/GPT,STEPPABLE,DESIGN_TIMING
+AN-OS01-007,B08,315,360,45,启动时间分解,time,time,启动时间分解,STEPPABLE,DESIGN_TIMING
