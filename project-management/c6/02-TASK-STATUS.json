@@ -145,7 +145,9 @@
         "apps/core/src/main/resources/db/migration-a1/V18__a1_scoped_event_projection.sql",
         "apps/core/src/main/resources/db/migration-a1/V21__a1_auth_receipt_flow_scope.sql",
         "apps/web/src/api/auth-receipt.ts",
-        "apps/web/src/views/AuthView.vue"
+        "apps/web/src/stores/session.ts",
+        "apps/web/src/views/AuthView.vue",
+        "apps/web/src/views/SessionsView.vue"
       ],
       "test_sources": [
         "apps/core/src/test/java/com/studyweave/a1/A1FlowIntegrationTest.java",
@@ -154,10 +156,10 @@
         "apps/core/src/test/java/com/studyweave/a1/A1PlanOwnershipMigrationTest.java",
         "apps/web/src/api/auth-receipt.test.ts"
       ],
-      "evidence_commit": "94ccb644e322d4f09a5d0064c212863ff1bb15ad",
+      "evidence_commit": "0eb87378256c9586afb5fd763ff6711765fb20f3",
       "whole_task_tests": "PARTIAL",
       "independent_acceptance": "NOT_RUN",
-      "remaining": "原浏览器回执与凭据绑定、注册、登录及验证码发送与验证的未知结果恢复已通过隔离 MySQL 和 Chrome 开发自测。退出及设备替换的前端恢复、真实邮件渠道、正式 HTTPS Cookie 配置及独立验收待完成。详见 project-management/c6/14-A1-OTP-RECOVERY.md。"
+      "remaining": "原浏览器凭据绑定、注册、登录、验证码发送与验证、退出及设备替换的未知结果恢复已通过隔离 MySQL 和 Chrome 开发自测。真实邮件渠道、正式 HTTPS Cookie 配置、跨服务会话撤销与独立验收待完成。详见 project-management/c6/15-A1-DEVICE-RECOVERY.md。"
     },
     {
       "task_id": "AUTH-A2-3-STEPUP",
