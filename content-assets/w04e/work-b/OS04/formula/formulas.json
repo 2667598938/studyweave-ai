@@ -1,0 +1,371 @@
+{
+  "schema": "sw.formulas.v1",
+  "pack_id": "W04e-408-OS04",
+  "formulas": [
+    {
+      "label": "F-OS04-021",
+      "knowledge_id": "K-OS04-021",
+      "title": "工作集定义",
+      "tex": "W(t,\\Delta)=\\{p\\mid p\\text{ 在 }(t-\\Delta,t]\\text{ 被访问}\\}",
+      "variables": [
+        {
+          "symbol": "t",
+          "meaning": "时刻",
+          "unit": "s"
+        },
+        {
+          "symbol": "Delta",
+          "meaning": "窗口",
+          "unit": "次/时间"
+        }
+      ],
+      "conditions": "窗口一致。",
+      "derivation": "按访问历史取集合。",
+      "example_refs": [
+        "E-OS04-021-01"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS04-021b",
+      "knowledge_id": "K-OS04-021",
+      "title": "工作集大小",
+      "tex": "WSS=|W(t,\\Delta)|",
+      "variables": [
+        {
+          "symbol": "WSS",
+          "meaning": "不同页数",
+          "unit": "页"
+        }
+      ],
+      "conditions": "按页去重。",
+      "derivation": "集合基数。",
+      "example_refs": [
+        "E-OS04-021-01"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS04-021c",
+      "knowledge_id": "K-OS04-021",
+      "title": "总帧需求",
+      "tex": "F_{need}=\\sum_{i}WSS_i",
+      "variables": [
+        {
+          "symbol": "F_need",
+          "meaning": "总需求",
+          "unit": "帧"
+        },
+        {
+          "symbol": "WSS_i",
+          "meaning": "进程 i 工作集",
+          "unit": "页"
+        }
+      ],
+      "conditions": "共享页分摊。",
+      "derivation": "求和。",
+      "example_refs": [
+        "E-OS04-021-02"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS04-021d",
+      "knowledge_id": "K-OS04-021",
+      "title": "最小帧集",
+      "tex": "F_i^{min}=WSS_i",
+      "variables": [
+        {
+          "symbol": "F_i^{min}",
+          "meaning": "保底帧",
+          "unit": "帧"
+        }
+      ],
+      "conditions": "阶段稳定。",
+      "derivation": "等于工作集。",
+      "example_refs": [
+        "E-OS04-021-03"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS04-021e",
+      "knowledge_id": "K-OS04-021",
+      "title": "窗口估计",
+      "tex": "\\Delta=T_{phase}/T_{access}",
+      "variables": [
+        {
+          "symbol": "T_phase",
+          "meaning": "阶段时长",
+          "unit": "s"
+        },
+        {
+          "symbol": "T_access",
+          "meaning": "访问间隔",
+          "unit": "s"
+        }
+      ],
+      "conditions": "访问均匀。",
+      "derivation": "覆盖一个阶段。",
+      "example_refs": [
+        "E-OS04-021-04"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS04-022",
+      "knowledge_id": "K-OS04-022",
+      "title": "换页时间占比",
+      "tex": "\\rho=\\frac{T_f}{T_f+T_e}",
+      "variables": [
+        {
+          "symbol": "T_f",
+          "meaning": "缺页耗时",
+          "unit": "ms"
+        },
+        {
+          "symbol": "T_e",
+          "meaning": "两次缺页间执行",
+          "unit": "ms"
+        }
+      ],
+      "conditions": "长期平均。",
+      "derivation": "时间占比。",
+      "example_refs": [
+        "E-OS04-022-01"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS04-022b",
+      "knowledge_id": "K-OS04-022",
+      "title": "缺页率",
+      "tex": "p=N_f/N_a",
+      "variables": [
+        {
+          "symbol": "N_f",
+          "meaning": "缺页数",
+          "unit": "次"
+        },
+        {
+          "symbol": "N_a",
+          "meaning": "访问数",
+          "unit": "次"
+        }
+      ],
+      "conditions": "区间一致。",
+      "derivation": "次数比。",
+      "example_refs": [
+        "E-OS04-022-02"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS04-022c",
+      "knowledge_id": "K-OS04-022",
+      "title": "抖动判据",
+      "tex": "p>p_{high}\\land R_{swap}>R_{high}",
+      "variables": [
+        {
+          "symbol": "p",
+          "meaning": "缺页率",
+          "unit": "比例"
+        },
+        {
+          "symbol": "R_swap",
+          "meaning": "换页速率",
+          "unit": "MB/s"
+        }
+      ],
+      "conditions": "连续多周期。",
+      "derivation": "双阈值。",
+      "example_refs": [
+        "E-OS04-022-03"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS04-022d",
+      "knowledge_id": "K-OS04-022",
+      "title": "供需条件",
+      "tex": "\\sum WSS_i\\le F_{total}-F_{reserve}",
+      "variables": [
+        {
+          "symbol": "F_total",
+          "meaning": "总帧",
+          "unit": "帧"
+        },
+        {
+          "symbol": "F_reserve",
+          "meaning": "余量",
+          "unit": "帧"
+        }
+      ],
+      "conditions": "稳定运行。",
+      "derivation": "留余量。",
+      "example_refs": [
+        "E-OS04-022-04"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS04-022e",
+      "knowledge_id": "K-OS04-022",
+      "title": "恢复收益",
+      "tex": "\\Delta T=\\frac{N_{fault}^{before}}{N_{fault}^{after}}",
+      "variables": [
+        {
+          "symbol": "N",
+          "meaning": "缺页数",
+          "unit": "次"
+        }
+      ],
+      "conditions": "负载可比。",
+      "derivation": "前后比。",
+      "example_refs": [
+        "E-OS04-022-05"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS04-023",
+      "knowledge_id": "K-OS04-023",
+      "title": "映射地址",
+      "tex": "addr=base+off",
+      "variables": [
+        {
+          "symbol": "base",
+          "meaning": "映射基址",
+          "unit": "地址"
+        },
+        {
+          "symbol": "off",
+          "meaning": "文件偏移",
+          "unit": "字节"
+        }
+      ],
+      "conditions": "页对齐。",
+      "derivation": "线性偏移。",
+      "example_refs": [
+        "E-OS04-023-01"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS04-023b",
+      "knowledge_id": "K-OS04-023",
+      "title": "COW 页数",
+      "tex": "N_{cow}=N_{written\\ pages}",
+      "variables": [
+        {
+          "symbol": "N_cow",
+          "meaning": "复制页数",
+          "unit": "页"
+        }
+      ],
+      "conditions": "私有映射。",
+      "derivation": "写一页复制一页。",
+      "example_refs": [
+        "E-OS04-023-02"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS04-023c",
+      "knowledge_id": "K-OS04-023",
+      "title": "缺页成本",
+      "tex": "C=N_{miss}\\times t_{fault}",
+      "variables": [
+        {
+          "symbol": "C",
+          "meaning": "总成本",
+          "unit": "ms"
+        },
+        {
+          "symbol": "N_miss",
+          "meaning": "缺页数",
+          "unit": "次"
+        }
+      ],
+      "conditions": "单次均值。",
+      "derivation": "相乘。",
+      "example_refs": [
+        "E-OS04-023-03"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS04-023d",
+      "knowledge_id": "K-OS04-023",
+      "title": "TLB 覆盖",
+      "tex": "R_{TLB}=\\frac{T_{LB}\\times P_{size}}{WSS}",
+      "variables": [
+        {
+          "symbol": "T_LB",
+          "meaning": "TLB 项",
+          "unit": "项"
+        },
+        {
+          "symbol": "P_size",
+          "meaning": "页大小",
+          "unit": "字节"
+        }
+      ],
+      "conditions": "全命中假设。",
+      "derivation": "覆盖比例。",
+      "example_refs": [
+        "E-OS04-023-04"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS04-023e",
+      "knowledge_id": "K-OS04-023",
+      "title": "映射开销",
+      "tex": "O=N_{VMA}+N_{fault}+N_{writeback}",
+      "variables": [
+        {
+          "symbol": "N",
+          "meaning": "次数",
+          "unit": "次"
+        }
+      ],
+      "conditions": "分项统计。",
+      "derivation": "三项之和。",
+      "example_refs": [
+        "E-OS04-023-05"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    }
+  ]
+}

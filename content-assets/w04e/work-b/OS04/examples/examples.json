@@ -1,0 +1,326 @@
+{
+  "schema": "sw.examples.v1",
+  "pack_id": "W04e-408-OS04",
+  "items": [
+    {
+      "example_id": "E-OS04-021-01",
+      "knowledge_id": "K-OS04-021",
+      "title": "K-OS04-021 计算例题",
+      "prompt": "引用串 1 2 3 4 1 2 5，Δ=4，t=7 的 WSS？",
+      "answer": "窗口 4,1,2,5，WSS=4。",
+      "solution_steps": [
+        "窗口 4,1,2,5，WSS=4。"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-021-02",
+      "knowledge_id": "K-OS04-021",
+      "title": "K-OS04-021 分配例题",
+      "prompt": "两进程 WSS 40/30，帧 80，如何分？",
+      "answer": "总 70≤80，按 40/30 分，留 10 余量。",
+      "solution_steps": [
+        "总 70≤80，按 40/30 分，留 10 余量。"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-021-03",
+      "knowledge_id": "K-OS04-021",
+      "title": "K-OS04-021 判断例题",
+      "prompt": "WSS=25，给 20 帧会怎样？",
+      "answer": "低于工作集，频繁缺页，应补到 25 以上。",
+      "solution_steps": [
+        "低于工作集，频繁缺页，应补到 25 以上。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-021-04",
+      "knowledge_id": "K-OS04-021",
+      "title": "K-OS04-021 窗口例题",
+      "prompt": "Δ 太大有什么问题？",
+      "answer": "跨阶段高估 WSS，挤压别人。",
+      "solution_steps": [
+        "跨阶段高估 WSS，挤压别人。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-021-05",
+      "knowledge_id": "K-OS04-021",
+      "title": "K-OS04-021 概念例题",
+      "prompt": "工作集与驻留集区别？",
+      "answer": "前者是最近访问集合，后者是实际占帧。",
+      "solution_steps": [
+        "前者是最近访问集合，后者是实际占帧。"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-021-06",
+      "knowledge_id": "K-OS04-021",
+      "title": "K-OS04-021 实现例题",
+      "prompt": "如何近似工作集？",
+      "answer": "访问位+周期扫描/工作集时钟。",
+      "solution_steps": [
+        "访问位+周期扫描/工作集时钟。"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-021-07",
+      "knowledge_id": "K-OS04-021",
+      "title": "K-OS04-021 综合例题",
+      "prompt": "四进程 WSS 40/30/25/20，帧 100，怎么办？",
+      "answer": "挂起 40 的，剩 75≤100。",
+      "solution_steps": [
+        "挂起 40 的，剩 75≤100。"
+      ],
+      "difficulty": "HARD",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-022-01",
+      "knowledge_id": "K-OS04-022",
+      "title": "K-OS04-022 计算例题",
+      "prompt": "Tf=6ms，Te=4ms，ρ？",
+      "answer": "0.6，紧张区。",
+      "solution_steps": [
+        "0.6，紧张区。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-022-02",
+      "knowledge_id": "K-OS04-022",
+      "title": "K-OS04-022 计算例题",
+      "prompt": "1000 次访问缺页 300 次，p？",
+      "answer": "0.3。",
+      "solution_steps": [
+        "0.3。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-022-03",
+      "knowledge_id": "K-OS04-022",
+      "title": "K-OS04-022 判断例题",
+      "prompt": "p 高且 swap 高，判什么？",
+      "answer": "抖动，需降并发。",
+      "solution_steps": [
+        "抖动，需降并发。"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-022-04",
+      "knowledge_id": "K-OS04-022",
+      "title": "K-OS04-022 分配例题",
+      "prompt": "总 WSS 90，帧 100，留 10，够吗？",
+      "answer": "刚好，建议再留余量或降并发。",
+      "solution_steps": [
+        "刚好，建议再留余量或降并发。"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-022-05",
+      "knowledge_id": "K-OS04-022",
+      "title": "K-OS04-022 恢复例题",
+      "prompt": "挂起哪个进程？",
+      "answer": "WSS 大且恢复代价低者。",
+      "solution_steps": [
+        "WSS 大且恢复代价低者。"
+      ],
+      "difficulty": "HARD",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-022-06",
+      "knowledge_id": "K-OS04-022",
+      "title": "K-OS04-022 诊断例题",
+      "prompt": "CPU idle 高一定是 CPU 不够吗？",
+      "answer": "不一定，可能等换页。",
+      "solution_steps": [
+        "不一定，可能等换页。"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-022-07",
+      "knowledge_id": "K-OS04-022",
+      "title": "K-OS04-022 综合例题",
+      "prompt": "容器抖动看哪些指标？",
+      "answer": "memory.stat、pressure、majflt、si/so。",
+      "solution_steps": [
+        "memory.stat、pressure、majflt、si/so。"
+      ],
+      "difficulty": "HARD",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-023-01",
+      "knowledge_id": "K-OS04-023",
+      "title": "K-OS04-023 计算例题",
+      "prompt": "映射基址 0x1000，偏移 0x2000，地址？",
+      "answer": "0x3000。",
+      "solution_steps": [
+        "0x3000。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-023-02",
+      "knowledge_id": "K-OS04-023",
+      "title": "K-OS04-023 计算例题",
+      "prompt": "私有映射写 100 页，COW 页数？",
+      "answer": "100 页（每页首次写复制）。",
+      "solution_steps": [
+        "100 页（每页首次写复制）。"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-023-03",
+      "knowledge_id": "K-OS04-023",
+      "title": "K-OS04-023 计算例题",
+      "prompt": "缺页 200 次，每次 0.2ms，成本？",
+      "answer": "40ms。",
+      "solution_steps": [
+        "40ms。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-023-04",
+      "knowledge_id": "K-OS04-023",
+      "title": "K-OS04-023 概念例题",
+      "prompt": "mmap 建立时读文件吗？",
+      "answer": "不读，首次访问缺页才读。",
+      "solution_steps": [
+        "不读，首次访问缺页才读。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-023-05",
+      "knowledge_id": "K-OS04-023",
+      "title": "K-OS04-023 语义例题",
+      "prompt": "SHARED 与 PRIVATE 写区别？",
+      "answer": "共享写回可见；私有 COW 不写回。",
+      "solution_steps": [
+        "共享写回可见；私有 COW 不写回。"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS04-023-06",
+      "knowledge_id": "K-OS04-023",
+      "title": "K-OS04-023 边界例题",
+      "prompt": "访问文件末尾外为什么 SIGBUS？",
+      "answer": "文件无对应块。",
+      "solution_steps": [
+        "文件无对应块。"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    }
+  ]
+}

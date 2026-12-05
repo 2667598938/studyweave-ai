@@ -1,0 +1,30 @@
+{"card_id": "FC-OS04-031", "knowledge_id": "K-OS04-021", "front": "工作集定义？", "back": "最近Δ窗口访问页集合", "tags": ["OS04", "K-OS04-021"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-032", "knowledge_id": "K-OS04-021", "front": "WSS 怎么算？", "back": "不同页数", "tags": ["OS04", "K-OS04-021"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-033", "knowledge_id": "K-OS04-021", "front": "Δ 太大？", "back": "跨阶段高估", "tags": ["OS04", "K-OS04-021"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-034", "knowledge_id": "K-OS04-021", "front": "工作集与驻留集？", "back": "需求 vs 供给", "tags": ["OS04", "K-OS04-021"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-035", "knowledge_id": "K-OS04-021", "front": "低于 WSS？", "back": "频繁缺页", "tags": ["OS04", "K-OS04-021"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-036", "knowledge_id": "K-OS04-021", "front": "总需求超帧？", "back": "挂起/降并发", "tags": ["OS04", "K-OS04-021"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-037", "knowledge_id": "K-OS04-021", "front": "如何近似？", "back": "访问位+扫描", "tags": ["OS04", "K-OS04-021"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-038", "knowledge_id": "K-OS04-021", "front": "共享页？", "back": "去重/分摊", "tags": ["OS04", "K-OS04-021"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-039", "knowledge_id": "K-OS04-021", "front": "最小帧集？", "back": "等于WSS", "tags": ["OS04", "K-OS04-021"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-040", "knowledge_id": "K-OS04-021", "front": "阶段切换？", "back": "缩短窗口/重置", "tags": ["OS04", "K-OS04-021"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-041", "knowledge_id": "K-OS04-022", "front": "抖动定义？", "back": "换页时间压过执行", "tags": ["OS04", "K-OS04-022"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-042", "knowledge_id": "K-OS04-022", "front": "ρ 公式？", "back": "Tf/(Tf+Te)", "tags": ["OS04", "K-OS04-022"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-043", "knowledge_id": "K-OS04-022", "front": "判据？", "back": "p高且swap高", "tags": ["OS04", "K-OS04-022"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-044", "knowledge_id": "K-OS04-022", "front": "为什么先降并发？", "back": "打断正反馈", "tags": ["OS04", "K-OS04-022"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-045", "knowledge_id": "K-OS04-022", "front": "挂起谁？", "back": "WSS大且代价低", "tags": ["OS04", "K-OS04-022"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-046", "knowledge_id": "K-OS04-022", "front": "容器看什么？", "back": "cgroup+pressure+majflt", "tags": ["OS04", "K-OS04-022"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-047", "knowledge_id": "K-OS04-022", "front": "阈值怎么定？", "back": "按设备/负载实测P95", "tags": ["OS04", "K-OS04-022"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-048", "knowledge_id": "K-OS04-022", "front": "滞回作用？", "back": "防振荡", "tags": ["OS04", "K-OS04-022"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-049", "knowledge_id": "K-OS04-022", "front": "swap 用满=抖动？", "back": "不一定", "tags": ["OS04", "K-OS04-022"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-050", "knowledge_id": "K-OS04-022", "front": "恢复顺序？", "back": "先降并发再优化", "tags": ["OS04", "K-OS04-022"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-051", "knowledge_id": "K-OS04-023", "front": "mmap 建立读盘吗？", "back": "不读，缺页才读", "tags": ["OS04", "K-OS04-023"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-052", "knowledge_id": "K-OS04-023", "front": "SHARED 语义？", "back": "共享写回可见", "tags": ["OS04", "K-OS04-023"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-053", "knowledge_id": "K-OS04-023", "front": "PRIVATE 语义？", "back": "COW不写回", "tags": ["OS04", "K-OS04-023"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-054", "knowledge_id": "K-OS04-023", "front": "COW 是什么？", "back": "写时复制", "tags": ["OS04", "K-OS04-023"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-055", "knowledge_id": "K-OS04-023", "front": "SIGBUS 条件？", "back": "文件无对应块", "tags": ["OS04", "K-OS04-023"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-056", "knowledge_id": "K-OS04-023", "front": "mmap vs read？", "back": "随机mmap/顺序read", "tags": ["OS04", "K-OS04-023"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-057", "knowledge_id": "K-OS04-023", "front": "VMA 是什么？", "back": "虚拟内存区域", "tags": ["OS04", "K-OS04-023"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-058", "knowledge_id": "K-OS04-023", "front": "msync 作用？", "back": "强制同步", "tags": ["OS04", "K-OS04-023"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-059", "knowledge_id": "K-OS04-023", "front": "madvise 作用？", "back": "访问模式提示", "tags": ["OS04", "K-OS04-023"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS04-060", "knowledge_id": "K-OS04-023", "front": "零拷贝含义？", "back": "避免用户-内核拷贝", "tags": ["OS04", "K-OS04-023"], "status": "DRAFT", "origin": "ORIGINAL"}
