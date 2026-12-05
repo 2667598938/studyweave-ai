@@ -1,0 +1,74 @@
+requirement_id,experiment_id,knowledge_id,category,requirement,acceptance,method,status,blocking,owner,note
+VR-EX-OS02-001-01,EX-OS02-001,K-OS02-001,NUMERIC,用 3 组输入复算 N_max 与余量,用 3 组输入复算 N_max 与余量,按 reference-cases.json 复算 + 手工复核,NOT_RUN,YES,Codex/学科审稿,本轮只登记，不执行；不得标记为已验证
+VR-EX-OS02-001-02,EX-OS02-001,K-OS02-001,STATE,s+k>K 的边界不出现负余量,s+k>K 的边界不出现负余量,按 reference-cases.json 复算 + 手工复核,NOT_RUN,NO,Codex/学科审稿,本轮只登记，不执行；不得标记为已验证
+VR-EX-OS02-001-03,EX-OS02-001,K-OS02-001,BOUNDARY,resident 开关只影响统计口径，不改变公式,resident 开关只影响统计口径，不改变公式,按 reference-cases.json 复算 + 手工复核,NOT_RUN,NO,Codex/学科审稿,本轮只登记，不执行；不得标记为已验证
+VR-EX-OS02-001-G1,EX-OS02-001,K-OS02-001,UI,参数变更后旧结果标“旧参数”，新结果可区分,界面不存在新旧结果混排,手工操作 + 截图,NOT_RUN,NO,Codex,设计门禁
+VR-EX-OS02-002-01,EX-OS02-002,K-OS02-002,NUMERIC,12 条合法边逐条通过,12 条合法边逐条通过,按 reference-cases.json 复算 + 手工复核,NOT_RUN,YES,Codex/学科审稿,本轮只登记，不执行；不得标记为已验证
+VR-EX-OS02-002-02,EX-OS02-002,K-OS02-002,STATE,4 条非法边逐条拒绝并给步号,4 条非法边逐条拒绝并给步号,按 reference-cases.json 复算 + 手工复核,NOT_RUN,NO,Codex/学科审稿,本轮只登记，不执行；不得标记为已验证
+VR-EX-OS02-002-03,EX-OS02-002,K-OS02-002,BOUNDARY,七态边方向正确,七态边方向正确,按 reference-cases.json 复算 + 手工复核,NOT_RUN,NO,Codex/学科审稿,本轮只登记，不执行；不得标记为已验证
+VR-EX-OS02-002-04,EX-OS02-002,K-OS02-002,BOUNDARY,strict 模式与宽松模式结果可对照,strict 模式与宽松模式结果可对照,按 reference-cases.json 复算 + 手工复核,NOT_RUN,NO,Codex/学科审稿,本轮只登记，不执行；不得标记为已验证
+VR-EX-OS02-002-G1,EX-OS02-002,K-OS02-002,UI,参数变更后旧结果标“旧参数”，新结果可区分,界面不存在新旧结果混排,手工操作 + 截图,NOT_RUN,NO,Codex,设计门禁
+VR-EX-OS02-003-01,EX-OS02-003,K-OS02-003,NUMERIC,n=0..6 的 2^n 与树节点数一致,n=0..6 的 2^n 与树节点数一致,按 reference-cases.json 复算 + 手工复核,NOT_RUN,YES,Codex/学科审稿,本轮只登记，不执行；不得标记为已验证
+VR-EX-OS02-003-02,EX-OS02-003,K-OS02-003,STATE,条件模式恒为 3,条件模式恒为 3,按 reference-cases.json 复算 + 手工复核,NOT_RUN,NO,Codex/学科审稿,本轮只登记，不执行；不得标记为已验证
+VR-EX-OS02-003-03,EX-OS02-003,K-OS02-003,BOUNDARY,失败注入的理论/实际值差异可解释,失败注入的理论/实际值差异可解释,按 reference-cases.json 复算 + 手工复核,NOT_RUN,NO,Codex/学科审稿,本轮只登记，不执行；不得标记为已验证
+VR-EX-OS02-003-04,EX-OS02-003,K-OS02-003,BOUNDARY,僵尸/孤儿标签不互换,僵尸/孤儿标签不互换,按 reference-cases.json 复算 + 手工复核,NOT_RUN,NO,Codex/学科审稿,本轮只登记，不执行；不得标记为已验证
+VR-EX-OS02-003-G1,EX-OS02-003,K-OS02-003,UI,参数变更后旧结果标“旧参数”，新结果可区分,界面不存在新旧结果混排,手工操作 + 截图,NOT_RUN,NO,Codex,设计门禁
+VR-EX-OS02-004-01,EX-OS02-004,K-OS02-004,NUMERIC,序列逐步 c/head/tail 与参考用例一致,序列逐步 c/head/tail 与参考用例一致,按 reference-cases.json 复算 + 手工复核,NOT_RUN,YES,Codex/学科审稿,本轮只登记，不执行；不得标记为已验证
+VR-EX-OS02-004-02,EX-OS02-004,K-OS02-004,STATE,阻塞点唯一且可复现,阻塞点唯一且可复现,按 reference-cases.json 复算 + 手工复核,NOT_RUN,NO,Codex/学科审稿,本轮只登记，不执行；不得标记为已验证
+VR-EX-OS02-004-03,EX-OS02-004,K-OS02-004,BOUNDARY,k=0 会合不死锁（交替执行时）,k=0 会合不死锁（交替执行时）,按 reference-cases.json 复算 + 手工复核,NOT_RUN,NO,Codex/学科审稿,本轮只登记，不执行；不得标记为已验证
+VR-EX-OS02-004-04,EX-OS02-004,K-OS02-004,BOUNDARY,覆盖策略与阻塞策略结果可对照,覆盖策略与阻塞策略结果可对照,按 reference-cases.json 复算 + 手工复核,NOT_RUN,NO,Codex/学科审稿,本轮只登记，不执行；不得标记为已验证
+VR-EX-OS02-004-G1,EX-OS02-004,K-OS02-004,UI,参数变更后旧结果标“旧参数”，新结果可区分,界面不存在新旧结果混排,手工操作 + 截图,NOT_RUN,NO,Codex,设计门禁
+VR-EX-OS02-005-01,EX-OS02-005,K-OS02-005,NUMERIC,三种模型的阻塞传播与可运行集合一致,三种模型的阻塞传播与可运行集合一致,按 reference-cases.json 复算 + 手工复核,NOT_RUN,YES,Codex/学科审稿,本轮只登记，不执行；不得标记为已验证
+VR-EX-OS02-005-02,EX-OS02-005,K-OS02-005,STATE,"并行度≤min(KLT,cpu)","并行度≤min(KLT,cpu)",按 reference-cases.json 复算 + 手工复核,NOT_RUN,NO,Codex/学科审稿,本轮只登记，不执行；不得标记为已验证
+VR-EX-OS02-005-03,EX-OS02-005,K-OS02-005,BOUNDARY,内存两式与 4.8148 可复核,内存两式与 4.8148 可复核,按 reference-cases.json 复算 + 手工复核,NOT_RUN,NO,Codex/学科审稿,本轮只登记，不执行；不得标记为已验证
+VR-EX-OS02-005-04,EX-OS02-005,K-OS02-005,BOUNDARY,非法 m/n 组合被拒绝,非法 m/n 组合被拒绝,按 reference-cases.json 复算 + 手工复核,NOT_RUN,NO,Codex/学科审稿,本轮只登记，不执行；不得标记为已验证
+VR-EX-OS02-005-G1,EX-OS02-005,K-OS02-005,UI,参数变更后旧结果标“旧参数”，新结果可区分,界面不存在新旧结果混排,手工操作 + 截图,NOT_RUN,NO,Codex,设计门禁
+VR-EX-OS02-006-01,EX-OS02-006,K-OS02-006,NUMERIC,"q=10,c=0.2 的 U/η 与公式一致","q=10,c=0.2 的 U/η 与公式一致",按 reference-cases.json 复算 + 手工复核,NOT_RUN,YES,Codex/学科审稿,本轮只登记，不执行；不得标记为已验证
+VR-EX-OS02-006-02,EX-OS02-006,K-OS02-006,STATE,q=1 的 0.8333/0.1667 可复核,q=1 的 0.8333/0.1667 可复核,按 reference-cases.json 复算 + 手工复核,NOT_RUN,NO,Codex/学科审稿,本轮只登记，不执行；不得标记为已验证
+VR-EX-OS02-006-03,EX-OS02-006,K-OS02-006,BOUNDARY,q_min 3.8/9.8 可复核,q_min 3.8/9.8 可复核,按 reference-cases.json 复算 + 手工复核,NOT_RUN,NO,Codex/学科审稿,本轮只登记，不执行；不得标记为已验证
+VR-EX-OS02-006-04,EX-OS02-006,K-OS02-006,BOUNDARY,α=0 被拒绝,α=0 被拒绝,按 reference-cases.json 复算 + 手工复核,NOT_RUN,NO,Codex/学科审稿,本轮只登记，不执行；不得标记为已验证
+VR-EX-OS02-006-G1,EX-OS02-006,K-OS02-006,UI,参数变更后旧结果标“旧参数”，新结果可区分,界面不存在新旧结果混排,手工操作 + 截图,NOT_RUN,NO,Codex,设计门禁
+VR-EX-OS02-007-01,EX-OS02-007,K-OS02-007,NUMERIC,T=10/B=8/N=20/switch=0.4 的三值可复核,T=10/B=8/N=20/switch=0.4 的三值可复核,按 reference-cases.json 复算 + 手工复核,NOT_RUN,YES,Codex/学科审稿,本轮只登记，不执行；不得标记为已验证
+VR-EX-OS02-007-02,EX-OS02-007,K-OS02-007,STATE,B>T 被拒绝,B>T 被拒绝,按 reference-cases.json 复算 + 手工复核,NOT_RUN,NO,Codex/学科审稿,本轮只登记，不执行；不得标记为已验证
+VR-EX-OS02-007-03,EX-OS02-007,K-OS02-007,BOUNDARY,三级视图与对象/频率说明一致,三级视图与对象/频率说明一致,按 reference-cases.json 复算 + 手工复核,NOT_RUN,NO,Codex/学科审稿,本轮只登记，不执行；不得标记为已验证
+VR-EX-OS02-007-G1,EX-OS02-007,K-OS02-007,UI,参数变更后旧结果标“旧参数”，新结果可区分,界面不存在新旧结果混排,手工操作 + 截图,NOT_RUN,NO,Codex,设计门禁
+VR-EX-OS02-008-01,EX-OS02-008,K-OS02-008,NUMERIC,D1/D2 的 segments 与参考轨迹逐段一致,D1/D2 的 segments 与参考轨迹逐段一致,按 reference-cases.json 复算 + 手工复核,NOT_RUN,YES,Codex/学科审稿,本轮只登记，不执行；不得标记为已验证
+VR-EX-OS02-008-02,EX-OS02-008,K-OS02-008,STATE,avgW/avgT 可手算复核,avgW/avgT 可手算复核,按 reference-cases.json 复算 + 手工复核,NOT_RUN,NO,Codex/学科审稿,本轮只登记，不执行；不得标记为已验证
+VR-EX-OS02-008-03,EX-OS02-008,K-OS02-008,BOUNDARY,tie-break 改变后结果可解释,tie-break 改变后结果可解释,按 reference-cases.json 复算 + 手工复核,NOT_RUN,NO,Codex/学科审稿,本轮只登记，不执行；不得标记为已验证
+VR-EX-OS02-008-04,EX-OS02-008,K-OS02-008,BOUNDARY,空/零运行被拒绝,空/零运行被拒绝,按 reference-cases.json 复算 + 手工复核,NOT_RUN,NO,Codex/学科审稿,本轮只登记，不执行；不得标记为已验证
+VR-EX-OS02-008-G1,EX-OS02-008,K-OS02-008,UI,参数变更后旧结果标“旧参数”，新结果可区分,界面不存在新旧结果混排,手工操作 + 截图,NOT_RUN,NO,Codex,设计门禁
+VR-EX-OS02-009-01,EX-OS02-009,K-OS02-009,NUMERIC,D1 SJF 2.75、D2 SJF 4.0/SRTF 3.0 与参考轨迹一致,D1 SJF 2.75、D2 SJF 4.0/SRTF 3.0 与参考轨迹一致,按 reference-cases.json 复算 + 手工复核,NOT_RUN,YES,Codex/学科审稿,本轮只登记，不执行；不得标记为已验证
+VR-EX-OS02-009-02,EX-OS02-009,K-OS02-009,STATE,抢占点逐段可见,抢占点逐段可见,按 reference-cases.json 复算 + 手工复核,NOT_RUN,NO,Codex/学科审稿,本轮只登记，不执行；不得标记为已验证
+VR-EX-OS02-009-03,EX-OS02-009,K-OS02-009,BOUNDARY,tie-break 改变可解释,tie-break 改变可解释,按 reference-cases.json 复算 + 手工复核,NOT_RUN,NO,Codex/学科审稿,本轮只登记，不执行；不得标记为已验证
+VR-EX-OS02-009-04,EX-OS02-009,K-OS02-009,BOUNDARY,α 预测示例 8 可复核,α 预测示例 8 可复核,按 reference-cases.json 复算 + 手工复核,NOT_RUN,NO,Codex/学科审稿,本轮只登记，不执行；不得标记为已验证
+VR-EX-OS02-009-G1,EX-OS02-009,K-OS02-009,UI,参数变更后旧结果标“旧参数”，新结果可区分,界面不存在新旧结果混排,手工操作 + 截图,NOT_RUN,NO,Codex,设计门禁
+VR-EX-OS02-010-01,EX-OS02-010,K-OS02-010,NUMERIC,D4 决策点 R2=2.0/R3=1.0 与轨迹一致,D4 决策点 R2=2.0/R3=1.0 与轨迹一致,按 reference-cases.json 复算 + 手工复核,NOT_RUN,YES,Codex/学科审稿,本轮只登记，不执行；不得标记为已验证
+VR-EX-OS02-010-02,EX-OS02-010,K-OS02-010,STATE,D4 avgW=2.667、SJF=1.667 可复核,D4 avgW=2.667、SJF=1.667 可复核,按 reference-cases.json 复算 + 手工复核,NOT_RUN,NO,Codex/学科审稿,本轮只登记，不执行；不得标记为已验证
+VR-EX-OS02-010-03,EX-OS02-010,K-OS02-010,BOUNDARY,D2 t=7 的 R 值 2.25/4.0/1.5 可复核,D2 t=7 的 R 值 2.25/4.0/1.5 可复核,按 reference-cases.json 复算 + 手工复核,NOT_RUN,NO,Codex/学科审稿,本轮只登记，不执行；不得标记为已验证
+VR-EX-OS02-010-04,EX-OS02-010,K-OS02-010,BOUNDARY,S=0 被拒绝,S=0 被拒绝,按 reference-cases.json 复算 + 手工复核,NOT_RUN,NO,Codex/学科审稿,本轮只登记，不执行；不得标记为已验证
+VR-EX-OS02-010-G1,EX-OS02-010,K-OS02-010,UI,参数变更后旧结果标“旧参数”，新结果可区分,界面不存在新旧结果混排,手工操作 + 截图,NOT_RUN,NO,Codex,设计门禁
+VR-EX-OS02-011-01,EX-OS02-011,K-OS02-011,NUMERIC,D3 avgW=2.667 与轨迹一致,D3 avgW=2.667 与轨迹一致,按 reference-cases.json 复算 + 手工复核,NOT_RUN,YES,Codex/学科审稿,本轮只登记，不执行；不得标记为已验证
+VR-EX-OS02-011-02,EX-OS02-011,K-OS02-011,STATE,方向翻转后顺序改变,方向翻转后顺序改变,按 reference-cases.json 复算 + 手工复核,NOT_RUN,NO,Codex/学科审稿,本轮只登记，不执行；不得标记为已验证
+VR-EX-OS02-011-03,EX-OS02-011,K-OS02-011,BOUNDARY,Δt=100/pmax=12 的上界 1200 ms 可复核,Δt=100/pmax=12 的上界 1200 ms 可复核,按 reference-cases.json 复算 + 手工复核,NOT_RUN,NO,Codex/学科审稿,本轮只登记，不执行；不得标记为已验证
+VR-EX-OS02-011-04,EX-OS02-011,K-OS02-011,BOUNDARY,反转卡不输出轨迹,反转卡不输出轨迹,按 reference-cases.json 复算 + 手工复核,NOT_RUN,NO,Codex/学科审稿,本轮只登记，不执行；不得标记为已验证
+VR-EX-OS02-011-G1,EX-OS02-011,K-OS02-011,UI,参数变更后旧结果标“旧参数”，新结果可区分,界面不存在新旧结果混排,手工操作 + 截图,NOT_RUN,NO,Codex,设计门禁
+VR-EX-OS02-012-01,EX-OS02-012,K-OS02-012,NUMERIC,D2 q=2 九段与 5.0/1.5 逐段一致,D2 q=2 九段与 5.0/1.5 逐段一致,按 reference-cases.json 复算 + 手工复核,NOT_RUN,YES,Codex/学科审稿,本轮只登记，不执行；不得标记为已验证
+VR-EX-OS02-012-02,EX-OS02-012,K-OS02-012,STATE,D1 q=7/8 的 9.5/8.5 可复核,D1 q=7/8 的 9.5/8.5 可复核,按 reference-cases.json 复算 + 手工复核,NOT_RUN,NO,Codex/学科审稿,本轮只登记，不执行；不得标记为已验证
+VR-EX-OS02-012-03,EX-OS02-012,K-OS02-012,BOUNDARY,q=3 D2 7.0 可复核,q=3 D2 7.0 可复核,按 reference-cases.json 复算 + 手工复核,NOT_RUN,NO,Codex/学科审稿,本轮只登记，不执行；不得标记为已验证
+VR-EX-OS02-012-04,EX-OS02-012,K-OS02-012,BOUNDARY,q≥max p 与 FCFS 同序,q≥max p 与 FCFS 同序,按 reference-cases.json 复算 + 手工复核,NOT_RUN,NO,Codex/学科审稿,本轮只登记，不执行；不得标记为已验证
+VR-EX-OS02-012-G1,EX-OS02-012,K-OS02-012,UI,参数变更后旧结果标“旧参数”，新结果可区分,界面不存在新旧结果混排,手工操作 + 截图,NOT_RUN,NO,Codex,设计门禁
+VR-EX-OS02-013-01,EX-OS02-013,K-OS02-013,NUMERIC,D5 九段与 avgW=2.0 逐段一致,D5 九段与 avgW=2.0 逐段一致,按 reference-cases.json 复算 + 手工复核,NOT_RUN,YES,Codex/学科审稿,本轮只登记，不执行；不得标记为已验证
+VR-EX-OS02-013-02,EX-OS02-013,K-OS02-013,STATE,提升点 t=8 后 P1 在 Q0,提升点 t=8 后 P1 在 Q0,按 reference-cases.json 复算 + 手工复核,NOT_RUN,NO,Codex/学科审稿,本轮只登记，不执行；不得标记为已验证
+VR-EX-OS02-013-03,EX-OS02-013,K-OS02-013,BOUNDARY,B=0 对照结果不同,B=0 对照结果不同,按 reference-cases.json 复算 + 手工复核,NOT_RUN,NO,Codex/学科审稿,本轮只登记，不执行；不得标记为已验证
+VR-EX-OS02-013-04,EX-OS02-013,K-OS02-013,BOUNDARY,规则条与每段可追溯,规则条与每段可追溯,按 reference-cases.json 复算 + 手工复核,NOT_RUN,NO,Codex/学科审稿,本轮只登记，不执行；不得标记为已验证
+VR-EX-OS02-013-G1,EX-OS02-013,K-OS02-013,UI,参数变更后旧结果标“旧参数”，新结果可区分,界面不存在新旧结果混排,手工操作 + 截图,NOT_RUN,NO,Codex,设计门禁
+VR-EX-OS02-014-01,EX-OS02-014,K-OS02-014,NUMERIC,单进程与 D2 FCFS 四值可手算复核,单进程与 D2 FCFS 四值可手算复核,按 reference-cases.json 复算 + 手工复核,NOT_RUN,YES,Codex/学科审稿,本轮只登记，不执行；不得标记为已验证
+VR-EX-OS02-014-02,EX-OS02-014,K-OS02-014,STATE,RR 下 P1 的 R=0/W=9 可复核,RR 下 P1 的 R=0/W=9 可复核,按 reference-cases.json 复算 + 手工复核,NOT_RUN,NO,Codex/学科审稿,本轮只登记，不执行；不得标记为已验证
+VR-EX-OS02-014-03,EX-OS02-014,K-OS02-014,BOUNDARY,Little 12 可复核,Little 12 可复核,按 reference-cases.json 复算 + 手工复核,NOT_RUN,NO,Codex/学科审稿,本轮只登记，不执行；不得标记为已验证
+VR-EX-OS02-014-04,EX-OS02-014,K-OS02-014,BOUNDARY,非法时刻组合被拒绝,非法时刻组合被拒绝,按 reference-cases.json 复算 + 手工复核,NOT_RUN,NO,Codex/学科审稿,本轮只登记，不执行；不得标记为已验证
+VR-EX-OS02-014-G1,EX-OS02-014,K-OS02-014,UI,参数变更后旧结果标“旧参数”，新结果可区分,界面不存在新旧结果混排,手工操作 + 截图,NOT_RUN,NO,Codex,设计门禁
+VR-EX-OS02-015-01,EX-OS02-015,K-OS02-015,NUMERIC,"[5,5,3,1] 最优 8 与枚举一致","[5,5,3,1] 最优 8 与枚举一致",按 reference-cases.json 复算 + 手工复核,NOT_RUN,YES,Codex/学科审稿,本轮只登记，不执行；不得标记为已验证
+VR-EX-OS02-015-02,EX-OS02-015,K-OS02-015,STATE,"[3,3,2,2] 最优 5 可达","[3,3,2,2] 最优 5 可达",按 reference-cases.json 复算 + 手工复核,NOT_RUN,NO,Codex/学科审稿,本轮只登记，不执行；不得标记为已验证
+VR-EX-OS02-015-03,EX-OS02-015,K-OS02-015,BOUNDARY,Amdahl 2.5/5 可复核,Amdahl 2.5/5 可复核,按 reference-cases.json 复算 + 手工复核,NOT_RUN,NO,Codex/学科审稿,本轮只登记，不执行；不得标记为已验证
+VR-EX-OS02-015-04,EX-OS02-015,K-OS02-015,BOUNDARY,边界输入被拒绝/正确处理,边界输入被拒绝/正确处理,按 reference-cases.json 复算 + 手工复核,NOT_RUN,NO,Codex/学科审稿,本轮只登记，不执行；不得标记为已验证
+VR-EX-OS02-015-G1,EX-OS02-015,K-OS02-015,UI,参数变更后旧结果标“旧参数”，新结果可区分,界面不存在新旧结果混排,手工操作 + 截图,NOT_RUN,NO,Codex,设计门禁

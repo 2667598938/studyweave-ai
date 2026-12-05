@@ -1,0 +1,3046 @@
+{
+  "schema": "w01-os02-reference-cases/v1",
+  "generated": "2026-12-05",
+  "baseline_commit": "8e2c287b5f8030af5877b30715879ce5009125f7",
+  "policy": "仅内部复算，不构成独立验收；参考实现来自原 OS02 包，未做外部审计。",
+  "cases": [
+    {
+      "case_id": "CASE-EX001-A",
+      "experiment_id": "EX-OS02-001",
+      "knowledge_id": "K-OS02-001",
+      "case_type": "NORMAL",
+      "inputs": {
+        "K_MiB": 16,
+        "s_KiB": 1,
+        "k_KiB": 8,
+        "resident": false
+      },
+      "expected": {
+        "K_bytes": 16777216,
+        "per_process_bytes": 9216,
+        "N_max": 1820,
+        "residual_bytes": 4096
+      },
+      "derivation": "N=floor(16777216/9216)=1820；余量 4096 B",
+      "source": "quant_models.pcb_capacity",
+      "recompute_state": "INTERNAL_RECOMPUTE_ONLY",
+      "independent_review": "NOT_REVIEWED"
+    },
+    {
+      "case_id": "CASE-EX001-B",
+      "experiment_id": "EX-OS02-001",
+      "knowledge_id": "K-OS02-001",
+      "case_type": "NORMAL",
+      "inputs": {
+        "K_MiB": 8,
+        "s_KiB": 1,
+        "k_KiB": 7
+      },
+      "expected": {
+        "K_bytes": 8388608,
+        "per_process_bytes": 8192,
+        "N_max": 1024,
+        "residual_bytes": 0
+      },
+      "derivation": "N=floor(8388608/8192)=1024；余量 0",
+      "source": "quant_models.pcb_capacity",
+      "recompute_state": "INTERNAL_RECOMPUTE_ONLY",
+      "independent_review": "NOT_REVIEWED"
+    },
+    {
+      "case_id": "CASE-EX001-C",
+      "experiment_id": "EX-OS02-001",
+      "knowledge_id": "K-OS02-001",
+      "case_type": "BOUNDARY",
+      "inputs": {
+        "K_MiB": 1,
+        "s_KiB": 1,
+        "k_KiB": 8
+      },
+      "expected": {
+        "K_bytes": 1048576,
+        "per_process_bytes": 9216,
+        "N_max": 113,
+        "residual_bytes": 7168
+      },
+      "derivation": "N=floor(1048576/9216)=113；余量 7168",
+      "source": "quant_models.pcb_capacity",
+      "recompute_state": "INTERNAL_RECOMPUTE_ONLY",
+      "independent_review": "NOT_REVIEWED"
+    },
+    {
+      "case_id": "CASE-EX001-D",
+      "experiment_id": "EX-OS02-001",
+      "knowledge_id": "K-OS02-001",
+      "case_type": "INVALID",
+      "inputs": {
+        "K_MiB": 1,
+        "s_KiB": 512,
+        "k_KiB": 512
+      },
+      "expected": {
+        "error": "s+k=1048576 B = K；N=1，余量 0；若 s+k>K 则 N=0，必须警告"
+      },
+      "derivation": "边界不是异常；s+k>K 才拒绝/零容量",
+      "source": "rule",
+      "recompute_state": "INTERNAL_RECOMPUTE_ONLY",
+      "independent_review": "NOT_REVIEWED"
+    },
+    {
+      "case_id": "CASE-EX002-A",
+      "experiment_id": "EX-OS02-002",
+      "knowledge_id": "K-OS02-002",
+      "case_type": "NORMAL",
+      "inputs": {
+        "model": "五态",
+        "s0": "new",
+        "events": [
+          "create",
+          "dispatch",
+          "timeout",
+          "io_req",
+          "io_done",
+          "dispatch",
+          "exit"
+        ]
+      },
+      "expected": {
+        "valid": true,
+        "trace": [
+          [
+            "new",
+            "create",
+            "ready"
+          ],
+          [
+            "ready",
+            "dispatch",
+            "running"
+          ],
+          [
+            "running",
+            "timeout",
+            "ready"
+          ],
+          [
+            "ready",
+            "dispatch",
+            "running"
+          ],
+          [
+            "running",
+            "io_req",
+            "blocked"
+          ],
+          [
+            "blocked",
+            "io_done",
+            "ready"
+          ],
+          [
+            "ready",
+            "dispatch",
+            "running"
+          ],
+          [
+            "running",
+            "exit",
+            "terminated"
+          ]
+        ],
+        "final": "terminated"
+      },
+      "derivation": "timeout→ready，不是 blocked；io_done→ready",
+      "source": "rule_table",
+      "recompute_state": "INTERNAL_RECOMPUTE_ONLY",
+      "independent_review": "NOT_REVIEWED"
+    },
+    {
+      "case_id": "CASE-EX002-B",
+      "experiment_id": "EX-OS02-002",
+      "knowledge_id": "K-OS02-002",
+      "case_type": "INVALID",
+      "inputs": {
+        "s0": "blocked",
+        "events": [
+          "dispatch"
+        ]
+      },
+      "expected": {
+        "valid": false,
+        "first_illegal_step": 1,
+        "reason": "blocked→running 非法；必须先 io_done/activate 到 ready"
+      },
+      "derivation": "调度器只从就绪队列取进程",
+      "source": "rule_table",
+      "recompute_state": "INTERNAL_RECOMPUTE_ONLY",
+      "independent_review": "NOT_REVIEWED"
+    },
+    {
+      "case_id": "CASE-EX002-C",
+      "experiment_id": "EX-OS02-002",
+      "knowledge_id": "K-OS02-002",
+      "case_type": "INVALID",
+      "inputs": {
+        "s0": "ready",
+        "events": [
+          "exit"
+        ]
+      },
+      "expected": {
+        "valid": false,
+        "first_illegal_step": 1,
+        "reason": "ready→terminated 非法；终止只能从 running"
+      },
+      "derivation": "就绪进程没有执行，不能直接终止",
+      "source": "rule_table",
+      "recompute_state": "INTERNAL_RECOMPUTE_ONLY",
+      "independent_review": "NOT_REVIEWED"
+    },
+    {
+      "case_id": "CASE-EX002-D",
+      "experiment_id": "EX-OS02-002",
+      "knowledge_id": "K-OS02-002",
+      "case_type": "BOUNDARY",
+      "inputs": {
+        "model": "七态",
+        "s0": "ready",
+        "events": [
+          "suspend",
+          "activate",
+          "suspend",
+          "suspend"
+        ]
+      },
+      "expected": {
+        "valid": false,
+        "first_illegal_step": 4,
+        "reason": "ready-susp 不能再次 suspend"
+      },
+      "derivation": "挂起是二态，不叠加",
+      "source": "rule_table",
+      "recompute_state": "INTERNAL_RECOMPUTE_ONLY",
+      "independent_review": "NOT_REVIEWED"
+    },
+    {
+      "case_id": "CASE-EX003-A",
+      "experiment_id": "EX-OS02-003",
+      "knowledge_id": "K-OS02-003",
+      "case_type": "NORMAL",
+      "inputs": {
+        "n": 3,
+        "mode": "无条件"
+      },
+      "expected": {
+        "fork_calls": 3,
+        "total_processes": 8,
+        "descendants": 7
+      },
+      "derivation": "N=2^3=8，后代 7",
+      "source": "quant_models.fork_tree",
+      "recompute_state": "INTERNAL_RECOMPUTE_ONLY",
+      "independent_review": "NOT_REVIEWED"
+    },
+    {
+      "case_id": "CASE-EX003-B",
+      "experiment_id": "EX-OS02-003",
+      "knowledge_id": "K-OS02-003",
+      "case_type": "NORMAL",
+      "inputs": {
+        "n": 0,
+        "mode": "无条件"
+      },
+      "expected": {
+        "fork_calls": 0,
+        "total_processes": 1,
+        "descendants": 0
+      },
+      "derivation": "N=1，后代 0",
+      "source": "quant_models.fork_tree",
+      "recompute_state": "INTERNAL_RECOMPUTE_ONLY",
+      "independent_review": "NOT_REVIEWED"
+    },
+    {
+      "case_id": "CASE-EX003-C",
+      "experiment_id": "EX-OS02-003",
+      "knowledge_id": "K-OS02-003",
+      "case_type": "NORMAL",
+      "inputs": {
+        "mode": "if(fork()==0){fork();}"
+      },
+      "expected": {
+        "total_processes": 3,
+        "descendants": 2,
+        "tree": "P0→C→G"
+      },
+      "derivation": "父进程返回非 0 不进入 if；子 C 再 fork 出 G",
+      "source": "rule",
+      "recompute_state": "INTERNAL_RECOMPUTE_ONLY",
+      "independent_review": "NOT_REVIEWED"
+    },
+    {
+      "case_id": "CASE-EX003-D",
+      "experiment_id": "EX-OS02-003",
+      "knowledge_id": "K-OS02-003",
+      "case_type": "BOUNDARY",
+      "inputs": {
+        "n": 10,
+        "mode": "无条件"
+      },
+      "expected": {
+        "total_processes": 1024,
+        "descendants": 1023,
+        "render": "tiered/collapsed"
+      },
+      "derivation": "2^10=1024；树必须折叠渲染",
+      "source": "quant_models.fork_tree",
+      "recompute_state": "INTERNAL_RECOMPUTE_ONLY",
+      "independent_review": "NOT_REVIEWED"
+    },
+    {
+      "case_id": "CASE-EX004-A",
+      "experiment_id": "EX-OS02-004",
+      "knowledge_id": "K-OS02-004",
+      "case_type": "NORMAL",
+      "inputs": {
+        "k": 3,
+        "ops": [
+          "S",
+          "S",
+          "S",
+          "S",
+          "R",
+          "R",
+          "S",
+          "S"
+        ],
+        "policy": "阻塞"
+      },
+      "expected": {
+        "steps": [
+          [
+            "S",
+            1,
+            1,
+            1,
+            "OK"
+          ],
+          [
+            "S",
+            2,
+            2,
+            2,
+            "OK"
+          ],
+          [
+            "S",
+            3,
+            0,
+            0,
+            "OK"
+          ],
+          [
+            "S",
+            3,
+            0,
+            0,
+            "BLOCKED_PRODUCER"
+          ],
+          [
+            "R",
+            2,
+            1,
+            2,
+            "OK"
+          ],
+          [
+            "R",
+            1,
+            2,
+            2,
+            "WAKE_PRODUCER"
+          ],
+          [
+            "S",
+            2,
+            1,
+            2,
+            "OK"
+          ],
+          [
+            "S",
+            3,
+            2,
+            2,
+            "OK"
+          ]
+        ],
+        "final": {
+          "c": 3,
+          "head": 2,
+          "tail": 2
+        },
+        "first_block_op": 4
+      },
+      "derivation": "c 从 0→3→阻塞；两次 R 后 c=1 唤醒；补发两条回 3",
+      "source": "rule_table",
+      "recompute_state": "INTERNAL_RECOMPUTE_ONLY",
+      "independent_review": "NOT_REVIEWED"
+    },
+    {
+      "case_id": "CASE-EX004-B",
+      "experiment_id": "EX-OS02-004",
+      "knowledge_id": "K-OS02-004",
+      "case_type": "BOUNDARY",
+      "inputs": {
+        "k": 0,
+        "ops": [
+          "S",
+          "R",
+          "S",
+          "R"
+        ],
+        "policy": "阻塞"
+      },
+      "expected": {
+        "steps": [
+          [
+            "S",
+            "BLOCKED"
+          ],
+          [
+            "R",
+            "MATCH"
+          ],
+          [
+            "S",
+            "MATCH"
+          ],
+          [
+            "R",
+            "MATCH"
+          ]
+        ],
+        "final": {
+          "c": 0
+        },
+        "note": "会合：发送与接收必须配对"
+      },
+      "derivation": "k=0 无缓冲，单方操作必阻塞",
+      "source": "rule",
+      "recompute_state": "INTERNAL_RECOMPUTE_ONLY",
+      "independent_review": "NOT_REVIEWED"
+    },
+    {
+      "case_id": "CASE-EX004-C",
+      "experiment_id": "EX-OS02-004",
+      "knowledge_id": "K-OS02-004",
+      "case_type": "INVALID",
+      "inputs": {
+        "k": 3,
+        "ops": [
+          "R"
+        ],
+        "policy": "阻塞"
+      },
+      "expected": {
+        "steps": [
+          [
+            "R",
+            "BLOCKED_CONSUMER"
+          ]
+        ],
+        "final": {
+          "c": 0
+        },
+        "error": "空缓冲接收阻塞，不得 c=-1"
+      },
+      "derivation": "receive 在 c=0 阻塞",
+      "source": "rule",
+      "recompute_state": "INTERNAL_RECOMPUTE_ONLY",
+      "independent_review": "NOT_REVIEWED"
+    },
+    {
+      "case_id": "CASE-EX004-D",
+      "experiment_id": "EX-OS02-004",
+      "knowledge_id": "K-OS02-004",
+      "case_type": "CONTRAST",
+      "inputs": {
+        "k": 3,
+        "ops": [
+          "S",
+          "S",
+          "S",
+          "S"
+        ],
+        "policy": "覆盖"
+      },
+      "expected": {
+        "final": {
+          "c": 3
+        },
+        "overwritten": 1,
+        "note": "覆盖策略与默认阻塞策略结果不同"
+      },
+      "derivation": "覆盖不阻塞但丢最旧消息；不可与阻塞语义混算",
+      "source": "rule",
+      "recompute_state": "INTERNAL_RECOMPUTE_ONLY",
+      "independent_review": "NOT_REVIEWED"
+    },
+    {
+      "case_id": "CASE-EX005-A",
+      "experiment_id": "EX-OS02-005",
+      "knowledge_id": "K-OS02-005",
+      "case_type": "NORMAL",
+      "inputs": {
+        "model": "n:1",
+        "m": 4,
+        "n": 1,
+        "cpu": 2,
+        "blocked": "T1"
+      },
+      "expected": {
+        "runnable_user_threads": 0,
+        "runnable_kernel_threads": 0,
+        "parallelism": 0,
+        "cpu_idle": 2
+      },
+      "derivation": "一个 KLT，T1 阻塞使整进程阻塞",
+      "source": "mapping_rule",
+      "recompute_state": "INTERNAL_RECOMPUTE_ONLY",
+      "independent_review": "NOT_REVIEWED"
+    },
+    {
+      "case_id": "CASE-EX005-B",
+      "experiment_id": "EX-OS02-005",
+      "knowledge_id": "K-OS02-005",
+      "case_type": "NORMAL",
+      "inputs": {
+        "model": "1:1",
+        "m": 4,
+        "n": 4,
+        "cpu": 2,
+        "blocked": "T1"
+      },
+      "expected": {
+        "runnable_user_threads": 3,
+        "runnable_kernel_threads": 3,
+        "parallelism": 2
+      },
+      "derivation": "只有 T1/K1 阻塞；并行度 min(3,2)=2",
+      "source": "mapping_rule",
+      "recompute_state": "INTERNAL_RECOMPUTE_ONLY",
+      "independent_review": "NOT_REVIEWED"
+    },
+    {
+      "case_id": "CASE-EX005-C",
+      "experiment_id": "EX-OS02-005",
+      "knowledge_id": "K-OS02-005",
+      "case_type": "NORMAL",
+      "inputs": {
+        "model": "m:n",
+        "m": 4,
+        "n": 2,
+        "cpu": 2,
+        "blocked": "T1"
+      },
+      "expected": {
+        "runnable_user_threads": 3,
+        "runnable_kernel_threads": 1,
+        "parallelism": 1
+      },
+      "derivation": "一个 KLT 被阻塞，另一个 KLT 只能跑一个用户线程",
+      "source": "mapping_rule",
+      "recompute_state": "INTERNAL_RECOMPUTE_ONLY",
+      "independent_review": "NOT_REVIEWED"
+    },
+    {
+      "case_id": "CASE-EX005-D",
+      "experiment_id": "EX-OS02-005",
+      "knowledge_id": "K-OS02-005",
+      "case_type": "NORMAL",
+      "inputs": {
+        "N": 100,
+        "img_kib": 4096,
+        "pt_kib": 8,
+        "stack_kib": 1024
+      },
+      "expected": {
+        "N": 100,
+        "process_per_thread_KiB": 512800,
+        "threads_in_one_process_KiB": 106504,
+        "ratio": 4.8148
+      },
+      "derivation": "每线程一进程 512800 KiB；同进程 106504 KiB；比 4.8148",
+      "source": "quant_models.thread_memory",
+      "recompute_state": "INTERNAL_RECOMPUTE_ONLY",
+      "independent_review": "NOT_REVIEWED"
+    },
+    {
+      "case_id": "CASE-EX005-E",
+      "experiment_id": "EX-OS02-005",
+      "knowledge_id": "K-OS02-005",
+      "case_type": "INVALID",
+      "inputs": {
+        "model": "m:n",
+        "m": 2,
+        "n": 3,
+        "cpu": 2
+      },
+      "expected": {
+        "error": "m:n 要求 n≤m；m=2,n=3 非法"
+      },
+      "derivation": "内核线程不能多于用户线程（本定义）",
+      "source": "rule",
+      "recompute_state": "INTERNAL_RECOMPUTE_ONLY",
+      "independent_review": "NOT_REVIEWED"
+    },
+    {
+      "case_id": "CASE-EX006-A",
+      "experiment_id": "EX-OS02-006",
+      "knowledge_id": "K-OS02-006",
+      "case_type": "NORMAL",
+      "inputs": {
+        "q_ms": 10,
+        "c_ms": 0.2,
+        "alpha": 0.05
+      },
+      "expected": {
+        "q_ms": 10,
+        "c_ms": 0.2,
+        "utilization": 0.980392,
+        "overhead_ratio": 0.019608,
+        "min_q_for_alpha": {
+          "0.01": 19.8,
+          "0.02": 9.8,
+          "0.05": 3.8,
+          "0.1": 1.8
+        }
+      },
+      "derivation": "U=10/10.2=0.980392；η=0.019608；q_min(5%)=3.8",
+      "source": "quant_models.context_overhead",
+      "recompute_state": "INTERNAL_RECOMPUTE_ONLY",
+      "independent_review": "NOT_REVIEWED"
+    },
+    {
+      "case_id": "CASE-EX006-B",
+      "experiment_id": "EX-OS02-006",
+      "knowledge_id": "K-OS02-006",
+      "case_type": "NORMAL",
+      "inputs": {
+        "q_ms": 1,
+        "c_ms": 0.2,
+        "alpha": 0.05
+      },
+      "expected": {
+        "q_ms": 1,
+        "c_ms": 0.2,
+        "utilization": 0.833333,
+        "overhead_ratio": 0.166667,
+        "min_q_for_alpha": {
+          "0.01": 19.8,
+          "0.02": 9.8,
+          "0.05": 3.8,
+          "0.1": 1.8
+        }
+      },
+      "derivation": "U=1/1.2=0.833333；η=0.166667",
+      "source": "quant_models.context_overhead",
+      "recompute_state": "INTERNAL_RECOMPUTE_ONLY",
+      "independent_review": "NOT_REVIEWED"
+    },
+    {
+      "case_id": "CASE-EX006-C",
+      "experiment_id": "EX-OS02-006",
+      "knowledge_id": "K-OS02-006",
+      "case_type": "BOUNDARY",
+      "inputs": {
+        "q_ms": 10,
+        "c_ms": 0
+      },
+      "expected": {
+        "q_ms": 10,
+        "c_ms": 0,
+        "utilization": 1.0,
+        "overhead_ratio": 0.0,
+        "min_q_for_alpha": {
+          "0.01": 0.0,
+          "0.02": 0.0,
+          "0.05": 0.0,
+          "0.1": 0.0
+        }
+      },
+      "derivation": "c=0 → U=1、η=0；仍是模型值，不是实测",
+      "source": "quant_models.context_overhead",
+      "recompute_state": "INTERNAL_RECOMPUTE_ONLY",
+      "independent_review": "NOT_REVIEWED"
+    },
+    {
+      "case_id": "CASE-EX006-D",
+      "experiment_id": "EX-OS02-006",
+      "knowledge_id": "K-OS02-006",
+      "case_type": "INVALID",
+      "inputs": {
+        "q_ms": 0,
+        "c_ms": 0.2
+      },
+      "expected": {
+        "error": "q 必须为正"
+      },
+      "derivation": "q=0 使分母为 0",
+      "source": "quant_models.context_overhead",
+      "recompute_state": "INTERNAL_RECOMPUTE_ONLY",
+      "independent_review": "NOT_REVIEWED"
+    },
+    {
+      "case_id": "CASE-EX007-A",
+      "experiment_id": "EX-OS02-007",
+      "knowledge_id": "K-OS02-007",
+      "case_type": "NORMAL",
+      "inputs": {
+        "T_s": 10,
+        "B_s": 8,
+        "N": 20,
+        "switch_s": 0.4
+      },
+      "expected": {
+        "U": 0.8,
+        "X_per_s": 2.0,
+        "U_eff": 0.76,
+        "switch_ratio": 0.04
+      },
+      "derivation": "U=8/10；X=20/10；U_eff=(8−0.4)/10",
+      "source": "formula",
+      "recompute_state": "INTERNAL_RECOMPUTE_ONLY",
+      "independent_review": "NOT_REVIEWED"
+    },
+    {
+      "case_id": "CASE-EX007-B",
+      "experiment_id": "EX-OS02-007",
+      "knowledge_id": "K-OS02-007",
+      "case_type": "NORMAL",
+      "inputs": {
+        "T_s": 10,
+        "B_s": 10,
+        "N": 20,
+        "switch_s": 0.4
+      },
+      "expected": {
+        "U": 1.0,
+        "X_per_s": 2.0,
+        "U_eff": 0.96,
+        "switch_ratio": 0.04
+      },
+      "derivation": "B=T 时 U=100%，有效仍扣切换",
+      "source": "formula",
+      "recompute_state": "INTERNAL_RECOMPUTE_ONLY",
+      "independent_review": "NOT_REVIEWED"
+    },
+    {
+      "case_id": "CASE-EX007-C",
+      "experiment_id": "EX-OS02-007",
+      "knowledge_id": "K-OS02-007",
+      "case_type": "BOUNDARY",
+      "inputs": {
+        "T_s": 10,
+        "B_s": 0,
+        "N": 5,
+        "switch_s": 0
+      },
+      "expected": {
+        "U": 0.0,
+        "X_per_s": 0.5,
+        "U_eff": 0.0,
+        "note": "U=0 但窗口内仍有完成数"
+      },
+      "derivation": "忙时间为 0，吞吐量仍可按完成数计",
+      "source": "formula",
+      "recompute_state": "INTERNAL_RECOMPUTE_ONLY",
+      "independent_review": "NOT_REVIEWED"
+    },
+    {
+      "case_id": "CASE-EX007-D",
+      "experiment_id": "EX-OS02-007",
+      "knowledge_id": "K-OS02-007",
+      "case_type": "INVALID",
+      "inputs": {
+        "T_s": 10,
+        "B_s": 11,
+        "N": 20,
+        "switch_s": 0.4
+      },
+      "expected": {
+        "error": "B>T 非法"
+      },
+      "derivation": "忙时间不能超过窗口",
+      "source": "formula",
+      "recompute_state": "INTERNAL_RECOMPUTE_ONLY",
+      "independent_review": "NOT_REVIEWED"
+    },
+    {
+      "case_id": "CASE-EX008-A",
+      "experiment_id": "EX-OS02-008",
+      "knowledge_id": "K-OS02-008",
+      "case_type": "NORMAL",
+      "inputs": {
+        "dataset": "D1",
+        "procs": [
+          [
+            "P1",
+            0,
+            8
+          ],
+          [
+            "P2",
+            0,
+            4
+          ],
+          [
+            "P3",
+            0,
+            2
+          ],
+          [
+            "P4",
+            0,
+            1
+          ]
+        ],
+        "tie": "PID"
+      },
+      "expected": {
+        "segments": [
+          [
+            0,
+            8,
+            "P1",
+            "RUN"
+          ],
+          [
+            8,
+            12,
+            "P2",
+            "RUN"
+          ],
+          [
+            12,
+            14,
+            "P3",
+            "RUN"
+          ],
+          [
+            14,
+            15,
+            "P4",
+            "RUN"
+          ]
+        ],
+        "metrics": [
+          {
+            "pid": "P1",
+            "arrival": 0,
+            "burst": 8,
+            "start": 0,
+            "completion": 8,
+            "turnaround": 8,
+            "waiting": 0,
+            "response": 0,
+            "weighted_turnaround": 1.0
+          },
+          {
+            "pid": "P2",
+            "arrival": 0,
+            "burst": 4,
+            "start": 8,
+            "completion": 12,
+            "turnaround": 12,
+            "waiting": 8,
+            "response": 8,
+            "weighted_turnaround": 3.0
+          },
+          {
+            "pid": "P3",
+            "arrival": 0,
+            "burst": 2,
+            "start": 12,
+            "completion": 14,
+            "turnaround": 14,
+            "waiting": 12,
+            "response": 12,
+            "weighted_turnaround": 7.0
+          },
+          {
+            "pid": "P4",
+            "arrival": 0,
+            "burst": 1,
+            "start": 14,
+            "completion": 15,
+            "turnaround": 15,
+            "waiting": 14,
+            "response": 14,
+            "weighted_turnaround": 15.0
+          }
+        ],
+        "avg_turnaround": 12.25,
+        "avg_waiting": 8.5,
+        "avg_response": 8.5,
+        "avg_weighted_turnaround": 6.5,
+        "makespan": 15
+      },
+      "derivation": "FCFS D1：C=(8,12,14,15)，avgW=8.5，avgT=12.25",
+      "source": "scheduler_sim.fcfs",
+      "recompute_state": "INTERNAL_RECOMPUTE_ONLY",
+      "independent_review": "NOT_REVIEWED"
+    },
+    {
+      "case_id": "CASE-EX008-B",
+      "experiment_id": "EX-OS02-008",
+      "knowledge_id": "K-OS02-008",
+      "case_type": "NORMAL",
+      "inputs": {
+        "dataset": "D2",
+        "procs": [
+          [
+            "P1",
+            0,
+            7
+          ],
+          [
+            "P2",
+            2,
+            4
+          ],
+          [
+            "P3",
+            4,
+            1
+          ],
+          [
+            "P4",
+            5,
+            4
+          ]
+        ],
+        "tie": "PID"
+      },
+      "expected": {
+        "segments": [
+          [
+            0,
+            7,
+            "P1",
+            "RUN"
+          ],
+          [
+            7,
+            11,
+            "P2",
+            "RUN"
+          ],
+          [
+            11,
+            12,
+            "P3",
+            "RUN"
+          ],
+          [
+            12,
+            16,
+            "P4",
+            "RUN"
+          ]
+        ],
+        "metrics": [
+          {
+            "pid": "P1",
+            "arrival": 0,
+            "burst": 7,
+            "start": 0,
+            "completion": 7,
+            "turnaround": 7,
+            "waiting": 0,
+            "response": 0,
+            "weighted_turnaround": 1.0
+          },
+          {
+            "pid": "P2",
+            "arrival": 2,
+            "burst": 4,
+            "start": 7,
+            "completion": 11,
+            "turnaround": 9,
+            "waiting": 5,
+            "response": 5,
+            "weighted_turnaround": 2.25
+          },
+          {
+            "pid": "P3",
+            "arrival": 4,
+            "burst": 1,
+            "start": 11,
+            "completion": 12,
+            "turnaround": 8,
+            "waiting": 7,
+            "response": 7,
+            "weighted_turnaround": 8.0
+          },
+          {
+            "pid": "P4",
+            "arrival": 5,
+            "burst": 4,
+            "start": 12,
+            "completion": 16,
+            "turnaround": 11,
+            "waiting": 7,
+            "response": 7,
+            "weighted_turnaround": 2.75
+          }
+        ],
+        "avg_turnaround": 8.75,
+        "avg_waiting": 4.75,
+        "avg_response": 4.75,
+        "avg_weighted_turnaround": 3.5,
+        "makespan": 16
+      },
+      "derivation": "FCFS D2：avgW=4.75，avgT=8.75",
+      "source": "scheduler_sim.fcfs",
+      "recompute_state": "INTERNAL_RECOMPUTE_ONLY",
+      "independent_review": "NOT_REVIEWED"
+    },
+    {
+      "case_id": "CASE-EX008-C",
+      "experiment_id": "EX-OS02-008",
+      "knowledge_id": "K-OS02-008",
+      "case_type": "BOUNDARY",
+      "inputs": {
+        "procs": [
+          [
+            "P1",
+            0,
+            1
+          ],
+          [
+            "P2",
+            0,
+            1
+          ]
+        ],
+        "tie": "PID"
+      },
+      "expected": {
+        "segments": [
+          [
+            0,
+            1,
+            "P1",
+            "RUN"
+          ],
+          [
+            1,
+            2,
+            "P2",
+            "RUN"
+          ]
+        ],
+        "metrics": [
+          {
+            "pid": "P1",
+            "arrival": 0,
+            "burst": 1,
+            "start": 0,
+            "completion": 1,
+            "turnaround": 1,
+            "waiting": 0,
+            "response": 0,
+            "weighted_turnaround": 1.0
+          },
+          {
+            "pid": "P2",
+            "arrival": 0,
+            "burst": 1,
+            "start": 1,
+            "completion": 2,
+            "turnaround": 2,
+            "waiting": 1,
+            "response": 1,
+            "weighted_turnaround": 2.0
+          }
+        ],
+        "avg_turnaround": 1.5,
+        "avg_waiting": 0.5,
+        "avg_response": 0.5,
+        "avg_weighted_turnaround": 1.5,
+        "makespan": 2
+      },
+      "derivation": "同长同刻：按 PID，P1→P2；avgW=0.5",
+      "source": "scheduler_sim.fcfs",
+      "recompute_state": "INTERNAL_RECOMPUTE_ONLY",
+      "independent_review": "NOT_REVIEWED"
+    },
+    {
+      "case_id": "CASE-EX008-D",
+      "experiment_id": "EX-OS02-008",
+      "knowledge_id": "K-OS02-008",
+      "case_type": "INVALID",
+      "inputs": {
+        "procs": [
+          [
+            "P1",
+            0,
+            0
+          ]
+        ],
+        "tie": "PID"
+      },
+      "expected": {
+        "error": "burst 必须为正"
+      },
+      "derivation": "零运行时间无法定义执行段",
+      "source": "scheduler_sim._validate",
+      "recompute_state": "INTERNAL_RECOMPUTE_ONLY",
+      "independent_review": "NOT_REVIEWED"
+    },
+    {
+      "case_id": "CASE-EX009-A",
+      "experiment_id": "EX-OS02-009",
+      "knowledge_id": "K-OS02-009",
+      "case_type": "NORMAL",
+      "inputs": {
+        "dataset": "D1",
+        "algo": "SJF",
+        "procs": [
+          [
+            "P1",
+            0,
+            8
+          ],
+          [
+            "P2",
+            0,
+            4
+          ],
+          [
+            "P3",
+            0,
+            2
+          ],
+          [
+            "P4",
+            0,
+            1
+          ]
+        ]
+      },
+      "expected": {
+        "segments": [
+          [
+            0,
+            1,
+            "P4",
+            "RUN"
+          ],
+          [
+            1,
+            3,
+            "P3",
+            "RUN"
+          ],
+          [
+            3,
+            7,
+            "P2",
+            "RUN"
+          ],
+          [
+            7,
+            15,
+            "P1",
+            "RUN"
+          ]
+        ],
+        "metrics": [
+          {
+            "pid": "P1",
+            "arrival": 0,
+            "burst": 8,
+            "start": 7,
+            "completion": 15,
+            "turnaround": 15,
+            "waiting": 7,
+            "response": 7,
+            "weighted_turnaround": 1.875
+          },
+          {
+            "pid": "P2",
+            "arrival": 0,
+            "burst": 4,
+            "start": 3,
+            "completion": 7,
+            "turnaround": 7,
+            "waiting": 3,
+            "response": 3,
+            "weighted_turnaround": 1.75
+          },
+          {
+            "pid": "P3",
+            "arrival": 0,
+            "burst": 2,
+            "start": 1,
+            "completion": 3,
+            "turnaround": 3,
+            "waiting": 1,
+            "response": 1,
+            "weighted_turnaround": 1.5
+          },
+          {
+            "pid": "P4",
+            "arrival": 0,
+            "burst": 1,
+            "start": 0,
+            "completion": 1,
+            "turnaround": 1,
+            "waiting": 0,
+            "response": 0,
+            "weighted_turnaround": 1.0
+          }
+        ],
+        "avg_turnaround": 6.5,
+        "avg_waiting": 2.75,
+        "avg_response": 2.75,
+        "avg_weighted_turnaround": 1.5312,
+        "makespan": 15
+      },
+      "derivation": "SJF D1：avgW=2.75，avgT=6.5",
+      "source": "scheduler_sim.sjf_nonpreemptive",
+      "recompute_state": "INTERNAL_RECOMPUTE_ONLY",
+      "independent_review": "NOT_REVIEWED"
+    },
+    {
+      "case_id": "CASE-EX009-B",
+      "experiment_id": "EX-OS02-009",
+      "knowledge_id": "K-OS02-009",
+      "case_type": "NORMAL",
+      "inputs": {
+        "dataset": "D2",
+        "algo": "SJF",
+        "procs": [
+          [
+            "P1",
+            0,
+            7
+          ],
+          [
+            "P2",
+            2,
+            4
+          ],
+          [
+            "P3",
+            4,
+            1
+          ],
+          [
+            "P4",
+            5,
+            4
+          ]
+        ]
+      },
+      "expected": {
+        "segments": [
+          [
+            0,
+            7,
+            "P1",
+            "RUN"
+          ],
+          [
+            7,
+            8,
+            "P3",
+            "RUN"
+          ],
+          [
+            8,
+            12,
+            "P2",
+            "RUN"
+          ],
+          [
+            12,
+            16,
+            "P4",
+            "RUN"
+          ]
+        ],
+        "metrics": [
+          {
+            "pid": "P1",
+            "arrival": 0,
+            "burst": 7,
+            "start": 0,
+            "completion": 7,
+            "turnaround": 7,
+            "waiting": 0,
+            "response": 0,
+            "weighted_turnaround": 1.0
+          },
+          {
+            "pid": "P2",
+            "arrival": 2,
+            "burst": 4,
+            "start": 8,
+            "completion": 12,
+            "turnaround": 10,
+            "waiting": 6,
+            "response": 6,
+            "weighted_turnaround": 2.5
+          },
+          {
+            "pid": "P3",
+            "arrival": 4,
+            "burst": 1,
+            "start": 7,
+            "completion": 8,
+            "turnaround": 4,
+            "waiting": 3,
+            "response": 3,
+            "weighted_turnaround": 4.0
+          },
+          {
+            "pid": "P4",
+            "arrival": 5,
+            "burst": 4,
+            "start": 12,
+            "completion": 16,
+            "turnaround": 11,
+            "waiting": 7,
+            "response": 7,
+            "weighted_turnaround": 2.75
+          }
+        ],
+        "avg_turnaround": 8.0,
+        "avg_waiting": 4.0,
+        "avg_response": 4.0,
+        "avg_weighted_turnaround": 2.5625,
+        "makespan": 16
+      },
+      "derivation": "SJF D2：avgW=4.0；错峰时并不优于 SRTF",
+      "source": "scheduler_sim.sjf_nonpreemptive",
+      "recompute_state": "INTERNAL_RECOMPUTE_ONLY",
+      "independent_review": "NOT_REVIEWED"
+    },
+    {
+      "case_id": "CASE-EX009-C",
+      "experiment_id": "EX-OS02-009",
+      "knowledge_id": "K-OS02-009",
+      "case_type": "NORMAL",
+      "inputs": {
+        "dataset": "D2",
+        "algo": "SRTF",
+        "procs": [
+          [
+            "P1",
+            0,
+            7
+          ],
+          [
+            "P2",
+            2,
+            4
+          ],
+          [
+            "P3",
+            4,
+            1
+          ],
+          [
+            "P4",
+            5,
+            4
+          ]
+        ]
+      },
+      "expected": {
+        "segments": [
+          [
+            0,
+            2,
+            "P1",
+            "RUN"
+          ],
+          [
+            2,
+            4,
+            "P2",
+            "RUN"
+          ],
+          [
+            4,
+            5,
+            "P3",
+            "RUN"
+          ],
+          [
+            5,
+            7,
+            "P2",
+            "RUN"
+          ],
+          [
+            7,
+            11,
+            "P4",
+            "RUN"
+          ],
+          [
+            11,
+            16,
+            "P1",
+            "RUN"
+          ]
+        ],
+        "metrics": [
+          {
+            "pid": "P1",
+            "arrival": 0,
+            "burst": 7,
+            "start": 0,
+            "completion": 16,
+            "turnaround": 16,
+            "waiting": 9,
+            "response": 0,
+            "weighted_turnaround": 2.2857
+          },
+          {
+            "pid": "P2",
+            "arrival": 2,
+            "burst": 4,
+            "start": 2,
+            "completion": 7,
+            "turnaround": 5,
+            "waiting": 1,
+            "response": 0,
+            "weighted_turnaround": 1.25
+          },
+          {
+            "pid": "P3",
+            "arrival": 4,
+            "burst": 1,
+            "start": 4,
+            "completion": 5,
+            "turnaround": 1,
+            "waiting": 0,
+            "response": 0,
+            "weighted_turnaround": 1.0
+          },
+          {
+            "pid": "P4",
+            "arrival": 5,
+            "burst": 4,
+            "start": 7,
+            "completion": 11,
+            "turnaround": 6,
+            "waiting": 2,
+            "response": 2,
+            "weighted_turnaround": 1.5
+          }
+        ],
+        "avg_turnaround": 7.0,
+        "avg_waiting": 3.0,
+        "avg_response": 0.5,
+        "avg_weighted_turnaround": 1.5089,
+        "makespan": 16
+      },
+      "derivation": "SRTF D2：avgW=3.0，avgR=0.5；两处抢占",
+      "source": "scheduler_sim.srtf",
+      "recompute_state": "INTERNAL_RECOMPUTE_ONLY",
+      "independent_review": "NOT_REVIEWED"
+    },
+    {
+      "case_id": "CASE-EX009-D",
+      "experiment_id": "EX-OS02-009",
+      "knowledge_id": "K-OS02-009",
+      "case_type": "BOUNDARY",
+      "inputs": {
+        "procs": [
+          [
+            "P1",
+            0,
+            2
+          ],
+          [
+            "P2",
+            1,
+            2
+          ]
+        ],
+        "algo": "SRTF"
+      },
+      "expected": {
+        "segments": [
+          [
+            0,
+            2,
+            "P1",
+            "RUN"
+          ],
+          [
+            2,
+            4,
+            "P2",
+            "RUN"
+          ]
+        ],
+        "metrics": [
+          {
+            "pid": "P1",
+            "arrival": 0,
+            "burst": 2,
+            "start": 0,
+            "completion": 2,
+            "turnaround": 2,
+            "waiting": 0,
+            "response": 0,
+            "weighted_turnaround": 1.0
+          },
+          {
+            "pid": "P2",
+            "arrival": 1,
+            "burst": 2,
+            "start": 2,
+            "completion": 4,
+            "turnaround": 3,
+            "waiting": 1,
+            "response": 1,
+            "weighted_turnaround": 1.5
+          }
+        ],
+        "avg_turnaround": 2.5,
+        "avg_waiting": 0.5,
+        "avg_response": 0.5,
+        "avg_weighted_turnaround": 1.25,
+        "makespan": 4
+      },
+      "derivation": "同剩余时间不抢占；按到达/PID",
+      "source": "scheduler_sim.srtf",
+      "recompute_state": "INTERNAL_RECOMPUTE_ONLY",
+      "independent_review": "NOT_REVIEWED"
+    },
+    {
+      "case_id": "CASE-EX010-A",
+      "experiment_id": "EX-OS02-010",
+      "knowledge_id": "K-OS02-010",
+      "case_type": "NORMAL",
+      "inputs": {
+        "dataset": "D4",
+        "procs": [
+          [
+            "P1",
+            0,
+            5
+          ],
+          [
+            "P2",
+            1,
+            4
+          ],
+          [
+            "P3",
+            5,
+            1
+          ]
+        ]
+      },
+      "expected": {
+        "segments": [
+          [
+            0,
+            5,
+            "P1",
+            "RUN"
+          ],
+          [
+            5,
+            9,
+            "P2",
+            "RUN"
+          ],
+          [
+            9,
+            10,
+            "P3",
+            "RUN"
+          ]
+        ],
+        "metrics": [
+          {
+            "pid": "P1",
+            "arrival": 0,
+            "burst": 5,
+            "start": 0,
+            "completion": 5,
+            "turnaround": 5,
+            "waiting": 0,
+            "response": 0,
+            "weighted_turnaround": 1.0
+          },
+          {
+            "pid": "P2",
+            "arrival": 1,
+            "burst": 4,
+            "start": 5,
+            "completion": 9,
+            "turnaround": 8,
+            "waiting": 4,
+            "response": 4,
+            "weighted_turnaround": 2.0
+          },
+          {
+            "pid": "P3",
+            "arrival": 5,
+            "burst": 1,
+            "start": 9,
+            "completion": 10,
+            "turnaround": 5,
+            "waiting": 4,
+            "response": 4,
+            "weighted_turnaround": 5.0
+          }
+        ],
+        "avg_turnaround": 6.0,
+        "avg_waiting": 2.6667,
+        "avg_response": 2.6667,
+        "avg_weighted_turnaround": 2.6667,
+        "makespan": 10
+      },
+      "derivation": "HRRN D4：t=5 选 P2（R=2.0>1.0）；avgW=2.6667",
+      "source": "scheduler_sim.hrrn",
+      "recompute_state": "INTERNAL_RECOMPUTE_ONLY",
+      "independent_review": "NOT_REVIEWED"
+    },
+    {
+      "case_id": "CASE-EX010-B",
+      "experiment_id": "EX-OS02-010",
+      "knowledge_id": "K-OS02-010",
+      "case_type": "CONTRAST",
+      "inputs": {
+        "dataset": "D4",
+        "algo": "SJF"
+      },
+      "expected": {
+        "segments": [
+          [
+            0,
+            5,
+            "P1",
+            "RUN"
+          ],
+          [
+            5,
+            6,
+            "P3",
+            "RUN"
+          ],
+          [
+            6,
+            10,
+            "P2",
+            "RUN"
+          ]
+        ],
+        "metrics": [
+          {
+            "pid": "P1",
+            "arrival": 0,
+            "burst": 5,
+            "start": 0,
+            "completion": 5,
+            "turnaround": 5,
+            "waiting": 0,
+            "response": 0,
+            "weighted_turnaround": 1.0
+          },
+          {
+            "pid": "P2",
+            "arrival": 1,
+            "burst": 4,
+            "start": 6,
+            "completion": 10,
+            "turnaround": 9,
+            "waiting": 5,
+            "response": 5,
+            "weighted_turnaround": 2.25
+          },
+          {
+            "pid": "P3",
+            "arrival": 5,
+            "burst": 1,
+            "start": 5,
+            "completion": 6,
+            "turnaround": 1,
+            "waiting": 0,
+            "response": 0,
+            "weighted_turnaround": 1.0
+          }
+        ],
+        "avg_turnaround": 5.0,
+        "avg_waiting": 1.6667,
+        "avg_response": 1.6667,
+        "avg_weighted_turnaround": 1.4167,
+        "makespan": 10
+      },
+      "derivation": "SJF D4：avgW=1.6667；HRRN 更高但更公平",
+      "source": "scheduler_sim.sjf_nonpreemptive",
+      "recompute_state": "INTERNAL_RECOMPUTE_ONLY",
+      "independent_review": "NOT_REVIEWED"
+    },
+    {
+      "case_id": "CASE-EX010-C",
+      "experiment_id": "EX-OS02-010",
+      "knowledge_id": "K-OS02-010",
+      "case_type": "NORMAL",
+      "inputs": {
+        "dataset": "D2",
+        "decision_time": 7
+      },
+      "expected": {
+        "R": {
+          "P2": 2.25,
+          "P3": 4.0,
+          "P4": 1.5
+        },
+        "selected": "P3",
+        "formula": "R=1+W/S；W2=5,S2=4；W3=3,S3=1；W4=2,S4=4"
+      },
+      "derivation": "t=7 时 P1 已完成；P3 响应比最高",
+      "source": "hand_calc",
+      "recompute_state": "INTERNAL_RECOMPUTE_ONLY",
+      "independent_review": "NOT_REVIEWED"
+    },
+    {
+      "case_id": "CASE-EX010-D",
+      "experiment_id": "EX-OS02-010",
+      "knowledge_id": "K-OS02-010",
+      "case_type": "INVALID",
+      "inputs": {
+        "procs": [
+          [
+            "P1",
+            0,
+            0
+          ]
+        ]
+      },
+      "expected": {
+        "error": "S=0 时 R 无定义"
+      },
+      "derivation": "运行时间为 0 不能作分母",
+      "source": "rule",
+      "recompute_state": "INTERNAL_RECOMPUTE_ONLY",
+      "independent_review": "NOT_REVIEWED"
+    },
+    {
+      "case_id": "CASE-EX011-A",
+      "experiment_id": "EX-OS02-011",
+      "knowledge_id": "K-OS02-011",
+      "case_type": "NORMAL",
+      "inputs": {
+        "dataset": "D3",
+        "dir": "small=high",
+        "preempt": true,
+        "procs": [
+          [
+            "P1",
+            0,
+            4,
+            3
+          ],
+          [
+            "P2",
+            0,
+            3,
+            1
+          ],
+          [
+            "P3",
+            0,
+            2,
+            2
+          ]
+        ]
+      },
+      "expected": {
+        "segments": [
+          [
+            0,
+            3,
+            "P2",
+            "RUN"
+          ],
+          [
+            3,
+            5,
+            "P3",
+            "RUN"
+          ],
+          [
+            5,
+            9,
+            "P1",
+            "RUN"
+          ]
+        ],
+        "metrics": [
+          {
+            "pid": "P1",
+            "arrival": 0,
+            "burst": 4,
+            "start": 5,
+            "completion": 9,
+            "turnaround": 9,
+            "waiting": 5,
+            "response": 5,
+            "weighted_turnaround": 2.25
+          },
+          {
+            "pid": "P2",
+            "arrival": 0,
+            "burst": 3,
+            "start": 0,
+            "completion": 3,
+            "turnaround": 3,
+            "waiting": 0,
+            "response": 0,
+            "weighted_turnaround": 1.0
+          },
+          {
+            "pid": "P3",
+            "arrival": 0,
+            "burst": 2,
+            "start": 3,
+            "completion": 5,
+            "turnaround": 5,
+            "waiting": 3,
+            "response": 3,
+            "weighted_turnaround": 2.5
+          }
+        ],
+        "avg_turnaround": 5.6667,
+        "avg_waiting": 2.6667,
+        "avg_response": 2.6667,
+        "avg_weighted_turnaround": 1.9167,
+        "makespan": 9
+      },
+      "derivation": "D3 抢占式：P2→P3→P1，avgW=2.6667",
+      "source": "scheduler_sim.priority_preemptive",
+      "recompute_state": "INTERNAL_RECOMPUTE_ONLY",
+      "independent_review": "NOT_REVIEWED"
+    },
+    {
+      "case_id": "CASE-EX011-B",
+      "experiment_id": "EX-OS02-011",
+      "knowledge_id": "K-OS02-011",
+      "case_type": "CONTRAST",
+      "inputs": {
+        "procs": [
+          [
+            "P1",
+            0,
+            4,
+            3
+          ],
+          [
+            "P2",
+            2,
+            2,
+            1
+          ]
+        ],
+        "preempt": true
+      },
+      "expected": {
+        "segments": [
+          [
+            0,
+            2,
+            "P1"
+          ],
+          [
+            2,
+            4,
+            "P2"
+          ],
+          [
+            4,
+            6,
+            "P1"
+          ]
+        ],
+        "avgW": 1.0
+      },
+      "derivation": "P2 更高，t=2 抢占；P1 等待 2，P2 等待 0",
+      "source": "hand_calc",
+      "recompute_state": "INTERNAL_RECOMPUTE_ONLY",
+      "independent_review": "NOT_REVIEWED"
+    },
+    {
+      "case_id": "CASE-EX011-C",
+      "experiment_id": "EX-OS02-011",
+      "knowledge_id": "K-OS02-011",
+      "case_type": "CONTRAST",
+      "inputs": {
+        "procs": [
+          [
+            "P1",
+            0,
+            4,
+            3
+          ],
+          [
+            "P2",
+            2,
+            2,
+            1
+          ]
+        ],
+        "preempt": false
+      },
+      "expected": {
+        "segments": [
+          [
+            0,
+            4,
+            "P1"
+          ],
+          [
+            4,
+            6,
+            "P2"
+          ]
+        ],
+        "avgW": 2.0
+      },
+      "derivation": "非抢占：P1 先跑完，P2 等待 2",
+      "source": "hand_calc",
+      "recompute_state": "INTERNAL_RECOMPUTE_ONLY",
+      "independent_review": "NOT_REVIEWED"
+    },
+    {
+      "case_id": "CASE-EX011-D",
+      "experiment_id": "EX-OS02-011",
+      "knowledge_id": "K-OS02-011",
+      "case_type": "BOUNDARY",
+      "inputs": {
+        "pmax": 12,
+        "dt_ms": 100
+      },
+      "expected": {
+        "wait_bound_ms": 1200
+      },
+      "derivation": "W≤p·Δt=12×100；Δt=50→600",
+      "source": "formula",
+      "recompute_state": "INTERNAL_RECOMPUTE_ONLY",
+      "independent_review": "NOT_REVIEWED"
+    },
+    {
+      "case_id": "CASE-EX012-A",
+      "experiment_id": "EX-OS02-012",
+      "knowledge_id": "K-OS02-012",
+      "case_type": "NORMAL",
+      "inputs": {
+        "dataset": "D2",
+        "q": 2,
+        "tie": "新到达先入",
+        "procs": [
+          [
+            "P1",
+            0,
+            7
+          ],
+          [
+            "P2",
+            2,
+            4
+          ],
+          [
+            "P3",
+            4,
+            1
+          ],
+          [
+            "P4",
+            5,
+            4
+          ]
+        ]
+      },
+      "expected": {
+        "segments": [
+          [
+            0,
+            2,
+            "P1",
+            "RUN"
+          ],
+          [
+            2,
+            4,
+            "P2",
+            "RUN"
+          ],
+          [
+            4,
+            6,
+            "P1",
+            "RUN"
+          ],
+          [
+            6,
+            7,
+            "P3",
+            "RUN"
+          ],
+          [
+            7,
+            9,
+            "P2",
+            "RUN"
+          ],
+          [
+            9,
+            11,
+            "P4",
+            "RUN"
+          ],
+          [
+            11,
+            13,
+            "P1",
+            "RUN"
+          ],
+          [
+            13,
+            15,
+            "P4",
+            "RUN"
+          ],
+          [
+            15,
+            16,
+            "P1",
+            "RUN"
+          ]
+        ],
+        "metrics": [
+          {
+            "pid": "P1",
+            "arrival": 0,
+            "burst": 7,
+            "start": 0,
+            "completion": 16,
+            "turnaround": 16,
+            "waiting": 9,
+            "response": 0,
+            "weighted_turnaround": 2.2857
+          },
+          {
+            "pid": "P2",
+            "arrival": 2,
+            "burst": 4,
+            "start": 2,
+            "completion": 9,
+            "turnaround": 7,
+            "waiting": 3,
+            "response": 0,
+            "weighted_turnaround": 1.75
+          },
+          {
+            "pid": "P3",
+            "arrival": 4,
+            "burst": 1,
+            "start": 6,
+            "completion": 7,
+            "turnaround": 3,
+            "waiting": 2,
+            "response": 2,
+            "weighted_turnaround": 3.0
+          },
+          {
+            "pid": "P4",
+            "arrival": 5,
+            "burst": 4,
+            "start": 9,
+            "completion": 15,
+            "turnaround": 10,
+            "waiting": 6,
+            "response": 4,
+            "weighted_turnaround": 2.5
+          }
+        ],
+        "avg_turnaround": 9.0,
+        "avg_waiting": 5.0,
+        "avg_response": 1.5,
+        "avg_weighted_turnaround": 2.3839,
+        "makespan": 16
+      },
+      "derivation": "RR q=2 D2：九段，avgW=5.0，avgR=0.75",
+      "source": "scheduler_sim.round_robin",
+      "recompute_state": "INTERNAL_RECOMPUTE_ONLY",
+      "independent_review": "NOT_REVIEWED"
+    },
+    {
+      "case_id": "CASE-EX012-B",
+      "experiment_id": "EX-OS02-012",
+      "knowledge_id": "K-OS02-012",
+      "case_type": "NORMAL",
+      "inputs": {
+        "dataset": "D1",
+        "q": 7
+      },
+      "expected": {
+        "segments": [
+          [
+            0,
+            7,
+            "P1",
+            "RUN"
+          ],
+          [
+            7,
+            11,
+            "P2",
+            "RUN"
+          ],
+          [
+            11,
+            13,
+            "P3",
+            "RUN"
+          ],
+          [
+            13,
+            14,
+            "P4",
+            "RUN"
+          ],
+          [
+            14,
+            15,
+            "P1",
+            "RUN"
+          ]
+        ],
+        "metrics": [
+          {
+            "pid": "P1",
+            "arrival": 0,
+            "burst": 8,
+            "start": 0,
+            "completion": 15,
+            "turnaround": 15,
+            "waiting": 7,
+            "response": 0,
+            "weighted_turnaround": 1.875
+          },
+          {
+            "pid": "P2",
+            "arrival": 0,
+            "burst": 4,
+            "start": 7,
+            "completion": 11,
+            "turnaround": 11,
+            "waiting": 7,
+            "response": 7,
+            "weighted_turnaround": 2.75
+          },
+          {
+            "pid": "P3",
+            "arrival": 0,
+            "burst": 2,
+            "start": 11,
+            "completion": 13,
+            "turnaround": 13,
+            "waiting": 11,
+            "response": 11,
+            "weighted_turnaround": 6.5
+          },
+          {
+            "pid": "P4",
+            "arrival": 0,
+            "burst": 1,
+            "start": 13,
+            "completion": 14,
+            "turnaround": 14,
+            "waiting": 13,
+            "response": 13,
+            "weighted_turnaround": 14.0
+          }
+        ],
+        "avg_turnaround": 13.25,
+        "avg_waiting": 9.5,
+        "avg_response": 7.75,
+        "avg_weighted_turnaround": 6.2812,
+        "makespan": 15
+      },
+      "derivation": "D1 q=7：avgW=9.5；q=8→8.5（非单调）",
+      "source": "scheduler_sim.round_robin",
+      "recompute_state": "INTERNAL_RECOMPUTE_ONLY",
+      "independent_review": "NOT_REVIEWED"
+    },
+    {
+      "case_id": "CASE-EX012-C",
+      "experiment_id": "EX-OS02-012",
+      "knowledge_id": "K-OS02-012",
+      "case_type": "NORMAL",
+      "inputs": {
+        "dataset": "D2",
+        "q": 3
+      },
+      "expected": {
+        "segments": [
+          [
+            0,
+            3,
+            "P1",
+            "RUN"
+          ],
+          [
+            3,
+            6,
+            "P2",
+            "RUN"
+          ],
+          [
+            6,
+            9,
+            "P1",
+            "RUN"
+          ],
+          [
+            9,
+            10,
+            "P3",
+            "RUN"
+          ],
+          [
+            10,
+            13,
+            "P4",
+            "RUN"
+          ],
+          [
+            13,
+            14,
+            "P2",
+            "RUN"
+          ],
+          [
+            14,
+            15,
+            "P1",
+            "RUN"
+          ],
+          [
+            15,
+            16,
+            "P4",
+            "RUN"
+          ]
+        ],
+        "metrics": [
+          {
+            "pid": "P1",
+            "arrival": 0,
+            "burst": 7,
+            "start": 0,
+            "completion": 15,
+            "turnaround": 15,
+            "waiting": 8,
+            "response": 0,
+            "weighted_turnaround": 2.1429
+          },
+          {
+            "pid": "P2",
+            "arrival": 2,
+            "burst": 4,
+            "start": 3,
+            "completion": 14,
+            "turnaround": 12,
+            "waiting": 8,
+            "response": 1,
+            "weighted_turnaround": 3.0
+          },
+          {
+            "pid": "P3",
+            "arrival": 4,
+            "burst": 1,
+            "start": 9,
+            "completion": 10,
+            "turnaround": 6,
+            "waiting": 5,
+            "response": 5,
+            "weighted_turnaround": 6.0
+          },
+          {
+            "pid": "P4",
+            "arrival": 5,
+            "burst": 4,
+            "start": 10,
+            "completion": 16,
+            "turnaround": 11,
+            "waiting": 7,
+            "response": 5,
+            "weighted_turnaround": 2.75
+          }
+        ],
+        "avg_turnaround": 11.0,
+        "avg_waiting": 7.0,
+        "avg_response": 2.75,
+        "avg_weighted_turnaround": 3.4732,
+        "makespan": 16
+      },
+      "derivation": "D2 q=3：avgW=7.0；补正文缺失行",
+      "source": "scheduler_sim.round_robin",
+      "recompute_state": "INTERNAL_RECOMPUTE_ONLY",
+      "independent_review": "NOT_REVIEWED"
+    },
+    {
+      "case_id": "CASE-EX012-D",
+      "experiment_id": "EX-OS02-012",
+      "knowledge_id": "K-OS02-012",
+      "case_type": "BOUNDARY",
+      "inputs": {
+        "dataset": "D2",
+        "q": 10
+      },
+      "expected": {
+        "segments": [
+          [
+            0,
+            7,
+            "P1",
+            "RUN"
+          ],
+          [
+            7,
+            11,
+            "P2",
+            "RUN"
+          ],
+          [
+            11,
+            12,
+            "P3",
+            "RUN"
+          ],
+          [
+            12,
+            16,
+            "P4",
+            "RUN"
+          ]
+        ],
+        "metrics": [
+          {
+            "pid": "P1",
+            "arrival": 0,
+            "burst": 7,
+            "start": 0,
+            "completion": 7,
+            "turnaround": 7,
+            "waiting": 0,
+            "response": 0,
+            "weighted_turnaround": 1.0
+          },
+          {
+            "pid": "P2",
+            "arrival": 2,
+            "burst": 4,
+            "start": 7,
+            "completion": 11,
+            "turnaround": 9,
+            "waiting": 5,
+            "response": 5,
+            "weighted_turnaround": 2.25
+          },
+          {
+            "pid": "P3",
+            "arrival": 4,
+            "burst": 1,
+            "start": 11,
+            "completion": 12,
+            "turnaround": 8,
+            "waiting": 7,
+            "response": 7,
+            "weighted_turnaround": 8.0
+          },
+          {
+            "pid": "P4",
+            "arrival": 5,
+            "burst": 4,
+            "start": 12,
+            "completion": 16,
+            "turnaround": 11,
+            "waiting": 7,
+            "response": 7,
+            "weighted_turnaround": 2.75
+          }
+        ],
+        "avg_turnaround": 8.75,
+        "avg_waiting": 4.75,
+        "avg_response": 4.75,
+        "avg_weighted_turnaround": 3.5,
+        "makespan": 16
+      },
+      "derivation": "q≥max p=7，每进程首片完成，退化为 FCFS（avgW=4.75）",
+      "source": "scheduler_sim.round_robin",
+      "recompute_state": "INTERNAL_RECOMPUTE_ONLY",
+      "independent_review": "NOT_REVIEWED"
+    },
+    {
+      "case_id": "CASE-EX013-A",
+      "experiment_id": "EX-OS02-013",
+      "knowledge_id": "K-OS02-013",
+      "case_type": "NORMAL",
+      "inputs": {
+        "dataset": "D5",
+        "quanta": [
+          1,
+          2,
+          4
+        ],
+        "B": 8,
+        "procs": [
+          [
+            "P1",
+            0,
+            5
+          ],
+          [
+            "P2",
+            2,
+            3
+          ],
+          [
+            "P3",
+            6,
+            2
+          ]
+        ]
+      },
+      "expected": {
+        "segments": [
+          [
+            0,
+            1,
+            "P1",
+            "Q0"
+          ],
+          [
+            1,
+            3,
+            "P1",
+            "Q1"
+          ],
+          [
+            3,
+            4,
+            "P2",
+            "Q0"
+          ],
+          [
+            4,
+            6,
+            "P2",
+            "Q1"
+          ],
+          [
+            6,
+            7,
+            "P3",
+            "Q0"
+          ],
+          [
+            7,
+            8,
+            "P3",
+            "Q1"
+          ],
+          [
+            8,
+            9,
+            "P1",
+            "Q0"
+          ],
+          [
+            9,
+            10,
+            "P1",
+            "Q1"
+          ]
+        ],
+        "metrics": [
+          {
+            "pid": "P1",
+            "arrival": 0,
+            "burst": 5,
+            "start": 0,
+            "completion": 10,
+            "turnaround": 10,
+            "waiting": 5,
+            "response": 0,
+            "weighted_turnaround": 2.0
+          },
+          {
+            "pid": "P2",
+            "arrival": 2,
+            "burst": 3,
+            "start": 3,
+            "completion": 6,
+            "turnaround": 4,
+            "waiting": 1,
+            "response": 1,
+            "weighted_turnaround": 1.3333
+          },
+          {
+            "pid": "P3",
+            "arrival": 6,
+            "burst": 2,
+            "start": 6,
+            "completion": 8,
+            "turnaround": 2,
+            "waiting": 0,
+            "response": 0,
+            "weighted_turnaround": 1.0
+          }
+        ],
+        "avg_turnaround": 5.3333,
+        "avg_waiting": 2.0,
+        "avg_response": 0.3333,
+        "avg_weighted_turnaround": 1.4444,
+        "makespan": 10
+      },
+      "derivation": "D5：九段，avgW=2.0",
+      "source": "scheduler_sim.mlfq",
+      "recompute_state": "INTERNAL_RECOMPUTE_ONLY",
+      "independent_review": "NOT_REVIEWED"
+    },
+    {
+      "case_id": "CASE-EX013-B",
+      "experiment_id": "EX-OS02-013",
+      "knowledge_id": "K-OS02-013",
+      "case_type": "CONTRAST",
+      "inputs": {
+        "dataset": "D5",
+        "quanta": [
+          1,
+          2,
+          4
+        ],
+        "B": 0
+      },
+      "expected": {
+        "segments": [
+          [
+            0,
+            1,
+            "P1",
+            "Q0"
+          ],
+          [
+            1,
+            3,
+            "P1",
+            "Q1"
+          ],
+          [
+            3,
+            4,
+            "P2",
+            "Q0"
+          ],
+          [
+            4,
+            6,
+            "P2",
+            "Q1"
+          ],
+          [
+            6,
+            7,
+            "P3",
+            "Q0"
+          ],
+          [
+            7,
+            8,
+            "P3",
+            "Q1"
+          ],
+          [
+            8,
+            10,
+            "P1",
+            "Q2"
+          ]
+        ],
+        "metrics": [
+          {
+            "pid": "P1",
+            "arrival": 0,
+            "burst": 5,
+            "start": 0,
+            "completion": 10,
+            "turnaround": 10,
+            "waiting": 5,
+            "response": 0,
+            "weighted_turnaround": 2.0
+          },
+          {
+            "pid": "P2",
+            "arrival": 2,
+            "burst": 3,
+            "start": 3,
+            "completion": 6,
+            "turnaround": 4,
+            "waiting": 1,
+            "response": 1,
+            "weighted_turnaround": 1.3333
+          },
+          {
+            "pid": "P3",
+            "arrival": 6,
+            "burst": 2,
+            "start": 6,
+            "completion": 8,
+            "turnaround": 2,
+            "waiting": 0,
+            "response": 0,
+            "weighted_turnaround": 1.0
+          }
+        ],
+        "avg_turnaround": 5.3333,
+        "avg_waiting": 2.0,
+        "avg_response": 0.3333,
+        "avg_weighted_turnaround": 1.4444,
+        "makespan": 10
+      },
+      "derivation": "B=0 无提升：P1 可能一直留在低队列",
+      "source": "scheduler_sim.mlfq",
+      "recompute_state": "INTERNAL_RECOMPUTE_ONLY",
+      "independent_review": "NOT_REVIEWED"
+    },
+    {
+      "case_id": "CASE-EX013-C",
+      "experiment_id": "EX-OS02-013",
+      "knowledge_id": "K-OS02-013",
+      "case_type": "BOUNDARY",
+      "inputs": {
+        "dataset": "D5",
+        "quanta": [
+          2
+        ]
+      },
+      "expected": {
+        "segments": [
+          [
+            0,
+            4,
+            "P1",
+            "Q0"
+          ],
+          [
+            4,
+            6,
+            "P2",
+            "Q0"
+          ],
+          [
+            6,
+            7,
+            "P1",
+            "Q0"
+          ],
+          [
+            7,
+            8,
+            "P2",
+            "Q0"
+          ],
+          [
+            8,
+            10,
+            "P3",
+            "Q0"
+          ]
+        ],
+        "metrics": [
+          {
+            "pid": "P1",
+            "arrival": 0,
+            "burst": 5,
+            "start": 0,
+            "completion": 7,
+            "turnaround": 7,
+            "waiting": 2,
+            "response": 0,
+            "weighted_turnaround": 1.4
+          },
+          {
+            "pid": "P2",
+            "arrival": 2,
+            "burst": 3,
+            "start": 4,
+            "completion": 8,
+            "turnaround": 6,
+            "waiting": 3,
+            "response": 2,
+            "weighted_turnaround": 2.0
+          },
+          {
+            "pid": "P3",
+            "arrival": 6,
+            "burst": 2,
+            "start": 8,
+            "completion": 10,
+            "turnaround": 4,
+            "waiting": 2,
+            "response": 2,
+            "weighted_turnaround": 2.0
+          }
+        ],
+        "avg_turnaround": 5.6667,
+        "avg_waiting": 2.3333,
+        "avg_response": 1.3333,
+        "avg_weighted_turnaround": 1.8,
+        "makespan": 10
+      },
+      "derivation": "单级队列退化为 RR(q=2)",
+      "source": "scheduler_sim.mlfq",
+      "recompute_state": "INTERNAL_RECOMPUTE_ONLY",
+      "independent_review": "NOT_REVIEWED"
+    },
+    {
+      "case_id": "CASE-EX013-D",
+      "experiment_id": "EX-OS02-013",
+      "knowledge_id": "K-OS02-013",
+      "case_type": "INVALID",
+      "inputs": {
+        "quanta": [
+          0,
+          1
+        ]
+      },
+      "expected": {
+        "error": "片长必须为正"
+      },
+      "derivation": "0 片长无法推进时间",
+      "source": "rule",
+      "recompute_state": "INTERNAL_RECOMPUTE_ONLY",
+      "independent_review": "NOT_REVIEWED"
+    },
+    {
+      "case_id": "CASE-EX014-A",
+      "experiment_id": "EX-OS02-014",
+      "knowledge_id": "K-OS02-014",
+      "case_type": "NORMAL",
+      "inputs": {
+        "dataset": "D2",
+        "algo": "FCFS"
+      },
+      "expected": {
+        "segments": [
+          [
+            0,
+            7,
+            "P1",
+            "RUN"
+          ],
+          [
+            7,
+            11,
+            "P2",
+            "RUN"
+          ],
+          [
+            11,
+            12,
+            "P3",
+            "RUN"
+          ],
+          [
+            12,
+            16,
+            "P4",
+            "RUN"
+          ]
+        ],
+        "metrics": [
+          {
+            "pid": "P1",
+            "arrival": 0,
+            "burst": 7,
+            "start": 0,
+            "completion": 7,
+            "turnaround": 7,
+            "waiting": 0,
+            "response": 0,
+            "weighted_turnaround": 1.0
+          },
+          {
+            "pid": "P2",
+            "arrival": 2,
+            "burst": 4,
+            "start": 7,
+            "completion": 11,
+            "turnaround": 9,
+            "waiting": 5,
+            "response": 5,
+            "weighted_turnaround": 2.25
+          },
+          {
+            "pid": "P3",
+            "arrival": 4,
+            "burst": 1,
+            "start": 11,
+            "completion": 12,
+            "turnaround": 8,
+            "waiting": 7,
+            "response": 7,
+            "weighted_turnaround": 8.0
+          },
+          {
+            "pid": "P4",
+            "arrival": 5,
+            "burst": 4,
+            "start": 12,
+            "completion": 16,
+            "turnaround": 11,
+            "waiting": 7,
+            "response": 7,
+            "weighted_turnaround": 2.75
+          }
+        ],
+        "avg_turnaround": 8.75,
+        "avg_waiting": 4.75,
+        "avg_response": 4.75,
+        "avg_weighted_turnaround": 3.5,
+        "makespan": 16,
+        "derived": {
+          "avgT_minus_avgW": 4.0
+        }
+      },
+      "derivation": "D2 FCFS：avgT=8.75、avgW=4.75、avgR=4.75、avgT_w=3.5",
+      "source": "scheduler_sim.fcfs",
+      "recompute_state": "INTERNAL_RECOMPUTE_ONLY",
+      "independent_review": "NOT_REVIEWED"
+    },
+    {
+      "case_id": "CASE-EX014-B",
+      "experiment_id": "EX-OS02-014",
+      "knowledge_id": "K-OS02-014",
+      "case_type": "NORMAL",
+      "inputs": {
+        "A": 0,
+        "S": 7,
+        "S0": 0,
+        "C": 7
+      },
+      "expected": {
+        "T": 7,
+        "W": 0,
+        "R": 0,
+        "T_w": 1.0
+      },
+      "derivation": "T=C−A；W=T−S；R=S0−A；T_w=T/S",
+      "source": "formula",
+      "recompute_state": "INTERNAL_RECOMPUTE_ONLY",
+      "independent_review": "NOT_REVIEWED"
+    },
+    {
+      "case_id": "CASE-EX014-C",
+      "experiment_id": "EX-OS02-014",
+      "knowledge_id": "K-OS02-014",
+      "case_type": "BOUNDARY",
+      "inputs": {
+        "A": 0,
+        "S": 7,
+        "S0": 0,
+        "C": 16
+      },
+      "expected": {
+        "T": 16,
+        "W": 9,
+        "R": 0,
+        "T_w": 2.2857
+      },
+      "derivation": "RR 切碎：响应仍 0，等待变 9",
+      "source": "formula",
+      "recompute_state": "INTERNAL_RECOMPUTE_ONLY",
+      "independent_review": "NOT_REVIEWED"
+    },
+    {
+      "case_id": "CASE-EX014-D",
+      "experiment_id": "EX-OS02-014",
+      "knowledge_id": "K-OS02-014",
+      "case_type": "NORMAL",
+      "inputs": {
+        "lambda": 3,
+        "Wbar": 4
+      },
+      "expected": {
+        "lambda_per_s": 3,
+        "W_s": 4,
+        "L": 12
+      },
+      "derivation": "L=λW=12（需平稳假设）",
+      "source": "quant_models.little_law",
+      "recompute_state": "INTERNAL_RECOMPUTE_ONLY",
+      "independent_review": "NOT_REVIEWED"
+    },
+    {
+      "case_id": "CASE-EX014-E",
+      "experiment_id": "EX-OS02-014",
+      "knowledge_id": "K-OS02-014",
+      "case_type": "INVALID",
+      "inputs": {
+        "A": 0,
+        "S": 0
+      },
+      "expected": {
+        "error": "S 必须为正"
+      },
+      "derivation": "S=0 使 T_w 无定义",
+      "source": "rule",
+      "recompute_state": "INTERNAL_RECOMPUTE_ONLY",
+      "independent_review": "NOT_REVIEWED"
+    },
+    {
+      "case_id": "CASE-EX015-A",
+      "experiment_id": "EX-OS02-015",
+      "knowledge_id": "K-OS02-015",
+      "case_type": "NORMAL",
+      "inputs": {
+        "tasks": [
+          5,
+          5,
+          3,
+          1
+        ],
+        "m": 2
+      },
+      "expected": {
+        "tasks": [
+          5,
+          5,
+          3,
+          1
+        ],
+        "m": 2,
+        "max_task": 5,
+        "average_load": 7.0,
+        "lower_bound": 7.0,
+        "total": 14,
+        "optimal_makespan": 8,
+        "optimal_partitions": [
+          [
+            5,
+            3
+          ],
+          [
+            5,
+            1
+          ]
+        ]
+      },
+      "derivation": "下界 max(5,7)=7；枚举最优 8，7 不可达",
+      "source": "quant_models.makespan_bound",
+      "recompute_state": "INTERNAL_RECOMPUTE_ONLY",
+      "independent_review": "NOT_REVIEWED"
+    },
+    {
+      "case_id": "CASE-EX015-B",
+      "experiment_id": "EX-OS02-015",
+      "knowledge_id": "K-OS02-015",
+      "case_type": "NORMAL",
+      "inputs": {
+        "tasks": [
+          3,
+          3,
+          2,
+          2
+        ],
+        "m": 2
+      },
+      "expected": {
+        "tasks": [
+          3,
+          3,
+          2,
+          2
+        ],
+        "m": 2,
+        "max_task": 3,
+        "average_load": 5.0,
+        "lower_bound": 5.0,
+        "total": 10,
+        "optimal_makespan": 5,
+        "optimal_partitions": [
+          [
+            3,
+            2
+          ],
+          [
+            3,
+            2
+          ]
+        ]
+      },
+      "derivation": "总负载 10、下界 5；{3,2}|{3,2} 可达",
+      "source": "quant_models.makespan_bound",
+      "recompute_state": "INTERNAL_RECOMPUTE_ONLY",
+      "independent_review": "NOT_REVIEWED"
+    },
+    {
+      "case_id": "CASE-EX015-C",
+      "experiment_id": "EX-OS02-015",
+      "knowledge_id": "K-OS02-015",
+      "case_type": "NORMAL",
+      "inputs": {
+        "s": 0.2,
+        "N": 4
+      },
+      "expected": {
+        "s": 0.2,
+        "n": 4,
+        "speedup": 2.5,
+        "limit": 5.0
+      },
+      "derivation": "S=1/(0.2+0.8/4)=2.5；上限 5",
+      "source": "quant_models.amdahl",
+      "recompute_state": "INTERNAL_RECOMPUTE_ONLY",
+      "independent_review": "NOT_REVIEWED"
+    },
+    {
+      "case_id": "CASE-EX015-D",
+      "experiment_id": "EX-OS02-015",
+      "knowledge_id": "K-OS02-015",
+      "case_type": "BOUNDARY",
+      "inputs": {
+        "s": 1,
+        "N": 4
+      },
+      "expected": {
+        "s": 1,
+        "n": 4,
+        "speedup": 1.0,
+        "limit": 1.0
+      },
+      "derivation": "s=1 → S=1；无并行收益",
+      "source": "quant_models.amdahl",
+      "recompute_state": "INTERNAL_RECOMPUTE_ONLY",
+      "independent_review": "NOT_REVIEWED"
+    }
+  ]
+}
