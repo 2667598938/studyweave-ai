@@ -144,18 +144,20 @@
         "apps/core/src/main/resources/db/migration-a1/V17__a1_atomic_receipt_intent.sql",
         "apps/core/src/main/resources/db/migration-a1/V18__a1_scoped_event_projection.sql",
         "apps/core/src/main/resources/db/migration-a1/V21__a1_auth_receipt_flow_scope.sql",
+        "apps/web/src/api/registration-receipt.ts",
         "apps/web/src/views/AuthView.vue"
       ],
       "test_sources": [
         "apps/core/src/test/java/com/studyweave/a1/A1FlowIntegrationTest.java",
         "apps/core/src/test/java/com/studyweave/a1/A1BrowserBindingIntegrationTest.java",
         "apps/core/src/test/java/com/studyweave/a1/A1OutboxProjectionIntegrationTest.java",
-        "apps/core/src/test/java/com/studyweave/a1/A1PlanOwnershipMigrationTest.java"
+        "apps/core/src/test/java/com/studyweave/a1/A1PlanOwnershipMigrationTest.java",
+        "apps/web/src/api/registration-receipt.test.ts"
       ],
-      "evidence_commit": "8198758d8a4f4a8d1b5f2312269c3577d86177a8",
+      "evidence_commit": "fcea4fa359657ef6d95fa58f50fc4261cf83bc92",
       "whole_task_tests": "PARTIAL",
       "independent_acceptance": "NOT_RUN",
-      "remaining": "原浏览器回执与凭据绑定已通过隔离 MySQL 和 Chrome 开发自测。前端超时后的稳定请求键与回执查询、真实邮件渠道、正式 HTTPS Cookie 配置及独立验收仍待完成。详见 project-management/c6/11-C5-A1-BROWSER-BINDING.md。"
+      "remaining": "原浏览器回执与凭据绑定及注册未知结果恢复已通过隔离 MySQL 和 Chrome 开发自测。其余认证操作的前端恢复、真实邮件渠道、正式 HTTPS Cookie 配置及独立验收待完成。详见 project-management/c6/11-C5-A1-BROWSER-BINDING.md 和 project-management/c6/12-A1-REGISTRATION-RECOVERY.md。"
     },
     {
       "task_id": "AUTH-A2-3-STEPUP",
