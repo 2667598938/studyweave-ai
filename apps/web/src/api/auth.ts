@@ -92,7 +92,7 @@ export const authApi = {
       body: { code, request_key: newRequestKey() },
     }),
 
-  register: (proofRef: string, terms: string, privacy: string, csrf: string) =>
+  register: (proofRef: string, terms: string, privacy: string, csrf: string, requestKey: string) =>
     request<RegisterResponse>('/auth/register', {
       method: 'POST',
       csrf,
@@ -101,7 +101,7 @@ export const authApi = {
         terms_version: terms,
         privacy_notice_version: privacy,
         confirm_create: true,
-        request_key: newRequestKey(),
+        request_key: requestKey,
       },
     }),
 

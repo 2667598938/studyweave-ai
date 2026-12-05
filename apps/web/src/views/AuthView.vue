@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import { computed, reactive, ref } from 'vue'
+import { computed, onMounted, reactive, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import OtpInput from '../components/OtpInput.vue'
 import StatePanel from '../components/StatePanel.vue'
 import { authApi, type DevMailboxDelivery, type LoginResponse, type SessionSummary } from '../api/auth'
-import { ApiError, describeError } from '../api/http'
+import { ApiError, describeError, newRequestKey } from '../api/http'
+import { checkRegistrationReceipt, pendingRegistrationKey, savePendingRegistration } from '../api/registration-receipt'
 import { useSessionStore } from '../stores/session'
 
 type Step = 'email' | 'code' | 'register' | 'signed-in'
@@ -23,6 +24,8 @@ const acceptedTerms = ref(false)
 const busy = ref(false)
 const error = ref('')
 const notice = ref('')
+const pendingRegistration = ref(pendingRegistrationKey())
+const receiptUnavailable = ref(false)
 const resendInSeconds = ref(0)
 /** Present only when Core runs with the simulated mailbox enabled; otherwise []. */
 const devMailbox = ref<DevMailboxDelivery[]>([])
@@ -48,7 +51,7 @@ async function refreshDevMailbox() {
 const emailValid = computed(() => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim()))
 const canSend = computed(() => emailValid.value && !busy.value)
 const canVerify = computed(() => code.value.length === 6 && !busy.value)
-const canRegister = computed(() => acceptedTerms.value && !busy.value)
+const canRegister = computed(() => acceptedTerms.value && !busy.value && !pendingRegistration.value)
 
 const form = reactive({ email: '' })
 
@@ -142,18 +145,62 @@ async function verifyCode() {
   }
 }
 
+function setPendingRegistration(key: string | null) {
+  pendingRegistration.value = key
+  receiptUnavailable.value = false
+  savePendingRegistration(key)
+}
+
+async function recoverRegistration() {
+  const key = pendingRegistration.value
+  if (!key) return
+  busy.value = true
+  try {
+    const result = await checkRegistrationReceipt(key)
+    if (result === 'UNKNOWN' || result === 'UNAVAILABLE') {
+      receiptUnavailable.value = result === 'UNAVAILABLE'
+      return
+    }
+    setPendingRegistration(null)
+    backToEmail()
+    if (result === 'REJECTED') {
+      error.value = '服务端拒绝了这次注册，请重新验证邮箱。'
+    } else {
+      notice.value = result === 'CREATED'
+        ? '服务端已确认账号创建成功。请重新验证邮箱以登录。'
+        : '服务端已确认此邮箱已有账号。请重新验证邮箱以登录。'
+    }
+  } finally {
+    busy.value = false
+  }
+}
+
+function restartAfterUnavailableReceipt() {
+  if (!receiptUnavailable.value || busy.value) return
+  setPendingRegistration(null)
+  backToEmail()
+}
+
 async function submitRegistration() {
+  if (!canRegister.value) return
   error.value = ''
   busy.value = true
-  const csrf = await session.ensureCsrf()
   try {
+    const csrf = await session.ensureCsrf()
+    const key = newRequestKey()
+    setPendingRegistration(key)
     const response = await authApi.register(
       proofRef.value,
       session.termsVersion,
       session.privacyNoticeVersion,
       csrf,
+      key,
     )
-    session.consumeCsrf()
+    if (response?.account_state !== 'CREATED' && response?.account_state !== 'ALREADY_CREATED') {
+      await recoverRegistration()
+      return
+    }
+    setPendingRegistration(null)
     if (response.account_state === 'ALREADY_CREATED') {
       // The address already has an account: continue with a normal login.
       error.value = '该邮箱已有账号，已为你切换到登录流程，请重新验证。'
@@ -172,10 +219,16 @@ async function submitRegistration() {
     notice.value =
       '账号已创建。注册用过的验证凭据不能复用，请等待倒计时结束后点击「重新发送验证码」完成登录。'
   } catch (err) {
-    session.consumeCsrf()
+    const definitive = err instanceof ApiError && err.status >= 400 && err.status < 500 && err.status !== 408
+    if (pendingRegistration.value && !definitive) {
+      await recoverRegistration()
+      return
+    }
+    setPendingRegistration(null)
     if (err instanceof ApiError && err.code === 'REAUTH_REQUIRED') backToEmail()
     error.value = explain(err)
   } finally {
+    session.consumeCsrf()
     busy.value = false
   }
 }
@@ -231,13 +284,33 @@ function backToEmail() {
   notice.value = ''
   window.clearInterval(resendTimer)
 }
+
+onMounted(() => {
+  if (pendingRegistration.value) void recoverRegistration()
+})
 </script>
 
 <template>
   <div class="auth-page">
     <div class="auth-card card">
+      <template v-if="pendingRegistration">
+        <h1 class="page-title">确认注册结果</h1>
+        <StatePanel
+          :state="busy ? 'loading' : 'disabled'"
+          :title="busy ? '正在确认' : '注册结果待确认'"
+          :message="receiptUnavailable
+            ? '当前浏览器无法查到原回执。可以重新验证邮箱，继续登录或注册。'
+            : '请查询原请求的服务端结果。'"
+        />
+        <div class="row-between">
+          <button class="btn btn-primary" type="button" :disabled="busy" @click="recoverRegistration">查询注册结果</button>
+          <button v-if="receiptUnavailable" class="btn btn-ghost" type="button" :disabled="busy" @click="restartAfterUnavailableReceipt">
+            重新验证邮箱
+          </button>
+        </div>
+      </template>
       <!-- Step 1: email -->
-      <template v-if="step === 'email'">
+      <template v-else-if="step === 'email'">
         <p class="eyebrow">统一登录入口</p>
         <h1 class="page-title">欢迎使用 StudyWeave</h1>
         <p class="muted">
@@ -259,6 +332,7 @@ function backToEmail() {
             />
           </label>
 
+          <StatePanel v-if="notice" state="success" :message="notice" />
           <StatePanel v-if="error" state="error" :message="error" @retry="error = ''" />
 
           <button class="btn btn-primary btn-block" type="submit" :disabled="!canSend">
