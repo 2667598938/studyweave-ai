@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS07-002,B01,0,45,45,前缀[5]，取2,"i=2,key=2","i=2,key=2",前缀[5]，取2,STEPPABLE,DESIGN_TIMING
+AN-DS07-002,B02,45,90,45,5>2，5后移,j=1,j=1,5>2，5后移,STEPPABLE,DESIGN_TIMING
+AN-DS07-002,B03,90,135,45,2 插到首位,"[2,5]","[2,5]",2 插到首位,STEPPABLE,DESIGN_TIMING
+AN-DS07-002,B04,135,180,45,取4，5>4后移,"[2,4,5]","[2,4,5]",取4，5>4后移,STEPPABLE,DESIGN_TIMING
+AN-DS07-002,B05,180,225,45,取6，不动,"[2,4,5,6]","[2,4,5,6]",取6，不动,STEPPABLE,DESIGN_TIMING
+AN-DS07-002,B06,225,270,45,取1，全部后移,"[1,2,4,5,6]","[1,2,4,5,6]",取1，全部后移,STEPPABLE,DESIGN_TIMING
+AN-DS07-002,B07,270,315,45,已有序最好Θ(n),best,best,已有序最好Θ(n),STEPPABLE,DESIGN_TIMING
+AN-DS07-002,B08,315,360,45,稳定：相等不后移,stable,stable,稳定：相等不后移,STEPPABLE,DESIGN_TIMING

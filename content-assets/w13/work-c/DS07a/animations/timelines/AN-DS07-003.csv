@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS07-003,B01,0,45,45,low1 high4 mid2=5,5≤6,5≤6,low1 high4 mid2=5,STEPPABLE,DESIGN_TIMING
+AN-DS07-003,B02,45,90,45,low3,区间右移,区间右移,low3,STEPPABLE,DESIGN_TIMING
+AN-DS07-003,B03,90,135,45,mid3=7>6，high2,区间左移,区间左移,mid3=7>6，high2,STEPPABLE,DESIGN_TIMING
+AN-DS07-003,B04,135,180,45,low3>high2，定位3,insert pos3,insert pos3,low3>high2，定位3,STEPPABLE,DESIGN_TIMING
+AN-DS07-003,B05,180,225,45,7/10 后移,shift,shift,7/10 后移,STEPPABLE,DESIGN_TIMING
+AN-DS07-003,B06,225,270,45,6 插入位置3,"[2,5,6,7,10]","[2,5,6,7,10]",6 插入位置3,STEPPABLE,DESIGN_TIMING
+AN-DS07-003,B07,270,315,45,比较 O(log n),cmp,cmp,比较 O(log n),STEPPABLE,DESIGN_TIMING
+AN-DS07-003,B08,315,360,45,移动仍 O(n²),move,move,移动仍 O(n²),STEPPABLE,DESIGN_TIMING

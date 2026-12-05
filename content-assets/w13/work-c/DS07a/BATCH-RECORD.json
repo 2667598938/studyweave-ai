@@ -1,0 +1,78 @@
+{
+ "schema": "studyweave-batch-record/v1",
+ "batch": "W13a",
+ "subject": "DS07a",
+ "scope": "K-DS07-001..K-DS07-006",
+ "producer": "Doubao-Work-C",
+ "base_commit": "08449e5cb1e7a3bd33598e3d66a16cf44fdaaff6",
+ "work_a_commit": "W07A / content/w07-a-ds07-research",
+ "branch": "content/w13a-c-ds07a-teaching-assets",
+ "delivery_root": "content-assets/w13/work-c/DS07a",
+ "file_count_manifest": 71,
+ "total_bytes_manifest": 189076,
+ "actual_quantities": {
+  "knowledge_points": 6,
+  "existing_asset_rows": 60,
+  "gaps": 12,
+  "animations": 6,
+  "experiments": 6,
+  "reference_cases": 24,
+  "validation_requirements": 36,
+  "videos": 6,
+  "subtitles": 12,
+  "questions": 24,
+  "answers": 24,
+  "rubrics": 24,
+  "hints": 24,
+  "assessment_items": 24,
+  "graph_nodes": 6,
+  "graph_edges": 29,
+  "pending_relations": 1,
+  "ai_hints": 6,
+  "diagnoses": 12,
+  "import_mappings": 15
+ },
+ "completed_tasks": [
+  "C01 6 点清点/缺口/来源",
+  "C02 6 分镜+时间轴",
+  "C03 6 指导书+24 用例+36 VR",
+  "C04 6 脚本+12 字幕",
+  "C05 24 题+答案+rubric+提示+测评",
+  "C06 6 节点/29 边/2 pending+AI+导入映射",
+  "结构校验"
+ ],
+ "unfinished_tasks": [
+  "Work B DS07 正文/公式",
+  "媒体/实验/视频实现",
+  "题库专家审核",
+  "DS07 001–006",
+  "最终 55 批审计/导入"
+ ],
+ "pending_review": [
+  "24 题答案/解析",
+  "6 分镜状态/交互",
+  "24 用例/36 VR",
+  "6 脚本/字幕",
+  "6 节点/29 边",
+  "6 组提示/12 诊断",
+  "15 条映射"
+ ],
+ "dependency_gaps": [
+  "Work B DS07 body pending",
+  "scene 子结构未冻结",
+  "媒体未实现",
+  "题库未审核",
+  "导入契约未冻结"
+ ],
+ "validation": {
+  "file": "quality/format-validation-w13a.json",
+  "total": 20,
+  "passed": 20,
+  "failed": 0,
+  "scope": "结构校验；不含学科验收"
+ },
+ "status": "FORMAT_OK / PREDESIGN / WORK_B_PENDING / NOT_REVIEWED / NOT_IMPORTABLE",
+ "next_batch": "W13b：DS07 007–011",
+ "external_open_source_repos": 6,
+ "external_reference_policy": "GitHub 元数据已核验；当前仅参考交互/结构，不复制代码；MIT/ISC 复用需保留版权，OpenDSA NOASSERTION 禁止复制"
+}

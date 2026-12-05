@@ -1,0 +1,269 @@
+{
+ "schema": "w13a-ds07-reference-cases/v1",
+ "cases": [
+  {
+   "case_id": "RC-DS07-001-1",
+   "experiment_id": "EX-DS07-001",
+   "knowledge_id": "K-DS07-001",
+   "case_type": "REFERENCE",
+   "inputs": "3,1",
+   "expected": "1B,2A,2C",
+   "derivation": "equal keys preserve original relative order",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS07-001-2",
+   "experiment_id": "EX-DS07-001",
+   "knowledge_id": "K-DS07-001",
+   "case_type": "REFERENCE",
+   "inputs": "3,2",
+   "expected": "1B,2C,2A 不稳定",
+   "derivation": "equal keys preserve original relative order",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS07-001-3",
+   "experiment_id": "EX-DS07-001",
+   "knowledge_id": "K-DS07-001",
+   "case_type": "REFERENCE",
+   "inputs": "5,1",
+   "expected": "按记录模拟",
+   "derivation": "equal keys preserve original relative order",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS07-001-4",
+   "experiment_id": "EX-DS07-001",
+   "knowledge_id": "K-DS07-001",
+   "case_type": "BOUNDARY",
+   "inputs": "全键相同：稳定排序输出应等于原序；不稳定可能改变。",
+   "expected": "按指导书边界规则拒绝或单独处理",
+   "derivation": "equal keys preserve original relative order",
+   "source": "INTERNAL_RECONSTRUCT",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS07-002-1",
+   "experiment_id": "EX-DS07-002",
+   "knowledge_id": "K-DS07-002",
+   "case_type": "REFERENCE",
+   "inputs": "5,1",
+   "expected": "[1,2,4,5,6]",
+   "derivation": "sorted prefix; shift larger; insert key; stable",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS07-002-2",
+   "experiment_id": "EX-DS07-002",
+   "knowledge_id": "K-DS07-002",
+   "case_type": "REFERENCE",
+   "inputs": "5,2",
+   "expected": "已有序 Θ(n)",
+   "derivation": "sorted prefix; shift larger; insert key; stable",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS07-002-3",
+   "experiment_id": "EX-DS07-002",
+   "knowledge_id": "K-DS07-002",
+   "case_type": "REFERENCE",
+   "inputs": "8,1",
+   "expected": "按数组模拟",
+   "derivation": "sorted prefix; shift larger; insert key; stable",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS07-002-4",
+   "experiment_id": "EX-DS07-002",
+   "knowledge_id": "K-DS07-002",
+   "case_type": "BOUNDARY",
+   "inputs": "空表/单元素直接有序；相等时插在后面保持稳定。",
+   "expected": "按指导书边界规则拒绝或单独处理",
+   "derivation": "sorted prefix; shift larger; insert key; stable",
+   "source": "INTERNAL_RECONSTRUCT",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS07-003-1",
+   "experiment_id": "EX-DS07-003",
+   "knowledge_id": "K-DS07-003",
+   "case_type": "REFERENCE",
+   "inputs": "5,6,1",
+   "expected": "位置3",
+   "derivation": "binary search insertion point in sorted prefix; shift; stable upper_bound",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS07-003-2",
+   "experiment_id": "EX-DS07-003",
+   "knowledge_id": "K-DS07-003",
+   "case_type": "REFERENCE",
+   "inputs": "5,1,1",
+   "expected": "位置1",
+   "derivation": "binary search insertion point in sorted prefix; shift; stable upper_bound",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS07-003-3",
+   "experiment_id": "EX-DS07-003",
+   "knowledge_id": "K-DS07-003",
+   "case_type": "REFERENCE",
+   "inputs": "8,9,1",
+   "expected": "按数组模拟",
+   "derivation": "binary search insertion point in sorted prefix; shift; stable upper_bound",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS07-003-4",
+   "experiment_id": "EX-DS07-003",
+   "knowledge_id": "K-DS07-003",
+   "case_type": "BOUNDARY",
+   "inputs": "相等时用 upper_bound 插后面；移动次数仍取决于逆序。",
+   "expected": "按指导书边界规则拒绝或单独处理",
+   "derivation": "binary search insertion point in sorted prefix; shift; stable upper_bound",
+   "source": "INTERNAL_RECONSTRUCT",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS07-004-1",
+   "experiment_id": "EX-DS07-004",
+   "knowledge_id": "K-DS07-004",
+   "case_type": "REFERENCE",
+   "inputs": "5,2,1",
+   "expected": "[1,3,5,7,9]",
+   "derivation": "gap sequence; insertion sort within each gap group; shrink to 1",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS07-004-2",
+   "experiment_id": "EX-DS07-004",
+   "knowledge_id": "K-DS07-004",
+   "case_type": "REFERENCE",
+   "inputs": "5,1,1",
+   "expected": "按 gap1",
+   "derivation": "gap sequence; insertion sort within each gap group; shrink to 1",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS07-004-3",
+   "experiment_id": "EX-DS07-004",
+   "knowledge_id": "K-DS07-004",
+   "case_type": "REFERENCE",
+   "inputs": "8,2,1",
+   "expected": "按数组模拟",
+   "derivation": "gap sequence; insertion sort within each gap group; shrink to 1",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS07-004-4",
+   "experiment_id": "EX-DS07-004",
+   "knowledge_id": "K-DS07-004",
+   "case_type": "BOUNDARY",
+   "inputs": "gap 序列未统一；最后必须 gap=1；稳定性通常不保。",
+   "expected": "按指导书边界规则拒绝或单独处理",
+   "derivation": "gap sequence; insertion sort within each gap group; shrink to 1",
+   "source": "INTERNAL_RECONSTRUCT",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS07-005-1",
+   "experiment_id": "EX-DS07-005",
+   "knowledge_id": "K-DS07-005",
+   "case_type": "REFERENCE",
+   "inputs": "5,1",
+   "expected": "[1,2,4,5,8]",
+   "derivation": "adjacent compare-swap; sink max; early exit with swapped flag",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS07-005-2",
+   "experiment_id": "EX-DS07-005",
+   "knowledge_id": "K-DS07-005",
+   "case_type": "REFERENCE",
+   "inputs": "5,2",
+   "expected": "已有序1轮",
+   "derivation": "adjacent compare-swap; sink max; early exit with swapped flag",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS07-005-3",
+   "experiment_id": "EX-DS07-005",
+   "knowledge_id": "K-DS07-005",
+   "case_type": "REFERENCE",
+   "inputs": "8,1",
+   "expected": "按数组模拟",
+   "derivation": "adjacent compare-swap; sink max; early exit with swapped flag",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS07-005-4",
+   "experiment_id": "EX-DS07-005",
+   "knowledge_id": "K-DS07-005",
+   "case_type": "BOUNDARY",
+   "inputs": "无标志时已有序仍 n−1 轮；稳定因相等不交换。",
+   "expected": "按指导书边界规则拒绝或单独处理",
+   "derivation": "adjacent compare-swap; sink max; early exit with swapped flag",
+   "source": "INTERNAL_RECONSTRUCT",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS07-006-1",
+   "experiment_id": "EX-DS07-006",
+   "knowledge_id": "K-DS07-006",
+   "case_type": "REFERENCE",
+   "inputs": "5,4,1",
+   "expected": "[3,2,4,8,5]",
+   "derivation": "partition around pivot; recurse left/right; average O(n log n)",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS07-006-2",
+   "experiment_id": "EX-DS07-006",
+   "knowledge_id": "K-DS07-006",
+   "case_type": "REFERENCE",
+   "inputs": "5,2,1",
+   "expected": "按pivot2",
+   "derivation": "partition around pivot; recurse left/right; average O(n log n)",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS07-006-3",
+   "experiment_id": "EX-DS07-006",
+   "knowledge_id": "K-DS07-006",
+   "case_type": "REFERENCE",
+   "inputs": "8,5,1",
+   "expected": "按数组模拟",
+   "derivation": "partition around pivot; recurse left/right; average O(n log n)",
+   "source": "INTERNAL_RECOMPUTE",
+   "review": "NOT_REVIEWED"
+  },
+  {
+   "case_id": "RC-DS07-006-4",
+   "experiment_id": "EX-DS07-006",
+   "knowledge_id": "K-DS07-006",
+   "case_type": "BOUNDARY",
+   "inputs": "pivot 选择影响最坏；重复 key 需三路划分；不稳定。",
+   "expected": "按指导书边界规则拒绝或单独处理",
+   "derivation": "partition around pivot; recurse left/right; average O(n log n)",
+   "source": "INTERNAL_RECONSTRUCT",
+   "review": "NOT_REVIEWED"
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS07-006,B01,0,45,45,选 pivot=4,pivot,pivot,选 pivot=4,STEPPABLE,DESIGN_TIMING
+AN-DS07-006,B02,45,90,45,5>4 不换,j=1,j=1,5>4 不换,STEPPABLE,DESIGN_TIMING
+AN-DS07-006,B03,90,135,45,3≤4，换到左,i=1,i=1,3≤4，换到左,STEPPABLE,DESIGN_TIMING
+AN-DS07-006,B04,135,180,45,8>4 不换,j=3,j=3,8>4 不换,STEPPABLE,DESIGN_TIMING
+AN-DS07-006,B05,180,225,45,2≤4，换到左,i=2,i=2,2≤4，换到左,STEPPABLE,DESIGN_TIMING
+AN-DS07-006,B06,225,270,45,pivot 归位,"[3,2,4,8,5]","[3,2,4,8,5]",pivot 归位,STEPPABLE,DESIGN_TIMING
+AN-DS07-006,B07,270,315,45,递归左右,divide,divide,递归左右,STEPPABLE,DESIGN_TIMING
+AN-DS07-006,B08,315,360,45,最坏 O(n²),worst,worst,最坏 O(n²),STEPPABLE,DESIGN_TIMING

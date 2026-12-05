@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS07-005,B01,0,45,45,5>1 交换,"[1,5,4,2,8]","[1,5,4,2,8]",5>1 交换,STEPPABLE,DESIGN_TIMING
+AN-DS07-005,B02,45,90,45,5>4 交换,"[1,4,5,2,8]","[1,4,5,2,8]",5>4 交换,STEPPABLE,DESIGN_TIMING
+AN-DS07-005,B03,90,135,45,5>2 交换,"[1,4,2,5,8]","[1,4,2,5,8]",5>2 交换,STEPPABLE,DESIGN_TIMING
+AN-DS07-005,B04,135,180,45,5<8 不换，5沉底,pass1,pass1,5<8 不换，5沉底,STEPPABLE,DESIGN_TIMING
+AN-DS07-005,B05,180,225,45,第二轮 4沉底,"[1,2,4,5,8]","[1,2,4,5,8]",第二轮 4沉底,STEPPABLE,DESIGN_TIMING
+AN-DS07-005,B06,225,270,45,第三轮无交换，提前停,swapped=false,swapped=false,第三轮无交换，提前停,STEPPABLE,DESIGN_TIMING
+AN-DS07-005,B07,270,315,45,最好 Θ(n),best,best,最好 Θ(n),STEPPABLE,DESIGN_TIMING
+AN-DS07-005,B08,315,360,45,稳定：相等不换,stable,stable,稳定：相等不换,STEPPABLE,DESIGN_TIMING

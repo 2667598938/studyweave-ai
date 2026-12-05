@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS07-001,B01,0,45,45,"记录 2A,1B,2C",input,input,"记录 2A,1B,2C",STEPPABLE,DESIGN_TIMING
+AN-DS07-001,B02,45,90,45,按 key 排序,sort,sort,按 key 排序,STEPPABLE,DESIGN_TIMING
+AN-DS07-001,B03,90,135,45,1B 最前,1B,1B,1B 最前,STEPPABLE,DESIGN_TIMING
+AN-DS07-001,B04,135,180,45,两个 2：A 在 C 前,stable,stable,两个 2：A 在 C 前,STEPPABLE,DESIGN_TIMING
+AN-DS07-001,B05,180,225,45,稳定排序保持 A<C,check,check,稳定排序保持 A<C,STEPPABLE,DESIGN_TIMING
+AN-DS07-001,B06,225,270,45,"若输出 2C,2A 则不稳定",counter,counter,"若输出 2C,2A 则不稳定",STEPPABLE,DESIGN_TIMING
+AN-DS07-001,B07,270,315,45,稳定性看相对次序,def,def,稳定性看相对次序,STEPPABLE,DESIGN_TIMING
+AN-DS07-001,B08,315,360,45,不是看结果值,done,done,不是看结果值,STEPPABLE,DESIGN_TIMING

@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS07-004,B01,0,45,45,gap=2，分两组,gap2,gap2,gap=2，分两组,STEPPABLE,DESIGN_TIMING
+AN-DS07-004,B02,45,90,45,"组1 9,7,1 → 1,7,9",sort1,sort1,"组1 9,7,1 → 1,7,9",STEPPABLE,DESIGN_TIMING
+AN-DS07-004,B03,90,135,45,"组2 5,3 → 3,5",sort2,sort2,"组2 5,3 → 3,5",STEPPABLE,DESIGN_TIMING
+AN-DS07-004,B04,135,180,45,"数组变 [1,3,7,5,9]",after gap2,after gap2,"数组变 [1,3,7,5,9]",STEPPABLE,DESIGN_TIMING
+AN-DS07-004,B5,180,225,45,gap=1 全组插入,gap1,gap1,gap=1 全组插入,STEPPABLE,DESIGN_TIMING
+AN-DS07-004,B06,225,270,45,"最终 [1,3,5,7,9]",sorted,sorted,"最终 [1,3,5,7,9]",STEPPABLE,DESIGN_TIMING
+AN-DS07-004,B07,270,315,45,增量序列影响复杂度,seq,seq,增量序列影响复杂度,STEPPABLE,DESIGN_TIMING
+AN-DS07-004,B08,315,360,45,通常不稳定,unstable,unstable,通常不稳定,STEPPABLE,DESIGN_TIMING
