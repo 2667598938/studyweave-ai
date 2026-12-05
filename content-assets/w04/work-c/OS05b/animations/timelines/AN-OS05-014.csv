@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-OS05-014,B01,0,30,30,初始,head=53,磁头 53，请求 8 个，全部在 0–199 磁道。,先写队列与方向。,STEPPABLE,DESIGN_TIMING
+AN-OS05-014,B02,30,60,30,FCFS,640,53→98(45)→183(85)→37(146)→122(85)→14(108)→124(110)→65(59)→67(2)=640。,按到达顺序，不管距离。,STEPPABLE,DESIGN_TIMING
+AN-OS05-014,B03,60,90,30,SSTF,236,53→65(12)→67(2)→37(30)→14(23)→98(84)→122(24)→124(2)→183(59)=236。,每步选最近，可能饥饿。,STEPPABLE,DESIGN_TIMING
+AN-OS05-014,B04,90,120,30,SCAN,299,向大：53→65→67→98→122→124→183(共130)，反向→37(146)→14(23)=299。,到端点再反向。,STEPPABLE,DESIGN_TIMING
+AN-OS05-014,B05,120,150,30,C-SCAN,322,向大服务到 183(130)，快速回 14(169)，再→37(23)=322。,回程不服务但计寻道。,STEPPABLE,DESIGN_TIMING
+AN-OS05-014,B06,150,180,30,对比,compare,SSTF 最少但可能饥饿；SCAN/C-SCAN 更公平。,不能只看总寻道。,STEPPABLE,DESIGN_TIMING
+AN-OS05-014,B07,180,210,30,方向,end,SCAN 的“端点”通常是 0/最大磁道，不是请求端点。,题目要明确端点。,STEPPABLE,DESIGN_TIMING
+AN-OS05-014,B08,210,240,30,小结,safe,先按规则排序，再累加相邻差。,不要跳步。,STEPPABLE,DESIGN_TIMING

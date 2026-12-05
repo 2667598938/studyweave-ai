@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-OS05-011,B01,0,30,30,初始,open,应用只看到 open/read/write，不关心 ext4/FAT。,VFS 是抽象层。,STEPPABLE,DESIGN_TIMING
+AN-OS05-011,B02,30,60,30,四对象,4 objects,superblock=挂载的 FS；inode=文件；dentry=目录项；file=打开实例。,四对象各司其职。,STEPPABLE,DESIGN_TIMING
+AN-OS05-011,B03,60,90,30,分派,dispatch,VFS 根据 inode 的 superblock 找到具体 FS 操作表。,多态分派。,STEPPABLE,DESIGN_TIMING
+AN-OS05-011,B04,90,120,30,dentry 缓存,dcache,路径解析先查 dentry 缓存，命中不读目录块。,缓存加速路径。,STEPPABLE,DESIGN_TIMING
+AN-OS05-011,B05,120,150,30,挂载,mount,mount 把新 FS 的根接到 VFS 目录树。,VFS 管理挂载表。,STEPPABLE,DESIGN_TIMING
+AN-OS05-011,B06,150,180,30,统一,uniform,stat/read/write 对 ext4/FAT 语义尽量统一。,差异由具体 FS 处理。,STEPPABLE,DESIGN_TIMING
+AN-OS05-011,B07,180,210,30,边界,no alloc,VFS 不做块分配，具体 FS 负责。,抽象层不越权。,STEPPABLE,DESIGN_TIMING
+AN-OS05-011,B08,210,240,30,小结,safe,VFS=接口+四对象+分派。,先认对象再认 FS。,STEPPABLE,DESIGN_TIMING

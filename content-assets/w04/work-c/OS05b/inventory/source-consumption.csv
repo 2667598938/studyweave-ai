@@ -1,0 +1,9 @@
+﻿knowledge_id,title,work_a_rows,source_summary,evidence_level,work_b_body,usage,constraint
+K-OS05-009,空闲空间位图,W02A-SM-0077..0078,OSTEP Ch40 空闲空间管理 + xv6 位图,PRIMARY_TEXT + IMPLEMENTATION_EXAMPLE,PENDING,媒体预设计/模拟题,位图 1 bit/块有直接实现例证
+K-OS05-010,文件系统层次与磁盘布局,W02A-SM-0079..0081,OSTEP Ch40 文件系统实现 + xv6 布局,PRIMARY_TEXT + IMPLEMENTATION_EXAMPLE,PENDING,媒体预设计/模拟题,布局有直接实现例证；教材正文缺失
+K-OS05-011,虚拟文件系统 VFS,W02A-SM-0082..0084,OSTEP Ch39/40 + Linux VFS,PRIMARY_TEXT,PENDING,媒体预设计/模拟题,VFS 四对象有直接支持
+K-OS05-012,挂载,W02A-SM-0085..0086,OSTEP Ch39 挂载 + Linux mount,PRIMARY_TEXT,PENDING,媒体预设计/模拟题,mount/busy 语义有直接支持
+K-OS05-013,打开文件表,W02A-SM-0087..0089,OSTEP Ch39 fd + Linux dup/fork,PRIMARY_TEXT,PENDING,媒体预设计/模拟题,fd/打开表/偏移共享有直接支持
+K-OS05-014,磁盘调度,W02A-SM-0090..0092,OSTEP Ch37 磁盘调度,PRIMARY_TEXT,PENDING,媒体预设计/模拟题,LEGACY_EXAM_ONLY；2027 大纲未列
+K-OS05-015,磁盘格式化,W02A-SM-0093..0094,OSTEP Ch37 磁盘格式化,PRIMARY_TEXT,PENDING,媒体预设计/模拟题,LEGACY_EXAM_ONLY；快速格式化语义
+K-OS05-016,SSD 磨损均衡,W02A-SM-0095..0096,OSTEP Ch44 SSD,PRIMARY_TEXT,PENDING,媒体预设计/模拟题,LEGACY_EXAM_ONLY；TBW/WA 为估算

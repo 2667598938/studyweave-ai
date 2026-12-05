@@ -1,0 +1,17 @@
+﻿gap_id,knowledge_id,asset_type,gap_type,description,impact,severity,proposed_action,owner,dependency,status
+GAP-W04B-001,ALL,教学正文,DEPENDENCY,Work B 的 OS05 正文尚未推送；8 个知识点均无 B01–B11 块。,题解/脚本无法绑定 block_id,HIGH,先按 W02A 来源图预设计；Work B 推送后回填,Work C + Work B,W04-B,OPEN
+GAP-W04B-002,K-OS05-009,公式,DEPENDENCY,位图大小/空闲块数无正式公式卡。,位图题只能标 DERIVED,HIGH,Work B 公式推送后对齐,Work B,W04-B,OPEN
+GAP-W04B-003,K-OS05-010,公式,DEPENDENCY,inode 表/可用块计算无正式公式卡。,布局题只能自推导,HIGH,Work B 公式推送后对齐,Work B,W04-B,OPEN
+GAP-W04B-004,K-OS05-011,来源,ADJACENT,VFS 教材正文未取得；主要靠 OSTEP/Linux。,不能称“教材原文”,HIGH,只作概念/实现例证；正文到达再复核,Work A,W04-B,OPEN
+GAP-W04B-005,K-OS05-012,来源,ADJACENT,挂载教材正文未取得；靠 OSTEP/Linux mount。,不能称“教材原文”,HIGH,只作概念/实现例证,Work A,W04-B,OPEN
+GAP-W04B-006,K-OS05-013,公式,DEPENDENCY,fd/打开表共享关系无正式公式卡。,共享题只能自推导,HIGH,Work B 公式推送后对齐,Work B,W04-B,OPEN
+GAP-W04B-007,K-OS05-014,大纲,LEGACY_EXAM_ONLY,2027 大纲未列磁盘管理；2024 Q32/2019 Q20 仍考。,不能称 2027 必考,HIGH,标 LEGACY_EXAM_ONLY，不删除,Work A,W04-B,OPEN
+GAP-W04B-008,K-OS05-014,公式,DEPENDENCY,总寻道/SCAN 端点规则无正式公式卡。,调度题只能内部复算,HIGH,Work B 公式推送后对齐,Work B,W04-B,OPEN
+GAP-W04B-009,K-OS05-015,大纲,LEGACY_EXAM_ONLY,2027 大纲未列磁盘管理；2025 Q32/2019 Q20 考格式化。,不能称 2027 必考,HIGH,标 LEGACY_EXAM_ONLY,Work A,W04-B,OPEN
+GAP-W04B-010,K-OS05-016,大纲,LEGACY_EXAM_ONLY,2027 大纲未列 SSD；2025 Q32 考 SSD 与机械盘共同功能。,不能称 2027 必考,HIGH,标 LEGACY_EXAM_ONLY,Work A,W04-B,OPEN
+GAP-W04B-011,K-OS05-016,公式,DEPENDENCY,TBW/写放大无正式公式卡。,TBW 题只能标 DERIVED,HIGH,Work B 公式推送后对齐,Work B,W04-B,OPEN
+GAP-W04B-012,K-OS05-009,动画,IMPLEMENTATION,位图动画未渲染。,无法验收画面/交互,MEDIUM,按分镜渲染并截图,工程,W04-B,OPEN
+GAP-W04B-013,K-OS05-014,实验,IMPLEMENTATION,调度实验未实现。,四种算法用例未跑,MEDIUM,实现参考程序并跑 VR,工程,W04-B,OPEN
+GAP-W04B-014,K-OS05-016,视频,IMPLEMENTATION,SSD 视频未拍摄。,无成片/配音,MEDIUM,按脚本录制,媒体,W04-B,OPEN
+GAP-W04B-015,ALL,题库,EXPERT_REVIEW,32 题未专家审核，位图/布局/调度/SSD 数值易错。,可能争议,HIGH,学科专家逐题审,学科专家,W04-B,OPEN
+GAP-W04B-016,ALL,导入,CONTRACT,无 blocks/scene/API 契约。,NOT_IMPORTABLE,HIGH,等工程冻结,工程,W04-B,OPEN

@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-OS05-015,B01,0,30,30,初始,raw,新盘不能直接存文件，要先建立结构。,三层格式化不要混。,STEPPABLE,DESIGN_TIMING
+AN-OS05-015,B02,30,60,30,低级,low,划磁道/扇区，建立物理块。,工厂或厂商完成。,STEPPABLE,DESIGN_TIMING
+AN-OS05-015,B03,60,90,30,分区,part,分区表把盘分成多个区域（如 4 个）。,分区≠格式化。,STEPPABLE,DESIGN_TIMING
+AN-OS05-015,B04,90,120,30,高级,high,建立超级块、位图、inode 表、根目录。,文件系统元数据。,STEPPABLE,DESIGN_TIMING
+AN-OS05-015,B05,120,150,30,容量,meta,1TB 盘元数据约 36MB（位图 32MB+inode 表 4MB）。,可用容量略小。,STEPPABLE,DESIGN_TIMING
+AN-OS05-015,B06,150,180,30,快速,quick,快速格式化只重建元数据，不擦数据。,数据可能被恢复。,STEPPABLE,DESIGN_TIMING
+AN-OS05-015,B07,180,210,30,分区对齐,align,分区起始按 4KB/1MB 对齐，避免跨块。,对齐影响性能。,STEPPABLE,DESIGN_TIMING
+AN-OS05-015,B08,210,240,30,小结,safe,低级→分区→高级；元数据占容量。,先问哪一层。,STEPPABLE,DESIGN_TIMING

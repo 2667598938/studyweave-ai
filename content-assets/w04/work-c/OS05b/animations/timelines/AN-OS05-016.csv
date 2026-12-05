@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-OS05-016,B01,0,30,30,初始,256GB,SSD 以页读写、块擦除；每块 P/E 有限。,先分清页/块。,STEPPABLE,DESIGN_TIMING
+AN-OS05-016,B02,30,60,30,寿命,384TB,TBW≈容量×P/E/WA=256×3000/2=384TB。,写放大减半寿命。,STEPPABLE,DESIGN_TIMING
+AN-OS05-016,B03,60,90,30,磨损均衡,WL,动态/静态均衡把写分散到全盘。,避免热点块先坏。,STEPPABLE,DESIGN_TIMING
+AN-OS05-016,B04,90,120,30,OP,7%,预留 7% 物理空间做 GC/坏块替换。,用户容量<物理容量。,STEPPABLE,DESIGN_TIMING
+AN-OS05-016,B05,120,150,30,GC,gc,垃圾回收搬移有效页、擦除无效块。,GC 产生额外写。,STEPPABLE,DESIGN_TIMING
+AN-OS05-016,B06,150,180,30,TRIM,trim,文件删除后通知 SSD 块无效，减少 GC 搬移。,TRIM 不是加密。,STEPPABLE,DESIGN_TIMING
+AN-OS05-016,B07,180,210,30,写放大,WA,WA=闪存写入/主机写入；随机小写放大更严重。,顺序写更省寿命。,STEPPABLE,DESIGN_TIMING
+AN-OS05-016,B08,210,240,30,小结,safe,容量×P/E/WA→TBW；OP/TRIM 降 WA。,先算 TBW 再看策略。,STEPPABLE,DESIGN_TIMING

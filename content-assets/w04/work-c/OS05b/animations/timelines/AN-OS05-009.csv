@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-OS05-009,B01,0,30,30,初始,1 bit/block,每个块 1 bit：1=占用，0=空闲。,位图不是每块一字节。,STEPPABLE,DESIGN_TIMING
+AN-OS05-009,B02,30,60,30,容量,32MB,1TB/4KB=2^28 块；位图=2^28/8=2^25B=32MB。,先算块数再除以 8。,STEPPABLE,DESIGN_TIMING
+AN-OS05-009,B03,60,90,30,分配,alloc,扫描 0 位，置 1，返回块号。,首次适应在位图上就是找第一个 0。,STEPPABLE,DESIGN_TIMING
+AN-OS05-009,B04,90,120,30,释放,free,清 0；相邻空闲可合并（若用链表）。,位图本身不记录连续长度。,STEPPABLE,DESIGN_TIMING
+AN-OS05-009,B05,120,150,30,连续分配,run,位图可快速找连续 0 串。,适合连续文件分配。,STEPPABLE,DESIGN_TIMING
+AN-OS05-009,B06,150,180,30,对照,list,空闲链表节省内存，但找连续块要遍历。,位图用空间换查找速度。,STEPPABLE,DESIGN_TIMING
+AN-OS05-009,B07,180,210,30,开销,overhead,32MB 位图也要占磁盘/内存。,元数据不是免费的。,STEPPABLE,DESIGN_TIMING
+AN-OS05-009,B08,210,240,30,小结,safe,块数→位图字节→0/1 分配。,先算 2^28 再除以 8。,STEPPABLE,DESIGN_TIMING

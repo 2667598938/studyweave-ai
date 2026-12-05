@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-OS05-010,B01,0,30,30,初始,layout,文件系统不是一整块数据，前面有元数据。,先看布局再算容量。,STEPPABLE,DESIGN_TIMING
+AN-OS05-010,B02,30,60,30,超级块,super,记录块大小、inode 数、空闲块数等。,超级块是文件系统的“说明书”。,STEPPABLE,DESIGN_TIMING
+AN-OS05-010,B03,60,90,30,inode 表,4MB,32768×128B=4MB，占 1024 个 4KB 块。,inode 表本身占数据块。,STEPPABLE,DESIGN_TIMING
+AN-OS05-010,B04,90,120,30,位图,32KB,1GB/4KB=262144 块，位图 32KB。,位图很小但不可少。,STEPPABLE,DESIGN_TIMING
+AN-OS05-010,B05,120,150,30,数据区,data,剩余块才用于文件数据。,可用容量 < 标称容量。,STEPPABLE,DESIGN_TIMING
+AN-OS05-010,B06,150,180,30,块组,group,大磁盘分块组，元数据与数据分散。,缩短寻道、便于局部恢复。,STEPPABLE,DESIGN_TIMING
+AN-OS05-010,B07,180,210,30,计算,usable,可用块=总块−元数据块。,先减元数据再算文件容量。,STEPPABLE,DESIGN_TIMING
+AN-OS05-010,B08,210,240,30,小结,safe,超级块→位图→inode 表→数据区。,布局决定容量与寻道。,STEPPABLE,DESIGN_TIMING

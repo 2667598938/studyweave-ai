@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-OS05-013,B01,0,30,30,初始,fd=3,fd 是进程 fd 表的下标，不是磁盘块号。,fd 只在进程内有意义。,STEPPABLE,DESIGN_TIMING
+AN-OS05-013,B02,30,60,30,打开,entry #7,open 创建系统打开表项，记录偏移/模式/引用。,表项是运行时状态。,STEPPABLE,DESIGN_TIMING
+AN-OS05-013,B03,60,90,30,共享,ref=2,dup/fork 让两个 fd 指向同一表项，偏移共享。,共享层级在表项。,STEPPABLE,DESIGN_TIMING
+AN-OS05-013,B04,90,120,30,独立打开,2 entries,两个进程各自 open 同一文件→两个表项，偏移独立。,独立打开不共享偏移。,STEPPABLE,DESIGN_TIMING
+AN-OS05-013,B05,120,150,30,inode,inode 10,表项指向 inode；inode 存元数据，不存偏移。,偏移在表项，不在 inode。,STEPPABLE,DESIGN_TIMING
+AN-OS05-013,B06,150,180,30,close,ref--,close 减引用；最后一个引用关闭才释放表项。,close 不是删除文件。,STEPPABLE,DESIGN_TIMING
+AN-OS05-013,B07,180,210,30,fd 限制,limit,进程 fd 表大小有限（如 1024），耗尽则 EMFILE。,fd 是资源。,STEPPABLE,DESIGN_TIMING
+AN-OS05-013,B08,210,240,30,小结,safe,fd→打开表项→inode；dup/fork 共享表项。,先看引用计数。,STEPPABLE,DESIGN_TIMING
