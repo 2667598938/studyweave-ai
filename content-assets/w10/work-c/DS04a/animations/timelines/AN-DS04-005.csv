@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS04-005,B01,0,45,45,形状,除最后层外满，最后层左连续,除最后层外满，最后层左连续,形状,STEPPABLE,DESIGN_TIMING
+AN-DS04-005,B02,45,90,45,编号,按层 0..5,按层 0..5,编号,STEPPABLE,DESIGN_TIMING
+AN-DS04-005,B03,90,135,45,父,parent(5)=2,parent(5)=2,父,STEPPABLE,DESIGN_TIMING
+AN-DS04-005,B04,135,180,45,左孩子,left(2)=5,left(2)=5,左孩子,STEPPABLE,DESIGN_TIMING
+AN-DS04-005,B05,180,225,45,右孩子,right(2)=6 越界,right(2)=6 越界,右孩子,STEPPABLE,DESIGN_TIMING
+AN-DS04-005,B06,225,270,45,最后非叶,floor(6/2)-1=2,floor(6/2)-1=2,最后非叶,STEPPABLE,DESIGN_TIMING
+AN-DS04-005,B07,270,315,45,插入,下一个位置 6,下一个位置 6,插入,STEPPABLE,DESIGN_TIMING
+AN-DS04-005,B08,315,360,45,小结,形状唯一，下标可算,形状唯一，下标可算,小结,STEPPABLE,DESIGN_TIMING

@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS04-002,B01,0,45,45,逐点数孩子,"A=2,B=2,C=0,D=0,E=0","A=2,B=2,C=0,D=0,E=0",逐点数孩子,STEPPABLE,DESIGN_TIMING
+AN-DS04-002,B02,45,90,45,叶度为0,C/D/E 标 0,C/D/E 标 0,叶度为0,STEPPABLE,DESIGN_TIMING
+AN-DS04-002,B03,90,135,45,树的度,取最大值 2,取最大值 2,树的度,STEPPABLE,DESIGN_TIMING
+AN-DS04-002,B04,135,180,45,累计和,2+2=4,2+2=4,累计和,STEPPABLE,DESIGN_TIMING
+AN-DS04-002,B05,180,225,45,对照 n−1,4=5−1,4=5−1,对照 n−1,STEPPABLE,DESIGN_TIMING
+AN-DS04-002,B06,225,270,45,反例,若 Σ=5 则必有环/多父,若 Σ=5 则必有环/多父,反例,STEPPABLE,DESIGN_TIMING
+AN-DS04-002,B07,270,315,45,多叉树,度可大于 2,度可大于 2,多叉树,STEPPABLE,DESIGN_TIMING
+AN-DS04-002,B08,315,360,45,小结,度是局部，树的度是全局最大,度是局部，树的度是全局最大,小结,STEPPABLE,DESIGN_TIMING

@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS04-006,B01,0,45,45,完全树,6 个结点填满 0..5,6 个结点填满 0..5,完全树,STEPPABLE,DESIGN_TIMING
+AN-DS04-006,B02,45,90,45,随机访问,下标直接定位,下标直接定位,随机访问,STEPPABLE,DESIGN_TIMING
+AN-DS04-006,B03,90,135,45,父/子,公式跳转,公式跳转,父/子,STEPPABLE,DESIGN_TIMING
+AN-DS04-006,B04,135,180,45,斜树,链状树需要 31 槽,链状树需要 31 槽,斜树,STEPPABLE,DESIGN_TIMING
+AN-DS04-006,B05,180,225,45,浪费,26 个空位,26 个空位,浪费,STEPPABLE,DESIGN_TIMING
+AN-DS04-006,B06,225,270,45,标记,空位用 null,空位用 null,标记,STEPPABLE,DESIGN_TIMING
+AN-DS04-006,B07,270,315,45,动态操作,插入需搬移,插入需搬移,动态操作,STEPPABLE,DESIGN_TIMING
+AN-DS04-006,B08,315,360,45,小结,完全树适合数组,完全树适合数组,小结,STEPPABLE,DESIGN_TIMING

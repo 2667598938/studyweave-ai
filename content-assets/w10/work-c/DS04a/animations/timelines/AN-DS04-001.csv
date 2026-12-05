@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS04-001,B01,0,45,45,根与空树,只高亮 A，说明根无父结点,只高亮 A，说明根无父结点,根与空树,STEPPABLE,DESIGN_TIMING
+AN-DS04-001,B02,45,90,45,父子,高亮 A→B、A→C 两条边,高亮 A→B、A→C 两条边,父子,STEPPABLE,DESIGN_TIMING
+AN-DS04-001,B03,90,135,45,兄弟,高亮 B、C；再高亮 D、E,高亮 B、C；再高亮 D、E,兄弟,STEPPABLE,DESIGN_TIMING
+AN-DS04-001,B04,135,180,45,叶与内部,叶 C/D/E 变绿，内部 A/B 变蓝,叶 C/D/E 变绿，内部 A/B 变蓝,叶与内部,STEPPABLE,DESIGN_TIMING
+AN-DS04-001,B05,180,225,45,子树,框住 B-D-E 子树,框住 B-D-E 子树,子树,STEPPABLE,DESIGN_TIMING
+AN-DS04-001,B06,225,270,45,层次与高度,逐层标 1/2/3，高度=3,逐层标 1/2/3，高度=3,层次与高度,STEPPABLE,DESIGN_TIMING
+AN-DS04-001,B07,270,315,45,计数,n=5，边=4，叶=3,n=5，边=4，叶=3,计数,STEPPABLE,DESIGN_TIMING
+AN-DS04-001,B08,315,360,45,小结,术语卡片全部归位,术语卡片全部归位,小结,STEPPABLE,DESIGN_TIMING

@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS04-007,B01,0,45,45,结点结构,lchild/data/rchild,lchild/data/rchild,结点结构,STEPPABLE,DESIGN_TIMING
+AN-DS04-007,B02,45,90,45,指针总数,2n=10,2n=10,指针总数,STEPPABLE,DESIGN_TIMING
+AN-DS04-007,B03,90,135,45,非空,n−1=4,n−1=4,非空,STEPPABLE,DESIGN_TIMING
+AN-DS04-007,B04,135,180,45,空,10−4=6,10−4=6,空,STEPPABLE,DESIGN_TIMING
+AN-DS04-007,B05,180,225,45,公式,n+1=6,n+1=6,公式,STEPPABLE,DESIGN_TIMING
+AN-DS04-007,B06,225,270,45,遍历,沿 lchild/rchild 走,沿 lchild/rchild 走,遍历,STEPPABLE,DESIGN_TIMING
+AN-DS04-007,B07,270,315,45,对比,数组 vs 链表,数组 vs 链表,对比,STEPPABLE,DESIGN_TIMING
+AN-DS04-007,B08,315,360,45,小结,灵活但占指针,灵活但占指针,小结,STEPPABLE,DESIGN_TIMING
