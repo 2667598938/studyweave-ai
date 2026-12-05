@@ -709,12 +709,14 @@ public class AuthService {
 
     // ------------------------------------------------------------------ receipt
 
-    public A1Dtos.ReceiptResponse receiptFor(AuthFlowService.Flow flow, String originalSession, String requestKey) {
+    public A1Dtos.ReceiptResponse receiptFor(AuthFlowService.Flow flow, String originalSession, String requestKey,
+                                             String command) {
         if (flow == null || requestKey == null || requestKey.length() < 16 || requestKey.length() > 128) {
             throw receiptNotFound();
         }
         ReceiptRow row = receiptRow(requestKey, false).orElseThrow(AuthService::receiptNotFound);
         verifyFlowBinding(row, flow);
+        if (!row.command().equals(command)) throw receiptNotFound();
         if ("logout".equals(row.command()) && (originalSession == null || originalSession.isBlank()
                 || !constantTimeEquals(row.digest(), requestDigest("logout", originalSession)))) {
             throw receiptNotFound();
@@ -726,8 +728,22 @@ public class AuthService {
         boolean publicResult = ("issue".equals(row.command()) && "ACCEPTED".equals(projection))
                 || ("register".equals(row.command()) && "COMMITTED".equals(projection));
         String resultRef = publicResult ? row.resultRef() : null;
+        if ("login".equals(command) && "SESSION_CREATED".equals(row.resultCode())
+                && ownsActiveSession(originalSession, row.resultRef())) {
+            resultRef = row.resultRef();
+        }
         return new A1Dtos.ReceiptResponse(row.requestId(), row.command(), projection, resultRef,
                 row.terminal() ? row.resultCode() : null, row.terminal() ? row.httpStatus() : null);
+    }
+
+    private boolean ownsActiveSession(String cookieSecret, String sessionId) {
+        if (cookieSecret == null || cookieSecret.isBlank() || sessionId == null) return false;
+        try {
+            return sessionId.equals(session(cookieSecret).sessionId());
+        } catch (A1Exception unauthenticated) {
+            if (unauthenticated.httpStatus() != 401) throw unauthenticated;
+            return false;
+        }
     }
 
     // ------------------------------------------------------------------ internals

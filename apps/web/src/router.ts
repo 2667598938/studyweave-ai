@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import { useSessionStore } from './stores/session'
+import { pendingAuth } from './api/auth-receipt'
 
 /**
  * Routes.
@@ -60,7 +61,7 @@ router.beforeEach(async (to) => {
   if (to.meta.requiresAuth && !session.authenticated) {
     return { name: 'auth', query: { next: to.fullPath } }
   }
-  if (to.meta.guestOnly && session.authenticated) {
+  if (to.meta.guestOnly && session.authenticated && pendingAuth()?.command !== 'login') {
     return { name: 'home' }
   }
   return true

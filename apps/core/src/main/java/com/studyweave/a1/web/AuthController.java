@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
@@ -157,10 +158,11 @@ public class AuthController {
     public ResponseEntity<A1Dtos.ReceiptResponse> receipt(
             @CookieValue(name = AuthFlowService.COOKIE_NAME, required = false) String browser,
             @CookieValue(name = COOKIE, required = false) String originalSession,
-            @PathVariable String requestKey, HttpServletResponse response) {
+            @PathVariable String requestKey, @RequestParam(required = false) String command,
+            HttpServletResponse response) {
         response.setHeader(HttpHeaders.CACHE_CONTROL, "no-store");
         return ResponseEntity.ok().cacheControl(CacheControl.noStore())
-                .body(service.receiptFor(flows.resolve(browser).orElse(null), originalSession, requestKey));
+                .body(service.receiptFor(flows.resolve(browser).orElse(null), originalSession, requestKey, command));
     }
 
     @PostMapping("/session-replacement")

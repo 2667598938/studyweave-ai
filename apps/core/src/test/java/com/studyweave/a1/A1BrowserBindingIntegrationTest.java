@@ -48,9 +48,10 @@ class A1BrowserBindingIntegrationTest {
 
         assertThat(postCall("/auth/email/challenges", other, null, issue).getResponse().getStatus()).isEqualTo(404);
         String receiptPath = "/auth/receipts/" + issueKey;
-        assertThat(mvc.perform(get(receiptPath)).andReturn().getResponse().getStatus()).isEqualTo(404);
-        assertThat(mvc.perform(get(receiptPath).cookie(other.cookie())).andReturn().getResponse().getStatus()).isEqualTo(404);
-        MvcResult read = mvc.perform(get(receiptPath).cookie(original.cookie())).andReturn();
+        assertThat(mvc.perform(get(receiptPath).param("command", "issue")).andReturn().getResponse().getStatus()).isEqualTo(404);
+        assertThat(mvc.perform(get(receiptPath).param("command", "issue").cookie(other.cookie())).andReturn()
+                .getResponse().getStatus()).isEqualTo(404);
+        MvcResult read = mvc.perform(get(receiptPath).param("command", "issue").cookie(original.cookie())).andReturn();
         assertThat(read.getResponse().getHeader("Cache-Control")).contains("no-store");
         assertThat(body(read).get("state").asText()).isEqualTo("ACCEPTED");
         assertThat(body(read).get("result_ref").asText()).isEqualTo(originalIssue.get("challenge_id").asText());
@@ -70,7 +71,7 @@ class A1BrowserBindingIntegrationTest {
         assertThat(replay.getResponse().getStatus()).isEqualTo(409);
         assertThat(body(replay).get("code").asText()).isEqualTo("REAUTH_REQUIRED");
         assertThat(body(replay).get("request_id")).isEqualTo(body(verified).get("request_id"));
-        JsonNode verifyReceipt = body(mvc.perform(get("/auth/receipts/" + verifyKey)
+        JsonNode verifyReceipt = body(mvc.perform(get("/auth/receipts/" + verifyKey).param("command", "verify")
                 .cookie(original.cookie())).andReturn());
         assertThat(verifyReceipt.get("state").asText()).isEqualTo("COMMITTED");
         assertThat(verifyReceipt.path("result_ref").isNull()).isTrue();

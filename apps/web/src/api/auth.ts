@@ -61,9 +61,11 @@ export interface LogoutResponse {
   state: string
 }
 
+export type AuthReceiptCommand = 'issue' | 'verify' | 'register' | 'login' | 'replace' | 'logout'
+
 export interface ReceiptResponse {
   request_id: string
-  command: string
+  command: AuthReceiptCommand
   state: string
   result_ref: string | null
   result_code: string | null
@@ -105,11 +107,11 @@ export const authApi = {
       },
     }),
 
-  login: (proofRef: string, keepSignedIn: boolean, csrf: string) =>
+  login: (proofRef: string, keepSignedIn: boolean, csrf: string, requestKey: string) =>
     request<LoginResponse>('/auth/login', {
       method: 'POST',
       csrf,
-      body: { proof_ref: proofRef, keep_signed_in: keepSignedIn, request_key: newRequestKey() },
+      body: { proof_ref: proofRef, keep_signed_in: keepSignedIn, request_key: requestKey },
     }),
 
   session: () => request<SessionInfo>('/auth/session'),
@@ -121,7 +123,8 @@ export const authApi = {
       body: { request_key: newRequestKey() },
     }),
 
-  receipt: (requestKey: string) => request<ReceiptResponse>(`/auth/receipts/${requestKey}`),
+  receipt: (requestKey: string, command: AuthReceiptCommand) =>
+    request<ReceiptResponse>(`/auth/receipts/${requestKey}?command=${command}`),
 
   replace: (replacementRef: string, selectedSessionId: string, csrf: string) =>
     request<{ request_id: string; state: string }>('/auth/session-replacement', {

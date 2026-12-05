@@ -3,9 +3,9 @@ import { computed, onMounted, reactive, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import OtpInput from '../components/OtpInput.vue'
 import StatePanel from '../components/StatePanel.vue'
-import { authApi, type DevMailboxDelivery, type LoginResponse, type SessionSummary } from '../api/auth'
+import { authApi, type DevMailboxDelivery } from '../api/auth'
 import { ApiError, describeError, newRequestKey } from '../api/http'
-import { checkRegistrationReceipt, pendingRegistrationKey, savePendingRegistration } from '../api/registration-receipt'
+import { checkAuthReceipt, pendingAuth, savePendingAuth, type RecoverableAuthCommand } from '../api/auth-receipt'
 import { useSessionStore } from '../stores/session'
 
 type Step = 'email' | 'code' | 'register' | 'signed-in'
@@ -24,7 +24,8 @@ const acceptedTerms = ref(false)
 const busy = ref(false)
 const error = ref('')
 const notice = ref('')
-const pendingRegistration = ref(pendingRegistrationKey())
+const pendingRequest = ref(pendingAuth())
+const pendingLabel = computed(() => pendingRequest.value?.command === 'login' ? '登录' : '注册')
 const receiptUnavailable = ref(false)
 const resendInSeconds = ref(0)
 /** Present only when Core runs with the simulated mailbox enabled; otherwise []. */
@@ -51,7 +52,7 @@ async function refreshDevMailbox() {
 const emailValid = computed(() => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim()))
 const canSend = computed(() => emailValid.value && !busy.value)
 const canVerify = computed(() => code.value.length === 6 && !busy.value)
-const canRegister = computed(() => acceptedTerms.value && !busy.value && !pendingRegistration.value)
+const canRegister = computed(() => acceptedTerms.value && !busy.value && !pendingRequest.value)
 
 const form = reactive({ email: '' })
 
@@ -134,7 +135,7 @@ async function verifyCode() {
       step.value = 'register'
       await session.ensureCsrf()
     } else {
-      await login()
+      await requestLogin()
     }
   } catch (err) {
     if (err instanceof ApiError &&
@@ -145,30 +146,54 @@ async function verifyCode() {
   }
 }
 
-function setPendingRegistration(key: string | null) {
-  pendingRegistration.value = key
+function setPendingRequest(command: RecoverableAuthCommand, key: string | null) {
+  pendingRequest.value = key ? { command, key } : null
   receiptUnavailable.value = false
-  savePendingRegistration(key)
+  savePendingAuth(command, key)
 }
 
-async function recoverRegistration() {
-  const key = pendingRegistration.value
-  if (!key) return
+function needsAuthReceipt(error: unknown) {
+  return !(error instanceof ApiError) || error.status < 400 || error.status >= 500
+    || error.status === 408 || ['REAUTH_REQUIRED', 'CSRF_INVALID'].includes(error.code)
+}
+
+async function recoverAuth() {
+  const request = pendingRequest.value
+  if (!request) return
   busy.value = true
   try {
-    const result = await checkRegistrationReceipt(key)
-    if (result === 'UNKNOWN' || result === 'UNAVAILABLE') {
-      receiptUnavailable.value = result === 'UNAVAILABLE'
+    const result = await checkAuthReceipt(request)
+    if (result.state === 'UNKNOWN' || result.state === 'UNAVAILABLE') {
+      receiptUnavailable.value = result.state === 'UNAVAILABLE'
       return
     }
-    setPendingRegistration(null)
+    if (result.state === 'SESSION_CREATED') {
+      try {
+        if (await finishSignIn(result.sessionId)) return
+      } catch (err) {
+        if (!(err instanceof ApiError) || err.status !== 401) return
+      }
+    }
+    const label = pendingLabel.value
+    setPendingRequest(request.command, null)
     backToEmail()
-    if (result === 'REJECTED') {
-      error.value = '服务端拒绝了这次注册，请重新验证邮箱。'
-    } else {
-      notice.value = result === 'CREATED'
-        ? '服务端已确认账号创建成功。请重新验证邮箱以登录。'
-        : '服务端已确认此邮箱已有账号。请重新验证邮箱以登录。'
+    switch (result.state) {
+      case 'CREATED':
+        notice.value = '服务端已确认账号创建成功。请重新验证邮箱以登录。'
+        break
+      case 'ALREADY_CREATED':
+        notice.value = '服务端已确认此邮箱已有账号。请重新验证邮箱以登录。'
+        break
+      case 'REJECTED':
+        error.value = `服务端拒绝了这次${label}，请重新验证邮箱。`
+        break
+      case 'REPLACEMENT_REQUIRED':
+        notice.value = '本次登录需要选择要替换的设备。请重新验证邮箱以继续。'
+        break
+      case 'REAUTH_REQUIRED':
+      case 'SESSION_CREATED':
+        notice.value = '原登录已处理。请重新验证邮箱以继续使用该账号。'
+        break
     }
   } finally {
     busy.value = false
@@ -176,8 +201,8 @@ async function recoverRegistration() {
 }
 
 function restartAfterUnavailableReceipt() {
-  if (!receiptUnavailable.value || busy.value) return
-  setPendingRegistration(null)
+  if (!pendingRequest.value || !receiptUnavailable.value || busy.value) return
+  setPendingRequest(pendingRequest.value.command, null)
   backToEmail()
 }
 
@@ -188,7 +213,7 @@ async function submitRegistration() {
   try {
     const csrf = await session.ensureCsrf()
     const key = newRequestKey()
-    setPendingRegistration(key)
+    setPendingRequest('register', key)
     const response = await authApi.register(
       proofRef.value,
       session.termsVersion,
@@ -197,10 +222,10 @@ async function submitRegistration() {
       key,
     )
     if (response?.account_state !== 'CREATED' && response?.account_state !== 'ALREADY_CREATED') {
-      await recoverRegistration()
+      await recoverAuth()
       return
     }
-    setPendingRegistration(null)
+    setPendingRequest('register', null)
     if (response.account_state === 'ALREADY_CREATED') {
       // The address already has an account: continue with a normal login.
       error.value = '该邮箱已有账号，已为你切换到登录流程，请重新验证。'
@@ -219,12 +244,11 @@ async function submitRegistration() {
     notice.value =
       '账号已创建。注册用过的验证凭据不能复用，请等待倒计时结束后点击「重新发送验证码」完成登录。'
   } catch (err) {
-    const definitive = err instanceof ApiError && err.status >= 400 && err.status < 500 && err.status !== 408
-    if (pendingRegistration.value && !definitive) {
-      await recoverRegistration()
+    if (pendingRequest.value && needsAuthReceipt(err)) {
+      await recoverAuth()
       return
     }
-    setPendingRegistration(null)
+    setPendingRequest('register', null)
     if (err instanceof ApiError && err.code === 'REAUTH_REQUIRED') backToEmail()
     error.value = explain(err)
   } finally {
@@ -233,46 +257,53 @@ async function submitRegistration() {
   }
 }
 
-/** After a successful verification we may log in without a second challenge. */
-async function login() {
-  await requestLogin()
-}
-
 async function requestLogin() {
   error.value = ''
   busy.value = true
   try {
     const csrf = await session.ensureCsrf()
-    let response: LoginResponse
-    try {
-      response = await authApi.login(proofRef.value, keepSignedIn.value, csrf)
-    } finally {
-      session.consumeCsrf()
-    }
-    if (response.state === 'REPLACEMENT_REQUIRED' && response.replacement_ref) {
+    const key = newRequestKey()
+    setPendingRequest('login', key)
+    const response = await authApi.login(proofRef.value, keepSignedIn.value, csrf, key)
+    if (response?.state === 'REPLACEMENT_REQUIRED' && response.replacement_ref) {
+      setPendingRequest('login', null)
       session.beginReplacement(response.replacement_ref, response.sessions)
       await router.push({ name: 'sessions', query: { replacement: '1' } })
       return
     }
-    await finishSignIn(response.sessions)
+    if (response?.state === 'SESSION_CREATED') {
+      const sessionId = response.sessions?.find((item) => item.current)?.session_id
+      if (sessionId) {
+        try {
+          if (await finishSignIn(sessionId)) return
+        } catch {
+          // The login committed. A failed session probe still needs the original receipt.
+        }
+      }
+    }
+    await recoverAuth()
   } catch (err) {
+    if (pendingRequest.value && needsAuthReceipt(err)) {
+      await recoverAuth()
+      return
+    }
+    setPendingRequest('login', null)
     if (err instanceof ApiError && ['IDENTITY_NOT_FOUND', 'REAUTH_REQUIRED'].includes(err.code)) backToEmail()
     error.value = explain(err)
   } finally {
+    session.consumeCsrf()
     busy.value = false
   }
 }
 
-async function finishSignIn(sessions: SessionSummary[]) {
-  await session.acceptSession()
+async function finishSignIn(expectedSessionId: string) {
+  if (!await session.acceptSession(expectedSessionId)) return false
+  setPendingRequest('login', null)
   step.value = 'signed-in'
-  const next = typeof route.query.next === 'string' && route.query.next.startsWith('/') ? route.query.next : '/'
-  if (sessions.length === 0) {
-    // Session created but the server did not echo a summary: still signed in.
-    await router.push(next)
-    return
-  }
+  const target = route.query.next
+  const next = typeof target === 'string' && target.startsWith('/') && !target.startsWith('//') ? target : '/'
   await router.push(next)
+  return true
 }
 
 function backToEmail() {
@@ -286,24 +317,24 @@ function backToEmail() {
 }
 
 onMounted(() => {
-  if (pendingRegistration.value) void recoverRegistration()
+  if (pendingRequest.value) void recoverAuth()
 })
 </script>
 
 <template>
   <div class="auth-page">
     <div class="auth-card card">
-      <template v-if="pendingRegistration">
-        <h1 class="page-title">确认注册结果</h1>
+      <template v-if="pendingRequest">
+        <h1 class="page-title">确认{{ pendingLabel }}结果</h1>
         <StatePanel
           :state="busy ? 'loading' : 'disabled'"
-          :title="busy ? '正在确认' : '注册结果待确认'"
+          :title="busy ? '正在确认' : `${pendingLabel}结果待确认`"
           :message="receiptUnavailable
             ? '当前浏览器无法查到原回执。可以重新验证邮箱，继续登录或注册。'
             : '请查询原请求的服务端结果。'"
         />
         <div class="row-between">
-          <button class="btn btn-primary" type="button" :disabled="busy" @click="recoverRegistration">查询注册结果</button>
+          <button class="btn btn-primary" type="button" :disabled="busy" @click="recoverAuth">查询{{ pendingLabel }}结果</button>
           <button v-if="receiptUnavailable" class="btn btn-ghost" type="button" :disabled="busy" @click="restartAfterUnavailableReceipt">
             重新验证邮箱
           </button>

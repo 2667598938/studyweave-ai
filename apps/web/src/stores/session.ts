@@ -69,11 +69,14 @@ export const useSessionStore = defineStore('session', () => {
     }
   }
 
-  async function acceptSession() {
+  async function acceptSession(expectedSessionId?: string) {
     clearReplacement()
-    status.value = 'unknown'
-    profile.value = await authApi.session()
+    const currentSession = await authApi.session()
+    if (!currentSession?.session_id) throw new ApiError(502, 'SESSION_RESPONSE_INVALID', '无法确认当前会话')
+    if (expectedSessionId && currentSession.session_id !== expectedSessionId) return false
+    profile.value = currentSession
     status.value = 'authenticated'
+    return true
   }
 
   async function signOut(): Promise<void> {
