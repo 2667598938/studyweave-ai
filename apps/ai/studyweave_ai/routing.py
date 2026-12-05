@@ -212,6 +212,7 @@ class Candidate:
     quality_bps: int
     reliability_bps: int
     latency_ms: int
+    expires_at: datetime
 
 
 @dataclass(frozen=True)
@@ -314,7 +315,7 @@ class ModelRouter:
             assert offer.price is not None
             ranked.append(Candidate(
                 deployment, evidence.evidence_ref, offer.price, evidence.quality_bps,
-                evidence.reliability_bps, offer.latency_ms
+                evidence.reliability_bps, offer.latency_ms, min(evidence.expires_at, offer.expires_at)
             ))
 
         ranked.sort(key=lambda candidate: (
