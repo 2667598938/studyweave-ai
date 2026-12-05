@@ -63,11 +63,11 @@ public class PlanCapacityController {
         if (request == null || request.days() == null || request.days().isEmpty()) {
             throw new A1Exception("INVALID_REQUEST", "days is required", 400);
         }
-        if (request.days().size() > 31) {
+        if (request.days().size() > PlanCapacity.MAX_DAYS) {
             throw new A1Exception("INVALID_REQUEST", "at most 31 days per preview", 400);
         }
-        int requested = request.requestedMinutes() == null ? 0 : request.requestedMinutes();
-        if (requested < 0 || requested > 1_000_000) {
+        long requested = request.requestedMinutes() == null ? 0 : request.requestedMinutes();
+        if (requested < 0 || requested > 1_000_000L) {
             throw new A1Exception("INVALID_REQUEST", "requested_minutes is out of range", 400);
         }
         List<PlanCapacity.DayFacts> days = new ArrayList<>();

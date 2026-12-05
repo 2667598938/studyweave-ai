@@ -321,5 +321,20 @@ class PlanEvidenceIntegrationTest {
         assertThat(day.get("net_minutes").asInt()).isEqualTo(150);
         assertThat(day.get("concrete_windows").asBoolean()).isTrue();
         assertThat(root.get("unscheduled_minutes").asInt()).isEqualTo(50);
+        assertThat(root.get("complete").asBoolean()).isTrue();
+
+        // R9-01: duplicate dates are rejected at the HTTP boundary, not double counted.
+        String duplicatePayload = json.writeValueAsString(Map.of(
+                "days", List.of(
+                        Map.of("date", "2026-12-07",
+                                "available", List.of(Map.of("start", "09:00", "end", "12:00"))),
+                        Map.of("date", "2026-12-07",
+                                "available", List.of(Map.of("start", "09:00", "end", "12:00")))),
+                "requested_minutes", 0));
+        MvcResult duplicate = mvc.perform(post("/plan/capacity/preview")
+                .cookie(new Cookie("sw_a1_session", cookie))
+                .contentType(MediaType.APPLICATION_JSON).content(duplicatePayload)).andReturn();
+        assertThat(duplicate.getResponse().getStatus()).isEqualTo(400);
+        assertThat(body(duplicate).get("code").asText()).isEqualTo("INVALID_REQUEST");
     }
 }

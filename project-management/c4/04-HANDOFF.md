@@ -1,3 +1,13 @@
+# GLM C5-R9 容量预览审计整改（2026-12-05，基线 `6990888`）
+
+- R9-01：`week()` 拒绝重复日期与非连续日期，按日期排序后再汇总，消除同日双计；HTTP 层同样返回 400。
+- R9-02：每日 budget/limit 上限 1440、周上限 10080、请求分钟上限 1e6； totals 改 long 并 `Math.addExact`，极端值在入口拒绝，不再整数溢出。
+- R9-03：任一日未知时 `complete=false`，`net_minutes` 仅为已知下界，返回 `unknown_dates`；只发 `POSSIBLE_SHORTFALL_UNKNOWN_DAYS`，不再输出确定性 `INSUFFICIENT_CAPACITY`。
+- R9-04：跨午夜可用与占用区间自动拆到次日（前半夜 `[start,24:00)` + 后半夜 `[00:00,end)`），末日跨午夜因范围不完整直接拒绝；秒级精度输入拒绝（合同为整分钟）。DST 仍按原合同推迟。
+- 测试：`PlanCapacityTest` 12 项 + `PlanEvidenceIntegrationTest` 5 项（含真实 HTTP 重复日期 400）；全量后端 **84/84**，0 失败/错误/跳过（MariaDB 10.11.14）。开发自测，不构成独立验收。
+
+---
+
 # GLM C5-R8 审计整改切片（2026-12-05，基线 `835ed8a`）
 
 - 范围：只处理 GLM 原责任的 PLAN/计时/迁移项，不覆盖 Codex 网关核心，不修改 main。对应独立审计 `b795175` 的 R8-01~14 中可在本切片闭合的部分。

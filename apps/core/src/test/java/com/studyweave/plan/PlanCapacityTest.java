@@ -9,12 +9,9 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 /**
- * PLAN-03 deterministic capacity arithmetic against the approved rules
- * (PLAN-03-R1 §3/§5): P03-08 overlap/occupancy, P03-09 budget-only,
- * P03-10 zero vs unknown, P03-12 midnight split, P03-14 daily/weekly caps.
- *
- * These are pure logic tests; no schedule is generated and no optimality is
- * claimed. DST, calendar exceptions and task ordering remain separate slices.
+ * PLAN-03 capacity arithmetic + C5-R9 hardening:
+ * duplicate dates, overflow/physical bounds, unknown-day aggregation and
+ * automatic midnight splitting of availability AND occupancy.
  */
 class PlanCapacityTest {
 
@@ -22,8 +19,6 @@ class PlanCapacityTest {
 
     @Test
     void overlappingAvailabilityCountsOnceAndOccupancyIsSubtractedOnce() {
-        // P03-08 style: two overlapping windows 09:00-12:00 and 10:00-13:00,
-        // fixed class 10:00-11:30 => union 240 gross, 90 occupied, 150 net.
         PlanCapacity.DayFacts facts = new PlanCapacity.DayFacts(
                 D,
                 PlanCapacity.intervals(9 * 60, 12 * 60, 10 * 60, 13 * 60),
@@ -40,8 +35,6 @@ class PlanCapacityTest {
 
     @Test
     void budgetOnlyDayHasMinutesButNoConcreteWindows() {
-        // P03-09: daily 120 budget with no intervals => 120 minutes, explicitly
-        // NOT concrete start/end.
         PlanCapacity.DayCapacity day = PlanCapacity.day(new PlanCapacity.DayFacts(
                 D, List.of(), List.of(), null, 120));
         assertThat(day.netMinutes()).isEqualTo(120);
@@ -51,8 +44,6 @@ class PlanCapacityTest {
 
     @Test
     void zeroAndUnknownAreDifferent() {
-        // P03-10: explicit 0 is known-zero; missing budget is UNKNOWN, not 0
-        // availability disguised as a fact.
         PlanCapacity.DayCapacity zero = PlanCapacity.day(new PlanCapacity.DayFacts(
                 D, List.of(), List.of(), null, 0));
         PlanCapacity.DayCapacity unknown = PlanCapacity.day(new PlanCapacity.DayFacts(
@@ -65,43 +56,119 @@ class PlanCapacityTest {
     }
 
     @Test
-    void crossingMidnightContributesOnlyPreMidnightHalfPerDate() {
-        // P03-12: 23:30-00:30 is 30 minutes on each date. This day gets 30;
-        // the next day supplies [00:00,00:30] as its own exception.
+    void crossingMidnightSplitsAvailabilityAndOccupancyAcrossDays() {
+        // D availability 23:30-00:30; occupancy 23:45-00:15.
+        // D: 30 available, 15 occupied => 15 net.
+        // D+1: 30 available, 15 occupied => 15 net.
         PlanCapacity.DayFacts first = new PlanCapacity.DayFacts(
-                D, PlanCapacity.intervals(23 * 60 + 30, 30), List.of(), null, null);
+                D,
+                PlanCapacity.intervals(23 * 60 + 30, 30),
+                PlanCapacity.intervals(23 * 60 + 45, 15),
+                null, null);
         PlanCapacity.DayFacts second = new PlanCapacity.DayFacts(
-                D.plusDays(1), PlanCapacity.intervals(0, 30), List.of(), null, null);
+                D.plusDays(1), List.of(), List.of(), null, null);
 
-        assertThat(PlanCapacity.day(first).netMinutes()).isEqualTo(30);
-        assertThat(PlanCapacity.day(second).netMinutes()).isEqualTo(30);
+        PlanCapacity.WeekCapacity week = PlanCapacity.week(
+                List.of(first, second), null, 0);
+        assertThat(week.days().get(0).grossAvailableMinutes()).isEqualTo(30);
+        assertThat(week.days().get(0).occupiedMinutes()).isEqualTo(15);
+        assertThat(week.days().get(0).netMinutes()).isEqualTo(15);
+        assertThat(week.days().get(1).grossAvailableMinutes()).isEqualTo(30);
+        assertThat(week.days().get(1).occupiedMinutes()).isEqualTo(15);
+        assertThat(week.days().get(1).netMinutes()).isEqualTo(15);
     }
 
     @Test
     void dailyAndWeeklyLimitsAreHardAndNeverRelaxed() {
-        // P03-14: 3h/day but weekly cap 10h; three days => 540 raw, capped 600?
-        // Use four days: 720 raw > 600 weekly => 600.
         List<PlanCapacity.DayFacts> days = List.of(
-                day(300, 180), day(300, 180), day(300, 180), day(300, 180));
+                day(D, 300, 180),
+                day(D.plusDays(1), 300, 180),
+                day(D.plusDays(2), 300, 180),
+                day(D.plusDays(3), 300, 180));
         PlanCapacity.WeekCapacity week = PlanCapacity.week(days, 600, 700);
 
         assertThat(week.netMinutes()).isEqualTo(600);
         assertThat(week.unscheduledMinutes()).isEqualTo(100);
+        assertThat(week.complete()).isTrue();
         assertThat(week.conflicts()).anyMatch(c -> c.startsWith("WEEKLY_LIMIT_CLAMPED"));
         assertThat(week.conflicts()).anyMatch(c -> c.startsWith("INSUFFICIENT_CAPACITY"));
-        // Each day's own 3h cap was applied before the weekly cap.
         assertThat(week.days()).allMatch(d -> d.netMinutes() <= 180);
     }
 
     @Test
+    void duplicateDatesAreRejectedInsteadOfDoubleCounted() {
+        // R9-01: two entries for the same date must not sum 360 minutes.
+        List<PlanCapacity.DayFacts> duplicated = List.of(
+                day(D, 180, null), day(D, 180, null));
+        assertThatThrownBy(() -> PlanCapacity.week(duplicated, null, 0))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("duplicate date");
+    }
+
+    @Test
+    void nonContiguousDatesAreRejected() {
+        assertThatThrownBy(() -> PlanCapacity.week(
+                List.of(day(D, 60, null), day(D.plusDays(2), 60, null)), null, 0))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("contiguous");
+    }
+
+    @Test
+    void extremeValuesAreBoundedAndCannotOverflow() {
+        // R9-02: two huge budget-only days must not wrap int totals negative.
+        PlanCapacity.DayFacts huge = new PlanCapacity.DayFacts(
+                D, List.of(), List.of(), null, Integer.MAX_VALUE);
+        assertThatThrownBy(() -> PlanCapacity.day(huge))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("<= 1440");
+
+        PlanCapacity.DayFacts maxLimit = new PlanCapacity.DayFacts(
+                D, List.of(), List.of(), Integer.MAX_VALUE, 60);
+        assertThatThrownBy(() -> PlanCapacity.day(maxLimit))
+                .isInstanceOf(IllegalArgumentException.class);
+
+        assertThatThrownBy(() -> PlanCapacity.week(
+                List.of(day(D, 60, null), day(D.plusDays(1), 60, null)),
+                Integer.MAX_VALUE, 0))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("weeklyLimit");
+    }
+
+    @Test
+    void unknownDaysProduceIncompleteLowerBoundNotDefinitiveInfeasibility() {
+        // R9-03: day 1 known 60, day 2 unknown; requesting 1000 must not emit
+        // a definitive INSUFFICIENT_CAPACITY.
+        PlanCapacity.DayFacts known = new PlanCapacity.DayFacts(
+                D, List.of(), List.of(), null, 60);
+        PlanCapacity.DayFacts unknown = new PlanCapacity.DayFacts(
+                D.plusDays(1), List.of(), List.of(), null, null);
+
+        PlanCapacity.WeekCapacity week = PlanCapacity.week(
+                List.of(known, unknown), null, 1000);
+        assertThat(week.complete()).isFalse();
+        assertThat(week.unknownDates()).containsExactly(D.plusDays(1).toString());
+        assertThat(week.netMinutes()).isEqualTo(60); // known lower bound
+        assertThat(week.conflicts()).noneMatch(c -> c.startsWith("INSUFFICIENT_CAPACITY"));
+        assertThat(week.conflicts()).anyMatch(c -> c.startsWith("POSSIBLE_SHORTFALL"));
+    }
+
+    @Test
+    void secondPrecisionIntervalsAreRejected() {
+        assertThatThrownBy(() -> new PlanCapacity.Interval(
+                java.time.LocalTime.of(9, 0, 30), java.time.LocalTime.of(10, 0)))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining("minute-precision");
+    }
+
+    @Test
     void dailyLimitClampsAndReportsConflict() {
-        PlanCapacity.DayCapacity day = PlanCapacity.day(day(300, 120));
+        PlanCapacity.DayCapacity day = PlanCapacity.day(day(D, 300, 120));
         assertThat(day.netMinutes()).isEqualTo(120);
         assertThat(day.conflicts()).anyMatch(c -> c.startsWith("DAILY_LIMIT_CLAMPED"));
     }
 
     @Test
-    void negativeLimitsAndBudgetsAreRejected() {
+    void negativeLimitsAndEmptyWeeksAreRejected() {
         assertThatThrownBy(() -> PlanCapacity.day(new PlanCapacity.DayFacts(
                 D, List.of(), List.of(), -1, null)))
                 .isInstanceOf(IllegalArgumentException.class);
@@ -109,10 +176,10 @@ class PlanCapacityTest {
                 .isInstanceOf(IllegalArgumentException.class);
     }
 
-    private static PlanCapacity.DayFacts day(int availableMinutes, Integer dailyLimit) {
-        // 09:00 through 09:00+availableMinutes (same day; tests stay < 24h).
+    private static PlanCapacity.DayFacts day(LocalDate date, int availableMinutes,
+                                             Integer dailyLimit) {
         int start = 9 * 60;
-        return new PlanCapacity.DayFacts(D,
+        return new PlanCapacity.DayFacts(date,
                 PlanCapacity.intervals(start, start + availableMinutes),
                 List.of(), dailyLimit, null);
     }
