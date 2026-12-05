@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS04-023,B01,0,45,45,根出发,prefix='',prefix='',根出发,STEPPABLE,DESIGN_TIMING
+AN-DS04-023,B02,45,90,45,左 0 到 10,0,0,左 0 到 10,STEPPABLE,DESIGN_TIMING
+AN-DS04-023,B03,90,135,45,10 左 0 到 5,00? 具体树,00? 具体树,10 左 0 到 5,STEPPABLE,DESIGN_TIMING
+AN-DS04-023,B04,135,180,45,"叶 2=000,3=001",codes,codes,"叶 2=000,3=001",STEPPABLE,DESIGN_TIMING
+AN-DS04-023,B05,180,225,45,叶 5=01,code 5,code 5,叶 5=01,STEPPABLE,DESIGN_TIMING
+AN-DS04-023,B06,225,270,45,"叶 7=10,9=11",codes,codes,"叶 7=10,9=11",STEPPABLE,DESIGN_TIMING
+AN-DS04-023,B07,270,315,45,WPL 57，总权 26,avg≈2.19,avg≈2.19,WPL 57，总权 26,STEPPABLE,DESIGN_TIMING
+AN-DS04-023,B08,315,360,45,前缀检查,done,done,前缀检查,STEPPABLE,DESIGN_TIMING

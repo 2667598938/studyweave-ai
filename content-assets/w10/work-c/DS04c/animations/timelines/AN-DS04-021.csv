@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS04-021,B01,0,45,45,取 2、3 合并为 5,"heap=[5,5,7,9]","heap=[5,5,7,9]",取 2、3 合并为 5,STEPPABLE,DESIGN_TIMING
+AN-DS04-021,B02,45,90,45,取 5、5 合并为 10,"heap=[7,9,10]","heap=[7,9,10]",取 5、5 合并为 10,STEPPABLE,DESIGN_TIMING
+AN-DS04-021,B03,90,135,45,取 7、9 合并为 16,"heap=[10,16]","heap=[10,16]",取 7、9 合并为 16,STEPPABLE,DESIGN_TIMING
+AN-DS04-021,B04,135,180,45,取 10、16 合并为 26,heap=[26],heap=[26],取 10、16 合并为 26,STEPPABLE,DESIGN_TIMING
+AN-DS04-021,B05,180,225,45,树根 26,root=26,root=26,树根 26,STEPPABLE,DESIGN_TIMING
+AN-DS04-021,B06,225,270,45,标叶权 2/3/5/7/9,leaves,leaves,标叶权 2/3/5/7/9,STEPPABLE,DESIGN_TIMING
+AN-DS04-021,B07,270,315,45,算 WPL,57,57,算 WPL,STEPPABLE,DESIGN_TIMING
+AN-DS04-021,B08,315,360,45,总结贪心,done,done,总结贪心,STEPPABLE,DESIGN_TIMING

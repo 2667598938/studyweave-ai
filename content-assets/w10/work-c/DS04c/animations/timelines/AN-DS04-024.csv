@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS04-024,B01,0,45,45,初始 6 个集合,parent[i]=i,parent[i]=i,初始 6 个集合,STEPPABLE,DESIGN_TIMING
+AN-DS04-024,B02,45,90,45,"union(0,1)",parent[1]=0,parent[1]=0,"union(0,1)",STEPPABLE,DESIGN_TIMING
+AN-DS04-024,B03,90,135,45,"union(2,3)",parent[3]=2,parent[3]=2,"union(2,3)",STEPPABLE,DESIGN_TIMING
+AN-DS04-024,B04,135,180,45,"union(1,2)：根 0 与 2",parent[2]=0,parent[2]=0,"union(1,2)：根 0 与 2",STEPPABLE,DESIGN_TIMING
+AN-DS04-024,B05,180,225,45,find(3)→2→0,root=0,root=0,find(3)→2→0,STEPPABLE,DESIGN_TIMING
+AN-DS04-024,B06,225,270,45,4、5 仍独立,sets=3,sets=3,4、5 仍独立,STEPPABLE,DESIGN_TIMING
+AN-DS04-024,B07,270,315,45,"集合 {0,1,2,3},{4},{5}",done,done,"集合 {0,1,2,3},{4},{5}",STEPPABLE,DESIGN_TIMING
+AN-DS04-024,B08,315,360,45,总结,done,done,总结,STEPPABLE,DESIGN_TIMING

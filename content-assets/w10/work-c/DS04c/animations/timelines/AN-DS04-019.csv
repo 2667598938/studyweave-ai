@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS04-019,B01,0,45,45,T1 根 A 作为二叉根,root=A,root=A,T1 根 A 作为二叉根,STEPPABLE,DESIGN_TIMING
+AN-DS04-019,B02,45,90,45,A 左 B、B 右 C,T1 converted,T1 converted,A 左 B、B 右 C,STEPPABLE,DESIGN_TIMING
+AN-DS04-019,B03,90,135,45,T2 根 D 接 A 的右链,A.right=D,A.right=D,T2 根 D 接 A 的右链,STEPPABLE,DESIGN_TIMING
+AN-DS04-019,B04,135,180,45,D 左 E,D.left=E,D.left=E,D 左 E,STEPPABLE,DESIGN_TIMING
+AN-DS04-019,B05,180,225,45,检查根右链 A→D,forest chain,forest chain,检查根右链 A→D,STEPPABLE,DESIGN_TIMING
+AN-DS04-019,B06,225,270,45,反向：断 A.right 得两棵,inverse,inverse,反向：断 A.right 得两棵,STEPPABLE,DESIGN_TIMING
+AN-DS04-019,B07,270,315,45,前序对照,same,same,前序对照,STEPPABLE,DESIGN_TIMING
+AN-DS04-019,B08,315,360,45,总结,done,done,总结,STEPPABLE,DESIGN_TIMING

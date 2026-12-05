@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS04-026,B01,0,45,45,从 4 出发,current=4,current=4,从 4 出发,STEPPABLE,DESIGN_TIMING
+AN-DS04-026,B02,45,90,45,4→3,"path 4,3","path 4,3",4→3,STEPPABLE,DESIGN_TIMING
+AN-DS04-026,B03,90,135,45,3→2→1,path,path,3→2→1,STEPPABLE,DESIGN_TIMING
+AN-DS04-026,B04,135,180,45,1→0 找到根,root=0,root=0,1→0 找到根,STEPPABLE,DESIGN_TIMING
+AN-DS04-026,B05,180,225,45,回递归把 4 挂 0,parent[4]=0,parent[4]=0,回递归把 4 挂 0,STEPPABLE,DESIGN_TIMING
+AN-DS04-026,B06,225,270,45,3、2、1 也挂 0,flattened,flattened,3、2、1 也挂 0,STEPPABLE,DESIGN_TIMING
+AN-DS04-026,B07,270,315,45,再 find(4) 一步到根,O(1),O(1),再 find(4) 一步到根,STEPPABLE,DESIGN_TIMING
+AN-DS04-026,B08,315,360,45,总结,done,done,总结,STEPPABLE,DESIGN_TIMING

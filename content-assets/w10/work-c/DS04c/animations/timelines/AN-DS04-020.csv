@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS04-020,B01,0,45,45,树先根 A,out=[A],out=[A],树先根 A,STEPPABLE,DESIGN_TIMING
+AN-DS04-020,B02,45,90,45,"B 子树先根 B,D,E","out=[A,B,D,E]","out=[A,B,D,E]","B 子树先根 B,D,E",STEPPABLE,DESIGN_TIMING
+AN-DS04-020,B03,90,135,45,C 子树 C,"out=[A,B,D,E,C]","out=[A,B,D,E,C]",C 子树 C,STEPPABLE,DESIGN_TIMING
+AN-DS04-020,B04,135,180,45,"后根 D,E,B","out=[D,E,B]","out=[D,E,B]","后根 D,E,B",STEPPABLE,DESIGN_TIMING
+AN-DS04-020,B05,180,225,45,后根 C，最后 A,"out=[D,E,B,C,A]","out=[D,E,B,C,A]",后根 C，最后 A,STEPPABLE,DESIGN_TIMING
+AN-DS04-020,B06,225,270,45,二叉树前序对照,same pre,same pre,二叉树前序对照,STEPPABLE,DESIGN_TIMING
+AN-DS04-020,B07,270,315,45,二叉树中序对照后根,same in,same in,二叉树中序对照后根,STEPPABLE,DESIGN_TIMING
+AN-DS04-020,B08,315,360,45,总结对应,done,done,总结对应,STEPPABLE,DESIGN_TIMING
