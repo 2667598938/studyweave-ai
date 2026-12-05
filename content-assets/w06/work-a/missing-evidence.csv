@@ -1,0 +1,13 @@
+﻿gap_id,severity,scope,issue,evidence,impact,owner,proposed_action,status,blocking
+W06A-GAP-001,HIGH,DS06,2027大纲正式出版物原件未取得,W06A-SYL-002仅书目页；W06A-SYL-001为第三方转载PDF,所有2027范围结论只能标CONFIRMED_AGAINST_REPRODUCTION,资料采购/Work A,购买或取得2027正式大纲原件,OPEN,YES
+W06A-GAP-002,HIGH,DS06,严蔚敏《数据结构》第2版第7章查找目录/正文未取得,第7章无本地副本；只有第5章样张,B树阶/关键字数、红黑树、KMP next/nextval的中文定义与页码无法核对,资料采购/Work A,购买正版教材；补第7章逐节目录与定义,OPEN,YES
+W06A-GAP-003,HIGH,DS06,红黑树性质/插入调整无直接正文,OpenDSA §199仅标题/练习；2027新增红黑树；三卷无红黑树题,K-DS06-010/011只能TOC_ONLY；不能写颜色性质/变色旋转,Work B,补教材或权威课程来源,OPEN,YES
+W06A-GAP-004,MEDIUM,DS06,分块查找无直接正文,OpenDSA无分块模块；2025 Q7仅考试证据,K-DS06-004只能TOC_ONLY；不能写索引表结构/ASL公式,Work B,补教材分块查找节,OPEN,NO
+W06A-GAP-005,MEDIUM,DS06,AVL平衡因子/LL-RR-LR-RL命名不直接,OpenDSA §197讲高度差与四类旋转，但未用“平衡因子”和中文命名,K-DS06-008/009只能ATOM_PARTIAL,Work B,补中文教材口径与旋转图示,OPEN,NO
+W06A-GAP-006,MEDIUM,DS06,KMP next与nextval中文口径未核,2024 Q6用“修正后的next数组”；UBC讲义用prefix π(q),K-DS06-021不能直接写nextval公式,Work B,补严蔚敏/教材next与nextval定义,OPEN,NO
+W06A-GAP-007,MEDIUM,DS06,2025 Q8 4阶B树计数无公式旁证,OpenDSA §152只给order定义与操作，未给n个关键字不同B树计数公式,exam映射保留，但不写计数公式,Work B,补组合计数推导,OPEN,NO
+W06A-GAP-008,LOW,DS06,“查找算法的分析及应用”无独立候选,2027六（九）为分析应用；03A只有005 ASL，映射复用,A01 concept_count=1，与B01复用005,Work A,待批准是否新增综合分析候选,OPEN,NO
+W06A-GAP-009,LOW,DS06,taxonomy缺判定树/AVL旋转/BST删除/RB插入/开放定址/拉链/B树删除原子,W01 taxonomy只有基础查找/查找树/多路/散列表粗原子,8个点ATOM_PARTIAL，提议PROPOSED-DS-*,Work A,待批准后再建正式原子,OPEN,NO
+W06A-GAP-010,LOW,DS06,官方真题答案未取得,三卷均扫描件，无官方答案,9题全部NOT_OFFICIAL_VERIFIED,资料采购,购买官方解析,OPEN,NO
+W06A-GAP-011,LOW,DS06,W01–W55正式路线表未取得,仓库只有03A章顺序,W06范围按DS05之后连续顺序推断（DS06）,Work A,等待路线表,OPEN,NO
+W06A-GAP-012,LOW,DS06,OpenDSA无印刷页码/许可条款未核实,模块仅有节号；页面版权声明未逐条审,locator只能到节号，不能伪造页码,Work A,补许可与印刷版,OPEN,NO

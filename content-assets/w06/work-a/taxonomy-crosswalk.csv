@@ -1,0 +1,22 @@
+﻿row_id,knowledge_id,label,sw_chapter,taxonomy_node_id,taxonomy_atom,atom_exists,match_type,mapping_grade,confidence,action,proposed_id,note
+W06A-TX-001,K-DS06-001,顺序查找,DS06,408-DS|数据结构|基础查找,顺序查找,Y,ATOM_EXACT,A,HIGH,KEEP,,OpenDSA §179：无序表顺序查找最坏Θ(n)，并讨论平均比较。
+W06A-TX-002,K-DS06-002,折半查找,DS06,408-DS|数据结构|基础查找,折半查找,Y,ATOM_EXACT,A,HIGH,KEEP,,OpenDSA §180：有序数组折半查找、实现与复杂度。
+W06A-TX-003,K-DS06-003,判定树,DS06,408-DS|数据结构|基础查找,折半查找,Y,ATOM_PARTIAL,B,MEDIUM,KEEP_PARTIAL,PROPOSED-DS-DECISION-TREE,OpenDSA §180用decision tree模型证明下界；未直接给中文“判定树/比较树”构造。
+W06A-TX-004,K-DS06-004,分块查找,DS06,408-DS|数据结构|基础查找,分块查找,Y,ATOM_EXACT,A,HIGH,KEEP,,2027单列“分块查找”；OpenDSA模块未覆盖；2025 Q7为考试证据，不作教材正文。
+W06A-TX-005,K-DS06-005,平均查找长度,DS06,408-DS|数据结构|基础查找,平均查找长度,Y,ATOM_EXACT,A,HIGH,KEEP,,ASL是基本概念与分析应用的共同度量；本点在大纲映射中复用两次。
+W06A-TX-006,K-DS06-006,二叉排序树查找,DS06,408-DS|数据结构|查找树,二叉排序树,Y,ATOM_EXACT,A,HIGH,KEEP,,OpenDSA §93/94：BST性质、查找、平均O(log n)/最坏O(n)。
+W06A-TX-007,K-DS06-007,二叉排序树插入删除,DS06,408-DS|数据结构|查找树,二叉排序树,Y,ATOM_PARTIAL,B,MEDIUM,KEEP_PARTIAL,PROPOSED-DS-BST-DELETE,OpenDSA §93讲插入/删除与退化；中文删除两孩子结点的前驱/后继替换口径需Work B补。
+W06A-TX-008,K-DS06-008,AVL平衡因子,DS06,408-DS|数据结构|查找树,AVL平衡树,Y,ATOM_PARTIAL,B,MEDIUM,KEEP_PARTIAL,PROPOSED-DS-AVL-BALANCE,OpenDSA §197：每个结点左右子树高度差≤1；未直接给“平衡因子”中文定义。
+W06A-TX-009,K-DS06-009,AVL四类旋转,DS06,408-DS|数据结构|查找树,AVL平衡树,Y,ATOM_PARTIAL,B,MEDIUM,KEEP_PARTIAL,PROPOSED-DS-AVL-ROTATION,OpenDSA §197给LL/LR/RL/RR四类失衡与单/双旋转；未给中文LL/RR/LR/RL命名。
+W06A-TX-010,K-DS06-010,红黑树性质,DS06,408-DS|数据结构|查找树,红黑树,Y,ATOM_EXACT,A,HIGH,KEEP,,2027新增红黑树；OpenDSA §199仅标题/练习，正文未渲染；不能写性质原文。
+W06A-TX-011,K-DS06-011,红黑树插入调整,DS06,408-DS|数据结构|查找树,红黑树,Y,ATOM_PARTIAL,B,MEDIUM,KEEP_PARTIAL,PROPOSED-DS-RB-INSERT-FIX,2027列红黑树；无直接正文；插入调整只能登记范围，不能写变色/旋转步骤。
+W06A-TX-012,K-DS06-012,B树,DS06,408-DS|数据结构|多路查找树,B树,Y,ATOM_EXACT,A,HIGH,KEEP,,OpenDSA §152：B树order m、根/内部结点孩子数范围、所有叶同层。
+W06A-TX-013,K-DS06-013,B树插入删除,DS06,408-DS|数据结构|多路查找树,插入删除及查找,Y,ATOM_PARTIAL,B,MEDIUM,KEEP_PARTIAL,PROPOSED-DS-BTREE-DELETE,OpenDSA §152讲插入/删除分裂合并；中文“阶”与m/关键字数上限口径需Work B补。
+W06A-TX-014,K-DS06-014,B+树,DS06,408-DS|数据结构|多路查找树,B+树,Y,ATOM_EXACT,A,HIGH,KEEP,,OpenDSA §152.1.1 B+ Trees：内部结点只索引、数据在叶、叶链表。
+W06A-TX-015,K-DS06-015,散列函数,DS06,408-DS|数据结构|散列表,哈希函数,Y,ATOM_EXACT,A,HIGH,KEEP,,OpenDSA §127/128：hash function、冲突、两步查找。
+W06A-TX-016,K-DS06-016,开放定址,DS06,408-DS|数据结构|散列表,冲突处理,Y,ATOM_PARTIAL,B,MEDIUM,KEEP_PARTIAL,PROPOSED-DS-OPEN-ADDRESSING,OpenDSA §130区分open hashing/closed hashing；§132讲closed hashing与linear probing。
+W06A-TX-017,K-DS06-017,拉链法,DS06,408-DS|数据结构|散列表,冲突处理,Y,ATOM_PARTIAL,B,MEDIUM,KEEP_PARTIAL,PROPOSED-DS-SEPARATE-CHAINING,OpenDSA §130：open hashing=separate chaining，每槽链表；中文“拉链法”口径需对齐。
+W06A-TX-018,K-DS06-018,装填因子,DS06,408-DS|数据结构|散列表,装填因子,Y,ATOM_EXACT,A,HIGH,KEEP,,OpenDSA §134定义α=N/M并讨论对期望代价的影响。
+W06A-TX-019,K-DS06-019,散列查找长度,DS06,408-DS|数据结构|散列表,平均查找长度,Y,ATOM_EXACT,A,HIGH,KEEP,,OpenDSA §134：成功/不成功查找代价，不成功期望≈1/(1-α)。
+W06A-TX-020,K-DS06-020,字符串模式匹配,DS06,408-DS|数据结构|串,朴素模式匹配,Y,ATOM_EXACT,A,HIGH,KEEP,,UBC讲义：朴素算法Θ(nm)，KMP利用部分匹配信息跳跃。
+W06A-TX-021,K-DS06-021,KMP前缀函数,DS06,408-DS|数据结构|串,KMP,Y,ATOM_EXACT,A,HIGH,KEEP,,UBC讲义：prefix π(q)为最长proper prefix=suffix；滑动规则与线性时间。

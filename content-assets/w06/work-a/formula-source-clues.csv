@@ -1,0 +1,5 @@
+﻿clue_id,formula_name,knowledge_ids,expression_clue,variables_zh,source_ids,locator,status,note
+W06A-FC-001,ASL定义,K-DS06-005,ASL=Σ_{i=1}^{n} p_i c_i,p_i=第i个记录查找概率；c_i=比较次数,W06A-SRC-002,§179,TEXT_ADJACENT,期望比较次数
+W06A-FC-002,装填因子,K-DS06-018,α=N/M,N=已存记录数；M=表长,W06A-SRC-014,§134,TEXT_VERIFIED,
+W06A-FC-003,不成功散列查找期望,K-DS06-019,E_unsuccess≈1/(1-α),α=装填因子,W06A-SRC-014,§134,TEXT_VERIFIED,随机排列探测假设
+W06A-FC-004,KMP前缀函数,K-DS06-021,π(q)=max{k<q | P[1..k]=P[q-k+1..q]},P=模式串；q=已匹配长度,W06A-SRC-015,pp.2–3,TEXT_VERIFIED,最长proper prefix=suffix

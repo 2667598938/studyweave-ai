@@ -1,0 +1,10 @@
+﻿mapping_id,exam_year,exam_code,question_no,question_type,pdf_page,stem_summary,question_topic,primary_knowledge_ids,secondary_knowledge_ids,relevance,mapping_confidence,exam_source_id,evidence_locator,verification_status,answer_status,scope_flag,note
+W06A-EQM-001,2025,408,7,单选,2,查找表400个元素等概率，分块查找且均匀分块；顺序查找定块、块内顺序查找，求效率最高时每块元素数,分块查找,K-DS06-004,K-DS06-005,DIRECT,HIGH,W06A-SRC-016,"PDF p.2, Q7",VISUAL_INSPECTED,NOT_OFFICIAL_VERIFIED,IN_2027_SCOPE,2027新增分块查找的直接考题；不写答案。
+W06A-EQM-002,2025,408,8,单选,2,7个不同关键字能构成的不同4阶B树的个数,B树形态计数,K-DS06-012,K-DS06-013,DIRECT,HIGH,W06A-SRC-016,"PDF p.2, Q8",VISUAL_INSPECTED,NOT_OFFICIAL_VERIFIED,IN_2027_SCOPE,B树阶与形态；不写答案。
+W06A-EQM-003,2025,408,9,单选,2,关于散列法处理冲突的叙述，判断线性探查/二次探查能否找到空位、冲突是否限于同义词,散列冲突处理,K-DS06-016,K-DS06-017;K-DS06-018,DIRECT,HIGH,W06A-SRC-016,"PDF p.2, Q9",VISUAL_INSPECTED,NOT_OFFICIAL_VERIFIED,IN_2027_SCOPE,开放定址与冲突；不写答案。
+W06A-EQM-004,2024,408,5,单选,1,下列数据结构中不适合直接使用折半查找的是：有序链表/无序数组/有序静态链表/无序静态链表,折半查找适用条件,K-DS06-002,K-DS06-005,DIRECT,HIGH,W06A-SRC-017,"PDF p.1, Q5",VISUAL_INSPECTED,NOT_OFFICIAL_VERIFIED,IN_2027_SCOPE,折半查找要求顺序存储且有序；不写答案。
+W06A-EQM-005,2024,408,6,单选,2,KMP使用修正后的next数组，模式串S=“aabaab”，主串某字符失配时S向右滑动的最长距离,KMP next数组,K-DS06-021,K-DS06-020,DIRECT,HIGH,W06A-SRC-017,"PDF p.2, Q6",VISUAL_INSPECTED,NOT_OFFICIAL_VERIFIED,IN_2027_SCOPE,KMP修正next；不写答案。
+W06A-EQM-006,2024,408,7,单选,2,二叉搜索树中k1、k2、k3为结点关键字，子树T任一结点关键字x满足的区间,BST有序性,K-DS06-006,K-DS06-007,DIRECT,HIGH,W06A-SRC-017,"PDF p.2, Q7",VISUAL_INSPECTED,NOT_OFFICIAL_VERIFIED,IN_2027_SCOPE,BST区间性质；不写答案。
+W06A-EQM-007,2019,408,4,单选,1,非空AVL树T1删除v得T2，再将v插入T2得T3；判断T1与T3是否可能/一定相同,AVL删除再插入,K-DS06-009,K-DS06-008,DIRECT,HIGH,W06A-SRC-018,"PDF p.1, Q4",VISUAL_INSPECTED,NOT_OFFICIAL_VERIFIED,IN_2027_SCOPE,AVL旋转/平衡；不写答案。
+W06A-EQM-008,2019,408,8,单选,2,"长度11空散列表，h(key)=key%7，线性探查插入87,40,30,6,11,22,98,20后，查找失败的平均查找长度",散列查找失败ASL,K-DS06-019,K-DS06-018,DIRECT,HIGH,W06A-SRC-018,"PDF p.2, Q8",VISUAL_INSPECTED,NOT_OFFICIAL_VERIFIED,IN_2027_SCOPE,线性探查失败ASL；不写答案。
+W06A-EQM-009,2019,408,9,单选,2,主串T=“abaabaabcabaabc”，模式串S=“abaabc”，KMP匹配到某位置时已比较字符次数,KMP匹配过程,K-DS06-020,K-DS06-021,DIRECT,HIGH,W06A-SRC-018,"PDF p.2, Q9",VISUAL_INSPECTED,NOT_OFFICIAL_VERIFIED,IN_2027_SCOPE,KMP匹配；不写答案。

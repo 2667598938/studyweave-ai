@@ -1,0 +1,31 @@
+﻿term_id,zh_term,en_term,aliases,definition_zh,related_knowledge_ids,source_ids,status,note
+W06A-TERM-001,顺序查找,sequential search,linear search,从表头逐个比较,K-DS06-001,W06A-SRC-002,TEXT_TERM,
+W06A-TERM-002,折半查找,binary search,二分查找,有序顺序表上取中点比较,K-DS06-002,W06A-SRC-003,TEXT_TERM,
+W06A-TERM-003,判定树,decision tree,比较树,折半查找的比较判定模型,K-DS06-003,W06A-SRC-003,TEXT_TERM,中文构造需Work B补
+W06A-TERM-004,分块查找,block search,索引顺序查找,按块索引再块内查找,K-DS06-004,W06A-SYL-001,SYLLABUS_TERM,2027新增；无直接正文
+W06A-TERM-005,平均查找长度,average search length,ASL,查找过程中关键字比较次数的期望,K-DS06-005,W06A-SRC-002,TEXT_TERM,
+W06A-TERM-006,二叉排序树,binary search tree,BST,左<根<右的二叉树,K-DS06-006,W06A-SRC-004,TEXT_TERM,
+W06A-TERM-007,平衡因子,balance factor,BF,结点左右子树高度差,K-DS06-008,W06A-SRC-006,TEXT_TERM,OpenDSA未用该词
+W06A-TERM-008,AVL树,AVL tree,平衡二叉树,每个结点高度差≤1的BST,K-DS06-008,W06A-SRC-006,TEXT_TERM,
+W06A-TERM-009,单旋转,single rotation,—,LL/RR失衡的一次旋转,K-DS06-009,W06A-SRC-006,TEXT_TERM,中文LL/RR命名需补
+W06A-TERM-010,双旋转,double rotation,—,LR/RL失衡的两次旋转,K-DS06-009,W06A-SRC-006,TEXT_TERM,
+W06A-TERM-011,红黑树,red-black tree,RB树,带红/黑结点颜色的平衡BST,K-DS06-010,W06A-SYL-001,SYLLABUS_TERM,2027新增；无直接正文
+W06A-TERM-012,B树,B-tree,多路平衡查找树,所有叶同层、结点多关键字的查找树,K-DS06-012,W06A-SRC-008,TEXT_TERM,
+W06A-TERM-013,阶,order,m,B树结点最多m个孩子,K-DS06-012,W06A-SRC-008,TEXT_TERM,
+W06A-TERM-014,B+树,B+ tree,—,内部结点只索引、数据全在叶的B树变体,K-DS06-014,W06A-SRC-008,TEXT_TERM,
+W06A-TERM-015,散列函数,hash function,哈希函数,把关键字映射到槽位的函数,K-DS06-015,W06A-SRC-009,TEXT_TERM,
+W06A-TERM-016,冲突,collision,碰撞,不同关键字映射到同一槽位,K-DS06-015,W06A-SRC-009,TEXT_TERM,
+W06A-TERM-017,开放定址,open addressing,闭散列,冲突时在表内另找槽位,K-DS06-016,W06A-SRC-013,TEXT_TERM,
+W06A-TERM-018,线性探查,linear probing,线性探测,probe sequence偏移i,K-DS06-016,W06A-SRC-013,TEXT_TERM,
+W06A-TERM-019,拉链法,separate chaining,链地址法,每槽挂链表存同槽记录,K-DS06-017,W06A-SRC-011,TEXT_TERM,
+W06A-TERM-020,装填因子,load factor,α,α=N/M,K-DS06-018,W06A-SRC-014,TEXT_TERM,
+W06A-TERM-021,模式匹配,pattern matching,串匹配,在主串中找模式串出现位置,K-DS06-020,W06A-SRC-015,TEXT_TERM,
+W06A-TERM-022,KMP算法,Knuth-Morris-Pratt,—,利用前缀函数跳跃的线性串匹配,K-DS06-021,W06A-SRC-015,TEXT_TERM,
+W06A-TERM-023,前缀函数,prefix function,π(q),最长proper prefix=suffix的长度,K-DS06-021,W06A-SRC-015,TEXT_TERM,
+W06A-TERM-024,next数组,next array,—,KMP失配后模式串滑动位置表,K-DS06-021,W06A-SRC-015,TEXT_TERM,中文next/nextval口径需补
+W06A-TERM-025,主串,text,T,被搜索的字符串,K-DS06-020,W06A-SRC-015,TEXT_TERM,
+W06A-TERM-026,模式串,pattern,P,被查找的字符串,K-DS06-020,W06A-SRC-015,TEXT_TERM,
+W06A-TERM-027,关键字,key,—,记录中用于查找/比较的字段,K-DS06-005,W06A-SRC-001,TEXT_TERM,
+W06A-TERM-028,索引顺序表,indexed sequential table,—,分块查找的块索引结构,K-DS06-004,W06A-SYL-001,SYLLABUS_TERM,无直接正文
+W06A-TERM-029,黑高,black height,BH,根到空结点的黑结点数,K-DS06-010,W06A-SYL-001,SYLLABUS_TERM,无直接正文
+W06A-TERM-030,B+树叶链,leaf chain,—,B+树叶子按关键字链接,K-DS06-014,W06A-SRC-008,TEXT_TERM,
