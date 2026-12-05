@@ -1,0 +1,7 @@
+﻿knowledge_id,title,work_a_rows,source_summary,evidence_level,work_b_body,usage,constraint
+K-DS03-007,递归调用栈,W03A-SM-0038,教材 §3.3 目录 p.60（递归工作栈正文未取得）,TOC_ONLY,PENDING,动画/实验/题库,只有目录；栈帧/深度为通行推导
+K-DS03-008,顺序队列,W03A-SM-0039;W03A-SM-0040,教材 §3.4.3 目录 p.70 + ODS §2.3 ArrayQueue p.21,PRIMARY_TEXT + TOC_ONLY,PENDING,动画/实验/题库,ODS 直接讲 FIFO/循环数组；教材正文缺口
+K-DS03-009,循环队列,W03A-SM-0041;W03A-SM-0042,教材 §3.4.3 目录 p.70 + ODS 循环数组队列 p.21,PRIMARY_TEXT + TOC_ONLY,PENDING,动画/实验/题库,ODS 直接讲循环数组；牺牲槽为通行规则
+K-DS03-010,链队列,W03A-SM-0043;W03A-SM-0044,教材 §3.4.2 目录 p.68 + ODS §3.1.1 Queue p.45,PRIMARY_TEXT + TOC_ONLY,PENDING,动画/实验/题库,ODS 直接讲 head/tail FIFO；教材正文缺口
+K-DS03-011,双端队列,W03A-SM-0045,ODS §2.4 ArrayDeque p.25（教材未单列）,PRIMARY_TEXT,PENDING,动画/实验/题库,ODS 直接讲两端 O(1)；2027 未逐字点名
+K-DS03-012,栈队列互相实现,W03A-SM-0046,ODS Ch.2–3 无直接节；Work A 登记 SOURCE_GAP,NO_DIRECT_TEXT,PENDING,动画/实验/题库,无直接文本；两栈/两队列为通行算法

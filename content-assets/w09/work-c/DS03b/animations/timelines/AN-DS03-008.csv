@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS03-008,B01,0,42,42,初始,empty,容量 6，front=rear=0，空队；队尾入、队头出。,FIFO。,STEPPABLE,DESIGN_TIMING
+AN-DS03-008,B02,42,85,43,enqueue,"A,B,C",A 放 rear=0，rear=1；B 放 1，rear=2；C 放 2，rear=3。,尾入。,STEPPABLE,DESIGN_TIMING
+AN-DS03-008,B03,85,128,43,dequeue,"B,C","取 front=0 的 A，front=1；队列剩 B,C。",头出。,STEPPABLE,DESIGN_TIMING
+AN-DS03-008,B04,128,170,42,空队,empty,front==rear 为空；元素数 rear−front。,相等即空。,STEPPABLE,DESIGN_TIMING
+AN-DS03-008,B05,170,212,42,假溢出,false full,继续 enqueue 到 rear=6，但 front=1，前面有 1 个空位不能用。,rear 到头≠满。,STEPPABLE,DESIGN_TIMING
+AN-DS03-008,B06,212,255,43,搬移,O(n),整体左移 O(n) 可解，但每次满都搬很贵。,搬移有代价。,STEPPABLE,DESIGN_TIMING
+AN-DS03-008,B07,255,298,43,循环,circular,改用循环队列取模，避免搬移。,下一知识点。,STEPPABLE,DESIGN_TIMING
+AN-DS03-008,B08,298,340,42,小结,safe,front 队头、rear 队尾下一个；空 front==rear；假溢出要识别。,别把 rear==cap 当满。,STEPPABLE,DESIGN_TIMING

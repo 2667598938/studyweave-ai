@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS03-012,B01,0,48,48,初始,mode,左：两栈实现队列；右：两队列实现栈。,两种模拟。,STEPPABLE,DESIGN_TIMING
+AN-DS03-012,B02,48,95,47,队列入,"in=1,2","push 进 inStack：1,2。",入队进 in。,STEPPABLE,DESIGN_TIMING
+AN-DS03-012,B03,95,142,47,队列出,pop=1,"outStack 空，把 in 全部倒入 out（2,1），弹 1。",倒一次，顺序对。,STEPPABLE,DESIGN_TIMING
+AN-DS03-012,B04,142,190,48,均摊,O(1),每个元素最多倒一次，均摊 O(1)。,不是每次 O(n)。,STEPPABLE,DESIGN_TIMING
+AN-DS03-012,B05,190,238,48,栈入,q1,"push 进 q1：1,2,3。",入栈进 q1。,STEPPABLE,DESIGN_TIMING
+AN-DS03-012,B06,238,285,47,栈出,pop=3,把 q1 前 n−1 个移到 q2，剩 3 弹出，交换 q1/q2。,pop O(n)。,STEPPABLE,DESIGN_TIMING
+AN-DS03-012,B07,285,332,47,对比,compare,两栈队列均摊 O(1)；两队列栈 pop O(n)。,结构不同代价不同。,STEPPABLE,DESIGN_TIMING
+AN-DS03-012,B08,332,380,48,小结,safe,队列靠倒栈，栈靠转移；注意边界与交换。,先想顺序。,STEPPABLE,DESIGN_TIMING

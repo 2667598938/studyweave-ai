@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS03-007,B01,0,45,45,初始,depth=5,fact(5) 调用 fact(4)，一路压栈到 fact(1)。,先看调用链。,STEPPABLE,DESIGN_TIMING
+AN-DS03-007,B02,45,90,45,栈帧,frame,每层保存返回地址、参数 n、局部变量；栈顶是 fact(1)。,栈帧存现场。,STEPPABLE,DESIGN_TIMING
+AN-DS03-007,B03,90,135,45,基准,1,fact(1)=1，不再递归，开始回退。,基准停递归。,STEPPABLE,DESIGN_TIMING
+AN-DS03-007,B04,135,180,45,回退,"2,6",fact(2)=2×1=2；fact(3)=3×2=6；逐层弹栈。,回来时相乘。,STEPPABLE,DESIGN_TIMING
+AN-DS03-007,B05,180,225,45,结果,120,fact(4)=24；fact(5)=120。,结果向上传。,STEPPABLE,DESIGN_TIMING
+AN-DS03-007,B06,225,270,45,深度,O(n),递归深度 5，空间 O(5)=O(n)；时间 O(n)。,深度决定空间。,STEPPABLE,DESIGN_TIMING
+AN-DS03-007,B07,270,315,45,对比,Fib,朴素 Fib 递归树指数级 O(2^n)，不能只看“递归”二字。,不同递归不同代价。,STEPPABLE,DESIGN_TIMING
+AN-DS03-007,B08,315,360,45,小结,safe,基准情形、栈帧、回退、深度；递归≠高效。,先画调用树。,STEPPABLE,DESIGN_TIMING

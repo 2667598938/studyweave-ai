@@ -1,0 +1,13 @@
+﻿backlog_id,knowledge_id,area,issue,severity,owner,status
+TVB-W09B-001,ALL,Work B 正文,DS03 007–012 正文/公式未推送，block_id 全空,HIGH,Work B,OPEN
+TVB-W09B-002,ALL,来源,教材 §3.3/§3.4.2/§3.4.3 多处只有目录，不能称教材原文,HIGH,Work A,OPEN
+TVB-W09B-003,K-DS03-007,推导,递归栈帧/深度/斐波那契复杂度为通行推导，教材只有目录,HIGH,Work B/学科专家,OPEN
+TVB-W09B-004,K-DS03-008,口径,顺序队列 front/rear 约定与假溢出结论需 Work B 对齐,MEDIUM,Work B,OPEN
+TVB-W09B-005,K-DS03-009,口径,牺牲一槽 vs size 计数两种判满需统一；cap=8 最多 7 需复核,MEDIUM,Work B,OPEN
+TVB-W09B-006,K-DS03-010,边界,删除唯一结点 tail=head 需教材/学科确认,MEDIUM,Work B,OPEN
+TVB-W09B-007,K-DS03-011,来源,双端队列教材未单列；2027 未逐字点名；取模方向需复核,HIGH,学科专家,OPEN
+TVB-W09B-008,K-DS03-012,来源,栈队列互实现无直接文本；两栈 O(1)/两队列 O(n) 需独立推导,HIGH,学科专家,OPEN
+TVB-W09B-009,ALL,题库,24 题未专家审核；递归/队列/互实现未独立复算,HIGH,学科专家,OPEN
+TVB-W09B-010,ALL,媒体,6 动画未渲染、6 实验未实现、6 视频未拍摄,MEDIUM,工程/媒体,OPEN
+TVB-W09B-011,ALL,导入,无 blocks/scene/API 契约，NOT_IMPORTABLE,HIGH,工程,OPEN
+TVB-W09B-012,ALL,范围,只覆盖 DS03 007–012；013–017 未生产,HIGH,Work C,OPEN

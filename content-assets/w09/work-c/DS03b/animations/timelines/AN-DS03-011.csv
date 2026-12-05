@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS03-011,B01,0,42,42,初始,n=3,cap=6，front=2、rear=5，队列有 3 个元素；两端都可操作。,deque 两端开放。,STEPPABLE,DESIGN_TIMING
+AN-DS03-011,B02,42,85,43,addBack,rear=0,写入 data[rear]；rear=(rear+1)%6，rear 后移。,尾插。,STEPPABLE,DESIGN_TIMING
+AN-DS03-011,B03,85,128,43,addFront,front=1,front=(front−1+6)%6，写入；front 前移。,头插。,STEPPABLE,DESIGN_TIMING
+AN-DS03-011,B04,128,170,42,removeFront,popF,取 data[front]，front=(front+1)%6。,头删。,STEPPABLE,DESIGN_TIMING
+AN-DS03-011,B05,170,212,42,removeBack,popB,rear=(rear−1+6)%6，取 data[rear]。,尾删。,STEPPABLE,DESIGN_TIMING
+AN-DS03-011,B06,212,255,43,判空满,full,空 front==rear；满牺牲一槽 (rear+1)%cap==front。,同循环队列。,STEPPABLE,DESIGN_TIMING
+AN-DS03-011,B07,255,298,43,受限,restricted,输入受限：只能一端插入；输出受限：只能一端删除。,两种变体。,STEPPABLE,DESIGN_TIMING
+AN-DS03-011,B08,298,340,42,小结,safe,四个操作都取模；两端 O(1)；判空满同循环队列。,方向别写反。,STEPPABLE,DESIGN_TIMING

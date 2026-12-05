@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS03-009,B01,0,45,45,初始,cap=8,容量 8，front=rear=0，空队；数组首尾相接。,先看环。,STEPPABLE,DESIGN_TIMING
+AN-DS03-009,B02,45,90,45,enqueue,rear,写入 data[rear]；rear=(rear+1)%8，rear 到 7 后再回 0。,取模回绕。,STEPPABLE,DESIGN_TIMING
+AN-DS03-009,B03,90,135,45,判空,empty,front==rear 为空；不能用它判满。,空的条件。,STEPPABLE,DESIGN_TIMING
+AN-DS03-009,B04,135,180,45,判满,full,牺牲一个槽：(rear+1)%8==front 为满，最多 7 个。,差一槽。,STEPPABLE,DESIGN_TIMING
+AN-DS03-009,B05,180,225,45,dequeue,pop,取 data[front]，front=(front+1)%8。,头出也取模。,STEPPABLE,DESIGN_TIMING
+AN-DS03-009,B06,225,270,45,计数,count,元素数=(rear−front+8)%8；也可维护 size 存满 8 个。,两种口径。,STEPPABLE,DESIGN_TIMING
+AN-DS03-009,B07,270,315,45,对比,compare,牺牲槽实现简单；size 法可存满但多一个变量。,取舍。,STEPPABLE,DESIGN_TIMING
+AN-DS03-009,B08,315,360,45,小结,safe,空 front==rear、满 (rear+1)%cap==front；cap=8 最多 7。,判空判满分开。,STEPPABLE,DESIGN_TIMING

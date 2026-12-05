@@ -1,0 +1,13 @@
+﻿gap_id,knowledge_id,asset_type,gap_type,description,impact,severity,proposed_action,owner,dependency,status
+GAP-W09B-001,ALL,教学正文,DEPENDENCY,Work B 的 DS03 007–012 正文/公式尚未推送；6 个知识点均无 B01–B11 块。,题解/脚本无法绑定 block_id,HIGH,先按 W03A 来源图预设计；Work B 推送后回填,Work C + Work B,W09b,OPEN
+GAP-W09B-002,ALL,来源,TOC_ONLY,教材 §3.3/§3.4.2/§3.4.3 多处只有目录；递归/队列/双端队列正文未完整取得。,不能称“教材原文”,HIGH,只作概念/邻近例证；正文到达再复核,Work A,W09b,OPEN
+GAP-W09B-003,K-DS03-007,来源,TOC_ONLY,递归调用栈教材 §3.3 只有目录；栈帧/递归树为通行推导。,递归空间/复杂度需复核,HIGH,Work B/学科确认,Work B,W09b,OPEN
+GAP-W09B-004,K-DS03-008,来源,TOC_ONLY,顺序队列教材 §3.4.3 只有目录；主要靠 ODS ArrayQueue 直接文本。,假溢出/搬移表述需对齐,MEDIUM,Work B 正文到达后复核,Work B,W09b,OPEN
+GAP-W09B-005,K-DS03-009,来源,TOC_ONLY,循环队列教材 §3.4.3 只有目录；ODS 循环数组有直接文本。,牺牲槽/size 法口径需复核,MEDIUM,Work B 正文到达后复核,Work B,W09b,OPEN
+GAP-W09B-006,K-DS03-010,来源,TOC_ONLY,链队列教材 §3.4.2 只有目录；ODS SLList 队列操作有直接文本。,唯一结点 tail 回退需复核,MEDIUM,Work B 正文到达后复核,Work B,W09b,OPEN
+GAP-W09B-007,K-DS03-011,来源,ADJACENT,双端队列教材未单列；仅 ODS ArrayDeque 直接文本，2027 未逐字点名。,受限变体/判满需学科确认,HIGH,Work B/学科确认,Work B,W09b,OPEN
+GAP-W09B-008,K-DS03-012,来源,NO_DIRECT_TEXT,栈队列互相实现 ODS 无直接节；Work A 已登记 SOURCE_GAP。,两栈/两队列复杂度只能按通行推导,HIGH,Work B/学科确认,Work B,W09b,OPEN
+GAP-W09B-009,ALL,动画/实验/视频,IMPLEMENTATION,6 动画未渲染、6 实验未实现、6 视频未拍摄。,无法验收画面/交互/成片,MEDIUM,按分镜/指导书/脚本实现并留回执,工程/媒体,W09b,OPEN
+GAP-W09B-010,ALL,题库,EXPERT_REVIEW,24 题未专家审核、未试测；递归/队列边界/互实现需独立复算。,可能争议,HIGH,学科专家逐题审,学科专家,W09b,OPEN
+GAP-W09B-011,ALL,图谱,EXPERT_REVIEW,38 条边为教学整理，未经学科确认。,图谱口径可能争议,MEDIUM,学科审核边方向/强度,学科专家,W09b,OPEN
+GAP-W09B-012,ALL,导入,CONTRACT,无 blocks/scene/API 契约；DS03 无 Work B 正文块。,NOT_IMPORTABLE,HIGH,等工程冻结,工程,W09b,OPEN

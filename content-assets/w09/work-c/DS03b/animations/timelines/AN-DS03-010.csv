@@ -1,0 +1,9 @@
+﻿animation_id,beat_id,design_start_s,design_end_s,duration_s,event,state_after,snapshot,narration,playback,timing_state
+AN-DS03-010,B01,0,42,42,初始,n=3,head 是哑结点，head->next=A；tail=C；队列 A→B→C。,队头在 head 后。,STEPPABLE,DESIGN_TIMING
+AN-DS03-010,B02,42,85,43,enqueue,D,tail->next=D；tail=D；O(1)。,尾插。,STEPPABLE,DESIGN_TIMING
+AN-DS03-010,B03,85,128,43,dequeue,B,q=head->next=A；head->next=B；free(A)。,头删。,STEPPABLE,DESIGN_TIMING
+AN-DS03-010,B04,128,170,42,唯一结点,empty,若 q==tail，删除后 tail=head，队列空。,tail 必须回退。,STEPPABLE,DESIGN_TIMING
+AN-DS03-010,B05,170,212,42,空队,null,head->next==null 且 tail==head；dequeue 判空。,空队表示。,STEPPABLE,DESIGN_TIMING
+AN-DS03-010,B06,212,255,43,复杂度,O(1),enqueue/dequeue O(1)；无固定上溢。,链式优点。,STEPPABLE,DESIGN_TIMING
+AN-DS03-010,B07,255,298,43,对比,compare,顺序队列可能假溢出；链队列动态但多指针。,按场景选。,STEPPABLE,DESIGN_TIMING
+AN-DS03-010,B08,298,340,42,小结,safe,尾插、头删、唯一结点 tail 回 head；空队判 head->next。,边界在 tail。,STEPPABLE,DESIGN_TIMING
