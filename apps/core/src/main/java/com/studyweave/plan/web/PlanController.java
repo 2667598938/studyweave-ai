@@ -5,7 +5,9 @@ import com.studyweave.a1.AuthService;
 import com.studyweave.plan.PlanDtos;
 import com.studyweave.plan.PlanService;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+import org.springframework.http.CacheControl;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CookieValue;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -101,5 +103,15 @@ public class PlanController {
             @RequestBody PlanDtos.CompleteRequest request) {
         auth.requireCsrf(csrf);
         return plan.completeTask(secret, taskId, request);
+    }
+
+    @PostMapping("/tasks/{taskId}/completion-receipt")
+    public ResponseEntity<PlanDtos.CompletionReceipt> completionReceipt(
+            @CookieValue(name = COOKIE, required = false) String secret,
+            @PathVariable("taskId") String taskId,
+            @RequestBody PlanDtos.CompleteRequest request) {
+        return ResponseEntity.ok()
+                .cacheControl(CacheControl.noStore())
+                .body(plan.completionReceipt(secret, taskId, request));
     }
 }

@@ -585,6 +585,7 @@ export const useFocusStore = defineStore('focus', () => {
     customMinutesError,
     cycles,
     evidence,
+    evidenceLocked: computed(() => lockedSegmentId.value !== ''),
     clockWarning,
     now,
     displaySeconds,

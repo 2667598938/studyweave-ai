@@ -158,8 +158,8 @@ const evidenceText = computed(() => {
 
     <p v-if="focus.evidence" class="timer-finished">
       {{ evidenceText }}，尚未记录到任务。完成任务时可一键使用这段精确秒数；
-      <button class="link-like" type="button" @click="focus.discardEvidence()">丢弃</button>。
-      开始并结束新一段会替换这条证据。
+      <button class="link-like" type="button" :disabled="focus.evidenceLocked" @click="focus.discardEvidence()">丢弃</button>。
+      {{ focus.evidenceLocked ? '已为待确认任务记录保留。' : '开始并结束新一段会替换这条证据。' }}
     </p>
     <p v-else class="timer-note">
       结束计时后，可在任务上使用这段计时，或手动申报学习时长。

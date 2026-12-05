@@ -5,9 +5,13 @@ import com.studyweave.a1.AuthService;
 import com.studyweave.a1.Ulid;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+import org.springframework.dao.DuplicateKeyException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.PlatformTransactionManager;
+import org.springframework.transaction.TransactionDefinition;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.support.TransactionTemplate;
 
 import java.math.BigDecimal;
 import java.sql.Date;
@@ -52,13 +56,17 @@ public class PlanService {
     private final JdbcTemplate jdbc;
     private final AuthService auth;
     private final String environment;
+    private final TransactionTemplate receiptTransaction;
 
     public PlanService(JdbcTemplate jdbc,
                        AuthService auth,
+                       PlatformTransactionManager transactions,
                        @Value("${studyweave.a1.environment:local}") String environment) {
         this.jdbc = jdbc;
         this.auth = auth;
         this.environment = environment;
+        this.receiptTransaction = new TransactionTemplate(transactions);
+        receiptTransaction.setPropagationBehavior(TransactionDefinition.PROPAGATION_REQUIRES_NEW);
     }
 
     // ------------------------------------------------------------------ read
@@ -234,10 +242,67 @@ public class PlanService {
      *  - the task's conditional UPDATE stays the final guard against two
      *    different keys completing the same task.
      */
-    @Transactional
     public PlanDtos.TaskResponse completeTask(String cookieSecret, String taskId,
                                               PlanDtos.CompleteRequest req) {
         long userId = auth.requireUserId(cookieSecret);
+        CompletionAttempt attempt = completionAttempt(taskId, req);
+        requireOwnedTask(userId, taskId);
+        recordCompletionIntent(userId, attempt);
+
+        CompletionResult result = receiptTransaction.execute(status -> {
+            CompletionRow receipt = completionRow(userId, attempt.requestKey(), true);
+            if (receipt == null) throw new IllegalStateException("completion intent disappeared");
+            verifyCompletionBinding(receipt, attempt);
+            if ("COMMITTED".equals(receipt.state())) {
+                if (receipt.hash() == null && !taskId.equals(receipt.resourceId())) throw requestKeyReused();
+                return new CompletionResult(task(userId, taskId), null);
+            }
+            if ("REJECTED".equals(receipt.state())) {
+                throw new A1Exception(receipt.rejectionCode(), "task completion was rejected", receipt.httpStatus());
+            }
+
+            Object businessStart = status.createSavepoint();
+            try {
+                return new CompletionResult(applyCompletion(userId, attempt), null);
+            } catch (A1Exception failure) {
+                if (failure.httpStatus() < 400 || failure.httpStatus() >= 500
+                        || "SEGMENT_BIND_FAILED".equals(failure.code())) throw failure;
+                status.rollbackToSavepoint(businessStart);
+                finishCompletion(userId, attempt, "REJECTED", failure.code(), failure.httpStatus());
+                return new CompletionResult(null, failure);
+            }
+        });
+        if (result.failure() != null) throw result.failure();
+        return result.task();
+    }
+
+    public PlanDtos.CompletionReceipt completionReceipt(String cookieSecret, String taskId, PlanDtos.CompleteRequest req) {
+        long userId = auth.requireUserId(cookieSecret);
+        CompletionAttempt attempt = completionAttempt(taskId, req);
+        requireOwnedTask(userId, taskId);
+        CompletionRow row = completionRow(userId, attempt.requestKey(), false);
+        if (row == null) return new PlanDtos.CompletionReceipt("UNKNOWN", null, null, null, true);
+        verifyCompletionBinding(row, attempt);
+        if (row.hash() == null) return new PlanDtos.CompletionReceipt("UNKNOWN", null, null, null, false);
+        return switch (row.state()) {
+            case "COMMITTED" -> new PlanDtos.CompletionReceipt("COMMITTED", task(userId, taskId), null, 200, false);
+            case "REJECTED" -> new PlanDtos.CompletionReceipt("REJECTED", null, row.rejectionCode(), row.httpStatus(), false);
+            default -> new PlanDtos.CompletionReceipt("UNKNOWN", null, null, null, true);
+        };
+    }
+
+    private record CompletionAttempt(String taskId, String requestKey, int seconds, String source,
+                                     String segmentId, String hash) {
+    }
+
+    private record CompletionRow(String command, String resultId, String resourceId, String hash,
+                                 String state, String rejectionCode, Integer httpStatus) {
+    }
+
+    private record CompletionResult(PlanDtos.TaskResponse task, A1Exception failure) {
+    }
+
+    private static CompletionAttempt completionAttempt(String taskId, PlanDtos.CompleteRequest req) {
         require(req != null, "INVALID_REQUEST", "body is required");
         requireKey(req.requestKey());
         require(Ulid.isValid(taskId), "INVALID_REQUEST", "task id is invalid");
@@ -261,14 +326,15 @@ public class PlanService {
             segmentId = null;
         }
 
-        String requestHash = requestHash("task.complete", taskId,
-                seconds, source, segmentId == null ? "" : segmentId);
+        return new CompletionAttempt(taskId, req.requestKey(), seconds, source, segmentId,
+                requestHash("task.complete", taskId, seconds, source, segmentId == null ? "" : segmentId));
+    }
 
-        // Serialize all completion attempts for this task on its row. The lock
-        // is held until this transaction commits, so a concurrent retry sees
-        // either the old TODO state (and proceeds) or the committed DONE state
-        // plus the winner's receipt (and replays / conflicts) — never a
-        // double-write race (R8-10).
+    private PlanDtos.TaskResponse applyCompletion(long userId, CompletionAttempt attempt) {
+        String taskId = attempt.taskId();
+
+        // A receipt lock serializes one key. The task row also serializes
+        // different keys that try to complete the same task.
         List<Map<String, Object>> locked = jdbc.queryForList("""
                 SELECT state FROM plan_tasks
                  WHERE environment = ? AND id = ? AND user_id = ?
@@ -276,31 +342,71 @@ public class PlanService {
                 """, environment, taskId, userId);
         require(!locked.isEmpty(), "TASK_NOT_FOUND", "task does not exist", 404);
 
-        Replay replay = findReceipt(userId, "task.complete", req.requestKey());
-        if (replay != null) {
-            if (!replay.matches(requestHash, taskId)) {
-                throw requestKeyReused();
-            }
-            return task(userId, replay.resultId());
-        }
-
         String state = String.valueOf(locked.get(0).get("state"));
         require("TODO".equals(state), "TASK_ALREADY_DONE", "task was already completed", 409);
 
-        if (segmentId != null) {
-            bindSegment(userId, segmentId, source, seconds, taskId, req.requestKey());
+        if (attempt.segmentId() != null) {
+            bindSegment(userId, attempt.segmentId(), attempt.source(), attempt.seconds(), taskId, attempt.requestKey());
         }
 
         int changed = jdbc.update("""
                 UPDATE plan_tasks
                    SET state = 'DONE', spent_seconds = ?, completed_at = ?
                  WHERE environment = ? AND id = ? AND user_id = ? AND state = 'TODO'
-                """, seconds, toDb(Instant.now()), environment, taskId, userId);
+                """, attempt.seconds(), toDb(Instant.now()), environment, taskId, userId);
         if (changed != 1) {
             throw new A1Exception("TASK_ALREADY_DONE", "task was already completed", 409);
         }
-        recordReceipt(userId, "task.complete", req.requestKey(), requestHash, taskId, taskId);
+        finishCompletion(userId, attempt, "COMMITTED", null, null);
         return task(userId, taskId);
+    }
+
+    private void requireOwnedTask(long userId, String taskId) {
+        Integer count = jdbc.queryForObject("""
+                SELECT COUNT(*) FROM plan_tasks WHERE environment = ? AND user_id = ? AND id = ?
+                """, Integer.class, environment, userId, taskId);
+        require(count != null && count == 1, "TASK_NOT_FOUND", "task does not exist", 404);
+    }
+
+    private void recordCompletionIntent(long userId, CompletionAttempt attempt) {
+        if (completionRow(userId, attempt.requestKey(), false) != null) return;
+        try {
+            receiptTransaction.executeWithoutResult(status -> jdbc.update("""
+                    INSERT INTO plan_receipts (environment, user_id, request_key, command, request_hash,
+                                               result_id, created_at, operation_state)
+                    VALUES (?,?,?,'task.complete',?,?,?,'UNKNOWN')
+                    """, environment, userId, attempt.requestKey(), attempt.hash(), attempt.taskId(), toDb(Instant.now())));
+        } catch (DuplicateKeyException concurrentIntent) {
+            // The executing transaction checks the winner's binding under the receipt lock.
+        }
+    }
+
+    private CompletionRow completionRow(long userId, String requestKey, boolean lock) {
+        String query = """
+                SELECT command, result_id, resource_id, request_hash, operation_state, rejection_code, rejection_http_status
+                FROM plan_receipts WHERE environment = ? AND user_id = ? AND request_key = ?
+                """;
+        if (lock) query += "FOR UPDATE";
+        return jdbc.query(query, (row, number) -> new CompletionRow(row.getString("command"),
+                row.getString("result_id"), row.getString("resource_id"), row.getString("request_hash"),
+                row.getString("operation_state"), row.getString("rejection_code"),
+                row.getObject("rejection_http_status", Integer.class)), environment, userId, requestKey)
+                .stream().findFirst().orElse(null);
+    }
+
+    private static void verifyCompletionBinding(CompletionRow row, CompletionAttempt attempt) {
+        if (!"task.complete".equals(row.command()) || !attempt.taskId().equals(row.resultId())
+                || (row.hash() != null && !row.hash().equals(attempt.hash()))) throw requestKeyReused();
+    }
+
+    private void finishCompletion(long userId, CompletionAttempt attempt, String state, String code, Integer httpStatus) {
+        String completedResource = "COMMITTED".equals(state) ? attempt.taskId() : null;
+        int updated = jdbc.update("""
+                UPDATE plan_receipts SET operation_state = ?, resource_id = ?, rejection_code = ?, rejection_http_status = ?
+                WHERE environment = ? AND user_id = ? AND request_key = ? AND command = 'task.complete'
+                  AND operation_state = 'UNKNOWN' AND request_hash = ?
+                """, state, completedResource, code, httpStatus, environment, userId, attempt.requestKey(), attempt.hash());
+        if (updated != 1) throw new IllegalStateException("completion receipt changed before settlement");
     }
 
     /**
@@ -526,18 +632,7 @@ public class PlanService {
         return out;
     }
 
-    /**
-     * Read a committed receipt for this exact key, or null when the key is new.
-     * Called inside the caller's transaction AFTER acquiring the per-resource
-     * lock (task row for completion, or a short key-claim insert for creates).
-     *
-     * <p>Concurrency design (R8-10): completion first does
-     * {@code SELECT ... FOR UPDATE} on the task row. Two requests for the same
-     * task therefore serialize; the loser sees state=DONE and the winner's
-     * committed receipt, and can replay by its own key only if it is the same
-     * request. Different keys get TASK_ALREADY_DONE. No SELECT-then-INSERT
-     * race remains for the same resource.
-     */
+    /** Find the receipt from a previous goal or task creation. */
     private Replay findReceipt(long userId, String command, String requestKey) {
         List<Replay> rows = jdbc.query("""
                 SELECT result_id, request_hash, resource_id

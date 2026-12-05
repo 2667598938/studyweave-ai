@@ -83,6 +83,29 @@ export interface Overview {
   }
 }
 
+export interface TaskCompletionEvidence {
+  spentSeconds: number
+  source: 'TIMER' | 'MANUAL'
+  segmentId?: string
+}
+
+export interface TaskCompletionReceipt {
+  state: 'COMMITTED' | 'REJECTED' | 'UNKNOWN'
+  task: Task | null
+  rejection_code: string | null
+  original_http_status: number | null
+  retry_allowed: boolean
+}
+
+function completionPayload(evidence: TaskCompletionEvidence, requestKey: string) {
+  return {
+    spent_seconds: evidence.spentSeconds,
+    request_key: requestKey,
+    source: evidence.source,
+    ...(evidence.segmentId ? { segment_id: evidence.segmentId } : {}),
+  }
+}
+
 export interface GoalInput {
   title: string
   exam_name: string
@@ -131,18 +154,19 @@ export const planApi = {
    */
   completeTask: (
     taskId: string,
-    evidence: { spentSeconds: number; source: 'TIMER' | 'MANUAL'; segmentId?: string },
+    evidence: TaskCompletionEvidence,
     requestKey: string,
     csrf: string,
   ) =>
     request<Task>(`/plan/tasks/${taskId}/complete`, {
       method: 'POST',
       csrf,
-      body: {
-        spent_seconds: evidence.spentSeconds,
-        request_key: requestKey,
-        source: evidence.source,
-        ...(evidence.segmentId ? { segment_id: evidence.segmentId } : {}),
-      },
+      body: completionPayload(evidence, requestKey),
+    }),
+
+  completionReceipt: (taskId: string, evidence: TaskCompletionEvidence, requestKey: string) =>
+    request<TaskCompletionReceipt>(`/plan/tasks/${taskId}/completion-receipt`, {
+      method: 'POST',
+      body: completionPayload(evidence, requestKey),
     }),
 }

@@ -5,8 +5,6 @@ import FocusTimer from '../components/FocusTimer.vue'
 import CapacityPlanner from '../components/CapacityPlanner.vue'
 import Heatmap from '../components/Heatmap.vue'
 import StatePanel from '../components/StatePanel.vue'
-import { planApi } from '../api/plan'
-import { ApiError, newRequestKey } from '../api/http'
 import { useFocusStore } from '../stores/focus'
 import { usePlanStore } from '../stores/plan'
 import { useSessionStore } from '../stores/session'
@@ -133,14 +131,6 @@ const spentInput = ref(0)
 const completeSource = ref<'evidence' | 'manual'>('manual')
 /** 正在随完成框一起提交的证据段 id（避免提交期间被替换的段误消费）。 */
 const consumingSegmentId = ref('')
-/** 全局提交锁：同一时刻只允许一个完成请求，切换任务不会形成并发写。 */
-const submitting = ref(false)
-/**
- * 未决操作的稳定请求键（R8-03）。同一个完成框从第一次提交起复用同一个键，
- * 并按账号持久化到 sessionStorage；响应丢失/刷新后重试仍命中服务端原回执。
- */
-const pendingRequestKey = ref('')
-
 const pendingEvidence = computed(() => focus.evidence)
 
 const evidenceText = computed(() => {
@@ -151,31 +141,9 @@ const evidenceText = computed(() => {
   return `${minutes} 分 ${seconds} 秒（${e.seconds} 秒）`
 })
 
-function pendingStorageKey(): string {
-  return `studyweave.plan.pendingComplete.${session.profile?.user_id ?? 'anonymous'}`
-}
-
-interface PersistedPending {
-  taskId: string
-  requestKey: string
-  source: 'TIMER' | 'MANUAL'
-  segmentId: string
-  spentSeconds: number
-}
-
-function savePending(pending: PersistedPending | null) {
-  try {
-    if (pending) sessionStorage.setItem(pendingStorageKey(), JSON.stringify(pending))
-    else sessionStorage.removeItem(pendingStorageKey())
-  } catch {
-    // storage unavailable: the in-memory key still covers this session.
-  }
-}
-
 function startComplete(taskId: string, plannedMinutes: number) {
-  if (submitting.value) return
+  if (plan.pendingCompletion) return
   completingId.value = taskId
-  pendingRequestKey.value = ''
   consumingSegmentId.value = ''
   if (pendingEvidence.value) {
     completeSource.value = 'evidence'
@@ -187,28 +155,18 @@ function startComplete(taskId: string, plannedMinutes: number) {
 }
 
 function useManualInput() {
-  if (submitting.value) return
+  if (plan.pendingCompletion) return
   completeSource.value = 'manual'
 }
 
 function cancelComplete() {
-  if (submitting.value) return // in-flight context cannot be cancelled mid-flight
   completingId.value = ''
   consumingSegmentId.value = ''
-  pendingRequestKey.value = ''
 }
 
-/**
- * 只在回执成功后消费证据并关闭输入框（F11/R8-02）。
- *
- * 提交前把账号、任务、来源、段 ID、秒数和请求键全部冻结为不可变快照；
- * await 之后不再读取任何可变表单状态。失败/未知保留快照、请求键与证据，
- * 重试复用同一键；成功才消费该快照对应的段（恰好一次）。
- */
-async function confirmComplete(taskId: string) {
-  if (submitting.value) return
+function confirmComplete(taskId: string) {
+  if (plan.pendingCompletion) return
 
-  const userId = session.profile?.user_id ?? ''
   const evidenceNow = pendingEvidence.value
   let source: 'TIMER' | 'MANUAL'
   let segmentId = ''
@@ -232,56 +190,8 @@ async function confirmComplete(taskId: string) {
     spentSeconds = minutes * 60
   }
 
-  if (!pendingRequestKey.value) pendingRequestKey.value = newRequestKey()
-  const requestKey = pendingRequestKey.value
-  const snapshot: PersistedPending = { taskId, requestKey, source, segmentId, spentSeconds }
-  savePending(snapshot)
-
-  submitting.value = true
-  if (source === 'TIMER' && segmentId) focus.lockEvidence(segmentId)
-  try {
-    const done = await plan.completeTask(
-      taskId,
-      { spentSeconds, source, ...(segmentId ? { segmentId } : {}) },
-      requestKey,
-    )
-    if (!done) return // failure / unknown: keep everything for a same-key retry
-
-    // Success: consume EXACTLY the segment captured in the snapshot, only if it
-    // is still the pending evidence. Never read the current form here.
-    if (source === 'TIMER' && segmentId) {
-      focus.consumeEvidence(segmentId)
-    }
-    savePending(null)
-    pendingRequestKey.value = ''
-    consumingSegmentId.value = ''
-    if (completingId.value === taskId) completingId.value = ''
-  } finally {
-    if (source === 'TIMER' && segmentId) focus.unlockEvidence(segmentId)
-    submitting.value = false
-  }
-}
-
-/** 刷新后恢复未决提交：保留同一请求键，用户确认后可安全重试。 */
-function restorePending() {
-  try {
-    const raw = sessionStorage.getItem(pendingStorageKey())
-    if (!raw) return
-    const pending = JSON.parse(raw) as PersistedPending
-    if (!pending || !pending.taskId || !pending.requestKey) return
-    completingId.value = pending.taskId
-    pendingRequestKey.value = pending.requestKey
-    consumingSegmentId.value = pending.segmentId ?? ''
-    completeSource.value = pending.source === 'TIMER' ? 'evidence' : 'manual'
-    spentInput.value = pending.source === 'MANUAL' ? pending.spentSeconds / 60 : spentInput.value
-    plan.actionError = '上次提交结果未知，已保留请求；请点「保存记录」用同一请求重试，不会重复累计。'
-  } catch {
-    // ignore corrupt pending state
-  }
-}
-
-function isToday(date: string): boolean {
-  return date === (plan.overview?.server_date ?? new Date().toISOString().slice(0, 10))
+  void plan.completeTask(taskId, { spentSeconds, source, ...(segmentId ? { segmentId } : {}) })
+  cancelComplete()
 }
 
 /** 精确展示：不足 1 分钟显示秒，避免 3 秒被显示成「0 分钟」。 */
@@ -299,7 +209,6 @@ onMounted(() => {
     return
   }
   if (plan.loadState === 'idle' || plan.loadState === 'error') plan.refresh()
-  restorePending()
 })
 </script>
 
@@ -324,6 +233,22 @@ onMounted(() => {
         </button>
       </div>
     </header>
+
+    <section v-if="plan.pendingCompletion" class="card" aria-label="待确认任务记录">
+      <h2>任务记录待确认</h2>
+      <p class="muted">原提交时长 {{ formatDuration(plan.pendingCompletion.spentSeconds) }}</p>
+      <p role="status">{{ plan.completionNotice }}</p>
+      <div class="form-actions">
+        <button class="btn btn-ghost" type="button" :disabled="plan.completionBusy" @click="plan.checkCompletionReceipt()">
+          查询原回执
+        </button>
+        <button v-if="plan.canRetryCompletion" class="btn btn-primary" type="button"
+          :disabled="plan.completionBusy" @click="plan.retryCompletion()">
+          重试原提交
+        </button>
+      </div>
+    </section>
+    <p v-else-if="plan.completionNotice" class="note" role="status">{{ plan.completionNotice }}</p>
 
     <section v-if="overview" class="card">
       <form class="form form-grid" @submit.prevent="saveReportTimezone">
@@ -527,7 +452,7 @@ onMounted(() => {
                   <span class="evidence-chip">
                     计时证据：{{ evidenceText }}（按秒写入，不取整）
                   </span>
-                  <button class="btn btn-primary btn-sm" type="button" :disabled="plan.pendingAction === 'completeTask'" @click="confirmComplete(task.task_id)">
+                  <button class="btn btn-primary btn-sm" type="button" :disabled="!!plan.pendingCompletion" @click="confirmComplete(task.task_id)">
                     使用证据记录
                   </button>
                   <button class="btn btn-ghost btn-sm" type="button" @click="useManualInput">改为手填</button>
@@ -544,7 +469,7 @@ onMounted(() => {
                     step="1"
                   />
                   <span class="muted">分钟（手工申报）</span>
-                  <button class="btn btn-primary btn-sm" type="button" :disabled="plan.pendingAction === 'completeTask'" @click="confirmComplete(task.task_id)">
+                  <button class="btn btn-primary btn-sm" type="button" :disabled="!!plan.pendingCompletion" @click="confirmComplete(task.task_id)">
                     保存记录
                   </button>
                 </template>
@@ -554,6 +479,7 @@ onMounted(() => {
                 v-else-if="task.state === 'TODO'"
                 class="btn btn-ghost btn-sm"
                 type="button"
+                :disabled="!!plan.pendingCompletion"
                 @click="startComplete(task.task_id, task.planned_minutes)"
               >
                 记录完成

@@ -70,6 +70,10 @@ public final class PlanDtos {
             String source) {
     }
 
+    public record CompletionReceipt(String state, TaskResponse task, String rejectionCode,
+                                    Integer originalHttpStatus, boolean retryAllowed) {
+    }
+
     public record DaySummary(
             LocalDate date,
             List<TaskResponse> tasks,

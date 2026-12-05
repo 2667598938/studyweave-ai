@@ -217,6 +217,36 @@ class A1PlanOwnershipMigrationTest {
         }
     }
 
+    @Test
+    void v20PreservesCommittedLegacyReceiptsAndKeepsPendingResourceFree() throws Exception {
+        try (Schema schema = new Schema()) {
+            schema.migrateTo("19");
+            try (Connection connection = schema.connect(); Statement s = connection.createStatement()) {
+                s.executeUpdate("""
+                        INSERT INTO plan_receipts (environment, user_id, request_key, command, result_id, created_at)
+                        VALUES ('migtest',1,'original-task-key','task.complete','00000000000000000000000020',UTC_TIMESTAMP(6))
+                        """);
+            }
+            schema.migrateHead();
+            try (Connection connection = schema.connect(); Statement s = connection.createStatement()) {
+                assertThat(count(s, """
+                        SELECT COUNT(*) FROM plan_receipts WHERE request_key='original-task-key'
+                        AND operation_state='COMMITTED' AND request_hash IS NULL AND rejection_code IS NULL
+                        """)).isEqualTo(1);
+                s.executeUpdate("""
+                        INSERT INTO plan_receipts (environment, user_id, request_key, command, request_hash,
+                                                   result_id, created_at, operation_state)
+                        VALUES ('migtest',1,'pending-task-key','task.complete',SHA2('original body',256),
+                                '00000000000000000000000020',UTC_TIMESTAMP(6),'UNKNOWN')
+                        """);
+                assertThat(count(s, """
+                        SELECT COUNT(*) FROM plan_receipts WHERE request_key='pending-task-key'
+                        AND operation_state='UNKNOWN' AND resource_id IS NULL
+                        """)).isEqualTo(1);
+            }
+        }
+    }
+
     // --------------------------------------------------------------- schema
 
     private static final class Schema implements AutoCloseable {

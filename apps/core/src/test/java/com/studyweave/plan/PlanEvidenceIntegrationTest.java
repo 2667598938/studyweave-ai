@@ -2,6 +2,7 @@ package com.studyweave.plan;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.studyweave.a1.AuthService;
 import com.studyweave.a1.SimulatedEmailSender;
 import jakarta.servlet.http.Cookie;
 import org.junit.jupiter.api.Test;
@@ -10,13 +11,18 @@ import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMock
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.datasource.DataSourceUtils;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
+import org.springframework.transaction.PlatformTransactionManager;
+import org.springframework.transaction.support.TransactionSynchronization;
+import org.springframework.transaction.support.TransactionSynchronizationManager;
 
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -26,8 +32,10 @@ import java.util.concurrent.Callable;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 
@@ -62,6 +70,10 @@ class PlanEvidenceIntegrationTest {
     private PlanService plan;
     @Autowired
     private JdbcTemplate database;
+    @Autowired
+    private AuthService auth;
+    @Autowired
+    private PlatformTransactionManager transactions;
 
     private JsonNode body(MvcResult result) throws Exception {
         return json.readTree(result.getResponse().getContentAsString());
@@ -493,5 +505,94 @@ class PlanEvidenceIntegrationTest {
     private long completionsOn(PlanDtos.OverviewResponse report, LocalDate day) {
         return report.completionActivity().days().stream().filter(cell -> cell.date().equals(day))
                 .findFirst().orElseThrow().completedTasks();
+    }
+
+    @Test
+    void completionReceiptProtectsOriginalInputsAndReportsAllThreeOutcomes() throws Exception {
+        String cookie = signUp();
+        String task = createTask(cookie, createGoal(cookie), "回执恢复");
+        String requestKey = key();
+        String segment = UUID.randomUUID().toString();
+        Map<String, Object> original = completePayload(25, requestKey, "TIMER", segment);
+        String mutation = "/plan/tasks/" + task + "/complete";
+        String lookup = "/plan/tasks/" + task + "/completion-receipt";
+
+        MvcResult unobserved = postPlan(lookup, cookie, null, original);
+        assertThat(unobserved.getResponse().getHeader("Cache-Control")).contains("no-store");
+        assertThat(body(unobserved).get("state").asText()).isEqualTo("UNKNOWN");
+        assertThat(body(unobserved).get("task").isNull()).isTrue();
+        assertThat(body(unobserved).get("retry_allowed").asBoolean()).isTrue();
+        assertThat(postPlan(mutation, cookie, csrf(), original).getResponse().getStatus()).isEqualTo(200);
+        MvcResult receipt = postPlan(lookup, cookie, null, original);
+        assertThat(body(receipt).get("state").asText()).isEqualTo("COMMITTED");
+        assertThat(body(receipt).at("/task/task_id").asText()).isEqualTo(task);
+        assertThat(body(receipt).at("/task/spent_seconds").asInt()).isEqualTo(25);
+
+        assertThat(postPlan(lookup, signUp(), null, original).getResponse().getStatus()).isEqualTo(404);
+        assertThat(postPlan(lookup, cookie, null, completePayload(26, requestKey, "TIMER", segment))
+                .getResponse().getStatus()).isEqualTo(409);
+        assertThat(postPlan(mutation, cookie, csrf(), original).getResponse().getStatus()).isEqualTo(200);
+
+        Map<String, Object> otherKey = completePayload(60, key(), "MANUAL", null);
+        assertThat(postPlan(mutation, cookie, csrf(), otherKey).getResponse().getStatus()).isEqualTo(409);
+        JsonNode rejected = body(postPlan(lookup, cookie, null, otherKey));
+        assertThat(rejected.get("state").asText()).isEqualTo("REJECTED");
+        assertThat(rejected.get("rejection_code").asText()).isEqualTo("TASK_ALREADY_DONE");
+        assertThat(rejected.get("original_http_status").asInt()).isEqualTo(409);
+        assertThat(rejected.get("task").isNull()).isTrue();
+        assertThat(segmentCount(segment)).isEqualTo(1);
+
+        database.update("UPDATE plan_receipts SET request_hash = NULL WHERE environment = 'local' AND request_key = ?",
+                requestKey);
+        JsonNode legacy = body(postPlan(lookup, cookie, null, original));
+        assertThat(legacy.get("state").asText()).isEqualTo("UNKNOWN");
+        assertThat(legacy.get("retry_allowed").asBoolean()).isFalse();
+    }
+
+    @Test
+    void disconnectedTransactionLeavesUnknownIntentAndNoTaskOrSegmentEffect() throws Exception {
+        String cookie = signUp();
+        String task = createTask(cookie, createGoal(cookie), "提交前中断");
+        String segment = UUID.randomUUID().toString();
+        PlanDtos.CompleteRequest original = new PlanDtos.CompleteRequest(42, key(), segment, "TIMER");
+        AtomicBoolean connectionAborted = new AtomicBoolean();
+        JdbcTemplate instrumented = new JdbcTemplate(database.getDataSource()) {
+            @Override
+            public int update(String sql, Object... args) {
+                int changed = super.update(sql, args);
+                if (sql.stripLeading().startsWith("UPDATE plan_receipts SET operation_state")) {
+                    TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
+                        @Override
+                        public void beforeCommit(boolean readOnly) {
+                            try {
+                                DataSourceUtils.getConnection(database.getDataSource()).abort(Runnable::run);
+                                connectionAborted.set(true);
+                            } catch (SQLException failed) {
+                                throw new IllegalStateException(failed);
+                            }
+                        }
+                    });
+                }
+                return changed;
+            }
+        };
+        PlanService interrupted = new PlanService(instrumented, auth, transactions, "local");
+
+        assertThatThrownBy(() -> interrupted.completeTask(cookie, task, original)).isInstanceOf(RuntimeException.class);
+        assertThat(connectionAborted).isTrue();
+        var unknown = plan.completionReceipt(cookie, task, original);
+        assertThat(unknown.state()).isEqualTo("UNKNOWN");
+        assertThat(unknown.retryAllowed()).isTrue();
+        assertThat(segmentCount(segment)).isZero();
+        assertThat(database.queryForObject("SELECT state FROM plan_tasks WHERE environment = 'local' AND id = ?",
+                String.class, task)).isEqualTo("TODO");
+        assertThat(plan.completeTask(cookie, task, original).spentSeconds()).isEqualTo(42);
+        assertThat(plan.completionReceipt(cookie, task, original).state()).isEqualTo("COMMITTED");
+        assertThat(segmentCount(segment)).isEqualTo(1);
+    }
+
+    private int segmentCount(String segment) {
+        return database.queryForObject("SELECT COUNT(*) FROM plan_focus_segments WHERE environment = 'local' AND segment_id = ?",
+                Integer.class, segment);
     }
 }
