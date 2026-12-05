@@ -1,0 +1,11 @@
+pending_id,from_id,target_chapter,target_topic,target_knowledge_id,relation_type,direction,rationale,evidence_ref,status,action
+P-OS02-001,K-OS02-001,OS01,进程内存映像,K-OS01-010,必需先修,DIRECTED,PCB 位于内核数据结构，需先理解进程地址空间布局,SRC-001;p.35,DISCOVERED_NOT_PRODUCED,保留引用；待目标章节点正式生产后解析，不创建伪造节点
+P-OS02-002,K-OS02-006,OS01,用户态与内核态,K-OS01-003,必需先修,DIRECTED,模式切换依赖特权级划分,SRC-002;ch6,DISCOVERED_NOT_PRODUCED,保留引用；待目标章节点正式生产后解析，不创建伪造节点
+P-OS02-003,K-OS02-004,OS03,信号量/PV 与管程,,应用,DIRECTED,有界缓冲的阻塞/唤醒在 OS03 用信号量实现,K-OS02-004 正文 B05,TARGET_TOPIC_UNRESOLVED,保留引用；待目标章节点正式生产后解析，不创建伪造节点
+P-OS02-004,K-OS02-005,OS03,线程同步与互斥,,应用,DIRECTED,共享/私有划分是线程同步的前提,K-OS02-005 正文 B05,TARGET_TOPIC_UNRESOLVED,保留引用；待目标章节点正式生产后解析，不创建伪造节点
+P-OS02-005,K-OS02-006,OS04,页表与 TLB,,应用,DIRECTED,上下文切换可能触发 TLB 刷新，需页表知识,K-OS02-006 正文 B05,TARGET_TOPIC_UNRESOLVED,保留引用；待目标章节点正式生产后解析，不创建伪造节点
+P-OS02-006,K-OS02-011,OS03,优先级继承与死锁,,应用,DIRECTED,优先级反转的解决方案在同步章展开,K-OS02-011 正文 B06,TARGET_TOPIC_UNRESOLVED,保留引用；待目标章节点正式生产后解析，不创建伪造节点
+P-OS02-007,K-OS02-001,OS04,PCB 换出与内存管理,,应用,DIRECTED,PCB 按需换出涉及内存与外存交换,K-OS02-001 正文 B08,TARGET_TOPIC_UNRESOLVED,保留引用；待目标章节点正式生产后解析，不创建伪造节点
+P-OS02-008,K-OS02-003,OS05,文件描述符继承,,应用,DIRECTED,fork 后子进程继承打开文件表，需文件系统章,K-OS02-003 正文 B07,TARGET_TOPIC_UNRESOLVED,保留引用；待目标章节点正式生产后解析，不创建伪造节点
+P-OS02-009,K-OS02-002,OS06,中断与 I/O 完成,,应用,DIRECTED,阻塞→就绪由中断/事件完成触发,K-OS02-002 正文 B06,TARGET_TOPIC_UNRESOLVED,保留引用；待目标章节点正式生产后解析，不创建伪造节点
+P-OS02-010,K-OS02-015,CO05,缓存一致性与 NUMA,,应用,DIRECTED,多处理器调度的亲和性受缓存/NUMA 影响,K-OS02-015 正文 B07,TARGET_TOPIC_UNRESOLVED,保留引用；待目标章节点正式生产后解析，不创建伪造节点

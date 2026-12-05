@@ -1,0 +1,26 @@
+mapping_id,media_type,source_contract,source_field,target_design_field,target_runtime_field,transform,required,status,note
+MFM-OS02-001,ANIMATION,media/design.md 动画卡,编号 A-0xx,animations/animation-index.csv: animation_id,scene_id / component_id,A-0xx → AN-OS02-00x；保留 legacy_id 列,是,MAPPED,旧编号仅作追溯，运行时不使用 A- 前缀
+MFM-OS02-002,ANIMATION,media/design.md 动画卡,绑定知识点,knowledge_id + knowledge_version,knowledge_version,补 @R1 版本,是,MAPPED,运行场景必须绑定知识版本
+MFM-OS02-003,ANIMATION,media/design.md 动画卡,教学目标,learning_objective,props.learning_objective,原样迁移并按布鲁姆层级补标签,是,MAPPED,目标动词需可观察
+MFM-OS02-004,ANIMATION,media/design.md 动画卡,初始画面,initial_frame,props.initial_frame,文字描述转图层清单,是,MAPPED,运行时不解析自然语言，需组件实现
+MFM-OS02-005,ANIMATION,media/design.md 动画卡,画布元素与图层,layers[],props.layers[],每层补 layer_id/z_index/visible,是,PROVISIONAL,LEARN-04 场景 schema 只给 props 容器，图层 schema 未冻结
+MFM-OS02-006,ANIMATION,media/design.md 动画卡,颜色语义,color_tokens,props.color_tokens,统一到 W01 颜色令牌,是,MAPPED,色值需组件侧对齐
+MFM-OS02-007,ANIMATION,media/design.md 动画卡,状态与变量,state_variables[],props.state[],变量名/类型/初值/范围四元组,是,PROVISIONAL,状态 schema 未冻结
+MFM-OS02-008,ANIMATION,media/design.md 动画卡,时间轴,timeline.csv,steps[].at_ms,设计时间→毫秒整数；禁止标实际渲染时间,是,MAPPED,DESIGN_TIMING
+MFM-OS02-009,ANIMATION,media/design.md 动画卡,每幕旁白,scenes[].narration,steps[].narration,按幕切分；与字幕后端共用文本,是,MAPPED,旁白不是最终配音稿
+MFM-OS02-010,ANIMATION,media/design.md 动画卡,交互节点/预测题,interaction_nodes[],steps[].interaction,补 correct/incorrect feedback 与锁定策略,是,PROVISIONAL,运行时交互协议未冻结
+MFM-OS02-011,ANIMATION,media/design.md 动画卡,验收要求,acceptance[],software_acceptance,转成可执行检查项，初始 NOT_RUN,是,MAPPED,设计验收≠实现验收
+MFM-OS02-012,EXPERIMENT,media/design.md 实验卡,编号 E-0xx,experiments/experiment-index.csv: experiment_id,component_id,E-0xx → EX-OS02-00x,是,MAPPED,legacy_id 保留
+MFM-OS02-013,EXPERIMENT,media/design.md 实验卡,实验参数,parameters[],props.parameters[],补 unit/range/default/step,是,PROVISIONAL,参数 schema 未冻结
+MFM-OS02-014,EXPERIMENT,media/design.md 实验卡,理论依据/公式,formula_refs[],props.formula_refs[],引用 F-OS02-xxx，不复制公式文本,是,MAPPED,公式状态仍 RESEARCH_ONLY
+MFM-OS02-015,EXPERIMENT,media/design.md 实验卡,预期输出,expected_outputs[],steps[].expected,补容差与取整规则,是,PROVISIONAL,浮点比较需容差
+MFM-OS02-016,EXPERIMENT,media/design.md 实验卡,参考输入输出,reference_case_id,props.reference_case_id,登记到 reference-cases.json，状态 NOT_REVIEWED,是,MAPPED,仅内部复算
+MFM-OS02-017,EXPERIMENT,media/design.md 实验卡,验证要求,validation_requirement_id,software_acceptance,登记到 validation-requirements.csv，初始 NOT_RUN,是,MAPPED,不得预填 PASS
+MFM-OS02-018,VIDEO,media/design.md 视频卡,编号 V-0xx,videos/video-index.csv: video_id,无运行时组件,V-0xx → VD-OS02-00x,是,MAPPED,视频不在 scene schema 内
+MFM-OS02-019,VIDEO,media/design.md 视频卡,分镜/时间码,videos/scripts: scenes[],无运行时组件,分镜→脚本幕；timecodes→设计时间轴,是,MAPPED,不是实测时间
+MFM-OS02-020,VIDEO,media/design.md 视频卡,字幕,videos/subtitles: cue[],无运行时组件,SRT/VTT 双份；整秒设计时间轴,是,MAPPED,不得标 measured
+MFM-OS02-021,QUESTION,questions/questions.csv,题目 ID,questions-revised.jsonl: question_id + revision_id,无运行时组件,保留原 ID；修订加 -R2,是,MAPPED,不覆盖原题
+MFM-OS02-022,QUESTION,questions/answers.json,rubric 字符串,rubrics.jsonl: criteria[],无运行时组件,解析分值→归一化 10 分制→补锚点,是,MAPPED,总分必须=10
+MFM-OS02-023,QUESTION,questions/questions.csv,exposure_status,assessment/*.jsonl: role/exposure,无运行时组件,按 seq 映射前测/练习/独立/迁移/延迟,是,MAPPED,前测题用后锁定
+MFM-OS02-024,GRAPH,graph/edges.csv,edge_type,graph/edges.csv: relation_code,无运行时组件,中文类型→代码；补 direction/strength,是,MAPPED,旧 25 条保留
+MFM-OS02-025,GRAPH,graph/edges.csv,note,graph/edges.csv: rationale,无运行时组件,原样保留，补 evidence_ref,是,MAPPED,证据不足的标 MEDIUM
