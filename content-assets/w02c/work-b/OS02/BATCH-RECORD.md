@@ -9,7 +9,7 @@
 | 基准提交 | `7157cae2cf8721dee8dccc78bfaaeab3bed2d5f7`（W02b 记录提交 / 远程 HEAD） |
 | 分支 | `content/w02c-b-os02-editorial` |
 | 专属目录 | `content-assets/w02c/work-b/OS02` |
-| 内容提交 SHA | `PENDING_CONTENT_COMMIT` |
+| 内容提交 SHA | `68460848e20c009fa509709e24b1e7fe2fcb5ccb` |
 | 记录提交 SHA | `PENDING_RECORD_COMMIT` |
 | 推送状态 | PENDING |
 | 回读核验 | PENDING |
