@@ -1,0 +1,6 @@
+﻿clue_id,formula_name,knowledge_ids,expression_clue,variables_zh,source_ids,locator,status,note
+W47A-FC-001,二阶标准传递函数,K-CT03-004,ωn²/(s²+2ζωns+ωn²),"ζ,ωn",W47A-SRC-001,第3章,TEXT_VERIFIED,
+W47A-FC-002,峰值时间,K-CT03-009,tp=π/(ωn√(1-ζ²)),"ζ,ωn",W47A-SRC-002,第三章,TEXT_VERIFIED,
+W47A-FC-003,超调量,K-CT03-010,σ%=e^(-ζπ/√(1-ζ²))×100%,ζ,W47A-SRC-002,第三章,TEXT_VERIFIED,
+W47A-FC-004,调节时间,K-CT03-011,ts≈3.5/(ζωn)（Δ=5%）,"ζ,ωn",W47A-SRC-002,第三章,TEXT_VERIFIED,
+W47A-FC-005,Routh判据,K-CT03-014,第一列全正⇔稳定；变号数=右半平面根数,—,W47A-SRC-001,第3章,TEXT_VERIFIED,
