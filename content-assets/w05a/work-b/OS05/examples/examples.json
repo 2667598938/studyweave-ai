@@ -1,0 +1,326 @@
+{
+  "schema": "sw.examples.v1",
+  "pack_id": "W05a-408-OS05",
+  "items": [
+    {
+      "example_id": "E-OS05-001-01",
+      "knowledge_id": "K-OS05-001",
+      "title": "K-OS05-001 计算例题",
+      "prompt": "定长记录64B，首址1000，第10条（从0）地址？",
+      "answer": "1640。",
+      "solution_steps": [
+        "1640。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS05-001-02",
+      "knowledge_id": "K-OS05-001",
+      "title": "K-OS05-001 反算例题",
+      "prompt": "首址500，记录32B，地址788是第几条？",
+      "answer": "第9条（从0）。",
+      "solution_steps": [
+        "第9条（从0）。"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS05-001-03",
+      "knowledge_id": "K-OS05-001",
+      "title": "K-OS05-001 索引例题",
+      "prompt": "10000条，每100条一组，第5000条组号？",
+      "answer": "50。",
+      "solution_steps": [
+        "50。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS05-001-04",
+      "knowledge_id": "K-OS05-001",
+      "title": "K-OS05-001 平均例题",
+      "prompt": "10000条，100组，平均查找次数？",
+      "answer": "约7+50=57。",
+      "solution_steps": [
+        "约7+50=57。"
+      ],
+      "difficulty": "HARD",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS05-001-05",
+      "knowledge_id": "K-OS05-001",
+      "title": "K-OS05-001 概念例题",
+      "prompt": "逻辑结构与物理结构区别？",
+      "answer": "用户记录组织 vs 磁盘块组织。",
+      "solution_steps": [
+        "用户记录组织 vs 磁盘块组织。"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS05-002-01",
+      "knowledge_id": "K-OS05-002",
+      "title": "K-OS05-002 计算例题",
+      "prompt": "1000条，每块64条，顺序读几块？",
+      "answer": "16块。",
+      "solution_steps": [
+        "16块。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS05-002-02",
+      "knowledge_id": "K-OS05-002",
+      "title": "K-OS05-002 计算例题",
+      "prompt": "记录64B，块4KB，第100条块号？",
+      "answer": "1（从0）。",
+      "solution_steps": [
+        "1（从0）。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS05-002-03",
+      "knowledge_id": "K-OS05-002",
+      "title": "K-OS05-002 计算例题",
+      "prompt": "同上，块内偏移？",
+      "answer": "2304。",
+      "solution_steps": [
+        "2304。"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS05-002-04",
+      "knowledge_id": "K-OS05-002",
+      "title": "K-OS05-002 索引例题",
+      "prompt": "索引不在内存，查一条几次I/O？",
+      "answer": "约2次。",
+      "solution_steps": [
+        "约2次。"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS05-002-05",
+      "knowledge_id": "K-OS05-002",
+      "title": "K-OS05-002 比较例题",
+      "prompt": "顺序/直接/索引适用场景？",
+      "answer": "全量/单条/按键。",
+      "solution_steps": [
+        "全量/单条/按键。"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS05-003-01",
+      "knowledge_id": "K-OS05-003",
+      "title": "K-OS05-003 计算例题",
+      "prompt": "路径/a/b/c，未缓存，几次目录I/O？",
+      "answer": "约4次。",
+      "solution_steps": [
+        "约4次。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS05-003-02",
+      "knowledge_id": "K-OS05-003",
+      "title": "K-OS05-003 计算例题",
+      "prompt": "1000项目录，线性平均查几项？",
+      "answer": "约500项。",
+      "solution_steps": [
+        "约500项。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS05-003-03",
+      "knowledge_id": "K-OS05-003",
+      "title": "K-OS05-003 计算例题",
+      "prompt": "哈希装填因子0.75，平均查找？",
+      "answer": "约1.4次。",
+      "solution_steps": [
+        "约1.4次。"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS05-003-04",
+      "knowledge_id": "K-OS05-003",
+      "title": "K-OS05-003 计算例题",
+      "prompt": "1000项，每块16项，目录几块？",
+      "answer": "63块。",
+      "solution_steps": [
+        "63块。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS05-003-05",
+      "knowledge_id": "K-OS05-003",
+      "title": "K-OS05-003 结构例题",
+      "prompt": "树形与无环图区别？",
+      "answer": "是否允许多父目录（禁环）。",
+      "solution_steps": [
+        "是否允许多父目录（禁环）。"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS05-004-01",
+      "knowledge_id": "K-OS05-004",
+      "title": "K-OS05-004 计算例题",
+      "prompt": "1000文件，FCB128B，块4KB，几块？",
+      "answer": "32块。",
+      "solution_steps": [
+        "32块。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS05-004-02",
+      "knowledge_id": "K-OS05-004",
+      "title": "K-OS05-004 计数例题",
+      "prompt": "链接2、打开3，何时释放？",
+      "answer": "两者都为0时。",
+      "solution_steps": [
+        "两者都为0时。"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS05-004-03",
+      "knowledge_id": "K-OS05-004",
+      "title": "K-OS05-004 计算例题",
+      "prompt": "路径3层，未缓存，open几次元数据I/O？",
+      "answer": "约5次（3目录+inode+FCB）。",
+      "solution_steps": [
+        "约5次（3目录+inode+FCB）。"
+      ],
+      "difficulty": "HARD",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS05-004-04",
+      "knowledge_id": "K-OS05-004",
+      "title": "K-OS05-004 概念例题",
+      "prompt": "FCB与inode关系？",
+      "answer": "抽象与实现，不能画等号。",
+      "solution_steps": [
+        "抽象与实现，不能画等号。"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS05-004-05",
+      "knowledge_id": "K-OS05-004",
+      "title": "K-OS05-004 概念例题",
+      "prompt": "rename改什么？",
+      "answer": "改目录项，不改FCB。",
+      "solution_steps": [
+        "改目录项，不改FCB。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    }
+  ]
+}

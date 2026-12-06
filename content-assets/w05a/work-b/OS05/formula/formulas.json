@@ -1,0 +1,376 @@
+{
+  "schema": "sw.formulas.v1",
+  "pack_id": "W05a-408-OS05",
+  "formulas": [
+    {
+      "label": "F-OS05-001",
+      "knowledge_id": "K-OS05-001",
+      "title": "定长记录地址",
+      "tex": "addr=base+i\\times L",
+      "variables": [
+        {
+          "symbol": "base",
+          "meaning": "首地址",
+          "unit": "字节"
+        },
+        {
+          "symbol": "i",
+          "meaning": "记录号",
+          "unit": "整数"
+        },
+        {
+          "symbol": "L",
+          "meaning": "记录长",
+          "unit": "字节"
+        }
+      ],
+      "conditions": "从0开始，定长。",
+      "derivation": "首地址加偏移。",
+      "example_refs": [
+        "E-OS05-001-01"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS05-001b",
+      "knowledge_id": "K-OS05-001",
+      "title": "记录号反算",
+      "tex": "i=(addr-base)/L",
+      "variables": [
+        {
+          "symbol": "addr",
+          "meaning": "地址",
+          "unit": "字节"
+        }
+      ],
+      "conditions": "整除。",
+      "derivation": "反解。",
+      "example_refs": [
+        "E-OS05-001-02"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS05-001c",
+      "knowledge_id": "K-OS05-001",
+      "title": "索引组定位",
+      "tex": "g=\\lfloor k/N\\rfloor",
+      "variables": [
+        {
+          "symbol": "k",
+          "meaning": "记录序号",
+          "unit": "整数"
+        },
+        {
+          "symbol": "N",
+          "meaning": "每组记录数",
+          "unit": "整数"
+        }
+      ],
+      "conditions": "分组连续。",
+      "derivation": "组号。",
+      "example_refs": [
+        "E-OS05-001-03"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS05-001d",
+      "knowledge_id": "K-OS05-001",
+      "title": "索引顺序平均查找",
+      "tex": "T\\approx\\log_2 m+N/2",
+      "variables": [
+        {
+          "symbol": "m",
+          "meaning": "索引项数",
+          "unit": "项"
+        },
+        {
+          "symbol": "N",
+          "meaning": "组内记录数",
+          "unit": "条"
+        }
+      ],
+      "conditions": "均匀分布。",
+      "derivation": "索引二分+组内顺序。",
+      "example_refs": [
+        "E-OS05-001-04"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS05-002",
+      "knowledge_id": "K-OS05-002",
+      "title": "顺序读块数",
+      "tex": "B=\\lceil N/R\\rceil",
+      "variables": [
+        {
+          "symbol": "N",
+          "meaning": "记录数",
+          "unit": "条"
+        },
+        {
+          "symbol": "R",
+          "meaning": "每块记录数",
+          "unit": "条"
+        }
+      ],
+      "conditions": "记录不跨块。",
+      "derivation": "向上取整。",
+      "example_refs": [
+        "E-OS05-002-01"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS05-002b",
+      "knowledge_id": "K-OS05-002",
+      "title": "记录块号",
+      "tex": "b=\\lfloor i\\times L/B\\rfloor",
+      "variables": [
+        {
+          "symbol": "i",
+          "meaning": "记录号",
+          "unit": "整数"
+        },
+        {
+          "symbol": "L",
+          "meaning": "记录长",
+          "unit": "字节"
+        },
+        {
+          "symbol": "B",
+          "meaning": "块大小",
+          "unit": "字节"
+        }
+      ],
+      "conditions": "从0开始。",
+      "derivation": "偏移除块大小。",
+      "example_refs": [
+        "E-OS05-002-02"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS05-002c",
+      "knowledge_id": "K-OS05-002",
+      "title": "块内偏移",
+      "tex": "o=(i\\times L)\\bmod B",
+      "variables": [
+        {
+          "symbol": "o",
+          "meaning": "块内偏移",
+          "unit": "字节"
+        }
+      ],
+      "conditions": "同左。",
+      "derivation": "取余。",
+      "example_refs": [
+        "E-OS05-002-03"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS05-002d",
+      "knowledge_id": "K-OS05-002",
+      "title": "索引访问I/O",
+      "tex": "I=I_{index}+I_{data}",
+      "variables": [
+        {
+          "symbol": "I_index",
+          "meaning": "索引I/O",
+          "unit": "次"
+        },
+        {
+          "symbol": "I_data",
+          "meaning": "数据I/O",
+          "unit": "次"
+        }
+      ],
+      "conditions": "索引在磁盘。",
+      "derivation": "两段相加。",
+      "example_refs": [
+        "E-OS05-002-04"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS05-003",
+      "knowledge_id": "K-OS05-003",
+      "title": "路径I/O",
+      "tex": "I\\approx d+1",
+      "variables": [
+        {
+          "symbol": "d",
+          "meaning": "目录深度",
+          "unit": "层"
+        }
+      ],
+      "conditions": "每级一块，未缓存。",
+      "derivation": "逐级加目标。",
+      "example_refs": [
+        "E-OS05-003-01"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS05-003b",
+      "knowledge_id": "K-OS05-003",
+      "title": "线性目录查找",
+      "tex": "T=(n+1)/2",
+      "variables": [
+        {
+          "symbol": "n",
+          "meaning": "目录项数",
+          "unit": "项"
+        }
+      ],
+      "conditions": "顺序扫描。",
+      "derivation": "平均一半。",
+      "example_refs": [
+        "E-OS05-003-02"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS05-003c",
+      "knowledge_id": "K-OS05-003",
+      "title": "哈希目录查找",
+      "tex": "T\\approx 1+\\alpha/2",
+      "variables": [
+        {
+          "symbol": "alpha",
+          "meaning": "装填因子",
+          "unit": "比例"
+        }
+      ],
+      "conditions": "均匀哈希。",
+      "derivation": "桶+链。",
+      "example_refs": [
+        "E-OS05-003-03"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS05-003d",
+      "knowledge_id": "K-OS05-003",
+      "title": "目录块数",
+      "tex": "B=\\lceil n/R\\rceil",
+      "variables": [
+        {
+          "symbol": "R",
+          "meaning": "每块目录项",
+          "unit": "项"
+        }
+      ],
+      "conditions": "定长项。",
+      "derivation": "向上取整。",
+      "example_refs": [
+        "E-OS05-003-04"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS05-004",
+      "knowledge_id": "K-OS05-004",
+      "title": "FCB块数",
+      "tex": "B=\\lceil n\\times S/B_{blk}\\rceil",
+      "variables": [
+        {
+          "symbol": "n",
+          "meaning": "文件数",
+          "unit": "个"
+        },
+        {
+          "symbol": "S",
+          "meaning": "FCB大小",
+          "unit": "字节"
+        },
+        {
+          "symbol": "B_blk",
+          "meaning": "块大小",
+          "unit": "字节"
+        }
+      ],
+      "conditions": "连续存放。",
+      "derivation": "总字节除块。",
+      "example_refs": [
+        "E-OS05-004-01"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS05-004b",
+      "knowledge_id": "K-OS05-004",
+      "title": "打开引用计数",
+      "tex": "R=R_{link}+R_{open}",
+      "variables": [
+        {
+          "symbol": "R_link",
+          "meaning": "链接计数",
+          "unit": "次"
+        },
+        {
+          "symbol": "R_open",
+          "meaning": "打开计数",
+          "unit": "次"
+        }
+      ],
+      "conditions": "释放需两者为0。",
+      "derivation": "两计数相加。",
+      "example_refs": [
+        "E-OS05-004-02"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS05-004c",
+      "knowledge_id": "K-OS05-004",
+      "title": "open元数据I/O",
+      "tex": "I=d+I_{inode}+I_{fcb}",
+      "variables": [
+        {
+          "symbol": "d",
+          "meaning": "目录深度",
+          "unit": "层"
+        }
+      ],
+      "conditions": "未缓存。",
+      "derivation": "目录+inode+FCB。",
+      "example_refs": [
+        "E-OS05-004-03"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{"card_id": "FC-OS05-001", "knowledge_id": "K-OS05-001", "front": "逻辑结构三类？", "back": "无结构/顺序/索引", "tags": ["OS05", "K-OS05-001"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS05-002", "knowledge_id": "K-OS05-001", "front": "定长记录地址？", "back": "base+i*L", "tags": ["OS05", "K-OS05-001"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS05-003", "knowledge_id": "K-OS05-001", "front": "索引顺序折中？", "back": "索引定位组+组内顺序", "tags": ["OS05", "K-OS05-001"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS05-004", "knowledge_id": "K-OS05-001", "front": "逻辑vs物理？", "back": "用户视图vs磁盘块", "tags": ["OS05", "K-OS05-001"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS05-005", "knowledge_id": "K-OS05-001", "front": "变长记录定位？", "back": "扫描或索引", "tags": ["OS05", "K-OS05-001"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS05-006", "knowledge_id": "K-OS05-001", "front": "索引表作用？", "back": "键→地址", "tags": ["OS05", "K-OS05-001"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS05-007", "knowledge_id": "K-OS05-001", "front": "记录编号起点？", "back": "先确认0/1", "tags": ["OS05", "K-OS05-001"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS05-008", "knowledge_id": "K-OS05-002", "front": "顺序访问代价？", "back": "N/R块", "tags": ["OS05", "K-OS05-002"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS05-009", "knowledge_id": "K-OS05-002", "front": "直接访问代价？", "back": "1块", "tags": ["OS05", "K-OS05-002"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS05-010", "knowledge_id": "K-OS05-002", "front": "索引访问代价？", "back": "索引+数据", "tags": ["OS05", "K-OS05-002"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS05-011", "knowledge_id": "K-OS05-002", "front": "块号公式？", "back": "floor(i*L/B)", "tags": ["OS05", "K-OS05-002"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS05-012", "knowledge_id": "K-OS05-002", "front": "块内偏移公式？", "back": "(i*L)%B", "tags": ["OS05", "K-OS05-002"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS05-013", "knowledge_id": "K-OS05-002", "front": "何时多读一块？", "back": "记录跨块", "tags": ["OS05", "K-OS05-002"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS05-014", "knowledge_id": "K-OS05-002", "front": "缓存影响？", "back": "命中则减I/O", "tags": ["OS05", "K-OS05-002"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS05-015", "knowledge_id": "K-OS05-003", "front": "目录项存什么？", "back": "名字+inode号", "tags": ["OS05", "K-OS05-003"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS05-016", "knowledge_id": "K-OS05-003", "front": "单级缺点？", "back": "重名/规模", "tags": ["OS05", "K-OS05-003"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS05-017", "knowledge_id": "K-OS05-003", "front": "树形优点？", "back": "分类/重名", "tags": ["OS05", "K-OS05-003"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS05-018", "knowledge_id": "K-OS05-003", "front": "无环图？", "back": "多父禁环", "tags": ["OS05", "K-OS05-003"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS05-019", "knowledge_id": "K-OS05-003", "front": "路径I/O？", "back": "d+1", "tags": ["OS05", "K-OS05-003"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS05-020", "knowledge_id": "K-OS05-003", "front": "线性vs哈希？", "back": "线性O(n)/哈希O(1)", "tags": ["OS05", "K-OS05-003"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS05-021", "knowledge_id": "K-OS05-003", "front": "符号链接？", "back": "存路径可跨FS", "tags": ["OS05", "K-OS05-003"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS05-022", "knowledge_id": "K-OS05-004", "front": "FCB四组字段？", "back": "标识/定位/属性/使用", "tags": ["OS05", "K-OS05-004"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS05-023", "knowledge_id": "K-OS05-004", "front": "FCB与inode？", "back": "抽象vs实现", "tags": ["OS05", "K-OS05-004"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS05-024", "knowledge_id": "K-OS05-004", "front": "三层表？", "back": "fd表/系统表/inode表", "tags": ["OS05", "K-OS05-004"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS05-025", "knowledge_id": "K-OS05-004", "front": "链接vs打开计数？", "back": "名字vs使用", "tags": ["OS05", "K-OS05-004"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS05-026", "knowledge_id": "K-OS05-004", "front": "删除打开文件？", "back": "close且链接0", "tags": ["OS05", "K-OS05-004"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS05-027", "knowledge_id": "K-OS05-004", "front": "rename改什么？", "back": "目录项", "tags": ["OS05", "K-OS05-004"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS05-028", "knowledge_id": "K-OS05-004", "front": "open步骤？", "back": "查目录→读FCB→建表", "tags": ["OS05", "K-OS05-004"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS05-029", "knowledge_id": "K-OS05-003", "front": "目录项会跨块吗？", "back": "可能，查找时读多块。", "tags": ["OS05"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS05-030", "knowledge_id": "K-OS05-004", "front": "内存FCB与磁盘FCB区别？", "back": "内存副本可能更新，磁盘持久化。", "tags": ["OS05"], "status": "DRAFT", "origin": "ORIGINAL"}
