@@ -1,0 +1,9 @@
+﻿clue_id,formula_name,knowledge_ids,expression_clue,variables_zh,source_ids,locator,status,note
+W29A-FC-001,几何级数,K-MA09-003,"∑aq^n=a/(1-q), |q|<1",a≠0,W29A-SRC-002,5.2,TEXT_VERIFIED,
+W29A-FC-002,p级数,K-MA09-003,∑1/n^p 收敛 iff p>1,p>0,W29A-SRC-003,5.3,TEXT_VERIFIED,
+W29A-FC-003,比值判别,K-MA09-004,ρ=lim|a_{n+1}/a_n|,极限存在,W29A-SRC-006,5.6,TEXT_VERIFIED,
+W29A-FC-004,根值判别,K-MA09-005,ρ=lim|a_n|^{1/n},极限存在,W29A-SRC-006,5.6,TEXT_VERIFIED,
+W29A-FC-005,幂级数收敛半径,K-MA09-008,R=1/lim|a_n|^{1/n},Cauchy-Hadamard,W29A-SRC-007,6.1,TEXT_VERIFIED,
+W29A-FC-006,Taylor级数,K-MA09-011,f(x)=∑f^{(n)}(a)/n! (x-a)^n,收敛区间内,W29A-SRC-009,6.3,TEXT_VERIFIED,
+W29A-FC-007,e^x展开,K-MA09-012,e^x=∑x^n/n!,全体实数,W29A-SRC-010,6.4,TEXT_VERIFIED,
+W29A-FC-008,Fourier系数,K-MA09-013,a_n=1/L∫_{-L}^{L}f(x)cos(nπx/L)dx,周期2L,W29A-SRC-011,11.2,TEXT_VERIFIED,
