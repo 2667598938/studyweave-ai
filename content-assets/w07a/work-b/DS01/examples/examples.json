@@ -1,0 +1,326 @@
+{
+  "schema": "sw.examples.v1",
+  "pack_id": "W07a-408-DS01",
+  "items": [
+    {
+      "example_id": "E-DS01-001-01",
+      "knowledge_id": "K-DS01-001",
+      "title": "K-DS01-001 计算例题",
+      "prompt": "3行4列学生表，元素与项各多少？",
+      "answer": "3元素，12项。",
+      "solution_steps": [
+        "3元素，12项。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-DS01-001-02",
+      "knowledge_id": "K-DS01-001",
+      "title": "K-DS01-001 计算例题",
+      "prompt": "40元素，每元素32B，总字节？",
+      "answer": "1280B。",
+      "solution_steps": [
+        "1280B。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-DS01-001-03",
+      "knowledge_id": "K-DS01-001",
+      "title": "K-DS01-001 判断例题",
+      "prompt": "数据项一定是物理最小单位？",
+      "answer": "不，逻辑层次。",
+      "solution_steps": [
+        "不，逻辑层次。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-DS01-001-04",
+      "knowledge_id": "K-DS01-001",
+      "title": "K-DS01-001 概念例题",
+      "prompt": "数据对象与数据区别？",
+      "answer": "同类元素集合 vs 泛称。",
+      "solution_steps": [
+        "同类元素集合 vs 泛称。"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-DS01-001-05",
+      "knowledge_id": "K-DS01-001",
+      "title": "K-DS01-001 计算例题",
+      "prompt": "100个复数，每元素2项，项数？",
+      "answer": "200。",
+      "solution_steps": [
+        "200。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-DS01-002-01",
+      "knowledge_id": "K-DS01-002",
+      "title": "K-DS01-002 计算例题",
+      "prompt": "3行4列，4B，base=1000，行优先A[2][3]？",
+      "answer": "1044。",
+      "solution_steps": [
+        "1044。"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-DS01-002-02",
+      "knowledge_id": "K-DS01-002",
+      "title": "K-DS01-002 计算例题",
+      "prompt": "同上列优先A[1][2]？",
+      "answer": "1020。",
+      "solution_steps": [
+        "1020。"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-DS01-002-03",
+      "knowledge_id": "K-DS01-002",
+      "title": "K-DS01-002 判断例题",
+      "prompt": "链表逻辑相邻等于物理相邻？",
+      "answer": "不等于。",
+      "solution_steps": [
+        "不等于。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-DS01-002-04",
+      "knowledge_id": "K-DS01-002",
+      "title": "K-DS01-002 计算例题",
+      "prompt": "1000结点，每结点2指针×8B，指针开销？",
+      "answer": "16000B。",
+      "solution_steps": [
+        "16000B。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-DS01-002-05",
+      "knowledge_id": "K-DS01-002",
+      "title": "K-DS01-002 概念例题",
+      "prompt": "顺序存储插入代价？",
+      "answer": "O(n)移动。",
+      "solution_steps": [
+        "O(n)移动。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-DS01-003-01",
+      "knowledge_id": "K-DS01-003",
+      "title": "K-DS01-003 判断例题",
+      "prompt": "ADT包含数组或链表选择？",
+      "answer": "不包含。",
+      "solution_steps": [
+        "不包含。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-DS01-003-02",
+      "knowledge_id": "K-DS01-003",
+      "title": "K-DS01-003 计算例题",
+      "prompt": "查询权重0.8代价1，更新0.2代价5，加权？",
+      "answer": "1.8。",
+      "solution_steps": [
+        "1.8。"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-DS01-003-03",
+      "knowledge_id": "K-DS01-003",
+      "title": "K-DS01-003 计算例题",
+      "prompt": "规范10操作，实现8个，覆盖率？",
+      "answer": "0.8。",
+      "solution_steps": [
+        "0.8。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-DS01-003-04",
+      "knowledge_id": "K-DS01-003",
+      "title": "K-DS01-003 概念例题",
+      "prompt": "ADT三元组是什么？",
+      "answer": "(D,S,P)。",
+      "solution_steps": [
+        "(D,S,P)。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-DS01-003-05",
+      "knowledge_id": "K-DS01-003",
+      "title": "K-DS01-003 概念例题",
+      "prompt": "ADT与类的关系？",
+      "answer": "规范vs实现。",
+      "solution_steps": [
+        "规范vs实现。"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-DS01-004-01",
+      "knowledge_id": "K-DS01-004",
+      "title": "K-DS01-004 计算例题",
+      "prompt": "T(n)=3n+5，上界O？",
+      "answer": "O(n)。",
+      "solution_steps": [
+        "O(n)。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-DS01-004-02",
+      "knowledge_id": "K-DS01-004",
+      "title": "K-DS01-004 概念例题",
+      "prompt": "有穷性两个有限？",
+      "answer": "步数与每步时间。",
+      "solution_steps": [
+        "步数与每步时间。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-DS01-004-03",
+      "knowledge_id": "K-DS01-004",
+      "title": "K-DS01-004 判断例题",
+      "prompt": "算法必须有输入？",
+      "answer": "不，可零输入。",
+      "solution_steps": [
+        "不，可零输入。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-DS01-004-04",
+      "knowledge_id": "K-DS01-004",
+      "title": "K-DS01-004 计算例题",
+      "prompt": "20用例通过18，覆盖率？",
+      "answer": "0.9。",
+      "solution_steps": [
+        "0.9。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-DS01-004-05",
+      "knowledge_id": "K-DS01-004",
+      "title": "K-DS01-004 概念例题",
+      "prompt": "程序一定是算法？",
+      "answer": "不。",
+      "solution_steps": [
+        "不。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    }
+  ]
+}

@@ -1,0 +1,476 @@
+{
+  "schema": "sw.formulas.v1",
+  "pack_id": "W07a-408-DS01",
+  "formulas": [
+    {
+      "label": "F-DS01-001",
+      "knowledge_id": "K-DS01-001",
+      "title": "数据项总数（等长字段）",
+      "tex": "I=E\\cdot F",
+      "variables": [
+        {
+          "symbol": "E",
+          "meaning": "元素数",
+          "unit": "个"
+        },
+        {
+          "symbol": "F",
+          "meaning": "每元素字段数",
+          "unit": "个"
+        },
+        {
+          "symbol": "I",
+          "meaning": "数据项总数",
+          "unit": "个"
+        }
+      ],
+      "conditions": "各元素字段数相同。",
+      "derivation": "元素数乘字段数。",
+      "example_refs": [
+        "E-DS01-001-01"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-DS01-001b",
+      "knowledge_id": "K-DS01-001",
+      "title": "数据项总数（不等长字段）",
+      "tex": "I=\\sum_{i=1}^{E}F_i",
+      "variables": [
+        {
+          "symbol": "E",
+          "meaning": "元素数",
+          "unit": "个"
+        },
+        {
+          "symbol": "F_i",
+          "meaning": "第i元素字段数",
+          "unit": "个"
+        },
+        {
+          "symbol": "I",
+          "meaning": "数据项总数",
+          "unit": "个"
+        }
+      ],
+      "conditions": "字段数可变。",
+      "derivation": "逐元素求和。",
+      "example_refs": [
+        "E-DS01-001-01"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-DS01-001c",
+      "knowledge_id": "K-DS01-001",
+      "title": "数据元素存储量",
+      "tex": "S=E\\cdot s",
+      "variables": [
+        {
+          "symbol": "E",
+          "meaning": "元素数",
+          "unit": "个"
+        },
+        {
+          "symbol": "s",
+          "meaning": "单元素字节",
+          "unit": "B"
+        },
+        {
+          "symbol": "S",
+          "meaning": "总字节",
+          "unit": "B"
+        }
+      ],
+      "conditions": "等长元素、无填充。",
+      "derivation": "元素数乘元素大小。",
+      "example_refs": [
+        "E-DS01-001-02"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-DS01-001d",
+      "knowledge_id": "K-DS01-001",
+      "title": "字段密度",
+      "tex": "\\rho=F/s",
+      "variables": [
+        {
+          "symbol": "F",
+          "meaning": "字段数",
+          "unit": "个"
+        },
+        {
+          "symbol": "s",
+          "meaning": "元素字节",
+          "unit": "B"
+        },
+        {
+          "symbol": "rho",
+          "meaning": "字段/字节",
+          "unit": "个/B"
+        }
+      ],
+      "conditions": "等长字段。",
+      "derivation": "字段数除以元素字节。",
+      "example_refs": [
+        "E-DS01-001-03"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-DS01-002",
+      "knowledge_id": "K-DS01-002",
+      "title": "行优先地址",
+      "tex": "Loc(i,j)=base+(i\\cdot n+j)\\cdot L",
+      "variables": [
+        {
+          "symbol": "base",
+          "meaning": "首地址",
+          "unit": "地址"
+        },
+        {
+          "symbol": "i",
+          "meaning": "行下标",
+          "unit": ""
+        },
+        {
+          "symbol": "j",
+          "meaning": "列下标",
+          "unit": ""
+        },
+        {
+          "symbol": "n",
+          "meaning": "列数",
+          "unit": ""
+        },
+        {
+          "symbol": "L",
+          "meaning": "元素字节",
+          "unit": "B"
+        }
+      ],
+      "conditions": "下标从0开始、行优先。",
+      "derivation": "行偏移乘列数加列偏移。",
+      "example_refs": [
+        "E-DS01-002-01"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-DS01-002b",
+      "knowledge_id": "K-DS01-002",
+      "title": "列优先地址",
+      "tex": "Loc(i,j)=base+(j\\cdot m+i)\\cdot L",
+      "variables": [
+        {
+          "symbol": "m",
+          "meaning": "行数",
+          "unit": ""
+        },
+        {
+          "symbol": "i",
+          "meaning": "行下标",
+          "unit": ""
+        },
+        {
+          "symbol": "j",
+          "meaning": "列下标",
+          "unit": ""
+        },
+        {
+          "symbol": "L",
+          "meaning": "元素字节",
+          "unit": "B"
+        }
+      ],
+      "conditions": "下标从0开始、列优先。",
+      "derivation": "列偏移乘行数加行偏移。",
+      "example_refs": [
+        "E-DS01-002-02"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-DS01-002c",
+      "knowledge_id": "K-DS01-002",
+      "title": "顺序表随机访问偏移",
+      "tex": "offset_i=i\\cdot L",
+      "variables": [
+        {
+          "symbol": "i",
+          "meaning": "下标",
+          "unit": ""
+        },
+        {
+          "symbol": "L",
+          "meaning": "元素字节",
+          "unit": "B"
+        },
+        {
+          "symbol": "offset_i",
+          "meaning": "偏移",
+          "unit": "B"
+        }
+      ],
+      "conditions": "等长元素、连续空间。",
+      "derivation": "下标乘元素大小。",
+      "example_refs": [
+        "E-DS01-002-03"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-DS01-002d",
+      "knowledge_id": "K-DS01-002",
+      "title": "链式存储指针开销",
+      "tex": "P=E\\cdot p",
+      "variables": [
+        {
+          "symbol": "E",
+          "meaning": "结点数",
+          "unit": "个"
+        },
+        {
+          "symbol": "p",
+          "meaning": "每结点指针字节",
+          "unit": "B"
+        },
+        {
+          "symbol": "P",
+          "meaning": "指针总开销",
+          "unit": "B"
+        }
+      ],
+      "conditions": "每结点固定指针数。",
+      "derivation": "结点数乘指针大小。",
+      "example_refs": [
+        "E-DS01-002-04"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-DS01-003",
+      "knowledge_id": "K-DS01-003",
+      "title": "ADT容量不变式",
+      "tex": "0\\le n\\le N",
+      "variables": [
+        {
+          "symbol": "n",
+          "meaning": "当前元素数",
+          "unit": "个"
+        },
+        {
+          "symbol": "N",
+          "meaning": "容量",
+          "unit": "个"
+        }
+      ],
+      "conditions": "固定容量实现。",
+      "derivation": "空到满的合法区间。",
+      "example_refs": [
+        "E-DS01-003-01"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-DS01-003b",
+      "knowledge_id": "K-DS01-003",
+      "title": "操作加权成本",
+      "tex": "C=\\sum_i w_i c_i",
+      "variables": [
+        {
+          "symbol": "w_i",
+          "meaning": "操作权重",
+          "unit": ""
+        },
+        {
+          "symbol": "c_i",
+          "meaning": "单次代价",
+          "unit": ""
+        },
+        {
+          "symbol": "C",
+          "meaning": "总代价",
+          "unit": ""
+        }
+      ],
+      "conditions": "权重归一。",
+      "derivation": "加权求和。",
+      "example_refs": [
+        "E-DS01-003-02"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-DS01-003c",
+      "knowledge_id": "K-DS01-003",
+      "title": "接口实现覆盖率",
+      "tex": "cov=|P_{impl}|/|P_{spec}|",
+      "variables": [
+        {
+          "symbol": "P_impl",
+          "meaning": "已实现操作",
+          "unit": "个"
+        },
+        {
+          "symbol": "P_spec",
+          "meaning": "规范操作",
+          "unit": "个"
+        },
+        {
+          "symbol": "cov",
+          "meaning": "覆盖率",
+          "unit": ""
+        }
+      ],
+      "conditions": "规范操作非空。",
+      "derivation": "已实现数除以规范数。",
+      "example_refs": [
+        "E-DS01-003-03"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-DS01-004",
+      "knowledge_id": "K-DS01-004",
+      "title": "算法步数上界",
+      "tex": "T(n)\\le c\\cdot g(n)",
+      "variables": [
+        {
+          "symbol": "T(n)",
+          "meaning": "步数",
+          "unit": "步"
+        },
+        {
+          "symbol": "c",
+          "meaning": "常数",
+          "unit": ""
+        },
+        {
+          "symbol": "g(n)",
+          "meaning": "增长函数",
+          "unit": ""
+        }
+      ],
+      "conditions": "对所有合法输入。",
+      "derivation": "存在常数上界。",
+      "example_refs": [
+        "E-DS01-004-01"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-DS01-004b",
+      "knowledge_id": "K-DS01-004",
+      "title": "终止变式递减",
+      "tex": "V_{k+1}<V_k,\\quad V_k\\ge0",
+      "variables": [
+        {
+          "symbol": "V_k",
+          "meaning": "第k步变式",
+          "unit": ""
+        },
+        {
+          "symbol": "k",
+          "meaning": "步数",
+          "unit": ""
+        }
+      ],
+      "conditions": "整数值变式。",
+      "derivation": "严格递减且有下界。",
+      "example_refs": [
+        "E-DS01-004-02"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-DS01-004c",
+      "knowledge_id": "K-DS01-004",
+      "title": "输入输出关系",
+      "tex": "y=f(x),\\quad x\\in D",
+      "variables": [
+        {
+          "symbol": "x",
+          "meaning": "输入",
+          "unit": ""
+        },
+        {
+          "symbol": "y",
+          "meaning": "输出",
+          "unit": ""
+        },
+        {
+          "symbol": "D",
+          "meaning": "输入域",
+          "unit": ""
+        }
+      ],
+      "conditions": "确定性算法。",
+      "derivation": "输出由输入唯一确定。",
+      "example_refs": [
+        "E-DS01-004-03"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-DS01-004d",
+      "knowledge_id": "K-DS01-004",
+      "title": "判定用例覆盖",
+      "tex": "cov=|C_{pass}|/|C_{all}|",
+      "variables": [
+        {
+          "symbol": "C_pass",
+          "meaning": "通过用例",
+          "unit": "个"
+        },
+        {
+          "symbol": "C_all",
+          "meaning": "全部用例",
+          "unit": "个"
+        },
+        {
+          "symbol": "cov",
+          "meaning": "覆盖率",
+          "unit": ""
+        }
+      ],
+      "conditions": "用例集合明确。",
+      "derivation": "通过数除以总数。",
+      "example_refs": [
+        "E-DS01-004-04"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    }
+  ]
+}
