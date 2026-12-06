@@ -1,0 +1,10 @@
+# NET05 目录问题台账
+
+- **W18A-ISS-01** [SCOPE] W18按03A推断为NET05；无路线表。（OPEN）
+- **W18A-ISS-02** [SOURCE] 2027正式原件未取得。（OPEN）
+- **W18A-ISS-03** [CATALOG] 2027 NET05 3个叶子条目；03A 14个候选。（OPEN）
+- **W18A-ISS-04** [CATALOG] B01仅端口1候选，PARTIAL。（OPEN）
+- **W18A-ISS-05** [CATALOG] B02 UDP仅1候选。（OPEN）
+- **W18A-ISS-06** [GITHUB] SSHeRun第5章笔记作社区来源（Apache-2.0，commit 29ce2c0）。（OPEN）
+- **W18A-ISS-07** [EXAM] 2025 Q38、2024 Q38/Q39共3题。（OPEN）
+- **W18A-ISS-08** [RIGHTS] GitHub Apache-2.0；教材正文未取得。（OPEN）

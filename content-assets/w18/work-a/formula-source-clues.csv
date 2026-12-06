@@ -1,0 +1,3 @@
+﻿clue_id,formula_name,knowledge_ids,expression_clue,variables_zh,source_ids,locator,status,note
+W18A-FC-001,UDP长度,K-NET05-002,UDP长度 = 首部8B + 数据长度,长度字段16位,W18A-SRC-001,第5章 运输层,TEXT_VERIFIED,
+W18A-FC-002,有效窗口,K-NET05-010,"发送窗口 = min(拥塞窗口, 接收窗口)",流量与拥塞共同限制,W18A-SRC-001,第5章 运输层,TEXT_VERIFIED,
