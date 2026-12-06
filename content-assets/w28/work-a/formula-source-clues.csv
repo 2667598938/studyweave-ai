@@ -1,0 +1,9 @@
+﻿clue_id,formula_name,knowledge_ids,expression_clue,variables_zh,source_ids,locator,status,note
+W28A-FC-001,柱坐标体积元,K-MA08-002,dV=r dz dr dθ,r≥0,W28A-SRC-002,5.5,TEXT_VERIFIED,
+W28A-FC-002,球坐标体积元,K-MA08-003,dV=ρ² sinφ dρ dφ dθ,ρ≥0,W28A-SRC-002,5.5,TEXT_VERIFIED,
+W28A-FC-003,第一类曲线积分,K-MA08-004,∫L f ds,L光滑,W28A-SRC-004,6.2,TEXT_VERIFIED,
+W28A-FC-004,Green公式,K-MA08-006,∮L Pdx+Qdy=∬D(Qx-Py)dA,L正向,W28A-SRC-006,6.4,TEXT_VERIFIED,
+W28A-FC-005,Gauss公式,K-MA08-010,∯S F·n dS=∭V divF dV,S外侧,W28A-SRC-010,6.8,TEXT_VERIFIED,
+W28A-FC-006,Stokes公式,K-MA08-011,∮C F·dr=∬S curlF·n dS,右手法则,W28A-SRC-009,6.7,TEXT_VERIFIED,
+W28A-FC-007,散度,K-MA08-012,div F=∂P/∂x+∂Q/∂y+∂R/∂z,三维,W28A-SRC-007,6.5,TEXT_VERIFIED,
+W28A-FC-008,旋度,K-MA08-013,curl F=∇×F,三维,W28A-SRC-007,6.5,TEXT_VERIFIED,
