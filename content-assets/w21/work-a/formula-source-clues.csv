@@ -1,0 +1,7 @@
+﻿clue_id,formula_name,knowledge_ids,expression_clue,variables_zh,source_ids,locator,status,note
+W21A-FC-001,重要极限1,K-MA01-013,lim_{x→0} sin x / x = 1,x→0,W21A-SRC-002,2.3,TEXT_VERIFIED,
+W21A-FC-002,重要极限2,K-MA01-013,lim_{x→∞}(1+1/x)^x=e,x→∞,W21A-SRC-002,2.3,TEXT_VERIFIED,
+W21A-FC-003,夹逼,K-MA01-011,"g≤f≤h, lim g=lim h=A ⇒ lim f=A",同一趋向下,W21A-SRC-002,2.3,TEXT_VERIFIED,
+W21A-FC-004,连续,K-MA01-014,lim_{x→x0}f(x)=f(x0),x0在定义域,W21A-SRC-003,2.4,TEXT_VERIFIED,
+W21A-FC-005,介值定理,K-MA01-016,"f∈C[a,b], f(a)≠f(b) ⇒ 取遍中间值",闭区间连续,W21A-SRC-003,2.4,TEXT_VERIFIED,
+W21A-FC-006,最值定理,K-MA01-016,"f∈C[a,b] ⇒ 有最大值/最小值",闭区间连续,W21A-SRC-003,2.4,TEXT_VERIFIED,
