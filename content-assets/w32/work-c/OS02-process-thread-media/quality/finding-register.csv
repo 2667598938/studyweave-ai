@@ -1,0 +1,5 @@
+﻿finding_id,severity,area,finding,evidence,action
+F-OS02-MEDIA4-01,P1,IMPLEMENTATION,001/003/005 三套动画与实验已实现，6 页自包含。,media/*.html,仍需视觉与学科评审
+F-OS02-MEDIA4-02,P1,SEMANTICS,003 的 8 个进程是“当前进程数”，不是历史创建总数；页面已区分当前/新增/printf。,AN-OS02-003.html,评审时确认口径
+F-OS02-MEDIA4-03,P1,QA,仅静态截图；未做 1024 格/8 线程/大数极端输入的交互测试。,quality/visual-validation.json,补交互/边界测试
+F-OS02-MEDIA4-04,P0,COVERAGE,OS02 媒体覆盖 10/15；011–015 仍无媒体实现。,quality/media-coverage.csv,W33 补 011–015

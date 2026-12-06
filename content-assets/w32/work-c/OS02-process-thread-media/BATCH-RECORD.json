@@ -1,0 +1,54 @@
+{
+ "schema": "studyweave-batch-record/v1",
+ "batch": "W32",
+ "subject": "OS02-process-thread-media",
+ "scope": "K-OS02-001/003/005",
+ "producer": "Doubao-Work-C",
+ "base_commit": "08449e5cb1e7a3bd33598e3d66a16cf44fdaaff6",
+ "branch": "content/w32-c-os02-process-thread-media",
+ "delivery_root": "content-assets/w32/work-c/OS02-process-thread-media",
+ "file_count_manifest": 0,
+ "total_bytes_manifest": 0,
+ "actual_quantities": {
+  "media_pages": 6,
+  "index_pages": 2,
+  "animations": 3,
+  "experiments": 3,
+  "screenshots": 6,
+  "checks": 19,
+  "media_points_implemented": 10,
+  "chapter_points": 15,
+  "media_points_remaining": 5
+ },
+ "completed_tasks": [
+  "001 动画/实验",
+  "003 动画/实验",
+  "005 动画/实验",
+  "全章索引 10/15"
+ ],
+ "unfinished_tasks": [
+  "交互测试",
+  "移动端",
+  "评审",
+  "011–015 媒体",
+  "视频导出"
+ ],
+ "pending_review": [
+  "6 页",
+  "4 条发现",
+  "18 项校验"
+ ],
+ "dependency_gaps": [
+  "未评审",
+  "未试测",
+  "跨分支索引"
+ ],
+ "validation": {
+  "file": "quality/visual-validation.json",
+  "total": 19,
+  "passed": 19,
+  "failed": 0
+ },
+ "status": "MEDIA_PILOT_IMPLEMENTED / STATIC_VALIDATED / NOT_REVIEWED / NOT_IMPORTABLE",
+ "next_batch": "W33：OS02 011–015 媒体收口"
+}
