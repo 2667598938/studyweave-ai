@@ -1,0 +1,172 @@
+{
+ "schema": "w29-os02-context-media/v1",
+ "pages": [
+  {
+   "page": "AN-OS02-006.html",
+   "bytes": 21103,
+   "script": true,
+   "node_check": true,
+   "external_refs": false,
+   "status": "PASS"
+  },
+  {
+   "page": "AN-OS02-007.html",
+   "bytes": 19258,
+   "script": true,
+   "node_check": true,
+   "external_refs": false,
+   "status": "PASS"
+  },
+  {
+   "page": "EX-OS02-006.html",
+   "bytes": 14586,
+   "script": true,
+   "node_check": true,
+   "external_refs": false,
+   "status": "PASS"
+  },
+  {
+   "page": "EX-OS02-007.html",
+   "bytes": 14860,
+   "script": true,
+   "node_check": true,
+   "external_refs": false,
+   "status": "PASS"
+  },
+  {
+   "page": "index.html",
+   "bytes": 12136,
+   "script": false,
+   "node_check": true,
+   "external_refs": false,
+   "status": "PASS"
+  }
+ ],
+ "screenshots": [
+  {
+   "file": "quality/screenshots/AN-OS02-006.png",
+   "width": 1440,
+   "height": 1000,
+   "bytes": 98480,
+   "mean": 243.0,
+   "std": 24.0,
+   "nonblank": true
+  },
+  {
+   "file": "quality/screenshots/AN-OS02-007.png",
+   "width": 1440,
+   "height": 1000,
+   "bytes": 90433,
+   "mean": 243.2,
+   "std": 23.9,
+   "nonblank": true
+  },
+  {
+   "file": "quality/screenshots/EX-OS02-006.png",
+   "width": 1440,
+   "height": 1000,
+   "bytes": 82392,
+   "mean": 244.5,
+   "std": 20.6,
+   "nonblank": true
+  },
+  {
+   "file": "quality/screenshots/EX-OS02-007.png",
+   "width": 1440,
+   "height": 1000,
+   "bytes": 77103,
+   "mean": 244.0,
+   "std": 23.6,
+   "nonblank": true
+  }
+ ],
+ "checks": [
+  {
+   "check_id": "PAGES4",
+   "description": "4 个媒体页 + 1 索引",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "AN2",
+   "description": "2 个动画",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "EX2",
+   "description": "2 个实验",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "NODE",
+   "description": "所有脚本 node --check 通过",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "EXT",
+   "description": "无外部依赖/请求",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "SHOTS",
+   "description": "4 张 1440×1000 截图",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "NONBLANK",
+   "description": "截图非空白",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "U80",
+   "description": "006 U=80%",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "ETA20",
+   "description": "006 eta=20%",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "QMIN4",
+   "description": "006 c=.2 alpha5% -> 4",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "U85",
+   "description": "007 U=85%",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "X03",
+   "description": "007 X=.3",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "UE80",
+   "description": "007 Ueff=80%",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "MAIN",
+   "description": "main 未修改",
+   "result": "PASS",
+   "detail": ""
+  }
+ ],
+ "pass": 14,
+ "fail": 0,
+ "status": "MEDIA_PILOT_IMPLEMENTED / STATIC_VALIDATED / NOT_REVIEWED / NOT_IMPORTABLE"
+}

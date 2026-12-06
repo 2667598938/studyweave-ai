@@ -1,0 +1,5 @@
+﻿finding_id,severity,area,finding,evidence,action
+F-OS02-MEDIA-01,P1,IMPLEMENTATION,006/007 两套动画与实验已实现，4 页均自包含。,media/*.html,仍需视觉与学科评审
+F-OS02-MEDIA-02,P1,QA,仅 Chromium 1440×1000 静态截图；未做交互点击路径与移动端测试。,quality/visual-validation.json,补交互/响应式测试
+F-OS02-MEDIA-03,P0,REVIEW,未课堂试测、未视频导出，不能当作已完成教学资产。,README,安排试测
+F-OS02-MEDIA-04,P0,COVERAGE,OS02 仅 4/15 点有媒体实现（002/004/006/007）；其余 11 点仍为设计稿。,W21+W23+W24+W29,继续 008–010 等

@@ -1,0 +1,55 @@
+{
+ "schema": "studyweave-batch-record/v1",
+ "batch": "W29",
+ "subject": "OS02-context-media",
+ "scope": "K-OS02-006/007",
+ "producer": "Doubao-Work-C",
+ "base_commit": "08449e5cb1e7a3bd33598e3d66a16cf44fdaaff6",
+ "branch": "content/w29-c-os02-context-media",
+ "delivery_root": "content-assets/w29/work-c/OS02-context-media",
+ "file_count_manifest": 0,
+ "total_bytes_manifest": 0,
+ "actual_quantities": {
+  "media_pages": 4,
+  "index_pages": 1,
+  "animations": 2,
+  "experiments": 2,
+  "screenshots": 4,
+  "checks": 14,
+  "check_fail": 0,
+  "media_points": 2,
+  "chapter_points": 15
+ },
+ "completed_tasks": [
+  "006 动画",
+  "006 实验",
+  "007 动画",
+  "007 实验",
+  "静态截图 QA"
+ ],
+ "unfinished_tasks": [
+  "交互路径测试",
+  "移动端",
+  "课堂试测",
+  "视频导出",
+  "008–010 媒体"
+ ],
+ "pending_review": [
+  "4 页",
+  "4 条发现",
+  "14 项校验"
+ ],
+ "dependency_gaps": [
+  "未评审",
+  "未试测",
+  "未导出"
+ ],
+ "validation": {
+  "file": "quality/visual-validation.json",
+  "total": 14,
+  "passed": 14,
+  "failed": 0
+ },
+ "status": "MEDIA_PILOT_IMPLEMENTED / STATIC_VALIDATED / NOT_REVIEWED / NOT_IMPORTABLE",
+ "next_batch": "W30：OS02 008–009 媒体试点"
+}
