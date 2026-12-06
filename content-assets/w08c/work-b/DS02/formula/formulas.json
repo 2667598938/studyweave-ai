@@ -1,0 +1,381 @@
+{
+  "schema": "sw.formulas.v1",
+  "pack_id": "W08c-408-DS02",
+  "formulas": [
+    {
+      "label": "F-DS02-009",
+      "knowledge_id": "K-DS02-009",
+      "title": "静态结点大小",
+      "tex": "S_{node}=s_{data}+s_{idx}+pad",
+      "variables": [
+        {
+          "symbol": "s_data",
+          "meaning": "数据域",
+          "unit": "B"
+        },
+        {
+          "symbol": "s_idx",
+          "meaning": "下标域",
+          "unit": "B"
+        },
+        {
+          "symbol": "pad",
+          "meaning": "对齐",
+          "unit": "B"
+        }
+      ],
+      "conditions": "下标用int。",
+      "derivation": "data加int加对齐。",
+      "example_refs": [
+        "E-DS02-009-01"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-DS02-009b",
+      "knowledge_id": "K-DS02-009",
+      "title": "NULL约定",
+      "tex": "next=0\\ \\Leftrightarrow\\ NULL",
+      "variables": [
+        {
+          "symbol": "next",
+          "meaning": "下标域",
+          "unit": ""
+        }
+      ],
+      "conditions": "0为NULL，下标1..M-1存结点。",
+      "derivation": "0保留为空。",
+      "example_refs": [
+        "E-DS02-009-02"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-DS02-009c",
+      "knowledge_id": "K-DS02-009",
+      "title": "按位查找",
+      "tex": "T_{get}(i)=O(i)",
+      "variables": [
+        {
+          "symbol": "i",
+          "meaning": "位置",
+          "unit": ""
+        },
+        {
+          "symbol": "T_get",
+          "meaning": "查找时间",
+          "unit": ""
+        }
+      ],
+      "conditions": "从head沿next走i步。",
+      "derivation": "不能地址随机访问。",
+      "example_refs": [
+        "E-DS02-009-03"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-DS02-009d",
+      "knowledge_id": "K-DS02-009",
+      "title": "备用链分配",
+      "tex": "T_{alloc}=O(1)",
+      "variables": [
+        {
+          "symbol": "T_alloc",
+          "meaning": "分配时间",
+          "unit": ""
+        }
+      ],
+      "conditions": "avail非空。",
+      "derivation": "取avail头并前移。",
+      "example_refs": [
+        "E-DS02-009-04"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-DS02-010",
+      "knowledge_id": "K-DS02-010",
+      "title": "合并时间",
+      "tex": "T_{merge}(n,m)=O(n+m)",
+      "variables": [
+        {
+          "symbol": "n",
+          "meaning": "表A长",
+          "unit": "个"
+        },
+        {
+          "symbol": "m",
+          "meaning": "表B长",
+          "unit": "个"
+        }
+      ],
+      "conditions": "两表有序。",
+      "derivation": "每步取一个，共n+m。",
+      "example_refs": [
+        "E-DS02-010-01"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-DS02-010b",
+      "knowledge_id": "K-DS02-010",
+      "title": "最坏比较",
+      "tex": "C_{max}=n+m-1",
+      "variables": [
+        {
+          "symbol": "n",
+          "meaning": "表A长",
+          "unit": "个"
+        },
+        {
+          "symbol": "m",
+          "meaning": "表B长",
+          "unit": "个"
+        },
+        {
+          "symbol": "C_max",
+          "meaning": "比较次数",
+          "unit": "次"
+        }
+      ],
+      "conditions": "两表非空。",
+      "derivation": "最后剩一个不再比较。",
+      "example_refs": [
+        "E-DS02-010-02"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-DS02-010c",
+      "knowledge_id": "K-DS02-010",
+      "title": "新数组空间",
+      "tex": "S_{aux}=O(n+m)",
+      "variables": [
+        {
+          "symbol": "n",
+          "meaning": "表A长",
+          "unit": "个"
+        },
+        {
+          "symbol": "m",
+          "meaning": "表B长",
+          "unit": "个"
+        }
+      ],
+      "conditions": "新建C数组。",
+      "derivation": "C存n+m个元素。",
+      "example_refs": [
+        "E-DS02-010-03"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-DS02-010d",
+      "knowledge_id": "K-DS02-010",
+      "title": "原地空间",
+      "tex": "S_{aux}=O(1)",
+      "variables": [
+        {
+          "symbol": "S_aux",
+          "meaning": "辅助空间",
+          "unit": "B"
+        }
+      ],
+      "conditions": "A容量足够，从后往前。",
+      "derivation": "只用i/j/k。",
+      "example_refs": [
+        "E-DS02-010-04"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-DS02-011",
+      "knowledge_id": "K-DS02-011",
+      "title": "三指针反转",
+      "tex": "next=c.next;\\ c.next=p;\\ p=c;\\ c=next",
+      "variables": [
+        {
+          "symbol": "p",
+          "meaning": "已逆置头",
+          "unit": ""
+        },
+        {
+          "symbol": "c",
+          "meaning": "当前",
+          "unit": ""
+        },
+        {
+          "symbol": "next",
+          "meaning": "暂存后继",
+          "unit": ""
+        }
+      ],
+      "conditions": "c非空。",
+      "derivation": "存反移移。",
+      "example_refs": [
+        "E-DS02-011-01"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-DS02-011b",
+      "knowledge_id": "K-DS02-011",
+      "title": "逆置时间",
+      "tex": "T_{rev}(n)=O(n)",
+      "variables": [
+        {
+          "symbol": "n",
+          "meaning": "结点数",
+          "unit": "个"
+        }
+      ],
+      "conditions": "每个结点一次。",
+      "derivation": "线性遍历。",
+      "example_refs": [
+        "E-DS02-011-02"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-DS02-011c",
+      "knowledge_id": "K-DS02-011",
+      "title": "迭代空间",
+      "tex": "S_{iter}=O(1)",
+      "variables": [
+        {
+          "symbol": "S_iter",
+          "meaning": "辅助空间",
+          "unit": "B"
+        }
+      ],
+      "conditions": "三指针。",
+      "derivation": "不新建结点。",
+      "example_refs": [
+        "E-DS02-011-03"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-DS02-012",
+      "knowledge_id": "K-DS02-012",
+      "title": "相对速度",
+      "tex": "v_{rel}=2-1=1",
+      "variables": [
+        {
+          "symbol": "v_rel",
+          "meaning": "每轮缩短距离",
+          "unit": "步"
+        }
+      ],
+      "conditions": "slow 1步，fast 2步。",
+      "derivation": "同向速度差。",
+      "example_refs": [
+        "E-DS02-012-01"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-DS02-012b",
+      "knowledge_id": "K-DS02-012",
+      "title": "相遇等式",
+      "tex": "x+y=kc",
+      "variables": [
+        {
+          "symbol": "x",
+          "meaning": "头到入口",
+          "unit": "步"
+        },
+        {
+          "symbol": "y",
+          "meaning": "入口到相遇",
+          "unit": "步"
+        },
+        {
+          "symbol": "c",
+          "meaning": "环长",
+          "unit": "步"
+        },
+        {
+          "symbol": "k",
+          "meaning": "圈数",
+          "unit": ""
+        }
+      ],
+      "conditions": "fast=2slow。",
+      "derivation": "2(x+y)=x+y+kc。",
+      "example_refs": [
+        "E-DS02-012-02"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-DS02-012c",
+      "knowledge_id": "K-DS02-012",
+      "title": "中点步数",
+      "tex": "slow\\ 走\\ \\lfloor n/2\\rfloor\\ 步",
+      "variables": [
+        {
+          "symbol": "n",
+          "meaning": "结点数",
+          "unit": "个"
+        }
+      ],
+      "conditions": "都从head，fast两步。",
+      "derivation": "fast到尾时slow在中。",
+      "example_refs": [
+        "E-DS02-012-03"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-DS02-012d",
+      "knowledge_id": "K-DS02-012",
+      "title": "倒数第k",
+      "tex": "fast\\ 先走\\ k\\ 步",
+      "variables": [
+        {
+          "symbol": "k",
+          "meaning": "倒数位置",
+          "unit": ""
+        }
+      ],
+      "conditions": "k≥1。",
+      "derivation": "fast与slow相距k。",
+      "example_refs": [
+        "E-DS02-012-04"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    }
+  ]
+}
