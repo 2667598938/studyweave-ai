@@ -1,0 +1,8 @@
+﻿clue_id,formula_name,knowledge_ids,expression_clue,variables_zh,source_ids,locator,status,note
+W33A-FC-001,齐次有非零解,K-LA04-001,Ax=0有非零解 ⇔ r(A)<n,n未知数,W33A-SRC-001,L7,TEXT_VERIFIED,
+W33A-FC-002,基础解系个数,K-LA04-004,n-r(A),r(A)<n,W33A-SRC-001,L7,TEXT_VERIFIED,
+W33A-FC-003,非齐次有解,K-LA04-002,"Ax=b有解 ⇔ r(A)=r(A,b)",增广,W33A-SRC-002,L8,TEXT_VERIFIED,
+W33A-FC-004,通解结构,K-LA04-006,x=x_p+x_h,x_h齐次,W33A-SRC-002,L8,TEXT_VERIFIED,
+W33A-FC-005,唯一解,K-LA04-003,"r(A)=r(A,b)=n",n未知数,W33A-SRC-005,第4章,TEXT_VERIFIED,
+W33A-FC-006,无穷多解,K-LA04-003,"r(A)=r(A,b)<n",n未知数,W33A-SRC-005,第4章,TEXT_VERIFIED,
+W33A-FC-007,Cramer,K-LA04-003,x_i=|A_i|/|A|,|A|≠0,W33A-SRC-004,L20,TEXT_VERIFIED,
