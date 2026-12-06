@@ -1,0 +1,7 @@
+﻿clue_id,formula_name,knowledge_ids,expression_clue,variables_zh,source_ids,locator,status,note
+W24A-FC-001,全微分,K-MA04-005,dz=f_x dx + f_y dy,可微,W24A-SRC-004,4.4,TEXT_VERIFIED,
+W24A-FC-002,链式法则,K-MA04-007,∂z/∂s=z_x x_s+z_y y_s,复合,W24A-SRC-005,4.5,TEXT_VERIFIED,
+W24A-FC-003,极值必要,K-MA04-010,f_x=f_y=0,内部极值,W24A-SRC-007,4.7,TEXT_VERIFIED,
+W24A-FC-004,极值充分,K-MA04-010,D=f_xx f_yy-f_xy²,D>0且f_xx>0极小,W24A-SRC-007,4.7,TEXT_VERIFIED,
+W24A-FC-005,拉格朗日,K-MA04-012,"∇f=λ∇g, g=0",约束g=0,W24A-SRC-008,4.8,TEXT_VERIFIED,
+W24A-FC-006,梯度,K-MA04-006,"∇f=(f_x,f_y)",二元,W24A-SRC-006,4.6,TEXT_VERIFIED,03A无候选
