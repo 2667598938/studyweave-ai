@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AN-OS02-004 · 有界缓冲：满时阻塞与腾位重试</title>
+<style>
+:root{
+  --bg:#f4f4f1;--surface:#fff;--ink:#1d1d1f;--muted:#6b6b70;--line:#d8d8d2;
+  --producer:#8a5a2b;--consumer:#2f6d58;--slot:#fafaf7;--chip:#eef1ee;--accent:#255f85;--danger:#a33d32;--ok:#2f7d63;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink)}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC","Hiragino Sans GB",sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+.page{max-width:1320px;margin:0 auto;padding:28px 28px 36px}
+.topbar{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:22px}
+.eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+h1{font-size:30px;line-height:1.15;margin:0;font-weight:620;letter-spacing:-.02em}
+.sub{margin:6px 0 0;color:var(--muted);font-size:13px}
+.badge{font-size:11px;letter-spacing:.06em;color:var(--muted);border:1px solid var(--line);background:var(--surface);padding:6px 10px;border-radius:999px;white-space:nowrap}
+.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(320px,.75fr);gap:20px;align-items:start}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:0 1px 2px rgba(20,20,20,.04)}
+.card-head{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
+.card-title{font-size:13px;font-weight:620}
+.card-note{font-size:11px;color:var(--muted)}
+.flow{display:grid;grid-template-columns:150px minmax(0,1fr) 150px;gap:18px;align-items:center;padding:24px 20px 12px}
+.actor{border:1px solid #c9c9c2;border-radius:10px;background:#fbfbf8;padding:16px 12px;text-align:center;position:relative}
+.actor .role{font-size:11px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+.actor .name{font-size:17px;font-weight:650;margin-top:2px}
+.actor .hint{font-size:11px;color:var(--muted);margin-top:6px}
+.actor.blocked{border-color:#c58b57;background:#fbf4ee}
+.actor.blocked .hint{color:#9a4e1c;font-weight:650}
+.buffer{min-width:0}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.slot{min-height:78px;border:1px dashed #c8c8c0;border-radius:8px;background:var(--slot);display:flex;align-items:center;justify-content:center;font-size:11px;color:#a3a39d;position:relative;transition:background .2s,border-color .2s,transform .2s}
+.slot.filled{border-style:solid;border-color:#b9c9c1;background:#fff;color:var(--ink);transform:translateY(-1px)}
+.slot .idx{position:absolute;left:7px;top:5px;font-size:9px;color:#b1b1aa}
+.chip{display:inline-flex;align-items:center;justify-content:center;min-width:44px;padding:7px 9px;border-radius:6px;background:var(--chip);border:1px solid #cddbd3;font-size:12px;font-weight:650;color:#245744}
+.pending{margin-top:9px;min-height:38px;border:1px dashed #d0d0c8;border-radius:7px;background:#fcfcf9;padding:6px 8px;font-size:10px;color:var(--muted);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.pending .label{font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:#9a9a94}
+.pending .chip{background:#f7efe8;border-color:#d8b99f;color:#7b431e}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 20px 18px}
+.metric{border:1px solid var(--line);border-radius:8px;background:#fafaf7;padding:10px 12px}
+.metric .k{font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.metric .v{font-size:19px;font-weight:650;margin-top:2px;font-variant-numeric:tabular-nums}
+.timeline{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;padding:0 18px 18px}
+.step{appearance:none;border:1px solid var(--line);background:#fafaf7;border-radius:6px;padding:7px 6px;font:inherit;font-size:10px;color:var(--muted);cursor:pointer;text-align:left;min-height:50px}
+.step b{display:block;color:var(--ink);font-size:10px;font-weight:650}
+.step.active{border-color:var(--accent);background:#f2f6f8;color:var(--ink)}
+.side{display:grid;gap:16px}
+.panel{padding:16px 18px}
+.state-display{border-left:4px solid var(--producer);padding:10px 0 10px 14px;margin-bottom:12px}
+.state-display .k{font-size:11px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+.state-display .v{font-size:24px;font-weight:650;letter-spacing:-.01em;margin-top:3px}
+.state-display .cn{font-size:12px;color:var(--muted);margin-top:2px}
+.detail{font-size:12.5px;color:#36363a;min-height:64px}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+button.btn{appearance:none;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:7px;padding:8px 12px;font:inherit;font-size:12px;cursor:pointer}
+button.btn:hover{border-color:#b9b9b2}
+button.btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+button.btn.primary:hover{background:#333}
+button.btn.ghost{background:transparent}
+.speed{display:inline-flex;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+.speed button{appearance:none;border:0;background:#fff;padding:8px 9px;font:inherit;font-size:11px;cursor:pointer;color:var(--muted)}
+.speed button.on{background:#eeece6;color:var(--ink);font-weight:650}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.list li{display:flex;justify-content:space-between;gap:12px;font-size:11.5px;padding:7px 0;border-bottom:1px solid #efefe9}
+.list li:last-child{border-bottom:0}
+.list code{font-size:11px;color:#3c3c40}
+.tag{font-size:10px;padding:2px 7px;border-radius:999px;background:#eef4f1;color:#2f6b58;white-space:nowrap}
+.formula{border:1px solid #e5e5dd;background:#fbfbf8;border-radius:8px;padding:12px 14px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:#333;overflow-wrap:anywhere}
+.foot{padding:14px 18px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}
+.lab-controls{display:flex;flex-wrap:wrap;gap:8px;padding:0 20px 14px;align-items:center}
+.input{width:74px;padding:8px 10px;border:1px solid var(--line);border-radius:7px;background:#fff;font:inherit;font-size:12px;color:var(--ink)}
+.log{width:100%;border-collapse:collapse;font-size:11.5px}
+.log th,.log td{text-align:left;padding:8px 12px;border-bottom:1px solid #efefe9}
+.log th{color:var(--muted);font-weight:560;font-size:10px;letter-spacing:.06em;text-transform:uppercase}
+.log td.mono{font-variant-numeric:tabular-nums;color:#3a3a3e}
+.empty{padding:18px;color:var(--muted);font-size:12px}
+.result{border:1px solid var(--line);border-radius:8px;padding:10px 14px;font-size:12px;background:#fbfbf8;color:#3a3a3e}
+.result.ok{border-color:#bad5c9;background:#f1f7f4;color:#265e4c}
+.result.bad{border-color:#dfbdb8;background:#fbf2f0;color:#873629}
+@media (max-width:980px){.layout{grid-template-columns:1fr}.flow{grid-template-columns:1fr;gap:12px}.timeline{grid-template-columns:repeat(4,1fr)}h1{font-size:24px}.metrics{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="topbar">
+    <div>
+      <div class="eyebrow">StudyWeave · OS02 / K-OS02-004 · Animation</div>
+      <h1>有界缓冲：满时阻塞与腾位重试</h1>
+      <p class="sub">容量 k=3；发送在满时阻塞，接收腾位后按 FIFO 重试。序列 S,S,S,S,R,R,S,S。</p>
+    </div>
+    <div class="badge">PILOT · IMPLEMENTED / STATIC-VALIDATED / NOT-REVIEWED</div>
+  </header>
+
+  <div class="layout">
+    <section class="card">
+      <div class="card-head"><div class="card-title">缓冲区与生产者/消费者</div><div class="card-note">点击时间线可跳步</div></div>
+      <div class="flow">
+        <div class="actor" id="producer">
+          <div class="role">Producer</div><div class="name">生产者</div>
+          <div class="hint" id="producerHint">可发送</div>
+          <div class="pending"><span class="label">pending</span><span id="pendingChips" style="font-size:10px;color:#9a9a94">空</span></div>
+        </div>
+        <div class="buffer">
+          <div class="slots" id="slots">
+            <div class="slot"><span class="idx">slot 0</span></div>
+            <div class="slot"><span class="idx">slot 1</span></div>
+            <div class="slot"><span class="idx">slot 2</span></div>
+          </div>
+        </div>
+        <div class="actor" id="consumer">
+          <div class="role">Consumer</div><div class="name">消费者</div>
+          <div class="hint" id="consumerHint">可接收</div>
+        </div>
+      </div>
+      <div class="metrics">
+        <div class="metric"><div class="k">Buffer count</div><div class="v" id="mCount">0</div></div>
+        <div class="metric"><div class="k">Blocked sends</div><div class="v" id="mBlocked">0</div></div>
+        <div class="metric"><div class="k">First blocked</div><div class="v" id="mFirst">—</div></div>
+      </div>
+      <div class="timeline" id="timeline" aria-label="操作时间线"></div>
+    </section>
+
+    <aside class="side">
+      <section class="card panel">
+        <div class="state-display" id="stateBox">
+          <div class="k">Current operation</div>
+          <div class="v" id="opCode">INIT</div>
+          <div class="cn" id="opCn">容量 3，初始为空</div>
+        </div>
+        <div class="detail" id="detail">点击“播放”，观察第 4 次发送如何阻塞、第 1 次接收如何腾位。</div>
+        <div class="controls">
+          <button class="btn primary" id="play">播放</button>
+          <button class="btn" id="step">单步</button>
+          <button class="btn ghost" id="reset">重置</button>
+          <div class="speed" aria-label="播放速度">
+            <button data-speed="0.5">0.5×</button>
+            <button data-speed="1" class="on">1×</button>
+            <button data-speed="2">2×</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head"><div class="card-title">结果口径</div><div class="card-note">题中序列</div></div>
+        <ul class="list" style="padding:6px 18px 10px">
+          <li><code>最终消息数</code><span class="tag">3</span></li>
+          <li><code>首次阻塞发送</code><span class="tag">第 4 次</span></li>
+          <li><code>阻塞发送次数</code><span class="tag">2</span></li>
+        </ul>
+        <div class="foot">S4、S6 在满时阻塞；R1 腾位后 M4 补入，R2 消费 M2，S5 再写入 M5。</div>
+      </section>
+
+      <section class="card">
+        <div class="card-head"><div class="card-title">边界</div><div class="card-note">不是无界队列</div></div>
+        <div class="panel">
+          <div class="formula">len(buffer) ≤ k = 3</div>
+          <p style="font-size:11.5px;color:var(--muted);margin:10px 0 0">满时发送不能覆盖、不能丢弃；只能阻塞，等接收腾位后重试。这与循环队列的“覆盖最旧”策略不同。</p>
+        </div>
+      </section>
+    </aside>
+  </div>
+</div>
+
+<script>
+const OPS = ['S','S','S','S','R','R','S','S'];
+const CAP = 3;
+const CN = {S:'发送', R:'接收'};
+const steps = [];
+let buf=[], pending=[], blocked=0, first=null;
+for(let i=0;i<OPS.length;i++){
+  const op=OPS[i], id='M'+(i+1);
+  let action='', moved=null;
+  if(op==='S'){
+    if(buf.length<CAP){ buf.push(id); action='写入 '+id; }
+    else { pending.push(id); blocked++; if(first===null) first=i+1; action='满，'+id+' 阻塞'; }
+  } else {
+    const got=buf.shift();
+    action='取出 '+(got||'—');
+    if(pending.length && buf.length<CAP){ moved=pending.shift(); buf.push(moved); action += '；'+moved+' 补入'; }
+  }
+  steps.push({op, id, action, moved, buf:[...buf], pending:[...pending], blocked, first});
+}
+const timeline=document.getElementById('timeline');
+steps.forEach((s,i)=>{
+  const b=document.createElement('button'); b.className='step'; b.type='button';
+  b.innerHTML='<b>'+(i+1).toString().padStart(2,'0')+' · '+CN[s.op]+'</b>'+s.id;
+  b.addEventListener('click',()=>{stop(); setStep(i);});
+  timeline.appendChild(b);
+});
+let idx=-1, playing=false, speed=1, timer=null;
+function stop(){playing=false; clearTimeout(timer); document.getElementById('play').textContent='播放';}
+function setStep(i){
+  idx=i;
+  document.querySelectorAll('.step').forEach(el=>el.classList.toggle('active', Number(el.dataset.i)===i));
+  const s = i<0 ? {buf:[],pending:[],blocked:0,first:null,op:'',id:'',action:''} : steps[i];
+  const slots=document.getElementById('slots');
+  for(let k=0;k<CAP;k++){
+    const el=slots.children[k]; el.className='slot';
+    el.innerHTML='<span class="idx">slot '+k+'</span>';
+    if(s.buf[k]){ el.classList.add('filled'); el.innerHTML += '<span class="chip">'+s.buf[k]+'</span>'; }
+  }
+  document.getElementById('pendingChips').textContent = s.pending.length ? s.pending.join(' / ') : '空';
+  document.getElementById('mCount').textContent = s.buf.length;
+  document.getElementById('mBlocked').textContent = s.blocked;
+  document.getElementById('mFirst').textContent = s.first ? ('第 '+s.first+' 次') : '—';
+  const producer=document.getElementById('producer'), ph=document.getElementById('producerHint');
+  const full=s.buf.length>=CAP;
+  producer.classList.toggle('blocked', full && s.pending.length>0);
+  ph.textContent = full ? '满 / 阻塞' : '可发送';
+  document.getElementById('consumerHint').textContent = s.buf.length ? '可接收' : '空 / 等待';
+  document.getElementById('opCode').textContent = i<0 ? 'INIT' : (s.op + ' · ' + s.id);
+  document.getElementById('opCn').textContent = i<0 ? '容量 3，初始为空' : s.action;
+  document.getElementById('detail').textContent = i<0 ? '点击“播放”，观察第 4 次发送如何阻塞、第 1 次接收如何腾位。' : '第 '+(i+1)+' 步：'+s.action+'。当前缓冲 '+s.buf.length+'/3。';
+  document.getElementById('stateBox').style.borderLeftColor = i<0 ? '#8a5a2b' : (s.pending.length ? '#ad632b' : '#2f6d65');
+}
+document.getElementById('play').addEventListener('click',()=>{
+  if(playing){stop(); return;}
+  if(idx>=steps.length-1) setStep(-1);
+  playing=true; document.getElementById('play').textContent='暂停';
+  if(idx<0) setStep(0);
+  function tick(){
+    if(!playing) return;
+    if(idx>=steps.length-1){stop(); return;}
+    setStep(idx+1); timer=setTimeout(tick, 1700/speed);
+  }
+  timer=setTimeout(tick, 1700/speed);
+});
+document.getElementById('step').addEventListener('click',()=>{stop(); setStep(Math.min(steps.length-1,idx+1));});
+document.getElementById('reset').addEventListener('click',()=>{stop(); setStep(-1);});
+document.querySelectorAll('.speed button').forEach(b=>b.addEventListener('click',()=>{
+  speed=Number(b.dataset.speed);
+  document.querySelectorAll('.speed button').forEach(x=>x.classList.toggle('on',x===b));
+}));
+setStep(-1);
+</script>
+</body>
+</html>

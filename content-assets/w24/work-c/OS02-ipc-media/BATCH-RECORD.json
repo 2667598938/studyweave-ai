@@ -1,0 +1,57 @@
+{
+ "schema": "studyweave-batch-record/v1",
+ "batch": "W24",
+ "subject": "OS02-ipc-media",
+ "scope": "AN-OS02-004 + EX-OS02-004",
+ "producer": "Doubao-Work-C",
+ "base_commit": "08449e5cb1e7a3bd33598e3d66a16cf44fdaaff6",
+ "branch": "content/w24-c-os02-ipc-media",
+ "delivery_root": "content-assets/w24/work-c/OS02-ipc-media",
+ "file_count_manifest": 0,
+ "total_bytes_manifest": 0,
+ "actual_quantities": {
+  "html_pages": 2,
+  "buffer_slots": 3,
+  "animation_steps": 8,
+  "lab_capacity_min": 1,
+  "lab_capacity_max": 6,
+  "screenshots": 2,
+  "findings": 3,
+  "backlog_items": 4,
+  "validation_checks": 10,
+  "sequence_final": 3,
+  "sequence_first_block": 4,
+  "sequence_blocked_sends": 2
+ },
+ "completed_tasks": [
+  "有界缓冲动画",
+  "有界缓冲实验",
+  "题中序列复算",
+  "Node/Chromium 校验"
+ ],
+ "unfinished_tasks": [
+  "学科/视觉复核",
+  "课堂试运行",
+  "75 s 视频导出",
+  "其余 13 点媒体"
+ ],
+ "pending_review": [
+  "2 个 HTML",
+  "3 条发现",
+  "10 项校验"
+ ],
+ "dependency_gaps": [
+  "未评审",
+  "未试测",
+  "未接视频管线",
+  "未规模化"
+ ],
+ "validation": {
+  "file": "quality/media-validation.json",
+  "total": 10,
+  "passed": 10,
+  "failed": 0
+ },
+ "status": "MEDIA_PILOT_IMPLEMENTED / NOT_REVIEWED / NOT_IMPORTABLE",
+ "next_batch": "W25：OS02 媒体试点评审与其余点启动"
+}

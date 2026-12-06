@@ -1,0 +1,69 @@
+{
+ "schema": "w24-os02-ipc-media/v1",
+ "total": 10,
+ "pass": 10,
+ "fail": 0,
+ "checks": [
+  {
+   "check_id": "AN",
+   "description": "动画 HTML 存在",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "EX",
+   "description": "实验 HTML 存在",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "SLOTS",
+   "description": "动画 3 个槽",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "STEPS",
+   "description": "动画 8 步",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "CAP",
+   "description": "实验容量 1–6",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "MATH",
+   "description": "题中序列结果 3 / 4 / 2",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "NODE",
+   "description": "两个脚本 Node 语法通过",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "SHOT",
+   "description": "Chromium 截图成功",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "NOEXT",
+   "description": "无外部依赖",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "MAIN",
+   "description": "基准 main 未修改",
+   "result": "PASS",
+   "detail": ""
+  }
+ ],
+ "status": "MEDIA_PILOT_IMPLEMENTED / NOT_REVIEWED / NOT_IMPORTABLE"
+}
