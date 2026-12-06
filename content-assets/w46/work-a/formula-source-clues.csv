@@ -1,0 +1,6 @@
+﻿clue_id,formula_name,knowledge_ids,expression_clue,variables_zh,source_ids,locator,status,note
+W46A-FC-001,传递函数定义,K-CT02-006,G(s)=C(s)/R(s)（零初始条件）,"C(s),R(s)",W46A-SRC-002,第二章,TEXT_VERIFIED,
+W46A-FC-002,梅森增益公式,K-CT02-011,P=(1/Δ)ΣPkΔk,"P,Δ,Pk,Δk",W46A-SRC-006,2.9,TEXT_VERIFIED,
+W46A-FC-003,特征式,K-CT02-011,Δ=1-ΣLi+ΣLiLj-ΣLiLjLk,Li,W46A-SRC-006,2.9,TEXT_VERIFIED,
+W46A-FC-004,闭环传递函数,K-CT02-012,Φ(s)=G(s)/(1+G(s)H(s)),"G,H",W46A-SRC-002,第二章,TEXT_VERIFIED,
+W46A-FC-005,二阶系统标准式,K-CT02-008,ωn²/(s²+2ζωns+ωn²),"ζ,ωn",W46A-SRC-002,典型环节,TEXT_VERIFIED,
