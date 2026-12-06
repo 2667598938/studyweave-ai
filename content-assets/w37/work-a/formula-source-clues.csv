@@ -1,0 +1,10 @@
+﻿clue_id,formula_name,knowledge_ids,expression_clue,variables_zh,source_ids,locator,status,note
+W37A-FC-001,分布函数,K-PR02-001,F(x)=P(X≤x),单调右连续,W37A-SRC-001,4.1,TEXT_VERIFIED,
+W37A-FC-002,离散归一,K-PR02-002,Σp(x)=1,离散,W37A-SRC-001,4.1,TEXT_VERIFIED,
+W37A-FC-003,连续归一,K-PR02-003,∫f(x)dx=1,连续,W37A-SRC-006,5.1,TEXT_VERIFIED,
+W37A-FC-004,二项,K-PR02-005,"P(X=k)=C(n,k)p^k q^{n-k}",q=1-p,W37A-SRC-002,4.3,TEXT_VERIFIED,
+W37A-FC-005,泊松,K-PR02-006,P(X=k)=λ^k e^{-λ}/k!,λ>0,W37A-SRC-005,4.6,TEXT_VERIFIED,
+W37A-FC-006,几何,K-PR02-007,P(X=k)=q^{k-1}p,"k=1,2,...",W37A-SRC-003,4.4,TEXT_VERIFIED,
+W37A-FC-007,均匀,K-PR02-008,f(x)=1/(b-a),a<x<b,W37A-SRC-007,5.2,TEXT_VERIFIED,
+W37A-FC-008,指数,K-PR02-009,f(x)=λe^{-λx},x>0,W37A-SRC-008,5.3,TEXT_VERIFIED,
+W37A-FC-009,正态,K-PR02-010,f(x)=1/(√(2π)σ)e^{-(x-μ)^2/(2σ²)},σ>0,W37A-SRC-009,6.1,TEXT_VERIFIED,
