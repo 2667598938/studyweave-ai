@@ -1,0 +1,4 @@
+﻿finding_id,severity,area,finding,evidence,action
+F-OS02-REF3-01,P1,REFERENCE,006–010 五个点参考实现已落地，15 项单元测试通过。,quality/run-log.txt,仍需独立代码评审
+F-OS02-REF3-02,P1,COVERAGE,参考实现覆盖从 5/15 提升到 10/15；其余 5 点（011–015）未补。,W22+W25+W26,继续补 011–015
+F-OS02-REF3-03,P0,REVIEW,新增代码未经双人评审；15 条相关公式仍 RESEARCH_ONLY。,W16,代码与公式分开复核

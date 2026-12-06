@@ -1,0 +1,56 @@
+{
+ "schema": "studyweave-batch-record/v1",
+ "batch": "W26",
+ "subject": "OS02-reference-implementations-3",
+ "scope": "K-OS02-006..010",
+ "producer": "Doubao-Work-C",
+ "base_commit": "08449e5cb1e7a3bd33598e3d66a16cf44fdaaff6",
+ "branch": "content/w26-c-os02-reference-implementations-3",
+ "delivery_root": "content-assets/w26/work-c/OS02-reference-implementations-3",
+ "file_count_manifest": 0,
+ "total_bytes_manifest": 0,
+ "actual_quantities": {
+  "reference_modules": 5,
+  "unit_tests": 15,
+  "test_failures": 0,
+  "coverage_points": 10,
+  "total_points": 15,
+  "findings": 3,
+  "backlog_items": 4,
+  "validation_checks": 12
+ },
+ "completed_tasks": [
+  "006 上下文切换参考实现",
+  "007 调度指标参考实现",
+  "008 FCFS 参考实现",
+  "009 SJF/SRTF 参考实现",
+  "010 HRRN 参考实现",
+  "15 项测试"
+ ],
+ "unfinished_tasks": [
+  "代码双人评审",
+  "15 条公式复核",
+  "011–015 五点",
+  "导入契约"
+ ],
+ "pending_review": [
+  "5 个模块",
+  "3 条发现",
+  "12 项校验"
+ ],
+ "dependency_gaps": [
+  "代码未评审",
+  "公式 RESEARCH_ONLY",
+  "5 点未补",
+  "导入契约未冻结"
+ ],
+ "validation": {
+  "file": "quality/reference-validation.json",
+  "total": 12,
+  "passed": 12,
+  "failed": 0,
+  "test_returncode": 0
+ },
+ "status": "REFERENCE_IMPLEMENTATION_TESTED / NOT_REVIEWED / NOT_IMPORTABLE",
+ "next_batch": "W27：OS02 011–015 参考实现收口"
+}

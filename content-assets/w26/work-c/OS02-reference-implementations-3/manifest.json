@@ -1,0 +1,108 @@
+{
+ "schema": "w26-os02-reference-implementations-3-manifest/v1",
+ "batch": "W26",
+ "producer": "Doubao-Work-C",
+ "branch": "content/w26-c-os02-reference-implementations-3",
+ "base_commit": "08449e5cb1e7a3bd33598e3d66a16cf44fdaaff6",
+ "generated_at": "2026-12-06T10:52:17+08:00",
+ "root": "content-assets/w26/work-c/OS02-reference-implementations-3",
+ "file_count": 15,
+ "total_bytes_manifest": 18221,
+ "excludes": [
+  "manifest.json",
+  "SHA256SUMS.txt"
+ ],
+ "status": "REFERENCE_IMPLEMENTATION_TESTED / NOT_REVIEWED / NOT_IMPORTABLE",
+ "files": [
+  {
+   "path": "BATCH-RECORD.json",
+   "category": "root",
+   "bytes": 1410,
+   "sha256": "f2657df3dd20763f99a6d9364858ea996ab51deca6cc9f526090eb96d70ad2c2"
+  },
+  {
+   "path": "HANDOFF-TO-CODEX.md",
+   "category": "root",
+   "bytes": 660,
+   "sha256": "262c5fb68fee76414251c5e68524699f5deac49457f64ec1c63669c3c7494a27"
+  },
+  {
+   "path": "README.md",
+   "category": "root",
+   "bytes": 851,
+   "sha256": "08f9a7744774523ebed13d6bcf4a10ce82403c566d6e41c8a09336302ed84a7f"
+  },
+  {
+   "path": "quality/finding-register.csv",
+   "category": "quality",
+   "bytes": 470,
+   "sha256": "e29e79b14e040fc9eafcb7024f7e3c61f9461829783259e72ffd9022dd36d019"
+  },
+  {
+   "path": "quality/quality-report.md",
+   "category": "quality",
+   "bytes": 1940,
+   "sha256": "b443a6563707def4b031da62bc3c9f0523d17e78ec237fad723b8186fa0d667e"
+  },
+  {
+   "path": "quality/reference-backlog.csv",
+   "category": "quality",
+   "bytes": 441,
+   "sha256": "bddec736495266c6da104d406f9e801a5ce71244c42957731f09cd409bbaf059"
+  },
+  {
+   "path": "quality/reference-validation.json",
+   "category": "quality",
+   "bytes": 1546,
+   "sha256": "0393a3b5b2734450a0ae4055c0f56a0490aa56c9af8f74a3defa02b72e69ef2b"
+  },
+  {
+   "path": "quality/run-log.txt",
+   "category": "quality",
+   "bytes": 1208,
+   "sha256": "09857f1216dfc07e1c42b44361c9f53b37b4b39c2e8127ce4871bd11d9d4f064"
+  },
+  {
+   "path": "reference/__init__.py",
+   "category": "reference",
+   "bytes": 54,
+   "sha256": "aa82d6a55951e9ea761194cbd12a827e336b7688d10edcdb8ee977a6eb1cf6b5"
+  },
+  {
+   "path": "reference/context_switch.py",
+   "category": "reference",
+   "bytes": 1077,
+   "sha256": "32527a75484a06121e0fba043f5d3f18c8a2ea07e3ba8fcf88e85d42b9dd22a7"
+  },
+  {
+   "path": "reference/fcfs.py",
+   "category": "reference",
+   "bytes": 1606,
+   "sha256": "379d00fb9d87a9f0f7a6944574d6d0b7cc57be29039d47aa162d840e7cf4dfd6"
+  },
+  {
+   "path": "reference/hrrn.py",
+   "category": "reference",
+   "bytes": 1275,
+   "sha256": "9cf592d4541a514a055ce5086327fea9ab1612bff992c16e68f5d6dbe68e2d9f"
+  },
+  {
+   "path": "reference/sched_metrics.py",
+   "category": "reference",
+   "bytes": 1133,
+   "sha256": "9a486a6d7cc657e74e138115229a6b3f4df8e5564f3a9351ed1be78734be0525"
+  },
+  {
+   "path": "reference/sjf.py",
+   "category": "reference",
+   "bytes": 1577,
+   "sha256": "305a3685b4b728db49cc581ecbe6d15973c501a8e10d50887bcbebe445e9aadb"
+  },
+  {
+   "path": "tests/test_reference_impl_3.py",
+   "category": "tests",
+   "bytes": 2973,
+   "sha256": "2fc017be877a501a39f793b780024f0ab04c5fa21d3cbe8b5478491b7628d10b"
+  }
+ ]
+}

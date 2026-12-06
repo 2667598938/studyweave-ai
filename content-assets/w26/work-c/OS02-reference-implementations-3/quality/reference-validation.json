@@ -1,0 +1,83 @@
+{
+ "schema": "w26-os02-reference-implementations-3/v1",
+ "total": 12,
+ "pass": 12,
+ "fail": 0,
+ "checks": [
+  {
+   "check_id": "MOD5",
+   "description": "5 个模块",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "TEST15",
+   "description": "15 项测试通过",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "U",
+   "description": "q=10,c=0.2 U=10/10.2",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "ETA",
+   "description": "q=10,c=0.2 eta=0.2/10.2",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "QMIN",
+   "description": "c=0.15,alpha=2% -> 8",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "METRIC",
+   "description": "8/10=80%,20/10=2",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "FCFS",
+   "description": "S=8,4,2,1 avg wait 8.5",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "D2",
+   "description": "D2 avg wait 4.75",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "SJF",
+   "description": "S=8,4,2,1 avg wait 2.75",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "EXP",
+   "description": "tau=10,t=6,alpha=.5 -> 8",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "HRRN",
+   "description": "R(5,5)=2",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "MAIN",
+   "description": "基准 main 未修改",
+   "result": "PASS",
+   "detail": ""
+  }
+ ],
+ "test_returncode": 0,
+ "test_summary": "OK",
+ "status": "REFERENCE_IMPLEMENTATION_TESTED / NOT_REVIEWED / NOT_IMPORTABLE"
+}
