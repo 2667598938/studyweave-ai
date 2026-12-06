@@ -1,0 +1,58 @@
+{
+ "schema": "studyweave-batch-record/v1",
+ "batch": "W28",
+ "subject": "OS02-reference-suite",
+ "scope": "K-OS02-001..015",
+ "producer": "Doubao-Work-C",
+ "base_commit": "08449e5cb1e7a3bd33598e3d66a16cf44fdaaff6",
+ "branch": "content/w28-c-os02-reference-suite",
+ "delivery_root": "content-assets/w28/work-c/OS02-reference-suite",
+ "file_count_manifest": 0,
+ "total_bytes_manifest": 0,
+ "actual_quantities": {
+  "reference_modules": 15,
+  "source_batches": 4,
+  "unit_tests": 52,
+  "original_tests": 49,
+  "coverage_tests": 3,
+  "test_failures": 0,
+  "coverage_points": 15,
+  "total_points": 15,
+  "findings": 4,
+  "backlog_items": 5,
+  "validation_checks": 23
+ },
+ "completed_tasks": [
+  "合并 15 个模块",
+  "统一 49 项原测试",
+  "新增 3 项覆盖自检",
+  "覆盖矩阵"
+ ],
+ "unfinished_tasks": [
+  "代码双人评审",
+  "45 条公式复核",
+  "CI",
+  "导入契约",
+  "API 示例"
+ ],
+ "pending_review": [
+  "15 个模块",
+  "4 条发现",
+  "22 项校验"
+ ],
+ "dependency_gaps": [
+  "代码未评审",
+  "公式 RESEARCH_ONLY",
+  "无 CI",
+  "无导入契约"
+ ],
+ "validation": {
+  "file": "quality/reference-validation.json",
+  "total": 23,
+  "passed": 23,
+  "failed": 0,
+  "test_returncode": 0
+ },
+ "status": "UNIFIED_REFERENCE_SUITE_TESTED / NOT_REVIEWED / NOT_IMPORTABLE",
+ "next_batch": "W29：OS02 006–010 媒体试点（动画/实验）"
+}

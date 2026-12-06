@@ -1,0 +1,5 @@
+﻿finding_id,severity,area,finding,evidence,action
+F-OS02-SUITE-01,P1,SUITE,15 个模块、52 项测试已统一；四批代码首次可在一个入口复跑。,quality/unified-run-log.txt,仍需独立代码评审
+F-OS02-SUITE-02,P0,REVIEW,统一包只是集合，不是验收；全部模块未双人评审。,coverage/reference-coverage.csv,评审后再谈可用
+F-OS02-SUITE-03,P0,FORMULA,45 条公式仍 RESEARCH_ONLY；统一测试不验证公式来源。,W16,公式单独验收
+F-OS02-SUITE-04,P1,IMPORT,统一包没有导入契约/版本锁定/CI。,README,补契约与 CI

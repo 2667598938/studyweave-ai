@@ -1,0 +1,149 @@
+{
+ "schema": "w28-os02-reference-suite/v1",
+ "total": 23,
+ "pass": 23,
+ "fail": 0,
+ "checks": [
+  {
+   "check_id": "MOD15",
+   "description": "15 个模块文件齐全",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "MATRIX15",
+   "description": "覆盖矩阵 15 行/15 点",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "TEST52",
+   "description": "52 项测试通过",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "SRC22",
+   "description": "W22 002/004 可导入",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "SRC25",
+   "description": "W25 001/003/005 可导入",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "SRC26",
+   "description": "W26 006–010 可导入",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "SRC27",
+   "description": "W27 011–015 可导入",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "STATE",
+   "description": "002 状态机 4 测试在统一套件",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "BUF",
+   "description": "004 缓冲 3 测试在统一套件",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "PCB",
+   "description": "001 1024 进程",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "FORK",
+   "description": "003 三次 fork",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "THREAD",
+   "description": "005 100 线程地址空间",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "CTX",
+   "description": "006 q=10,c=.2",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "METRIC",
+   "description": "007 8/10=80%",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "FCFS",
+   "description": "008 avg=8.5",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "SJF",
+   "description": "009 avg=2.75",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "HRRN",
+   "description": "010 R(5,5)=2",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "PRIO",
+   "description": "011 12/0/100=1200",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "RR",
+   "description": "012 n=5,q=2=10",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "MLFQ",
+   "description": "013 Q2=7",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "LITTLE",
+   "description": "014 3*4=12",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "AMDAHL",
+   "description": "015 s=.2,N=4=2.5",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "MAIN",
+   "description": "main 未修改",
+   "result": "PASS",
+   "detail": ""
+  }
+ ],
+ "test_returncode": 0,
+ "test_summary": "OK",
+ "status": "UNIFIED_REFERENCE_SUITE_TESTED / NOT_REVIEWED / NOT_IMPORTABLE"
+}
