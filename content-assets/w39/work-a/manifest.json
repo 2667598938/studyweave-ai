@@ -1,0 +1,143 @@
+{
+  "batch": "W39",
+  "work": "A",
+  "scope": [
+    "PR04"
+  ],
+  "status": "DRAFT / NOT_REVIEWED / NOT_IMPORTABLE",
+  "file_count": 24,
+  "files": [
+    {
+      "path": "BATCH-RECORD.md",
+      "sha256": "0bd4097f1c4f89459232ccb21aa72b80ba086c443f3cb695d4d4c1ab2cf7b871",
+      "bytes": 2877
+    },
+    {
+      "path": "HANDOFF-TO-WORK-B.md",
+      "sha256": "d167c02fdc55ec5b23c973667151bda06570417bb463aa19725d716db7ac3409",
+      "bytes": 806
+    },
+    {
+      "path": "HANDOFF-TO-WORK-C.md",
+      "sha256": "9df613a9e0c1571e92b77582619241507fbcc0cfab12be9b1c740658d77b1b50",
+      "bytes": 637
+    },
+    {
+      "path": "QUALITY-REPORT.md",
+      "sha256": "366075526f8380e8416442357b2d3c7cd801a2b2562b366d6d7bb7f55f2ace1f",
+      "bytes": 1153
+    },
+    {
+      "path": "README.md",
+      "sha256": "e80b0f2f6f65ce9a30a45a684079408a420716b16611a0fa8f0f818fadefbb7f",
+      "bytes": 2054
+    },
+    {
+      "path": "SCOPE-DECISION.md",
+      "sha256": "fd3425f2ee0762742d8987487475b9db79e26a2f4c637fba2ce99bc1ff7c72bd",
+      "bytes": 1198
+    },
+    {
+      "path": "catalog-issues.md",
+      "sha256": "6b965365f17fc5281144679632d0836b138678335af735f19a332048a0f9667f",
+      "bytes": 708
+    },
+    {
+      "path": "coverage-report.json",
+      "sha256": "54164b4dd6a1c674f1736438662069342f0b7711acf3463e006305af61ea3b0d",
+      "bytes": 1170
+    },
+    {
+      "path": "exam-coverage.csv",
+      "sha256": "335e254e3494f2272c6bf0fc568dd8509230525a92a3014cf57d31aa59edcac9",
+      "bytes": 558
+    },
+    {
+      "path": "exam-question-mapping.csv",
+      "sha256": "345d39bfdc02612c824da4e492e2a6c3474cee3d3234b57c349432954c5f6b2e",
+      "bytes": 723
+    },
+    {
+      "path": "exam-source-register.csv",
+      "sha256": "a9a0ff344c91676218446ed6042bdd5a97c36b703fcfbf86c39035d0c1148333",
+      "bytes": 797
+    },
+    {
+      "path": "formula-source-clues.csv",
+      "sha256": "3de2b28ae7cf1e509c21ce6e31b5e677eb00fa51c99043a27aaf1c787231ca50",
+      "bytes": 823
+    },
+    {
+      "path": "knowledge-catalog.csv",
+      "sha256": "b9ebf66188007fcf55525fa49e2cf585be94930a8c06481fe021d95fe5d1320e",
+      "bytes": 2528
+    },
+    {
+      "path": "missing-evidence.csv",
+      "sha256": "6fb24f179741dcf2e79c00e60b52a1a66f4b484ab6f49a4444ccb3fa1a81af6c",
+      "bytes": 999
+    },
+    {
+      "path": "pr04-research-outline.md",
+      "sha256": "723434c8f6b3e210150e0eead84f1f05307bafd7b902dc81e3aea50e1cd597b6",
+      "bytes": 373
+    },
+    {
+      "path": "pr04-source-map.csv",
+      "sha256": "cff92eeae38f283fdbc2377ac4a9d438a400e4b1df2425db464c02a9962533f0",
+      "bytes": 1055
+    },
+    {
+      "path": "rights-register.csv",
+      "sha256": "3c315a7b20aa2fcad9c65636c9067428db45dd6ada87565466f4aac87b82d807",
+      "bytes": 2329
+    },
+    {
+      "path": "source-registry.csv",
+      "sha256": "4fa8c095634e0aa1f7475b41df0140ab88866fb80916c827efc4f31343937e77",
+      "bytes": 4304
+    },
+    {
+      "path": "source-verification.jsonl",
+      "sha256": "f04b3fad7ae5d6c202bc2843bcf0d0f5c3e3a3683e3040d18194d8146eba36d1",
+      "bytes": 4139
+    },
+    {
+      "path": "syllabus-diff-pr04.md",
+      "sha256": "a484fc3740c77700370c6c34988094e72809a660e4d004fabe225a2d4f656e27",
+      "bytes": 414
+    },
+    {
+      "path": "syllabus-item-map.csv",
+      "sha256": "bde963d9f44e2f27bc800b4ddd240ebb5cc1a36e970149ebd8ee548b021aad25",
+      "bytes": 784
+    },
+    {
+      "path": "taxonomy-crosswalk.csv",
+      "sha256": "6cffbcc1cb39ad2cc5283b55f3da2771d1f910ddd66801f50d385dace504ac3d",
+      "bytes": 1490
+    },
+    {
+      "path": "terminology.csv",
+      "sha256": "5aabb8bc658400714b90c7f3d071eae5d87c51218ade182b3077fc741ccf5ded",
+      "bytes": 915
+    },
+    {
+      "path": "tools/validate_w39.py",
+      "sha256": "0320fe23a5329b5cb6dc441f8c43df69e81cf092948d06d8ba157d5c1e01add1",
+      "bytes": 3887
+    }
+  ],
+  "counts": {
+    "sources": 10,
+    "knowledge": 8,
+    "syllabus": 4,
+    "source_map": 8,
+    "exam_sources": 3,
+    "exam_questions": 2,
+    "terms": 8,
+    "formulas": 7,
+    "gaps": 8,
+    "taxonomy": 8
+  }
+}

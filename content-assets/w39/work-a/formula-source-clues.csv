@@ -1,0 +1,8 @@
+﻿clue_id,formula_name,knowledge_ids,expression_clue,variables_zh,source_ids,locator,status,note
+W39A-FC-001,期望定义,K-PR04-001,E(X)=Σx_ip_i / ∫xf(x)dx,离散/连续,W39A-SRC-001,4.2,TEXT_VERIFIED,
+W39A-FC-002,方差,K-PR04-002,D(X)=E(X²)-(EX)²,任意,W39A-SRC-001,4.2,TEXT_VERIFIED,
+W39A-FC-003,协方差,K-PR04-004,"Cov(X,Y)=E(XY)-EX·EY",任意,W39A-SRC-002,4.5,TEXT_VERIFIED,
+W39A-FC-004,相关系数,K-PR04-005,"ρ=Cov(X,Y)/(σXσY)",σ>0,W39A-SRC-002,4.5,TEXT_VERIFIED,
+W39A-FC-005,切比雪夫,K-PR04-006,P(|X-μ|≥ε)≤σ²/ε²,ε>0,W39A-SRC-003,Text,TEXT_VERIFIED,
+W39A-FC-006,辛钦大数定律,K-PR04-007,(1/n)ΣX_i →P μ,"iid,有限期望",W39A-SRC-003,Text,TEXT_VERIFIED,
+W39A-FC-007,CLT,K-PR04-008,"(ΣX_i-nμ)/(σ√n) →d N(0,1)","iid,有限方差",W39A-SRC-003,Text,TEXT_VERIFIED,
