@@ -1,0 +1,30 @@
+{"card_id": "FC-DS01-001", "knowledge_id": "K-DS01-005", "front": "大O定义？", "back": "T≤c·g", "tags": ["DS01", "K-DS01-005"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-DS01-002", "knowledge_id": "K-DS01-005", "front": "Theta？", "back": "上下界同阶", "tags": ["DS01", "K-DS01-005"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-DS01-003", "knowledge_id": "K-DS01-005", "front": "常见阶序？", "back": "1<log<n<nlogn<n^2<2^n<n!", "tags": ["DS01", "K-DS01-005"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-DS01-004", "knowledge_id": "K-DS01-005", "front": "折半次数？", "back": "log2 n", "tags": ["DS01", "K-DS01-005"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-DS01-005", "knowledge_id": "K-DS01-005", "front": "双循环？", "back": "O(n^2)", "tags": ["DS01", "K-DS01-005"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-DS01-006", "knowledge_id": "K-DS01-005", "front": "外层n内层log？", "back": "O(nlogn)", "tags": ["DS01", "K-DS01-005"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-DS01-007", "knowledge_id": "K-DS01-005", "front": "最坏/平均？", "back": "默认最坏", "tags": ["DS01", "K-DS01-005"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-DS01-008", "knowledge_id": "K-DS01-005", "front": "2T(n/2)+n？", "back": "O(nlogn)", "tags": ["DS01", "K-DS01-005"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-DS01-009", "knowledge_id": "K-DS01-005", "front": "O与Θ？", "back": "上界vs紧界", "tags": ["DS01", "K-DS01-005"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-DS01-010", "knowledge_id": "K-DS01-005", "front": "对数底？", "back": "忽略常数", "tags": ["DS01", "K-DS01-005"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-DS01-011", "knowledge_id": "K-DS01-006", "front": "空间复杂度指？", "back": "辅助空间", "tags": ["DS01", "K-DS01-006"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-DS01-012", "knowledge_id": "K-DS01-006", "front": "总空间？", "back": "输入+辅助+环境", "tags": ["DS01", "K-DS01-006"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-DS01-013", "knowledge_id": "K-DS01-006", "front": "递归空间看？", "back": "最大栈深", "tags": ["DS01", "K-DS01-006"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-DS01-014", "knowledge_id": "K-DS01-006", "front": "原地？", "back": "O(1)辅助", "tags": ["DS01", "K-DS01-006"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-DS01-015", "knowledge_id": "K-DS01-006", "front": "复制数组？", "back": "O(n)", "tags": ["DS01", "K-DS01-006"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-DS01-016", "knowledge_id": "K-DS01-006", "front": "矩阵？", "back": "O(n^2)", "tags": ["DS01", "K-DS01-006"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-DS01-017", "knowledge_id": "K-DS01-006", "front": "邻接表？", "back": "O(n+m)", "tags": ["DS01", "K-DS01-006"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-DS01-018", "knowledge_id": "K-DS01-006", "front": "斐波那契空间？", "back": "O(n)", "tags": ["DS01", "K-DS01-006"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-DS01-019", "knowledge_id": "K-DS01-006", "front": "归并空间？", "back": "O(n)", "tags": ["DS01", "K-DS01-006"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-DS01-020", "knowledge_id": "K-DS01-006", "front": "快排栈？", "back": "最坏O(n)", "tags": ["DS01", "K-DS01-006"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-DS01-021", "knowledge_id": "K-DS01-007", "front": "线性递归？", "back": "T(n-1)+1=O(n)", "tags": ["DS01", "K-DS01-007"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-DS01-022", "knowledge_id": "K-DS01-007", "front": "折半递归？", "back": "T(n/2)+1=O(logn)", "tags": ["DS01", "K-DS01-007"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-DS01-023", "knowledge_id": "K-DS01-007", "front": "归并？", "back": "2T(n/2)+n=O(nlogn)", "tags": ["DS01", "K-DS01-007"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-DS01-024", "knowledge_id": "K-DS01-007", "front": "指数？", "back": "2T(n-1)+1=O(2^n)", "tags": ["DS01", "K-DS01-007"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-DS01-025", "knowledge_id": "K-DS01-007", "front": "主定理形式？", "back": "aT(n/b)+f(n)", "tags": ["DS01", "K-DS01-007"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-DS01-026", "knowledge_id": "K-DS01-007", "front": "情形二？", "back": "f=Θ(n^log_b a)", "tags": ["DS01", "K-DS01-007"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-DS01-027", "knowledge_id": "K-DS01-007", "front": "斐波那契空间？", "back": "O(n)", "tags": ["DS01", "K-DS01-007"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-DS01-028", "knowledge_id": "K-DS01-007", "front": "汉诺塔时间？", "back": "O(2^n)", "tags": ["DS01", "K-DS01-007"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-DS01-029", "knowledge_id": "K-DS01-007", "front": "基线作用？", "back": "终止递推", "tags": ["DS01", "K-DS01-007"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-DS01-030", "knowledge_id": "K-DS01-007", "front": "递归树看？", "back": "每层和×层数", "tags": ["DS01", "K-DS01-007"], "status": "DRAFT", "origin": "ORIGINAL"}

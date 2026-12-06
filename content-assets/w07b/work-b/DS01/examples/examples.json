@@ -1,0 +1,326 @@
+{
+  "schema": "sw.examples.v1",
+  "pack_id": "W07b-408-DS01",
+  "items": [
+    {
+      "example_id": "E-DS01-005-01",
+      "knowledge_id": "K-DS01-005",
+      "title": "K-DS01-005 判断例题",
+      "prompt": "3n+5是O(n)吗？",
+      "answer": "是，取c=4,n0=5。",
+      "solution_steps": [
+        "是，取c=4,n0=5。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-DS01-005-02",
+      "knowledge_id": "K-DS01-005",
+      "title": "K-DS01-005 判断例题",
+      "prompt": "n^2+3n是Θ(n^2)吗？",
+      "answer": "是。",
+      "solution_steps": [
+        "是。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-DS01-005-03",
+      "knowledge_id": "K-DS01-005",
+      "title": "K-DS01-005 计算例题",
+      "prompt": "1+2+...+100？",
+      "answer": "5050。",
+      "solution_steps": [
+        "5050。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-DS01-005-04",
+      "knowledge_id": "K-DS01-005",
+      "title": "K-DS01-005 计算例题",
+      "prompt": "n=1024折半几次？",
+      "answer": "10次。",
+      "solution_steps": [
+        "10次。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-DS01-005-05",
+      "knowledge_id": "K-DS01-005",
+      "title": "K-DS01-005 计算例题",
+      "prompt": "3n^2+5n+7的紧阶？",
+      "answer": "Θ(n^2)。",
+      "solution_steps": [
+        "Θ(n^2)。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-DS01-005-06",
+      "knowledge_id": "K-DS01-005",
+      "title": "K-DS01-005 计算例题",
+      "prompt": "双层n循环复杂度？",
+      "answer": "O(n^2)。",
+      "solution_steps": [
+        "O(n^2)。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-DS01-005-07",
+      "knowledge_id": "K-DS01-005",
+      "title": "K-DS01-005 计算例题",
+      "prompt": "外层n内层log n？",
+      "answer": "O(n log n)。",
+      "solution_steps": [
+        "O(n log n)。"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-DS01-006-01",
+      "knowledge_id": "K-DS01-006",
+      "title": "K-DS01-006 概念例题",
+      "prompt": "空间复杂度通常指？",
+      "answer": "辅助空间。",
+      "solution_steps": [
+        "辅助空间。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-DS01-006-02",
+      "knowledge_id": "K-DS01-006",
+      "title": "K-DS01-006 计算例题",
+      "prompt": "复制n个4B元素，辅助空间？",
+      "answer": "4n B。",
+      "solution_steps": [
+        "4n B。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-DS01-006-03",
+      "knowledge_id": "K-DS01-006",
+      "title": "K-DS01-006 计算例题",
+      "prompt": "n×n矩阵每格4B，空间？",
+      "answer": "4n^2 B。",
+      "solution_steps": [
+        "4n^2 B。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-DS01-006-04",
+      "knowledge_id": "K-DS01-006",
+      "title": "K-DS01-006 计算例题",
+      "prompt": "递归深度n，每帧32B，栈空间？",
+      "answer": "32n B。",
+      "solution_steps": [
+        "32n B。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-DS01-006-05",
+      "knowledge_id": "K-DS01-006",
+      "title": "K-DS01-006 计算例题",
+      "prompt": "n顶点m边无向图邻接表空间？",
+      "answer": "Θ(n+m)。",
+      "solution_steps": [
+        "Θ(n+m)。"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-DS01-006-06",
+      "knowledge_id": "K-DS01-006",
+      "title": "K-DS01-006 判断例题",
+      "prompt": "递归斐波那契空间O(2^n)？",
+      "answer": "不，O(n)。",
+      "solution_steps": [
+        "不，O(n)。"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-DS01-007-01",
+      "knowledge_id": "K-DS01-007",
+      "title": "K-DS01-007 计算例题",
+      "prompt": "T(n)=T(n-1)+1的阶？",
+      "answer": "O(n)。",
+      "solution_steps": [
+        "O(n)。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-DS01-007-02",
+      "knowledge_id": "K-DS01-007",
+      "title": "K-DS01-007 计算例题",
+      "prompt": "T(n)=T(n/2)+1的阶？",
+      "answer": "O(log n)。",
+      "solution_steps": [
+        "O(log n)。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-DS01-007-03",
+      "knowledge_id": "K-DS01-007",
+      "title": "K-DS01-007 计算例题",
+      "prompt": "T(n)=2T(n/2)+n的阶？",
+      "answer": "O(n log n)。",
+      "solution_steps": [
+        "O(n log n)。"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-DS01-007-04",
+      "knowledge_id": "K-DS01-007",
+      "title": "K-DS01-007 计算例题",
+      "prompt": "T(n)=2T(n-1)+1的阶？",
+      "answer": "O(2^n)。",
+      "solution_steps": [
+        "O(2^n)。"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-DS01-007-05",
+      "knowledge_id": "K-DS01-007",
+      "title": "K-DS01-007 判断例题",
+      "prompt": "T(n)=T(n/3)+T(2n/3)+n能直接用主定理？",
+      "answer": "不能，规模不等。",
+      "solution_steps": [
+        "不能，规模不等。"
+      ],
+      "difficulty": "HARD",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-DS01-007-06",
+      "knowledge_id": "K-DS01-007",
+      "title": "K-DS01-007 计算例题",
+      "prompt": "归并排序空间？",
+      "answer": "O(n)（含临时数组）。",
+      "solution_steps": [
+        "O(n)（含临时数组）。"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-DS01-007-07",
+      "knowledge_id": "K-DS01-007",
+      "title": "K-DS01-007 判断例题",
+      "prompt": "尾递归一定O(1)空间？",
+      "answer": "不，取决于编译器是否优化。",
+      "solution_steps": [
+        "不，取决于编译器是否优化。"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    }
+  ]
+}

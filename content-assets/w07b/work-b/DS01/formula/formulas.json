@@ -1,0 +1,411 @@
+{
+  "schema": "sw.formulas.v1",
+  "pack_id": "W07b-408-DS01",
+  "formulas": [
+    {
+      "label": "F-DS01-005",
+      "knowledge_id": "K-DS01-005",
+      "title": "大O上界",
+      "tex": "T(n)\\le c\\cdot g(n)\\ (n\\ge n_0)",
+      "variables": [
+        {
+          "symbol": "T(n)",
+          "meaning": "时间函数",
+          "unit": "步"
+        },
+        {
+          "symbol": "g(n)",
+          "meaning": "比较函数",
+          "unit": ""
+        },
+        {
+          "symbol": "c",
+          "meaning": "常数",
+          "unit": ""
+        },
+        {
+          "symbol": "n_0",
+          "meaning": "起点",
+          "unit": ""
+        }
+      ],
+      "conditions": "存在c,n0。",
+      "derivation": "渐近上界定义。",
+      "example_refs": [
+        "E-DS01-005-01"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-DS01-005b",
+      "knowledge_id": "K-DS01-005",
+      "title": "Theta紧界",
+      "tex": "c_1g(n)\\le T(n)\\le c_2g(n)",
+      "variables": [
+        {
+          "symbol": "c_1",
+          "meaning": "下界常数",
+          "unit": ""
+        },
+        {
+          "symbol": "c_2",
+          "meaning": "上界常数",
+          "unit": ""
+        },
+        {
+          "symbol": "g(n)",
+          "meaning": "比较函数",
+          "unit": ""
+        }
+      ],
+      "conditions": "n足够大。",
+      "derivation": "上下界同阶。",
+      "example_refs": [
+        "E-DS01-005-02"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-DS01-005c",
+      "knowledge_id": "K-DS01-005",
+      "title": "1到n求和",
+      "tex": "\\sum_{i=1}^{n}i=\\frac{n(n+1)}{2}",
+      "variables": [
+        {
+          "symbol": "n",
+          "meaning": "项数",
+          "unit": "个"
+        }
+      ],
+      "conditions": "整数n≥1。",
+      "derivation": "等差求和。",
+      "example_refs": [
+        "E-DS01-005-03"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-DS01-005d",
+      "knowledge_id": "K-DS01-005",
+      "title": "折半次数",
+      "tex": "k=\\lceil\\log_2 n\\rceil",
+      "variables": [
+        {
+          "symbol": "n",
+          "meaning": "规模",
+          "unit": "个"
+        },
+        {
+          "symbol": "k",
+          "meaning": "折半次数",
+          "unit": "次"
+        }
+      ],
+      "conditions": "每次减半到1。",
+      "derivation": "n/2^k≈1。",
+      "example_refs": [
+        "E-DS01-005-04"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-DS01-005e",
+      "knowledge_id": "K-DS01-005",
+      "title": "多项式紧阶",
+      "tex": "3n^2+5n+7=\\Theta(n^2)",
+      "variables": [
+        {
+          "symbol": "n",
+          "meaning": "规模",
+          "unit": "个"
+        }
+      ],
+      "conditions": "n足够大。",
+      "derivation": "只留最高阶。",
+      "example_refs": [
+        "E-DS01-005-05"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-DS01-006",
+      "knowledge_id": "K-DS01-006",
+      "title": "总空间分解",
+      "tex": "S_{total}=S_{input}+S_{aux}+S_{env}",
+      "variables": [
+        {
+          "symbol": "S_input",
+          "meaning": "输入空间",
+          "unit": "B"
+        },
+        {
+          "symbol": "S_aux",
+          "meaning": "辅助空间",
+          "unit": "B"
+        },
+        {
+          "symbol": "S_env",
+          "meaning": "环境空间",
+          "unit": "B"
+        }
+      ],
+      "conditions": "忽略环境常数。",
+      "derivation": "三部分相加。",
+      "example_refs": [
+        "E-DS01-006-01"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-DS01-006b",
+      "knowledge_id": "K-DS01-006",
+      "title": "数组复制空间",
+      "tex": "S_{aux}=n\\cdot s",
+      "variables": [
+        {
+          "symbol": "n",
+          "meaning": "元素数",
+          "unit": "个"
+        },
+        {
+          "symbol": "s",
+          "meaning": "元素字节",
+          "unit": "B"
+        },
+        {
+          "symbol": "S_aux",
+          "meaning": "辅助空间",
+          "unit": "B"
+        }
+      ],
+      "conditions": "复制一份数组。",
+      "derivation": "n乘元素大小。",
+      "example_refs": [
+        "E-DS01-006-02"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-DS01-006c",
+      "knowledge_id": "K-DS01-006",
+      "title": "矩阵存储空间",
+      "tex": "S=n\\cdot m\\cdot s",
+      "variables": [
+        {
+          "symbol": "n",
+          "meaning": "行数",
+          "unit": ""
+        },
+        {
+          "symbol": "m",
+          "meaning": "列数",
+          "unit": ""
+        },
+        {
+          "symbol": "s",
+          "meaning": "单元字节",
+          "unit": "B"
+        },
+        {
+          "symbol": "S",
+          "meaning": "空间",
+          "unit": "B"
+        }
+      ],
+      "conditions": "稠密矩阵。",
+      "derivation": "行列乘单元大小。",
+      "example_refs": [
+        "E-DS01-006-03"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-DS01-006d",
+      "knowledge_id": "K-DS01-006",
+      "title": "递归栈空间",
+      "tex": "S_{stack}=d\\cdot f",
+      "variables": [
+        {
+          "symbol": "d",
+          "meaning": "最大深度",
+          "unit": "层"
+        },
+        {
+          "symbol": "f",
+          "meaning": "每帧字节",
+          "unit": "B"
+        },
+        {
+          "symbol": "S_stack",
+          "meaning": "栈空间",
+          "unit": "B"
+        }
+      ],
+      "conditions": "每帧等大。",
+      "derivation": "深度乘帧大小。",
+      "example_refs": [
+        "E-DS01-006-04"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-DS01-006e",
+      "knowledge_id": "K-DS01-006",
+      "title": "邻接表空间",
+      "tex": "S=\\Theta(n+m)",
+      "variables": [
+        {
+          "symbol": "n",
+          "meaning": "顶点数",
+          "unit": "个"
+        },
+        {
+          "symbol": "m",
+          "meaning": "边数",
+          "unit": "条"
+        }
+      ],
+      "conditions": "无向图存2m边结点。",
+      "derivation": "顶点表加边结点。",
+      "example_refs": [
+        "E-DS01-006-05"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-DS01-007",
+      "knowledge_id": "K-DS01-007",
+      "title": "线性递归",
+      "tex": "T(n)=T(n-1)+1\\Rightarrow\\Theta(n)",
+      "variables": [
+        {
+          "symbol": "n",
+          "meaning": "规模",
+          "unit": ""
+        }
+      ],
+      "conditions": "T(1)=1。",
+      "derivation": "展开n层。",
+      "example_refs": [
+        "E-DS01-007-01"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-DS01-007b",
+      "knowledge_id": "K-DS01-007",
+      "title": "折半递归",
+      "tex": "T(n)=T(n/2)+1\\Rightarrow\\Theta(\\log n)",
+      "variables": [
+        {
+          "symbol": "n",
+          "meaning": "规模",
+          "unit": ""
+        }
+      ],
+      "conditions": "每次减半。",
+      "derivation": "层数log2n。",
+      "example_refs": [
+        "E-DS01-007-02"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-DS01-007c",
+      "knowledge_id": "K-DS01-007",
+      "title": "归并递推",
+      "tex": "T(n)=2T(n/2)+n\\Rightarrow\\Theta(n\\log n)",
+      "variables": [
+        {
+          "symbol": "n",
+          "meaning": "规模",
+          "unit": ""
+        }
+      ],
+      "conditions": "n为2的幂。",
+      "derivation": "每层n，共log层。",
+      "example_refs": [
+        "E-DS01-007-03"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-DS01-007d",
+      "knowledge_id": "K-DS01-007",
+      "title": "指数递归",
+      "tex": "T(n)=2T(n-1)+1\\Rightarrow\\Theta(2^n)",
+      "variables": [
+        {
+          "symbol": "n",
+          "meaning": "规模",
+          "unit": ""
+        }
+      ],
+      "conditions": "T(1)=1。",
+      "derivation": "展开得2^n-1。",
+      "example_refs": [
+        "E-DS01-007-04"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-DS01-007e",
+      "knowledge_id": "K-DS01-007",
+      "title": "主定理情形二",
+      "tex": "T(n)=aT(n/b)+f(n),\\ f(n)=\\Theta(n^{\\log_b a})\\Rightarrow\\Theta(n^{\\log_b a}\\log n)",
+      "variables": [
+        {
+          "symbol": "a",
+          "meaning": "子问题数",
+          "unit": "个"
+        },
+        {
+          "symbol": "b",
+          "meaning": "规模因子",
+          "unit": ""
+        },
+        {
+          "symbol": "f(n)",
+          "meaning": "每层代价",
+          "unit": ""
+        }
+      ],
+      "conditions": "a≥1,b>1。",
+      "derivation": "叶子项乘log层。",
+      "example_refs": [
+        "E-DS01-007-05"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    }
+  ]
+}
