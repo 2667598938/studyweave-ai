@@ -1,0 +1,8 @@
+﻿clue_id,formula_name,knowledge_ids,expression_clue,variables_zh,source_ids,locator,status,note
+W38A-FC-001,联合归一,K-PR03-001,"∬f(x,y)dxdy=1",连续,W38A-SRC-001,3.4,TEXT_VERIFIED,
+W38A-FC-002,边缘密度,K-PR03-002,"f_X(x)=∫f(x,y)dy",连续,W38A-SRC-001,3.4,TEXT_VERIFIED,
+W38A-FC-003,条件密度,K-PR03-003,"f_{Y|X}(y|x)=f(x,y)/f_X(x)",f_X>0,W38A-SRC-002,3.5,TEXT_VERIFIED,
+W38A-FC-004,独立判定,K-PR03-004,"f(x,y)=f_X(x)f_Y(y)",连续,W38A-SRC-004,Class 7,TEXT_VERIFIED,
+W38A-FC-005,二维均匀,K-PR03-005,"f(x,y)=1/S_D","(x,y)∈D",W38A-SRC-001,3.4,TEXT_VERIFIED,
+W38A-FC-006,二维正态密度,K-PR03-006,"f(x,y)=1/(2πστ√(1-ρ²)) exp{-Q/2}",|ρ|<1,W38A-SRC-003,5.7,TEXT_VERIFIED,
+W38A-FC-007,和的密度,K-PR03-007,"f_Z(z)=∫f(x,z-x)dx",卷积,W38A-SRC-004,Class 7,TEXT_VERIFIED,
