@@ -1,0 +1,326 @@
+{
+  "schema": "sw.examples.v1",
+  "pack_id": "W06b-408-OS06",
+  "items": [
+    {
+      "example_id": "E-OS06-005-01",
+      "knowledge_id": "K-OS06-005",
+      "title": "K-OS06-005 计算例题",
+      "prompt": "T=8,C=5,M=2ms，单缓冲每块？",
+      "answer": "10ms。",
+      "solution_steps": [
+        "10ms。"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS06-005-02",
+      "knowledge_id": "K-OS06-005",
+      "title": "K-OS06-005 计算例题",
+      "prompt": "同上双缓冲每块？",
+      "answer": "8ms。",
+      "solution_steps": [
+        "8ms。"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS06-005-03",
+      "knowledge_id": "K-OS06-005",
+      "title": "K-OS06-005 计算例题",
+      "prompt": "N=16, S=4KB，容量？",
+      "answer": "64KB。",
+      "solution_steps": [
+        "64KB。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS06-005-04",
+      "knowledge_id": "K-OS06-005",
+      "title": "K-OS06-005 计算例题",
+      "prompt": "in=13,out=5,N=16，count？",
+      "answer": "8。",
+      "solution_steps": [
+        "8。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS06-005-05",
+      "knowledge_id": "K-OS06-005",
+      "title": "K-OS06-005 概念例题",
+      "prompt": "双缓冲是否一定快一倍？",
+      "answer": "不一定，受瓶颈约束。",
+      "solution_steps": [
+        "不一定，受瓶颈约束。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS06-006-01",
+      "knowledge_id": "K-OS06-006",
+      "title": "K-OS06-006 计算例题",
+      "prompt": "1GB,保留10%,任务16MB，可排？",
+      "answer": "约57个。",
+      "solution_steps": [
+        "约57个。"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS06-006-02",
+      "knowledge_id": "K-OS06-006",
+      "title": "K-OS06-006 计算例题",
+      "prompt": "20页/分,每任务40页，服务率？",
+      "answer": "0.5个/分。",
+      "solution_steps": [
+        "0.5个/分。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS06-006-03",
+      "knowledge_id": "K-OS06-006",
+      "title": "K-OS06-006 判断例题",
+      "prompt": "到达0.4/分，服务0.5/分，稳定？",
+      "answer": "稳定。",
+      "solution_steps": [
+        "稳定。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS06-006-04",
+      "knowledge_id": "K-OS06-006",
+      "title": "K-OS06-006 计算例题",
+      "prompt": "λ=0.2/分,W=10分，L？",
+      "answer": "2个。",
+      "solution_steps": [
+        "2个。"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS06-006-05",
+      "knowledge_id": "K-OS06-006",
+      "title": "K-OS06-006 概念例题",
+      "prompt": "SPOOLing等于缓冲扩大？",
+      "answer": "不等于。",
+      "solution_steps": [
+        "不等于。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS06-007-01",
+      "knowledge_id": "K-OS06-007",
+      "title": "K-OS06-007 计算例题",
+      "prompt": "忙8s，窗口10s，U？",
+      "answer": "0.8。",
+      "solution_steps": [
+        "0.8。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS06-007-02",
+      "knowledge_id": "K-OS06-007",
+      "title": "K-OS06-007 计算例题",
+      "prompt": "3台,单台0.5/分，总容量？",
+      "answer": "1.5个/分。",
+      "solution_steps": [
+        "1.5个/分。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS06-007-03",
+      "knowledge_id": "K-OS06-007",
+      "title": "K-OS06-007 计算例题",
+      "prompt": "设备2,控制器1.5,通道3个/s，瓶颈？",
+      "answer": "1.5个/s。",
+      "solution_steps": [
+        "1.5个/s。"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS06-007-04",
+      "knowledge_id": "K-OS06-007",
+      "title": "K-OS06-007 计算例题",
+      "prompt": "λ=0.9/s,S=0.9s，U？",
+      "answer": "0.81。",
+      "solution_steps": [
+        "0.81。"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS06-007-05",
+      "knowledge_id": "K-OS06-007",
+      "title": "K-OS06-007 概念例题",
+      "prompt": "设备空闲等于整链可用？",
+      "answer": "不等于。",
+      "solution_steps": [
+        "不等于。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS06-008-01",
+      "knowledge_id": "K-OS06-008",
+      "title": "K-OS06-008 计算例题",
+      "prompt": "h=0.9,Th=0.1,Tm=10ms，T？",
+      "answer": "1.09ms。",
+      "solution_steps": [
+        "1.09ms。"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS06-008-02",
+      "knowledge_id": "K-OS06-008",
+      "title": "K-OS06-008 计算例题",
+      "prompt": "512MB,4KB块，条目？",
+      "answer": "131072。",
+      "solution_steps": [
+        "131072。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS06-008-03",
+      "knowledge_id": "K-OS06-008",
+      "title": "K-OS06-008 计算例题",
+      "prompt": "1GB,脏20%,200MB/s，回写？",
+      "answer": "1s。",
+      "solution_steps": [
+        "1s。"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS06-008-04",
+      "knowledge_id": "K-OS06-008",
+      "title": "K-OS06-008 判断例题",
+      "prompt": "缓存越大命中率必高？",
+      "answer": "不一定。",
+      "solution_steps": [
+        "不一定。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS06-008-05",
+      "knowledge_id": "K-OS06-008",
+      "title": "K-OS06-008 概念例题",
+      "prompt": "write返回等于落盘？",
+      "answer": "不等于。",
+      "solution_steps": [
+        "不等于。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    }
+  ]
+}

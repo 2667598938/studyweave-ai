@@ -1,0 +1,436 @@
+{
+  "schema": "sw.formulas.v1",
+  "pack_id": "W06b-408-OS06",
+  "formulas": [
+    {
+      "label": "F-OS06-005",
+      "knowledge_id": "K-OS06-005",
+      "title": "单缓冲每块时间",
+      "tex": "T_{single}=\\max(T,C)+M",
+      "variables": [
+        {
+          "symbol": "T",
+          "meaning": "读入",
+          "unit": "ms"
+        },
+        {
+          "symbol": "C",
+          "meaning": "处理",
+          "unit": "ms"
+        },
+        {
+          "symbol": "M",
+          "meaning": "取出",
+          "unit": "ms"
+        }
+      ],
+      "conditions": "提取后缓冲可复用。",
+      "derivation": "读入与处理重叠，取出串行。",
+      "example_refs": [
+        "E-OS06-005-01"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS06-005b",
+      "knowledge_id": "K-OS06-005",
+      "title": "双缓冲每块时间",
+      "tex": "T_{double}=\\max(T,C+M)",
+      "variables": [
+        {
+          "symbol": "T",
+          "meaning": "读入",
+          "unit": "ms"
+        },
+        {
+          "symbol": "C",
+          "meaning": "处理",
+          "unit": "ms"
+        },
+        {
+          "symbol": "M",
+          "meaning": "取出",
+          "unit": "ms"
+        }
+      ],
+      "conditions": "两槽交替、完全重叠。",
+      "derivation": "取较慢阶段。",
+      "example_refs": [
+        "E-OS06-005-02"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS06-005c",
+      "knowledge_id": "K-OS06-005",
+      "title": "循环缓冲容量",
+      "tex": "Cap=N\\cdot S",
+      "variables": [
+        {
+          "symbol": "N",
+          "meaning": "槽位数",
+          "unit": "个"
+        },
+        {
+          "symbol": "S",
+          "meaning": "槽位字节",
+          "unit": "B"
+        }
+      ],
+      "conditions": "N槽环形。",
+      "derivation": "槽位数乘槽大小。",
+      "example_refs": [
+        "E-OS06-005-03"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS06-005d",
+      "knowledge_id": "K-OS06-005",
+      "title": "循环队列长度",
+      "tex": "count=(in-out+N)\\bmod N",
+      "variables": [
+        {
+          "symbol": "in",
+          "meaning": "写指针",
+          "unit": "索引"
+        },
+        {
+          "symbol": "out",
+          "meaning": "读指针",
+          "unit": "索引"
+        },
+        {
+          "symbol": "N",
+          "meaning": "槽位数",
+          "unit": "个"
+        }
+      ],
+      "conditions": "单生产者单消费者。",
+      "derivation": "指针差模N。",
+      "example_refs": [
+        "E-OS06-005-04"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS06-006",
+      "knowledge_id": "K-OS06-006",
+      "title": "输出井可排队任务数",
+      "tex": "N=\\left\\lfloor C(1-r)/S\\right\\rfloor",
+      "variables": [
+        {
+          "symbol": "C",
+          "meaning": "井容量",
+          "unit": "B"
+        },
+        {
+          "symbol": "r",
+          "meaning": "保留比例",
+          "unit": ""
+        },
+        {
+          "symbol": "S",
+          "meaning": "任务大小",
+          "unit": "B"
+        }
+      ],
+      "conditions": "任务大小均匀。",
+      "derivation": "扣除保留后除以任务大小。",
+      "example_refs": [
+        "E-OS06-006-01"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS06-006b",
+      "knowledge_id": "K-OS06-006",
+      "title": "打印服务率",
+      "tex": "\\mu=p/P",
+      "variables": [
+        {
+          "symbol": "p",
+          "meaning": "每分钟页数",
+          "unit": "页/分"
+        },
+        {
+          "symbol": "P",
+          "meaning": "每任务页数",
+          "unit": "页"
+        }
+      ],
+      "conditions": "任务页数均匀。",
+      "derivation": "页速率除以每任务页数。",
+      "example_refs": [
+        "E-OS06-006-02"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS06-006c",
+      "knowledge_id": "K-OS06-006",
+      "title": "SPOOLing稳定条件",
+      "tex": "\\lambda<\\mu",
+      "variables": [
+        {
+          "symbol": "lambda",
+          "meaning": "任务到达率",
+          "unit": "个/分"
+        },
+        {
+          "symbol": "mu",
+          "meaning": "服务率",
+          "unit": "个/分"
+        }
+      ],
+      "conditions": "长期运行。",
+      "derivation": "到达小于服务。",
+      "example_refs": [
+        "E-OS06-006-03"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS06-006d",
+      "knowledge_id": "K-OS06-006",
+      "title": "Little定律排队长度",
+      "tex": "L=\\lambda W",
+      "variables": [
+        {
+          "symbol": "lambda",
+          "meaning": "到达率",
+          "unit": "个/分"
+        },
+        {
+          "symbol": "W",
+          "meaning": "平均等待",
+          "unit": "分"
+        },
+        {
+          "symbol": "L",
+          "meaning": "平均队长",
+          "unit": "个"
+        }
+      ],
+      "conditions": "稳态。",
+      "derivation": "到达率乘停留时间。",
+      "example_refs": [
+        "E-OS06-006-04"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS06-007",
+      "knowledge_id": "K-OS06-007",
+      "title": "设备利用率",
+      "tex": "U=B/T",
+      "variables": [
+        {
+          "symbol": "B",
+          "meaning": "忙时间",
+          "unit": "s"
+        },
+        {
+          "symbol": "T",
+          "meaning": "观察窗口",
+          "unit": "s"
+        }
+      ],
+      "conditions": "单设备。",
+      "derivation": "忙时间除以窗口。",
+      "example_refs": [
+        "E-OS06-007-01"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS06-007b",
+      "knowledge_id": "K-OS06-007",
+      "title": "设备总容量",
+      "tex": "Cap=m\\cdot\\mu",
+      "variables": [
+        {
+          "symbol": "m",
+          "meaning": "设备数",
+          "unit": "台"
+        },
+        {
+          "symbol": "mu",
+          "meaning": "单台服务率",
+          "unit": "个/s"
+        }
+      ],
+      "conditions": "同类同速。",
+      "derivation": "台数乘单台服务率。",
+      "example_refs": [
+        "E-OS06-007-02"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS06-007c",
+      "knowledge_id": "K-OS06-007",
+      "title": "整链瓶颈容量",
+      "tex": "Cap=\\min(Cap_{dev},Cap_{ctl},Cap_{ch})",
+      "variables": [
+        {
+          "symbol": "Cap_dev",
+          "meaning": "设备容量",
+          "unit": "个/s"
+        },
+        {
+          "symbol": "Cap_ctl",
+          "meaning": "控制器容量",
+          "unit": "个/s"
+        },
+        {
+          "symbol": "Cap_ch",
+          "meaning": "通道容量",
+          "unit": "个/s"
+        }
+      ],
+      "conditions": "串联资源。",
+      "derivation": "取最小容量。",
+      "example_refs": [
+        "E-OS06-007-03"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS06-007d",
+      "knowledge_id": "K-OS06-007",
+      "title": "排队利用率",
+      "tex": "U=\\lambda S",
+      "variables": [
+        {
+          "symbol": "lambda",
+          "meaning": "到达率",
+          "unit": "个/s"
+        },
+        {
+          "symbol": "S",
+          "meaning": "服务时间",
+          "unit": "s"
+        }
+      ],
+      "conditions": "单台稳定。",
+      "derivation": "到达率乘服务时间。",
+      "example_refs": [
+        "E-OS06-007-04"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS06-008",
+      "knowledge_id": "K-OS06-008",
+      "title": "平均访问时间",
+      "tex": "T=hT_h+(1-h)T_m",
+      "variables": [
+        {
+          "symbol": "h",
+          "meaning": "命中率",
+          "unit": ""
+        },
+        {
+          "symbol": "T_h",
+          "meaning": "命中时间",
+          "unit": "ms"
+        },
+        {
+          "symbol": "T_m",
+          "meaning": "未命中代价",
+          "unit": "ms"
+        }
+      ],
+      "conditions": "命中/未命中二态。",
+      "derivation": "加权平均。",
+      "example_refs": [
+        "E-OS06-008-01"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS06-008b",
+      "knowledge_id": "K-OS06-008",
+      "title": "缓存条目数",
+      "tex": "N=C/B",
+      "variables": [
+        {
+          "symbol": "C",
+          "meaning": "缓存容量",
+          "unit": "B"
+        },
+        {
+          "symbol": "B",
+          "meaning": "块大小",
+          "unit": "B"
+        }
+      ],
+      "conditions": "定长块。",
+      "derivation": "容量除以块大小。",
+      "example_refs": [
+        "E-OS06-008-02"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS06-008c",
+      "knowledge_id": "K-OS06-008",
+      "title": "脏页回写时间",
+      "tex": "T_w=dC/R",
+      "variables": [
+        {
+          "symbol": "d",
+          "meaning": "脏页比例",
+          "unit": ""
+        },
+        {
+          "symbol": "C",
+          "meaning": "缓存容量",
+          "unit": "B"
+        },
+        {
+          "symbol": "R",
+          "meaning": "回写带宽",
+          "unit": "B/s"
+        }
+      ],
+      "conditions": "理想带宽。",
+      "derivation": "脏数据量除以带宽。",
+      "example_refs": [
+        "E-OS06-008-03"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    }
+  ]
+}
