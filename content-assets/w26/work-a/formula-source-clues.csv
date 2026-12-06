@@ -1,0 +1,8 @@
+﻿clue_id,formula_name,knowledge_ids,expression_clue,variables_zh,source_ids,locator,status,note
+W26A-FC-001,可分离变量,K-MA06-003,g(y)dy=f(x)dx,"g(y),f(x)连续",W26A-SRC-002,4.3,TEXT_VERIFIED,
+W26A-FC-002,一阶线性通解,K-MA06-005,y=e^{-∫p(x)dx}(∫q(x)e^{∫p(x)dx}dx+C),"p,q连续",W26A-SRC-003,4.5,TEXT_VERIFIED,
+W26A-FC-003,特征方程,K-MA06-008,ar²+br+c=0,a≠0,W26A-SRC-004,7.1,TEXT_VERIFIED,
+W26A-FC-004,齐次通解（相异实根）,K-MA06-006,y=C1e^{r1x}+C2e^{r2x},r1≠r2,W26A-SRC-004,7.1,TEXT_VERIFIED,
+W26A-FC-005,齐次通解（重根）,K-MA06-006,y=(C1+C2x)e^{rx},r1=r2=r,W26A-SRC-004,7.1,TEXT_VERIFIED,
+W26A-FC-006,齐次通解（共轭复根）,K-MA06-006,y=e^{αx}(C1cosβx+C2sinβx),r=α±iβ,W26A-SRC-004,7.1,TEXT_VERIFIED,
+W26A-FC-007,非齐次解结构,K-MA06-007,y=y_h+y_p,线性方程,W26A-SRC-005,7.2,TEXT_VERIFIED,
