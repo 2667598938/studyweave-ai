@@ -1,0 +1,326 @@
+{
+  "schema": "sw.examples.v1",
+  "pack_id": "W05d-408-OS05",
+  "items": [
+    {
+      "example_id": "E-OS05-013-01",
+      "knowledge_id": "K-OS05-013",
+      "title": "K-OS05-013 计算例题",
+      "prompt": "open 3次、close 1次，file对象数？",
+      "answer": "2个。",
+      "solution_steps": [
+        "2个。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS05-013-02",
+      "knowledge_id": "K-OS05-013",
+      "title": "K-OS05-013 计数例题",
+      "prompt": "open后dup一次，f_count？",
+      "answer": "2。",
+      "solution_steps": [
+        "2。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS05-013-03",
+      "knowledge_id": "K-OS05-013",
+      "title": "K-OS05-013 概念例题",
+      "prompt": "dup后偏移共享吗？",
+      "answer": "共享。",
+      "solution_steps": [
+        "共享。"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS05-013-04",
+      "knowledge_id": "K-OS05-013",
+      "title": "K-OS05-013 判断例题",
+      "prompt": "fd上限由什么决定？",
+      "answer": "RLIMIT_NOFILE。",
+      "solution_steps": [
+        "RLIMIT_NOFILE。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS05-013-05",
+      "knowledge_id": "K-OS05-013",
+      "title": "K-OS05-013 释放例题",
+      "prompt": "nlink=0但fd未关，数据何时释放？",
+      "answer": "最后close后。",
+      "solution_steps": [
+        "最后close后。"
+      ],
+      "difficulty": "HARD",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS05-014-01",
+      "knowledge_id": "K-OS05-014",
+      "title": "K-OS05-014 计算例题",
+      "prompt": "初始50，请求80,20,120，FCFS总寻道？",
+      "answer": "|30|+|60|+|100|=190。",
+      "solution_steps": [
+        "|30|+|60|+|100|=190。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS05-014-02",
+      "knowledge_id": "K-OS05-014",
+      "title": "K-OS05-014 计算例题",
+      "prompt": "7200RPM平均旋转延迟？",
+      "answer": "约4.17ms。",
+      "solution_steps": [
+        "约4.17ms。"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS05-014-03",
+      "knowledge_id": "K-OS05-014",
+      "title": "K-OS05-014 计算例题",
+      "prompt": "初始50向高，请求30,80,120，端点199，SCAN移动？",
+      "answer": "(199-50)+(199-30)=318。",
+      "solution_steps": [
+        "(199-50)+(199-30)=318。"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS05-014-04",
+      "knowledge_id": "K-OS05-014",
+      "title": "K-OS05-014 计算例题",
+      "prompt": "上题C-SCAN总移动（0-199）？",
+      "answer": "(199-50)+(199-0)+(120-0)=468。",
+      "solution_steps": [
+        "(199-50)+(199-0)+(120-0)=468。"
+      ],
+      "difficulty": "HARD",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS05-014-05",
+      "knowledge_id": "K-OS05-014",
+      "title": "K-OS05-014 概念例题",
+      "prompt": "SSTF会饥饿吗？",
+      "answer": "可能。",
+      "solution_steps": [
+        "可能。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS05-015-01",
+      "knowledge_id": "K-OS05-015",
+      "title": "K-OS05-015 计算例题",
+      "prompt": "1TB分区4KB块，块数？",
+      "answer": "2^28块。",
+      "solution_steps": [
+        "2^28块。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS05-015-02",
+      "knowledge_id": "K-OS05-015",
+      "title": "K-OS05-015 计算例题",
+      "prompt": "每16KB一个inode，inode数？",
+      "answer": "2^26个。",
+      "solution_steps": [
+        "2^26个。"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS05-015-03",
+      "knowledge_id": "K-OS05-015",
+      "title": "K-OS05-015 计算例题",
+      "prompt": "上题inode 256B，表多少块？",
+      "answer": "4M块（16GB）。",
+      "solution_steps": [
+        "4M块（16GB）。"
+      ],
+      "difficulty": "HARD",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS05-015-04",
+      "knowledge_id": "K-OS05-015",
+      "title": "K-OS05-015 计算例题",
+      "prompt": "2^28块，块位图多少块？",
+      "answer": "8192块。",
+      "solution_steps": [
+        "8192块。"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS05-015-05",
+      "knowledge_id": "K-OS05-015",
+      "title": "K-OS05-015 概念例题",
+      "prompt": "快速格式化会擦除数据吗？",
+      "answer": "不保证，可能可恢复。",
+      "solution_steps": [
+        "不保证，可能可恢复。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS05-016-01",
+      "knowledge_id": "K-OS05-016",
+      "title": "K-OS05-016 计算例题",
+      "prompt": "H=100MB,V=30MB，WA？",
+      "answer": "1.3。",
+      "solution_steps": [
+        "1.3。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS05-016-02",
+      "knowledge_id": "K-OS05-016",
+      "title": "K-OS05-016 计算例题",
+      "prompt": "逻辑1TB，物理1.07TB，OP？",
+      "answer": "约7%。",
+      "solution_steps": [
+        "约7%。"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS05-016-03",
+      "knowledge_id": "K-OS05-016",
+      "title": "K-OS05-016 估算例题",
+      "prompt": "1TB,OP7%,P/E3000,每天100GB,WA2，寿命量级？",
+      "answer": "约数十年（理想）。",
+      "solution_steps": [
+        "约数十年（理想）。"
+      ],
+      "difficulty": "HARD",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS05-016-04",
+      "knowledge_id": "K-OS05-016",
+      "title": "K-OS05-016 概念例题",
+      "prompt": "TRIM等于立刻擦除吗？",
+      "answer": "不等于。",
+      "solution_steps": [
+        "不等于。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS05-016-05",
+      "knowledge_id": "K-OS05-016",
+      "title": "K-OS05-016 比较例题",
+      "prompt": "动态/静态磨损均衡区别？",
+      "answer": "静态还迁移冷数据。",
+      "solution_steps": [
+        "静态还迁移冷数据。"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    }
+  ]
+}

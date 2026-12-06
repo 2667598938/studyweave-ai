@@ -1,0 +1,416 @@
+{
+  "schema": "sw.formulas.v1",
+  "pack_id": "W05d-408-OS05",
+  "formulas": [
+    {
+      "label": "F-OS05-013",
+      "knowledge_id": "K-OS05-013",
+      "title": "打开文件表项数",
+      "tex": "F=N_{open}-N_{close}",
+      "variables": [
+        {
+          "symbol": "N_open",
+          "meaning": "成功open次数",
+          "unit": "次"
+        },
+        {
+          "symbol": "N_close",
+          "meaning": "已关闭次数",
+          "unit": "次"
+        },
+        {
+          "symbol": "F",
+          "meaning": "file对象数",
+          "unit": "个"
+        }
+      ],
+      "conditions": "dup不新增file。",
+      "derivation": "每次open建一项，close减一项。",
+      "example_refs": [
+        "E-OS05-013-01"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS05-013b",
+      "knowledge_id": "K-OS05-013",
+      "title": "file引用计数",
+      "tex": "f_{count}=fd_{refs}+tmp_{refs}",
+      "variables": [
+        {
+          "symbol": "fd_refs",
+          "meaning": "fd表引用",
+          "unit": "个"
+        },
+        {
+          "symbol": "tmp_refs",
+          "meaning": "临时引用",
+          "unit": "个"
+        }
+      ],
+      "conditions": "dup/fork增加fd引用。",
+      "derivation": "最后一个close释放。",
+      "example_refs": [
+        "E-OS05-013-02"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS05-013c",
+      "knowledge_id": "K-OS05-013",
+      "title": "共享偏移条件",
+      "tex": "same\\ file\\Rightarrow same\\ f_{pos}",
+      "variables": [
+        {
+          "symbol": "f_pos",
+          "meaning": "当前偏移",
+          "unit": "字节"
+        }
+      ],
+      "conditions": "dup/fork共享file。",
+      "derivation": "同一file才共享偏移。",
+      "example_refs": [
+        "E-OS05-013-03"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS05-013d",
+      "knowledge_id": "K-OS05-013",
+      "title": "fd上限",
+      "tex": "fd_{max}<RLIMIT_{NOFILE}",
+      "variables": [
+        {
+          "symbol": "RLIMIT_NOFILE",
+          "meaning": "进程fd上限",
+          "unit": "个"
+        }
+      ],
+      "conditions": "每个进程独立。",
+      "derivation": "fd是进程表下标。",
+      "example_refs": [
+        "E-OS05-013-04"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS05-014",
+      "knowledge_id": "K-OS05-014",
+      "title": "总寻道距离",
+      "tex": "D=\\sum|c_i-c_{i-1}|",
+      "variables": [
+        {
+          "symbol": "c_i",
+          "meaning": "第i个柱面",
+          "unit": "柱面"
+        },
+        {
+          "symbol": "c_0",
+          "meaning": "初始柱面",
+          "unit": "柱面"
+        }
+      ],
+      "conditions": "按服务顺序。",
+      "derivation": "相邻柱面差绝对值求和。",
+      "example_refs": [
+        "E-OS05-014-01"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS05-014b",
+      "knowledge_id": "K-OS05-014",
+      "title": "平均旋转延迟",
+      "tex": "T_{rot}=\\frac{1}{2}\\cdot\\frac{60}{RPM}",
+      "variables": [
+        {
+          "symbol": "RPM",
+          "meaning": "转速",
+          "unit": "转/分"
+        },
+        {
+          "symbol": "T_rot",
+          "meaning": "平均旋转延迟",
+          "unit": "秒"
+        }
+      ],
+      "conditions": "目标扇区随机。",
+      "derivation": "平均半圈。",
+      "example_refs": [
+        "E-OS05-014-02"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS05-014c",
+      "knowledge_id": "K-OS05-014",
+      "title": "SCAN总移动",
+      "tex": "D=(C_{max}-c_0)+(C_{max}-C_{min})",
+      "variables": [
+        {
+          "symbol": "C_max",
+          "meaning": "高端点",
+          "unit": "柱面"
+        },
+        {
+          "symbol": "C_min",
+          "meaning": "低端点",
+          "unit": "柱面"
+        }
+      ],
+      "conditions": "向高扫到端点再反向。",
+      "derivation": "去程+回程。",
+      "example_refs": [
+        "E-OS05-014-03"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS05-014d",
+      "knowledge_id": "K-OS05-014",
+      "title": "C-SCAN总移动",
+      "tex": "D=(C_{max}-c_0)+(C_{max}-C_{min})+(C_{max}-C_{min})",
+      "variables": [
+        {
+          "symbol": "C_max",
+          "meaning": "高端点",
+          "unit": "柱面"
+        },
+        {
+          "symbol": "C_min",
+          "meaning": "低端点",
+          "unit": "柱面"
+        }
+      ],
+      "conditions": "回程不服务。",
+      "derivation": "去程+回程+再扫。",
+      "example_refs": [
+        "E-OS05-014-04"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS05-015",
+      "knowledge_id": "K-OS05-015",
+      "title": "分区块数",
+      "tex": "N=\\lfloor S/B\\rfloor",
+      "variables": [
+        {
+          "symbol": "S",
+          "meaning": "分区字节",
+          "unit": "字节"
+        },
+        {
+          "symbol": "B",
+          "meaning": "块大小",
+          "unit": "字节"
+        },
+        {
+          "symbol": "N",
+          "meaning": "块数",
+          "unit": "块"
+        }
+      ],
+      "conditions": "块大小整除或向下取整。",
+      "derivation": "总字节除块大小。",
+      "example_refs": [
+        "E-OS05-015-01"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS05-015b",
+      "knowledge_id": "K-OS05-015",
+      "title": "inode数",
+      "tex": "I=N/R_i",
+      "variables": [
+        {
+          "symbol": "N",
+          "meaning": "块数",
+          "unit": "块"
+        },
+        {
+          "symbol": "R_i",
+          "meaning": "每inode块数",
+          "unit": "块"
+        },
+        {
+          "symbol": "I",
+          "meaning": "inode数",
+          "unit": "个"
+        }
+      ],
+      "conditions": "按比例配。",
+      "derivation": "块数除比例。",
+      "example_refs": [
+        "E-OS05-015-02"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS05-015c",
+      "knowledge_id": "K-OS05-015",
+      "title": "inode表块数",
+      "tex": "I_{blk}=\\lceil I S_i/B\\rceil",
+      "variables": [
+        {
+          "symbol": "I",
+          "meaning": "inode数",
+          "unit": "个"
+        },
+        {
+          "symbol": "S_i",
+          "meaning": "inode大小",
+          "unit": "字节"
+        },
+        {
+          "symbol": "B",
+          "meaning": "块大小",
+          "unit": "字节"
+        }
+      ],
+      "conditions": "连续存放。",
+      "derivation": "总字节除块大小。",
+      "example_refs": [
+        "E-OS05-015-03"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS05-015d",
+      "knowledge_id": "K-OS05-015",
+      "title": "块位图块数",
+      "tex": "B_{bm}=\\lceil N/(8B)\\rceil",
+      "variables": [
+        {
+          "symbol": "N",
+          "meaning": "块数",
+          "unit": "块"
+        },
+        {
+          "symbol": "B",
+          "meaning": "块大小",
+          "unit": "字节"
+        }
+      ],
+      "conditions": "每块1位。",
+      "derivation": "N位除8B位。",
+      "example_refs": [
+        "E-OS05-015-04"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS05-016",
+      "knowledge_id": "K-OS05-016",
+      "title": "写放大",
+      "tex": "WA=(H+V)/H",
+      "variables": [
+        {
+          "symbol": "H",
+          "meaning": "主机写字节",
+          "unit": "字节"
+        },
+        {
+          "symbol": "V",
+          "meaning": "GC搬移字节",
+          "unit": "字节"
+        }
+      ],
+      "conditions": "稳态。",
+      "derivation": "总闪存写除主机写。",
+      "example_refs": [
+        "E-OS05-016-01"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS05-016b",
+      "knowledge_id": "K-OS05-016",
+      "title": "OP比例",
+      "tex": "OP=(C_{phy}-C_{log})/C_{log}",
+      "variables": [
+        {
+          "symbol": "C_phy",
+          "meaning": "物理容量",
+          "unit": "字节"
+        },
+        {
+          "symbol": "C_log",
+          "meaning": "逻辑容量",
+          "unit": "字节"
+        }
+      ],
+      "conditions": "厂商预留。",
+      "derivation": "差额除逻辑容量。",
+      "example_refs": [
+        "E-OS05-016-02"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS05-016c",
+      "knowledge_id": "K-OS05-016",
+      "title": "寿命估算",
+      "tex": "Y=\\frac{P/E\\cdot N_{blk}}{D\\cdot WA/B_{blk}}/365",
+      "variables": [
+        {
+          "symbol": "P/E",
+          "meaning": "擦写次数",
+          "unit": "次"
+        },
+        {
+          "symbol": "N_blk",
+          "meaning": "块数",
+          "unit": "块"
+        },
+        {
+          "symbol": "D",
+          "meaning": "每天主机写",
+          "unit": "字节/天"
+        },
+        {
+          "symbol": "B_blk",
+          "meaning": "块字节",
+          "unit": "字节"
+        }
+      ],
+      "conditions": "理想均匀磨损。",
+      "derivation": "总擦除能力除每天擦除。",
+      "example_refs": [
+        "E-OS05-016-03"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    }
+  ]
+}
