@@ -1,0 +1,4 @@
+﻿finding_id,severity,area,finding,evidence,action
+F-OS02-COV-01,P1,COVERAGE,66 题中 55 题有公式落点，11 题无直接公式；45 条公式中 45 条至少有 1 道题，0 条仍无题。,W20 coverage index,未覆盖公式补题或说明
+F-OS02-COV-02,P1,BINDING,全部 55 条题目-公式关系仍是提案/补题状态，0 条 CONFIRMED。,W18/W19,逐题专家确认
+F-OS02-COV-03,P0,REVIEW,66/66 题仍未专家审核；45 条公式仍未独立复核。,W18/W19/W16,审核与导入分开

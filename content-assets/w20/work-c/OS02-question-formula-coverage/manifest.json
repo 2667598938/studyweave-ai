@@ -1,0 +1,78 @@
+{
+ "schema": "w20-os02-question-formula-coverage-manifest/v1",
+ "batch": "W20",
+ "producer": "Doubao-Work-C",
+ "branch": "content/w20-c-os02-question-formula-coverage",
+ "base_commit": "08449e5cb1e7a3bd33598e3d66a16cf44fdaaff6",
+ "generated_at": "2026-12-06T09:25:26+09:00",
+ "root": "content-assets/w20/work-c/OS02-question-formula-coverage",
+ "file_count": 10,
+ "total_bytes_manifest": 16006,
+ "excludes": [
+  "manifest.json",
+  "SHA256SUMS.txt"
+ ],
+ "status": "COVERAGE_INDEX_ONLY / NOT_REVIEWED / NOT_IMPORTABLE",
+ "files": [
+  {
+   "path": "BATCH-RECORD.json",
+   "category": "root",
+   "bytes": 1473,
+   "sha256": "190bd1f4007a990f12a43788b610f6c69aa78f960fd8c8f3c74eb0c9936e2da6"
+  },
+  {
+   "path": "HANDOFF-TO-CODEX.md",
+   "category": "root",
+   "bytes": 524,
+   "sha256": "ddbeb1b217dc55b1b1fb4f9dc4a51c244ba707f59207d0632fdbeea2ed375ae8"
+  },
+  {
+   "path": "README.md",
+   "category": "root",
+   "bytes": 921,
+   "sha256": "a36a44a589abfe5f87cc29d1227ecc5b9b1c033addc4ecd80bd06d8ed0b9b90b"
+  },
+  {
+   "path": "inventory/formula-coverage.csv",
+   "category": "inventory",
+   "bytes": 3781,
+   "sha256": "1858b1541d6aef477e7b018d8cead53bcb7835e18c91b634cc7c6ef35f3ba6e9"
+  },
+  {
+   "path": "inventory/point-coverage.csv",
+   "category": "inventory",
+   "bytes": 390,
+   "sha256": "e0b0915407c661152c913784d9683915e062b3a9e5e3a82bc0a6fd3ed50c439e"
+  },
+  {
+   "path": "inventory/question-map.csv",
+   "category": "inventory",
+   "bytes": 6013,
+   "sha256": "6d80d087f367a1f3ef1e5c8e53e58a62ecf513e0b1bdb6c2f56f10fc55053eef"
+  },
+  {
+   "path": "quality/coverage-backlog.csv",
+   "category": "quality",
+   "bytes": 434,
+   "sha256": "f266fec9b2a0ca8a809ca172244774dace04bf983fbd158c37c0abd3b3d20947"
+  },
+  {
+   "path": "quality/coverage-validation.json",
+   "category": "quality",
+   "bytes": 1257,
+   "sha256": "85af0d63350ac76b52df5dd3d8569d00f8946c9071fd359ed4e86cc23d946a47"
+  },
+  {
+   "path": "quality/finding-register.csv",
+   "category": "quality",
+   "bytes": 504,
+   "sha256": "93c103205147e6cc3dc182431e62fb355507bcf39bb7127419a6ba39c3feca09"
+  },
+  {
+   "path": "quality/quality-report.md",
+   "category": "quality",
+   "bytes": 709,
+   "sha256": "8c9b5951960e829a08708c6aeddebd5518e2b95e246e4ef8ea4131d055b47f64"
+  }
+ ]
+}

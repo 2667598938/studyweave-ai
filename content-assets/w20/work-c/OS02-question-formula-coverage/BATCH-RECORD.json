@@ -1,0 +1,58 @@
+{
+ "schema": "studyweave-batch-record/v1",
+ "batch": "W20",
+ "subject": "OS02-question-formula-coverage",
+ "scope": "66 questions x 45 formulas",
+ "producer": "Doubao-Work-C",
+ "base_commit": "08449e5cb1e7a3bd33598e3d66a16cf44fdaaff6",
+ "branch": "content/w20-c-os02-question-formula-coverage",
+ "delivery_root": "content-assets/w20/work-c/OS02-question-formula-coverage",
+ "file_count_manifest": 0,
+ "total_bytes_manifest": 0,
+ "actual_quantities": {
+  "questions": 66,
+  "existing_questions": 60,
+  "supplementary_questions": 6,
+  "knowledge_points": 15,
+  "formulas": 45,
+  "formula_links": 55,
+  "no_direct_formula": 11,
+  "covered_formulas": 45,
+  "confirmed_bindings": 0,
+  "findings": 3,
+  "backlog_items": 4,
+  "validation_checks": 10
+ },
+ "completed_tasks": [
+  "66 题合并索引",
+  "45 条公式覆盖统计",
+  "15 点统计",
+  "3 条发现"
+ ],
+ "unfinished_tasks": [
+  "55 条绑定确认",
+  "66 题专家审核",
+  "45 条公式复核",
+  "题库导入"
+ ],
+ "pending_review": [
+  "66 题索引",
+  "45 条公式覆盖",
+  "3 条发现"
+ ],
+ "dependency_gaps": [
+  "题目未审核",
+  "公式 RESEARCH_ONLY",
+  "绑定未签字",
+  "导入契约未冻结"
+ ],
+ "validation": {
+  "file": "quality/coverage-validation.json",
+  "total": 10,
+  "passed": 10,
+  "failed": 0,
+  "scope": "覆盖索引一致性；不含学科验收"
+ },
+ "status": "COVERAGE_INDEX_ONLY / NOT_REVIEWED / NOT_IMPORTABLE",
+ "next_batch": "W21：OS02 全章教学资产总索引"
+}

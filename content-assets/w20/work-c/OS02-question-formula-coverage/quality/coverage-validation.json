@@ -1,0 +1,69 @@
+{
+ "schema": "w20-os02-question-formula-coverage/v1",
+ "total": 10,
+ "pass": 10,
+ "fail": 0,
+ "checks": [
+  {
+   "check_id": "Q66",
+   "description": "66 题",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "UNIQ",
+   "description": "题目 ID 唯一",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "P15",
+   "description": "15 点覆盖",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "F45",
+   "description": "45 条公式",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "COVER",
+   "description": "45/45 公式至少 1 题",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "LINKS",
+   "description": "55 条公式落点",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "NONE",
+   "description": "11 题无直接公式",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "CONFIRM",
+   "description": "0 条 CONFIRMED",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "EXPERT",
+   "description": "66 题全 NOT_REVIEWED",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "MAIN",
+   "description": "基准 main 未修改",
+   "result": "PASS",
+   "detail": ""
+  }
+ ],
+ "status": "COVERAGE_INDEX_ONLY / NOT_REVIEWED / NOT_IMPORTABLE"
+}
