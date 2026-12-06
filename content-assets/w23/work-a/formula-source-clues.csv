@@ -1,0 +1,9 @@
+﻿clue_id,formula_name,knowledge_ids,expression_clue,variables_zh,source_ids,locator,status,note
+W23A-FC-001,N-L,K-MA03-012,∫a^b f(x)dx=F(b)-F(a),F'=f,W23A-SRC-003,5.3,TEXT_VERIFIED,
+W23A-FC-002,变上限,K-MA03-011,d/dx∫a^x f(t)dt=f(x),f连续,W23A-SRC-003,5.3,TEXT_VERIFIED,
+W23A-FC-003,分部,K-MA03-005,∫u dv=uv-∫v du,不定/定积分,W23A-SRC-005,3.1,TEXT_VERIFIED,
+W23A-FC-004,积分中值,K-MA03-010,∫a^b f(x)dx=f(ξ)(b-a),f连续,W23A-SRC-002,5.2,TEXT_VERIFIED,
+W23A-FC-005,面积,K-MA03-016,A=∫a^b |f-g|dx,两曲线间,W23A-SRC-009,6.1,TEXT_VERIFIED,
+W23A-FC-006,圆盘体积,K-MA03-017,V=π∫a^b [f(x)]²dx,绕x轴,W23A-SRC-010,6.2,TEXT_VERIFIED,
+W23A-FC-007,弧长,K-MA03-019,L=∫a^b √(1+f'²)dx,y=f(x),W23A-SRC-009,6.1,TEXT_VERIFIED,
+W23A-FC-008,平均值,K-MA03-020,f_avg=1/(b-a)∫a^b f(x)dx,b≠a,W23A-SRC-011,6.5,TEXT_VERIFIED,

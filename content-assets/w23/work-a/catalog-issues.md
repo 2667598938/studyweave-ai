@@ -1,0 +1,10 @@
+# MA03 目录问题台账
+
+- **W23A-ISS-01** [SCOPE] W23按03A推断为MA03。（OPEN）
+- **W23A-ISS-02** [SOURCE] 2027数学一为转载件。（OPEN）
+- **W23A-ISS-03** [CATALOG] 2027 MA03 13个叶子；03A 20个候选。（OPEN）
+- **W23A-ISS-04** [CATALOG] B05/B12 PARTIAL。（OPEN）
+- **W23A-ISS-05** [GITHUB] 未纳GitHub数学笔记。（OPEN）
+- **W23A-ISS-06** [EXAM] 2025 Q17唯一直接题。（OPEN）
+- **W23A-ISS-07** [LICENSE] OpenStax Calculus CC BY-NC-SA 4.0。（OPEN）
+- **W23A-ISS-08** [RIGHTS] 真题转载许可未知。（OPEN）
