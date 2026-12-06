@@ -1,0 +1,9 @@
+﻿clue_id,formula_name,knowledge_ids,expression_clue,variables_zh,source_ids,locator,status,note
+W50A-FC-001,Z变换定义,K-CT08-003,X(z)=Σx(kT)z^{-k},"x,k,T",W50A-SRC-001,8.3,TEXT_VERIFIED,
+W50A-FC-002,脉冲传递函数,K-CT08-005,G(z)=Y(z)/R(z),"Y,R",W50A-SRC-001,8.4,TEXT_VERIFIED,
+W50A-FC-003,离散稳定,K-CT08-007,|z|<1,z,W50A-SRC-002,Digital control,TEXT_VERIFIED,
+W50A-FC-004,状态转移,K-CT09-006,x(t)=e^{At}x(0)+∫e^{A(t-τ)}Bu(τ)dτ,"A,B",W50A-SRC-005,第3章,TEXT_VERIFIED,
+W50A-FC-005,可控性判据,K-CT09-007,rank[B AB … A^{n-1}B]=n,"A,B,n",W50A-SRC-006,第4章,TEXT_VERIFIED,
+W50A-FC-006,可观测性判据,K-CT09-008,rank[C;CA;…;CA^{n-1}]=n,"A,C,n",W50A-SRC-006,第4章,TEXT_VERIFIED,
+W50A-FC-007,极点配置,K-CT09-012,det(sI-A+BK)=α(s),"A,B,K",W50A-SRC-008,第6章,TEXT_VERIFIED,
+W50A-FC-008,李雅普诺夫方程,K-CT09-016,AᵀP+PA=-Q,"A,P,Q",W50A-SRC-007,第5章,TEXT_VERIFIED,
