@@ -1,0 +1,71 @@
+{
+ "schema": "w25-os02-reference-implementations-2/v1",
+ "total": 10,
+ "pass": 10,
+ "fail": 0,
+ "checks": [
+  {
+   "check_id": "MOD3",
+   "description": "3 个模块",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "TEST10",
+   "description": "10 项测试通过",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "PCB",
+   "description": "8 MiB / 1 KiB + 7 KiB = 1024",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "PID",
+   "description": "16 bit 保留 2 = 65534",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "FORK",
+   "description": "3 次 fork = 8 / 7",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "THREAD",
+   "description": "100 线程地址空间 = 109,461,504",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "SPEED",
+   "description": "100 线程 8 核上界 = 8",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "NOEXT",
+   "description": "无第三方依赖",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "STATUS",
+   "description": "代码标 TESTED_NOT_REVIEWED",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "MAIN",
+   "description": "基准 main 未修改",
+   "result": "PASS",
+   "detail": ""
+  }
+ ],
+ "test_returncode": 0,
+ "test_summary": "OK",
+ "status": "REFERENCE_IMPLEMENTATION_TESTED / NOT_REVIEWED / NOT_IMPORTABLE"
+}

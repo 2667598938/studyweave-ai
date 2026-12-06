@@ -1,0 +1,54 @@
+{
+ "schema": "studyweave-batch-record/v1",
+ "batch": "W25",
+ "subject": "OS02-reference-implementations-2",
+ "scope": "K-OS02-001 / 003 / 005",
+ "producer": "Doubao-Work-C",
+ "base_commit": "08449e5cb1e7a3bd33598e3d66a16cf44fdaaff6",
+ "branch": "content/w25-c-os02-reference-implementations-2",
+ "delivery_root": "content-assets/w25/work-c/OS02-reference-implementations-2",
+ "file_count_manifest": 0,
+ "total_bytes_manifest": 0,
+ "actual_quantities": {
+  "reference_modules": 3,
+  "unit_tests": 10,
+  "test_failures": 0,
+  "coverage_points": 5,
+  "total_points": 15,
+  "findings": 3,
+  "backlog_items": 4,
+  "validation_checks": 10
+ },
+ "completed_tasks": [
+  "PCB 内存参考实现",
+  "fork 计数参考实现",
+  "线程内存参考实现",
+  "10 项测试"
+ ],
+ "unfinished_tasks": [
+  "代码双人评审",
+  "9 条公式复核",
+  "其余 10 点",
+  "导入契约"
+ ],
+ "pending_review": [
+  "3 个模块",
+  "3 条发现",
+  "10 项校验"
+ ],
+ "dependency_gaps": [
+  "代码未评审",
+  "公式 RESEARCH_ONLY",
+  "10 点未补",
+  "导入契约未冻结"
+ ],
+ "validation": {
+  "file": "quality/reference-validation.json",
+  "total": 10,
+  "passed": 10,
+  "failed": 0,
+  "test_returncode": 0
+ },
+ "status": "REFERENCE_IMPLEMENTATION_TESTED / NOT_REVIEWED / NOT_IMPORTABLE",
+ "next_batch": "W26：OS02 006–010 参考实现"
+}
