@@ -1,0 +1,30 @@
+{"card_id": "FC-DS02-001", "knowledge_id": "K-DS02-005", "front": "结点组成？", "back": "data+next", "tags": ["DS02", "K-DS02-005"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-DS02-002", "knowledge_id": "K-DS02-005", "front": "带头结点空表？", "back": "L->next==NULL", "tags": ["DS02", "K-DS02-005"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-DS02-003", "knowledge_id": "K-DS02-005", "front": "不带头空表？", "back": "L==NULL", "tags": ["DS02", "K-DS02-005"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-DS02-004", "knowledge_id": "K-DS02-005", "front": "头插次序？", "back": "逆序", "tags": ["DS02", "K-DS02-005"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-DS02-005", "knowledge_id": "K-DS02-005", "front": "尾插次序？", "back": "同序", "tags": ["DS02", "K-DS02-005"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-DS02-006", "knowledge_id": "K-DS02-005", "front": "头插两行？", "back": "s->next=L->next; L->next=s", "tags": ["DS02", "K-DS02-005"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-DS02-007", "knowledge_id": "K-DS02-005", "front": "尾插两行？", "back": "tail->next=s; tail=s", "tags": ["DS02", "K-DS02-005"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-DS02-008", "knowledge_id": "K-DS02-005", "front": "构造时间？", "back": "O(n)", "tags": ["DS02", "K-DS02-005"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-DS02-009", "knowledge_id": "K-DS02-006", "front": "后插两行？", "back": "s->next=p->next; p->next=s", "tags": ["DS02", "K-DS02-006"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-DS02-010", "knowledge_id": "K-DS02-006", "front": "删后继三行？", "back": "q=p->next; p->next=q->next; free(q)", "tags": ["DS02", "K-DS02-006"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-DS02-011", "knowledge_id": "K-DS02-006", "front": "删当前O(1)技巧？", "back": "后继覆盖再删后继", "tags": ["DS02", "K-DS02-006"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-DS02-012", "knowledge_id": "K-DS02-006", "front": "前提？", "back": "p非尾", "tags": ["DS02", "K-DS02-006"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-DS02-013", "knowledge_id": "K-DS02-006", "front": "找前驱？", "back": "O(n)", "tags": ["DS02", "K-DS02-006"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-DS02-014", "knowledge_id": "K-DS02-006", "front": "按位置插？", "back": "O(n)找i-1", "tags": ["DS02", "K-DS02-006"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-DS02-015", "knowledge_id": "K-DS02-006", "front": "尾删？", "back": "O(n)找前驱", "tags": ["DS02", "K-DS02-006"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-DS02-016", "knowledge_id": "K-DS02-006", "front": "头插？", "back": "O(1)", "tags": ["DS02", "K-DS02-006"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-DS02-017", "knowledge_id": "K-DS02-007", "front": "双链表结点？", "back": "prev+data+next", "tags": ["DS02", "K-DS02-007"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-DS02-018", "knowledge_id": "K-DS02-007", "front": "后插四行？", "back": "s->prev=p; s->next=p->next; p->next->prev=s; p->next=s", "tags": ["DS02", "K-DS02-007"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-DS02-019", "knowledge_id": "K-DS02-007", "front": "删除两行？", "back": "p->prev->next=p->next; p->next->prev=p->prev", "tags": ["DS02", "K-DS02-007"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-DS02-020", "knowledge_id": "K-DS02-007", "front": "删当前？", "back": "O(1)", "tags": ["DS02", "K-DS02-007"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-DS02-021", "knowledge_id": "K-DS02-007", "front": "空表双哨兵？", "back": "head->next==tail", "tags": ["DS02", "K-DS02-007"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-DS02-022", "knowledge_id": "K-DS02-007", "front": "反向遍历？", "back": "p=p->prev", "tags": ["DS02", "K-DS02-007"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-DS02-023", "knowledge_id": "K-DS02-007", "front": "比单链表多？", "back": "一个指针", "tags": ["DS02", "K-DS02-007"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-DS02-024", "knowledge_id": "K-DS02-007", "front": "适用？", "back": "频繁删当前/前插", "tags": ["DS02", "K-DS02-007"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-DS02-025", "knowledge_id": "K-DS02-008", "front": "闭环？", "back": "rear->next=head", "tags": ["DS02", "K-DS02-008"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-DS02-026", "knowledge_id": "K-DS02-008", "front": "空表带头？", "back": "head->next==head", "tags": ["DS02", "K-DS02-008"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-DS02-027", "knowledge_id": "K-DS02-008", "front": "遍历终止？", "back": "回到起点", "tags": ["DS02", "K-DS02-008"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-DS02-028", "knowledge_id": "K-DS02-008", "front": "合并三行？", "back": "p=ra->next; ra->next=rb->next; rb->next=p", "tags": ["DS02", "K-DS02-008"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-DS02-029", "knowledge_id": "K-DS02-008", "front": "头插？", "back": "O(1)", "tags": ["DS02", "K-DS02-008"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-DS02-030", "knowledge_id": "K-DS02-008", "front": "尾删？", "back": "O(n)", "tags": ["DS02", "K-DS02-008"], "status": "DRAFT", "origin": "ORIGINAL"}

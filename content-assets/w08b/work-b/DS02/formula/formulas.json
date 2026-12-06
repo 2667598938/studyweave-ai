@@ -1,0 +1,391 @@
+{
+  "schema": "sw.formulas.v1",
+  "pack_id": "W08b-408-DS02",
+  "formulas": [
+    {
+      "label": "F-DS02-005",
+      "knowledge_id": "K-DS02-005",
+      "title": "结点大小",
+      "tex": "S_{node}=s_{data}+s_{ptr}+pad",
+      "variables": [
+        {
+          "symbol": "s_data",
+          "meaning": "数据域字节",
+          "unit": "B"
+        },
+        {
+          "symbol": "s_ptr",
+          "meaning": "指针域字节",
+          "unit": "B"
+        },
+        {
+          "symbol": "pad",
+          "meaning": "对齐填充",
+          "unit": "B"
+        }
+      ],
+      "conditions": "同一类型结点。",
+      "derivation": "两域相加加对齐。",
+      "example_refs": [
+        "E-DS02-005-01"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-DS02-005b",
+      "knowledge_id": "K-DS02-005",
+      "title": "头插次序",
+      "tex": "L=(a_n,\\ldots,a_2,a_1)",
+      "variables": [
+        {
+          "symbol": "a_i",
+          "meaning": "第i个输入",
+          "unit": ""
+        },
+        {
+          "symbol": "n",
+          "meaning": "元素数",
+          "unit": "个"
+        }
+      ],
+      "conditions": "逐个头插。",
+      "derivation": "每次插到最前，逆序。",
+      "example_refs": [
+        "E-DS02-005-02"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-DS02-005c",
+      "knowledge_id": "K-DS02-005",
+      "title": "尾插次序",
+      "tex": "L=(a_1,a_2,\\ldots,a_n)",
+      "variables": [
+        {
+          "symbol": "a_i",
+          "meaning": "第i个输入",
+          "unit": ""
+        },
+        {
+          "symbol": "n",
+          "meaning": "元素数",
+          "unit": "个"
+        }
+      ],
+      "conditions": "逐个尾插保持 tail。",
+      "derivation": "每次接尾，保序。",
+      "example_refs": [
+        "E-DS02-005-03"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-DS02-005d",
+      "knowledge_id": "K-DS02-005",
+      "title": "构造时间",
+      "tex": "T_{build}(n)=O(n)",
+      "variables": [
+        {
+          "symbol": "n",
+          "meaning": "结点数",
+          "unit": "个"
+        }
+      ],
+      "conditions": "每个结点O(1)改链。",
+      "derivation": "n次插入线性累加。",
+      "example_refs": [
+        "E-DS02-005-04"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-DS02-006",
+      "knowledge_id": "K-DS02-006",
+      "title": "后插改链",
+      "tex": "s.next=p.next;\\ p.next=s",
+      "variables": [
+        {
+          "symbol": "s",
+          "meaning": "新结点",
+          "unit": ""
+        },
+        {
+          "symbol": "p",
+          "meaning": "已知结点",
+          "unit": ""
+        }
+      ],
+      "conditions": "p非空，s游离。",
+      "derivation": "先接旧后继再改p。",
+      "example_refs": [
+        "E-DS02-006-01"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-DS02-006b",
+      "knowledge_id": "K-DS02-006",
+      "title": "删后继改链",
+      "tex": "q=p.next;\\ p.next=q.next",
+      "variables": [
+        {
+          "symbol": "q",
+          "meaning": "被删结点",
+          "unit": ""
+        },
+        {
+          "symbol": "p",
+          "meaning": "前驱",
+          "unit": ""
+        }
+      ],
+      "conditions": "p.next非空。",
+      "derivation": "跨过q再释放。",
+      "example_refs": [
+        "E-DS02-006-02"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-DS02-006c",
+      "knowledge_id": "K-DS02-006",
+      "title": "找前驱代价",
+      "tex": "T_{pred}(n)=O(n)",
+      "variables": [
+        {
+          "symbol": "n",
+          "meaning": "表长",
+          "unit": "个"
+        }
+      ],
+      "conditions": "单链表无prev。",
+      "derivation": "从头走到p前驱。",
+      "example_refs": [
+        "E-DS02-006-03"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-DS02-006d",
+      "knowledge_id": "K-DS02-006",
+      "title": "按位置插删",
+      "tex": "T(n)=O(n)+O(1)=O(n)",
+      "variables": [
+        {
+          "symbol": "n",
+          "meaning": "表长",
+          "unit": "个"
+        }
+      ],
+      "conditions": "先找第i-1个。",
+      "derivation": "遍历O(n)，改链O(1)。",
+      "example_refs": [
+        "E-DS02-006-04"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-DS02-007",
+      "knowledge_id": "K-DS02-007",
+      "title": "双链表结点",
+      "tex": "S_{node}=s_{data}+2s_{ptr}+pad",
+      "variables": [
+        {
+          "symbol": "s_data",
+          "meaning": "数据域",
+          "unit": "B"
+        },
+        {
+          "symbol": "s_ptr",
+          "meaning": "单指针",
+          "unit": "B"
+        },
+        {
+          "symbol": "pad",
+          "meaning": "对齐",
+          "unit": "B"
+        }
+      ],
+      "conditions": "prev/next各一。",
+      "derivation": "比单链表多一个指针。",
+      "example_refs": [
+        "E-DS02-007-01"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-DS02-007b",
+      "knowledge_id": "K-DS02-007",
+      "title": "后插四指针",
+      "tex": "s.prev=p;\\ s.next=p.next;\\ p.next.prev=s;\\ p.next=s",
+      "variables": [
+        {
+          "symbol": "s",
+          "meaning": "新结点",
+          "unit": ""
+        },
+        {
+          "symbol": "p",
+          "meaning": "已知结点",
+          "unit": ""
+        }
+      ],
+      "conditions": "p.next存在。",
+      "derivation": "先接外再改内。",
+      "example_refs": [
+        "E-DS02-007-02"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-DS02-007c",
+      "knowledge_id": "K-DS02-007",
+      "title": "删除两指针",
+      "tex": "p.prev.next=p.next;\\ p.next.prev=p.prev",
+      "variables": [
+        {
+          "symbol": "p",
+          "meaning": "被删结点",
+          "unit": ""
+        }
+      ],
+      "conditions": "p非哨兵。",
+      "derivation": "双向跨过p。",
+      "example_refs": [
+        "E-DS02-007-03"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-DS02-007d",
+      "knowledge_id": "K-DS02-007",
+      "title": "双链表额外指针空间",
+      "tex": "S_{extra}=n\\cdot s_{ptr}",
+      "variables": [
+        {
+          "symbol": "n",
+          "meaning": "结点数",
+          "unit": "个"
+        },
+        {
+          "symbol": "s_ptr",
+          "meaning": "单指针字节",
+          "unit": "B"
+        },
+        {
+          "symbol": "S_extra",
+          "meaning": "额外空间",
+          "unit": "B"
+        }
+      ],
+      "conditions": "每结点多一个prev。",
+      "derivation": "n乘指针大小。",
+      "example_refs": [
+        "E-DS02-007-01"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-DS02-008",
+      "knowledge_id": "K-DS02-008",
+      "title": "闭环条件",
+      "tex": "rear.next=head",
+      "variables": [
+        {
+          "symbol": "rear",
+          "meaning": "尾结点",
+          "unit": ""
+        },
+        {
+          "symbol": "head",
+          "meaning": "首元/头结点",
+          "unit": ""
+        }
+      ],
+      "conditions": "循环单链表。",
+      "derivation": "尾指回头成环。",
+      "example_refs": [
+        "E-DS02-008-01"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-DS02-008b",
+      "knowledge_id": "K-DS02-008",
+      "title": "合并两环",
+      "tex": "p=ra.next;\\ ra.next=rb.next;\\ rb.next=p",
+      "variables": [
+        {
+          "symbol": "ra",
+          "meaning": "表A尾",
+          "unit": ""
+        },
+        {
+          "symbol": "rb",
+          "meaning": "表B尾",
+          "unit": ""
+        },
+        {
+          "symbol": "p",
+          "meaning": "A首元",
+          "unit": ""
+        }
+      ],
+      "conditions": "两表均非空。",
+      "derivation": "剪开交叉接。",
+      "example_refs": [
+        "E-DS02-008-02"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-DS02-008c",
+      "knowledge_id": "K-DS02-008",
+      "title": "遍历步数",
+      "tex": "n步回到起点",
+      "variables": [
+        {
+          "symbol": "n",
+          "meaning": "结点数",
+          "unit": "个"
+        }
+      ],
+      "conditions": "无断环。",
+      "derivation": "环长n。",
+      "example_refs": [
+        "E-DS02-008-03"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    }
+  ]
+}

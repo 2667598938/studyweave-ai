@@ -1,0 +1,326 @@
+{
+  "schema": "sw.examples.v1",
+  "pack_id": "W08b-408-DS02",
+  "items": [
+    {
+      "example_id": "E-DS02-005-01",
+      "knowledge_id": "K-DS02-005",
+      "title": "K-DS02-005 计算例题",
+      "prompt": "data 4B、next 8B、无对齐，结点多大？",
+      "answer": "12B。",
+      "solution_steps": [
+        "12B。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-DS02-005-02",
+      "knowledge_id": "K-DS02-005",
+      "title": "K-DS02-005 判断例题",
+      "prompt": "头插(1,2,3)得到？",
+      "answer": "(3,2,1)。",
+      "solution_steps": [
+        "(3,2,1)。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-DS02-005-03",
+      "knowledge_id": "K-DS02-005",
+      "title": "K-DS02-005 判断例题",
+      "prompt": "尾插(1,2,3)得到？",
+      "answer": "(1,2,3)。",
+      "solution_steps": [
+        "(1,2,3)。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-DS02-005-04",
+      "knowledge_id": "K-DS02-005",
+      "title": "K-DS02-005 计算例题",
+      "prompt": "n=100构造链表时间？",
+      "answer": "O(n)。",
+      "solution_steps": [
+        "O(n)。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-DS02-005-05",
+      "knowledge_id": "K-DS02-005",
+      "title": "K-DS02-005 概念例题",
+      "prompt": "带头结点空表条件？",
+      "answer": "L->next==NULL。",
+      "solution_steps": [
+        "L->next==NULL。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-DS02-006-01",
+      "knowledge_id": "K-DS02-006",
+      "title": "K-DS02-006 代码例题",
+      "prompt": "在p后插入s写两行？",
+      "answer": "s->next=p->next; p->next=s;",
+      "solution_steps": [
+        "s->next=p->next; p->next=s;"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-DS02-006-02",
+      "knowledge_id": "K-DS02-006",
+      "title": "K-DS02-006 代码例题",
+      "prompt": "删除p的后继写三行？",
+      "answer": "q=p->next; p->next=q->next; free(q);",
+      "solution_steps": [
+        "q=p->next; p->next=q->next; free(q);"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-DS02-006-03",
+      "knowledge_id": "K-DS02-006",
+      "title": "K-DS02-006 计算例题",
+      "prompt": "只给p删除p，O(1)做法前提？",
+      "answer": "p不是尾结点，用后继覆盖。",
+      "solution_steps": [
+        "p不是尾结点，用后继覆盖。"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-DS02-006-04",
+      "knowledge_id": "K-DS02-006",
+      "title": "K-DS02-006 计算例题",
+      "prompt": "按位置i删除的复杂度？",
+      "answer": "O(n)。",
+      "solution_steps": [
+        "O(n)。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-DS02-006-05",
+      "knowledge_id": "K-DS02-006",
+      "title": "K-DS02-006 判断例题",
+      "prompt": "单链表有tail时尾删O(1)？",
+      "answer": "不，O(n)找前驱。",
+      "solution_steps": [
+        "不，O(n)找前驱。"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-DS02-007-01",
+      "knowledge_id": "K-DS02-007",
+      "title": "K-DS02-007 计算例题",
+      "prompt": "data4B、两个8B指针，结点多大？",
+      "answer": "20B（忽略对齐）。",
+      "solution_steps": [
+        "20B（忽略对齐）。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-DS02-007-02",
+      "knowledge_id": "K-DS02-007",
+      "title": "K-DS02-007 代码例题",
+      "prompt": "在p后插入s写四行？",
+      "answer": "s->prev=p; s->next=p->next; p->next->prev=s; p->next=s;",
+      "solution_steps": [
+        "s->prev=p; s->next=p->next; p->next->prev=s; p->next=s;"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-DS02-007-03",
+      "knowledge_id": "K-DS02-007",
+      "title": "K-DS02-007 代码例题",
+      "prompt": "删除p写两行？",
+      "answer": "p->prev->next=p->next; p->next->prev=p->prev;",
+      "solution_steps": [
+        "p->prev->next=p->next; p->next->prev=p->prev;"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-DS02-007-04",
+      "knowledge_id": "K-DS02-007",
+      "title": "K-DS02-007 判断例题",
+      "prompt": "双链表删当前O(1)？",
+      "answer": "是，已知p。",
+      "solution_steps": [
+        "是，已知p。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-DS02-007-05",
+      "knowledge_id": "K-DS02-007",
+      "title": "K-DS02-007 概念例题",
+      "prompt": "带头尾哨兵空表条件？",
+      "answer": "head->next==tail且tail->prev==head。",
+      "solution_steps": [
+        "head->next==tail且tail->prev==head。"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-DS02-008-01",
+      "knowledge_id": "K-DS02-008",
+      "title": "K-DS02-008 概念例题",
+      "prompt": "循环单链表尾结点next指向？",
+      "answer": "头结点/首元。",
+      "solution_steps": [
+        "头结点/首元。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-DS02-008-02",
+      "knowledge_id": "K-DS02-008",
+      "title": "K-DS02-008 代码例题",
+      "prompt": "合并两循环链表写三行？",
+      "answer": "p=ra->next; ra->next=rb->next; rb->next=p;",
+      "solution_steps": [
+        "p=ra->next; ra->next=rb->next; rb->next=p;"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-DS02-008-03",
+      "knowledge_id": "K-DS02-008",
+      "title": "K-DS02-008 计算例题",
+      "prompt": "n=5循环链表从任一结点走几步回起点？",
+      "answer": "5步。",
+      "solution_steps": [
+        "5步。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-DS02-008-04",
+      "knowledge_id": "K-DS02-008",
+      "title": "K-DS02-008 判断例题",
+      "prompt": "循环链表遍历可判p->next==NULL？",
+      "answer": "不可以，会死循环。",
+      "solution_steps": [
+        "不可以，会死循环。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-DS02-008-05",
+      "knowledge_id": "K-DS02-008",
+      "title": "K-DS02-008 概念例题",
+      "prompt": "带头结点循环单链表空表条件？",
+      "answer": "head->next==head。",
+      "solution_steps": [
+        "head->next==head。"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    }
+  ]
+}
