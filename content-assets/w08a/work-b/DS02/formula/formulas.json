@@ -1,0 +1,391 @@
+{
+  "schema": "sw.formulas.v1",
+  "pack_id": "W08a-408-DS02",
+  "formulas": [
+    {
+      "label": "F-DS02-001",
+      "knowledge_id": "K-DS02-001",
+      "title": "线性表长度与位置",
+      "tex": "L=(a_1,a_2,\\ldots,a_n),\\quad n\\ge 0",
+      "variables": [
+        {
+          "symbol": "n",
+          "meaning": "表长",
+          "unit": "个"
+        },
+        {
+          "symbol": "a_i",
+          "meaning": "第i个元素",
+          "unit": ""
+        }
+      ],
+      "conditions": "n为有限非负整数；i=1..n。",
+      "derivation": "按位置序排列，n即length。",
+      "example_refs": [
+        "E-DS02-001-01"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-DS02-001b",
+      "knowledge_id": "K-DS02-001",
+      "title": "长度容量约束",
+      "tex": "0\\le length\\le capacity",
+      "variables": [
+        {
+          "symbol": "length",
+          "meaning": "当前元素数",
+          "unit": "个"
+        },
+        {
+          "symbol": "capacity",
+          "meaning": "数组容量",
+          "unit": "个"
+        }
+      ],
+      "conditions": "顺序表实现。",
+      "derivation": "length不能超过capacity。",
+      "example_refs": [
+        "E-DS02-001-02"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-DS02-001c",
+      "knowledge_id": "K-DS02-001",
+      "title": "位置与下标映射",
+      "tex": "pos(a_i)=i,\\quad data[i-1]=a_i",
+      "variables": [
+        {
+          "symbol": "i",
+          "meaning": "1-based位置",
+          "unit": ""
+        },
+        {
+          "symbol": "data",
+          "meaning": "0-based数组",
+          "unit": ""
+        }
+      ],
+      "conditions": "1-based位置口径。",
+      "derivation": "位置i对应下标i-1。",
+      "example_refs": [
+        "E-DS02-001-03"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-DS02-001d",
+      "knowledge_id": "K-DS02-001",
+      "title": "相邻关系计数",
+      "tex": "n个元素有n-1对相邻元素",
+      "variables": [
+        {
+          "symbol": "n",
+          "meaning": "表长",
+          "unit": "个"
+        }
+      ],
+      "conditions": "n≥1。",
+      "derivation": "除首尾外各有前驱后继。",
+      "example_refs": [
+        "E-DS02-001-04"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-DS02-002",
+      "knowledge_id": "K-DS02-002",
+      "title": "插入移动次数",
+      "tex": "m=n-i+1",
+      "variables": [
+        {
+          "symbol": "n",
+          "meaning": "插入前表长",
+          "unit": "个"
+        },
+        {
+          "symbol": "i",
+          "meaning": "插入位置",
+          "unit": ""
+        },
+        {
+          "symbol": "m",
+          "meaning": "后移元素数",
+          "unit": "个"
+        }
+      ],
+      "conditions": "1≤i≤n+1。",
+      "derivation": "i之后含原第i个共n-i+1个。",
+      "example_refs": [
+        "E-DS02-002-01"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-DS02-002b",
+      "knowledge_id": "K-DS02-002",
+      "title": "插入平均移动",
+      "tex": "m_{avg}=\\frac{n}{2}",
+      "variables": [
+        {
+          "symbol": "n",
+          "meaning": "表长",
+          "unit": "个"
+        },
+        {
+          "symbol": "m_avg",
+          "meaning": "平均移动数",
+          "unit": "个"
+        }
+      ],
+      "conditions": "n+1个位置等概率。",
+      "derivation": "(0+...+n)/(n+1)=n/2。",
+      "example_refs": [
+        "E-DS02-002-02"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-DS02-002c",
+      "knowledge_id": "K-DS02-002",
+      "title": "插入最坏代价",
+      "tex": "T_{worst}(n)=n",
+      "variables": [
+        {
+          "symbol": "n",
+          "meaning": "表长",
+          "unit": "个"
+        }
+      ],
+      "conditions": "i=1表头插入。",
+      "derivation": "全部元素后移。",
+      "example_refs": [
+        "E-DS02-002-03"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-DS02-002d",
+      "knowledge_id": "K-DS02-002",
+      "title": "扩容均摊代价",
+      "tex": "T_{amortized}(n)=O(1)",
+      "variables": [
+        {
+          "symbol": "n",
+          "meaning": "连续插入次数",
+          "unit": "次"
+        }
+      ],
+      "conditions": "按倍数扩容。",
+      "derivation": "复制总量几何级数O(n)。",
+      "example_refs": [
+        "E-DS02-002-04"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-DS02-003",
+      "knowledge_id": "K-DS02-003",
+      "title": "删除移动次数",
+      "tex": "m=n-i",
+      "variables": [
+        {
+          "symbol": "n",
+          "meaning": "删除前表长",
+          "unit": "个"
+        },
+        {
+          "symbol": "i",
+          "meaning": "删除位置",
+          "unit": ""
+        },
+        {
+          "symbol": "m",
+          "meaning": "前移元素数",
+          "unit": "个"
+        }
+      ],
+      "conditions": "1≤i≤n。",
+      "derivation": "i之后有n-i个元素。",
+      "example_refs": [
+        "E-DS02-003-01"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-DS02-003b",
+      "knowledge_id": "K-DS02-003",
+      "title": "删除平均移动",
+      "tex": "m_{avg}=\\frac{n-1}{2}",
+      "variables": [
+        {
+          "symbol": "n",
+          "meaning": "表长",
+          "unit": "个"
+        },
+        {
+          "symbol": "m_avg",
+          "meaning": "平均移动数",
+          "unit": "个"
+        }
+      ],
+      "conditions": "n个位置等概率。",
+      "derivation": "(0+...+(n-1))/n=(n-1)/2。",
+      "example_refs": [
+        "E-DS02-003-02"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-DS02-003c",
+      "knowledge_id": "K-DS02-003",
+      "title": "删除最坏代价",
+      "tex": "T_{worst}(n)=n-1",
+      "variables": [
+        {
+          "symbol": "n",
+          "meaning": "表长",
+          "unit": "个"
+        }
+      ],
+      "conditions": "i=1表头删除。",
+      "derivation": "其余n-1个全部前移。",
+      "example_refs": [
+        "E-DS02-003-03"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-DS02-004",
+      "knowledge_id": "K-DS02-004",
+      "title": "随机访问地址",
+      "tex": "Loc(a_i)=Loc(a_1)+(i-1)\\cdot c",
+      "variables": [
+        {
+          "symbol": "Loc(a_1)",
+          "meaning": "首元素地址",
+          "unit": "B"
+        },
+        {
+          "symbol": "c",
+          "meaning": "元素字节",
+          "unit": "B"
+        },
+        {
+          "symbol": "i",
+          "meaning": "1-based位置",
+          "unit": ""
+        },
+        {
+          "symbol": "Loc(a_i)",
+          "meaning": "第i个地址",
+          "unit": "B"
+        }
+      ],
+      "conditions": "顺序存储且定长元素。",
+      "derivation": "地址等差。",
+      "example_refs": [
+        "E-DS02-004-01"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-DS02-004b",
+      "knowledge_id": "K-DS02-004",
+      "title": "按值查找平均",
+      "tex": "ASL_{succ}=\\frac{n+1}{2}",
+      "variables": [
+        {
+          "symbol": "n",
+          "meaning": "表长",
+          "unit": "个"
+        },
+        {
+          "symbol": "ASL_succ",
+          "meaning": "成功平均比较",
+          "unit": "次"
+        }
+      ],
+      "conditions": "n个位置等概率成功。",
+      "derivation": "1+...+n除以n。",
+      "example_refs": [
+        "E-DS02-004-02"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-DS02-004c",
+      "knowledge_id": "K-DS02-004",
+      "title": "二分最大比较",
+      "tex": "k=\\lceil\\log_2(n+1)\\rceil",
+      "variables": [
+        {
+          "symbol": "n",
+          "meaning": "表长",
+          "unit": "个"
+        },
+        {
+          "symbol": "k",
+          "meaning": "最大比较次数",
+          "unit": "次"
+        }
+      ],
+      "conditions": "有序且可随机访问，mid向下取整。",
+      "derivation": "判定树高度。",
+      "example_refs": [
+        "E-DS02-004-03"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-DS02-004d",
+      "knowledge_id": "K-DS02-004",
+      "title": "二分成功ASL近似",
+      "tex": "ASL_{succ}\\approx\\log_2(n+1)-1",
+      "variables": [
+        {
+          "symbol": "n",
+          "meaning": "表长",
+          "unit": "个"
+        }
+      ],
+      "conditions": "n较大且均匀。",
+      "derivation": "判定树平均层数。",
+      "example_refs": [
+        "E-DS02-004-04"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    }
+  ]
+}
