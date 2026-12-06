@@ -1,0 +1,436 @@
+{
+  "schema": "sw.formulas.v1",
+  "pack_id": "W06a-408-OS06",
+  "formulas": [
+    {
+      "label": "F-OS06-001",
+      "knowledge_id": "K-OS06-001",
+      "title": "轮询CPU占用",
+      "tex": "U=n\\cdot c\\cdot f_{poll}/f",
+      "variables": [
+        {
+          "symbol": "n",
+          "meaning": "轮询次数",
+          "unit": "次"
+        },
+        {
+          "symbol": "c",
+          "meaning": "每次周期",
+          "unit": "周期"
+        },
+        {
+          "symbol": "f_poll",
+          "meaning": "轮询频率",
+          "unit": "次/秒"
+        },
+        {
+          "symbol": "f",
+          "meaning": "时钟频率",
+          "unit": "Hz"
+        }
+      ],
+      "conditions": "忙等。",
+      "derivation": "轮询次数乘每次周期。",
+      "example_refs": [
+        "E-OS06-001-01"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS06-001b",
+      "knowledge_id": "K-OS06-001",
+      "title": "中断频率",
+      "tex": "f_{int}=R/B_{int}",
+      "variables": [
+        {
+          "symbol": "R",
+          "meaning": "传输率",
+          "unit": "字节/秒"
+        },
+        {
+          "symbol": "B_int",
+          "meaning": "每次中断字节",
+          "unit": "字节"
+        }
+      ],
+      "conditions": "成块传输。",
+      "derivation": "速率除以块大小。",
+      "example_refs": [
+        "E-OS06-001-02"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS06-001c",
+      "knowledge_id": "K-OS06-001",
+      "title": "中断CPU占比",
+      "tex": "U_{int}=f_{int}\\cdot t_{isr}",
+      "variables": [
+        {
+          "symbol": "f_int",
+          "meaning": "中断频率",
+          "unit": "次/秒"
+        },
+        {
+          "symbol": "t_isr",
+          "meaning": "单次ISR时间",
+          "unit": "秒"
+        }
+      ],
+      "conditions": "ISR固定开销。",
+      "derivation": "频率乘处理时间。",
+      "example_refs": [
+        "E-OS06-001-03"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS06-001d",
+      "knowledge_id": "K-OS06-001",
+      "title": "DMA传输时间",
+      "tex": "T=S/R+T_{setup}+T_{int}",
+      "variables": [
+        {
+          "symbol": "S",
+          "meaning": "字节数",
+          "unit": "字节"
+        },
+        {
+          "symbol": "R",
+          "meaning": "设备速率",
+          "unit": "字节/秒"
+        },
+        {
+          "symbol": "T_setup",
+          "meaning": "设置时间",
+          "unit": "秒"
+        },
+        {
+          "symbol": "T_int",
+          "meaning": "完成中断",
+          "unit": "秒"
+        }
+      ],
+      "conditions": "DMA成块。",
+      "derivation": "传输+设置+中断。",
+      "example_refs": [
+        "E-OS06-001-04"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS06-002",
+      "knowledge_id": "K-OS06-002",
+      "title": "驱动吞吐",
+      "tex": "Th=B/(T_q+T_x+T_{isr})",
+      "variables": [
+        {
+          "symbol": "B",
+          "meaning": "请求字节",
+          "unit": "字节"
+        },
+        {
+          "symbol": "T_q",
+          "meaning": "排队",
+          "unit": "秒"
+        },
+        {
+          "symbol": "T_x",
+          "meaning": "传输",
+          "unit": "秒"
+        },
+        {
+          "symbol": "T_isr",
+          "meaning": "中断",
+          "unit": "秒"
+        }
+      ],
+      "conditions": "单请求。",
+      "derivation": "字节除以总时间。",
+      "example_refs": [
+        "E-OS06-002-01"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS06-002b",
+      "knowledge_id": "K-OS06-002",
+      "title": "中断开销",
+      "tex": "U_{isr}=f_{int}\\cdot t_{isr}",
+      "variables": [
+        {
+          "symbol": "f_int",
+          "meaning": "中断频率",
+          "unit": "次/秒"
+        },
+        {
+          "symbol": "t_isr",
+          "meaning": "ISR时间",
+          "unit": "秒"
+        }
+      ],
+      "conditions": "每请求一次中断。",
+      "derivation": "频率乘ISR。",
+      "example_refs": [
+        "E-OS06-002-02"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS06-002c",
+      "knowledge_id": "K-OS06-002",
+      "title": "合并收益",
+      "tex": "save=(n-m)\\cdot t_{isr}",
+      "variables": [
+        {
+          "symbol": "n",
+          "meaning": "原请求数",
+          "unit": "个"
+        },
+        {
+          "symbol": "m",
+          "meaning": "合并后请求数",
+          "unit": "个"
+        }
+      ],
+      "conditions": "相邻可合并。",
+      "derivation": "减少的中断次数乘ISR。",
+      "example_refs": [
+        "E-OS06-002-03"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS06-002d",
+      "knowledge_id": "K-OS06-002",
+      "title": "驱动缓冲下限",
+      "tex": "B_{buf}\\ge R\\cdot T_{lat}",
+      "variables": [
+        {
+          "symbol": "R",
+          "meaning": "设备速率",
+          "unit": "字节/秒"
+        },
+        {
+          "symbol": "T_lat",
+          "meaning": "消费延迟",
+          "unit": "秒"
+        }
+      ],
+      "conditions": "峰值持续。",
+      "derivation": "速率乘延迟。",
+      "example_refs": [
+        "E-OS06-002-04"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS06-003",
+      "knowledge_id": "K-OS06-003",
+      "title": "设备号编码",
+      "tex": "dev=(major,minor)",
+      "variables": [
+        {
+          "symbol": "major",
+          "meaning": "主号",
+          "unit": "整数"
+        },
+        {
+          "symbol": "minor",
+          "meaning": "次号",
+          "unit": "整数"
+        }
+      ],
+      "conditions": "Linux传统dev_t。",
+      "derivation": "主号驱动，次号实例。",
+      "example_refs": [
+        "E-OS06-003-01"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS06-003b",
+      "knowledge_id": "K-OS06-003",
+      "title": "独立化复杂度",
+      "tex": "C\\approx P+D",
+      "variables": [
+        {
+          "symbol": "P",
+          "meaning": "程序数",
+          "unit": "个"
+        },
+        {
+          "symbol": "D",
+          "meaning": "设备类数",
+          "unit": "类"
+        },
+        {
+          "symbol": "C",
+          "meaning": "适配组合",
+          "unit": "套"
+        }
+      ],
+      "conditions": "统一接口。",
+      "derivation": "从乘积降为和。",
+      "example_refs": [
+        "E-OS06-003-02"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS06-004",
+      "knowledge_id": "K-OS06-004",
+      "title": "单缓冲总时间",
+      "tex": "T_{single}=T_r+T_p+T_w",
+      "variables": [
+        {
+          "symbol": "T_r",
+          "meaning": "读入",
+          "unit": "秒"
+        },
+        {
+          "symbol": "T_p",
+          "meaning": "处理",
+          "unit": "秒"
+        },
+        {
+          "symbol": "T_w",
+          "meaning": "写出",
+          "unit": "秒"
+        }
+      ],
+      "conditions": "无重叠。",
+      "derivation": "串行相加。",
+      "example_refs": [
+        "E-OS06-004-01"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS06-004b",
+      "knowledge_id": "K-OS06-004",
+      "title": "双缓冲稳态",
+      "tex": "T_{double}\\approx\\max(T_p,T_c)",
+      "variables": [
+        {
+          "symbol": "T_p",
+          "meaning": "生产时间",
+          "unit": "秒"
+        },
+        {
+          "symbol": "T_c",
+          "meaning": "消费时间",
+          "unit": "秒"
+        }
+      ],
+      "conditions": "完全重叠。",
+      "derivation": "取较慢阶段。",
+      "example_refs": [
+        "E-OS06-004-02"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS06-004c",
+      "knowledge_id": "K-OS06-004",
+      "title": "循环缓冲容量",
+      "tex": "count\\in[0,N]",
+      "variables": [
+        {
+          "symbol": "N",
+          "meaning": "槽位数",
+          "unit": "个"
+        },
+        {
+          "symbol": "count",
+          "meaning": "有效数据",
+          "unit": "个"
+        }
+      ],
+      "conditions": "单生产者单消费者。",
+      "derivation": "满N空0。",
+      "example_refs": [
+        "E-OS06-004-03"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS06-004d",
+      "knowledge_id": "K-OS06-004",
+      "title": "缓冲队列利用率",
+      "tex": "\\rho=\\lambda/\\mu",
+      "variables": [
+        {
+          "symbol": "lambda",
+          "meaning": "到达率",
+          "unit": "个/秒"
+        },
+        {
+          "symbol": "mu",
+          "meaning": "服务率",
+          "unit": "个/秒"
+        }
+      ],
+      "conditions": "稳态。",
+      "derivation": "到达除以服务。",
+      "example_refs": [
+        "E-OS06-004-04"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS06-004e",
+      "knowledge_id": "K-OS06-004",
+      "title": "缓冲深度",
+      "tex": "B\\ge R\\cdot T_{rtt}",
+      "variables": [
+        {
+          "symbol": "R",
+          "meaning": "速率",
+          "unit": "字节/秒"
+        },
+        {
+          "symbol": "T_rtt",
+          "meaning": "往返延迟",
+          "unit": "秒"
+        }
+      ],
+      "conditions": "管道不断流。",
+      "derivation": "速率乘往返。",
+      "example_refs": [
+        "E-OS06-004-05"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    }
+  ]
+}

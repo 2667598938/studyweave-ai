@@ -1,0 +1,326 @@
+{
+  "schema": "sw.examples.v1",
+  "pack_id": "W06a-408-OS06",
+  "items": [
+    {
+      "example_id": "E-OS06-001-01",
+      "knowledge_id": "K-OS06-001",
+      "title": "K-OS06-001 计算例题",
+      "prompt": "每10ms完成，每1μs轮询100周期，1GHz，占比？",
+      "answer": "10%。",
+      "solution_steps": [
+        "10%。"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS06-001-02",
+      "knowledge_id": "K-OS06-001",
+      "title": "K-OS06-001 计算例题",
+      "prompt": "200MB/s，每4KB中断，频率？",
+      "answer": "约48828次/秒。",
+      "solution_steps": [
+        "约48828次/秒。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS06-001-03",
+      "knowledge_id": "K-OS06-001",
+      "title": "K-OS06-001 计算例题",
+      "prompt": "上题ISR 2μs，占比？",
+      "answer": "约9.8%。",
+      "solution_steps": [
+        "约9.8%。"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS06-001-04",
+      "knowledge_id": "K-OS06-001",
+      "title": "K-OS06-001 计算例题",
+      "prompt": "1MB，200MB/s，设置5μs，中断2μs，总时间？",
+      "answer": "约5.007ms。",
+      "solution_steps": [
+        "约5.007ms。"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS06-001-05",
+      "knowledge_id": "K-OS06-001",
+      "title": "K-OS06-001 概念例题",
+      "prompt": "高速设备为何用DMA？",
+      "answer": "减少中断/CPU搬运。",
+      "solution_steps": [
+        "减少中断/CPU搬运。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS06-002-01",
+      "knowledge_id": "K-OS06-002",
+      "title": "K-OS06-002 概念例题",
+      "prompt": "驱动职责？",
+      "answer": "翻译请求、操作设备。",
+      "solution_steps": [
+        "翻译请求、操作设备。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS06-002-02",
+      "knowledge_id": "K-OS06-002",
+      "title": "K-OS06-002 判断例题",
+      "prompt": "ISR能睡眠吗？",
+      "answer": "不能。",
+      "solution_steps": [
+        "不能。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS06-002-03",
+      "knowledge_id": "K-OS06-002",
+      "title": "K-OS06-002 计算例题",
+      "prompt": "8次中断合并为1次，每次2μs，省多少？",
+      "answer": "14μs。",
+      "solution_steps": [
+        "14μs。"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS06-002-04",
+      "knowledge_id": "K-OS06-002",
+      "title": "K-OS06-002 计算例题",
+      "prompt": "设备100MB/s，消费延迟1ms，缓冲下限？",
+      "answer": "100KB。",
+      "solution_steps": [
+        "100KB。"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS06-002-05",
+      "knowledge_id": "K-OS06-002",
+      "title": "K-OS06-002 概念例题",
+      "prompt": "主/次设备号作用？",
+      "answer": "主号驱动，次号实例。",
+      "solution_steps": [
+        "主号驱动，次号实例。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS06-003-01",
+      "knowledge_id": "K-OS06-003",
+      "title": "K-OS06-003 概念例题",
+      "prompt": "设备独立性是什么？",
+      "answer": "统一接口+逻辑名映射。",
+      "solution_steps": [
+        "统一接口+逻辑名映射。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS06-003-02",
+      "knowledge_id": "K-OS06-003",
+      "title": "K-OS06-003 计算例题",
+      "prompt": "10程序5类设备，直接适配组合？",
+      "answer": "50套；统一约15套。",
+      "solution_steps": [
+        "50套；统一约15套。"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS06-003-03",
+      "knowledge_id": "K-OS06-003",
+      "title": "K-OS06-003 判断例题",
+      "prompt": "/dev/sda永远稳定吗？",
+      "answer": "不，探测顺序会变。",
+      "solution_steps": [
+        "不，探测顺序会变。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS06-003-04",
+      "knowledge_id": "K-OS06-003",
+      "title": "K-OS06-003 概念例题",
+      "prompt": "逻辑名与物理名区别？",
+      "answer": "程序名 vs 总线/端口。",
+      "solution_steps": [
+        "程序名 vs 总线/端口。"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS06-003-05",
+      "knowledge_id": "K-OS06-003",
+      "title": "K-OS06-003 概念例题",
+      "prompt": "设备独立性等于无权限检查？",
+      "answer": "不等于。",
+      "solution_steps": [
+        "不等于。"
+      ],
+      "difficulty": "HARD",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS06-004-01",
+      "knowledge_id": "K-OS06-004",
+      "title": "K-OS06-004 计算例题",
+      "prompt": "单缓冲读10ms处理5ms写5ms，3块总时间？",
+      "answer": "60ms。",
+      "solution_steps": [
+        "60ms。"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS06-004-02",
+      "knowledge_id": "K-OS06-004",
+      "title": "K-OS06-004 计算例题",
+      "prompt": "双缓冲生产10ms消费10ms，稳态每块？",
+      "answer": "约10ms。",
+      "solution_steps": [
+        "约10ms。"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS06-004-03",
+      "knowledge_id": "K-OS06-004",
+      "title": "K-OS06-004 判断例题",
+      "prompt": "循环缓冲N=8，count=8能写吗？",
+      "answer": "不能，满。",
+      "solution_steps": [
+        "不能，满。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS06-004-04",
+      "knowledge_id": "K-OS06-004",
+      "title": "K-OS06-004 计算例题",
+      "prompt": "到达100/s，服务200/s，利用率？",
+      "answer": "0.5。",
+      "solution_steps": [
+        "0.5。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS06-004-05",
+      "knowledge_id": "K-OS06-004",
+      "title": "K-OS06-004 概念例题",
+      "prompt": "缓冲与缓存区别？",
+      "answer": "暂存解耦 vs 复用加速。",
+      "solution_steps": [
+        "暂存解耦 vs 复用加速。"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    }
+  ]
+}
