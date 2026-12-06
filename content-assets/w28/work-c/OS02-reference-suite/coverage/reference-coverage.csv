@@ -1,0 +1,16 @@
+﻿point_id,point_name,module,source_batch,source_branch,source_test_file,test_count
+K-OS02-001,PCB 内存与进程控制块,pcb_memory,content,content/w25-c-os02-reference-implementations-2,test_reference_impl_w22.py,7
+K-OS02-002,进程状态转换,state_machine,content,content/w22-c-os02-reference-implementations,test_reference_impl_w25.py,10
+K-OS02-003,进程创建与终止,fork_model,content,content/w25-c-os02-reference-implementations-2,test_reference_impl_w26.py,15
+K-OS02-004,进程通信,bounded_buffer,content,content/w22-c-os02-reference-implementations,test_reference_impl_w27.py,17
+K-OS02-005,线程模型,thread_memory,content,content/w25-c-os02-reference-implementations-2,,0
+K-OS02-006,上下文切换,context_switch,content,content/w26-c-os02-reference-implementations-3,,0
+K-OS02-007,调度指标,sched_metrics,content,content/w26-c-os02-reference-implementations-3,,0
+K-OS02-008,FCFS,fcfs,content,content/w26-c-os02-reference-implementations-3,,0
+K-OS02-009,SJF/SRTF,sjf,content,content/w26-c-os02-reference-implementations-3,,0
+K-OS02-010,HRRN,hrrn,content,content/w26-c-os02-reference-implementations-3,,0
+K-OS02-011,优先级与老化,priority_sched,content,content/w27-c-os02-reference-implementations-4,,0
+K-OS02-012,时间片轮转,rr_sched,content,content/w27-c-os02-reference-implementations-4,,0
+K-OS02-013,多级反馈队列,mlfq_sched,content,content/w27-c-os02-reference-implementations-4,,0
+K-OS02-014,调度指标与 Little,metrics,content,content/w27-c-os02-reference-implementations-4,,0
+K-OS02-015,多处理器调度,multicore,content,content/w27-c-os02-reference-implementations-4,,0
