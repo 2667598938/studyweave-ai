@@ -1,0 +1,10 @@
+# PO06 目录问题台账
+
+- **W55A-ISS-01** [SCOPE] W55按03A PO06 10项；前8项考试知识点，009为TASK_ONLY，010为方法条目。（OPEN）
+- **W55A-ISS-02** [SYLLABUS] 2027政治大纲第三方转载；2013官方第6页（形势与政策在页6）。（OPEN）
+- **W55A-ISS-03** [SOURCE] 2027大纲+2013官方第6页+03A目录+2025/2024/2023政治真题。（OPEN）
+- **W55A-ISS-04** [CATALOG] 2026年度时政未采集；全球治理/国际关系/共同体需Work B补。（OPEN）
+- **W55A-ISS-05** [EXAM] 2025 Q16、2024 Q16、2023 Q16 均DIRECT。（OPEN）
+- **W55A-ISS-06** [TASK] K-PO06-009 年度文件索引按 NO_CANDIDATE；K-PO06-010 方法按 PARTIAL。（OPEN）
+- **W55A-ISS-07** [LICENSE] 大纲转载/真题转载许可未知。（OPEN）
+- **W55A-ISS-08** [CLOSING] W55为Work A最后一批，完成后W01–W55共55批。（OPEN）
