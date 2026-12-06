@@ -1,0 +1,53 @@
+{
+ "schema": "studyweave-batch-record/v1",
+ "batch": "W22",
+ "subject": "OS02-reference-implementations",
+ "scope": "K-OS02-002 state machine + K-OS02-004 bounded buffer + 2 media pilots",
+ "producer": "Doubao-Work-C",
+ "base_commit": "08449e5cb1e7a3bd33598e3d66a16cf44fdaaff6",
+ "branch": "content/w22-c-os02-reference-implementations",
+ "delivery_root": "content-assets/w22/work-c/OS02-reference-implementations",
+ "file_count_manifest": 0,
+ "total_bytes_manifest": 0,
+ "actual_quantities": {
+  "reference_modules": 2,
+  "unit_tests": 7,
+  "test_failures": 0,
+  "media_pilots": 2,
+  "findings": 3,
+  "backlog_items": 4,
+  "validation_checks": 7
+ },
+ "completed_tasks": [
+  "五态状态机参考实现",
+  "有界缓冲参考实现",
+  "7 项单元测试",
+  "2 份媒体试点规格"
+ ],
+ "unfinished_tasks": [
+  "代码独立评审",
+  "动画/实验实现",
+  "其余 13 点统一评审",
+  "导入契约"
+ ],
+ "pending_review": [
+  "2 份参考实现",
+  "2 份媒体试点",
+  "3 条发现"
+ ],
+ "dependency_gaps": [
+  "代码未评审",
+  "媒体未实现",
+  "旧包 13 点未统一",
+  "导入契约未冻结"
+ ],
+ "validation": {
+  "file": "quality/reference-validation.json",
+  "total": 7,
+  "passed": 7,
+  "failed": 0,
+  "test_returncode": 0
+ },
+ "status": "REFERENCE_IMPLEMENTATION_TESTED / NOT_REVIEWED / NOT_IMPORTABLE",
+ "next_batch": "W23：OS02 媒体试点实现与代码评审"
+}

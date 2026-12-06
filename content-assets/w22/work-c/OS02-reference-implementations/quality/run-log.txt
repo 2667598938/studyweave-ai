@@ -1,0 +1,14 @@
+
+STDERR:
+test_capacity_rejects (test_reference_impl.BoundedBufferTest.test_capacity_rejects) ... ok
+test_question_sequence (test_reference_impl.BoundedBufferTest.test_question_sequence) ... ok
+test_receive_empty (test_reference_impl.BoundedBufferTest.test_receive_empty) ... ok
+test_blocked_to_running_illegal (test_reference_impl.StateMachineTest.test_blocked_to_running_illegal) ... ok
+test_ready_to_terminated_illegal (test_reference_impl.StateMachineTest.test_ready_to_terminated_illegal) ... ok
+test_six_legal_transitions (test_reference_impl.StateMachineTest.test_six_legal_transitions) ... ok
+test_typical_timeline (test_reference_impl.StateMachineTest.test_typical_timeline) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.001s
+
+OK

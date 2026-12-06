@@ -1,0 +1,53 @@
+{
+ "schema": "w22-os02-reference-implementations/v1",
+ "total": 7,
+ "pass": 7,
+ "fail": 0,
+ "checks": [
+  {
+   "check_id": "TEST",
+   "description": "7 项单元测试通过",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "STATE",
+   "description": "六条合法迁移",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "BUFFER",
+   "description": "S,S,S,S,R,R,S,S 结果 3 / 首次阻塞 4",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "MEDIA2",
+   "description": "2 份试点规格",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "NOEXT",
+   "description": "无第三方依赖",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "STATUS",
+   "description": "参考实现标 TESTED_NOT_REVIEWED",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "MAIN",
+   "description": "基准 main 未修改",
+   "result": "PASS",
+   "detail": ""
+  }
+ ],
+ "test_returncode": 0,
+ "test_summary": "OK",
+ "status": "REFERENCE_IMPLEMENTATION_TESTED / NOT_REVIEWED / NOT_IMPORTABLE"
+}

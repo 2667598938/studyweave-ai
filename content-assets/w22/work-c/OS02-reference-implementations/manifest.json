@@ -1,0 +1,108 @@
+{
+ "schema": "w22-os02-reference-implementations-manifest/v1",
+ "batch": "W22",
+ "producer": "Doubao-Work-C",
+ "branch": "content/w22-c-os02-reference-implementations",
+ "base_commit": "08449e5cb1e7a3bd33598e3d66a16cf44fdaaff6",
+ "generated_at": "2026-12-06T10:38:18+08:00",
+ "root": "content-assets/w22/work-c/OS02-reference-implementations",
+ "file_count": 15,
+ "total_bytes_manifest": 16371,
+ "excludes": [
+  "manifest.json",
+  "SHA256SUMS.txt"
+ ],
+ "status": "REFERENCE_IMPLEMENTATION_TESTED / NOT_REVIEWED / NOT_IMPORTABLE",
+ "files": [
+  {
+   "path": "BATCH-RECORD.json",
+   "category": "root",
+   "bytes": 1401,
+   "sha256": "c32ddb24420d31eb5a389be558d32cb6d8ab948b982f35dd03a9f5ebe7fc3ef3"
+  },
+  {
+   "path": "HANDOFF-TO-CODEX.md",
+   "category": "root",
+   "bytes": 613,
+   "sha256": "763e2d6d4c00cc2d66724c15e4a321389c39afee9ae012503eee74bf52e70500"
+  },
+  {
+   "path": "README.md",
+   "category": "root",
+   "bytes": 903,
+   "sha256": "658cb7ce37ae799f51f0a9ed499abd1987ea64667200d619f47bfc724b1251aa"
+  },
+  {
+   "path": "media/AN-OS02-002-pilot.md",
+   "category": "media",
+   "bytes": 1742,
+   "sha256": "e4995f07108a20bb9bc5e74e80a42150edea3fe8919347cdf57dd949deacb8ec"
+  },
+  {
+   "path": "media/EX-OS02-002-pilot.md",
+   "category": "media",
+   "bytes": 975,
+   "sha256": "607cfe53245942ed1ecc62802d97e1f09c87e62007e93c615095a6731f0ab0db"
+  },
+  {
+   "path": "media/media-pilot.csv",
+   "category": "media",
+   "bytes": 376,
+   "sha256": "0cd99d2ae4511b5209dd7d552e7f01fbca56b668053665dcd2c297065db7d4e1"
+  },
+  {
+   "path": "quality/finding-register.csv",
+   "category": "quality",
+   "bytes": 573,
+   "sha256": "17a2acae43894a0fa6098f5b8eee821b60ddea5445d018748773cc64e2ece706"
+  },
+  {
+   "path": "quality/quality-report.md",
+   "category": "quality",
+   "bytes": 1519,
+   "sha256": "07d06f805c01b5afab870f96a90aecaf9834cc859e0a566e2bee4b04a9fa8231"
+  },
+  {
+   "path": "quality/reference-backlog.csv",
+   "category": "quality",
+   "bytes": 459,
+   "sha256": "9d20d0be1780a67aa528be4e7062a339db3557815e0d40c5ff5b49c1acb50003"
+  },
+  {
+   "path": "quality/reference-validation.json",
+   "category": "quality",
+   "bytes": 1050,
+   "sha256": "81a541c5a8c26e20269beb54b52bdd637c87a242d4096c8530cfb9cc98ad67ac"
+  },
+  {
+   "path": "quality/run-log.txt",
+   "category": "quality",
+   "bytes": 788,
+   "sha256": "bad82c96bc7b62745b21fc044a54a024d92f7cdff12b6d0f132b0dd3cc9df4b8"
+  },
+  {
+   "path": "reference/__init__.py",
+   "category": "reference",
+   "bytes": 30,
+   "sha256": "34fa47503349d05971204523c8dedea0f6bcbf590e83734df46be30dc94603a1"
+  },
+  {
+   "path": "reference/bounded_buffer.py",
+   "category": "reference",
+   "bytes": 1990,
+   "sha256": "f295db82874509faafa7ec7f048c6fc45f553723bffc0324f4c23c12e85dd190"
+  },
+  {
+   "path": "reference/state_machine.py",
+   "category": "reference",
+   "bytes": 2129,
+   "sha256": "72e937083dec31e802a960b47c3876d44f153acdb3d50c01a085a38fa8a57bf5"
+  },
+  {
+   "path": "tests/test_reference_impl.py",
+   "category": "tests",
+   "bytes": 1823,
+   "sha256": "25456a674f902b1d89106a2ddba604d88bb17ebbc280468dec1400f4f2b0b49b"
+  }
+ ]
+}

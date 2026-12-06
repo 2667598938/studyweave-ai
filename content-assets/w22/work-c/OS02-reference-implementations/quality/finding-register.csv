@@ -1,0 +1,4 @@
+﻿finding_id,severity,area,finding,evidence,action
+F-OS02-REF-01,P1,REFERENCE,K-OS02-002 五态状态机与 K-OS02-004 有界缓冲参考实现已落地，7 项单元测试通过。,quality/run-log.txt,仍需学科复核与代码评审
+F-OS02-REF-02,P1,MEDIA,动画/实验只完成 2 份试点规格，未实现、未渲染、未运行。,media/media-pilot.csv,按试点规格实现后再验收
+F-OS02-REF-03,P0,SCOPE,参考实现只覆盖 2 个缺失点；其余 13 点仍是旧包参考实现，未统一代码评审。,W21 asset summary,统一代码规范与评审
