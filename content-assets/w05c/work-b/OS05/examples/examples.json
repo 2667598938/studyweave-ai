@@ -1,0 +1,326 @@
+{
+  "schema": "sw.examples.v1",
+  "pack_id": "W05c-408-OS05",
+  "items": [
+    {
+      "example_id": "E-OS05-009-01",
+      "knowledge_id": "K-OS05-009",
+      "title": "K-OS05-009 计算例题",
+      "prompt": "1TB磁盘，4KB块，位图多少字节？",
+      "answer": "32MB。",
+      "solution_steps": [
+        "32MB。"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS05-009-02",
+      "knowledge_id": "K-OS05-009",
+      "title": "K-OS05-009 计算例题",
+      "prompt": "W=64，块号100000的字号与位号？",
+      "answer": "字号1562，位号32。",
+      "solution_steps": [
+        "字号1562，位号32。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS05-009-03",
+      "knowledge_id": "K-OS05-009",
+      "title": "K-OS05-009 计算例题",
+      "prompt": "每组100块，成组链接可分配多少块？",
+      "answer": "99块。",
+      "solution_steps": [
+        "99块。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS05-009-04",
+      "knowledge_id": "K-OS05-009",
+      "title": "K-OS05-009 概念例题",
+      "prompt": "计数法两段[2000,2999]、[5000,5199]共多少空闲块？",
+      "answer": "1200块。",
+      "solution_steps": [
+        "1200块。"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS05-009-05",
+      "knowledge_id": "K-OS05-009",
+      "title": "K-OS05-009 判断例题",
+      "prompt": "位图说空闲但inode占用，信谁？",
+      "answer": "以扫描/inode为准，需fsck。",
+      "solution_steps": [
+        "以扫描/inode为准，需fsck。"
+      ],
+      "difficulty": "HARD",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS05-010-01",
+      "knowledge_id": "K-OS05-010",
+      "title": "K-OS05-010 计算例题",
+      "prompt": "2^28块，每组32768块，几组？",
+      "answer": "8192组。",
+      "solution_steps": [
+        "8192组。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS05-010-02",
+      "knowledge_id": "K-OS05-010",
+      "title": "K-OS05-010 计算例题",
+      "prompt": "每组8192 inode，256B/个，4KB块，inode表几块？",
+      "answer": "512块。",
+      "solution_steps": [
+        "512块。"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS05-010-03",
+      "knowledge_id": "K-OS05-010",
+      "title": "K-OS05-010 计算例题",
+      "prompt": "路径4级全未命中，至少几次目录块I/O？",
+      "answer": "4次。",
+      "solution_steps": [
+        "4次。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS05-010-04",
+      "knowledge_id": "K-OS05-010",
+      "title": "K-OS05-010 计算例题",
+      "prompt": "上述参数每组元数据约几块？",
+      "answer": "514块。",
+      "solution_steps": [
+        "514块。"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS05-010-05",
+      "knowledge_id": "K-OS05-010",
+      "title": "K-OS05-010 概念例题",
+      "prompt": "write返回成功等于落盘吗？",
+      "answer": "不等于，需fsync。",
+      "solution_steps": [
+        "不等于，需fsync。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS05-011-01",
+      "knowledge_id": "K-OS05-011",
+      "title": "K-OS05-011 概念例题",
+      "prompt": "VFS四类对象？",
+      "answer": "superblock/inode/dentry/file。",
+      "solution_steps": [
+        "superblock/inode/dentry/file。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS05-011-02",
+      "knowledge_id": "K-OS05-011",
+      "title": "K-OS05-011 计算例题",
+      "prompt": "1000次查找命中900次，命中率？",
+      "answer": "90%。",
+      "solution_steps": [
+        "90%。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS05-011-03",
+      "knowledge_id": "K-OS05-011",
+      "title": "K-OS05-011 概念例题",
+      "prompt": "dup后fd偏移共享吗？",
+      "answer": "共享。",
+      "solution_steps": [
+        "共享。"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS05-011-04",
+      "knowledge_id": "K-OS05-011",
+      "title": "K-OS05-011 辨析例题",
+      "prompt": "dentry与inode区别？",
+      "answer": "名字缓存 vs 元数据本体。",
+      "solution_steps": [
+        "名字缓存 vs 元数据本体。"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS05-011-05",
+      "knowledge_id": "K-OS05-011",
+      "title": "K-OS05-011 概念例题",
+      "prompt": "negative dentry作用？",
+      "answer": "缓存不存在的名字。",
+      "solution_steps": [
+        "缓存不存在的名字。"
+      ],
+      "difficulty": "HARD",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS05-012-01",
+      "knowledge_id": "K-OS05-012",
+      "title": "K-OS05-012 计算例题",
+      "prompt": "3个mount，树几条父子边？",
+      "answer": "2条。",
+      "solution_steps": [
+        "2条。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS05-012-02",
+      "knowledge_id": "K-OS05-012",
+      "title": "K-OS05-012 概念例题",
+      "prompt": "路径经2个挂载点，最多几次切换？",
+      "answer": "2次。",
+      "solution_steps": [
+        "2次。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS05-012-03",
+      "knowledge_id": "K-OS05-012",
+      "title": "K-OS05-012 判断例题",
+      "prompt": "cwd在挂载点，umount成功吗？",
+      "answer": "不成功，EBUSY。",
+      "solution_steps": [
+        "不成功，EBUSY。"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS05-012-04",
+      "knowledge_id": "K-OS05-012",
+      "title": "K-OS05-012 概念例题",
+      "prompt": "bind mount创建新superblock吗？",
+      "answer": "不创建。",
+      "solution_steps": [
+        "不创建。"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS05-012-05",
+      "knowledge_id": "K-OS05-012",
+      "title": "K-OS05-012 概念例题",
+      "prompt": "挂载会复制文件吗？",
+      "answer": "不会。",
+      "solution_steps": [
+        "不会。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{"card_id": "FC-OS05-061", "knowledge_id": "K-OS05-009", "front": "位图字节公式？", "back": "ceil(N/8)", "tags": ["OS05", "K-OS05-009"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS05-062", "knowledge_id": "K-OS05-009", "front": "块号b的字号位号？", "back": "floor(b/W), b mod W", "tags": ["OS05", "K-OS05-009"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS05-063", "knowledge_id": "K-OS05-009", "front": "成组链接可用块？", "back": "S-1", "tags": ["OS05", "K-OS05-009"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS05-064", "knowledge_id": "K-OS05-009", "front": "计数法每段几个整数？", "back": "2个", "tags": ["OS05", "K-OS05-009"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS05-065", "knowledge_id": "K-OS05-009", "front": "位图1位代表什么？", "back": "1个磁盘块", "tags": ["OS05", "K-OS05-009"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS05-066", "knowledge_id": "K-OS05-009", "front": "空闲链表随机访问？", "back": "O(k)", "tags": ["OS05", "K-OS05-009"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS05-067", "knowledge_id": "K-OS05-009", "front": "计数为0代表真满？", "back": "不一定，可能计数错误", "tags": ["OS05", "K-OS05-009"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS05-068", "knowledge_id": "K-OS05-010", "front": "VFS与ext4区别？", "back": "抽象层 vs 具体FS", "tags": ["OS05", "K-OS05-010"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS05-069", "knowledge_id": "K-OS05-010", "front": "超级块存什么？", "back": "块大小/根inode/位图位置等", "tags": ["OS05", "K-OS05-010"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS05-070", "knowledge_id": "K-OS05-010", "front": "inode表存什么？", "back": "定长inode记录数组", "tags": ["OS05", "K-OS05-010"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS05-071", "knowledge_id": "K-OS05-010", "front": "块组作用？", "back": "局部性与元数据管理", "tags": ["OS05", "K-OS05-010"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS05-072", "knowledge_id": "K-OS05-010", "front": "write默认落盘？", "back": "否，延迟写", "tags": ["OS05", "K-OS05-010"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS05-073", "knowledge_id": "K-OS05-010", "front": "块层职责？", "back": "请求合并与调度", "tags": ["OS05", "K-OS05-010"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS05-074", "knowledge_id": "K-OS05-010", "front": "路径I/O上界？", "back": "目录块+inode各d次", "tags": ["OS05", "K-OS05-010"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS05-075", "knowledge_id": "K-OS05-011", "front": "VFS四对象？", "back": "superblock/inode/dentry/file", "tags": ["OS05", "K-OS05-011"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS05-076", "knowledge_id": "K-OS05-011", "front": "dentry是什么？", "back": "名字到inode的缓存", "tags": ["OS05", "K-OS05-011"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS05-077", "knowledge_id": "K-OS05-011", "front": "file是什么？", "back": "打开实例，存偏移", "tags": ["OS05", "K-OS05-011"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS05-078", "knowledge_id": "K-OS05-011", "front": "dup共享偏移？", "back": "是，共享file", "tags": ["OS05", "K-OS05-011"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS05-079", "knowledge_id": "K-OS05-011", "front": "open共享偏移？", "back": "否，新file", "tags": ["OS05", "K-OS05-011"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS05-080", "knowledge_id": "K-OS05-011", "front": "negative dentry？", "back": "缓存不存在的名字", "tags": ["OS05", "K-OS05-011"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS05-081", "knowledge_id": "K-OS05-011", "front": "VFS是具体FS吗？", "back": "不是，是抽象层", "tags": ["OS05", "K-OS05-011"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS05-082", "knowledge_id": "K-OS05-011", "front": "卸载忙原因？", "back": "打开文件/cwd/mmap/子挂载", "tags": ["OS05", "K-OS05-011"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS05-083", "knowledge_id": "K-OS05-012", "front": "挂载做什么？", "back": "子FS根接到挂载点", "tags": ["OS05", "K-OS05-012"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS05-084", "knowledge_id": "K-OS05-012", "front": "挂载点原内容？", "back": "被覆盖但不删除", "tags": ["OS05", "K-OS05-012"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS05-085", "knowledge_id": "K-OS05-012", "front": "路径跨挂载点？", "back": "切换mount与dentry", "tags": ["OS05", "K-OS05-012"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS05-086", "knowledge_id": "K-OS05-012", "front": "bind mount新superblock？", "back": "不创建", "tags": ["OS05", "K-OS05-012"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS05-087", "knowledge_id": "K-OS05-012", "front": "umount EBUSY原因？", "back": "仍有引用", "tags": ["OS05", "K-OS05-012"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS05-088", "knowledge_id": "K-OS05-012", "front": "mount namespace？", "back": "隔离挂载视图", "tags": ["OS05", "K-OS05-012"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS05-089", "knowledge_id": "K-OS05-012", "front": "chroot隔离挂载树？", "back": "不隔离", "tags": ["OS05", "K-OS05-012"], "status": "DRAFT", "origin": "ORIGINAL"}
+{"card_id": "FC-OS05-090", "knowledge_id": "K-OS05-012", "front": "挂载会复制文件？", "back": "不会", "tags": ["OS05", "K-OS05-012"], "status": "DRAFT", "origin": "ORIGINAL"}

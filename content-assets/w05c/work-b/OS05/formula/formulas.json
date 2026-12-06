@@ -1,0 +1,421 @@
+{
+  "schema": "sw.formulas.v1",
+  "pack_id": "W05c-408-OS05",
+  "formulas": [
+    {
+      "label": "F-OS05-009",
+      "knowledge_id": "K-OS05-009",
+      "title": "位图字节数",
+      "tex": "bytes=\\lceil N/8\\rceil",
+      "variables": [
+        {
+          "symbol": "N",
+          "meaning": "磁盘块总数",
+          "unit": "块"
+        },
+        {
+          "symbol": "bytes",
+          "meaning": "位图字节",
+          "unit": "字节"
+        }
+      ],
+      "conditions": "块号0起始；每块1位。",
+      "derivation": "N位除以8向上取整。",
+      "example_refs": [
+        "E-OS05-009-01"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS05-009b",
+      "knowledge_id": "K-OS05-009",
+      "title": "位图定位",
+      "tex": "word=\\lfloor b/W\\rfloor,\\ bit=b\\bmod W",
+      "variables": [
+        {
+          "symbol": "b",
+          "meaning": "块号",
+          "unit": "整数"
+        },
+        {
+          "symbol": "W",
+          "meaning": "字长",
+          "unit": "位"
+        },
+        {
+          "symbol": "word",
+          "meaning": "字号",
+          "unit": "整数"
+        },
+        {
+          "symbol": "bit",
+          "meaning": "位号",
+          "unit": "整数"
+        }
+      ],
+      "conditions": "W为机器字位数。",
+      "derivation": "块号按W分组。",
+      "example_refs": [
+        "E-OS05-009-02"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS05-009c",
+      "knowledge_id": "K-OS05-009",
+      "title": "成组链接可用块",
+      "tex": "usable=S-1",
+      "variables": [
+        {
+          "symbol": "S",
+          "meaning": "每组块数",
+          "unit": "块"
+        },
+        {
+          "symbol": "usable",
+          "meaning": "可分配块",
+          "unit": "块"
+        }
+      ],
+      "conditions": "每组第一块存下一组表。",
+      "derivation": "组长块不可同时作数据。",
+      "example_refs": [
+        "E-OS05-009-03"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS05-009d",
+      "knowledge_id": "K-OS05-009",
+      "title": "计数法元数据",
+      "tex": "meta=2r",
+      "variables": [
+        {
+          "symbol": "r",
+          "meaning": "连续空闲段数",
+          "unit": "段"
+        },
+        {
+          "symbol": "meta",
+          "meaning": "整数字段数",
+          "unit": "个"
+        }
+      ],
+      "conditions": "每段记首块与长度。",
+      "derivation": "每段两个整数。",
+      "example_refs": [
+        "E-OS05-009-04"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS05-010",
+      "knowledge_id": "K-OS05-010",
+      "title": "块组数量",
+      "tex": "G=\\lceil N/N_g\\rceil",
+      "variables": [
+        {
+          "symbol": "N",
+          "meaning": "总块数",
+          "unit": "块"
+        },
+        {
+          "symbol": "N_g",
+          "meaning": "每组块数",
+          "unit": "块"
+        },
+        {
+          "symbol": "G",
+          "meaning": "组数",
+          "unit": "组"
+        }
+      ],
+      "conditions": "块号0起始。",
+      "derivation": "每组覆盖N_g块，向上取整。",
+      "example_refs": [
+        "E-OS05-010-01"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS05-010b",
+      "knowledge_id": "K-OS05-010",
+      "title": "inode表块数",
+      "tex": "I_{blk}=\\lceil I_g S_i/B\\rceil",
+      "variables": [
+        {
+          "symbol": "I_g",
+          "meaning": "每组inode数",
+          "unit": "个"
+        },
+        {
+          "symbol": "S_i",
+          "meaning": "inode大小",
+          "unit": "字节"
+        },
+        {
+          "symbol": "B",
+          "meaning": "块大小",
+          "unit": "字节"
+        },
+        {
+          "symbol": "I_blk",
+          "meaning": "inode表块数",
+          "unit": "块"
+        }
+      ],
+      "conditions": "inode表连续存放。",
+      "derivation": "总字节除以块大小向上取整。",
+      "example_refs": [
+        "E-OS05-010-02"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS05-010c",
+      "knowledge_id": "K-OS05-010",
+      "title": "路径解析I/O上界",
+      "tex": "I\\le d_{dir}+d_{inode}",
+      "variables": [
+        {
+          "symbol": "d_dir",
+          "meaning": "未命中目录块数",
+          "unit": "次"
+        },
+        {
+          "symbol": "d_inode",
+          "meaning": "inode读取数",
+          "unit": "次"
+        }
+      ],
+      "conditions": "无dcache、无inode缓存。",
+      "derivation": "每级目录块与inode各一次。",
+      "example_refs": [
+        "E-OS05-010-03"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS05-010d",
+      "knowledge_id": "K-OS05-010",
+      "title": "每组元数据块",
+      "tex": "M=1+1+1+I_{blk}",
+      "variables": [
+        {
+          "symbol": "M",
+          "meaning": "元数据块数",
+          "unit": "块"
+        },
+        {
+          "symbol": "I_blk",
+          "meaning": "inode表块数",
+          "unit": "块"
+        }
+      ],
+      "conditions": "超级块/描述符、块位图、inode位图各1块。",
+      "derivation": "三项固定加inode表。",
+      "example_refs": [
+        "E-OS05-010-04"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS05-011",
+      "knowledge_id": "K-OS05-011",
+      "title": "VFS对象引用平衡",
+      "tex": "\\Delta rc=+1\\ \\text{or}\\ -1,\\ \\sum=0",
+      "variables": [
+        {
+          "symbol": "rc",
+          "meaning": "引用计数",
+          "unit": "次"
+        }
+      ],
+      "conditions": "每次get必须配对put。",
+      "derivation": "生命周期由引用计数管理。",
+      "example_refs": [
+        "E-OS05-011-01"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS05-011b",
+      "knowledge_id": "K-OS05-011",
+      "title": "dcache命中率",
+      "tex": "h=H/(H+M)",
+      "variables": [
+        {
+          "symbol": "H",
+          "meaning": "命中次数",
+          "unit": "次"
+        },
+        {
+          "symbol": "M",
+          "meaning": "未命中次数",
+          "unit": "次"
+        },
+        {
+          "symbol": "h",
+          "meaning": "命中率",
+          "unit": "0..1"
+        }
+      ],
+      "conditions": "统计窗口内。",
+      "derivation": "命中数除以总查找数。",
+      "example_refs": [
+        "E-OS05-011-02"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS05-011c",
+      "knowledge_id": "K-OS05-011",
+      "title": "VFS调用链",
+      "tex": "C=1+1+k",
+      "variables": [
+        {
+          "symbol": "k",
+          "meaning": "具体FS子调用数",
+          "unit": "次"
+        },
+        {
+          "symbol": "C",
+          "meaning": "总调用层数",
+          "unit": "层"
+        }
+      ],
+      "conditions": "系统调用到具体FS。",
+      "derivation": "VFS加系统调用入口各一层。",
+      "example_refs": [
+        "E-OS05-011-03"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS05-012",
+      "knowledge_id": "K-OS05-012",
+      "title": "挂载树节点",
+      "tex": "nodes=M,\\ edges=M-1",
+      "variables": [
+        {
+          "symbol": "M",
+          "meaning": "mount实例数",
+          "unit": "个"
+        }
+      ],
+      "conditions": "单根命名空间。",
+      "derivation": "每个子mount一条父边。",
+      "example_refs": [
+        "E-OS05-012-01"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS05-012b",
+      "knowledge_id": "K-OS05-012",
+      "title": "挂载跨越次数",
+      "tex": "cross\\le k",
+      "variables": [
+        {
+          "symbol": "k",
+          "meaning": "路径经过的挂载点数",
+          "unit": "个"
+        }
+      ],
+      "conditions": "每挂载点最多切换一次。",
+      "derivation": "跨越是内存操作。",
+      "example_refs": [
+        "E-OS05-012-02"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS05-012c",
+      "knowledge_id": "K-OS05-012",
+      "title": "卸载忙条件",
+      "tex": "busy=open+cwd+mmap+child>0",
+      "variables": [
+        {
+          "symbol": "open",
+          "meaning": "打开文件引用",
+          "unit": "个"
+        },
+        {
+          "symbol": "cwd",
+          "meaning": "当前目录引用",
+          "unit": "个"
+        },
+        {
+          "symbol": "mmap",
+          "meaning": "映射引用",
+          "unit": "个"
+        },
+        {
+          "symbol": "child",
+          "meaning": "子挂载数",
+          "unit": "个"
+        }
+      ],
+      "conditions": "普通umount。",
+      "derivation": "任一项非零即EBUSY。",
+      "example_refs": [
+        "E-OS05-012-03"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS05-012d",
+      "knowledge_id": "K-OS05-012",
+      "title": "绑定挂载引用",
+      "tex": "bind\\to(superblock,dentry)",
+      "variables": [
+        {
+          "symbol": "superblock",
+          "meaning": "共享超级块",
+          "unit": "对象"
+        },
+        {
+          "symbol": "dentry",
+          "meaning": "源dentry",
+          "unit": "对象"
+        }
+      ],
+      "conditions": "bind mount复用已有对象。",
+      "derivation": "不创建新superblock。",
+      "example_refs": [
+        "E-OS05-012-04"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    }
+  ]
+}
