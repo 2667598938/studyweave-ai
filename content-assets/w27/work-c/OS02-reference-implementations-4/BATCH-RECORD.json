@@ -1,0 +1,56 @@
+{
+ "schema": "studyweave-batch-record/v1",
+ "batch": "W27",
+ "subject": "OS02-reference-implementations-4",
+ "scope": "K-OS02-011..015",
+ "producer": "Doubao-Work-C",
+ "base_commit": "08449e5cb1e7a3bd33598e3d66a16cf44fdaaff6",
+ "branch": "content/w27-c-os02-reference-implementations-4",
+ "delivery_root": "content-assets/w27/work-c/OS02-reference-implementations-4",
+ "file_count_manifest": 0,
+ "total_bytes_manifest": 0,
+ "actual_quantities": {
+  "reference_modules": 5,
+  "unit_tests": 17,
+  "test_failures": 0,
+  "coverage_points": 15,
+  "total_points": 15,
+  "findings": 3,
+  "backlog_items": 4,
+  "validation_checks": 19
+ },
+ "completed_tasks": [
+  "011 优先级参考实现",
+  "012 RR 参考实现",
+  "013 MLFQ 参考实现",
+  "014 指标参考实现",
+  "015 多核参考实现",
+  "17 项测试"
+ ],
+ "unfinished_tasks": [
+  "代码双人评审",
+  "45 条公式复核",
+  "统一规范/CI",
+  "导入契约"
+ ],
+ "pending_review": [
+  "5 个模块",
+  "3 条发现",
+  "20 项校验"
+ ],
+ "dependency_gaps": [
+  "代码未评审",
+  "公式 RESEARCH_ONLY",
+  "四批代码未统一",
+  "导入契约未冻结"
+ ],
+ "validation": {
+  "file": "quality/reference-validation.json",
+  "total": 19,
+  "passed": 19,
+  "failed": 0,
+  "test_returncode": 0
+ },
+ "status": "REFERENCE_IMPLEMENTATION_TESTED / NOT_REVIEWED / NOT_IMPORTABLE",
+ "next_batch": "W28：OS02 15/15 参考实现统一入口与 CI"
+}

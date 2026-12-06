@@ -1,0 +1,125 @@
+{
+ "schema": "w27-os02-reference-implementations-4/v1",
+ "total": 19,
+ "pass": 19,
+ "fail": 0,
+ "checks": [
+  {
+   "check_id": "MOD5",
+   "description": "5 个模块",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "TEST17",
+   "description": "17 项测试通过",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "AGE",
+   "description": "12/0/100 -> 1200",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "EFF",
+   "description": "12,350,100 -> 9",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "INHERIT",
+   "description": "min(5,2)=2",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "RR",
+   "description": "n=5,q=2 -> 10",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "RRDEG",
+   "description": "q=8,max=7 -> True",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "QMAX",
+   "description": "R=20,n=5 -> 4",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "BOOST",
+   "description": "B=8 -> 8",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "QK",
+   "description": "q=(1,2,4),k=2 -> 7",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "DEMOTE",
+   "description": "u=8,quota=8 -> True",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "METRIC",
+   "description": "T=7,A=0 -> 7; W=0",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "RESP",
+   "description": "S0=2,A=0 -> 2",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "LITTLE",
+   "description": "3*4=12",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "SMITH",
+   "description": "p/w升序",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "AMDAHL",
+   "description": "s=.2,N=4 -> 2.5, limit 5",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "MAKESPAN",
+   "description": "[3,3,2,2],m=2 -> 5",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "LPT",
+   "description": "m=3 -> 11/9",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "MAIN",
+   "description": "基准 main 未修改",
+   "result": "PASS",
+   "detail": ""
+  }
+ ],
+ "test_returncode": 0,
+ "test_summary": "OK",
+ "status": "REFERENCE_IMPLEMENTATION_TESTED / NOT_REVIEWED / NOT_IMPORTABLE"
+}
