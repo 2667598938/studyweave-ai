@@ -1,0 +1,371 @@
+{
+  "schema": "sw.formulas.v1",
+  "pack_id": "W05b-408-OS05",
+  "formulas": [
+    {
+      "label": "F-OS05-005",
+      "knowledge_id": "K-OS05-005",
+      "title": "直接块覆盖",
+      "tex": "D=N_{direct}\\times B",
+      "variables": [
+        {
+          "symbol": "D",
+          "meaning": "覆盖字节",
+          "unit": "字节"
+        },
+        {
+          "symbol": "N_direct",
+          "meaning": "直接块数",
+          "unit": "块"
+        },
+        {
+          "symbol": "B",
+          "meaning": "块大小",
+          "unit": "字节"
+        }
+      ],
+      "conditions": "从0开始。",
+      "derivation": "块数乘块大小。",
+      "example_refs": [
+        "E-OS05-005-01"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS05-005b",
+      "knowledge_id": "K-OS05-005",
+      "title": "单级间接覆盖",
+      "tex": "S=K\\times B",
+      "variables": [
+        {
+          "symbol": "S",
+          "meaning": "覆盖字节",
+          "unit": "字节"
+        },
+        {
+          "symbol": "K",
+          "meaning": "每块项数",
+          "unit": "项"
+        }
+      ],
+      "conditions": "索引块满。",
+      "derivation": "项数乘块大小。",
+      "example_refs": [
+        "E-OS05-005-02"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS05-005c",
+      "knowledge_id": "K-OS05-005",
+      "title": "双级覆盖",
+      "tex": "D2=K^2\\times B",
+      "variables": [
+        {
+          "symbol": "D2",
+          "meaning": "覆盖字节",
+          "unit": "字节"
+        }
+      ],
+      "conditions": "两级满。",
+      "derivation": "平方乘块大小。",
+      "example_refs": [
+        "E-OS05-005-03"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS05-005d",
+      "knowledge_id": "K-OS05-005",
+      "title": "逻辑块分段",
+      "tex": "b<N_{direct}\\Rightarrow 直接",
+      "variables": [
+        {
+          "symbol": "b",
+          "meaning": "逻辑块号",
+          "unit": "整数"
+        }
+      ],
+      "conditions": "段边界。",
+      "derivation": "先判段。",
+      "example_refs": [
+        "E-OS05-005-04"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS05-006",
+      "knowledge_id": "K-OS05-006",
+      "title": "硬链接计数",
+      "tex": "nlink=n",
+      "variables": [
+        {
+          "symbol": "n",
+          "meaning": "目录项数",
+          "unit": "个"
+        }
+      ],
+      "conditions": "硬链接。",
+      "derivation": "每个名字加1。",
+      "example_refs": [
+        "E-OS05-006-01"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS05-006b",
+      "knowledge_id": "K-OS05-006",
+      "title": "符号链接目标",
+      "tex": "link\\to path",
+      "variables": [
+        {
+          "symbol": "path",
+          "meaning": "目标路径",
+          "unit": "字符串"
+        }
+      ],
+      "conditions": "独立inode。",
+      "derivation": "存路径。",
+      "example_refs": [
+        "E-OS05-006-02"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS05-006c",
+      "knowledge_id": "K-OS05-006",
+      "title": "释放条件",
+      "tex": "nlink=0\\land open=0",
+      "variables": [
+        {
+          "symbol": "nlink",
+          "meaning": "链接计数",
+          "unit": "个"
+        },
+        {
+          "symbol": "open",
+          "meaning": "打开计数",
+          "unit": "个"
+        }
+      ],
+      "conditions": "两者同时。",
+      "derivation": "延迟释放。",
+      "example_refs": [
+        "E-OS05-006-03"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS05-007",
+      "knowledge_id": "K-OS05-007",
+      "title": "权限八进制",
+      "tex": "mode=4r+2w+1x",
+      "variables": [
+        {
+          "symbol": "r",
+          "meaning": "读位",
+          "unit": "0/1"
+        },
+        {
+          "symbol": "w",
+          "meaning": "写位",
+          "unit": "0/1"
+        },
+        {
+          "symbol": "x",
+          "meaning": "执行位",
+          "unit": "0/1"
+        }
+      ],
+      "conditions": "每类主体。",
+      "derivation": "按位加权。",
+      "example_refs": [
+        "E-OS05-007-01"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS05-007b",
+      "knowledge_id": "K-OS05-007",
+      "title": "共享偏移",
+      "tex": "off_{shared}=off_{same\\ table}",
+      "variables": [
+        {
+          "symbol": "off",
+          "meaning": "偏移",
+          "unit": "字节"
+        }
+      ],
+      "conditions": "同一系统表项。",
+      "derivation": "dup/fork共享。",
+      "example_refs": [
+        "E-OS05-007-02"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS05-007c",
+      "knowledge_id": "K-OS05-007",
+      "title": "目录进入条件",
+      "tex": "need: x",
+      "variables": [
+        {
+          "symbol": "x",
+          "meaning": "执行位",
+          "unit": "0/1"
+        }
+      ],
+      "conditions": "每级目录。",
+      "derivation": "x是门槛。",
+      "example_refs": [
+        "E-OS05-007-03"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS05-007d",
+      "knowledge_id": "K-OS05-007",
+      "title": "umask默认权限",
+      "tex": "mode=mode_{default}\\&\\,\\sim umask",
+      "variables": [
+        {
+          "symbol": "umask",
+          "meaning": "掩码",
+          "unit": "八进制"
+        }
+      ],
+      "conditions": "新建文件。",
+      "derivation": "按位与非。",
+      "example_refs": [
+        "E-OS05-007-04"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS05-008",
+      "knowledge_id": "K-OS05-008",
+      "title": "连续分配地址",
+      "tex": "p=start+b",
+      "variables": [
+        {
+          "symbol": "p",
+          "meaning": "物理块",
+          "unit": "块"
+        },
+        {
+          "symbol": "start",
+          "meaning": "起始块",
+          "unit": "块"
+        },
+        {
+          "symbol": "b",
+          "meaning": "逻辑块",
+          "unit": "块"
+        }
+      ],
+      "conditions": "连续。",
+      "derivation": "直接相加。",
+      "example_refs": [
+        "E-OS05-008-01"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS05-008b",
+      "knowledge_id": "K-OS05-008",
+      "title": "链接分配跳转",
+      "tex": "I=b+1",
+      "variables": [
+        {
+          "symbol": "I",
+          "meaning": "块读次数",
+          "unit": "次"
+        },
+        {
+          "symbol": "b",
+          "meaning": "逻辑块",
+          "unit": "块"
+        }
+      ],
+      "conditions": "隐式链接。",
+      "derivation": "沿链b步。",
+      "example_refs": [
+        "E-OS05-008-02"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS05-008c",
+      "knowledge_id": "K-OS05-008",
+      "title": "索引分配I/O",
+      "tex": "I=I_{index}+1",
+      "variables": [
+        {
+          "symbol": "I_index",
+          "meaning": "索引I/O",
+          "unit": "次"
+        }
+      ],
+      "conditions": "索引在磁盘。",
+      "derivation": "索引+数据。",
+      "example_refs": [
+        "E-OS05-008-03"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    },
+    {
+      "label": "F-OS05-008d",
+      "knowledge_id": "K-OS05-008",
+      "title": "索引块项数",
+      "tex": "K=B/P",
+      "variables": [
+        {
+          "symbol": "K",
+          "meaning": "项数",
+          "unit": "项"
+        },
+        {
+          "symbol": "P",
+          "meaning": "指针大小",
+          "unit": "字节"
+        }
+      ],
+      "conditions": "整除。",
+      "derivation": "块大小除指针。",
+      "example_refs": [
+        "E-OS05-008-04"
+      ],
+      "status": "DRAFT",
+      "origin_type": "ORIGINAL_DERIVATION",
+      "source_refs": []
+    }
+  ]
+}

@@ -1,0 +1,326 @@
+{
+  "schema": "sw.examples.v1",
+  "pack_id": "W05b-408-OS05",
+  "items": [
+    {
+      "example_id": "E-OS05-005-01",
+      "knowledge_id": "K-OS05-005",
+      "title": "K-OS05-005 计算例题",
+      "prompt": "12直接块，块4KB，覆盖？",
+      "answer": "48KB。",
+      "solution_steps": [
+        "48KB。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS05-005-02",
+      "knowledge_id": "K-OS05-005",
+      "title": "K-OS05-005 计算例题",
+      "prompt": "每块1024项，单级覆盖？",
+      "answer": "4MB。",
+      "solution_steps": [
+        "4MB。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS05-005-03",
+      "knowledge_id": "K-OS05-005",
+      "title": "K-OS05-005 计算例题",
+      "prompt": "双级覆盖？",
+      "answer": "4GB。",
+      "solution_steps": [
+        "4GB。"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS05-005-04",
+      "knowledge_id": "K-OS05-005",
+      "title": "K-OS05-005 分段例题",
+      "prompt": "第5000块走哪级？",
+      "answer": "双级。",
+      "solution_steps": [
+        "双级。"
+      ],
+      "difficulty": "HARD",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS05-005-05",
+      "knowledge_id": "K-OS05-005",
+      "title": "K-OS05-005 概念例题",
+      "prompt": "inode存文件名吗？",
+      "answer": "不存。",
+      "solution_steps": [
+        "不存。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS05-006-01",
+      "knowledge_id": "K-OS05-006",
+      "title": "K-OS05-006 计数例题",
+      "prompt": "nlink=1，ln A B 后？",
+      "answer": "2。",
+      "solution_steps": [
+        "2。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS05-006-02",
+      "knowledge_id": "K-OS05-006",
+      "title": "K-OS05-006 概念例题",
+      "prompt": "符号链接存什么？",
+      "answer": "目标路径。",
+      "solution_steps": [
+        "目标路径。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS05-006-03",
+      "knowledge_id": "K-OS05-006",
+      "title": "K-OS05-006 释放例题",
+      "prompt": "nlink=0但打开，何时释放？",
+      "answer": "close后。",
+      "solution_steps": [
+        "close后。"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS05-006-04",
+      "knowledge_id": "K-OS05-006",
+      "title": "K-OS05-006 比较例题",
+      "prompt": "硬/软链接跨文件系统？",
+      "answer": "硬不能，软能。",
+      "solution_steps": [
+        "硬不能，软能。"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS05-006-05",
+      "knowledge_id": "K-OS05-006",
+      "title": "K-OS05-006 悬空例题",
+      "prompt": "删目标后软链接？",
+      "answer": "悬空。",
+      "solution_steps": [
+        "悬空。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS05-007-01",
+      "knowledge_id": "K-OS05-007",
+      "title": "K-OS05-007 计算例题",
+      "prompt": "rwx r-x r-x 八进制？",
+      "answer": "755。",
+      "solution_steps": [
+        "755。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS05-007-02",
+      "knowledge_id": "K-OS05-007",
+      "title": "K-OS05-007 共享例题",
+      "prompt": "dup后偏移？",
+      "answer": "共享。",
+      "solution_steps": [
+        "共享。"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS05-007-03",
+      "knowledge_id": "K-OS05-007",
+      "title": "K-OS05-007 权限例题",
+      "prompt": "目录无x能进吗？",
+      "answer": "不能。",
+      "solution_steps": [
+        "不能。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS05-007-04",
+      "knowledge_id": "K-OS05-007",
+      "title": "K-OS05-007 umask例题",
+      "prompt": "umask022，文件默认？",
+      "answer": "644。",
+      "solution_steps": [
+        "644。"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS05-007-05",
+      "knowledge_id": "K-OS05-007",
+      "title": "K-OS05-007 删除例题",
+      "prompt": "删除文件看哪权限？",
+      "answer": "父目录w+x。",
+      "solution_steps": [
+        "父目录w+x。"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS05-008-01",
+      "knowledge_id": "K-OS05-008",
+      "title": "K-OS05-008 计算例题",
+      "prompt": "连续起始100，逻辑块7？",
+      "answer": "107。",
+      "solution_steps": [
+        "107。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS05-008-02",
+      "knowledge_id": "K-OS05-008",
+      "title": "K-OS05-008 计算例题",
+      "prompt": "隐式链接读第7块几次？",
+      "answer": "8次。",
+      "solution_steps": [
+        "8次。"
+      ],
+      "difficulty": "HARD",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS05-008-03",
+      "knowledge_id": "K-OS05-008",
+      "title": "K-OS05-008 计算例题",
+      "prompt": "索引分配几次I/O？",
+      "answer": "2次。",
+      "solution_steps": [
+        "2次。"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS05-008-04",
+      "knowledge_id": "K-OS05-008",
+      "title": "K-OS05-008 计算例题",
+      "prompt": "4KB块，4B指针，几项？",
+      "answer": "1024项。",
+      "solution_steps": [
+        "1024项。"
+      ],
+      "difficulty": "EASY",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    },
+    {
+      "example_id": "E-OS05-008-05",
+      "knowledge_id": "K-OS05-008",
+      "title": "K-OS05-008 比较例题",
+      "prompt": "三种分配碎片？",
+      "answer": "连续外碎片，链接/索引内碎片。",
+      "solution_steps": [
+        "连续外碎片，链接/索引内碎片。"
+      ],
+      "difficulty": "MEDIUM",
+      "source_type": "ORIGINAL",
+      "source_note": "本包原创教学例题，不是真题；未取自任何教材/试卷原文。",
+      "formula_refs": [],
+      "layer": "E",
+      "status": "DRAFT"
+    }
+  ]
+}
