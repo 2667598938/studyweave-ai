@@ -1,0 +1,10 @@
+# MA05 目录问题台账
+
+- **W25A-ISS-01** [SCOPE] W25按03A推断为MA05。（OPEN）
+- **W25A-ISS-02** [SOURCE] 2027数学一为转载件。（OPEN）
+- **W25A-ISS-03** [CATALOG] 03A MA05 仅7个候选，均二重积分。（OPEN）
+- **W25A-ISS-04** [CATALOG] B05/B06三重积分NO_CANDIDATE。（OPEN）
+- **W25A-ISS-05** [GITHUB] 未纳GitHub数学笔记。（OPEN）
+- **W25A-ISS-06** [EXAM] 2025 Q4唯一直接题。（OPEN）
+- **W25A-ISS-07** [LICENSE] OpenStax Calculus CC BY-NC-SA 4.0。（OPEN）
+- **W25A-ISS-08** [RIGHTS] 真题转载许可未知。（OPEN）
