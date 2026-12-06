@@ -1,0 +1,7 @@
+﻿clue_id,formula_name,knowledge_ids,expression_clue,variables_zh,source_ids,locator,status,note
+W22A-FC-001,导数定义,K-MA02-001,f'(x0)=lim_{h→0}[f(x0+h)-f(x0)]/h,h→0,W22A-SRC-001,3.1,TEXT_VERIFIED,
+W22A-FC-002,链式法则,K-MA02-005,dy/dx=dy/du·du/dx,复合函数,W22A-SRC-004,3.6,TEXT_VERIFIED,
+W22A-FC-003,拉格朗日,K-MA02-013,f(b)-f(a)=f'(ξ)(b-a),"ξ∈(a,b)",W22A-SRC-006,4.4,TEXT_VERIFIED,
+W22A-FC-004,柯西,K-MA02-014,[f(b)-f(a)]/[g(b)-g(a)]=f'(ξ)/g'(ξ),g'≠0,W22A-SRC-006,4.4,TEXT_VERIFIED,
+W22A-FC-005,曲率,K-MA02-024,K=|y''|/(1+y'²)^(3/2),y=f(x),W22A-SRC-007,4.5,TEXT_VERIFIED,
+W22A-FC-006,曲率半径,K-MA02-024,R=1/K,K≠0,W22A-SRC-007,4.5,TEXT_VERIFIED,

@@ -1,0 +1,10 @@
+# MA02 目录问题台账
+
+- **W22A-ISS-01** [SCOPE] W22按03A推断为MA02。（OPEN）
+- **W22A-ISS-02** [SOURCE] 2027数学一为转载件。（OPEN）
+- **W22A-ISS-03** [CATALOG] 2027 MA02 13个叶子；03A 24个候选。（OPEN）
+- **W22A-ISS-04** [CATALOG] B06/B09/B13 PARTIAL。（OPEN）
+- **W22A-ISS-05** [GITHUB] 未纳GitHub数学笔记。（OPEN）
+- **W22A-ISS-06** [EXAM] 2025 Q1唯一直接题。（OPEN）
+- **W22A-ISS-07** [LICENSE] OpenStax Calculus CC BY-NC-SA 4.0。（OPEN）
+- **W22A-ISS-08** [RIGHTS] 真题转载许可未知。（OPEN）
