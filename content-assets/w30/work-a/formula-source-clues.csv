@@ -1,0 +1,7 @@
+﻿clue_id,formula_name,knowledge_ids,expression_clue,variables_zh,source_ids,locator,status,note
+W30A-FC-001,逆序数定义,K-LA01-002,|A|=Σ(-1)^{r(j1...jn)}a_{1j1}...a_{njn},n!项,W30A-SRC-005,第1章,TEXT_VERIFIED,
+W30A-FC-002,转置不变,K-LA01-003,|A^T|=|A|,方阵,W30A-SRC-001,L18,TEXT_VERIFIED,
+W30A-FC-003,行互换变号,K-LA01-003,R_i↔R_j ⇒ |A|→-|A|,方阵,W30A-SRC-001,L18,TEXT_VERIFIED,
+W30A-FC-004,按行展开,K-LA01-004,|A|=Σ_j a_{ij}A_{ij},任一行,W30A-SRC-002,L19,TEXT_VERIFIED,
+W30A-FC-005,代数余子式,K-LA01-006,A_{ij}=(-1)^{i+j}M_{ij},"i,j",W30A-SRC-002,L19,TEXT_VERIFIED,
+W30A-FC-006,Cramer,K-LA01-007,x_i=|A_i|/|A|,|A|≠0,W30A-SRC-003,L20,TEXT_VERIFIED,
