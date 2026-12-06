@@ -1,0 +1,69 @@
+{
+ "schema": "w18-os02-formula-binding-proposal/v1",
+ "total": 10,
+ "pass": 10,
+ "fail": 0,
+ "checks": [
+  {
+   "check_id": "Q60",
+   "description": "60 题全部有提案行",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "UNIQ",
+   "description": "题目 ID 唯一",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "LABEL",
+   "description": "49 条公式 label 均在 45 条内",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "STATUS",
+   "description": "没有 CONFIRMED 状态",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "PENDING",
+   "description": "49 条均为 PROPOSED_PENDING_EXPERT",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "NONE",
+   "description": "11 题标为 NO_DIRECT_FORMULA",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "P15",
+   "description": "15 点均覆盖",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "Q4",
+   "description": "每点 4 题",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "EXPERT",
+   "description": "60 题均 NOT_REVIEWED",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "MAIN",
+   "description": "基准 main 未修改",
+   "result": "PASS",
+   "detail": ""
+  }
+ ],
+ "status": "BINDING_PROPOSAL_ONLY / NOT_REVIEWED / NOT_IMPORTABLE"
+}

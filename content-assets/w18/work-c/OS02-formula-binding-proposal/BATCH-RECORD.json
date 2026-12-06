@@ -1,0 +1,56 @@
+{
+ "schema": "studyweave-batch-record/v1",
+ "batch": "W18",
+ "subject": "OS02-formula-binding-proposal",
+ "scope": "60 questions x 45 Work B formulas",
+ "producer": "Doubao-Work-C",
+ "base_commit": "08449e5cb1e7a3bd33598e3d66a16cf44fdaaff6",
+ "branch": "content/w18-c-os02-formula-binding-proposal",
+ "delivery_root": "content-assets/w18/work-c/OS02-formula-binding-proposal",
+ "file_count_manifest": 0,
+ "total_bytes_manifest": 0,
+ "actual_quantities": {
+  "questions": 60,
+  "knowledge_points": 15,
+  "workb_formulas": 45,
+  "proposed_bindings": 49,
+  "no_direct_formula": 11,
+  "unique_formulas_used": 39,
+  "confirmed_bindings": 0,
+  "findings": 4,
+  "backlog_items": 4,
+  "validation_checks": 10
+ },
+ "completed_tasks": [
+  "60 题逐题公式提案",
+  "15 点覆盖统计",
+  "未引用公式计数",
+  "4 条发现"
+ ],
+ "unfinished_tasks": [
+  "49 题提案专家确认",
+  "11 题 NONE 复核",
+  "6 条未引用公式补题",
+  "45 条公式来源复核"
+ ],
+ "pending_review": [
+  "60 行提案",
+  "4 条发现",
+  "10 项校验"
+ ],
+ "dependency_gaps": [
+  "题目未审核",
+  "公式 RESEARCH_ONLY",
+  "绑定未签字",
+  "导入契约未冻结"
+ ],
+ "validation": {
+  "file": "quality/binding-validation.json",
+  "total": 10,
+  "passed": 10,
+  "failed": 0,
+  "scope": "绑定提案一致性；不含学科验收"
+ },
+ "status": "BINDING_PROPOSAL_ONLY / NOT_REVIEWED / NOT_IMPORTABLE",
+ "next_batch": "W19：OS02 未引用公式补题与绑定复核"
+}

@@ -1,0 +1,72 @@
+{
+ "schema": "w18-os02-formula-binding-proposal-manifest/v1",
+ "batch": "W18",
+ "producer": "Doubao-Work-C",
+ "branch": "content/w18-c-os02-formula-binding-proposal",
+ "base_commit": "08449e5cb1e7a3bd33598e3d66a16cf44fdaaff6",
+ "generated_at": "2026-12-06T09:23:19+09:00",
+ "root": "content-assets/w18/work-c/OS02-formula-binding-proposal",
+ "file_count": 9,
+ "total_bytes_manifest": 18581,
+ "excludes": [
+  "manifest.json",
+  "SHA256SUMS.txt"
+ ],
+ "status": "BINDING_PROPOSAL_ONLY / NOT_REVIEWED / NOT_IMPORTABLE",
+ "files": [
+  {
+   "path": "BATCH-RECORD.json",
+   "category": "root",
+   "bytes": 1470,
+   "sha256": "52477a4c550d79f2fbe21aa76dd0ca554cf0004b58dd2c56cba279c2032af48a"
+  },
+  {
+   "path": "HANDOFF-TO-CODEX.md",
+   "category": "root",
+   "bytes": 571,
+   "sha256": "24dd35f1d99c25c01a93da265318a806feefa2f3dd261e6713529d8e895df90d"
+  },
+  {
+   "path": "README.md",
+   "category": "root",
+   "bytes": 1035,
+   "sha256": "0fb87e0ca2d87b36baf786e4d0b1f55e4802ceb6ad4248668dc1fa9c2383a4ce"
+  },
+  {
+   "path": "inventory/point-coverage.csv",
+   "category": "inventory",
+   "bytes": 419,
+   "sha256": "2549c0751c8c636c118f8683862ed38e22ee92c55190a9e7a8de79aff9b7e63a"
+  },
+  {
+   "path": "inventory/question-formula-bindings-proposed.csv",
+   "category": "inventory",
+   "bytes": 11756,
+   "sha256": "083f83b233a92a9b1a0a6e402a79a1d389c007cd1f551a101257404d41fa367f"
+  },
+  {
+   "path": "quality/binding-backlog.csv",
+   "category": "quality",
+   "bytes": 486,
+   "sha256": "848095f620404e14f5b29bb1a7b884d022d8468a7833bc97f93f294c72385c6a"
+  },
+  {
+   "path": "quality/binding-validation.json",
+   "category": "quality",
+   "bytes": 1325,
+   "sha256": "d6cb415498e14927f4e57bc12b8b8d556a461c47f4e2ce69e2687fb216bc4580"
+  },
+  {
+   "path": "quality/finding-register.csv",
+   "category": "quality",
+   "bytes": 768,
+   "sha256": "0dac94e5bc58d1ef1553022e000515e527026eca70e5171c2d403edf43514cca"
+  },
+  {
+   "path": "quality/quality-report.md",
+   "category": "quality",
+   "bytes": 751,
+   "sha256": "087b50539ce836e49251657869f4184a025c57f7b323b95ae5be5a572d971ee4"
+  }
+ ]
+}

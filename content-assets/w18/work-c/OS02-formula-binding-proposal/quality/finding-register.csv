@@ -1,0 +1,5 @@
+﻿finding_id,severity,area,finding,evidence,action
+F-OS02-BIND-01,P1,BINDING,60 题中 49 题给出单公式提案，11 题标为无直接公式；全部为 PROPOSED_PENDING_EXPERT。,W18 binding table,逐题专家确认，不能批量通过
+F-OS02-BIND-02,P1,COVERAGE,提案覆盖 39/45 条公式；其余公式未被任何题目引用，需补题或说明。,45 Work B formulas; unique used,补题/补引用，不硬凑
+F-OS02-BIND-03,P0,REVIEW,60/60 题 expert_review 仍为 NOT_REVIEWED；绑定提案不能先于题目审核生效。,question-review.csv,学科复核与公式复核分开签字
+F-OS02-BIND-04,P1,FORMULA,45 条 Work B 公式仍有 RESEARCH_ONLY/自推导，绑定关系不能升级为已验收。,W16 reconciliation,先做公式来源复核
