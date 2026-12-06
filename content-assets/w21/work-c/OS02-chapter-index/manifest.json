@@ -1,0 +1,84 @@
+{
+ "schema": "w21-os02-chapter-index-manifest/v1",
+ "batch": "W21",
+ "producer": "Doubao-Work-C",
+ "branch": "content/w21-c-os02-chapter-index",
+ "base_commit": "08449e5cb1e7a3bd33598e3d66a16cf44fdaaff6",
+ "generated_at": "2026-12-06T10:35:43+08:00",
+ "root": "content-assets/w21/work-c/OS02-chapter-index",
+ "file_count": 11,
+ "total_bytes_manifest": 12641,
+ "excludes": [
+  "manifest.json",
+  "SHA256SUMS.txt"
+ ],
+ "status": "CHAPTER_INDEX_ONLY / NOT_REVIEWED / NOT_IMPORTABLE",
+ "files": [
+  {
+   "path": "BATCH-RECORD.json",
+   "category": "root",
+   "bytes": 1557,
+   "sha256": "22ceb61854fd3db1d1bdf687545ab4a852d392eee16bd9823a4ff0d801c69422"
+  },
+  {
+   "path": "HANDOFF-TO-CODEX.md",
+   "category": "root",
+   "bytes": 576,
+   "sha256": "48290b05f11c50e428c4012ebc3897f5db3914aac7bba1655c5f2a101fe16752"
+  },
+  {
+   "path": "README.md",
+   "category": "root",
+   "bytes": 1038,
+   "sha256": "e88df9c0ded42b19d2803a17342a260420314be9165923317ef7a2f0b2401565"
+  },
+  {
+   "path": "chapter-index.csv",
+   "category": "root",
+   "bytes": 2745,
+   "sha256": "199453f41be0b2726f93d9e9e0d16259907044f8fb94cab0284cb855db7a87d2"
+  },
+  {
+   "path": "graph/chapter-edges.csv",
+   "category": "graph",
+   "bytes": 859,
+   "sha256": "afc1b1eb65fd76f8f49f964101092b5d6adf7426b10c624dac5024ea1cde313e"
+  },
+  {
+   "path": "graph/chapter-nodes.csv",
+   "category": "graph",
+   "bytes": 1627,
+   "sha256": "dcf877425ea9a3c75a8b487414a618f5c1bd1a3bd48623b95218a6e76fe9a660"
+  },
+  {
+   "path": "inventory/asset-summary.csv",
+   "category": "inventory",
+   "bytes": 741,
+   "sha256": "c06637babe34256bcf0502f6b8168b8cb1559f3239c58d56fae3e7fa7cea09cc"
+  },
+  {
+   "path": "quality/chapter-backlog.csv",
+   "category": "quality",
+   "bytes": 496,
+   "sha256": "b9218f8c37e00bf680de625316937c197c0dd39e41d4a535d328939e6700a2ea"
+  },
+  {
+   "path": "quality/chapter-validation.json",
+   "category": "quality",
+   "bytes": 1373,
+   "sha256": "c26107110cf5c8fe7ae81e75d036a5abfbc392bbf5afe12bc13847325002981a"
+  },
+  {
+   "path": "quality/finding-register.csv",
+   "category": "quality",
+   "bytes": 735,
+   "sha256": "18fbaf06e50904dcbbd03f930d446e17ca0c5d380bd861760221c8b5db29bedf"
+  },
+  {
+   "path": "quality/quality-report.md",
+   "category": "quality",
+   "bytes": 894,
+   "sha256": "2300d0c2b0aa9416ff803a365c048a75c65c7420ff9c676f5f8c2adceebfe302"
+  }
+ ]
+}

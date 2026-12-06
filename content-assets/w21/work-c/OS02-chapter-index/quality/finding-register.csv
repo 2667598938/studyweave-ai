@@ -1,0 +1,5 @@
+﻿finding_id,severity,area,finding,evidence,action
+F-OS02-CH-01,P1,ASSET,10 类资产中 9 类 15/15 有旧包记录；参考实现仅 13/15，缺 K-OS02-002、K-OS02-004。,existing-assets.csv 150 行,补两个参考实现或登记不适用
+F-OS02-CH-02,P1,FORMULA,旧包按点只登记 15 行公式，Work B 实际 45 条；W20 已把 45/45 都找到题目落点。,W16/W20,旧包公式索引需按 45 条重建
+F-OS02-CH-03,P0,REVIEW,66 题、45 条公式、15 套动画/实验/视频均未验收；动画/实验/视频仍是设计稿。,W19/W20 + asset-summary,审核与实现分开推进
+F-OS02-CH-04,P1,STATUS,旧包仍 CONTENT_INTERNAL_REVIEW / NOT_SUBJECT_ACCEPTED / NOT_IMPORTABLE。,README/status,不把索引当验收

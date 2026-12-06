@@ -1,0 +1,60 @@
+{
+ "schema": "studyweave-batch-record/v1",
+ "batch": "W21",
+ "subject": "OS02-chapter-index",
+ "scope": "15 knowledge points x 10 asset classes; 66 questions; 45 formulas",
+ "producer": "Doubao-Work-C",
+ "base_commit": "08449e5cb1e7a3bd33598e3d66a16cf44fdaaff6",
+ "branch": "content/w21-c-os02-chapter-index",
+ "delivery_root": "content-assets/w21/work-c/OS02-chapter-index",
+ "file_count_manifest": 0,
+ "total_bytes_manifest": 0,
+ "actual_quantities": {
+  "knowledge_points": 15,
+  "asset_classes": 10,
+  "legacy_asset_rows": 150,
+  "questions": 66,
+  "formulas": 45,
+  "covered_formulas": 45,
+  "graph_nodes": 15,
+  "graph_edges": 14,
+  "reference_impl_missing": 2,
+  "design_only_asset_classes": 3,
+  "findings": 4,
+  "backlog_items": 4,
+  "validation_checks": 11
+ },
+ "completed_tasks": [
+  "15 点章索引",
+  "10 类资产汇总",
+  "66 题/45 公式并入",
+  "15 节点/14 边图谱",
+  "4 条发现"
+ ],
+ "unfinished_tasks": [
+  "2 个参考实现",
+  "旧包公式索引重建",
+  "66 题/45 公式审核",
+  "45 套设计稿实现"
+ ],
+ "pending_review": [
+  "15 点章索引",
+  "10 类资产汇总",
+  "4 条发现"
+ ],
+ "dependency_gaps": [
+  "参考实现缺 2 点",
+  "公式 RESEARCH_ONLY",
+  "题目未审核",
+  "媒体未实现"
+ ],
+ "validation": {
+  "file": "quality/chapter-validation.json",
+  "total": 11,
+  "passed": 11,
+  "failed": 0,
+  "scope": "章节索引一致性；不含学科验收"
+ },
+ "status": "CHAPTER_INDEX_ONLY / NOT_REVIEWED / NOT_IMPORTABLE",
+ "next_batch": "W22：OS02 参考实现补齐与媒体实现启动"
+}
