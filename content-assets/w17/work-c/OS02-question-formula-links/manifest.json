@@ -1,0 +1,78 @@
+{
+ "schema": "w17-os02-question-formula-links-manifest/v1",
+ "batch": "W17",
+ "producer": "Doubao-Work-C",
+ "branch": "content/w17-c-os02-question-formula-links",
+ "base_commit": "08449e5cb1e7a3bd33598e3d66a16cf44fdaaff6",
+ "generated_at": "2026-12-06T09:21:27+09:00",
+ "root": "content-assets/w17/work-c/OS02-question-formula-links",
+ "file_count": 10,
+ "total_bytes_manifest": 24717,
+ "excludes": [
+  "manifest.json",
+  "SHA256SUMS.txt"
+ ],
+ "status": "LINKAGE_AUDIT_ONLY / NOT_REVIEWED / NOT_IMPORTABLE",
+ "files": [
+  {
+   "path": "BATCH-RECORD.json",
+   "category": "root",
+   "bytes": 1462,
+   "sha256": "2857567d81fd838a4bdc2d1980a48ea3cfef2a34d68e26beed1d3efc537860de"
+  },
+  {
+   "path": "HANDOFF-TO-CODEX.md",
+   "category": "root",
+   "bytes": 678,
+   "sha256": "e25ffe886479497aacfe2b7622192054a5f803069e786cee2f61f5c77109519c"
+  },
+  {
+   "path": "README.md",
+   "category": "root",
+   "bytes": 1157,
+   "sha256": "58102aa4aad393279977638758001d151dd1b621404ba0e352b1572498991a0d"
+  },
+  {
+   "path": "inventory/point-coverage.csv",
+   "category": "inventory",
+   "bytes": 384,
+   "sha256": "734297544de7f470bd17cf65e0ca3d72a34a1441be5f1aa603dad2d4efc0805c"
+  },
+  {
+   "path": "inventory/question-formula-candidates.csv",
+   "category": "inventory",
+   "bytes": 9691,
+   "sha256": "aaddf64c03485dc876be808254ad6fc39d17025f7b689643e1045fa96b02ab51"
+  },
+  {
+   "path": "inventory/question-inventory.csv",
+   "category": "inventory",
+   "bytes": 7574,
+   "sha256": "e3963887ed26e763e463353889fe68527fee131a356c076e76bfecf7fa4fa596"
+  },
+  {
+   "path": "quality/finding-register.csv",
+   "category": "quality",
+   "bytes": 955,
+   "sha256": "42790834d2d8568e751e2e17431dd8fc77713e1856d949890bc1670c012df864"
+  },
+  {
+   "path": "quality/quality-report.md",
+   "category": "quality",
+   "bytes": 814,
+   "sha256": "a649ba75250742148335f46caabb8c17e8bc12f0693cbcf0870cdefcf388d64a"
+  },
+  {
+   "path": "quality/question-formula-backlog.csv",
+   "category": "quality",
+   "bytes": 470,
+   "sha256": "dd008a359285576c3f14fc38a7fc908177c7697809b4e9b816c37323dfb5e7b6"
+  },
+  {
+   "path": "quality/question-formula-validation.json",
+   "category": "quality",
+   "bytes": 1532,
+   "sha256": "058933a75b7cdaa19691d61423eea5866f06243b7eb122fc5ecf4023dd0e95ce"
+  }
+ ]
+}

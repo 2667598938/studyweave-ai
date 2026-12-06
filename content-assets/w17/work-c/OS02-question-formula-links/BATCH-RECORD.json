@@ -1,0 +1,56 @@
+{
+ "schema": "studyweave-batch-record/v1",
+ "batch": "W17",
+ "subject": "OS02-question-formula-links",
+ "scope": "60 questions x 45 Work B formulas",
+ "producer": "Doubao-Work-C",
+ "base_commit": "08449e5cb1e7a3bd33598e3d66a16cf44fdaaff6",
+ "branch": "content/w17-c-os02-question-formula-links",
+ "delivery_root": "content-assets/w17/work-c/OS02-question-formula-links",
+ "file_count_manifest": 0,
+ "total_bytes_manifest": 0,
+ "actual_quantities": {
+  "questions": 60,
+  "knowledge_points": 15,
+  "workb_formulas": 45,
+  "explicit_formula_refs": 0,
+  "candidate_rows": 60,
+  "auto_confirmed_links": 0,
+  "findings": 4,
+  "backlog_items": 4,
+  "validation_checks": 12
+ },
+ "completed_tasks": [
+  "60 题元数据清点",
+  "45 公式按点归并",
+  "60 行候选池",
+  "显式引用 0/60 证据",
+  "4 条发现"
+ ],
+ "unfinished_tasks": [
+  "60 题逐题 formula_refs",
+  "60 题专家审核",
+  "45 条公式复核",
+  "导入契约"
+ ],
+ "pending_review": [
+  "60 行候选池",
+  "4 条发现",
+  "12 项校验"
+ ],
+ "dependency_gaps": [
+  "题目无 formula_ref 字段",
+  "公式 RESEARCH_ONLY",
+  "专家审核未做",
+  "导入契约未冻结"
+ ],
+ "validation": {
+  "file": "quality/question-formula-validation.json",
+  "total": 12,
+  "passed": 12,
+  "failed": 0,
+  "scope": "题目-公式对账；不含学科验收"
+ },
+ "status": "LINKAGE_AUDIT_ONLY / NOT_REVIEWED / NOT_IMPORTABLE",
+ "next_batch": "W18：OS02 题目-公式人工绑定与复核"
+}

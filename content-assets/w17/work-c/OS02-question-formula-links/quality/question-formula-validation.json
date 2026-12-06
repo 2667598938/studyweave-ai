@@ -1,0 +1,81 @@
+{
+ "schema": "w17-os02-question-formula-links/v1",
+ "total": 12,
+ "pass": 12,
+ "fail": 0,
+ "checks": [
+  {
+   "check_id": "Q60",
+   "description": "题目 60 道",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "QUNIQ",
+   "description": "题目 ID 唯一",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "P15",
+   "description": "覆盖 15 个知识点",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "Q4",
+   "description": "每点 4 题",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "F45",
+   "description": "Work B 公式 45 条",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "F3",
+   "description": "每点 3 条公式",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "ZERO",
+   "description": "60 题显式公式引用为 0",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "CAND",
+   "description": "60 题均有候选池",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "UNLINKED",
+   "description": "没有题目被标成已链接",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "EXPERT",
+   "description": "60 题 expert_review 全部 NOT_REVIEWED",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "STATUS",
+   "description": "旧包不冒充已验收",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "MAIN",
+   "description": "基准 main 未修改",
+   "result": "PASS",
+   "detail": ""
+  }
+ ],
+ "status": "LINKAGE_AUDIT_ONLY / NOT_REVIEWED / NOT_IMPORTABLE"
+}
