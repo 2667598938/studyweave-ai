@@ -1,0 +1,172 @@
+{
+ "schema": "w30-os02-fcfs-sjf-media/v1",
+ "pages": [
+  {
+   "page": "AN-OS02-008.html",
+   "bytes": 18383,
+   "script": true,
+   "node_check": true,
+   "external_refs": false,
+   "status": "PASS"
+  },
+  {
+   "page": "AN-OS02-009.html",
+   "bytes": 19942,
+   "script": true,
+   "node_check": true,
+   "external_refs": false,
+   "status": "PASS"
+  },
+  {
+   "page": "EX-OS02-008.html",
+   "bytes": 15898,
+   "script": true,
+   "node_check": true,
+   "external_refs": false,
+   "status": "PASS"
+  },
+  {
+   "page": "EX-OS02-009.html",
+   "bytes": 17948,
+   "script": true,
+   "node_check": true,
+   "external_refs": false,
+   "status": "PASS"
+  },
+  {
+   "page": "index.html",
+   "bytes": 12826,
+   "script": false,
+   "node_check": true,
+   "external_refs": false,
+   "status": "PASS"
+  }
+ ],
+ "screenshots": [
+  {
+   "file": "quality/screenshots/AN-OS02-008.png",
+   "width": 1440,
+   "height": 1100,
+   "bytes": 91442,
+   "mean": 243.2,
+   "std": 22.6,
+   "nonblank": true
+  },
+  {
+   "file": "quality/screenshots/AN-OS02-009.png",
+   "width": 1440,
+   "height": 1100,
+   "bytes": 102196,
+   "mean": 243.4,
+   "std": 22.1,
+   "nonblank": true
+  },
+  {
+   "file": "quality/screenshots/EX-OS02-008.png",
+   "width": 1440,
+   "height": 1100,
+   "bytes": 79931,
+   "mean": 245.3,
+   "std": 19.4,
+   "nonblank": true
+  },
+  {
+   "file": "quality/screenshots/EX-OS02-009.png",
+   "width": 1440,
+   "height": 1100,
+   "bytes": 86780,
+   "mean": 245.9,
+   "std": 19.9,
+   "nonblank": true
+  }
+ ],
+ "checks": [
+  {
+   "check_id": "PAGES4",
+   "description": "4 页 + 1 索引",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "AN2",
+   "description": "2 个动画",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "EX2",
+   "description": "2 个实验",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "NODE",
+   "description": "脚本 node --check 全过",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "EXT",
+   "description": "无外部依赖",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "SHOTS",
+   "description": "4 张 1440×1100 截图",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "NB",
+   "description": "截图非空白",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "FCFS_W",
+   "description": "FCFS 平均等待 8.5",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "FCFS_T",
+   "description": "FCFS 平均周转 12.25",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "SJF_W",
+   "description": "SJF 平均等待 2.75",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "GAIN",
+   "description": "缩短 5.75",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "SRTF_W",
+   "description": "SRTF 平均等待 3.0",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "SRTF_C",
+   "description": "SRTF 完成 16",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "MAIN",
+   "description": "main 未修改",
+   "result": "PASS",
+   "detail": ""
+  }
+ ],
+ "pass": 14,
+ "fail": 0,
+ "status": "MEDIA_PILOT_IMPLEMENTED / STATIC_VALIDATED / NOT_REVIEWED / NOT_IMPORTABLE"
+}

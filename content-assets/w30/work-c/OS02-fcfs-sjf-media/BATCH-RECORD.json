@@ -1,0 +1,54 @@
+{
+ "schema": "studyweave-batch-record/v1",
+ "batch": "W30",
+ "subject": "OS02-fcfs-sjf-media",
+ "scope": "K-OS02-008/009",
+ "producer": "Doubao-Work-C",
+ "base_commit": "08449e5cb1e7a3bd33598e3d66a16cf44fdaaff6",
+ "branch": "content/w30-c-os02-fcfs-sjf-media",
+ "delivery_root": "content-assets/w30/work-c/OS02-fcfs-sjf-media",
+ "file_count_manifest": 0,
+ "total_bytes_manifest": 0,
+ "actual_quantities": {
+  "media_pages": 4,
+  "index_pages": 1,
+  "animations": 2,
+  "experiments": 2,
+  "screenshots": 4,
+  "checks": 14,
+  "media_points": 6,
+  "chapter_points": 15
+ },
+ "completed_tasks": [
+  "008 动画",
+  "008 实验",
+  "009 动画",
+  "009 实验",
+  "静态截图 QA"
+ ],
+ "unfinished_tasks": [
+  "交互测试",
+  "移动端",
+  "课堂试测",
+  "视频导出",
+  "001/003/005/010–015 媒体"
+ ],
+ "pending_review": [
+  "4 页",
+  "4 条发现",
+  "14 项校验"
+ ],
+ "dependency_gaps": [
+  "未评审",
+  "未试测",
+  "未导出"
+ ],
+ "validation": {
+  "file": "quality/visual-validation.json",
+  "total": 14,
+  "passed": 14,
+  "failed": 0
+ },
+ "status": "MEDIA_PILOT_IMPLEMENTED / STATIC_VALIDATED / NOT_REVIEWED / NOT_IMPORTABLE",
+ "next_batch": "W31：OS02 010 HRRN 媒体 + OS02 媒体总索引"
+}

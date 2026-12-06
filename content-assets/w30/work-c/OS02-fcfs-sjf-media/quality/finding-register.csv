@@ -1,0 +1,5 @@
+﻿finding_id,severity,area,finding,evidence,action
+F-OS02-MEDIA2-01,P1,IMPLEMENTATION,008/009 两套动画与实验已实现，4 页自包含。,media/*.html,仍需视觉与学科评审
+F-OS02-MEDIA2-02,P1,CORRECTION,初版 AN-008 侧栏把平均周转写成 9.75，正确值为 12.25；已修正。,quality/screenshots/AN-OS02-008.png,保持数值与脚本同步
+F-OS02-MEDIA2-03,P1,QA,仅静态截图；未验证交互点击、移动端与表格极端输入。,quality/visual-validation.json,补交互/响应式测试
+F-OS02-MEDIA2-04,P0,COVERAGE,OS02 媒体覆盖 6/15；001/003/005/010–015 仍无媒体实现。,W21+W23+W24+W29+W30,继续 W31
