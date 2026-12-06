@@ -1,0 +1,11 @@
+﻿clue_id,formula_name,knowledge_ids,expression_clue,variables_zh,source_ids,locator,status,note
+W40A-FC-001,样本均值,K-PR05-002,X̄=(1/n)ΣXi,n≥1,W40A-SRC-001,7.1,TEXT_VERIFIED,
+W40A-FC-002,样本方差,K-PR05-003,S²=Σ(Xi-X̄)²/(n-1),n≥2,W40A-SRC-003,8.2,TEXT_VERIFIED,
+W40A-FC-003,卡方构造,K-PR05-004,(n-1)S²/σ²~χ²(n-1),正态总体,W40A-SRC-005,7.1,TEXT_VERIFIED,
+W40A-FC-004,t构造,K-PR05-005,(X̄-μ)/(S/√n)~t(n-1),正态总体,W40A-SRC-003,8.2,TEXT_VERIFIED,
+W40A-FC-005,F构造,K-PR05-006,F=(S1²/σ1²)/(S2²/σ2²),两正态总体,W40A-SRC-005,7.1,TEXT_VERIFIED,
+W40A-FC-006,矩估计,K-PR05-008,"μ1=X̄, μ2=(1/n)ΣXi²",一阶/二阶,W40A-SRC-007,Lab 3,TEXT_VERIFIED,
+W40A-FC-007,似然,K-PR05-009,L(θ)=Πf(Xi;θ),iid,W40A-SRC-006,7.3,TEXT_VERIFIED,
+W40A-FC-008,无偏,K-PR05-010,E(θ̂)=θ,定义,W40A-SRC-007,Lab 3,TEXT_VERIFIED,
+W40A-FC-009,置信区间,K-PR05-013,X̄±z_{α/2}σ/√n,σ已知,W40A-SRC-002,8.1,TEXT_VERIFIED,
+W40A-FC-010,检验统计量,K-PR05-014,Z=(X̄-μ0)/(σ/√n),σ已知,W40A-SRC-004,9.1,TEXT_VERIFIED,
