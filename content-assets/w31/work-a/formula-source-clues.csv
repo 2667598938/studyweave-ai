@@ -1,0 +1,9 @@
+﻿clue_id,formula_name,knowledge_ids,expression_clue,variables_zh,source_ids,locator,status,note
+W31A-FC-001,乘法,K-LA02-001,(AB)_{ij}=Σa_{ik}b_{kj},维数匹配,W31A-SRC-002,L3,TEXT_VERIFIED,
+W31A-FC-002,转置性质,K-LA02-002,(AB)^T=B^T A^T,可乘,W31A-SRC-006,第2章,TEXT_VERIFIED,
+W31A-FC-003,逆定义,K-LA02-003,AA^{-1}=A^{-1}A=I,方阵,W31A-SRC-002,L3,TEXT_VERIFIED,
+W31A-FC-004,伴随求逆,K-LA02-004,A^{-1}=A*/|A|,|A|≠0,W31A-SRC-006,第2章,TEXT_VERIFIED,
+W31A-FC-005,乘积行列式,K-LA02-001,|AB|=|A||B|,同阶方阵,W31A-SRC-006,第2章,TEXT_VERIFIED,
+W31A-FC-006,秩不等式,K-LA02-008,"r(AB)≤min(r(A),r(B))",可乘,W31A-SRC-005,L11,TEXT_VERIFIED,
+W31A-FC-007,可逆条件,K-LA02-003,A可逆 ⇔ |A|≠0 ⇔ r(A)=n,n阶,W31A-SRC-002,L3,TEXT_VERIFIED,
+W31A-FC-008,初等行变换,K-LA02-007,E A 左乘实现行变换,E初等,W31A-SRC-001,L2,TEXT_VERIFIED,
