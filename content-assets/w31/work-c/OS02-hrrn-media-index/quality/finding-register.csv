@@ -1,0 +1,5 @@
+﻿finding_id,severity,area,finding,evidence,action
+F-OS02-MEDIA3-01,P1,IMPLEMENTATION,010 HRRN 动画与实验已实现，2 页自包含。,media/*.html,仍需视觉与学科评审
+F-OS02-MEDIA3-02,P1,INDEX,OS02 全章媒体索引登记 15 点：7 已实现、8 待补；索引链接指向各批次分支目录，可能随分支变化。,media/OS02-media-index.html,后续做稳定入口
+F-OS02-MEDIA3-03,P0,QA,010 仅静态截图；no 交互点击/移动端/极端输入测试。,quality/visual-validation.json,补测试
+F-OS02-MEDIA3-04,P0,COVERAGE,OS02 媒体覆盖 7/15；001/003/005/011–015 仍无媒体。,quality/media-coverage.csv,继续 W32

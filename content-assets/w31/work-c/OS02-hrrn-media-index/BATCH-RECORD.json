@@ -1,0 +1,54 @@
+{
+ "schema": "studyweave-batch-record/v1",
+ "batch": "W31",
+ "subject": "OS02-hrrn-media-index",
+ "scope": "K-OS02-010 + OS02 media index",
+ "producer": "Doubao-Work-C",
+ "base_commit": "08449e5cb1e7a3bd33598e3d66a16cf44fdaaff6",
+ "branch": "content/w31-c-os02-hrrn-media-index",
+ "delivery_root": "content-assets/w31/work-c/OS02-hrrn-media-index",
+ "file_count_manifest": 0,
+ "total_bytes_manifest": 0,
+ "actual_quantities": {
+  "media_pages": 2,
+  "index_pages": 2,
+  "animations": 1,
+  "experiments": 1,
+  "screenshots": 2,
+  "checks": 15,
+  "media_points_implemented": 7,
+  "chapter_points": 15,
+  "media_points_remaining": 8
+ },
+ "completed_tasks": [
+  "010 动画",
+  "010 实验",
+  "010 入口",
+  "OS02 全章媒体索引"
+ ],
+ "unfinished_tasks": [
+  "交互测试",
+  "移动端",
+  "评审",
+  "001/003/005/011–015 媒体",
+  "视频导出"
+ ],
+ "pending_review": [
+  "2 页",
+  "4 条发现",
+  "15 项校验"
+ ],
+ "dependency_gaps": [
+  "未评审",
+  "未试测",
+  "跨分支链接"
+ ],
+ "validation": {
+  "file": "quality/visual-validation.json",
+  "total": 15,
+  "passed": 15,
+  "failed": 0
+ },
+ "status": "MEDIA_PILOT_IMPLEMENTED / STATIC_VALIDATED / NOT_REVIEWED / NOT_IMPORTABLE",
+ "next_batch": "W32：OS02 001/003/005 媒体"
+}

@@ -1,0 +1,152 @@
+{
+ "schema": "w31-os02-hrrn-media-index/v1",
+ "pages": [
+  {
+   "page": "AN-OS02-010.html",
+   "bytes": 18826,
+   "script": true,
+   "node_check": true,
+   "external_deps": false,
+   "status": "PASS"
+  },
+  {
+   "page": "EX-OS02-010.html",
+   "bytes": 17853,
+   "script": true,
+   "node_check": true,
+   "external_deps": false,
+   "status": "PASS"
+  },
+  {
+   "page": "OS02-media-index.html",
+   "bytes": 16366,
+   "script": false,
+   "node_check": true,
+   "external_deps": false,
+   "status": "PASS"
+  },
+  {
+   "page": "index.html",
+   "bytes": 13689,
+   "script": false,
+   "node_check": true,
+   "external_deps": false,
+   "status": "PASS"
+  }
+ ],
+ "screenshots": [
+  {
+   "file": "quality/screenshots/AN-OS02-010.png",
+   "width": 1440,
+   "height": 1100,
+   "bytes": 84179,
+   "mean": 243.5,
+   "std": 20.3,
+   "nonblank": true
+  },
+  {
+   "file": "quality/screenshots/EX-OS02-010.png",
+   "width": 1440,
+   "height": 1100,
+   "bytes": 89119,
+   "mean": 246.0,
+   "std": 20.0,
+   "nonblank": true
+  }
+ ],
+ "checks": [
+  {
+   "check_id": "PAGES4",
+   "description": "AN/EX/索引/全章索引 4 页",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "NODE",
+   "description": "2 个脚本 node --check 通过",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "DEPS",
+   "description": "媒体页无外部依赖",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "SHOTS",
+   "description": "2 张 1440×1100 截图",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "NB",
+   "description": "截图非空白",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "ORDER",
+   "description": "HRRN 顺序 P1→P3→P2→P4",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "AW",
+   "description": "平均等待 4.00",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "AT",
+   "description": "平均周转 8.00",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "R7",
+   "description": "t=7 时 P3 R=4.00",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "R8",
+   "description": "t=8 时 P2 R=2.50",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "R12",
+   "description": "t=12 时 P4 R=2.75",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "IDX15",
+   "description": "全章索引 15 行",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "DONE7",
+   "description": "已实现 7 点",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "TODO8",
+   "description": "待补 8 点",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "MAIN",
+   "description": "main 未修改",
+   "result": "PASS",
+   "detail": ""
+  }
+ ],
+ "pass": 15,
+ "fail": 0,
+ "status": "MEDIA_PILOT_IMPLEMENTED / STATIC_VALIDATED / NOT_REVIEWED / NOT_IMPORTABLE"
+}
