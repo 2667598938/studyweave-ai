@@ -1,0 +1,84 @@
+{
+ "schema": "w19-os02-formula-question-supplement-manifest/v1",
+ "batch": "W19",
+ "producer": "Doubao-Work-C",
+ "branch": "content/w19-c-os02-formula-question-supplement",
+ "base_commit": "08449e5cb1e7a3bd33598e3d66a16cf44fdaaff6",
+ "generated_at": "2026-12-06T09:24:32+09:00",
+ "root": "content-assets/w19/work-c/OS02-formula-question-supplement",
+ "file_count": 11,
+ "total_bytes_manifest": 14479,
+ "excludes": [
+  "manifest.json",
+  "SHA256SUMS.txt"
+ ],
+ "status": "SUPPLEMENT_DRAFT / NOT_REVIEWED / NOT_IMPORTABLE",
+ "files": [
+  {
+   "path": "BATCH-RECORD.json",
+   "category": "root",
+   "bytes": 1427,
+   "sha256": "2aab1ce90c69eef2671ea64f62bf0b94fa046a01bd839c70105c8a41d1fb0a42"
+  },
+  {
+   "path": "HANDOFF-TO-CODEX.md",
+   "category": "root",
+   "bytes": 526,
+   "sha256": "b82be5dead0af35d3cc46b0a1302d38117544ba4de31c98e48e497d2410b5a0f"
+  },
+  {
+   "path": "README.md",
+   "category": "root",
+   "bytes": 1035,
+   "sha256": "b7bf7a70797e8345f60aab813078ee58e0060940d4ad7cfbaf4513631dedbe12"
+  },
+  {
+   "path": "inventory/formula-question-map.csv",
+   "category": "inventory",
+   "bytes": 706,
+   "sha256": "5357953c15e1d92180abb2b7b4c856d809c84babd2494a1a1f766c36baa3f410"
+  },
+  {
+   "path": "quality/finding-register.csv",
+   "category": "quality",
+   "bytes": 590,
+   "sha256": "5c797dccd9b3e72f7805deb28ce18413c85882fbaee939c8b0fe9fdffac15d7e"
+  },
+  {
+   "path": "quality/quality-report.md",
+   "category": "quality",
+   "bytes": 752,
+   "sha256": "4eac9db3f65fb916c1ce2e9dc66f3b59fa115294198e9451cf07a702d59b671d"
+  },
+  {
+   "path": "quality/supplement-backlog.csv",
+   "category": "quality",
+   "bytes": 432,
+   "sha256": "af0f7a94b73c32b07ff75deff2e245c703c3b2323b098c94023e507ab8bad32c"
+  },
+  {
+   "path": "quality/supplement-validation.json",
+   "category": "quality",
+   "bytes": 1306,
+   "sha256": "d0d6da02690bd1b87fd38a108a2731235678db311c17dca64b96b537c360b248"
+  },
+  {
+   "path": "questions/answers-and-worked-solutions.md",
+   "category": "questions",
+   "bytes": 3073,
+   "sha256": "ab77bf969d6955d4b508201a8cf570454097998a5b31e9c62105530b33ced351"
+  },
+  {
+   "path": "questions/supplementary-questions.csv",
+   "category": "questions",
+   "bytes": 2995,
+   "sha256": "4051ebdaee5662e214b2c905a17ae02621caaf0d67051ab74b244ea73f3a6e98"
+  },
+  {
+   "path": "questions/supplementary-rubrics.csv",
+   "category": "questions",
+   "bytes": 1637,
+   "sha256": "6632b217d81b30d24d483bd69bb10b80843b851488a1f3d68e88c7465a521479"
+  }
+ ]
+}

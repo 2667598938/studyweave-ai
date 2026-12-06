@@ -1,0 +1,4 @@
+﻿finding_id,severity,area,finding,evidence,action
+F-OS02-SUP-01,P1,COVERAGE,W18 的 6 条未引用公式已各补 1 题，公式引用覆盖从 39/45 提升到 45/45（按题目映射计数）。,6 formulas / 6 questions,仍需专家确认映射与题目质量
+F-OS02-SUP-02,P0,REVIEW,6 道补题均为 ORIGINAL、DRAFT_ORIGINAL / NOT_REVIEWED，未做专家审核。,supplementary-questions.csv,学科双人复核后再计入题库
+F-OS02-SUP-03,P1,ANSWER,答案已给完整计算，但未做学生试答、区分度与信度统计。,supplementary-rubrics.csv,试测后再定难度

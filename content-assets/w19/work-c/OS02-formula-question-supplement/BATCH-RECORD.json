@@ -1,0 +1,55 @@
+{
+ "schema": "studyweave-batch-record/v1",
+ "batch": "W19",
+ "subject": "OS02-formula-question-supplement",
+ "scope": "6 unused formulas x 6 ORIGINAL questions",
+ "producer": "Doubao-Work-C",
+ "base_commit": "08449e5cb1e7a3bd33598e3d66a16cf44fdaaff6",
+ "branch": "content/w19-c-os02-formula-question-supplement",
+ "delivery_root": "content-assets/w19/work-c/OS02-formula-question-supplement",
+ "file_count_manifest": 0,
+ "total_bytes_manifest": 0,
+ "actual_quantities": {
+  "supplementary_questions": 6,
+  "formulas_covered": 6,
+  "mappings": 6,
+  "rubrics": 6,
+  "max_score": 10,
+  "expert_reviewed": 0,
+  "findings": 3,
+  "backlog_items": 4,
+  "validation_checks": 10
+ },
+ "completed_tasks": [
+  "6 条未引用公式补题",
+  "6 题答案/解析",
+  "6 题 10 分评分点",
+  "6 条公式-题目映射"
+ ],
+ "unfinished_tasks": [
+  "6 题双人复核",
+  "学生试答/难度校准",
+  "6 条映射确认",
+  "并入题库"
+ ],
+ "pending_review": [
+  "6 题题干",
+  "6 题答案",
+  "6 条映射"
+ ],
+ "dependency_gaps": [
+  "公式复核未完成",
+  "题目未审核",
+  "试测无样本",
+  "导入契约未冻结"
+ ],
+ "validation": {
+  "file": "quality/supplement-validation.json",
+  "total": 10,
+  "passed": 10,
+  "failed": 0,
+  "scope": "补题完整性；不含学科验收"
+ },
+ "status": "SUPPLEMENT_DRAFT / NOT_REVIEWED / NOT_IMPORTABLE",
+ "next_batch": "W20：OS02 公式覆盖复核与补题试测设计"
+}
