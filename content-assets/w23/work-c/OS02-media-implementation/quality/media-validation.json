@@ -1,0 +1,75 @@
+{
+ "schema": "w23-os02-media-implementation/v1",
+ "total": 11,
+ "pass": 11,
+ "fail": 0,
+ "checks": [
+  {
+   "check_id": "AN",
+   "description": "动画 HTML 存在",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "EX",
+   "description": "实验 HTML 存在",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "NODES",
+   "description": "动画 5 节点",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "EDGES",
+   "description": "动画 6 条边",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "STEPS",
+   "description": "动画 8 步时间线",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "EVENTS",
+   "description": "实验 6 个事件",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "ILLEGAL",
+   "description": "实验 2 个非法案例",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "NODE",
+   "description": "两个脚本 Node 语法通过",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "NOEXT",
+   "description": "无外部依赖",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "SHOT",
+   "description": "Chromium 截图成功",
+   "result": "PASS",
+   "detail": ""
+  },
+  {
+   "check_id": "MAIN",
+   "description": "基准 main 未修改",
+   "result": "PASS",
+   "detail": ""
+  }
+ ],
+ "status": "MEDIA_PILOT_IMPLEMENTED / NOT_REVIEWED / NOT_IMPORTABLE"
+}

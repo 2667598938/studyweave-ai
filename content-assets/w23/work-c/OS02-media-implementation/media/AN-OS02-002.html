@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AN-OS02-002 · 五态进程状态转换</title>
+<style>
+:root{
+  --bg:#f4f4f1; --surface:#ffffff; --ink:#1d1d1f; --muted:#6b6b70; --line:#d8d8d2;
+  --ready:#33658a; --running:#2f7d63; --blocked:#ad632b; --terminated:#4a4a4d; --new:#8b8b86;
+  --accent:#255f85; --danger:#a33d32; --ok:#2f7d63; --chip:#eeece6;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink)}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC","Hiragino Sans GB",sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+.page{max-width:1320px;margin:0 auto;padding:28px 28px 36px}
+.topbar{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:22px}
+.eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+h1{font-size:30px;line-height:1.15;margin:0;font-weight:620;letter-spacing:-.02em}
+.sub{margin:6px 0 0;color:var(--muted);font-size:13px}
+.badge{font-size:11px;letter-spacing:.06em;color:var(--muted);border:1px solid var(--line);background:var(--surface);padding:6px 10px;border-radius:999px;white-space:nowrap}
+.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(320px,.75fr);gap:20px;align-items:start}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:0 1px 2px rgba(20,20,20,.04)}
+.card-head{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
+.card-title{font-size:13px;font-weight:620;letter-spacing:.01em}
+.card-note{font-size:11px;color:var(--muted)}
+.stage-wrap{padding:12px 14px 4px}
+svg#stage{display:block;width:100%;height:auto;background:#fbfbf9;border:1px solid #ecece7;border-radius:6px}
+.node rect{fill:#fff;stroke-width:1.5;rx:10}
+.node text{font-family:inherit;fill:var(--ink)}
+.node .code{font-size:11px;font-weight:700;letter-spacing:.12em;fill:var(--muted)}
+.node .cn{font-size:14px;font-weight:560}
+.node.active rect{stroke-width:2.4;filter:drop-shadow(0 3px 5px rgba(20,20,20,.10))}
+.node.dim{opacity:.48}
+.edge{stroke:#a9a9a2;stroke-width:1.5;fill:none;marker-end:url(#arrow);cursor:pointer;transition:stroke .2s,stroke-width .2s}
+.edge.active{stroke:var(--accent);stroke-width:3}
+.edge:hover{stroke:var(--accent)}
+#token{fill:var(--accent);stroke:#fff;stroke-width:2;filter:drop-shadow(0 2px 3px rgba(0,0,0,.18))}
+.legend{display:flex;flex-wrap:wrap;gap:10px 18px;padding:10px 18px 18px;font-size:11px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.timeline{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;padding:0 18px 18px}
+.step{appearance:none;border:1px solid var(--line);background:#fafaf7;border-radius:6px;padding:7px 6px;font:inherit;font-size:10px;color:var(--muted);cursor:pointer;text-align:left;min-height:48px}
+.step b{display:block;color:var(--ink);font-size:10px;font-weight:650}
+.step.active{border-color:var(--accent);background:#f2f6f8;color:var(--ink)}
+.side{display:grid;gap:16px}
+.panel{padding:16px 18px}
+.state-display{border-left:4px solid var(--new);padding:10px 0 10px 14px;margin-bottom:14px}
+.state-display .k{font-size:11px;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+.state-display .v{font-size:26px;font-weight:650;letter-spacing:-.01em;margin-top:3px}
+.state-display .cn{font-size:12px;color:var(--muted);margin-top:2px}
+.detail{font-size:12.5px;color:#36363a;min-height:54px}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+button.btn{appearance:none;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:7px;padding:8px 12px;font:inherit;font-size:12px;cursor:pointer}
+button.btn:hover{border-color:#b9b9b2}
+button.btn.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+button.btn.primary:hover{background:#333}
+button.btn.ghost{background:transparent}
+.speed{display:inline-flex;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+.speed button{appearance:none;border:0;background:#fff;padding:8px 9px;font:inherit;font-size:11px;cursor:pointer;color:var(--muted)}
+.speed button.on{background:var(--chip);color:var(--ink);font-weight:650}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.list li{display:flex;justify-content:space-between;gap:12px;font-size:11.5px;padding:7px 0;border-bottom:1px solid #efefe9}
+.list li:last-child{border-bottom:0}
+.list code{font-size:11px;color:#3c3c40}
+.tag{font-size:10px;padding:2px 7px;border-radius:999px;background:#eef4f1;color:#2f6b58;white-space:nowrap}
+.foot{padding:14px 18px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}
+@media (max-width:980px){.layout{grid-template-columns:1fr}.timeline{grid-template-columns:repeat(4,1fr)}h1{font-size:24px}}
+
+.stage-wrap{padding-bottom:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="topbar">
+    <div>
+      <div class="eyebrow">StudyWeave · OS02 / K-OS02-002</div>
+      <h1>五态进程状态转换</h1>
+      <p class="sub">单 CPU、时间片轮转下的合法迁移；唤醒只回就绪，不直接运行。</p>
+    </div>
+    <div class="badge">PILOT · IMPLEMENTED / STATIC-VALIDATED / NOT-REVIEWED</div>
+  </header>
+
+  <div class="layout">
+    <section class="card">
+      <div class="card-head"><div class="card-title">状态机与时间线</div><div class="card-note">点击任一迁移边可查看语义</div></div>
+      <div class="stage-wrap">
+        <svg id="stage" viewBox="0 0 960 540" role="img" aria-label="五态进程状态转换图">
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="#a9a9a2"></path>
+            </marker>
+          </defs>
+          <path class="edge" id="e-NEW-READY" d="M 180 270 C 235 270, 255 150, 268 150" data-pair="NEW-READY" data-why="创建：PCB 进入就绪队列"></path>
+          <path class="edge" id="e-READY-RUNNING" d="M 390 150 L 508 150" data-pair="READY-RUNNING" data-why="调度器选中：获得 CPU"></path>
+          <path class="edge" id="e-RUNNING-READY" d="M 570 110 C 570 68, 390 68, 390 108" data-pair="RUNNING-READY" data-why="时间片到期：回到就绪队列尾部"></path>
+          <path class="edge" id="e-RUNNING-BLOCKED" d="M 570 210 L 570 338" data-pair="RUNNING-BLOCKED" data-why="请求 I/O：进入等待队列"></path>
+          <path class="edge" id="e-BLOCKED-READY" d="M 510 390 C 438 390, 390 244, 390 192" data-pair="BLOCKED-READY" data-why="中断唤醒：只回就绪，不直接运行"></path>
+          <path class="edge" id="e-RUNNING-TERMINATED" d="M 630 170 C 705 202, 742 232, 756 258" data-pair="RUNNING-TERMINATED" data-why="exit：资源回收，PCB 留给父进程"></path>
+
+          <g class="node" id="n-NEW" data-state="NEW"><rect x="60" y="242" width="120" height="56" stroke="#8b8b86"></rect><text x="120" y="264" text-anchor="middle" class="code">NEW</text><text x="120" y="284" text-anchor="middle" class="cn">新建</text></g>
+          <g class="node" id="n-READY" data-state="READY"><rect x="270" y="122" width="120" height="56" stroke="#33658a"></rect><text x="330" y="144" text-anchor="middle" class="code">READY</text><text x="330" y="164" text-anchor="middle" class="cn">就绪</text></g>
+          <g class="node" id="n-RUNNING" data-state="RUNNING"><rect x="510" y="122" width="120" height="56" stroke="#2f7d63"></rect><text x="570" y="144" text-anchor="middle" class="code">RUNNING</text><text x="570" y="164" text-anchor="middle" class="cn">运行</text></g>
+          <g class="node" id="n-BLOCKED" data-state="BLOCKED"><rect x="510" y="338" width="120" height="56" stroke="#ad632b"></rect><text x="570" y="360" text-anchor="middle" class="code">BLOCKED</text><text x="570" y="380" text-anchor="middle" class="cn">阻塞</text></g>
+          <g class="node" id="n-TERMINATED" data-state="TERMINATED"><rect x="750" y="242" width="140" height="56" stroke="#4a4a4d"></rect><text x="820" y="264" text-anchor="middle" class="code">TERMINATED</text><text x="820" y="284" text-anchor="middle" class="cn">终止</text></g>
+
+          <circle id="token" cx="120" cy="306" r="7"></circle>
+        </svg>
+      </div>
+      <div class="legend">
+        <span><i class="dot" style="background:#8b8b86"></i>新建</span>
+        <span><i class="dot" style="background:#33658a"></i>就绪</span>
+        <span><i class="dot" style="background:#2f7d63"></i>运行</span>
+        <span><i class="dot" style="background:#ad632b"></i>阻塞</span>
+        <span><i class="dot" style="background:#4a4a4d"></i>终止</span>
+        <span style="margin-left:auto">合法迁移 6 条；非法边不画</span>
+      </div>
+      <div class="timeline" id="timeline" aria-label="时间线步骤"></div>
+    </section>
+
+    <aside class="side">
+      <section class="card panel">
+        <div class="state-display" id="stateBox">
+          <div class="k">Current state</div>
+          <div class="v" id="stateCode">NEW</div>
+          <div class="cn" id="stateCn">新建</div>
+        </div>
+        <div class="detail" id="detail">点击“播放”，从 NEW 开始走完一条典型演化。</div>
+        <div class="controls">
+          <button class="btn primary" id="play">播放</button>
+          <button class="btn" id="step">单步</button>
+          <button class="btn ghost" id="reset">重置</button>
+          <div class="speed" aria-label="播放速度">
+            <button data-speed="0.5">0.5×</button>
+            <button data-speed="1" class="on">1×</button>
+            <button data-speed="2">2×</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-head"><div class="card-title">六条合法迁移</div><div class="card-note">教学模型</div></div>
+        <ul class="list" style="padding:6px 18px 10px">
+          <li><code>NEW → READY</code><span class="tag">创建</span></li>
+          <li><code>READY → RUNNING</code><span class="tag">调度</span></li>
+          <li><code>RUNNING → BLOCKED</code><span class="tag">请求 I/O</span></li>
+          <li><code>BLOCKED → READY</code><span class="tag">唤醒</span></li>
+          <li><code>RUNNING → READY</code><span class="tag">时间片</span></li>
+          <li><code>RUNNING → TERMINATED</code><span class="tag">exit</span></li>
+        </ul>
+        <div class="foot">READY→TERMINATED、BLOCKED→RUNNING 均为非法；唤醒不直接把 CPU 交给进程。</div>
+      </section>
+
+      <section class="card">
+        <div class="card-head"><div class="card-title">实现口径</div><div class="card-note">W22 代码对齐</div></div>
+        <div class="panel" style="font-size:12px;color:#3a3a3e">
+          <p style="margin:0 0 8px">动画的六条边与 <code>reference/state_machine.py</code> 的 <code>LEGAL_TRANSITIONS</code> 一一对应。</p>
+          <p style="margin:0">视觉只表达状态与迁移，不把 PCB 队列、内核数据结构混画成同一层。</p>
+        </div>
+      </section>
+    </aside>
+  </div>
+</div>
+
+<script>
+const steps = [
+  {t:0, event:'create', from:'NEW', to:'READY', label:'创建', detail:'创建进程：PCB 进入就绪队列，状态 NEW → READY。'},
+  {t:1, event:'dispatch', from:'READY', to:'RUNNING', label:'调度', detail:'调度器选中：PCB 移出就绪队列，READY → RUNNING。'},
+  {t:2, event:'preempt', from:'RUNNING', to:'READY', label:'时间片', detail:'时间片到期：保存现场后 RUNNING → READY，回队尾。'},
+  {t:3, event:'dispatch', from:'READY', to:'RUNNING', label:'再调度', detail:'再次被选中：READY → RUNNING。'},
+  {t:4, event:'block', from:'RUNNING', to:'BLOCKED', label:'请求 I/O', detail:'请求磁盘读：RUNNING → BLOCKED，进入等待队列。'},
+  {t:5, event:'wake', from:'BLOCKED', to:'READY', label:'唤醒', detail:'I/O 完成中断：BLOCKED → READY；只回就绪，不直接运行。'},
+  {t:6, event:'dispatch', from:'READY', to:'RUNNING', label:'第三次调度', detail:'第三次被选中：READY → RUNNING。'},
+  {t:7, event:'exit', from:'RUNNING', to:'TERMINATED', label:'exit', detail:'调用 exit：RUNNING → TERMINATED；资源回收，PCB 留给父进程。'}
+];
+const centers = {NEW:[120,270], READY:[330,150], RUNNING:[570,150], BLOCKED:[570,366], TERMINATED:[820,270]};
+const cn = {NEW:'新建', READY:'就绪', RUNNING:'运行', BLOCKED:'阻塞', TERMINATED:'终止'};
+const stateColor = {NEW:'#8b8b86', READY:'#33658a', RUNNING:'#2f7d63', BLOCKED:'#ad632b', TERMINATED:'#4a4a4d'};
+let idx = -1, playing = false, speed = 1, timer = null, token = [120,306];
+
+const timeline = document.getElementById('timeline');
+steps.forEach((s,i) => {
+  const b = document.createElement('button');
+  b.className = 'step'; b.type = 'button'; b.dataset.i = i;
+  b.innerHTML = '<b>' + String(i+1).padStart(2,'0') + ' · ' + s.label + '</b>' + s.from + ' → ' + s.to;
+  b.addEventListener('click', () => { stop(); setStep(i); });
+  timeline.appendChild(b);
+});
+
+function stop(){ playing = false; clearTimeout(timer); document.getElementById('play').textContent = '播放'; }
+function tween(to){
+  const from = token.slice(); const target = centers[to]; const t0 = performance.now(); const dur = 520;
+  function frame(now){
+    const k = Math.min(1,(now-t0)/dur); const e = 1-Math.pow(1-k,3);
+    token = [from[0]+(target[0]-from[0])*e, from[1]+(target[1]-from[1])*e];
+    const el = document.getElementById('token'); el.setAttribute('cx', token[0]); el.setAttribute('cy', token[1]);
+    if(k<1) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+function setStep(i){
+  idx = i;
+  document.querySelectorAll('.step').forEach(el => el.classList.toggle('active', Number(el.dataset.i) === i));
+  document.querySelectorAll('.node').forEach(el => el.classList.remove('active','dim'));
+  document.querySelectorAll('.edge').forEach(el => el.classList.remove('active'));
+  if(i < 0){
+    document.getElementById('stateCode').textContent = 'NEW';
+    document.getElementById('stateCn').textContent = cn.NEW;
+    document.getElementById('stateBox').style.borderLeftColor = stateColor.NEW;
+    document.getElementById('detail').textContent = '点击“播放”，从 NEW 开始走完一条典型演化。';
+    token = [120,306]; const el=document.getElementById('token'); el.setAttribute('cx',120); el.setAttribute('cy',306);
+    return;
+  }
+  const s = steps[i];
+  const n = document.getElementById('n-' + s.to);
+  document.querySelectorAll('.node').forEach(el => { if(el !== n) el.classList.add('dim'); });
+  n.classList.add('active');
+  const edge = document.getElementById('e-' + s.from + '-' + s.to);
+  if(edge) edge.classList.add('active');
+  document.getElementById('stateCode').textContent = s.to;
+  document.getElementById('stateCn').textContent = cn[s.to];
+  document.getElementById('stateBox').style.borderLeftColor = stateColor[s.to];
+  document.getElementById('detail').textContent = s.detail;
+  tween(s.to);
+}
+document.getElementById('play').addEventListener('click', () => {
+  if(playing){ stop(); return; }
+  if(idx >= steps.length-1) setStep(-1);
+  playing = true; document.getElementById('play').textContent = '暂停';
+  if(idx < 0) setStep(0);
+  function tick(){
+    if(!playing) return;
+    if(idx >= steps.length-1){ stop(); return; }
+    setStep(idx+1); timer = setTimeout(tick, 1800/speed);
+  }
+  timer = setTimeout(tick, 1800/speed);
+});
+document.getElementById('step').addEventListener('click', () => { stop(); setStep(Math.min(steps.length-1, idx+1)); });
+document.getElementById('reset').addEventListener('click', () => { stop(); setStep(-1); });
+document.querySelectorAll('.speed button').forEach(b => b.addEventListener('click', () => {
+  speed = Number(b.dataset.speed);
+  document.querySelectorAll('.speed button').forEach(x => x.classList.toggle('on', x === b));
+}));
+document.querySelectorAll('.edge').forEach(e => e.addEventListener('click', () => {
+  document.getElementById('detail').textContent = '合法迁移 ' + e.dataset.pair.replace('-',' → ') + '：' + e.dataset.why + '。';
+}));
+setStep(-1);
+</script>
+</body>
+</html>

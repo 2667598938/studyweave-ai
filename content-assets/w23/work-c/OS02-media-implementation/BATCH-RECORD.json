@@ -1,0 +1,55 @@
+{
+ "schema": "studyweave-batch-record/v1",
+ "batch": "W23",
+ "subject": "OS02-media-implementation",
+ "scope": "AN-OS02-002 animation + EX-OS02-002 lab",
+ "producer": "Doubao-Work-C",
+ "base_commit": "08449e5cb1e7a3bd33598e3d66a16cf44fdaaff6",
+ "branch": "content/w23-c-os02-media-implementation",
+ "delivery_root": "content-assets/w23/work-c/OS02-media-implementation",
+ "file_count_manifest": 0,
+ "total_bytes_manifest": 0,
+ "actual_quantities": {
+  "html_pages": 2,
+  "animation_states": 5,
+  "animation_edges": 6,
+  "animation_steps": 8,
+  "lab_events": 6,
+  "illegal_cases": 2,
+  "screenshots": 2,
+  "findings": 3,
+  "backlog_items": 4,
+  "validation_checks": 11
+ },
+ "completed_tasks": [
+  "动画 HTML 实现",
+  "实验 HTML 实现",
+  "Node 语法检查",
+  "Chromium 截图"
+ ],
+ "unfinished_tasks": [
+  "学科/视觉复核",
+  "课堂试运行",
+  "90 s 视频导出",
+  "其余 14 点媒体"
+ ],
+ "pending_review": [
+  "2 个 HTML",
+  "3 条发现",
+  "11 项校验"
+ ],
+ "dependency_gaps": [
+  "未评审",
+  "未试测",
+  "未接视频管线",
+  "未规模化"
+ ],
+ "validation": {
+  "file": "quality/media-validation.json",
+  "total": 11,
+  "passed": 11,
+  "failed": 0
+ },
+ "status": "MEDIA_PILOT_IMPLEMENTED / NOT_REVIEWED / NOT_IMPORTABLE",
+ "next_batch": "W24：OS02 媒体试点评审与其余点启动"
+}
