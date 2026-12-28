@@ -1,0 +1,43 @@
+﻿条目编号,模块,功能,研究顺序,页面,关联能力简称,验收要点,本稿状态,实际验收,规格文件
+INT-01,交互式教学,选中目标并确认范围,P0,U07/U08,LEARN01/02,目标版本与示例不同要说明，不能回填为原题,研究候选,NOT_RUN,01-interactive.md
+INT-02,交互式教学,选择参与程度,P0,U32/U34,LEARN03/04,跳过预测可看解，已曝光内容回放不清零,研究候选,NOT_RUN,01-interactive.md
+INT-03,交互式教学,操作、标注与回放,P0,U34,LEARN04,保留原始材料和原判，重放不篡改输入或覆盖旧记录,研究候选,NOT_RUN,01-interactive.md
+INT-04,交互式教学,揭示依据与反例,P0,U34,LEARN04,图形不替代证明，材料不推断未发生的结果，冲突暂停判定,研究候选,NOT_RUN,01-interactive.md
+INT-05,交互式教学,中断、无障碍与恢复,P0,U32/U34,PLAN04/LEARN03/04,恢复停在原步，旧状态不能覆盖独立锁,研究候选,NOT_RUN,01-interactive.md
+INT-06,交互式教学,同目标双版本对照,P1,U34,LEARN04,对照须统一单位和前提，换数不算独立迁移,研究候选,NOT_RUN,01-interactive.md
+INT-07,交互式教学,按学科选择教学形式,P0,U09/U34,LEARN04,七科各有合格的操作样例、反例与等价阅读路径,研究候选,NOT_RUN,01-interactive.md
+TUT-01,AI 个性化导师,本次学习画像,P0,U18/U32,AI01/03+LEARN03,未建档可开始，排除某条依据后不继续引用,研究候选,NOT_RUN,02-tutor.md
+TUT-02,AI 个性化导师,先核对再讲解,P0,U32,LEARN03,按现有证据与个人要求讲一处，缺步骤不强行归因,研究候选,NOT_RUN,02-tutor.md
+TUT-03,AI 个性化导师,提示与独立检验,P0,U10/U32,LEARN03+PRACTICE02,显示答案归H3，独立锁期间仅允许非解题支持,研究候选,NOT_RUN,02-tutor.md
+TUT-04,AI 个性化导师,工具与来源,P0,U08/U18,AI01/04/06,工具输出与解释冲突时停止争议结论并保留报告入口,研究候选,NOT_RUN,02-tutor.md
+TUT-05,AI 个性化导师,授权与费用,P0,U18/U23,ACCOUNT02/04+AI01,拒绝外发或无余额可选静态路径，未知状态先查回执,研究候选,NOT_RUN,02-tutor.md
+TUT-06,AI 个性化导师,可控记忆,P0,U18/U27,AI03+ACCOUNT05,保存未开使用时不得引用，删除后旧摘要不恢复,研究候选,NOT_RUN,02-tutor.md
+TUT-07,AI 个性化导师,跨次补弱,P1,U18/U32,AI03+PRACTICE06,仅引用获准可比的历史，区分上次订正和新题通过,研究候选,NOT_RUN,02-tutor.md
+TUT-08,AI 个性化导师,跨资料微课,P2,U14/U30,LEARN05+KNOW03,缺少材料授权不复用旧引用，编号前提冲突分列,研究候选,NOT_RUN,02-tutor.md
+DIA-01,错误诊断,还原学生真正提交的内容,P0,U10/U32,LEARN03/06,空白与未确认内容不计错，图表需先确认单位和基期,研究候选,NOT_RUN,03-diagnosis.md
+DIA-02,错误诊断,定位首个有证据的分歧,P0,U10/U32,LEARN03+PRACTICE04,按证据范围定位，缺失前文不能判定具体漏译,研究候选,NOT_RUN,03-diagnosis.md
+DIA-03,错误诊断,把分歧与可能原因分开,P0,U12/U32,LEARN03+PRACTICE05,只交结果不可确诊原因，允许学生拒绝假设,研究候选,NOT_RUN,03-diagnosis.md
+DIA-04,错误诊断,修正一处，检查后续,P0,U10/U32,LEARN03+PRACTICE05,保留原稿及修订，关联后果不重复派发补弱课程,研究候选,NOT_RUN,03-diagnosis.md
+DIA-05,错误诊断,保留有用的复盘记录,P0,U12,PRACTICE05/06,反思可跳过，拒绝的解释不用作下一次导师依据,研究候选,NOT_RUN,03-diagnosis.md
+DIA-06,错误诊断,申诉与内容纠错,P0,U33,PRACTICE04+AI06,争议暂缓传播，修订结果与原答可追溯,研究候选,NOT_RUN,03-diagnosis.md
+DIA-07,错误诊断,跨题识别重复困难,P1,U12/U17,PRACTICE05/06,同题重交和已撤题不进入重复错误统计,研究候选,NOT_RUN,03-diagnosis.md
+VER-01,学习效果验证,记录作答条件和可证范围,P0,U10/U32,LEARN03+PRACTICE06,H0普通练习不升级为独立通过，曝光未知待核,研究候选,NOT_RUN,04-verification.md
+VER-02,学习效果验证,选择合格新题,P0,U10,PRACTICE01/02,已见和歧义题排除，缺题不临场生成,研究候选,NOT_RUN,04-verification.md
+VER-03,学习效果验证,自愿进入与退出独立测验,P0,U10/U32,PRACTICE02,退出未确认不能查看答案，不能换端绕过,研究候选,NOT_RUN,04-verification.md
+VER-04,学习效果验证,分别判定结果、依据与争议,P0,U10/U33,PRACTICE04,等价推导可接受，待评不填零，复评可追溯,研究候选,NOT_RUN,04-verification.md
+VER-05,学习效果验证,安排复测与中断恢复,P1,U12/U16,PRACTICE05+PLAN04,改约不更改真实间隔或曝光，缺席不改原成绩,研究候选,NOT_RUN,04-verification.md
+VER-06,学习效果验证,个人证据报告,P0,U17/U35,PRACTICE06,单项通过不推断整题或全章，允许查看依据,研究候选,NOT_RUN,04-verification.md
+VER-07,学习效果验证,判断产品是否带来额外收益,P0,O15/O24,OWNER15/24,控制题量与帮助，单列缺失和超时，结果不外推,研究候选,NOT_RUN,04-verification.md
+VER-08,学习效果验证,跨章节复核,P2,O15/O24,OWNER15/24,跨章节重审难度和泄题关系，按章节报告不确定性,研究候选,NOT_RUN,04-verification.md
+SUP-01,今日工作台与学习计划,选择下一步,P0,U01/U04,PLAN04+LEARN01,独立测验优先遵守原状态，访客可看合格样例,研究候选,NOT_RUN,05-support.md
+SUP-02,今日工作台与学习计划,安排与恢复,P0,U04/U05,PLAN03/04/06,同一复测两个入口只计一次，改期不重置到期依据,研究候选,NOT_RUN,05-support.md
+SUP-03,知识中心与先修导航,从教材定位到目标,P0,U07,LEARN01,版本不明先选版本，未授权不展示原题,研究候选,NOT_RUN,05-support.md
+SUP-04,知识中心与先修导航,看一条必要的知识关系,P0,U08,LEARN02,补看先修可恢复原稿，无考纲不展示覆盖率,研究候选,NOT_RUN,05-support.md
+SUP-05,题库与错题复盘,按用途选题,P0,U10,LEARN06+PRACTICE01,独立题列表不泄露答案，缺题不拿普通练习顶替,研究候选,NOT_RUN,05-support.md
+SUP-06,题库与错题复盘,从错题回到操作,P0,U12/U16,PRACTICE05,订正完成不更新独立通过记录,研究候选,NOT_RUN,05-support.md
+SUP-07,个人资料与笔记,只记有用的一行,P0,U13/U27,KNOW01+ACCOUNT05,只留一条个人提示也可完成，不自动导入长期记忆,研究候选,NOT_RUN,05-support.md
+SUP-08,个人资料与笔记,小范围导入与多端续学,P1,U14/U29,KNOW02/06+AI05,识别待确认不批改，同步冲突保留双方,研究候选,NOT_RUN,05-support.md
+SUP-09,账户、隐私与用量,用户控制,P0,U27,ACCOUNT05,用途和权限分开，退出后共享设备不显示原资料,研究候选,NOT_RUN,05-support.md
+SUP-10,账户、隐私与用量,报价与申诉,P0,U18/U23,ACCOUNT02/04,费用先报价，断网后不重复计费,研究候选,NOT_RUN,05-support.md
+SUP-11,教学资产和质量治理,按目标组织内容,P0,O05/O06/O07,OWNER05/06/07,分别审查教学、练习与验证资格，未授权不入库,研究候选,NOT_RUN,05-support.md
+SUP-12,教学资产和质量治理,发现错误与撤回,P0,O08/O15/O19,OWNER08/15/19,各学科撤题能追到受影响结论，不静默改分,研究候选,NOT_RUN,05-support.md

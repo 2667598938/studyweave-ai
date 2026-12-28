@@ -1,0 +1,988 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>研序 StudyWeave · 七科产品规划手册</title><style>
+*{box-sizing:border-box}html{scroll-padding-top:24px}body{background:#f3f5f3;color:#1a3238;font:16px/1.85 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;margin:0}main{max-width:1100px;margin:30px auto 64px}header,section,nav{border-radius:15px;padding:40px clamp(20px,5vw,65px);background:#fff;margin-bottom:20px;border:1px solid #dce5e1}header{background:#10373c;color:white;padding-top:54px;padding-bottom:50px}header p{color:#dceee9;margin:10px 0 25px;max-width:730px;font-size:17px}h1,h2,h3{line-height:1.45;letter-spacing:-.015em}h1{font-size:clamp(25px,3vw,34px);margin:12px 0 22px}header h1{font-size:clamp(31px,4.5vw,47px);margin:18px 0 6px}h2{font-size:21px;margin:35px 0 12px;border-top:1px solid #dde7e3;padding-top:20px}h3{font-size:18px}h2 b,em,small,.kicker,.counts{font:600 13px/1.5 ui-monospace,monospace;letter-spacing:.06em;color:#047365}h2 b{margin-right:15px}em{background:#e6f4ee;border-radius:5px;font-style:normal;padding:4px 7px;margin-left:12px;vertical-align:middle}header .kicker{color:#a5ded1}.counts{color:#ffdb9c}nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding-block:24px}nav a{font-weight:650;white-space:nowrap;color:#183b42;font-size:15px}nav small{margin-right:5px}a{color:#006d65;text-underline-offset:.25em;text-decoration-thickness:1px}a:hover{background:#def7e8}.up{font-size:13px;display:inline-block;margin-top:20px}.ref{color:#45645e}strong{color:#123f45}p{margin:.85em 0}ul,ol{padding-left:1.45em}li+li{margin-top:.48em}blockquote{margin:18px 0;background:#eef7f4;border-left:4px solid #148578;border-radius:3px;padding:4px 18px}.table{overflow:auto;margin:18px 0}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.72}th,td{padding:11px 14px;vertical-align:top;border-bottom:1px solid #dee8e4;text-align:left!important}th{background:#18464b;color:#fff;font-weight:550}tr:nth-child(even){background:#f4f8f6}th:first-child,td:first-child{min-width:6.8em}
+html{scroll-padding-top:74px}header{margin-bottom:12px;padding-top:40px;padding-bottom:38px}header h1{font-size:clamp(29px,4vw,43px)}header p{max-width:800px}nav{display:block;padding-block:23px}nav div,.pills,.stick{display:flex;flex-wrap:wrap;gap:9px}nav .topics a,.pills a{background:#e5f3ee;text-decoration:none;padding:7px 14px;border-radius:7px;font-size:15px}.others{gap:7px 20px;border-top:1px solid #cfdfda;margin-top:17px;padding-top:12px}.others a{font-size:14px;font-weight:500}.stick{position:sticky;top:0;background:#f3f5f3f7;z-index:2;padding:10px 14px;border-bottom:1px solid #c9d5d1;align-items:center;gap:20px;overflow-x:auto;flex-wrap:nowrap}.stick a{white-space:nowrap;font-size:14px;text-decoration:none;font-weight:500}.stick a:first-child{font-weight:700;color:#163f40}.headline{font-size:20px;color:#34595b;font-weight:600;margin:-12px 0 15px}.pills{margin-bottom:25px}.pills a{font-size:14px;padding:4px 12px}h2:target,strong:target{background:#fff1c8}.pass{padding:12px 18px;background:#edf6f2;border-radius:8px;font-size:15px}.pass strong{color:#11685c}.end{margin-top:32px;padding-top:10px;border-top:1px solid #dbe6e0;display:flex;justify-content:space-between;font-size:14px}footer{color:#355c5b;font-size:13px;text-align:center}#s15 td:first-child,#s16 td:first-child{white-space:nowrap}#s15 th:nth-child(2){width:13%}#s15 th:nth-child(3){width:13%}#s16 th:nth-child(2){width:24%}#s16 th:nth-child(3){width:5em}#s0 table:first-of-type a{text-decoration:none}#s0 td a:hover{text-decoration:underline}*{overflow-wrap:anywhere}b{white-space:nowrap}a:focus-visible{outline:3px solid #c69555}
+@media(max-width:800px){main{margin:0 auto}header,section,nav{border-radius:0;margin-bottom:10px;padding:26px 18px}nav a,.topics a{font-size:14px}nav .topics a{padding:5px 10px}.stick{gap:14px}h2{font-size:19px}h2 b{display:block;margin-bottom:5px}body{font-size:15px}table{min-width:610px}th,td{padding:9px}.table{border-right:2px solid #c6d9d3}.table:before{content:"表格可左右滑动 →";font-size:12px;color:#497569}header .counts{font-size:12px}.end{flex-wrap:wrap}.headline{font-size:17px}}
+@media print{body{background:white;font-size:10pt}main,section,header,nav{margin:0;border:0;padding:0}section{break-before:page}header,header p,header .kicker,header .counts,th{color:#183b42;background:white}nav{margin-top:36px}h1,h2,h3{break-after:avoid}tr,blockquote,.pass{break-inside:avoid}table{font-size:9pt}.table{overflow:visible}.stick,.end,.pills{display:none}th,td{padding:6px}th{border-top:2px solid #183b42}}
+</style></head><body><main id="top"><header><div class="kicker">研序　 /　 STUDYWEAVE　　 产品评审稿　 2026.12.28</div><h1>面向全体考研学生的交互式学习平台</h1><p>按自己的报考科目开始。动手尝试，选择适合自己的讲解，找到推理中的分歧，再用新任务检验独立表现。</p><div class="counts">7 门学科　 /　 4 个核心模块　 /　 28 项学科验收　 /　 42 项通用功能</div></header><nav aria-label="手册目录"><div class="topics"><a href="#s2">数学一</a><a href="#s3">数学二</a><a href="#s4">英语一</a><a href="#s5">英语二</a><a href="#s6">政治</a><a href="#s7">计算机 408</a><a href="#s8">控制工程</a></div><div class="others"><a href="#s0">规划总览</a><a href="#s1">用户与选科</a><a href="#s9">交互式教学</a><a href="#s10">AI 个性化导师</a><a href="#s11">错误诊断</a><a href="#s12">学习效果验证</a><a href="#s13">配套功能</a><a href="#s14">分科研究方案</a><a href="#s15">28 项学科验收</a><a href="#s16">42 项通用功能</a></div></nav><div class="stick"><a href="#top">研序　↑</a><a href="#s2">数学一</a><a href="#s3">数学二</a><a href="#s4">英语一</a><a href="#s5">英语二</a><a href="#s6">政治</a><a href="#s7">计算机 408</a><a href="#s8">控制工程</a><a href="#s15">28 项学科验收</a><a href="#s16">42 项通用功能</a></div><section id="s0"><div class="kicker">定位与学习路径　　 /　　 规划总览</div>
+<p><strong>产品规划评审稿 · 2026-12-28 · 研究基线 08449e5c</strong></p>
+<blockquote>
+<p>从自己报考的科目开始。动手试一次，弄清卡在哪里，撤掉帮助后再用新题检验。</p>
+</blockquote>
+<p>研序服务应届、跨考、再次备考、在职以及备考时间不连续的学生。用户选择本人实际报考的科目组合。首批规划分别覆盖数学一、数学二、英语一、英语二、政治、计算机 408、控制工程。<strong>七科是首批内容建设范围，个人课表由报考要求决定。</strong> 报考其他专业课的学生也可使用通用计划、私人资料位置与自我复盘；没有审定内容时，不提供该课的正式判分、考纲覆盖率或掌握结论。</p>
+<p><a href="#s1">产品定位与范围</a> · <a href="#s15">七科验收矩阵</a> · <a href="#s16">通用功能清单</a> · <a href="#s14">分科验证方案</a></p>
+<h2>按科目查看四个模块</h2>
+<p>各科都从一个能实际操作的任务开始。每行链接至独立规划，包含首轮场景、后续扩展、完整案例、失败处理和验收标准。示例均公开，不能拿来当独立测验。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>科目</th>
+<th>交互式教学</th>
+<th>AI 个性化导师</th>
+<th>错误诊断</th>
+<th>学习效果验证</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="#s2">数学一</a></td>
+<td><a href="#M1-INT">拖动左右割线，筛选条件样本</a></td>
+<td><a href="#M1-TUT">从差商前提或条件概率的分母讲起</a></td>
+<td><a href="#M1-DIA">区分结论正确和推导无效</a></td>
+<td><a href="#M1-VER">新题分别评条件、论证与结果</a></td>
+</tr>
+<tr class="even">
+<td><a href="#s3">数学二</a></td>
+<td><a href="#M2-INT">操作增广矩阵，比较积分与面积</a></td>
+<td><a href="#M2-TUT">沿学生的消元路径或分段方式继续</a></td>
+<td><a href="#M2-DIA">核对末列、漏解和参数分支</a></td>
+<td><a href="#M2-VER">用回代、完整解集及分段依据核验</a></td>
+</tr>
+<tr class="odd">
+<td><a href="#s4">英语一</a></td>
+<td><a href="#E1-INT">折叠从句、复原论证、对齐译文</a></td>
+<td><a href="#E1-TUT">按需讲主干、立场和限定词</a></td>
+<td><a href="#E1-DIA">定位否定范围、指代与语气偏移</a></td>
+<td><a href="#E1-VER">在新语篇中分别检验理解与译出</a></td>
+</tr>
+<tr class="even">
+<td><a href="#s5">英语二</a></td>
+<td><a href="#E2-INT">连接选项与证据，读图写句</a></td>
+<td><a href="#E2-TUT">按查词、跨句理解或表达需要分层</a></td>
+<td><a href="#E2-DIA">识别无据推断和百分比口径错误</a></td>
+<td><a href="#E2-VER">换短文与图表，分看取证和表达</a></td>
+</tr>
+<tr class="odd">
+<td><a href="#s6">政治</a></td>
+<td><a href="#POL-INT">给材料标事实、概念和论证关系</a></td>
+<td><a href="#POL-TUT">区分记不住、辨不清和写不出</a></td>
+<td><a href="#POL-DIA">查设问方向、原理边界与推论跨度</a></td>
+<td><a href="#POL-VER">用新材料解释选择并写有依据的分析段</a></td>
+</tr>
+<tr class="even">
+<td><a href="#s7">计算机 408</a></td>
+<td><a href="#CS-INT">回放栈、缓存、调度与地址变化</a></td>
+<td><a href="#CS-TUT">按卡住的字段或事件解释</a></td>
+<td><a href="#CS-DIA">定位第一个可证明的状态分歧</a></td>
+<td><a href="#CS-VER">分开核对操作轨迹、综合推演和迁移</a></td>
+</tr>
+<tr class="odd">
+<td><a href="#s8">控制工程</a></td>
+<td><a href="#CTL-INT">化简框图，比较极点与阶跃响应</a></td>
+<td><a href="#CTL-TUT">围绕模型、输入、反馈和参数追问</a></td>
+<td><a href="#CTL-DIA">核对符号、稳定边界、单位与误差</a></td>
+<td><a href="#CTL-VER">从响应反推模型，独立推导与允许仿真分开</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2>考生怎样使用研序</h2>
+<p><strong>第一次打开。</strong> 从「选科试学」「找一道题」「安排今天」进入。未确定院校也能浏览通用材料。建立目标时先选招生年度和考试阶段，再核对院校、专业目录与科目代码。推荐组合必须说明出处并由本人确认。访客不必先上传笔记、购买会员或参加前测。</p>
+<p><strong>学习时。</strong> 手机优先显示当前问题、原始依据和一步输入，长材料可返回同一段；电脑或平板可并排比较原文、草稿与导师解释。数学支持公式和图形，英语和政治保留原文及选区，计算机与控制工程保留模型、参数和状态。所有任务均允许选择自己的尝试程度，独立测验另行进入。</p>
+<p><strong>复盘时。</strong> 每张记录只回答三个问题：已确认什么、还有什么不确定、现在可以做什么。学生可修改个人反思、报告题解问题、请求新题或结束。待评、未交、已订正和独立完成分开显示。总览按科目列出下一步，不把不同科目的得分平均成一个“能力值”。</p>
+<h3>三个不同的备考日</h3>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>情境</th>
+<th>工作台怎样安排</th>
+<th>学生保留的决定权</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>跨考学生，专业课暂未收录，今天只有 20 分钟</td>
+<td>先选英语一的一句长句做结构还原。未收录专业课只建个人书目和自报任务</td>
+<td>可只查一处语法或继续纸笔学习，不被导向其他专业课</td>
+</tr>
+<tr class="even">
+<td>在职学生，目录列数学二、英语二、政治和某校控制类专业课</td>
+<td>通勤核对一条图表结论，晚间从上次未完成的行变换继续。控制工程仅显示已核到的范围</td>
+<td>可把政治材料题改期。没有院校依据时保留通用控制原理入口</td>
+</tr>
+<tr class="odd">
+<td>再次备考，目标从数学一调整为数学二</td>
+<td>先展示新增、移除与共享范围，预览调整后的日程；概率统计保留为历史记录</td>
+<td>本人确认后改变未来任务。旧分数保留在原科，无法确认新范围时不自动排入</td>
+</tr>
+</tbody>
+</table></div>
+<p>以上为虚构使用情境，不代表具体院校招生组合。正式范围需以相应年度招生文件核对。</p>
+<h2>四个模块如何合作</h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>模块</th>
+<th>何时介入</th>
+<th>交给下一步的最少信息</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="#s9">交互式教学</a> · 7 项</td>
+<td>学生想看懂机制、关系或一段材料</td>
+<td>学生原始判断、当前条件、操作结果、已经看到的内容</td>
+</tr>
+<tr class="even">
+<td><a href="#s10">AI 个性化导师</a> · 8 项</td>
+<td>学生要求按适合自己的深度解释</td>
+<td>本人允许使用的依据、实际给出的帮助、本人选择的下一步</td>
+</tr>
+<tr class="odd">
+<td><a href="#s11">错误诊断</a> · 7 项</td>
+<td>原稿、语义、材料或计算与预期有分歧</td>
+<td>正确部分、可证分歧、仍需补证处、可选的修订动作</td>
+</tr>
+<tr class="even">
+<td><a href="#s12">学习效果验证</a> · 8 项</td>
+<td>学生希望知道撤去帮助后能完成什么</td>
+<td>题目资格、首答、理由、评阅结果、间隔与未验证范围</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>以英语二图表写作为例。</strong> 学生点选 20% 与 30% 两个数据点，写出“增加了 10%”。导师先问他想表达占比之差还是相对增幅。诊断保留起止数值，提示两种口径分别为增加 10 个百分点和相对增长 50%。学生修改原句，记为已订正。只有另做未见图表并独立写出正确的比较句，才有该项独立表达证据。此结果不自动改变英语一翻译、整篇作文或其他科目的状态。</p>
+<p><strong>同一结论，下一步可能不同。</strong> 已有依据且答对，提示可结束或换题。正确但自报猜测，可补一句理由。已看解析，允许重做并标注辅助。资料有争议，先复核再评价。报名科目切换后只显示适用于新目标的建议。没有历史授权时仅依据当前作答，不用停留时长推断基础。</p>
+<h2>产品边界与研究顺序</h2>
+<p><a href="#s13">工作台、知识导航、练测复盘、个人资料、账户与治理</a>共 12 项配套功能。四个核心模块共 30 项功能。合计 <strong>42 项共用功能</strong>，其中 35 项 P0、5 项 P1、2 项 P2。另有 <strong>七科 × 四模块的 28 项学科验收要求</strong>，说明同一个功能在不同科目中如何工作，不计为 28 个新增功能，也不改变既有 67 个能力族。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>阶段</th>
+<th>交付</th>
+<th>继续条件</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>P0 首轮研究</td>
+<td>七科各有一条可以从操作走到反馈的样稿、一条错误反例、一个无 AI 替代路径；受控验证另列题目资格</td>
+<td>每科分别查范围、来源、学科正确性与可用性。缺审的内容保留为草案，其他合格科目可分别推进</td>
+</tr>
+<tr class="even">
+<td>P1 扩展验证</td>
+<td>并排比较、跨次补弱、重复困难识别、复测安排和个人选区导入</td>
+<td>先观察额外操作是否值得、是否获得授权、是否有足够独立题源</td>
+</tr>
+<tr class="odd">
+<td>P2 研究复现</td>
+<td>跨资料微课、跨章节效果复核</td>
+<td>先核对具体学科与不同考生群体的适用条件，再讨论推广</td>
+</tr>
+</tbody>
+</table></div>
+<p>P0 是首轮要评审的行为与保护条件，不是要求一次上线 35 项功能。学生参与、正式评分、实验运行和商业资格都需另行确认。现行 18 个能力族已签产品规则，工程实施仍暂停。详见<a href="https://github.com/2667598938/studyweave-ai/blob/08449e5cb1e7a3bd33598e3d66a16cf44fdaaff6/project-management/PROJECT-STATUS.md">当前状态</a>和<a href="#s14">教学研究方案</a>。</p>
+<div class="end"><a href="#top">↑　目录</a><span>下一节　<a href="#s1">用户与选科</a></span></div></section><section id="s1"><div class="kicker">定位与学习路径　　 /　　 用户与选科</div><h1>报考范围与学习阶段</h1>
+<p><strong>研序 StudyWeave</strong> 面向应届、跨专业、再次备考、在职及其他考研学生。学生用已有教材、题库、纸笔和个人资料开始，在每个学科中亲自尝试、理解反馈、修正问题，再用合格的新任务观察自己在没有解题帮助时能完成什么。</p>
+<p><a href="#s0">七科产品规划</a> · <a href="#top">离线手册</a> · <a href="#s15">学科矩阵</a> · <a href="#s16">通用功能表</a></p>
+<h2>三个范围分别管理</h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>问题</th>
+<th>产品决定</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>谁能使用</td>
+<td>全体考研学生。支持按单科开始、混合安排多个科目或先创建个人学习任务。未定院校可以先看通用内容</td>
+</tr>
+<tr class="even">
+<td>首批建设什么</td>
+<td>数学一、数学二、英语一、英语二、政治、计算机 408、控制工程。每科单独规划交互、导师、诊断和验证。未核范围及尚未制作的内容明确标识</td>
+</tr>
+<tr class="odd">
+<td>哪些内容能用于评价</td>
+<td>仅限已获授权、通过学科审核、满足题型和测验条件的材料。历史样例、用户笔记、即时生成内容不自动成为评分依据</td>
+</tr>
+</tbody>
+</table></div>
+<p>学生不会因为未报考 408、未学数学或未选择政治而出现“进度缺失”。专业课未收录时，允许安排计划、保留本人的材料位置和复习记录。待新科目通过范围审查、授权与试题评阅后，再邀请本人选择是否关联，旧的自报任务不能自动升级为正式成绩。</p>
+<h2>不同备考阶段的产品选择</h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>阶段</th>
+<th>最需要完成的事</th>
+<th>建议入口与下一步</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>尚未定校或跨考</td>
+<td>了解目标差距，不被陌生概念挡住</td>
+<td>从公开示例试学，自选先修检查。学校或考试科目未确定时保留多个候选方案</td>
+</tr>
+<tr class="even">
+<td>基础阶段</td>
+<td>看懂一个概念并用自己的话重述</td>
+<td>带着原材料进入学科工作区，选择预测、对照、解释与反例。可以只读，不强制答题</td>
+</tr>
+<tr class="odd">
+<td>强化阶段</td>
+<td>从“答案不同”追到具体原因</td>
+<td>对照纸上草稿、原文选区或数据表，保留正确部分，修正一处，再自选换题</td>
+</tr>
+<tr class="even">
+<td>冲刺与再次备考</td>
+<td>找出仍需独立确认的薄弱环节</td>
+<td>按已验证、仅订正和待评筛选；直接做未见题，保留查看来源和复评权利</td>
+</tr>
+<tr class="odd">
+<td>在职或时间碎片化</td>
+<td>中断后知道从哪里继续</td>
+<td>把一条证据、一行推导或一个论证点作为可恢复单位，日程重排经本人确认</td>
+</tr>
+</tbody>
+</table></div>
+<h2>从选科到复盘的规则</h2>
+<ol type="1">
+<li>建档时核对年度、院校、院系、专业方向、考试阶段和科目代码。个人选科可先保存为待核。无权威来源时不自动断言某专业必须考哪一科。</li>
+<li>按已选科目准备今日任务，推荐理由基于截止时间、本人可用时段、上次停留位置和获准证据。本人可锁定科目优先级。资料未核、试题待评和本人暂停的任务不重复催办。</li>
+<li>数一与数二、英一与英二可复用概念解释，但须保留适用范围、版本与证据来源。切换前预览受影响条目，确认后仅调整未来安排。政治保存年度版本，控制工程按目标院校独立映射。</li>
+<li>每科复盘给出当前最有价值的一项下一步。学科间可以比较剩余时间和已完成的个人计划，不能把分数直接合成一个能力百分比。</li>
+<li>普通手动学习、已有讲解、必要验算和纠错保留免费路径。主动 AI 用途、权限、接收方和消耗另行确认。沿用已签账户与隐私规则，本轮不改变付费等级或开放真实交易。</li>
+</ol>
+<h2>竞争判断和证据边界</h2>
+<p>题库、课程、通用 AI、资料工具及间隔复习均有现成选择。研序需要逐科回答两个问题：学生能否少做重复整理，更准确地找出困难？撤掉帮助后，学生能否在同类新任务中独立给出有依据的答案？前者用惯用工具作对照，后者按学科设计试题与评阅。课堂完成次数、聊天时长和回访不能替代学习证据。</p>
+<p><span class="ref" title="project-management/cn-research/domestic.md">国内教育数据</span>、<span class="ref" title="project-management/cn-research/learner-cases.md">学习者公开记录</span>、<span class="ref" title="project-management/cn-research/reviews.md">中国区评论</span>和<span class="ref" title="project-management/cn-research/competitors.md">竞品核查</span>保留原始样本口径。250 条评论中 150 条来自码虫刷题，其他来自扇贝考研和年轮。现有材料不足以估计七科需求占比或付费意愿。先前的<span class="ref" title="project-management/REPLAN-408.md">408 场景提案</span>只作研究追溯，不定义整个平台市场。</p>
+<h2>评审与交付</h2>
+<p>以<a href="#s14">七科分别验证</a>作为下一轮研究入口。七科逐章目录与实验精度标准、LEARN-CROSS 审查仍先于 PRACTICE01。规划与实际内容发布分别跟踪，不宣称七科已完整收录。<a href="https://github.com/2667598938/studyweave-ai/blob/08449e5cb1e7a3bd33598e3d66a16cf44fdaaff6/project-management/PROJECT-STATUS.md">当前状态</a>的签核与工程暂停保持不变。</p>
+<div class="end"><a href="#top">↑　目录</a><span>下一节　<a href="#s2">数学一</a></span></div></section><section id="s2"><div class="kicker">分科规划　　 /　　 数学一</div><h1>数学一</h1><div class="headline">算出结果后，还能说清定理为什么能用</div><div class="pills"><a href="#M1-INT">交互教学</a><a href="#M1-TUT">AI 导师</a><a href="#M1-DIA">错因诊断</a><a href="#M1-VER">效果验证</a></div>
+<p><strong>范围与起点</strong>　供数学一考生从一道题、一条定理或草稿中一行推导进入。按<a href="https://github.com/2667598938/studyweave-ai/blob/08449e5cb1e7a3bd33598e3d66a16cf44fdaaff6/engineering-spec/product-freeze/reviews/PLAN-02-subject-blueprints.csv">科目蓝图</a>分高等数学、线性代数、概率论与数理统计。首轮研究双侧导数与条件概率，后续扩展多元函数、级数、矩阵与抽样分布。年度范围、材料许可和评分规则均待核。与数学二共享概念时保留原科目与任务，不把成绩或作答证据计入另一科。以下为候选设计，原创走查均已公开，不得用于独立测验。</p>
+<h2 id="M1-INT"><b>M1-INT</b>交互式教学</h2>
+<p><strong>首轮</strong>　从「我想看变化率」进入割线图，先选考查点，再分别拖动左右两个取样点。图下同步列出增量、函数值变化和差商。可选「我先估计」或「直接展开推导」。在内点判断可导性时，左右证据分栏，单侧缺失明确留空。关闭动画仍可逐行查看精确式。学生从手机回到纸上只需带走当前差商。</p>
+<p><strong>走查</strong>　取 f(x)=x²−x，考查点为 2。令 h 分别等于 −0.1 和 0.1，差商为 2.9 和 3.1。展开后可见 h≠0 时差商为 3+h，极限为 3。切到 g(x)=|x−2|，同一组取样给出 −1 和 1。点击「为何不能求平均」展示两侧极限不相等的依据。h=0 时只允许看原函数值。</p>
+<p><strong>后续</strong>　条件概率用可筛选的样本格显示分母改变，级数用部分和与余项对照，多元函数允许切换接近路径。两条路径结果不同可否定极限，几条路径一致仍需证明。每次换条件均保留旧例标签。</p>
+<p>「切换表示」可以锁定考查点，交替看函数值、割线斜率与极限。学生若把 f(2)=2 当作导数值，可固定函数值一栏，改变取样位置观察割线斜率。点「只保留公式」后隐藏图像，原先的左右选择保持不变。</p>
+<p class="pass"><strong>验收</strong>　输入 h=0 不显示差商，绝对值例不画唯一切线。取样表与符号推导分别标注，学生能切换到文字视图并回到上次核对的一侧。</p>
+<h2 id="M1-TUT"><b>M1-TUT</b>AI 个性化导师</h2>
+<p><strong>首轮</strong>　学生圈出公式，选「忘了定义」「这一步为什么成立」「只检查条件」之一。导师只用本题与本人确认的草稿。初学者先看样本格，熟练者直接核对一行等式。若已有正确分子，就从分母开始。可随时改讲法或直看已审解析。额外 AI 请求先说明用途、费用和外发范围，拒绝后保留普通说明。</p>
+<p><strong>走查</strong>　随机等可能选一张编号 1 至 12 的卡片。已知编号为偶数，求编号是 3 的倍数的概率。学生写 2/12。方向提示问「已知偶数后，还剩哪些编号？」局部提示仅列出 2、4、6、8、10、12。完整解释指出有利编号为 6、12，所以结果为 2/6=1/3。反过来已知是 3 的倍数，分母为 4，结果为 1/2。切换问题前先标清条件改变。</p>
+<p><strong>后续</strong>　按需从矩阵的零空间解释可逆性，从级数的端点反例说明为何要逐点核对。题干缺分布、定义域或必要假设时先追问一项，学生跳过则只讲条件式。</p>
+<p>若学生下一问是「为什么答案与无条件情形相同」，先让其比较全部卡片中 4/12 与已知偶数后的 2/6，再说明本例恰好满足独立条件。不得把这次巧合推广成所有条件均可删去。</p>
+<p class="pass"><strong>验收</strong>　已写对分子的学生不被要求重做整题。若改为非等可能抽取且权重未知，导师停止按个数求比。主动查看完整答案后保留实际帮助记录。</p>
+<h2 id="M1-DIA"><b>M1-DIA</b>错误诊断</h2>
+<p><strong>首轮</strong>　原稿、条件和反馈并排显示。点选「核对这一行」，先检查符号识别，再将推导分成前提、变形和结论。区分已证错误、信息不足和可接受的等价表达。只交数值时不猜具体错因。学生可补一行、修正识别或提出异议，修订不覆盖首稿。</p>
+<p><strong>走查</strong>　求 f(x)=x² 在 x=0 处的导数。学生写「差商 h²/h，代 h=0 得 0/0=0」。保留差商，指出直接代入导致分母为零。折叠显示修正路径「h≠0 时先约为 h，再取极限」。结果 0 单列为正确，方法仍待订正。概率题若只填 1/3，也不据此确认条件方向正确。</p>
+<p><strong>后续</strong>　级数先查收敛区间再查端点，线代检查行变换有没有改变目标量。交换两行保留方程组解集，但行列式会变号。按题目目标解释同一步为何有时合法、有时还需修正。</p>
+<p>当学生质疑“我的式子和答案形式不同”，可切换到「比较定义域」。例如 (x²−1)/(x−1) 与 x+1 在 x≠1 时一致，在 x=1 处前式无定义。核对极限时可以在去心邻域替换，核对原函数取值时必须保留限制。</p>
+<p class="pass"><strong>验收</strong>　对正确结论和无效推导分别反馈。手写负号无法确认或参考答案与复算冲突时保留双方依据，暂停相关判定，不能直接把争议记为学生错误。</p>
+<h2 id="M1-VER"><b>M1-VER</b>学习效果验证</h2>
+<p><strong>首轮</strong>　学生自选「验证一个条件」或「完成整段推导」。先看必答项和可用工具，再由练测模块核对新题资格。独立作答中不提供图形揭示和导师提示。交卷后分别回看条件识别、论证、计算和结论。要求按定义求解时，套公式只能验证结果。开放证明交学科评阅，待评不计零。</p>
+<p><strong>走查</strong>　公开评阅例要求判断两事件是否独立。若 P(A)=1/2、P(B)=2/5、P(A∩B)=1/5，则两事件独立。只答「独立」记结论符合；补出 (1/2)×(2/5)=1/5 并说明乘法判据，才有依据记录。另一条合法路径可用 P(A|B)=1/2，并确认 P(B)&gt;0。</p>
+<p><strong>后续</strong>　本人选期后用不同情境复测，如由读概率表改为判断抽样条件，由计算导数改为构造反例。两类任务难度另审，分列原题订正、延迟保持与跨任务迁移。证据只回到对应知识目标。</p>
+<p>提交前可自行标记「这一步没把握」。交卷后把标记与评阅逐项对照。若学生自信地跳过必要条件，下次可自选条件辨析。若理由完备但计算失误，只建议计算核对，不强制重学整章。</p>
+<p class="pass"><strong>验收</strong>　看过解析、仅替换数字或曝光情况待核的题不进入独立题池。无合格新题时提供普通练习或结束。一次条件概率题答对不改变级数、线代或数学二的验证状态。</p>
+<div class="end"><a href="#top">↑　目录</a><span>下一节　<a href="#s3">数学二</a></span></div></section><section id="s3"><div class="kicker">分科规划　　 /　　 数学二</div><h1>数学二</h1><div class="headline">保留已经算对的步骤，找回漏掉的解</div><div class="pills"><a href="#M2-INT">交互教学</a><a href="#M2-TUT">AI 导师</a><a href="#M2-DIA">错因诊断</a><a href="#M2-VER">效果验证</a></div>
+<p><strong>范围与起点</strong>　面向用草稿推演的数学二考生。按<a href="https://github.com/2667598938/studyweave-ai/blob/08449e5cb1e7a3bd33598e3d66a16cf44fdaaff6/engineering-spec/product-freeze/reviews/PLAN-02-subject-blueprints.csv">科目蓝图</a>分高数与线代。首轮研究行变换和定积分，后续扩展极限、微分方程与含参分类。年度范围、题源许可和评分细则待核。数学一的共享节点仅供查阅，不移入概率任务，不将旧成绩换算或计入新科目。以下为候选设计，所有原创走查均公开，不能充作独立题。</p>
+<h2 id="M2-INT"><b>M2-INT</b>交互式教学</h2>
+<p><strong>首轮</strong>　学生选择「看消元」或「看面积」。消元页可按原稿录入两条方程，检查分数和符号后点选交换、非零倍乘或倍加。增广列固定可见。先圈选要消掉的系数，再填行操作，按需预测新一行。每步并排显示原式、操作和新式。允许从某步另开一种解法，前一条路径可回看。</p>
+<p><strong>走查</strong>　输入 x+2y=5、2x+5y=12。选择「第 2 行减第 1 行的 2 倍」，先核对新行 [0,1,2]，再求 y=2、x=1。把第二式改为 2x+4y=10，消元得到 0=0，画面显示两直线重合。右端再改成 11，出现 0=1，两直线平行。学生可用三份行表替代图像。</p>
+<p><strong>后续</strong>　联动二维矩阵变换与单位正方形。列向量决定边，行列式绝对值决定面积比例，符号表示方向。行列式为零时显示区域退化，线段与单点分别说明。图像缩放不改坐标值。</p>
+<p>积分视图先标区间端点、交点和当前段正负。学生可拖动分割点，比较左右两项的数值与总和，再切到几何面积。图下保留每段积分式，遇到定义域缺口时断开显示，不能直接把缺口两端圈成封闭区域。</p>
+<p class="pass"><strong>验收</strong>　零倍乘不予执行，零主元可提示换行，不能直接判无解。三种输入分别呈现唯一解、无穷多解和无解。修改右端后旧结论不得继续挂在新方程上。</p>
+<h2 id="M2-TUT"><b>M2-TUT</b>AI 个性化导师</h2>
+<p><strong>首轮</strong>　学生从题干选「求积分值」或「求几何面积」，也可让导师先指出二者的差别。选择「只给下一步」「解释分段」「完整演算」。已有草稿时先确认上下限和正负号，保留学生使用的原函数。需要额外智能解释时先确认费用与材料权限，已审讲义可单独查看。</p>
+<p><strong>走查</strong>　在 [0,3] 上考虑 y=x−1。学生写出积分值 3/2，题目要求与横轴及两端竖线所围的面积。方向提示问「哪一段在轴下？」局部提示标出 x=1，列出两段区间。完整讲解给出左段有向积分 −1/2、右段 2，总积分 3/2，总面积 5/2。若原题只求定积分，认可原答，不要求取绝对值。</p>
+<p><strong>后续</strong>　遇到初值问题，先看通解、代入初值或核对区间，按学生选中的一步解释。遇到线代消元，能按学生已选的主元继续，避免强制更换路径。原式不清时只请求确认关键符号，不补造题干。</p>
+<p>若学生问「算完再取绝对值行不行」，让两种做法并排显示。先合并再取绝对值只能得到 3/2，轴下区域在合并时已抵消。引导学生在纸上补写分段原因，主动展开过的面积答案保留在帮助记录里。</p>
+<p class="pass"><strong>验收</strong>　同一函数切换目标时保留原计算，并明确改变的是哪条判据。未确认积分上下限时不给唯一数值。学生可退出讲解回到纸上，不被自动加入复习计划。</p>
+<h2 id="M2-DIA"><b>M2-DIA</b>错误诊断</h2>
+<p><strong>首轮</strong>　从学生标注的上一条可信等式开始逐行对照。可只输「操作前两行、操作类型、结果行」，检查系数、增广列及逆向还原。整题能回代时，两式分别显示左端与右端差值。差值只说明哪条方程不满足，定位原始失误需要过程。</p>
+<p><strong>走查</strong>　沿用首例。学生写第 2 行减第 1 行的 2 倍，结果为 [0,1,12]。框出末列，保留正确的两个系数，列出 12−2×5=2。若学生只交 (1,3)，两式左端减右端分别为 2、5，只能反馈解不满足方程。点「补充草稿」后再定位，不将算术失误概括为不会消元。</p>
+<p><strong>后续</strong>　加入「这一步可能漏解」检查。若解 x(x−2)=0 时直接除以 x，提醒先分 x=0 和 x≠0。微分方程分离变量时同样核对被除因子为零的常值解。原题已排除零值时不重复报错。</p>
+<p>学生改正一格后，可选择「从这里接着算」或「检查后续影响」。后者将由旧数值推出的步骤标为需重算，独立成立的公式继续保留。若识别工具把分数横线当成负号，先确认原图，再与学生自行写错的步骤分开记录。</p>
+<p class="pass"><strong>验收</strong>　等价的换行顺序、分数和合法代换可保留。缺中间式不倒推失误位置。题源抄录有误时允许更正并重核，旧反馈保留版本标记，争议期间暂停受影响判定。</p>
+<h2 id="M2-VER"><b>M2-VER</b>学习效果验证</h2>
+<p><strong>首轮</strong>　学生可单验「选对分段点」「判断解的个数」或完成整题。确认任务、必答步骤和允许工具后进入练测。独立阶段关闭消元演示、自动分段及提示。结束确认后分别展示条件、运算、解集与回代。只核局部不写整题通过。</p>
+<p><strong>走查</strong>　公开评阅例为 x+y=2、2x+ay=4。消元得 (a−2)y=0。若 a≠2，唯一解为 (2,0)。若 a=2，解为 (2−t,t)，t 为任意实数。只写 (2,0) 的学生确实给出一组通用解，却没有完成参数分类。若用秩判断并完整写出解集，同样认可。</p>
+<p><strong>后续</strong>　间隔由学生自选。验证保持可更换方程结构，验证迁移可改为根据图形构造满足条件的方程组，或从积分式反推被积函数符号。各任务分别核对难度与评分依据，开放构造题支持多解复评。</p>
+<p>学生退出后回来，先显示已交卷、未交卷或状态待确认。状态不明时不展示答案或允许覆盖首次提交。若学生自报在课本上见过该题，改用合格备用题。无备用题时保留练习事实，不因缺题判失败。</p>
+<p class="pass"><strong>验收</strong>　独立题须已审、未见且关键解法未泄露，缺题时明确说明。原题重做、借助提示完成和未见题独立通过分列。缺席不抹去旧结果，复评未结不补零，数学二的结果不更新数学一成绩。</p>
+<div class="end"><a href="#top">↑　目录</a><span>下一节　<a href="#s4">英语一</a></span></div></section><section id="s4"><div class="kicker">分科规划　　 /　　 英语一</div><h1>英语一</h1><div class="headline">拆开长句，读准作者究竟说了什么</div><div class="pills"><a href="#E1-INT">交互教学</a><a href="#E1-TUT">AI 导师</a><a href="#E1-DIA">错因诊断</a><a href="#E1-VER">效果验证</a></div>
+<p><strong>范围与起点。</strong> 适合逐词认得却常读反逻辑、对着译文找不到分歧的考生。可从一句话、一段阅读、一道完形或一份译稿进入，有基础的学生可直接核对限定词。首轮研究主从句、论证关系与画线句翻译，后续扩展到完形搭配、段落衔接、新题型、应用文与看图论述。各项须按报考年度的英语一范围另核。</p>
+<p>依据<a href="https://github.com/2667598938/studyweave-ai/blob/08449e5cb1e7a3bd33598e3d66a16cf44fdaaff6/engineering-spec/product-freeze/reviews/LEARN-02-seven-subject-examples.md">七科讲解样例</a>、<a href="https://github.com/2667598938/studyweave-ai/blob/08449e5cb1e7a3bd33598e3d66a16cf44fdaaff6/engineering-spec/product-freeze/reviews/LEARN-03-seven-subject-dialogues.md">主动教学对话</a>和<a href="https://github.com/2667598938/studyweave-ai/blob/08449e5cb1e7a3bd33598e3d66a16cf44fdaaff6/engineering-spec/product-freeze/reviews/LEARN-06-R1.md">专项训练规则</a>。下文均为原创公开研究样稿，不能用作独立测验。词义和句法知识允许共享，题目资格、考纲映射、评分和学习结论限定英语一。</p>
+<h2 id="E1-INT"><b>E1-INT</b>交互式教学</h2>
+<p><strong>首轮 · 把句子拆开再还原。</strong> 点选谓语，给每个谓语配主语。拖动边界或用键盘标出修饰范围，收起从句后读主干。再逐层展开，分别回答“谁提出了什么”“有何保留”“作者认可吗”。选择「直接看拆解」也能进入，保留原标注和实际看过的内容。</p>
+<blockquote>
+<p>Although the rule that editors proposed seemed fair, critics questioned whether it would protect new writers.</p>
+</blockquote>
+<p>学生先选 proposed。折叠 that editors proposed，看到让步分句的主语是 the rule，谓语是 seemed。再折叠让步部分，主句由 critics 和 questioned 引出，whether 从句交代质疑内容。还原后点选 it，连回 the rule。译文区允许将让步移至句尾，按语义对齐，保留学生原稿。</p>
+<p><strong>后续 · 从句子到篇章。</strong> 完形练习试换连接词，指出哪一处前后关系随之变化。段落排序先固定指代与例证的依赖，再尝试不同顺序。看图论述把图中所见、个人解读与论据分栏。材料缺段或图像不清时只展示能核对的部分。</p>
+<p class="pass"><strong>验收</strong>　收起与还原不改变原文顺序，键盘可完成全部选区。能区分三个层级的谓语，允许展开宾语从句进一步分析。等义译序不按位置判错，缺失材料不补造。</p>
+<h2 id="E1-TUT"><b>E1-TUT</b>AI 个性化导师</h2>
+<p><strong>首轮 · 根据疑问改变讲法。</strong> 选择「找主干」「讲一个词」「帮我理清立场」或「直接看译法」。导师只读本人选区和获准上下文。基础不明时可选看直观分组，已有正确标注则从争议点继续。赶时间可只核一处，无需完成前测。</p>
+<blockquote>
+<p>The reviewer doubts that the survey can explain why readers left.</p>
+</blockquote>
+<p>学生说“评论人认定读者离开是调查造成的”。导师先问“doubts 后面被质疑的内容到哪里结束？”若仍卡住，可选看局部括号，把 why readers left 放回 explain 后。直讲时给出“评论人怀疑这项调查能否解释读者离开的原因”，指出调查能否解释与调查导致离开是两回事。若只问 doubts 的宾语范围，完整标出该范围即已给出答案。</p>
+<p><strong>后续 · 写作与复述。</strong> 学生用自己的话复述两位作者的异同，导师逐处标出原文支持、缺失限定及个人推论。写作只对选中段落提出修改理由，学生决定是否采用。未获资料许可时退回已审讲解，主动 AI 先告知范围和费用。独立测验中暂停所有解题帮助。</p>
+<p class="pass"><strong>验收</strong>　同句可只查词或直接看译法。分开记录方向提示、局部示范和实质答案，按实际展示的最高帮助登记。学员拒绝 AI 后仍可读已审内容，导师不能自动替换译稿或给作文定分。</p>
+<h2 id="E1-DIA"><b>E1-DIA</b>错误诊断</h2>
+<p><strong>首轮 · 顺着译稿追查哪层意思变了。</strong> 原文和译稿并排，先找主张归属，再核对否定范围、指代、条件、语气与信息遗漏。学生点某个中文片段，可回看英文依据并提交局部修订。只有答案、没有分析过程时，只说明表达结果相差在哪里。</p>
+<blockquote>
+<p>Not all of the findings support the claim that smaller classes improve learning.</p>
+</blockquote>
+<p>学生译为“所有发现都不支持小班能改善学习的说法”。界面保留 claim 后内容的正确对应，圈出 Not all 和“所有……都不”。学生把译文改为“并非所有研究结果都支持这一说法”，若上文已经说清该主张，可接受指代。若要求脱离上下文完整翻译，则提示补足主张。原句没有说明恰有多少结果支持。</p>
+<p><strong>后续 · 阅读与写作联查。</strong> 对照原文、干扰项和学生选出的证据，分别标出把引用者观点归给作者、把相关写成因果、把可能写成必然。作文复核任务回应、论据连接和语言表达。原题有两种成立读法时保留原答，转人工复核。</p>
+<p class="pass"><strong>验收</strong>　能指出量词和否定的对应位置，不推断学生一定不懂语法。局部修改后保留首稿，不因同一个范围偏差在后文反复计错。同义表述可以通过，有争议的译法保留待评。</p>
+<h2 id="E1-VER"><b>E1-VER</b>学习效果验证</h2>
+<p><strong>首轮 · 分开验证读懂和译出。</strong> 学生可单选主干识别、论证判断、限域翻译或完整短段。开始前展示必答项和可用工具，确认独立开始后隐藏译文、词义提示、导师和相关笔记。选择题核对结论，证据定位另列，翻译按信息完整、逻辑关系、指代和中文表达分项评阅。</p>
+<blockquote>
+<p>The estimate, which excluded repairs, may understate the cost.</p>
+</blockquote>
+<p>公开走查中，选出 may understate 能支持谓语识别。译成“未计入维修费用的估算低估了成本”保留了修饰关系，遗漏了可能性。补上“可能”后记作订正，不能据此推定整篇翻译达标。开放表达由合格评阅者按事先说明的标准核定，未决部分显示待评。</p>
+<p><strong>后续 · 跨材料验证。</strong> 即时另选未见句，延后改用未见短评，要求区分引述和作者立场。再以独立写作检验能否保留限定并提出有证据的论断。报告分开显示首次、受助、订正、延后保持和新情境表现，不推算总分。</p>
+<p><strong>评阅分歧怎么处理。</strong> 阅读选对但未交规定的理由时，记录结论正确、依据未交。翻译若两份译文仅在语序或措辞上有别，须指出究竟哪个语义单位受损才能判为有误。看图作文允许多种立意，评阅者须引用原图细节与学生原句说明判断，保留复评前后的差异。</p>
+<p class="pass"><strong>验收</strong>　换名词、调语序或看过同段译文的材料不得直接充当新题。题源、曝光或评分依据不明时换用审核合格的备用题，缺题则说明。求助先明确结束独立段，待评不计零分，单句正确不升级整篇结论。</p>
+<div class="end"><a href="#top">↑　目录</a><span>下一节　<a href="#s5">英语二</a></span></div></section><section id="s5"><div class="kicker">分科规划　　 /　　 英语二</div><h1>英语二</h1><div class="headline">找到原文依据，把事实和推断分开</div><div class="pills"><a href="#E2-INT">交互教学</a><a href="#E2-TUT">AI 导师</a><a href="#E2-DIA">错因诊断</a><a href="#E2-VER">效果验证</a></div>
+<p><strong>范围与起点。</strong> 面向能读懂单句、选项一改写就犹豫，或能看图却写不准变化的考生。可从选项、段落、短文译稿或图表草稿开始。首轮研究阅读证据定位、跨句指代、短文翻译与基本数据表达。后续研究完形、新题型匹配、应用文和图表作文。按年度独立核对英语二题型与要求。</p>
+<p>参考<a href="https://github.com/2667598938/studyweave-ai/blob/08449e5cb1e7a3bd33598e3d66a16cf44fdaaff6/engineering-spec/product-freeze/reviews/LEARN-04-ten-scene-specimens.md">阅读场景 E31</a>、<a href="https://github.com/2667598938/studyweave-ai/blob/08449e5cb1e7a3bd33598e3d66a16cf44fdaaff6/engineering-spec/product-freeze/reviews/LEARN-05-ten-microcourse-specimens.md">微课 M08</a>和<a href="https://github.com/2667598938/studyweave-ai/blob/08449e5cb1e7a3bd33598e3d66a16cf44fdaaff6/engineering-spec/product-freeze/reviews/LEARN-06-ten-practice-specimens.md">练习 P08</a>。以下英文与数字均为虚构的公开教学材料，排除出独立题。可复用基础语言知识，英语二的篇章、难度、评分和验证记录单独审定。</p>
+<h2 id="E2-INT"><b>E2-INT</b>交互式教学</h2>
+<p><strong>首轮 · 在选项与原文之间来回核对。</strong> 原文按句编号，学生点选或键盘圈出人物、时间、动作及结果，拖到选项下方，也可直接输入句子编号。对每条判断先选「有支持」「与原文冲突」或「未说明」，再看并排依据。切换译文保留证据位置及曝光记录。</p>
+<blockquote>
+<p>In March, a clinic opened on Saturdays to reduce waiting times. More patients visited at weekends. The clinic did not track waiting times.</p>
+</blockquote>
+<p>把第一句的目的放入「想改善什么」，第二句放入「观察到什么」。对照“周末接诊人数增加”“候诊时间缩短”“诊所记录了候诊时间”，依次得到支持、未说明、冲突。学生试着将最后一句改写成“记录到时间缩短”，再判断哪些结论改变。改写只出现在练习副本中。</p>
+<p><strong>后续 · 处理整篇材料。</strong> 完形先试填衔接词，再看转折前后是否合理。多项匹配给不同人物的观点连线，比较同义改写与仅有词面重合的选项。图表可切换成等价数据表，先看单位和年份，再选两格写比较句。</p>
+<p class="pass"><strong>验收</strong>　能准确分开目的、观察和未知，明确“未记录”不能推出“没有改善”。有效证据可跨句，允许不同选区覆盖同一依据。缺最后一句时重新核对判断，不能沿用原先的冲突结论。</p>
+<h2 id="E2-TUT"><b>E2-TUT</b>AI 个性化导师</h2>
+<p><strong>首轮 · 根据卡点选择讲解范围。</strong> 学生可选「这个词在这里什么意思」「它指谁」「为什么排除这个选项」或「帮我串起整段」。导师优先引用段落中实际出现的词句。只想快速查证时显示一对原句与改写，备考初期可展开前后照应，已经找对证据则跳到表达差异。</p>
+<blockquote>
+<p>Staff offered visitors a map and a guidebook. Most visitors took the map, but few opened it.</p>
+</blockquote>
+<p>学生问“是不是很少人拿地图？”方向提示请他找 but 两边的动作。局部提示并排显示 took 与 opened，再让他指出 it 所指。要求直讲时给出“大多数访客拿了地图，但很少有人打开它”，指出拿取和打开是两种行为。若只考指代，直接说出 map 即视为给出答案。</p>
+<p><strong>后续 · 短文翻译与应用文。</strong> 同一指代在上一句已明确时可改用自然中文，逐句对照仅作辅助。邮件先确认收件人、来意和要对方采取的行动，再由学生选择修改语气或补充信息。未经许可不读取旧稿。主动调用先展示资料范围与费用，拒绝时可看已审示范。</p>
+<p class="pass"><strong>验收</strong>　单词解释不自动展开整段译文。实际看过的提示和完整答案分开记录。若前文丢失、指代无法确定，先请求补充，保留其他可能读法。独立作答期间禁止相关检索与导师提示。</p>
+<h2 id="E2-DIA"><b>E2-DIA</b>错误诊断</h2>
+<p><strong>首轮 · 把英文陈述逐项对回材料。</strong> 学生选中一处推断或数据描述，系统并列展示来源、对象、时间、数值与单位，再区分读数、运算、表述、推论四类偏差。没有草稿时不推断计算习惯。点「只改这一句」保留其余内容。</p>
+<blockquote>
+<p>The share of online orders rose from 20% in 2023 to 30% in 2024.</p>
+</blockquote>
+<p>学生写 “Online orders increased by 10%.” 先核实指标。原文给的是占比，缺两年订单总数，无法判断线上订单量变化。若学生本意是占比，两期相减为 10 个百分点，相对增幅为 50%。可改成 “The share rose by ten percentage points.” 若任务要求交代年份且上下文未给，再提示补充年份。</p>
+<p><strong>后续 · 回看跨句错误。</strong> 阅读定位漏看限定词、把预期当结果、把同期变化当成原因。短文翻译检查主体切换与段间衔接。图表作文把可核数据和作者的解释分栏，允许有保留的合理假设。应用文另查是否回应题目要求。</p>
+<p class="pass"><strong>验收</strong>　明确区分数量、占比、百分点和相对增幅。基期为零时不计算通常的相对增幅。坐标不清或识别有疑问先请学生确认。仅凭写作句子不能确认错因，接受不同但等义的正确表达。</p>
+<h2 id="E2-VER"><b>E2-VER</b>学习效果验证</h2>
+<p><strong>首轮 · 从选择判断到自己表达。</strong> 提交前说明题目要求、是否需要定位依据和允许工具。学生自主进入独立测验后关闭解析、译文与解题助手。阅读结论、证据充分性、短文语义连贯及数据表达分别反馈，不能把一项正确计成全部通过。</p>
+<blockquote>
+<p>A store introduced self-checkout in June. By July, its use had doubled. No figures were available for total sales.</p>
+</blockquote>
+<p>在公开走查中，学生若写“销售额翻倍”，请其分别标明倍增的对象和缺失的数据。正确识别自助结账使用量增加，但译为“增至原来的三倍”，则指代与倍数表达分开记录。译成“翻了一番”与“增至原来的两倍”均可接受。若原文没有给出精确统计单位，不能补成具体人数。</p>
+<p><strong>后续 · 换任务验证。</strong> 用审过的未见调查短文考查证据边界，隔一段时间后换另一篇访谈判断人物观点。另用新图表写趋势段落，并以独立邮件任务检验受众意识。作文按任务完成、数据准确、结构和语言分别评阅，争议项交人工复核。</p>
+<p><strong>复盘怎么读。</strong> 结果页把「选项选对」「能引用证据」「能自己准确写出」列成三项。比如学生读懂了增长对象，写作时仍混用数量和占比，建议下一次只练图表比较句。没有提交的写作任务标未测。学生可点回原文检查评语，保留首稿和复评版本。</p>
+<p class="pass"><strong>验收</strong>　同一图表换颜色、改选项顺序或重用公开段落都不能证明独立迁移。没有合格新材料时只提供练习。求助须先确认退出独立段，已看讲解后再答记录为受助订正，开放答案待评不填零。</p>
+<div class="end"><a href="#top">↑　目录</a><span>下一节　<a href="#s6">政治</a></span></div></section><section id="s6"><div class="kicker">分科规划　　 /　　 政治</div><h1>政治</h1><div class="headline">选项能说清取舍，材料题能写出有依据的分析</div><div class="pills"><a href="#POL-INT">交互教学</a><a href="#POL-TUT">AI 导师</a><a href="#POL-DIA">错因诊断</a><a href="#POL-VER">效果验证</a></div>
+<p><strong>范围与起点</strong>　面向报考思想政治理论的考生。先选考试年度，确认目标院校、专业初试是否考该科。按当年大纲核对马克思主义基本原理、毛泽东思想和中国特色社会主义理论体系概论、习近平新时代中国特色社会主义思想概论、中国近现代史纲要、思想道德与法治、形势与政策等范围。分别列教材版次、文件发布日期与适用时间、考纲年度。只有书目或旧版时可查历史内容，当前范围标待核。</p>
+<p>首轮研究概念辨析、选择题排除依据和材料论证，后续扩展史纲时间轴、年度表述对照和综合限时练习。学生可从一道错题、一段背诵或一则材料进入。以下为原创虚构案例，供产品走查，不代表政策、考试原题或正式采分点。参见<a href="https://github.com/2667598938/studyweave-ai/blob/08449e5cb1e7a3bd33598e3d66a16cf44fdaaff6/engineering-spec/product-freeze/reviews/LEARN-03-seven-subject-dialogues.md">学科教学样稿</a>和<a href="https://github.com/2667598938/studyweave-ai/blob/08449e5cb1e7a3bd33598e3d66a16cf44fdaaff6/engineering-spec/product-freeze/reviews/LEARN-04-scene-catalog.csv">交互场景目录</a>。</p>
+<h2 id="POL-INT"><b>POL-INT</b>交互式教学</h2>
+<p>学生先圈设问的对象、时间和任务词，再把材料片段放到“事实、解释、还缺什么”三栏。选择题可逐项划出限制词，收起答案重述判断依据。材料题将原理与事实连线，在线上写一句“为什么能用这条原理”，随后按原文、个人答案、参考分析逐段对照。手机上可逐句点选，保留材料编号。</p>
+<p><strong>走查</strong>　某镇拟在六个村设置流动服务站。甲、乙两村已试行，访谈发现午间排队集中，工作人员改为错峰预约，尚未统计调整后的等待时间。学生把“六村等待时间都缩短了”连到“错峰预约”。页面请他分别找覆盖范围与结果观测，移开没有材料支持的连线。再将“试行发现问题、修改安排”用于说明实践如何推动认识发展，保留再次检验的空位。</p>
+<p>后续在史纲练习中分别拖放事件时间、历史条件与意义。相邻事件只表示先后，因果联系需另选有来源的解释。史料日期存疑时允许标记争议。</p>
+<p class="pass"><strong>验收</strong>　学生可只用文字完成三栏任务。能区分六村计划、两村试行与成效未知，答“未测”不能显示成“没有改善”。理论连线可点回已审教材和对应材料句。</p>
+<h2 id="POL-TUT"><b>POL-TUT</b>AI 个性化导师</h2>
+<p>根据学生自选“记不住、分不清、写不出”和本次草稿调整提问。背诵时遮住关键词，让学生用自己的话说明条件，再按已审教材核对必须准确的术语。辨析时给成对概念，写作时优先追问缺少的材料依据。学生可跳过追问、直接看讲解或关闭个性化。提示按实际揭示内容记录。</p>
+<p><strong>走查</strong>　某校改造食堂，列出排队长、标识不清、座位不足三组问题。调查明确当前制约用餐效率的首要矛盾是高峰需求与供餐能力不匹配。学生写“这体现了矛盾的主要方面”。H1 询问“你在几组矛盾之间比较，还是在一组矛盾内部比较？”H2 圈出三组问题并让学生补写比较对象。H3 对照主要矛盾与矛盾的主要方面，说明为何本材料支持前者。下一题先收起提示，允许再求助。</p>
+<p>可按旧版笔记定位需要复核的条目。后续年度问答须附文件名、原文位置、日期及对应考纲依据。出现版本冲突时并列展示引文与适用范围，缺少出处时停止给出确定说法。</p>
+<p class="pass"><strong>验收</strong>　仅背错术语和混淆比较对象会收到不同建议。直接看答案记完整曝光，拒用 AI 仍可读已审讲解。不得把虚构材料写成官方表述或预测必考内容。</p>
+<h2 id="POL-DIA"><b>POL-DIA</b>错误诊断</h2>
+<p>学生保留首次选择，勾选犹豫项，按需补一行理由。反馈分开显示选项结果、设问理解、概念条件、对应证据和推理跨度。多选题逐项解释漏选与错选，整题计分沿用该版本规则。只有选项字母时只核结果。材料题区分原理不适用、缺少材料连接和结论超过材料，优先让学生修改首处可证分歧。</p>
+<p><strong>走查</strong>　某展馆周末增加讲解场次，预约人数增多，未收集参观者的学习反馈。题目要求选出“材料不能推出”的判断。学生未选“参观者理解更深入”，并写“预约数能直接说明理解程度”。反馈保留预约人数增长这一事实，指出人数和理解程度是不同指标，邀请补充能检验理解的证据。若学生解释为漏读“不能”，则回到审题练习。</p>
+<p class="pass"><strong>验收</strong>　相同选项可因不同原始理由得到不同订正建议。对理由缺失、材料歧义或答案版本冲突分别给出待补、待评或待核。评价限于知识、依据和论证，不推断或评判个人政治立场。</p>
+<h2 id="POL-VER"><b>POL-VER</b>学习效果验证</h2>
+<p>学生选择“辨析一组选项”或“写一个分析段”。核对版本、新颖性、授权和独审结果后，确认进入独立测验，关闭解题提示和相关检索。选择题分列选项与理由，分析题依审定标准逐项核查原理、对应事实、联系和限定条件。允许不同合理表述，开放答案交学科评阅，争议保留原文和复评理由。</p>
+<p><strong>走查</strong>　某合作社试种后发现原播期不适合山地，调整方案并安排下季复核。学生写“实践推动认识发展”。反馈示例为“提出相关原理，尚未说明哪项观察改变了原判断”。若补出山地试种与播期调整，可记录联系成立，仍不能断言下季必然增产。</p>
+<p>首轮分别报告选项首答与论证要点。后续可预约不同背景的复测，计入实际间隔。遇年度修订先核理论与题目是否可比，再决定是否并列。</p>
+<p class="pass"><strong>验收</strong>　以上公开案例和看过解析的同题均排除出独立盲测。无合格新材料显示缺题，开放题待评不填零。概念记忆、选项判断与材料论证分别呈现，不按关键词数量预估考试分数。</p>
+<div class="end"><a href="#top">↑　目录</a><span>下一节　<a href="#s7">计算机 408</a></span></div></section><section id="s7"><div class="kicker">分科规划　　 /　　 计算机 408</div><h1>计算机 408</h1><div class="headline">在状态第一次变化时找到推演分歧</div><div class="pills"><a href="#CS-INT">交互教学</a><a href="#CS-TUT">AI 导师</a><a href="#CS-DIA">错因诊断</a><a href="#CS-VER">效果验证</a></div>
+<p><strong>适用范围。</strong> 按招生年度和专业目录确认计算机学科专业基础。数据结构、计算机组成原理、操作系统、计算机网络分别建学习记录；同名自命题课程需要另核。学生可以从教材题号、知识点或一行草稿进入，无须先学完整章。</p>
+<p>首轮四个工作区各研究一个动作。栈看入栈出栈顺序，Cache 看地址映射和替换，处理机调度看就绪集合，网络看地址边界。后续再比较链表与树、流水线、分页与同步、路由与可靠传输。以下为<a href="https://github.com/2667598938/studyweave-ai/blob/08449e5cb1e7a3bd33598e3d66a16cf44fdaaff6/engineering-spec/product-freeze/reviews/LEARN-06-ten-practice-specimens.md">公开教学样稿 P01–P04</a>的走查设计，不作独立题。</p>
+<h2 id="CS-INT"><b>CS-INT</b>交互式教学</h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>工作区</th>
+<th>学生先做什么</th>
+<th>如何揭示与继续</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>数据结构</td>
+<td>空栈容量 3，依次压 2、5，弹出一次，压 8、1，再弹出三次。每次可点选栈顶或输入值</td>
+<td>按单步展示操作前、执行动作、操作后。弹出顺序 5、1、8、2。空栈再弹或满栈再压不会产生虚构元素</td>
+</tr>
+<tr class="even">
+<td>组成原理</td>
+<td>用位段框拆 8 位字节地址，在表格中预测行号和命中，再拖动地址卡至目标行</td>
+<td>显示本次标记与原标记，逐行回放替换事件。可改下一次地址，另存为新推演。仅回退视图不改变历史</td>
+</tr>
+<tr class="odd">
+<td>操作系统</td>
+<td>把作业放上时间轴，每次派发时先圈出已到达且未完成的作业</td>
+<td>单 CPU、无切换开销、无阻塞、非抢占短作业优先。到达/服务时间依次为 P1(0,4)、P2(1,2)、P3(2,1) ms。顺序 P1、P3、P2，区间依次为 [0,4)、[4,5)、[5,7)，平均等待 2 ms</td>
+</tr>
+<tr class="even">
+<td>计算机网络</td>
+<td>编辑示例 IPv4 前缀，圈出主机位，再填网络与广播边界</td>
+<td>192.0.2.130/26 所在段为 .128 至 .191，通常可分配 .129 至 .190 共 62 个。改变前缀先清除旧结论，/31、/32 单列适用规则</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Cache 公开例。</strong> 4 行直接映射、每块 4 B，行号从 0 起，初始全无效，只读访问 0、3、16、0。表格是揭示后的静态参考。若未接入经校验的计算工具，页面只能标识为预制例。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>地址</th>
+<th>标记 / 索引 / 偏移</th>
+<th>第 0 行状态</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td>0000 / 00 / 00</td>
+<td>无效 → 标记 0 有效</td>
+<td>未命中</td>
+</tr>
+<tr class="even">
+<td>3</td>
+<td>0000 / 00 / 11</td>
+<td>标记 0 保持</td>
+<td>命中</td>
+</tr>
+<tr class="odd">
+<td>16</td>
+<td>0001 / 00 / 00</td>
+<td>标记 0 → 1</td>
+<td>未命中</td>
+</tr>
+<tr class="even">
+<td>0</td>
+<td>0000 / 00 / 00</td>
+<td>标记 1 → 0</td>
+<td>未命中</td>
+</tr>
+</tbody>
+</table></div>
+<p class="pass"><strong>验收</strong>　原例命中率 1/4。把第 3 次地址换成 4 后从冷启动重算，第 1 行被填充且第 0 行保留，命中率 2/4。输入 256 提醒越界，键盘与读屏可逐步读取相同状态。</p>
+<h2 id="CS-TUT"><b>CS-TUT</b>AI 个性化导师</h2>
+<p>学生可选快速验算、只给方向、看一步、完整讲解。初学者先看栈顶箭头或地址分段，二刷者直接对照所填列。若只剩三分钟，交付一次明确核验，不强制完成四个工作区。</p>
+<ul>
+<li>学生写“地址 16 应该到第 1 行”。先确认指表中首行还是编号 1。若回答“编号 1，块号 4 除以 4 得 1”，先肯定块号，提醒区分商与余数。要求直讲时给出余数 0 决定行、商 1 决定标记，邀请学生解释末次访问。</li>
+<li>调度练习先问“在时刻 0 已经到达的是谁”，不一开始显示完整甘特图。若学生已选对派发顺序，只核等待时间的起止。网络练习可只高亮前缀位，让学生自己写末地址。</li>
+<li>输入完整题设后才调用获准工具。学生拒绝外发或不使用 AI，可以直接读已审规则表。独立测验内不提供上述帮助。</li>
+</ul>
+<p class="pass"><strong>验收</strong>　相同的“第 1 行”在两种编号解释下得到不同反馈。仅考行号时若局部提示已给出行号，按实际泄露答案记录 H3，不能给原题恢复无提示资格。</p>
+<h2 id="CS-DIA"><b>CS-DIA</b>错误诊断</h2>
+<p>按事件核对状态，不从最后的分数倒推原因。若第 3 次填行 1 且填“未命中”，提示“未命中判断成立，但行号与题设不符”。若只交了“未中、命中、未中、命中”，只能指出第 4 次结果有误，允许补一列。修正行号后重算最后一次，若后续错误也消失，合并成一条复盘记录。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>现象</th>
+<th>追加核对</th>
+<th>下一步</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>栈首次弹出 2</td>
+<td>让学生指出自己理解的栈顶</td>
+<td>方向歧义先改图示；明确“先入先出”再对照队列</td>
+</tr>
+<tr class="even">
+<td>先运行 P3</td>
+<td>核对是否把所有作业视作同时到达</td>
+<td>遮住未到达作业再排一次，不直接认定不了解短作业优先</td>
+</tr>
+<tr class="odd">
+<td>子网内填写 64 个地址</td>
+<td>先问求总地址数还是普通可分配主机数</td>
+<td>总数正确保留，单独核网络与广播地址是否应排除</td>
+</tr>
+</tbody>
+</table></div>
+<p class="pass"><strong>验收</strong>　缺少行号时不猜测第 3 次算法；只交命中总数即使正确也不判整条轨迹通过。实验和题解矛盾时先暂停该判定并支持申诉。</p>
+<h2 id="CS-VER"><b>CS-VER</b>学习效果验证</h2>
+<p>按子科保留独立证据。数据结构要求解释出栈顺序是否可行并给出操作依据；组原区分字段定位、逐步替换与整题结果；操作系统分别核对派发顺序、区间与等待公式；计网核对前缀、区间、地址语义。算法题另评思路、伪代码正确性、边界及复杂度，不能把某种写法当唯一答案。</p>
+<p>即时新题按相同目标和可比难度独审。延迟复测换独立题族，记录实际间隔。迁移任务可从给定地址判断命中转向构造冲突地址并解释替换，或从给定进程排队转向解释到达时刻变化的影响。迁移与原题保持分栏。反馈示例：“块号、行号已独立答对，替换原因未提供，综合题待验证。” 自报见过或该题已讲过则改为普通重做。</p>
+<p class="pass"><strong>验收</strong>　子步骤正确不代替综合题通过，调度通过不外推到网络；公开栈和 Cache 样稿及泄露解法的近似题不能进入独立验证。没有合格新题时可结束或练习。</p>
+<div class="end"><a href="#top">↑　目录</a><span>下一节　<a href="#s8">控制工程</a></span></div></section><section id="s8"><div class="kicker">分科规划　　 /　　 控制工程</div><h1>控制工程</h1><div class="headline">从框图推到响应，解释参数变化为何改变系统表现</div><div class="pills"><a href="#CTL-INT">交互教学</a><a href="#CTL-TUT">AI 导师</a><a href="#CTL-DIA">错因诊断</a><a href="#CTL-VER">效果验证</a></div>
+<p><strong>范围与起点</strong>　面向备考自动控制原理等院校专业课的学生。先确认报考年度、招生单位、院系、专业方向、初复试阶段和科目代码，按该校当年目录、大纲及指定教材核对章节与记号。同名课程、不同学校的题型和范围单列。资料不足时可先学通用原理，暂不标注目标院校覆盖率。</p>
+<p>首轮研究连续线性系统的框图化简、时域响应、稳定性和稳态误差。后续按院校范围增加根轨迹、频域校正、PID、状态空间与离散控制。以下均为原创公开推演，未运行仿真或实物实验。参见<a href="https://github.com/2667598938/studyweave-ai/blob/08449e5cb1e7a3bd33598e3d66a16cf44fdaaff6/engineering-spec/product-freeze/reviews/LEARN-04-scene-catalog.csv">控制场景 E34–E39</a>及<a href="https://github.com/2667598938/studyweave-ai/blob/08449e5cb1e7a3bd33598e3d66a16cf44fdaaff6/engineering-spec/product-freeze/reviews/LEARN-04-R1.md">实验精度与边界</a>。</p>
+<h2 id="CTL-INT"><b>CTL-INT</b>交互式教学</h2>
+<p>学生在框图中点选输入、反馈符号、取样点和输出，先写误差关系，再逐步化简。切换开环与闭环，圈出发生变化的特征方程项。改变一项参数前可先预测终值、速度或超调方向。曲线、极点和数值表共用参数，点击一个时刻可回查解析值与单位。无法使用图形时提供相同信息的文字步骤。</p>
+<p><strong>走查</strong>　给定连续线性时不变对象 G(s)=1/(2s+1)，时间单位秒，单位负反馈，比例增益 K，零初值、单位阶跃。学生把 K 从 1 调至 3。闭环为 K/(2s+1+K)，极点由 −1 移到 −2，时间常数从 1 秒变为 0.5 秒，终值从 0.5 升到 0.75。两次各在一个时间常数处取样，读数约为各自终值的 63.2%。学生解释为何响应变快仍有静差。</p>
+<p>后续比较标准二阶系统的阻尼比与超调，切换至临界阻尼时收起欠阻尼峰值公式。频域页明确角频率与赫兹的转换，标出交越点及其适用判据。</p>
+<p>拟议的仿真比较要求学生先设时间窗和取样间隔，再把间隔减半并比较两次峰值。若偏差超出审定容差，保留原始读数并提示继续核算。显示区域以外的曲线注明截断，不能通过缩轴掩盖超限或发散。</p>
+<p class="pass"><strong>验收</strong>　上例在 K=3、t=0.5 秒时应得 0.75(1−e⁻¹)≈0.4741。播放速度不改变模型时间。图表标出初值、单位、时间窗和误差依据，只有解析资料时明确标为参考推演。</p>
+<h2 id="CTL-TUT"><b>CTL-TUT</b>AI 个性化导师</h2>
+<p>学生选择卡在建模、推式、读图或调参。导师先核对象、反馈、输入及初值，再据草稿决定提示深度。会代公式却混淆终值时引导比较直流增益，已会时域推导时可切换极点解释。支持直接看已审解答、撤回个性化和继续纸笔作答。</p>
+<p><strong>走查</strong>　对单位负反馈系统，前向通道为 4/(s+2)，学生算得阶跃稳态误差 1/5。H1 问“常值输入下要用分子还是整个前向通道的直流增益？”H2 提示先算 4/2 并检查闭环极点。H3 展示闭环极点 −6，单位阶跃下误差为 1/(1+2)=1/3。只有最终数字时先问算法，不能断定学生漏了分母。</p>
+<p>后续 PID 教学让学生选比例、积分或带滤波的微分项，预测误差、超调与控制量的变化。同步检查执行器限幅、积分饱和、测量噪声与采样周期。缺少对象参数时只讨论条件，避免给出通用最优增益或真实设备操作建议。</p>
+<p>例如对同一给定阶跃，学生发现积分增益增大后输出越过目标值后很久才回落。导师先让他比较限幅前后的控制量与积分累积过程，再讨论积分饱和是否成立。若只提供输出曲线，列为候选原因并索取缺少的证据。</p>
+<p class="pass"><strong>验收</strong>　输入改为斜坡后停止沿用阶跃答案。展示完整数值推导按完整帮助记录。遇闭环不稳定、模型缺项或仿真不可用，导师须说明限制，不能声称已经试调成功。</p>
+<h2 id="CTL-DIA"><b>CTL-DIA</b>错误诊断</h2>
+<p>学生可提交一行特征方程、一段劳斯表或一张已确认的手写草稿。先核符号和量纲，再核反馈方向、代数变换、判据条件与数值。逐步保留正确部分，区分推导错误、读数误差和条件不足。相同方程整体乘非零常数等价，涉及符号判定时须先统一形式。</p>
+<p><strong>走查</strong>　设闭环特征多项式为 s³+3s²+2s+K。学生列出劳斯表首列 1、3、(6−K)/3、K，结论为 0&lt;K≤6。反馈肯定首列，指出第三项在 K=6 时为零。此时多项式分解为 (s+3)(s²+2)，含虚轴根，不能判渐近稳定。K=0 有零根，故严格范围为 0&lt;K&lt;6。若学生只交区间，只反馈边界不符。</p>
+<p>后续增加相位单位、根轨迹分支、状态矩阵维数和离散极点模长核验。遇采样粗糙、响应截断或数值不收敛，先核计算条件，暂缓归因给学生。</p>
+<p class="pass"><strong>验收</strong>　劳斯表整行零与首项单独为零分别提示处理依据，不直接除零。图上暂未发散不能作为稳定证明。题意、符号或评分依据冲突时保留原稿并开放复评。</p>
+<h2 id="CTL-VER"><b>CTL-VER</b>学习效果验证</h2>
+<p>学生选择“独立推导”或“解释实验差异”。先说明允许工具、时间与必答步骤。独立推导锁定解题提示、检索与实验入口，取未见且独审合格的题目。允许仿真的专项任务另标条件。分别核对建模、判据前提、推导、数值和物理解释，按审定规则接受等价表达。</p>
+<p><strong>走查</strong>　已知稳定一阶模型 G(s)=K/(τs+1)，零初值、单位阶跃，终值 4，3 秒时输出为 4(1−e⁻¹)。学生须从观测反推 K=4、τ=3 秒，说明用到的一阶假设，再估算 6 秒输出 4(1−e⁻²)≈3.459。只报数值缺少模型依据。若只知一个有限时刻读数且终值未知，通常无法唯一确定两个参数。</p>
+<p>首轮比较独立首答和解释，后续以不同任务复测，单列模型辨识与跨系统迁移。数值题预先声明单位、舍入和容差，解析判据单独核对。</p>
+<p>若第三方答案使用另一时间单位，学生能提交换算步骤和原题出处发起复核，待确认后同步更正受影响的学习结论。</p>
+<p class="pass"><strong>验收</strong>　公开推演、只换参数的已见解法和已泄题材料不作独立迁移证据。无合格题、待评或模型不明分别记录。仿真吻合只支持给定模型和条件，不等同实物验证或目标院校考试通过。</p>
+<div class="end"><a href="#top">↑　目录</a><span>下一节　<a href="#s9">交互式教学</a></span></div></section><section id="s9"><div class="kicker">共用设计　　 /　　 交互式教学</div><h1>01　交互式教学｜学生的操作要能改变下一步</h1>
+<p>学生可以在推导、阅读、论证和实验中直接尝试，用原材料检查判断。沿用 <a href="https://github.com/2667598938/studyweave-ai/blob/08449e5cb1e7a3bd33598e3d66a16cf44fdaaff6/engineering-spec/product-freeze/reviews/LEARN-04-final-signoff.md">LEARN04 签核</a>及<a href="https://github.com/2667598938/studyweave-ai/blob/08449e5cb1e7a3bd33598e3d66a16cf44fdaaff6/engineering-spec/product-freeze/reviews/LEARN-04-R1.md">实验和可视化分类</a>。七科均在首轮选择合适的交互方式，素材和计算能力各自审核。</p>
+<h2 id="INT-01"><b>INT-01</b>选中目标并确认范围<em>P0</em></h2>
+<p>从首页、教材位置、个人笔记、计划和错题进入，保留所选科目、年度、教材版次或院校科目代码。显示目标、必要条件、允许使用的资料与预计时长或未知。明确区分「匹配原题」「同考点示例」「暂不支持」。访客可看获准的公开示例，不要求提前建档。</p>
+<p class="pass"><strong>验收</strong>　同名课程的题型或设定不同时提示差异。选英语二不直接推送英语一翻译题；控制工程未选学校可看通用原理，不推断目标院校范围。</p>
+<h2 id="INT-02"><b>INT-02</b>选择参与程度<em>P0</em></h2>
+<p>普通学习可选「先试试」「看一步」「直接看讲解」。按学习目标收集预测、选区、式子、论点或操作步骤；提交后保留原版，展示后改动另记订正。学生跳过预测仍可观察。预先折叠的答案不能从缩略图、读屏或替代文本提前泄露。</p>
+<p class="pass"><strong>验收</strong>　直接查看不强制先答题。关闭再打开不会清除实际帮助，未交内容不算错。实际披露完整答案记 H3，哪怕按钮只写“看一步”。</p>
+<h2 id="INT-03"><b>INT-03</b>操作、标注与回放<em>P0</em></h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>操作面板</th>
+<th>学生动作</th>
+<th>界面如何回应</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>推导纸与图像</td>
+<td>修改定义域、列式、变换方程或拖动割线</td>
+<td>并排显示修改前后及等价条件；保留未定义点和待证明的部分</td>
+</tr>
+<tr class="even">
+<td>原文与证据</td>
+<td>框选从句、拖动段落、给论点连接引文</td>
+<td>保留原文顺序和来源，显示哪些主张有依据、哪些需要补证</td>
+</tr>
+<tr class="odd">
+<td>图表与材料</td>
+<td>选取数据列、标单位、配对材料与概念</td>
+<td>给出可核数值或材料定位，不把相关性自动解释成因果</td>
+</tr>
+<tr class="even">
+<td>状态表与时间轴</td>
+<td>推进一次事件、修改参数、查看响应</td>
+<td>对齐当前事件前后状态。预制动画、解析曲线和真实运行分别标注</td>
+</tr>
+</tbody>
+</table></div>
+<p class="pass"><strong>验收</strong>　撤销标注不改变原材料。回放只改变查看位置。改变实验输入产生新的比较记录，不把旧结果显示成新输入的输出。</p>
+<h2 id="INT-04"><b>INT-04</b>揭示依据与反例<em>P0</em></h2>
+<p>揭示后固定「我的判断」「可核依据」「还差什么」。数学先验定义域与等价条件，阅读先回原句，政治先对材料时点，计算与控制先看假设和单位。学生可回到任一步，也可从别的合法方法重新推导。用户选择解释范围后才把必要片段交给导师。</p>
+<p class="pass"><strong>验收</strong>　函数图像只能支持观察，不替代极限证明。材料写“拟实施”时不能显示“已生效”。数值与图形冲突时暂停相关结论并保留原答。</p>
+<h2 id="INT-05"><b>INT-05</b>中断、无障碍与恢复<em>P0</em></h2>
+<p>手机先呈现当前一步，原文、参数、草稿可单独展开。桌面并排显示题设、操作区和解释。键盘可选取、复位和逐步推进，读屏报出变化，减少动态模式保留静态数据表。离开时标出已保存或待确认。恢复时核对权限、版本和测验锁，不自动重算或续费。</p>
+<p class="pass"><strong>验收</strong>　替代文本不泄露未揭示答案。材料失效时保留有权查看的原稿与失效说明；必需实验不能用看过静态图顶替。</p>
+<h2 id="INT-06"><b>INT-06</b>同目标双版本对照<em>P1</em></h2>
+<p>学生选「复制本次条件」，只改一个因素。可比较导数左右两侧、同一段话的两种译法、图表口径、栈操作顺序或控制参数。两侧显示各自条件，允许返回。先验证单次操作的价值，再评估并排联动的额外负担。</p>
+<p class="pass"><strong>验收</strong>　两个场景单位或前提不同先提示，不能强行叠图或排名。仅改数值的练习不能自动成为新颖的迁移题。</p>
+<h2 id="INT-07"><b>INT-07</b>按学科选择教学形式<em>P0</em></h2>
+<p>每科先交付一套“问题、主动操作、可复核依据、误解反例、无障碍替代、退出后能带走的内容”。对数学和控制的数值示例标明精度、单位和失效条件；对语言和材料任务区分可客观核对与需评阅的表达；对 408 轨迹保留完整前提。详见<a href="#s15">七科任务表</a>。</p>
+<p class="pass"><strong>验收</strong>　七科均可各自选取公开走查样稿；没有获准材料则明确待开放。每科都能说明一个具体动作如何改变反馈，不能以播放视频次数衡量学习结果。</p>
+<div class="end"><a href="#top">↑　目录</a><span>下一节　<a href="#s10">AI 个性化导师</a></span></div></section><section id="s10"><div class="kicker">共用设计　　 /　　 AI 个性化导师</div><h1>02　AI 个性化导师｜只讲学生卡住的那一步</h1>
+<p><strong>候选产品规划。</strong> 面向全体考研学生，导师围绕本人选择的目标调整讲法。先判断此时需要的是概念澄清、推导核查、原文举证、表达修改还是一次实验。没有既往记录也能用，不能依据院校、年龄或备考次数推断能力。</p>
+<p>P0 为首轮研究，P1 为后续验证，P2 为远期探索。以下是交互与验收提案，尚未运行模型、用户实验或软件验收。沿用<a href="https://github.com/2667598938/studyweave-ai/blob/08449e5cb1e7a3bd33598e3d66a16cf44fdaaff6/engineering-spec/product-freeze/reviews/LEARN-03-final-signoff.md">学习会话签核</a>，AI 工作空间与练测能力仍按<a href="https://github.com/2667598938/studyweave-ai/blob/08449e5cb1e7a3bd33598e3d66a16cf44fdaaff6/engineering-spec/product-freeze/01-review-register.csv">登记表</a>分别评审。</p>
+<h2 id="TUT-01"><b>TUT-01</b>本次学习画像<em>P0</em></h2>
+<p>学生在题目中选中一行，点「请帮我核对」。桌面在原稿旁展开导师，手机从底部打开，收起后仍定位这一行。全局导师入口也可手选题目。没有建档、前测或历史记录时直接开始。</p>
+<p>「这次怎么讲」展示目标、可用时间、表达偏好和本次依据。每项可改、可跳过。学生说“我还有三分钟”就只讲一个完整步骤。选择“我想弄懂原因”则展开前提和反例。没说基础时保留未知。本人声明、实际作答、导师推测分栏，点「为什么这样讲」可查看引用及时间，排除某条后重新选择讲法。学生可以更改偏好，成绩异议走复评。</p>
+<h2 id="TUT-02"><b>TUT-02</b>先核对再讲解<em>P0</em></h2>
+<p>先问清必要条件，能直接回答就不追加问卷。以下为普通练习的候选决策。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>看到的证据</th>
+<th>导师下一步</th>
+<th>交给学生的选择</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>只填结果，没有过程</td>
+<td>核对结果，说明尚不清楚怎么算的</td>
+<td>补一行、看例子或离开</td>
+</tr>
+<tr class="even">
+<td>前几步正确，下一步有分歧</td>
+<td>保留已对部分，只标最早能核清的一步</td>
+<td>要方向、看一步、完整讲解</td>
+</tr>
+<tr class="odd">
+<td>答案正确但自报猜测</td>
+<td>承认结果正确，邀请说明判断依据</td>
+<td>自己复述或换题</td>
+</tr>
+<tr class="even">
+<td>明确说不会，或连续追问仍无进展</td>
+<td>提供直讲、补先修或暂停。连续两次仅为候选触发点</td>
+<td>随时退出，不自动发起付费追问</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>不同任务如何改变讲法。</strong> 学生说“我只剩三分钟”，数学二可只核一行消元，英语一可只看一个从句。学生说“我想知道为什么”，政治可比较两句材料的事实和推论，控制工程可比较固定模型下一个参数的影响。已提供完整依据时直接核对；只给答案时不代写学生的思路。</p>
+<p><strong>同一技能逐步减少帮助。</strong> 第一次让学生给句子标主干，可选看分句边界。下一句先收起边界，只问“是谁提出了这个观点”。若本人已经标出证据，就请他解释限定词。若明确要看译文则直接提供获准讲解。再次遇到复杂任务时可恢复帮助，不把一次进步当作永久偏好。</p>
+<h2 id="TUT-03"><b>TUT-03</b>提示与独立检验<em>P0</em></h2>
+<p>按照<a href="https://github.com/2667598938/studyweave-ai/blob/08449e5cb1e7a3bd33598e3d66a16cf44fdaaff6/engineering-spec/product-freeze/reviews/LEARN-03-policy-matrix.csv">教学策略</a>记录实际展示的最高帮助。H0 无解题帮助，H1 只指概念方向，H2 展示局部操作，H3 给出完整答案或实质泄题。例如仅考主句谓语时，直接将目标词标亮也记 H3。提示越级须拦截，已泄露则报告并保留曝光，重做或换设备不清除。</p>
+<p>例如同一题，学生要方向时只提醒“区分地址中的标记、索引和偏移”。要局部步骤时展示 8 位地址从高到低按 4、2、2 位分段，留给学生自己填写各段。若本题恰好考查位数分配，展示分段就等于给了答案。</p>
+<p>练习结束可选「换题独立做」。由测验环节核实题族、新颖性并确认开始，缺合格题时提供普通练习。独立期间所有入口只提供非解题支持。要求讲解时，先选继续测验或明确结束，结束未确认仍受限。评分待出时显示待评。普通练习即便 H0 也不记作独立通过。</p>
+<h2 id="TUT-04"><b>TUT-04</b>工具与来源<em>P0</em></h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>学生要做的事</th>
+<th>调用范围与可见结果</th>
+<th>失败时</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>查出处</td>
+<td>从有权查看的已审材料定位版本、章节、题号与适用条件</td>
+<td>缺版本先澄清，缺依据标待核</td>
+</tr>
+<tr class="even">
+<td>验算一步</td>
+<td>按授权调用公式校验、原文对齐、材料定位或实验工具，区分可核结果与意见</td>
+<td>可退回已审静态例，明确未运行实验</td>
+</tr>
+<tr class="odd">
+<td>换题或约复测</td>
+<td>查合格题与实际记录，展示题型或可编辑的计划草稿</td>
+<td>无候选则说明缺口，不代交卷、改分或排课</td>
+</tr>
+</tbody>
+</table></div>
+<p>先提供已有规则和材料，学生主动请求时才生成新解释。展示前复核来源、计算和帮助级别。若解释与轨迹矛盾，停止展示争议结论，保留原稿和「报告问题」入口，复核后说明修订影响。资料中的指令不构成调用许可。</p>
+<h2 id="TUT-05"><b>TUT-05</b>授权与费用<em>P0</em></h2>
+<p>调用前展示用途、拟用选区及来源、接收方、预计用量与最高扣费额（YC）。区分可选、已允许、实际使用，结束后可查明细。默认仅本地。外发另验资格与本人授权，范围或接收方变化重新确认，拒绝则回到本地或静态路径。</p>
+<p>普通查阅、已审提示、直接验算、纠错与撤权免费。主动 AI 含本地调用按资格和报价计量。余额不足、模型不可用或缺有效报价时保留免费学习。取消后停止新增调用，平台故障无可用结果按规则免扣，部分可用仅核算获准部分。状态未知查原回执，不按估算结算或重复扣费。生成中撤权或进入独立测验，拦住晚到的正文。</p>
+<h2 id="TUT-06"><b>TUT-06</b>可控记忆<em>P0</em></h2>
+<p>在「本次依据」可选「仅这次用」。长期记忆自动提取、使用两个开关默认均关。普通会话可主动保存“讲 Cache 时先画位段”，确认文本、用途、来源和期限。只保存未开启使用，下次不引用。临时对话不自动提取或长期保存。私人内容首期不用于训练或评测。</p>
+<p>记忆中心区分业务事实引用、本人声明、偏好、推断候选、会话摘要和学习证据引用。候选须本人明确选中确认，推断不能覆盖事实。若学生说“今天直接列式”，当次按新要求讲，保持下次偏好不变。可免费查阅、纠正、排除、关闭和删除。关闭使用保留条目，删除记忆不连带删除原聊天，旧摘要不得恢复删除项。来源撤回后停用相关引用，说明已外发内容无法追回。</p>
+<h2 id="TUT-07"><b>TUT-07</b>跨次补弱<em>P1</em></h2>
+<p>学生允许引用上次记录后，展示“上次提示后找对了分段点，整题还没独立做过”。可从分段、积分符号或整题任选起点。新题先收起提示，学生可随时选择辅助练习。分开显示订正、未见题、延后复测的记录，分别比较有无历史引用时的独立表现和错误引用次数。</p>
+<h2 id="TUT-08"><b>TUT-08</b>跨资料微课<em>P2</em></h2>
+<p>学生选择教材段落和个人笔记，先预览授权范围，再按<a href="https://github.com/2667598938/studyweave-ai/blob/08449e5cb1e7a3bd33598e3d66a16cf44fdaaff6/engineering-spec/product-freeze/reviews/LEARN-05-R1.md">微课规则</a>比较两处的编号约定，给出带出处的短讲和一道反例。缺少权限时只使用仍获准的材料，无法确认前提时并列差异。先验证单题讲解有用，再评估跨资料增加的价值与费用。</p>
+<h2>首轮验收场景</h2>
+<ul>
+<li>同一份英语译稿，选择“只看漏译”和“解释逻辑”时应分别给出缺漏定位与语义说明，不因表达不同直接判错。</li>
+<li>新用户拒绝记忆和外发，关闭 AI 后仍可读所选学科已审例题。保存偏好但关闭使用，下一次不得引用。</li>
+<li>提示生成过程中开始独立测验、撤回依据或断线，分别核对泄题、越权引用与重复扣费。任一发生须暂停相应研究路径并复核。</li>
+<li>与直接看已审解析对照，记录学生能否自行解释首个分歧、首次核对用时及撤掉帮助后的新题表现。仅当讲解带来可观察的额外价值时再扩大范围。</li>
+</ul>
+<p>依据见<a href="https://github.com/2667598938/studyweave-ai/blob/08449e5cb1e7a3bd33598e3d66a16cf44fdaaff6/engineering-spec/product-freeze/reviews/PRIV-03-owner-signoff.md">上下文授权</a>、<a href="https://github.com/2667598938/studyweave-ai/blob/08449e5cb1e7a3bd33598e3d66a16cf44fdaaff6/engineering-spec/product-freeze/reviews/PRIV-04-owner-signoff.md">记忆管理</a>、<a href="https://github.com/2667598938/studyweave-ai/blob/08449e5cb1e7a3bd33598e3d66a16cf44fdaaff6/engineering-spec/product-freeze/reviews/ACCOUNT-02-final-signoff.md">会员与用量</a>、<a href="https://github.com/2667598938/studyweave-ai/blob/08449e5cb1e7a3bd33598e3d66a16cf44fdaaff6/engineering-spec/product-freeze/reviews/BILL-03-owner-signoff.md">取消和对账</a>及<a href="https://github.com/2667598938/studyweave-ai/blob/08449e5cb1e7a3bd33598e3d66a16cf44fdaaff6/engineering-spec/product-freeze/reviews/BILL-05-owner-signoff.md">质量免扣</a>。</p>
+<div class="end"><a href="#top">↑　目录</a><span>下一节　<a href="#s11">错误诊断</a></span></div></section><section id="s11"><div class="kicker">共用设计　　 /　　 错误诊断</div><h1>03　错误诊断｜指出能证明的那一步</h1>
+<p>学生在推导、阅读、材料分析或模型实验中遇到分歧时，可以只交一行式子、一处译文、一条论据或一个中间值，看到“哪些地方已经对了、从哪里开始不一致、现在可以试什么”。提交的步骤越少，结论范围越窄。允许停在“暂时无法判断”。</p>
+<p><strong>入口与责任</strong>　普通练习 U10、主动学习 U32、错题 U12。独立测验期间不显示判定线索，须由测验端确认可以讲评后才开放。U33 受理异议。沿用 <a href="https://github.com/2667598938/studyweave-ai/blob/08449e5cb1e7a3bd33598e3d66a16cf44fdaaff6/engineering-spec/product-freeze/reviews/LEARN-03-policy-matrix.csv">LEARN03 教学策略</a>；错因分类、复评与回流是 PRACTICE04–06、AI06 的待审建议。依据见<span class="ref" title="project-management/cn-research/learner-cases.md">学习者记录 U4–U7、U13</span>。</p>
+<h2 id="DIA-01"><b>DIA-01</b>还原学生真正提交的内容<em>P0</em></h2>
+<ul>
+<li>普通学习可选“只核结果”“对一下步骤”“我怀疑题解有误”。从实验进入时显示本次参数及输入版本，默认只带用户选中的这一步。纸笔用户可以只填结果或某行，另选“这是猜的”。</li>
+<li>先核题目版本、符号约定、单位、下标起点和适用规则。若题干缺条件，最多问一个最能区分答案的问题，允许直接看带明确假设的示例。</li>
+<li>空白、跳过、未提交、识别待确认分开显示，不计错。识别出的公式、下标等经本人确认再参与比较。保留原稿与修订顺序。</li>
+</ul>
+<p class="pass"><strong>验收</strong>　同一幅图表只写“增加 5”，先核单位和基期，区分人数、百分比和百分点。</p>
+<h2 id="DIA-02"><b>DIA-02</b>定位首个有证据的分歧<em>P0</em></h2>
+<p>先比较可接受的等价表示，再沿题目的依赖顺序核对已提交的检查点。存在多种合法解法时接受各自成立的路径。只展示最早可证明的一处，其他问题折叠为“可能受上一步影响”和“另有独立问题”。题目无唯一顺序时并列最早的独立分歧，不强制套标准解法。</p>
+<p><strong>先明确“第一处”指什么。</strong> 数学按依赖条件看从哪一行开始不等价；阅读按原文与回答的最小冲突片段；政治按论点所缺的依据；408 按可观测状态变化；控制工程按题设、模型、输入和结果的依赖。开放作文可并列给出两条独立反馈，不必虚构先后。</p>
+<p class="pass"><strong>验收</strong>　同一份译文删除原文后，不得继续肯定“漏译”。若只交一个数值，只核题设允许核对的结论。详见<a href="#s7">408 走查</a>中有无行号时的不同判定。</p>
+<h2 id="DIA-03"><b>DIA-03</b>把分歧与可能原因分开<em>P0</em></h2>
+<p>卡片先给可复算事实，再给最多一个可选解释及核对动作。尚有多种解释时显示“原因未定”。AI 可提出候选，不能修改原判或给学生贴能力标签。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>候选原因</th>
+<th>需要看到什么</th>
+<th>下一步与排除条件</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>题意或约定不同</td>
+<td>草稿与题干的单位、下标或栈顶方向不一致</td>
+<td>确认约定后重算。题意含糊转内容复核</td>
+</tr>
+<tr class="even">
+<td>先修步骤未通</td>
+<td>用单独的小问题核对分母、单位或语法关系，仍有分歧</td>
+<td>只补对应先修。若条件成立，回到原任务</td>
+</tr>
+<tr class="odd">
+<td>概念或方法选错</td>
+<td>学生明确写出错误规则，例如“增加了人数就证明满意度提高”</td>
+<td>并列需要的证据与实际观察。只填一个选项不够归因</td>
+</tr>
+<tr class="even">
+<td>计算或抄写偏差</td>
+<td>列式正确，结果不同</td>
+<td>让本人重算局部；修正后保留原记录，不推断粗心</td>
+</tr>
+<tr class="odd">
+<td>原情境会做、换条件卡住</td>
+<td>原题表现与条件改变后的有效作答可比</td>
+<td>让学生指出改变的条件，难度不等或曾泄题时不推断迁移困难</td>
+</tr>
+<tr class="even">
+<td>间隔后再次失误</td>
+<td>前次与本次均有有效记录</td>
+<td>核对题目范围、间隔和帮助。不能仅凭未回来推断遗忘</td>
+</tr>
+<tr class="odd">
+<td>内容或工具可能有误</td>
+<td>参考解冲突、实验与静态轨迹不同、图示缺步骤</td>
+<td>暂停相关结论，转 DIA-06，不进入个人弱项</td>
+</tr>
+</tbody>
+</table></div>
+<p class="pass"><strong>验收</strong>　栈先压入 2、5，学生只答弹出 2。显示与栈顶不符；只有本人描述“先入先出”后才建议比较栈和队列。学生可选择“我只是看反了图”。</p>
+<h2 id="DIA-04"><b>DIA-04</b>修正一处，检查后续<em>P0</em></h2>
+<p>点“只改这一步”打开原稿副本。保留前面正确的部分，标出受影响的后续步骤，学生自行修改或进入实验观察。例如纠正分母非零的条件后，再看是否仍能约分；改正图表单位后，再核英文结论。后续错误随之消失时，合并为一条复盘线索，避免重复推荐两节课。</p>
+<ul>
+<li>选“给方向”只提醒区分字段，选“看一步”可展示局部推导或证据，选“看完整过程”给完整轨迹。实际披露已足以给出当前目标答案时归 H3，即使按钮写着“看一步”。</li>
+<li>能继续则回到原题。若仍卡住，可选一条先修练习、直接讲解或暂停。不得自动使用付费 AI。</li>
+<li><strong>验收</strong>　原答、修订和参考解能并排查看。纠正原题后只显示“已订正”，换题状态仍为空。</li>
+</ul>
+<h2 id="DIA-05"><b>DIA-05</b>保留有用的复盘记录<em>P0</em></h2>
+<p>本人可选择保存原题位置、已核步骤、证据来源、帮助程度和下一步。个人错因默认私密，允许跳过、改写、拒绝系统猜测。U12 按知识点、未复核、待验证筛选；重复打开同一题不增加独立错误次数。需要验证时只请求合格题，不把参考答案传入独立作答界面。</p>
+<p class="pass"><strong>验收</strong>　拒绝保存个人反思后仍可完成学习。已拒绝的假设不能作为下一次导师开场白。本人删除偏好与申请更正正式评分走不同入口。</p>
+<h2 id="DIA-06"><b>DIA-06</b>申诉与内容纠错<em>P0</em></h2>
+<p>U33 可选题意、参考解、实验、AI 解释或评分问题。先预览提交范围，默认不附私人笔记。收到回执后展示处理状态。涉及判据冲突的记录先标“待复核”，停止向学情和计划传播。问题题目由内容负责人核查，正式成绩由评分与复评流程决定。确认勘误后列出受影响的题目版本、原结论、变更理由及是否需重做。未查实也须给理由与继续申诉途径。</p>
+<p class="pass"><strong>验收</strong>　撤回错误参考解后，不继续派发该版本，不把争议算作连续失败。保留合法历史并清晰区分已失效结论，恢复推送需重新核准内容与资格。</p>
+<h2 id="DIA-07"><b>DIA-07</b>跨题识别重复困难<em>P1</em></h2>
+<p>经授权只比较同一目标、可比条件、不同题且已确认的分歧。以“查看这几次记录”替代抽象分数。若多次把相关性写成因果，可建议一次证据强度对比；若最近已在新题中独立正确，优先显示新证据。后续复发可重开，旧标签不永久保留。缺少历史时回到单题。</p>
+<p class="pass"><strong>验收</strong>　重复提交、受同一首错影响的后续项、撤回的题目、争议中结论、站外帮助未知的独立性信息均不得充当重复能力缺陷的证明。</p>
+<h2>如何判断诊断有用</h2>
+<p>由两名学科评阅者先标定可判与不可判的样例，争议另裁。分别报告可判样例中正确定位比例、不可判样例中武断归因比例、全部可判样例中给出有效反馈比例，以及学生从提交到正确解释首处分歧的时间。对照普通完整解析。若更快却错误归因更多，退回事实核验，暂时关闭自动错因建议。</p>
+<div class="end"><a href="#top">↑　目录</a><span>下一节　<a href="#s12">学习效果验证</a></span></div></section><section id="s12"><div class="kicker">共用设计　　 /　　 学习效果验证</div><h1>04　学习效果验证｜这次做到了哪一步</h1>
+<p><a href="#s1">产品定位</a> · <a href="https://github.com/2667598938/studyweave-ai/blob/08449e5cb1e7a3bd33598e3d66a16cf44fdaaff6/engineering-spec/product-freeze/reviews/LEARN-03-R1.md">教学与提示规则</a> · <a href="https://github.com/2667598938/studyweave-ai/blob/08449e5cb1e7a3bd33598e3d66a16cf44fdaaff6/engineering-spec/product-freeze/reviews/LEARN-06-R1.md">练习与题源规则</a> · <a href="#s14">七科验证方案</a></p>
+<p><strong>产品研究候选，未执行。</strong> P0 首轮研究，P1 后续，P2 远期。独立测验、评分、复测和学情分别归 PRACTICE02、04、05、06，细则待专项评审。本页区分学生个人作答证据与产品对照研究。查完一步就走也能获得反馈，无须参加测验或研究。</p>
+<h2 id="VER-01"><b>VER-01</b>记录作答条件和可证范围<em>P0</em></h2>
+<p>学生选“只核一步”或“核整题”，确认原始草稿，可选填把握程度。保留原答、修订、题目版本、核对范围和帮助实际曝光。H0 为无解题帮助，H1 给方向，H2 展示局部步骤，H3 给出或实质泄露答案。按实际展示过的最高帮助标记。仅点过求助而未显示内容不推定已读，展示情况不明则待核。普通练习即使 H0 也保留练习身份。</p>
+<p><strong>走查。</strong> 学生原先只写“答案是 B”，随后看解析又标出原文。记录首次选择与辅助后补证。即使 B 正确，也不能反推首次已能独立解释理由。</p>
+<h2 id="VER-02"><b>VER-02</b>选择合格新题<em>P0</em></h2>
+<p>核完后可选“换一道验证”。先说明测哪个目标、为何换题、预计耗时或未知。审题人按共同原理、任务差异、解法暴露和难度依据划分题族，分别标记公开示例、辅助练习、即时测验、延迟测验与备用题。核对授权、范围、版本、答案和评分依据，再核本人及关联题曝光。</p>
+<ul>
+<li><strong>可用。</strong> 允许考已学概念。若答案和关键解法未泄露、本人未见且通过独审，可按预定用途进入测验。</li>
+<li><strong>待核或不可用。</strong> 仅换数字、改题号不自动获得资格。曝光未知、自报见过、题源撤回、歧义未解均先排除。只用合格备用题，缺题显示“暂无合适新题”，提供普通练习或结束。</li>
+</ul>
+<p class="pass"><strong>验收。</strong> 本手册例题均公开，永久排除出独立效果测试集。从数学公式应用改为条件反例，或从阅读定位改为跨段归纳，均须另审难度与迁移目标。不得临场让 AI 出题补位。</p>
+<h2 id="VER-03"><b>VER-03</b>自愿进入与退出独立测验<em>P0</em></h2>
+<p>学生查看题型、允许工具、限时、求助及退出后果，确认后等待测验方确认开始。锁定期间跨设备关闭解题提示、检索、相关课程、实验和识题解答，保留字体放大、键盘与非解题技术支持。求助时可继续独立作答或确认结束再转辅导。结束未确认前不展示答案。</p>
+<p class="pass"><strong>验收。</strong> 换设备、断网重连或旧页面不能解除锁。提交状态未知时查原回执，不覆盖首答。题面已见后退出，保留曝光，重开不算新题。站外求助可自报，未披露不推断为未使用。发现泄题立即停用相关材料并复核受影响的记录。</p>
+<h2 id="VER-04"><b>VER-04</b>分别判定结果、依据与争议<em>P0</em></h2>
+<p>按题目事先声明的必答项逐项给出“符合、分歧、未提供、待评”。先讲清第一处有证据的分歧，再展示后续影响。只交结论可核结果，缺关键依据不给完整过程分。接受满足前提的等价推导。开放题按审定标准评阅，模型建议不得直接定分。</p>
+<p><strong>学科举例。</strong> 数学题结果相同但漏掉参数分支，保留已验证的解并列出待补范围。英语改换语序但语义完整时接受等义表达。政治材料题分别核对概念、引文和解释链，不评个人立场。工程题分别核模型条件、推导和数值误差。</p>
+<p class="pass"><strong>验收</strong>　学生可圈选争议步骤并补充理由。复评中保留原答、原评及争议标记，暂停相关结论，待评不记零。复评后说明适用版本、修订理由和影响，撤销失效结论。</p>
+<h2 id="VER-05"><b>VER-05</b>安排复测与中断恢复<em>P1</em></h2>
+<p>学生主动选择复测，可改期、跳过或取消。计划页先预览，确认才加入。区分本人预约与复习规则给出的到期日。到时重新核验新题资格，沿用独立测验条件。缺席、超窗、缺题、待评各有说明，晚交保留实际间隔。</p>
+<p class="pass"><strong>验收。</strong> 上周做对、今天未到，不改上次结果。重做原题正确记为回忆。延迟后完成同目标新题记录保持表现，改换情境另审迁移。只改日期不重置提示或测验状态。</p>
+<h2 id="VER-06"><b>VER-06</b>个人证据报告<em>P0</em></h2>
+<p>按目标展示原题与题目版本、作答时间、辅助程度、首答与依据、评阅状态、下一步。允许进入有权查看的原记录或提出异议。原题回忆、即时新题、延迟保持、跨情境迁移分栏。个人答错且条件合格也有证据价值。</p>
+<p class="pass"><strong>验收。</strong> 只核对行变换时显示“等式变换已核，完整解集待验证”。新题通过可写“本次首答和依据符合，站内未开提示”。不凭单题推断全章掌握率，不把自评或站内记录当成能力认证。</p>
+<h2 id="VER-07"><b>VER-07</b>判断产品是否带来额外收益<em>P0</em></h2>
+<p>按<a href="#s14">七科研究方案</a>分别选择本学科的标准对照、同目标材料与评阅人。先检验理解和操作负担，再比较练习安排或教学方法。比较变式练习时，两组只改变是否沿用原题；比较导师时，只改变是否引用获准的个人证据。自愿回访单列。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>指标</th>
+<th>预先约定的口径</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>教学主终点</td>
+<td>即时无提示新题首答得分分布、有效人数与缺失原因，另列满分人数占该组随机分配人数比例</td>
+</tr>
+<tr class="even">
+<td>延迟完整通过率</td>
+<td>按预登记窗口（试点可选满 7 天起 48 小时内），另一套合格新题首答未获帮助、结论与依据均通过人数 ÷ 该组随机分配人数</td>
+</tr>
+<tr class="odd">
+<td>解释结果</td>
+<td>逐组列返回、提交、可评、通过、外援、待评和无题人数。缺席留在分母，不给个人记零。另报耗时、负担与每次有效核验的审题复评人时及模型成本</td>
+</tr>
+</tbody>
+</table></div>
+<p class="pass"><strong>验收。</strong> 预登记题族、评分、缺失及争议处理。零有效次数只报总投入。试点报告差异与不确定性，不能据此承诺提分。若只改善即时表现，撤下长期效果表述。</p>
+<h2 id="VER-08"><b>VER-08</b>跨章节复核<em>P2</em></h2>
+<p>按<a href="https://github.com/2667598938/studyweave-ai/blob/08449e5cb1e7a3bd33598e3d66a16cf44fdaaff6/engineering-spec/product-freeze/reviews/LEARN-03-research-design.md">教学研究设计</a>，在试点后根据最小有意义差异、方差、统计功效和失访估算正式样本。跨章节复现需另审题族及迁移标准。参与自愿，退出不影响学习，未经许可不得复用私人作答。</p>
+<p class="pass"><strong>验收。</strong> 分章节披露样本、失败、缺测和置信区间。不同难度的辅助与独立得分不得相减称作依赖率。无法排除题目泄露或评分偏差时，暂停效果结论。</p>
+<div class="end"><a href="#top">↑　目录</a><span>下一节　<a href="#s13">配套功能</a></span></div></section><section id="s13"><div class="kicker">共用设计　　 /　　 配套功能</div><h1>05　配套功能｜让一题能找到、接着做、放心用</h1>
+<p>以下六组功能支持四个核心模块。沿用<a href="https://github.com/2667598938/studyweave-ai/blob/08449e5cb1e7a3bd33598e3d66a16cf44fdaaff6/engineering-spec/product-freeze/01-review-register.csv">既有学生页面和后台能力</a>，不增加平行的课程、成绩或账本系统。P0 为本轮要说明的规则，P1 为需要进一步验证的扩展。每组末尾给出未来验收情境。</p>
+<h2>一　今日工作台与学习计划</h2>
+<p><strong id="SUP-01">SUP-01　选择下一步 · P0</strong>　U01 访客入口直接显示可试学的公开素材与实际开放范围。U04 登录后显示「继续上次」「已安排」「待复习」和「自选任务」。候选主卡只推荐一个可执行动作，说明来源和完成条件，例如「昨天已找出阅读证据，今天可解释选项为什么扩大了范围」。可跳过、切换或只做一小步。已进入独立测验先回到该测验允许的界面。</p>
+<p><strong id="SUP-02">SUP-02　安排与恢复 · P0</strong>　从复盘页加入计划前，展示日期、内容、时间估计或未知、与原计划的冲突及影响。确认后才写入 U05。到期提醒须另有通知授权。中断后可缩短、改期、暂缓或取消，保留原始到期依据。时间到只结束计时，提交待核或等待评分不当作新增积压。长期自适应排程后审。</p>
+<p class="pass"><strong>验收</strong>　同一复测出现在今日和复习页时只计一项。本人只改日程，旧答题时间与是否到期不变。参见<a href="https://github.com/2667598938/studyweave-ai/blob/08449e5cb1e7a3bd33598e3d66a16cf44fdaaff6/engineering-spec/product-freeze/reviews/PLAN-04-completion-policy.csv">任务完成条件</a>。</p>
+<h2>二　知识中心与先修导航</h2>
+<p><strong id="SUP-03">SUP-03　从教材定位到目标 · P0</strong>　U07 支持按科目、年度、版本、章节、题号和别名检索。结果显示匹配条件、来源、允许使用的内容、可选学习形式。题号跨版本重复时请求选择。原题未获许可只返回合法出处和独立标注的原创示例。搜索不到也可从知识点浏览，不要求上传整份教材。</p>
+<p><strong id="SUP-04">SUP-04　看一条必要的知识关系 · P0</strong>　U08 默认显示本题最相关的一条先修、当前规则、可操作示例和回原题入口。数一可从差商回看极限，英语一可从译句回看修饰范围，政治可从论点回看材料依据。切换科目只保留获准共享的概念位置。只有在单题证据不足且学生愿意时才出先修检查，答错一次不会锁住后续课程。</p>
+<p class="pass"><strong>验收</strong>　同名不同范围的知识点按当前报考科目显示。学生补看先修后回到原输入，题面和原稿不变。考纲未核不展示覆盖百分比。</p>
+<h2>三　题库与错题复盘</h2>
+<p><strong id="SUP-05">SUP-05　按用途选题 · P0</strong>　U10 先选教学示例、普通练习或独立测验，再核实可用范围。普通练习支持按章节、具体技能、已做或未做筛选。展示真实可用数或未知。独立测验由 VER-02 单独检查曝光与题族资格，选题页不得预览隐藏题干或答案。无题可用时明确原因与可继续的普通练习。</p>
+<p><strong id="SUP-06">SUP-06　从错题回到操作 · P0</strong>　U12 卡片保留获准的题目位置、关键一步、上次帮助、最近核验和待办。可筛选“还没核清、已订正、等新题、复核中”，同一题多次尝试展开查看。本人可标“想再练”，也可移出个人复盘列表。移出不抹去原有考试记录或已见事实。U16 接收复测意向，排程扩展见 VER-05。</p>
+<p class="pass"><strong>验收</strong>　原题重做正确可以关掉订正待办，不能生成新题通过记录。未见题匮乏时不重复推荐已看过解析的题作为独立题。</p>
+<h2>四　个人资料与笔记</h2>
+<p><strong id="SUP-07">SUP-07　只记有用的一行 · P0</strong>　允许本人只写书名、版本、页码或个人提示。建议保存前展示位置、选中内容、可见范围与是否允许导师使用。默认不公开。使用公开样例可临时完成，访客迁移需先核验身份、期限与本人确认。私人笔记不默认进入导师长期记忆。</p>
+<p><strong id="SUP-08">SUP-08　小范围导入与多端续学 · P1</strong>　仅当反复转录明显拖慢任务时研究 U14 选区和 U29 拍照识别。先裁剪、遮盖个人信息，再预览公式及下标，确认后才用于核验。无法识别时回到手工输入。U13/U27 计划提供个人笔记导出、同步范围与删除入口。跨端冲突保留两版供选择，不按最后打开时间覆盖。</p>
+<p class="pass"><strong>验收</strong>　拒绝文件授权仍可继续使用公开练习。用户删除个人材料后，受影响的引用不可继续生成讲解，正式成绩按相应规则独立处理。</p>
+<h2>五　账户、隐私与用量</h2>
+<p><strong id="SUP-09">SUP-09　用户控制 · P0</strong>　U27 分开管理资料访问、外发、记忆保存与使用、通知、研究参与。提供当前授权对象、目的、期限、撤销影响和历史操作查询。共享设备退出后不在首页展示原用户资料。不得用同意研究换取基础学习资格。</p>
+<p><strong id="SUP-10">SUP-10　报价与申诉 · P0</strong>　U18 主动 AI 操作前说明使用内容、接收方、费用上限和可选免费路径。以<a href="https://github.com/2667598938/studyweave-ai/blob/08449e5cb1e7a3bd33598e3d66a16cf44fdaaff6/engineering-spec/product-freeze/reviews/ACCOUNT-02-final-signoff.md">现行账户规则</a>和后续正式裁决为准。会员等级不替代外发许可，学生同意也不能绕过模型资格。U23 显示已结算、处理中与申诉入口，U28 查看反馈。研究阶段无真实支付。</p>
+<p class="pass"><strong>验收</strong>　同一点击多次或断网重连后，先查原请求状态。取消后不自动重试收费；无预算、无授权或模型故障仍可使用普通验算与已审说明。</p>
+<h2>六　教学资产和质量治理</h2>
+<p><strong id="SUP-11">SUP-11　按目标组织内容 · P0</strong>　O05 负责知识来源，O06 负责题目及评阅要求，O07 负责交互轨迹。编辑按下列清单交付，缺失项只阻止相应用途。学科审阅者独立复算，获授权者按版本批准发布。公开走查例与独立验证集物理或权限隔离，不能让公开教案包含盲测答案。</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>资产</th>
+<th>每个目标必须说明</th>
+<th>按学科举例</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>知识与教学</td>
+<td>学习目标、前提、来源版本、授权、反例、可替代解释</td>
+<td>数学标明定义域和定理前提，政治注明材料时点与考纲年度</td>
+</tr>
+<tr class="even">
+<td>交互实验</td>
+<td>输入边界、逐步参考状态、异常、无动画等价表达</td>
+<td>控制工程标初值和模型单位，408 指明初始状态与事件顺序</td>
+</tr>
+<tr class="odd">
+<td>错因与反馈</td>
+<td>最小可证步骤、多解、不可归因案例、H1–H3 提示边界</td>
+<td>英语只交选项不能据此推断词义理解或排除理由</td>
+</tr>
+<tr class="even">
+<td>测验与效果</td>
+<td>教学与独立题族隔离、等价性、评分依据、审核与撤回责任</td>
+<td>翻译列等义表达，证明题列可接受方法和需人工复评情形</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong id="SUP-12">SUP-12　发现错误与撤回 · P0</strong>　O08 收到轨迹矛盾或泄题报告后，按题目、实验、提示和版本圈定影响。暂停相关使用，保留未受影响的内容；由内容专家和复评者核对。O15 复核样例与研究结论，O02/O19 对修订版审批与受控发布，O22/O23 核对访问权限与隐私。用户看到已受理、处理进度、结果理由与是否需要重做。线上处置流程仍待正式审核。</p>
+<p class="pass"><strong>验收</strong>　若参考推导或译文有误，能从版本追到用过该内容的反馈、复测候选和学情摘要。受影响结论暂停，修订后明确新旧版本差异，不静默改分。参见<a href="https://github.com/2667598938/studyweave-ai/blob/08449e5cb1e7a3bd33598e3d66a16cf44fdaaff6/engineering-spec/product-freeze/reviews/KNOWLEDGE-ASSET-quality-gates.csv">知识资产质量要求</a>。</p>
+<div class="end"><a href="#top">↑　目录</a><span>下一节　<a href="#s14">分科研究方案</a></span></div></section><section id="s14"><div class="kicker">验收与索引　　 /　　 分科研究方案</div><h1>06　分科研究与验收｜七科分别回答是否有用</h1>
+<p><a href="#s0">研序产品规划</a> · <a href="#s15">七科验收矩阵</a> · <a href="https://github.com/2667598938/studyweave-ai/blob/08449e5cb1e7a3bd33598e3d66a16cf44fdaaff6/engineering-spec/product-freeze/reviews/LEARN-03-research-design.md">既有教学研究设计</a></p>
+<p>本轮产出是规划与公开样稿。没有招募考生、运行真实模型或获得学习效果数据。既往<span class="ref" title="project-management/cn-research/learner-cases.md">国内案例</span>与<span class="ref" title="project-management/cn-research/reviews.md">评论样本</span>偏重计算机及相邻工具，不能推导其余各科的痛点排序。</p>
+<h2>先让每科有自己的比较对象</h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>科目</th>
+<th>先比较的常用方式</th>
+<th>新任务的观察点</th>
+<th>必须单列的失败</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>数学一</td>
+<td>教材证明、静态图与纸算</td>
+<td>能否解释定理条件，给出反例或证明</td>
+<td>数值接近被误当证明，正确结论掩盖非法推导</td>
+</tr>
+<tr class="even">
+<td>数学二</td>
+<td>习题册逐行对答案</td>
+<td>能否独立重现合法变换并给出完整解集</td>
+<td>只验证特解，漏参数分支或面积符号</td>
+</tr>
+<tr class="odd">
+<td>英语一</td>
+<td>纸上划主干、参考译文</td>
+<td>能否在陌生段落保留论点归属和限定语气</td>
+<td>合理译法被拒、立场颠倒未检出</td>
+</tr>
+<tr class="even">
+<td>英语二</td>
+<td>真题选区与写作范文</td>
+<td>能否区分直接证据、未知和推断，写出单位正确的句子</td>
+<td>猜中选项但证据不符，百分比与百分点混用</td>
+</tr>
+<tr class="odd">
+<td>政治</td>
+<td>背诵笔记与材料题参考分析</td>
+<td>能否在新材料中用准确原理说明事实</td>
+<td>套用过期表述，只列术语不连接材料</td>
+</tr>
+<tr class="even">
+<td>计算机 408</td>
+<td>纸笔轨迹、专项题库或课程演示</td>
+<td>能否定位首次可证分歧并解释后续影响</td>
+<td>总数碰巧正确或跨子科误记验证</td>
+</tr>
+<tr class="odd">
+<td>控制工程</td>
+<td>教材推导与已有仿真工具</td>
+<td>能否先说清建模条件，再推导并解释响应</td>
+<td>缺失单位、稳定条件或以仿真吻合代替证明</td>
+</tr>
+</tbody>
+</table></div>
+<h2>四步研究，逐科决定是否继续</h2>
+<ol type="1">
+<li><strong>最近发生的困难。</strong> 建议每科先收集 4–6 次成年考生的真实任务复盘，覆盖在职、跨考、二战、纸书为主与已有成熟工具者。记录最近一次从哪里开始、在哪一步求助、是否还在原工具完成、隔天如何继续。允许明确表示没有需求。跨科参与者按人去重，任务按科目分列。小样本用于筛选任务，不估市场比例。</li>
+<li><strong>无帮助走查。</strong> 每科可从 6 名未看过该样稿的体验者起步，轮换先用惯用工具或研序纸面稿，采用难度可比的平行材料。观察能否找到原题、核清一处、分清辅助与独立记录。建议至少 5 人正确解释本次证据，且无严重误判或泄题，才建议扩大该科材料。达不到先看具体障碍，不以他科成功代替。</li>
+<li><strong>评阅校准。</strong> 两位学科评阅者独立判断目标、难度、等价解、争议与曝光关系，差异交第三方裁决。语言和材料题用可接受的不同表达校准，计算题同时保留反例、边界输入与复算。评阅者尽量不知道组别。未能达成可执行判据时仅开放讲解，不给确定的独立结论。</li>
+<li><strong>学习效果。</strong> 审核通过后再以学科、基础和题族分层。比较是否提供交互时固定讲解与时间；比较个性化时只改变个人依据的使用；比较练习安排时只改变重练原题或不同任务。每次只检验一个变化。按试点波动、最小有意义差异与失访估算正式样本。参与自愿，退出不影响基础学习。</li>
+</ol>
+<p>前述数量为形成性研究建议。现有<span class="ref" title="project-management/cn-research/validation.md">408 试点设计</span>保留作单科参考，采用哪套方案须在招募前确定，不能事后挑选有利口径。</p>
+<h2>验证标准与下一步</h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr class="header">
+<th>观察</th>
+<th>计算口径</th>
+<th>结果如何改变产品</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>操作成本</td>
+<td>从拿到材料到正确解释首处分歧的时间、输入与切换次数；失败和超时另列</td>
+<td>如果更慢且理解没有改善，减少前置步骤</td>
+</tr>
+<tr class="even">
+<td>导师与诊断</td>
+<td>可判项中定位正确的比例、不可判项中武断归因比例、有效服务覆盖率、提示越级与误拒绝</td>
+<td>首错判断不可靠时只显示事实核对。越权、误扣费、泄题先停受影响路径</td>
+</tr>
+<tr class="odd">
+<td>即时独立表现</td>
+<td>按预先约定的学科判据，列无提示新题首答得分、有效人数、缺失与完整通过人数</td>
+<td>作为教学主终点。另列结论与依据，开放题待评不得填零</td>
+</tr>
+<tr class="even">
+<td>延迟保持</td>
+<td>可试验结束满 7 天起 48 小时窗口。首次合格新题无帮助且完整通过人数除以该组随机分配人数</td>
+<td>缺席、待评、外援、无题单列，不给个人判零。另报到测者结果。窗口不自动写入个人日程</td>
+</tr>
+<tr class="odd">
+<td>迁移</td>
+<td>另审改变任务或情境的新材料，分列条件识别、推理和表达</td>
+<td>换数字、改选项顺序和同文改写不能直接证明迁移</td>
+</tr>
+<tr class="even">
+<td>主动复用</td>
+<td>首次核验后观察满 7 天者中，在另一天主动完成不同题核验的人数及比例，提醒后返回另列</td>
+<td>只说明重复使用，不能代替学习增益。没有合法跟踪资格的人不跨端拼接</td>
+</tr>
+</tbody>
+</table></div>
+<p>每科均报告总人数、可评人数、缺失、分组差异与不确定性。学生报告按目标列证据，产品研究按学科比较可用性和增益。不同科目的原始分数不直接求平均。若某一科样本不足或题目撤回，仅该科相关结论待核。</p>
+<h2>评审前的反例清单</h2>
+<ul>
+<li>数学一改报数学二，已做概率题仍在历史中，未来不再默认安排；英语二的图表练习不能补英语一翻译成绩。</li>
+<li>控制工程切换院校，同名课程须重新核对代码与范围；政治更换年度，旧材料保留版次与适用时间。</li>
+<li>未收录的专业课只保留个人计划、材料位置与自报状态。个人资料不得自动转成公共题库。</li>
+<li>关闭记忆、拒绝外发、没有模型预算，仍能使用获准的普通说明。考生可用纸笔和无动画替代说明。</li>
+<li>独立作答时跨入口锁定解题帮助。身份、提交或退出状态未知时先核回执；撤题、泄题、缺题、申诉分别处理。</li>
+</ul>
+<div class="end"><a href="#top">↑　目录</a><span>下一节　<a href="#s15">28 项学科验收</a></span></div></section><section id="s15"><div class="kicker">验收与索引　　 /　　 28 项学科验收</div><h1>28 项学科验收</h1><p>每科四项。点击条目编号可跳到相应学科的操作与案例。 验收尚未执行。</p><div class="table" tabindex="0"><table><thead><tr><th>条目</th><th>科目</th><th>模块</th><th>学科验收条件</th></tr></thead><tbody><tr><td><a href="#M1-INT">M1-INT</a></td><td>数学一</td><td>交互式教学</td><td>输入 h=0 不显示差商，绝对值例不画唯一切线。取样表与符号推导分别标注，学生能切换到文字视图并回到上次核对的一侧。</td></tr><tr><td><a href="#M1-TUT">M1-TUT</a></td><td>数学一</td><td>AI 个性化导师</td><td>已写对分子的学生不被要求重做整题。若改为非等可能抽取且权重未知，导师停止按个数求比。主动查看完整答案后保留实际帮助记录。</td></tr><tr><td><a href="#M1-DIA">M1-DIA</a></td><td>数学一</td><td>错误诊断</td><td>对正确结论和无效推导分别反馈。手写负号无法确认或参考答案与复算冲突时保留双方依据，暂停相关判定，不能直接把争议记为学生错误。</td></tr><tr><td><a href="#M1-VER">M1-VER</a></td><td>数学一</td><td>学习效果验证</td><td>看过解析、仅替换数字或曝光情况待核的题不进入独立题池。无合格新题时提供普通练习或结束。一次条件概率题答对不改变级数、线代或数学二的验证状态。</td></tr><tr><td><a href="#M2-INT">M2-INT</a></td><td>数学二</td><td>交互式教学</td><td>零倍乘不予执行，零主元可提示换行，不能直接判无解。三种输入分别呈现唯一解、无穷多解和无解。修改右端后旧结论不得继续挂在新方程上。</td></tr><tr><td><a href="#M2-TUT">M2-TUT</a></td><td>数学二</td><td>AI 个性化导师</td><td>同一函数切换目标时保留原计算，并明确改变的是哪条判据。未确认积分上下限时不给唯一数值。学生可退出讲解回到纸上，不被自动加入复习计划。</td></tr><tr><td><a href="#M2-DIA">M2-DIA</a></td><td>数学二</td><td>错误诊断</td><td>等价的换行顺序、分数和合法代换可保留。缺中间式不倒推失误位置。题源抄录有误时允许更正并重核，旧反馈保留版本标记，争议期间暂停受影响判定。</td></tr><tr><td><a href="#M2-VER">M2-VER</a></td><td>数学二</td><td>学习效果验证</td><td>独立题须已审、未见且关键解法未泄露，缺题时明确说明。原题重做、借助提示完成和未见题独立通过分列。缺席不抹去旧结果，复评未结不补零，数学二的结果不更新数学一成绩。</td></tr><tr><td><a href="#E1-INT">E1-INT</a></td><td>英语一</td><td>交互式教学</td><td>收起与还原不改变原文顺序，键盘可完成全部选区。能区分三个层级的谓语，允许展开宾语从句进一步分析。等义译序不按位置判错，缺失材料不补造。</td></tr><tr><td><a href="#E1-TUT">E1-TUT</a></td><td>英语一</td><td>AI 个性化导师</td><td>同句可只查词或直接看译法。分开记录方向提示、局部示范和实质答案，按实际展示的最高帮助登记。学员拒绝 AI 后仍可读已审内容，导师不能自动替换译稿或给作文定分。</td></tr><tr><td><a href="#E1-DIA">E1-DIA</a></td><td>英语一</td><td>错误诊断</td><td>能指出量词和否定的对应位置，不推断学生一定不懂语法。局部修改后保留首稿，不因同一个范围偏差在后文反复计错。同义表述可以通过，有争议的译法保留待评。</td></tr><tr><td><a href="#E1-VER">E1-VER</a></td><td>英语一</td><td>学习效果验证</td><td>换名词、调语序或看过同段译文的材料不得直接充当新题。题源、曝光或评分依据不明时换用审核合格的备用题，缺题则说明。求助先明确结束独立段，待评不计零分，单句正确不升级整篇结论。</td></tr><tr><td><a href="#E2-INT">E2-INT</a></td><td>英语二</td><td>交互式教学</td><td>能准确分开目的、观察和未知，明确“未记录”不能推出“没有改善”。有效证据可跨句，允许不同选区覆盖同一依据。缺最后一句时重新核对判断，不能沿用原先的冲突结论。</td></tr><tr><td><a href="#E2-TUT">E2-TUT</a></td><td>英语二</td><td>AI 个性化导师</td><td>单词解释不自动展开整段译文。实际看过的提示和完整答案分开记录。若前文丢失、指代无法确定，先请求补充，保留其他可能读法。独立作答期间禁止相关检索与导师提示。</td></tr><tr><td><a href="#E2-DIA">E2-DIA</a></td><td>英语二</td><td>错误诊断</td><td>明确区分数量、占比、百分点和相对增幅。基期为零时不计算通常的相对增幅。坐标不清或识别有疑问先请学生确认。仅凭写作句子不能确认错因，接受不同但等义的正确表达。</td></tr><tr><td><a href="#E2-VER">E2-VER</a></td><td>英语二</td><td>学习效果验证</td><td>同一图表换颜色、改选项顺序或重用公开段落都不能证明独立迁移。没有合格新材料时只提供练习。求助须先确认退出独立段，已看讲解后再答记录为受助订正，开放答案待评不填零。</td></tr><tr><td><a href="#POL-INT">POL-INT</a></td><td>政治</td><td>交互式教学</td><td>学生可只用文字完成三栏任务。能区分六村计划、两村试行与成效未知，答“未测”不能显示成“没有改善”。理论连线可点回已审教材和对应材料句。</td></tr><tr><td><a href="#POL-TUT">POL-TUT</a></td><td>政治</td><td>AI 个性化导师</td><td>仅背错术语和混淆比较对象会收到不同建议。直接看答案记完整曝光，拒用 AI 仍可读已审讲解。不得把虚构材料写成官方表述或预测必考内容。</td></tr><tr><td><a href="#POL-DIA">POL-DIA</a></td><td>政治</td><td>错误诊断</td><td>相同选项可因不同原始理由得到不同订正建议。对理由缺失、材料歧义或答案版本冲突分别给出待补、待评或待核。评价限于知识、依据和论证，不推断或评判个人政治立场。</td></tr><tr><td><a href="#POL-VER">POL-VER</a></td><td>政治</td><td>学习效果验证</td><td>以上公开案例和看过解析的同题均排除出独立盲测。无合格新材料显示缺题，开放题待评不填零。概念记忆、选项判断与材料论证分别呈现，不按关键词数量预估考试分数。</td></tr><tr><td><a href="#CS-INT">CS-INT</a></td><td>计算机 408</td><td>交互式教学</td><td>原例命中率 1/4。把第 3 次地址换成 4 后从冷启动重算，第 1 行被填充且第 0 行保留，命中率 2/4。输入 256 提醒越界，键盘与读屏可逐步读取相同状态。</td></tr><tr><td><a href="#CS-TUT">CS-TUT</a></td><td>计算机 408</td><td>AI 个性化导师</td><td>相同的“第 1 行”在两种编号解释下得到不同反馈。仅考行号时若局部提示已给出行号，按实际泄露答案记录 H3，不能给原题恢复无提示资格。</td></tr><tr><td><a href="#CS-DIA">CS-DIA</a></td><td>计算机 408</td><td>错误诊断</td><td>缺少行号时不猜测第 3 次算法；只交命中总数即使正确也不判整条轨迹通过。实验和题解矛盾时先暂停该判定并支持申诉。</td></tr><tr><td><a href="#CS-VER">CS-VER</a></td><td>计算机 408</td><td>学习效果验证</td><td>子步骤正确不代替综合题通过，调度通过不外推到网络；公开栈和 Cache 样稿及泄露解法的近似题不能进入独立验证。没有合格新题时可结束或练习。</td></tr><tr><td><a href="#CTL-INT">CTL-INT</a></td><td>控制工程</td><td>交互式教学</td><td>上例在 K=3、t=0.5 秒时应得 0.75(1−e⁻¹)≈0.4741。播放速度不改变模型时间。图表标出初值、单位、时间窗和误差依据，只有解析资料时明确标为参考推演。</td></tr><tr><td><a href="#CTL-TUT">CTL-TUT</a></td><td>控制工程</td><td>AI 个性化导师</td><td>输入改为斜坡后停止沿用阶跃答案。展示完整数值推导按完整帮助记录。遇闭环不稳定、模型缺项或仿真不可用，导师须说明限制，不能声称已经试调成功。</td></tr><tr><td><a href="#CTL-DIA">CTL-DIA</a></td><td>控制工程</td><td>错误诊断</td><td>劳斯表整行零与首项单独为零分别提示处理依据，不直接除零。图上暂未发散不能作为稳定证明。题意、符号或评分依据冲突时保留原稿并开放复评。</td></tr><tr><td><a href="#CTL-VER">CTL-VER</a></td><td>控制工程</td><td>学习效果验证</td><td>公开推演、只换参数的已见解法和已泄题材料不作独立迁移证据。无合格题、待评或模型不明分别记录。仿真吻合只支持给定模型和条件，不等同实物验证或目标院校考试通过。</td></tr></tbody></table></div><div class="end"><a href="#top">↑　目录</a><span>下一节　<a href="#s16">42 项通用功能</a></span></div></section><section id="s16"><div class="kicker">验收与索引　　 /　　 42 项通用功能</div><h1>42 项通用功能</h1><p>35 项首轮研究、5 项后续验证、2 项远期探索。点击编号查看方案。 验收尚未执行。</p><div class="table" tabindex="0"><table><thead><tr><th>条目</th><th>功能</th><th>阶段</th><th>验收要点</th></tr></thead><tbody><tr><td><a href="#INT-01">INT-01</a></td><td>选中目标并确认范围</td><td>P0</td><td>目标版本与示例不同要说明，不能回填为原题</td></tr><tr><td><a href="#INT-02">INT-02</a></td><td>选择参与程度</td><td>P0</td><td>跳过预测可看解，已曝光内容回放不清零</td></tr><tr><td><a href="#INT-03">INT-03</a></td><td>操作、标注与回放</td><td>P0</td><td>保留原始材料和原判，重放不篡改输入或覆盖旧记录</td></tr><tr><td><a href="#INT-04">INT-04</a></td><td>揭示依据与反例</td><td>P0</td><td>图形不替代证明，材料不推断未发生的结果，冲突暂停判定</td></tr><tr><td><a href="#INT-05">INT-05</a></td><td>中断、无障碍与恢复</td><td>P0</td><td>恢复停在原步，旧状态不能覆盖独立锁</td></tr><tr><td><a href="#INT-06">INT-06</a></td><td>同目标双版本对照</td><td>P1</td><td>对照须统一单位和前提，换数不算独立迁移</td></tr><tr><td><a href="#INT-07">INT-07</a></td><td>按学科选择教学形式</td><td>P0</td><td>七科各有合格的操作样例、反例与等价阅读路径</td></tr><tr><td><a href="#TUT-01">TUT-01</a></td><td>本次学习画像</td><td>P0</td><td>未建档可开始，排除某条依据后不继续引用</td></tr><tr><td><a href="#TUT-02">TUT-02</a></td><td>先核对再讲解</td><td>P0</td><td>按现有证据与个人要求讲一处，缺步骤不强行归因</td></tr><tr><td><a href="#TUT-03">TUT-03</a></td><td>提示与独立检验</td><td>P0</td><td>显示答案归H3，独立锁期间仅允许非解题支持</td></tr><tr><td><a href="#TUT-04">TUT-04</a></td><td>工具与来源</td><td>P0</td><td>工具输出与解释冲突时停止争议结论并保留报告入口</td></tr><tr><td><a href="#TUT-05">TUT-05</a></td><td>授权与费用</td><td>P0</td><td>拒绝外发或无余额可选静态路径，未知状态先查回执</td></tr><tr><td><a href="#TUT-06">TUT-06</a></td><td>可控记忆</td><td>P0</td><td>保存未开使用时不得引用，删除后旧摘要不恢复</td></tr><tr><td><a href="#TUT-07">TUT-07</a></td><td>跨次补弱</td><td>P1</td><td>仅引用获准可比的历史，区分上次订正和新题通过</td></tr><tr><td><a href="#TUT-08">TUT-08</a></td><td>跨资料微课</td><td>P2</td><td>缺少材料授权不复用旧引用，编号前提冲突分列</td></tr><tr><td><a href="#DIA-01">DIA-01</a></td><td>还原学生真正提交的内容</td><td>P0</td><td>空白与未确认内容不计错，图表需先确认单位和基期</td></tr><tr><td><a href="#DIA-02">DIA-02</a></td><td>定位首个有证据的分歧</td><td>P0</td><td>按证据范围定位，缺失前文不能判定具体漏译</td></tr><tr><td><a href="#DIA-03">DIA-03</a></td><td>把分歧与可能原因分开</td><td>P0</td><td>只交结果不可确诊原因，允许学生拒绝假设</td></tr><tr><td><a href="#DIA-04">DIA-04</a></td><td>修正一处，检查后续</td><td>P0</td><td>保留原稿及修订，关联后果不重复派发补弱课程</td></tr><tr><td><a href="#DIA-05">DIA-05</a></td><td>保留有用的复盘记录</td><td>P0</td><td>反思可跳过，拒绝的解释不用作下一次导师依据</td></tr><tr><td><a href="#DIA-06">DIA-06</a></td><td>申诉与内容纠错</td><td>P0</td><td>争议暂缓传播，修订结果与原答可追溯</td></tr><tr><td><a href="#DIA-07">DIA-07</a></td><td>跨题识别重复困难</td><td>P1</td><td>同题重交和已撤题不进入重复错误统计</td></tr><tr><td><a href="#VER-01">VER-01</a></td><td>记录作答条件和可证范围</td><td>P0</td><td>H0普通练习不升级为独立通过，曝光未知待核</td></tr><tr><td><a href="#VER-02">VER-02</a></td><td>选择合格新题</td><td>P0</td><td>已见和歧义题排除，缺题不临场生成</td></tr><tr><td><a href="#VER-03">VER-03</a></td><td>自愿进入与退出独立测验</td><td>P0</td><td>退出未确认不能查看答案，不能换端绕过</td></tr><tr><td><a href="#VER-04">VER-04</a></td><td>分别判定结果、依据与争议</td><td>P0</td><td>等价推导可接受，待评不填零，复评可追溯</td></tr><tr><td><a href="#VER-05">VER-05</a></td><td>安排复测与中断恢复</td><td>P1</td><td>改约不更改真实间隔或曝光，缺席不改原成绩</td></tr><tr><td><a href="#VER-06">VER-06</a></td><td>个人证据报告</td><td>P0</td><td>单项通过不推断整题或全章，允许查看依据</td></tr><tr><td><a href="#VER-07">VER-07</a></td><td>判断产品是否带来额外收益</td><td>P0</td><td>控制题量与帮助，单列缺失和超时，结果不外推</td></tr><tr><td><a href="#VER-08">VER-08</a></td><td>跨章节复核</td><td>P2</td><td>跨章节重审难度和泄题关系，按章节报告不确定性</td></tr><tr><td><a href="#SUP-01">SUP-01</a></td><td>选择下一步</td><td>P0</td><td>独立测验优先遵守原状态，访客可看合格样例</td></tr><tr><td><a href="#SUP-02">SUP-02</a></td><td>安排与恢复</td><td>P0</td><td>同一复测两个入口只计一次，改期不重置到期依据</td></tr><tr><td><a href="#SUP-03">SUP-03</a></td><td>从教材定位到目标</td><td>P0</td><td>版本不明先选版本，未授权不展示原题</td></tr><tr><td><a href="#SUP-04">SUP-04</a></td><td>看一条必要的知识关系</td><td>P0</td><td>补看先修可恢复原稿，无考纲不展示覆盖率</td></tr><tr><td><a href="#SUP-05">SUP-05</a></td><td>按用途选题</td><td>P0</td><td>独立题列表不泄露答案，缺题不拿普通练习顶替</td></tr><tr><td><a href="#SUP-06">SUP-06</a></td><td>从错题回到操作</td><td>P0</td><td>订正完成不更新独立通过记录</td></tr><tr><td><a href="#SUP-07">SUP-07</a></td><td>只记有用的一行</td><td>P0</td><td>只留一条个人提示也可完成，不自动导入长期记忆</td></tr><tr><td><a href="#SUP-08">SUP-08</a></td><td>小范围导入与多端续学</td><td>P1</td><td>识别待确认不批改，同步冲突保留双方</td></tr><tr><td><a href="#SUP-09">SUP-09</a></td><td>用户控制</td><td>P0</td><td>用途和权限分开，退出后共享设备不显示原资料</td></tr><tr><td><a href="#SUP-10">SUP-10</a></td><td>报价与申诉</td><td>P0</td><td>费用先报价，断网后不重复计费</td></tr><tr><td><a href="#SUP-11">SUP-11</a></td><td>按目标组织内容</td><td>P0</td><td>分别审查教学、练习与验证资格，未授权不入库</td></tr><tr><td><a href="#SUP-12">SUP-12</a></td><td>发现错误与撤回</td><td>P0</td><td>各学科撤题能追到受影响结论，不静默改分</td></tr></tbody></table></div><div class="end"><a href="#top">↑　目录</a><span></span></div></section><footer>研究提案 · 未实施　 /　正文及验收索引可离线阅读，原始签核链接需联网。调研依据见仓库 project-management/cn-research。</footer></main></body></html>

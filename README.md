@@ -4,7 +4,7 @@
 
 **研发状态：R3 03G 前期产品研究与R2逻辑设计 / 历史有限参考实现；未发布生产软件。**
 
-StudyWeave 以考研为首批场景，面向看网课容易走神、静态教材难以理解、使用 AI 却难以独立解题的人群。将知识体系、主动思考、交互实验、分级提示、独立测验和延迟复测串成闭环。目标不是延长用户停留时间，而是提高可独立验证的学习能力。
+StudyWeave 面向全体考研学生，围绕交互式教学、AI 个性化导师、错误诊断和学习效果验证组织学习。考生按报考年度、院校和实际科目组合选择任务。首批内容规划涵盖数学一、数学二、英语一、英语二、政治、计算机 408 和控制工程，分别核对考纲、题型与评价依据。
 
 当前为非商用研发与技术验证，会员支付等商业化设计保留为远期能力，真实交易不开放。公开文档不等于已选择开源许可证；授权许可尚待项目所有者确定。
 
@@ -12,6 +12,9 @@ StudyWeave 以考研为首批场景，面向看网课容易走神、静态教材
 
 | 文档 | 说明 |
 | --- | --- |
+| [产品定位与功能评审稿](project-management/product-plan/README.md) | 七科学习路径、四个核心模块与分科验收（待审） |
+| [离线产品手册](project-management/product-plan/StudyWeave-Product-Plan.html) | 汇总七科案例、通用功能与验收索引 |
+| [七科 × 四模块矩阵](project-management/product-plan/subject-matrix.csv) | 28 组学科目标、验收条件和对应文档 |
 | [项目总纲](docs/PROJECT_OVERVIEW.md) | 目标、用户、功能、七科、产品原则 |
 | [总体架构](docs/ARCHITECTURE.md) | Java / Python / Vue、AI与数据、所有者后台 |
 | [进度与证据](docs/PROGRESS.md) | 实际交付、计数口径、测试证据及缺口 |
@@ -38,7 +41,9 @@ StudyWeave 以考研为首批场景，面向看网课容易走神、静态教材
 
 ## Next milestone / 下一步
 
-**全项目工程规范重整（S0/S1）**。现行研究入口为 [Engineering Specification Repository](engineering-spec/START_HERE.md)。保留历史专题，优先全量需求、核心业务闭环、页面与Owner动作、跨域契约及设计验收；03I资源调查作为支撑，不开发正式软件。
+[全体考研学生定位与分科规划](project-management/REPLAN.md) · [408 等场景的学习者案例](project-management/cn-research/learner-cases.md) · [评论分析](project-management/cn-research/reviews.md) · [竞品对照](project-management/cn-research/competitors.md) · [当前签核与暂停状态](project-management/PROJECT-STATUS.md)
+
+当前开展七科逐章资产目录、动画与实验标准及学科学习整体审查（LEARN-CROSS），随后研究 PRACTICE-01 题库。工程实施暂停。详见[工程规范索引](engineering-spec/START_HERE.md)。
 
 ## Repository scope
 
