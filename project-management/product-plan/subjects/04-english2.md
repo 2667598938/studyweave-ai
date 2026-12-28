@@ -1,5 +1,7 @@
 # 英语二｜找到原文依据，把事实和推断分开
 
+[查看本学科 5 个章节单元的知识点、动画实验、AI 辅导与练习](../curriculum/04-english2.md) · [七科逐章目录](../curriculum/README.md)
+
 **范围与起点。** 面向能读懂单句、选项一改写就犹豫，或能看图却写不准变化的考生。可从选项、段落、短文译稿或图表草稿开始。首轮研究阅读证据定位、跨句指代、短文翻译与基本数据表达。后续研究完形、新题型匹配、应用文和图表作文。按年度独立核对英语二题型与要求。
 
 参考[阅读场景 E31](../../../engineering-spec/product-freeze/reviews/LEARN-04-ten-scene-specimens.md)、[微课 M08](../../../engineering-spec/product-freeze/reviews/LEARN-05-ten-microcourse-specimens.md)和[练习 P08](../../../engineering-spec/product-freeze/reviews/LEARN-06-ten-practice-specimens.md)。以下英文与数字均为虚构的公开教学材料，排除出独立题。可复用基础语言知识，英语二的篇章、难度、评分和验证记录单独审定。

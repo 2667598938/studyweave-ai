@@ -8,6 +8,12 @@
 
 [产品定位与范围](../REPLAN.md) · [七科验收矩阵](subject-matrix.csv) · [通用功能清单](feature-register.csv) · [分科验证方案](06-evaluation.md)
 
+## 从章节和知识点开始
+
+[七科逐章教学目录](curriculum/README.md)共 84 个分科章节单元。按原编号去重后有 921 个候选知识点，整理为 246 组学习目标。136 个示例课段给出交互步骤、动画实验、AI 追问与配套练习。每章另列独立检查的命题要求和答错后的回访动作。教学样例均已公开，范围与判据待审。
+
+[按知识点查目标](curriculum/knowledge-index.csv) · [按课段查教学设计](curriculum/lesson-plan.csv) · [按章节查独立检查](curriculum/chapter-checks.csv)
+
 ## 按科目查看四个模块
 
 各科都从一个能实际操作的任务开始。每行链接至独立规划，包含首轮场景、后续扩展、完整案例、失败处理和验收标准。示例均公开，不能拿来当独立测验。

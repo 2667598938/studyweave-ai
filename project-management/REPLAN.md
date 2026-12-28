@@ -2,7 +2,7 @@
 
 **研序 StudyWeave** 面向应届、跨专业、再次备考、在职及其他考研学生。学生用已有教材、题库、纸笔和个人资料开始，在每个学科中亲自尝试、理解反馈、修正问题，再用合格的新任务观察自己在没有解题帮助时能完成什么。
 
-[七科产品规划](product-plan/README.md) · [离线手册](product-plan/StudyWeave-Product-Plan.html) · [学科矩阵](product-plan/subject-matrix.csv) · [通用功能表](product-plan/feature-register.csv)
+[七科产品规划](product-plan/README.md) · [逐章教学与练习](product-plan/curriculum/README.md) · [离线手册](product-plan/StudyWeave-Product-Plan.html) · [学科矩阵](product-plan/subject-matrix.csv) · [通用功能表](product-plan/feature-register.csv)
 
 ## 三个范围分别管理
 
@@ -40,4 +40,4 @@
 
 ## 评审与交付
 
-以[七科分别验证](product-plan/06-evaluation.md)作为下一轮研究入口。七科逐章目录与实验精度标准、LEARN-CROSS 审查仍先于 PRACTICE01。规划与实际内容发布分别跟踪，不宣称七科已完整收录。[当前状态](PROJECT-STATUS.md)的签核与工程暂停保持不变。
+以[七科分别验证](product-plan/06-evaluation.md)作为下一轮研究入口。[逐章教学规划](product-plan/curriculum/README.md)把原目录展开为 84 个分科章节，给出 136 个教学课段。优先按七科首轮场景核对交互、实验、辅导、练习和回访。逐点资产核验、实验精度标准和 LEARN-CROSS 审查仍先于 PRACTICE01。规划与实际内容发布分别跟踪，不宣称七科已完整收录。[当前状态](PROJECT-STATUS.md)的签核与工程暂停保持不变。

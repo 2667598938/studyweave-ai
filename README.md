@@ -13,7 +13,9 @@ StudyWeave 面向全体考研学生，围绕交互式教学、AI 个性化导师
 | 文档 | 说明 |
 | --- | --- |
 | [产品定位与功能评审稿](project-management/product-plan/README.md) | 七科学习路径、四个核心模块与分科验收（待审） |
-| [离线产品手册](project-management/product-plan/StudyWeave-Product-Plan.html) | 汇总七科案例、通用功能与验收索引 |
+| [离线产品手册](project-management/product-plan/StudyWeave-Product-Plan.html) | 按科目与章节浏览教学方案、通用功能和验收索引 |
+| [七科逐章教学规划](project-management/product-plan/curriculum/README.md) | 84 个章节单元、921 个候选知识点、136 个教学课段与章末检查设计 |
+| [知识点索引](project-management/product-plan/curriculum/knowledge-index.csv) · [课段设计表](project-management/product-plan/curriculum/lesson-plan.csv) · [章末检查表](project-management/product-plan/curriculum/chapter-checks.csv) | 从原始编号追溯学科目标、交互与实验、AI 辅导、练习和回访 |
 | [七科 × 四模块矩阵](project-management/product-plan/subject-matrix.csv) | 28 组学科目标、验收条件和对应文档 |
 | [项目总纲](docs/PROJECT_OVERVIEW.md) | 目标、用户、功能、七科、产品原则 |
 | [总体架构](docs/ARCHITECTURE.md) | Java / Python / Vue、AI与数据、所有者后台 |
@@ -43,7 +45,7 @@ StudyWeave 面向全体考研学生，围绕交互式教学、AI 个性化导师
 
 [全体考研学生定位与分科规划](project-management/REPLAN.md) · [408 等场景的学习者案例](project-management/cn-research/learner-cases.md) · [评论分析](project-management/cn-research/reviews.md) · [竞品对照](project-management/cn-research/competitors.md) · [当前签核与暂停状态](project-management/PROJECT-STATUS.md)
 
-当前开展七科逐章资产目录、动画与实验标准及学科学习整体审查（LEARN-CROSS），随后研究 PRACTICE-01 题库。工程实施暂停。详见[工程规范索引](engineering-spec/START_HERE.md)。
+七科逐章教学与练习已有评审稿，下一步核对逐点资产、动画与实验标准，完成学科学习整体审查（LEARN-CROSS）后研究 PRACTICE-01 题库。工程实施暂停。详见[工程规范索引](engineering-spec/START_HERE.md)。
 
 ## Repository scope
 

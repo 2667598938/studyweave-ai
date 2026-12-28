@@ -1,5 +1,7 @@
 # 英语一｜拆开长句，读准作者究竟说了什么
 
+[查看本学科 5 个章节单元的知识点、动画实验、AI 辅导与练习](../curriculum/03-english1.md) · [七科逐章目录](../curriculum/README.md)
+
 **范围与起点。** 适合逐词认得却常读反逻辑、对着译文找不到分歧的考生。可从一句话、一段阅读、一道完形或一份译稿进入，有基础的学生可直接核对限定词。首轮研究主从句、论证关系与画线句翻译，后续扩展到完形搭配、段落衔接、新题型、应用文与看图论述。各项须按报考年度的英语一范围另核。
 
 依据[七科讲解样例](../../../engineering-spec/product-freeze/reviews/LEARN-02-seven-subject-examples.md)、[主动教学对话](../../../engineering-spec/product-freeze/reviews/LEARN-03-seven-subject-dialogues.md)和[专项训练规则](../../../engineering-spec/product-freeze/reviews/LEARN-06-R1.md)。下文均为原创公开研究样稿，不能用作独立测验。词义和句法知识允许共享，题目资格、考纲映射、评分和学习结论限定英语一。
