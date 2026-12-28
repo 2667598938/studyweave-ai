@@ -1,3 +1,5 @@
+> 2026-12-28 起按[第一阶段计划](../project-management/DEVELOPMENT-PLAN.md)和[交接记录](../handoff/NEXT-TASKS.md)执行。以下为历史基线，原全局暂停已由本轮限定恢复取代。
+
 # 研发进度与证据（截至 2026-12-01）
 
 ## 1. 计数与状态口径

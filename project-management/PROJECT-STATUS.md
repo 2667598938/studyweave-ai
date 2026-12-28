@@ -1,4 +1,7 @@
-# StudyWeave 当前状态（纯产品研究 · 2026-12-02）
-父基线 36f084fd7fec7db0498da4c0170f265bde92bd58。整体产品规则18/67（ACCOUNT01–06、PLAN01–06、LEARN01–06），账户6/6，备考工作台6/6，学科学习6/6。LEARN06及离线知识资产专题正式批准。下一项七科逐章知识资产生产目录、动画及实验精度和视觉标准、学科学习整体审查，之后PRACTICE01题库。新增规则另行签核。全部实际验收NOT_RUN；完整正式范围、资产、模型、实验、评分和商业资格均保留门禁。
-全局暂停：10任务PAUSED，READY=0，实施开关关闭；A0历史授权和证据保留，不继续工程准备。
-[现行模式](PRODUCT-RESEARCH-MODE.md) · [队列](IMPLEMENTATION-QUEUE.json) · [研究主线](RESEARCH-TRACKS.md) · [产品索引](../engineering-spec/product-freeze/START_HERE.md) · [正式签核](../engineering-spec/product-freeze/reviews/LEARN-06-final-signoff.md)。
+# 研序 · 第一阶段已启动，当前交接中
+
+2026-12-28 项目负责人恢复工程开发，产品规划同步推进。因额度不足，本轮停在可续接的工程草稿，当前无自动执行。先看[接手步骤](../handoff/NEXT-TASKS.md)、[开发计划](DEVELOPMENT-PLAN.md)、[任务清单](TASK-REGISTER.csv)及[队列](IMPLEMENTATION-QUEUE.json)。
+
+本轮仅启动 AUTH-A0 隔离基础工程，独立验收待交付。main 保留账户、工作台、学科学习 18/67 的历史产品签核口径。独立开发分支另有更大范围的工作，尚未归并。各分支历史测试不能替代本轮 A0 验收。无生产发布。
+
+[12 月 2 日暂停记录](PRODUCT-RESEARCH-MODE.md) · [原状态快照](https://github.com/2667598938/studyweave-ai/blob/68074e57ad05d28e579ffe374b65c23fa182b641/project-management/PROJECT-STATUS.md)

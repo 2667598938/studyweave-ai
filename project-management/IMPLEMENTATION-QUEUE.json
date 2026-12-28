@@ -1,21 +1,22 @@
 {
   "format_version": 1,
-  "revision": "R10-PRODUCT-ONLY",
-  "source_parent": "444d66891a86476c4d830c3d7258f0021225bea1",
+  "revision": "R11-PHASE1-HANDOFF",
+  "source_parent": "68074e57ad05d28e579ffe374b65c23fa182b641",
   "authority": "Owner implementation grants + frozen contracts + accepted dependency evidence; queue does not create authority",
-  "selection_rule": "GLOBAL STOP: no implementation, no new claims, no continuation of previously claimed tasks, no engineering implementation preparation, no code edits or new test runs. Preserve local worktree and existing evidence. Only safe cessation and read-only status/evidence preservation allowed. Explicit new Owner resume authorization and all original gates required before implementation.",
+  "selection_rule": "Resume the existing local AUTH-A0 checkpoint only. No duplicate claims. Review evidence independently. Later phases are outside this iteration.",
   "tasks": [
     {
       "id": "AUTH-A0",
       "priority": 10,
-      "state": "PAUSED",
-      "scope": "isolated foundation only; already authorized; actual progress not observed",
+      "state": "HANDOFF",
+      "scope": "Isolated foundation, Core and Web build checkpoint, no business features",
       "owner_authorization": {
         "state": "APPROVED",
         "ref": {
           "path": "engineering-spec/product-freeze/reviews/AUTH-A0-owner-authorization.md",
           "git_blob_sha": "73fa3f5da69d46f9743e61a3bc673ab68f1c50e3"
-        }
+        },
+        "resume_record": "project-management/DEVELOPMENT-PLAN.md"
       },
       "contract": {
         "state": "READY_FOR_A0",
@@ -45,21 +46,23 @@
       "dependencies": [
         {
           "id": "isolated_environment",
-          "state": "CHECK_AT_START",
+          "state": "PARTIAL",
           "note": "actual isolation is a mandatory preflight before any execution"
         }
       ],
       "review": {
         "state": "AWAITING_DELIVERY",
-        "acceptance": "12 real checks NOT_RUN as of last observed evidence"
+        "acceptance": "Both builds succeeded. Runtime isolation, tests and independent review outstanding."
       },
       "next_on_delivery": "AUTH-A0-REVIEW",
-      "state_before_pause": "READY"
+      "state_before_pause": "READY",
+      "local_checkpoint": "101175081b86af953aa5c0a733fb79f060395552",
+      "handoff": "handoff/NEXT-TASKS.md"
     },
     {
       "id": "AUTH-A0-REVIEW",
       "priority": 20,
-      "state": "PAUSED",
+      "state": "WAITING_EVIDENCE",
       "scope": "ChatGPT read-only code/actual evidence audit",
       "executor": "ChatGPT",
       "requires": [
@@ -82,7 +85,7 @@
     {
       "id": "AUTH-A1",
       "priority": 30,
-      "state": "PAUSED",
+      "state": "DEFERRED",
       "scope": "email OTP/register/login/BFF only after gate",
       "owner_authorization": {
         "state": "NOT_AUTHORIZED"
@@ -151,7 +154,7 @@
     {
       "id": "AUTH-A2-3-STEPUP",
       "priority": 40,
-      "state": "PAUSED",
+      "state": "DEFERRED",
       "scope": "research only; no implementation grant",
       "owner_authorization": {
         "state": "NOT_AUTHORIZED"
@@ -196,7 +199,7 @@
     {
       "id": "AUTH-A2-1-PASSWORD",
       "priority": 50,
-      "state": "PAUSED",
+      "state": "DEFERRED",
       "scope": "research only; no implementation grant",
       "owner_authorization": {
         "state": "NOT_AUTHORIZED"
@@ -225,7 +228,7 @@
     {
       "id": "AUTH-A2-2-RECOVERY",
       "priority": 60,
-      "state": "PAUSED",
+      "state": "DEFERRED",
       "scope": "research only; no implementation grant",
       "owner_authorization": {
         "state": "NOT_AUTHORIZED"
@@ -254,7 +257,7 @@
     {
       "id": "AUTH-A2-4-REBIND",
       "priority": 70,
-      "state": "PAUSED",
+      "state": "DEFERRED",
       "scope": "research only; no implementation grant",
       "owner_authorization": {
         "state": "NOT_AUTHORIZED"
@@ -283,7 +286,7 @@
     {
       "id": "AUTH-A2-5-HIGH-RISK",
       "priority": 80,
-      "state": "PAUSED",
+      "state": "DEFERRED",
       "scope": "research only; no implementation grant",
       "owner_authorization": {
         "state": "NOT_AUTHORIZED"
@@ -312,7 +315,7 @@
     {
       "id": "AUTH-A3",
       "priority": 90,
-      "state": "PAUSED",
+      "state": "DEFERRED",
       "scope": "research only; no implementation grant",
       "owner_authorization": {
         "state": "NOT_AUTHORIZED"
@@ -332,7 +335,7 @@
     {
       "id": "AUTH-A4",
       "priority": 100,
-      "state": "PAUSED",
+      "state": "DEFERRED",
       "scope": "research only; no implementation grant",
       "owner_authorization": {
         "state": "NOT_AUTHORIZED"
@@ -356,9 +359,14 @@
     "no real mail/payment/external AI",
     "no self-approval of dependency acceptance",
     "no bypass of any applicable S7 gate",
-    "Owner global pause supersedes all prior implementation grants and local claims; no automatic resumption"
+    "Local Phase 1 only. GitHub synchronization covers planning, task status and design documentation."
   ],
-  "execution_mode": "PAUSED_PRODUCT_RESEARCH_ONLY",
-  "implementation_enabled": false,
-  "pause_authority": "project-management/PRODUCT-RESEARCH-MODE.md"
+  "execution_mode": "PHASE1_PARALLEL_HANDOFF",
+  "implementation_enabled": true,
+  "active_scope": [
+    "AUTH-A0"
+  ],
+  "automatic_dispatch": false,
+  "resume_record": "project-management/DEVELOPMENT-PLAN.md",
+  "historical_pause_authority": "project-management/PRODUCT-RESEARCH-MODE.md"
 }

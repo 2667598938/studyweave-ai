@@ -1,2 +1,3 @@
-# 豆包唯一正式研发入口（纯产品研究模式）
-**停止开发。** [Owner暂停签核](../project-management/PRODUCT-RESEARCH-MODE.md) · [当前任务池](../project-management/IMPLEMENTATION-QUEUE.json) · [停止与保留证据要求](NEXT-TASKS.md)。原A0范围、授权、候选合同及历史证据保留，不再生效为可领取任务。禁止续做已领取任务；不删除或回滚本地工作。不自行恢复。当前产品研究由ChatGPT继续，豆包只报告停止及既有证据。历史入口保存在../project-management/history/R9-before-product-only/handoff/DOUBAO-START-HERE.md。
+# 研序第一阶段入口
+
+先读[交接记录](NEXT-TASKS.md)、[当前队列](../project-management/IMPLEMENTATION-QUEUE.json)和[开发计划](../project-management/DEVELOPMENT-PLAN.md)。本轮已保存本地工程检查点，接手前核对分支和工作树，避免重复领取。保留既有证据和未提交内容。限第一阶段隔离工程，业务与生产路径保持关闭。

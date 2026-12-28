@@ -1,3 +1,5 @@
+> 2026-12-28 起按[第一阶段计划](../project-management/DEVELOPMENT-PLAN.md)和[交接记录](../handoff/NEXT-TASKS.md)执行。以下为历史基线，原全局暂停已由本轮限定恢复取代。
+
 > 现行前期研究主路线见 [engineering-spec/08-research-roadmap.md](../engineering-spec/08-research-roadmap.md)。以下历史研发及实施里程碑保留追踪，不是当前研究的执行指令。
 
 # 研发路线与里程碑

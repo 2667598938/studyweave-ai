@@ -2,7 +2,9 @@
 
 > AI-native interactive learning platform — 让知识形成体系，让学习真正发生。
 
-**研发状态：R3 03G 前期产品研究与R2逻辑设计 / 历史有限参考实现；未发布生产软件。**
+**第一阶段工程已启动，当前交接中。** 产品规划与隔离开发同步推进，尚未发布生产软件。
+
+[开发计划](project-management/DEVELOPMENT-PLAN.md) · [任务清单](project-management/TASK-REGISTER.csv) · [工程交接与恢复](handoff/NEXT-TASKS.md)
 
 StudyWeave 面向全体考研学生，围绕交互式教学、AI 个性化导师、错误诊断和学习效果验证组织学习。考生按报考年度、院校和实际科目组合选择任务。首批内容规划涵盖数学一、数学二、英语一、英语二、政治、计算机 408 和控制工程，分别核对考纲、题型与评价依据。
 
@@ -45,7 +47,7 @@ StudyWeave 面向全体考研学生，围绕交互式教学、AI 个性化导师
 
 [全体考研学生定位与分科规划](project-management/REPLAN.md) · [408 等场景的学习者案例](project-management/cn-research/learner-cases.md) · [评论分析](project-management/cn-research/reviews.md) · [竞品对照](project-management/cn-research/competitors.md) · [当前签核与暂停状态](project-management/PROJECT-STATUS.md)
 
-七科逐章教学与练习已有评审稿，下一步核对逐点资产、动画与实验标准，完成学科学习整体审查（LEARN-CROSS）后研究 PRACTICE-01 题库。工程实施暂停。详见[工程规范索引](engineering-spec/START_HERE.md)。
+七科逐章教学与练习已有评审稿，下一步核对逐点资产、动画与实验标准，完成学科学习整体审查（LEARN-CROSS）后研究 PRACTICE-01 题库。工程线同步验证隔离底座。详见[工程规范索引](engineering-spec/START_HERE.md)。
 
 ## Repository scope
 
